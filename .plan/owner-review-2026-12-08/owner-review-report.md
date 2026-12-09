@@ -204,6 +204,48 @@ Minified, each row grew by 18 to 24 B. Each row also has two more modules.
 
 **Limit.** [`drag-rows-witnesses.sh`](drag-rows-witnesses.sh) and [`drag-mutations.py`](drag-mutations.py) mutate the disposer walks and `#releasedWith` as they were at `d4748dbcd`, so most of their mutations no longer apply to this tree. They are evidence for that revision, and weren't rerun.
 
+## Part C's remediation and plan item 24 (2026-12-09)
+
+The [Part C feature proof](../reviews/owner-review-2026-12-08/feature-proof-part-c-claude.md) at `90ef06878`, and plan item 24 with `DRD-80`'s note of 2026-12-09, at `6781d1412`. The implementation is `0926d4558`.
+
+- **`reviewer-1`.** `release.browser.test.ts`'s `Drag` import is in `import-x/order`'s place. Part C's _Checks_ above said that lint was clean, but that lint ran before the import was added. This time drag's `just lint`, the root `just lint` and the root `just fmt-check` each exit 0 on the committed tree ([reading](checks/part-c-remediation-size-lint.txt)).
+- **`reviewer-2`.** A new `DRI-9` row in `release.browser.test.ts` reads `drag.outcome` from `drag.signal`'s `abort` listener at release, and expects `{ type: 'skipped' }`. The mutation `outcome-after-abort` swaps the write and the abort, and fails that row in Chromium, Firefox and WebKit.
+- **Item 24.**
+  - `disposable-drag-stack.ts` exports `Stack`, native first, chosen once at the module's evaluation. `createDisposableDragStack` is gone, and `Gesture` and `Session` build their stacks with `new Stack()`. The polyfill's `TODO` names the test in `Stack`'s definition.
+  - The `Stack` row reads the module's own `Stack` through `vi.importActual`, because the source projects mock the module.
+  - **The substitution.** `tests/support/oracles.source.ts`, the source projects' setup file, mocks `disposable-drag-stack.ts` before it imports `Gesture`. Its `Stack` is a `Proxy` over the module's own, whose `construct` builds `stackSubstitute.Stack`, from `tests/support/stack-substitute.ts`, when a row sets one, and the module's own `Stack` otherwise. This follows the reviewer's probe, which showed that a row file's own mock can't reach the owners. Every other row builds the native stack as before.
+  - **The rows** in `disposable-drag-stack.browser.test.ts` set the polyfill for their own run. They check that the controller and the session build their stacks from the polyfill, that each owner's disposers run last in first out, that every disposer runs when one throws and the throw is reported once, and that a disposer used in the walk or after the release or teardown runs at once. Each owner has a row for each of the last three.
+- **The mutations** ([script](part-c-mutations.sh), [mutations](part-c-mutations.py), [transcript](checks/part-c-mutations.txt)) run the stack file and the release file, one engine at a time. Unmutated, 26 rows pass and 1 is skipped (the `Stack` polyfill row) in each engine. Each of these fails in Chromium, Firefox and WebKit, with the same rows in each:
+
+| Mutation | What breaks | Rows that fail |
+| --- | --- | --- |
+| `outcome-after-abort` | the write follows the abort | the new `DRI-9` row |
+| `polyfill-fifo` | the polyfill's order | the unit row for order, and the six owners-over-polyfill order, throw and late rows |
+| `polyfill-dispose-nothing` | the polyfill runs nothing | both unit rows and the six owner rows |
+| `session-defer-runs-now` / `gesture-defer-runs-now` | the owner runs the wrapper instead of deferring it | the session's three owner rows and six `DRI-9` rows / the controller's three owner rows |
+| `session-unwrapped` / `gesture-unwrapped` | the raw disposer is deferred | the owner's throw row |
+| `release-no-dispose` / `teardown-no-dispose` | no `dispose()` in the walk | as for the defer mutations |
+| `session-late-defers` / `gesture-late-defers` | a late `use` is deferred | the owner's late row, and the `DRI-9` late rows |
+
+- **`reviewer-4`.** In the `consumer` project, `callbacks.browser.test.ts` passes against the build in the three engines, with 18 tests each. It reads nothing that the package doesn't publish, so it is off the source-only list, and its stale comment is gone.
+- **Status sentences.** `DRD-79`, `DRD-80` and `DRO-23` say _"**Implemented** by #653."_ without the stale _"Unimplemented"_.
+- **Size.** Removing the factory shrinks every row but `complete`, which grows by 1 B. On the owner's advance approval for Part C, every ceiling, and `draggable alone`'s control, is set to its reading ([reading](checks/part-c-remediation-size-lint.txt)):
+
+| Row | Ceiling at `6781d1412` | Reading, Brotli | Change |
+| --- | --- | --- | --- |
+| draggable alone (and its control) | 2156 | 2142 | −14 |
+| draggable + lift | 4016 | 3997 | −19 |
+| example: resize handle | 3224 | 3213 | −11 |
+| example: drop zone | 4656 | 4636 | −20 |
+| example: canvas group | 3220 | 3211 | −9 |
+| freeDrag | 5080 | 5068 | −12 |
+| freeDrag + bounds + landing | 5553 | 5543 | −10 |
+| sortable + y | 6774 | 6758 | −16 |
+| sortable + xy | 6718 | 6707 | −11 |
+| complete | 7643 | 7644 | +1 |
+
+**Checks.** drag's suite passes in Chromium after the ceilings moved: 74 files, 1375 tests and 1 skipped, with no type errors. The stack file and the release file pass in Firefox and WebKit. drag's `just typecheck` exits 0.
+
 ## Open
 
 - _Resolved on 2026-12-09:_ the Spring's order, by `repo:RD-106`'s note of 2026-12-09, implemented in [Part A items 1 and 2](#part-a-items-1-and-2-the-springs-order-2026-12-09) above.
