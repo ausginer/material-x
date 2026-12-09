@@ -148,6 +148,33 @@ Each reading is at or below `main`'s ceiling, so each ceiling moves to its readi
 
 **Checks:** the Spring file passes in Chromium, Firefox and WebKit, 49 rows each. The root `just lint` exits 0, 20 of 20 tasks. Typecheck passes at the root, and the root `just fmt-check` is clean.
 
+## The drag feature proof's remediation (2026-12-09)
+
+**Implemented 2026-12-09 by the implementer,** on the [drag feature proof](../reviews/owner-review-2026-12-08/feature-proof-drag-claude.md)'s `reviewer-1`, `reviewer-2`, `reviewer-3` and `reviewer-5`, with decisions at `9534ccc5b` (`drag:DRD-77` with its notes, `drag:DRD-78`, `DRI-9`, `DRI-10`, `repo:RD-150`). The work is `8a6049baf`. It adds rows and changes one JSDoc paragraph. The code doesn't change.
+
+| Finding | Rows now |
+| --- | --- |
+| `reviewer-1`: the teardown walk's order, its totality and `DRI-10`'s landing first | _"should run controller cleanup last in first out at teardown, once per call, and a late one at once"_ now registers `a`, the adder, `c` and `a`, so the walk's two orders read differently. New: _"should continue the teardown walk past a throwing disposer, and call each with no receiver"_ and _"should cancel the landing before it retires the sink at destruction"_ (the probe's P6 and P5) |
+| `reviewer-2`: no receiver at teardown, and for a late `use` at either scope | The throwing-disposer row above reads the teardown receiver. New: _"should call a late controller disposer with no receiver"_ and _"should call a late disposer with no receiver"_ (the probe's P3 and P4) |
+| `reviewer-3`: `#endPending`'s binding | _"should admit a primary press while a press whose release was missed is pending"_ also reads that no fault was reported (the probe's P1) |
+| `reviewer-5`: `SortableBehavior`'s class JSDoc | _"Each step it requests is the same function on every request, so the kernel coalesces a step requested again before it runs."_ The phrase about the axis's method passed with the axis is gone |
+
+**Witnesses.** [`drag-rows-witnesses.sh`](drag-rows-witnesses.sh) applies each of the review's seven surviving mutations from [`drag-mutations.py`](drag-mutations.py), a copy of the review's `probes/mutations.py`, to a clean `src`. It then runs `callbacks.browser.test.ts` and `input.browser.test.ts`. Unmutated, 36 rows pass in each engine. Each mutation fails the same rows in Chromium, Firefox and WebKit ([Chromium](checks/drag-rows-chromium.txt), [Firefox](checks/drag-rows-firefox.txt), [WebKit](checks/drag-rows-webkit.txt)):
+
+| Mutation | Rows that fail |
+| --- | --- |
+| `walk-teardown-fifo` | the controller cleanup row, and the landing-first row |
+| `teardown-throw-stops` | the throwing-disposer row |
+| `cancelLanding-first` | the landing-first row |
+| `teardown-receiver` | the throwing-disposer row |
+| `late-use-receiver-controller` | the late controller disposer row |
+| `late-use-receiver-operation` | the late operation disposer row |
+| `unbound-endPending` | the pending-press row, with the `DragFault` the review names |
+
+**Checks:** drag's suite passes in Chromium, 72 files and 1330 tests, and its `just typecheck` exits 0 ([`checks/drag-rows-suite.txt`](checks/drag-rows-suite.txt)). The root `just lint` exits 0, 20 of 20 tasks, and `oxfmt --check` is clean ([`checks/drag-rows-lint.txt`](checks/drag-rows-lint.txt)). The root `just typecheck` passes, 20 of 20 tasks. Size is unchanged: every reading equals its ceiling ([`checks/drag-rows-size.txt`](checks/drag-rows-size.txt)).
+
+`reviewer-4` and `reviewer-6` are the architect's, and this unit doesn't touch them.
+
 ## Open
 
 - _Resolved on 2026-12-09:_ the Spring's order, by `repo:RD-106`'s note of 2026-12-09, implemented in [Part A items 1 and 2](#part-a-items-1-and-2-the-springs-order-2026-12-09) above.
