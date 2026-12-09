@@ -66,6 +66,14 @@ function openSearchView(fixture: HTMLElement): void {
   fixture.querySelector('mx-search-view')!.showModal();
 }
 
+/** A dialog's headline, its text and its actions. */
+const DIALOG_CONTENT =
+  '<h2 slot="headline">Discard draft?</h2>Your changes will be lost.<mx-button slot="actions" color="text">Cancel</mx-button><mx-button slot="actions" color="text">Discard</mx-button>';
+
+function openDialog(fixture: HTMLElement): void {
+  fixture.querySelector('mx-dialog')!.showModal();
+}
+
 /** A named menu of two items and a disabled one, with a separator. */
 const MENU =
   '<mx-menu aria-label="Edit"><mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item><mx-divider role="separator"></mx-divider><mx-menu-item disabled>Paste</mx-menu-item></mx-menu>';
@@ -502,6 +510,33 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       change(fixture) {
         fixture.querySelector('mx-menu')!.showPopover();
       },
+    },
+  ],
+  'mx-dialog': [
+    {
+      state: 'open, basic, with a headline, text and actions',
+      html: `<mx-dialog>${DIALOG_CONTENT}</mx-dialog>`,
+      change: openDialog,
+    },
+    {
+      state: 'open, basic, as an alert dialog with an icon',
+      html: `<mx-dialog alert>${ICON_SLOT}${DIALOG_CONTENT}</mx-dialog>`,
+      change: openDialog,
+      // axe reads the text of the headline slot that names the dialog, and
+      // not the headline slotted into it, which Chromium's tree reads (D16).
+      // The rule checks only an explicit role.
+      violations: [
+        {
+          rule: 'aria-dialog-name',
+          target: 'mx-dialog > dialog',
+          owner: 'repo:RD-151',
+        },
+      ],
+    },
+    {
+      state: 'open, full-screen, with a close button',
+      html: `<mx-dialog layout="full-screen"><mx-icon-button slot="close" aria-label="Close">${ICON}</mx-icon-button>${DIALOG_CONTENT}</mx-dialog>`,
+      change: openDialog,
     },
   ],
   'mx-search-bar': [

@@ -23,6 +23,7 @@
 import '../src/button/button.ts';
 import '../src/button/split-button.ts';
 import '../src/checkbox/checkbox.ts';
+import '../src/dialog/dialog.ts';
 import '../src/fab/fab.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-item.ts';
@@ -426,6 +427,18 @@ const CASES: readonly Case[] = [
     mount: () => mount('<mx-slider indicator value="50"></mx-slider>'),
     expects: 'opacity',
   },
+  ...['', ' layout="full-screen"'].map((layout): Case => ({
+    // The dialog and its backdrop fade, and keep their time (`repo:RD-151`).
+    name: `mx-dialog${layout ? ', full-screen' : ''}, opening`,
+    mount: () =>
+      mount(
+        `<mx-dialog${layout}><h2 slot="headline">Title</h2>Text</mx-dialog>`,
+      ),
+    act: (element) => {
+      (element as HTMLElementTagNameMap['mx-dialog']).showModal();
+    },
+    expects: 'opacity',
+  })),
   {
     // The bar changes its colour only.
     name: 'mx-top-app-bar',

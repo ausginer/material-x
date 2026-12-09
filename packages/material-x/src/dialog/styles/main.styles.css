@@ -263,3 +263,37 @@
     border-block-end: 1px solid CanvasText;
   }
 }
+
+/* The private custom properties that the full-screen layout declares, and the
+ * shadow colour that the elevation's layers read, which the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_container-shape-bottom-left: initial;
+    --_container-shape-bottom-right: initial;
+    --_container-shape-top-left: initial;
+    --_container-shape-top-right: initial;
+    --_content-padding-inline: initial;
+    --_header-actions-trailing-space: initial;
+    --_header-close-leading-space: initial;
+    --_header-close-target-size: initial;
+    --_header-container-color: initial;
+    --_header-container-elevation: initial;
+    --_header-container-height: initial;
+    --_header-headline-actions-space: initial;
+    --_header-headline-color: initial;
+    --_header-headline-font: initial;
+    --_header-headline-leading-space: initial;
+    --_header-headline-leading-space-with-close: initial;
+    --_header-headline-line-height: initial;
+    --_header-headline-size: initial;
+    --_header-headline-tracking: initial;
+    --_header-headline-weight: initial;
+    --_header-icon-color: initial;
+    --_header-icon-size: initial;
+    --_header-on-scroll-container-color: initial;
+    --_header-on-scroll-container-elevation: initial;
+    --_shadow-color: initial;
+  }
+}
