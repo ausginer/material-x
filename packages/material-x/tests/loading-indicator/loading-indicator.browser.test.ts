@@ -20,7 +20,9 @@ const TICK = ROTATION / 7;
 const SHAPES = 7;
 
 afterEach(async () => {
-  await commands.emulateReducedMotion(false);
+  if (server.provider === 'playwright') {
+    await commands.emulateReducedMotion(false);
+  }
 });
 
 function createIndicator(): LoadingIndicator {
@@ -229,7 +231,7 @@ describe('mx-loading-indicator', () => {
     });
   });
 
-  describe('reduced motion', () => {
+  describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
     it.each(TICKS)(
       'should rest as the first shape at scale 1 at %i ticks',
       async (k) => {

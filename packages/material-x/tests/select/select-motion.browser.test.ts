@@ -6,7 +6,7 @@
  * of the preference waits until the page has delivered it.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { server, userEvent } from 'vitest/browser';
 import '../../src/select/select.ts';
 import type Select from '../../src/select/select.ts';
 import { nextFrame, setReducedMotion } from '../browser.ts';
@@ -87,73 +87,76 @@ async function withoutPreference(): ReturnType<typeof durations> {
 
 // The menu keeps its fade, `expressive.fast-effects`, and its presence, and
 // its growth takes no time (`repo:RD-148` property 7).
-describe('mx-select reduced motion', () => {
-  // #401's sequences: an earlier select is drawn without reduced motion and
-  // removed, so no select is connected when the setting changes. They come
-  // first: in WebKit without #401's repair, a select drawn with reduced motion
-  // earlier in the document keeps them from reading the fault.
-  it('should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)', async () => {
-    await setReducedMotion(false);
-    createSelect();
-    await nextFrame();
-    await nextFrame();
-    document.body.replaceChildren();
-    await reduceMotion();
-    const reduced = await durations();
-    const without = await withoutPreference();
+describe.skipIf(server.provider !== 'playwright')(
+  'mx-select reduced motion',
+  () => {
+    // #401's sequences: an earlier select is drawn without reduced motion and
+    // removed, so no select is connected when the setting changes. They come
+    // first: in WebKit without #401's repair, a select drawn with reduced motion
+    // earlier in the document keeps them from reading the fault.
+    it('should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)', async () => {
+      await setReducedMotion(false);
+      createSelect();
+      await nextFrame();
+      await nextFrame();
+      document.body.replaceChildren();
+      await reduceMotion();
+      const reduced = await durations();
+      const without = await withoutPreference();
 
-    expect(without.arrow).not.toBe('0s');
-    expect(reduced).toStrictEqual({
-      open: [without.open[0], '0s'],
-      arrow: '0s',
-      close: [without.close[0], '0s', without.close[2], without.close[3]],
+      expect(without.arrow).not.toBe('0s');
+      expect(reduced).toStrictEqual({
+        open: [without.open[0], '0s'],
+        arrow: '0s',
+        close: [without.close[0], '0s', without.close[2], without.close[3]],
+      });
     });
-  });
 
-  it('should open with its fade and no growth in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)', async () => {
-    await setReducedMotion(false);
-    const earlier = createSelect();
-    const earlierMenu = menuOf(earlier);
-    await nextFrame();
-    earlier.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    await settled(earlierMenu);
-    const closed = new Promise((resolve) => {
-      earlierMenu.addEventListener('toggle', resolve, { once: true });
+    it('should open with its fade and no growth in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)', async () => {
+      await setReducedMotion(false);
+      const earlier = createSelect();
+      const earlierMenu = menuOf(earlier);
+      await nextFrame();
+      earlier.focus();
+      await userEvent.keyboard('{ArrowDown}');
+      await settled(earlierMenu);
+      const closed = new Promise((resolve) => {
+        earlierMenu.addEventListener('toggle', resolve, { once: true });
+      });
+      await userEvent.keyboard('{Escape}');
+      await closed;
+      await settled(earlierMenu);
+      earlier.remove();
+      await reduceMotion();
+      const reduced = await durations();
+      const without = await withoutPreference();
+
+      expect(without.arrow).not.toBe('0s');
+      expect(reduced).toStrictEqual({
+        open: [without.open[0], '0s'],
+        arrow: '0s',
+        close: [without.close[0], '0s', without.close[2], without.close[3]],
+      });
     });
-    await userEvent.keyboard('{Escape}');
-    await closed;
-    await settled(earlierMenu);
-    earlier.remove();
-    await reduceMotion();
-    const reduced = await durations();
-    const without = await withoutPreference();
 
-    expect(without.arrow).not.toBe('0s');
-    expect(reduced).toStrictEqual({
-      open: [without.open[0], '0s'],
-      arrow: '0s',
-      close: [without.close[0], '0s', without.close[2], without.close[3]],
+    it('should open with its fade and no growth', async () => {
+      await reduceMotion();
+      const reduced = await durations();
+      const { open } = await withoutPreference();
+      const [fade, grow] = open;
+
+      expect(grow).not.toBe('0s');
+      expect(reduced.open).toEqual([fade, '0s']);
     });
-  });
 
-  it('should open with its fade and no growth', async () => {
-    await reduceMotion();
-    const reduced = await durations();
-    const { open } = await withoutPreference();
-    const [fade, grow] = open;
+    it('should close with its fade and its presence, and no growth', async () => {
+      await reduceMotion();
+      const reduced = await durations();
+      const { close } = await withoutPreference();
+      const [fade, scale, display, overlay] = close;
 
-    expect(grow).not.toBe('0s');
-    expect(reduced.open).toEqual([fade, '0s']);
-  });
-
-  it('should close with its fade and its presence, and no growth', async () => {
-    await reduceMotion();
-    const reduced = await durations();
-    const { close } = await withoutPreference();
-    const [fade, scale, display, overlay] = close;
-
-    expect(scale).not.toBe('0s');
-    expect(reduced.close).toEqual([fade, '0s', display, overlay]);
-  });
-});
+      expect(scale).not.toBe('0s');
+      expect(reduced.close).toEqual([fade, '0s', display, overlay]);
+    });
+  },
+);

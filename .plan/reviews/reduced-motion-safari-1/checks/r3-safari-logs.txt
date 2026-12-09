@@ -1,0 +1,183 @@
+# Safari run 48269620143 (workflow_dispatch, ref material-x/reduced-motion-safari-1 at bcd4812d5) against scheduled run 47867734885 (main at 614c22266).
+# Both on macos-26-arm64 image 20261130.0538.1. Logs: the coordinator's colourless copies, escape codes stripped again; parsed by parse-safari.py, parse3.py and parse4.py (probes/r3-safari-parse.py.txt).
+# A row's errors are the error lines under its FAIL header, or under the group of FAIL headers that share them.
+
+== files with failures: main-1207 | 656
+browser/material-x/safari    tests/button/link-icon-button.browser.test.ts                          main=(33, 1, 3) 656=(33, 1, 3)
+browser/material-x/safari    tests/list/sortable-list.browser.test.ts                               main=(228, 5, 17) 656=(234, 5, 17)
+browser/material-x/safari    tests/loading-indicator/loading-indicator.browser.test.ts              main=(47, 47, 0) 656=(47, 0, 18)
+browser/material-x/safari    tests/menu/menu.browser.test.ts                                        main=(44, 4, 0) 656=(44, 4, 0)
+browser/material-x/safari    tests/navigation/navigation-item-reduced-motion.browser.test.ts        main=(1, 1, 0) 656=None
+browser/material-x/safari    tests/navigation/navigation-item.browser.test.ts                       main=(20, 1, 0) 656=(21, 1, 0)
+browser/material-x/safari    tests/navigation/navigation-rail-reduced-motion.browser.test.ts        main=(1, 1, 0) 656=None
+browser/material-x/safari    tests/navigation/navigation-rail.browser.test.ts                       main=(25, 2, 1) 656=(33, 2, 2)
+browser/material-x/safari    tests/parent-child.browser.test.ts                                     main=(23, 1, 0) 656=(27, 1, 0)
+browser/material-x/safari    tests/progress-indicator/circular-progress-indicator.browser.test.ts   main=(51, 51, 0) 656=(51, 27, 10)
+browser/material-x/safari    tests/progress-indicator/linear-progress-indicator.browser.test.ts     main=(45, 45, 0) 656=(45, 22, 8)
+browser/material-x/safari    tests/search/search-view.browser.test.ts                               main=(64, 3, 3) 656=(64, 3, 3)
+browser/material-x/safari    tests/select/select-motion.browser.test.ts                             main=(2, 2, 0) 656=None
+browser/material-x/safari    tests/select/select.browser.test.ts                                    main=(112, 8, 1) 656=(112, 8, 1)
+browser/material-x/safari    tests/slider/slider.browser.test.ts                                    main=(293, 11, 63) 656=(293, 11, 63)
+browser/material-x/safari    tests/switch/switch.browser.test.ts                                    main=(58, 3, 0) 656=(58, 3, 0)
+spec/material-x/safari       tests/badge/badge.spec.browser.test.ts                                 main=(23, 23, 0) 656=(23, 0, 2)
+spec/material-x/safari       tests/button-group/button-group-focus.spec.browser.test.ts             main=(50, 24, 0) 656=(50, 24, 0)
+spec/material-x/safari       tests/card/interactive-card.spec.browser.test.ts                       main=(114, 114, 0) 656=(114, 8, 2)
+spec/material-x/safari       tests/divider/divider.spec.browser.test.ts                             main=(58, 58, 0) 656=(58, 2, 1)
+spec/material-x/safari       tests/forced-colors/forced-colors.spec.browser.test.ts                 main=(213, 213, 0) 656=None
+spec/material-x/safari       tests/list/list-item.spec.browser.test.ts                              main=(134, 30, 0) 656=(137, 30, 0)
+spec/material-x/safari       tests/loading-indicator/loading-indicator.spec.browser.test.ts         main=(28, 28, 0) 656=(28, 14, 2)
+spec/material-x/safari       tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts main=(32, 32, 0) 656=(32, 14, 2)
+spec/material-x/safari       tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts main=(28, 28, 0) 656=(28, 5, 2)
+spec/material-x/safari       tests/search/search-bar.spec.browser.test.ts                           main=(39, 1, 0) 656=(39, 1, 0)
+spec/material-x/safari       tests/search/search-view.spec.browser.test.ts                          main=(118, 6, 0) 656=(118, 5, 1)
+spec/material-x/safari       tests/switch/switch.spec.browser.test.ts                               main=(72, 1, 0) 656=(72, 0, 1)
+
+== main-1207: 736 failing rows; rows per error:
+   497 Error: emulateForcedColors needs Playwright
+   147 Error: emulateReducedMotion needs Playwright
+   100 InvalidStateError: The object is in an invalid state.
+     8 AssertionError: expected 166 to be 183 // Object.is equality
+     7 AssertionError: expected false to be true // Object.is equality
+     6 AssertionError: expected { focused: false, outline: 'none' } to deeply equal { f
+     3 AssertionError: expected [ false, …(1) ] to deeply equal [ false, <button …(1)><
+     2 AssertionError: expected [] to deeply equal [ …(1) ]
+== 656: 185 failing rows; rows per error:
+   133 InvalidStateError: The object is in an invalid state.
+     8 AssertionError: expected 166 to be 183 // Object.is equality
+     7 AssertionError: expected false to be true // Object.is equality
+     6 AssertionError: expected { focused: false, outline: 'none' } to deeply equal { f
+     3 AssertionError: expected [ false, …(1) ] to deeply equal [ false, <button …(1)><
+     2 AssertionError: expected [] to deeply equal [ …(1) ]
+     2 AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-slider
+     2 AssertionError: expected { x: +0, y: +0, width: 395, …(5) } to match object { x:
+== rows failing on 656 with an error main's row lacks: 34 (0 rows absent from main's failures)
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > amplitude's change > should flatten the wave on emphasized accelera :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > amplitude's change > should grow the wave on standard when the prog :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > amplitude's change > should start a change back from the current wa :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > indeterminate timing > should draw retreat's arc at 0 ms :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > indeterminate timing > should draw retreat's arc at 1500 ms :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > indeterminate timing > should draw retreat's arc at 250 ms :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > indeterminate timing > should draw retreat's arc at 3000 ms :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > indeterminate timing > should draw retreat's arc at 4500 ms :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > indeterminate timing > should draw retreat's arc at 500 ms :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > indeterminate track > should draw no track in --md-progress-indicat :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > indeterminate track > should draw no track while flat :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > indeterminate track > should draw the wavy track a gap from each of :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > rest and the first drawing > should draw the whole wave of an indic :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > right to left > should draw the arc from 12 to 3 o’clock at 0.25 :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > surface > should draw the clamped progress for a max of 2 :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > the first drawing of an upgraded indicator > should keep the whole  :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > the first drawing of an upgraded indicator > should keep the whole  :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > the first drawing of an upgraded indicator > should keep the whole  :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > the first drawing of an upgraded indicator > should keep the whole  :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > value's change > should move a flat arc's head on Compose's spring :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > value's change > should move a wavy arc's head on Compose's spring :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > wave > should draw a circle at 0.05 :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > wave > should draw a circle at 0.97 :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > wave > should draw the crests on the 22dp circle and the troughs 3. :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > wave > should draw the same wave after 1000 ms :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > wave > should have turned the crests 10° counterclockwise after 250 :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts > mx-circular-progress-indicator > wave > should keep the arc where the progress puts it after 250 ms :: ['InvalidStateError: The object is in an invalid state.']
+  browser/material-x/safari tests/select/select.browser.test.ts > mx-select active option in view > should scroll the active option into the menu’s view after End (#3 :: ['AssertionError: expected 1383.6241455078125 to be less than or equal to 711.1040']
+  spec/material-x/safari tests/card/interactive-card.spec.browser.test.ts > mx-button-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge :: ['InvalidStateError: The object is in an invalid state.']
+  spec/material-x/safari tests/card/interactive-card.spec.browser.test.ts > mx-link-card outline (IC-2, IC-4) > should be drawn over a direct child at the edge :: ['InvalidStateError: The object is in an invalid state.']
+  spec/material-x/safari tests/divider/divider.spec.browser.test.ts > mx-divider visual contract > painted inside its own box > should paint a full-width line across the  :: ['InvalidStateError: The object is in an invalid state.']
+  spec/material-x/safari tests/divider/divider.spec.browser.test.ts > mx-divider visual contract > painted inside its own box > should paint a start line from 16px of the :: ['InvalidStateError: The object is in an invalid state.']
+  spec/material-x/safari tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts > mx-circular-progress-indicator visual contract > motion > should draw the arc over retreat's share o :: ['InvalidStateError: The object is in an invalid state.']
+  spec/material-x/safari tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts > mx-circular-progress-indicator visual contract > motion > should draw the arc over retreat's share o :: ['InvalidStateError: The object is in an invalid state.']
+
+InvalidStateError rows: main 100, 656 133, both 100, only 656 33, only main 0
+== only 656 by file:
+   27 browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts
+    2 spec/material-x/safari tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts
+    2 spec/material-x/safari tests/divider/divider.spec.browser.test.ts
+    2 spec/material-x/safari tests/card/interactive-card.spec.browser.test.ts
+== only main by file:
+== only-main rows: status on 656
+
+## The circular indicator's rows on 48269620143
+   ❯ mx-circular-progress-indicator (51)
+     ❯ surface (10)
+       ✓ should match :state(indeterminate) while it has no value
+       ✓ should match :state(wavy) while the attribute is present
+       ✓ should match :state(flat-wave) at 0.1 of 1: true
+       ✓ should match :state(flat-wave) at 0.5 of 1: false
+       ✓ should match :state(flat-wave) at 0.95 of 1: true
+       ✓ should match :state(flat-wave) at 1 of 2: false
+       ✓ should match :state(flat-wave) at 190 of 200: true
+       ✓ should be a flat square of 40px
+       ✓ should be a wavy square of 48px
+       × should draw the clamped progress for a max of 2
+     ❯ indeterminate timing (6)
+       × should draw retreat's arc at 0 ms
+       × should draw retreat's arc at 250 ms
+       × should draw retreat's arc at 500 ms
+       × should draw retreat's arc at 1500 ms
+       × should draw retreat's arc at 3000 ms
+       × should draw retreat's arc at 4500 ms
+     ❯ wave (6)
+       × should draw the crests on the 22dp circle and the troughs 3.2dp inside it at 0.5
+       × should draw a circle at 0.05
+       × should draw a circle at 0.97
+       × should draw the same wave after 1000 ms
+       × should have turned the crests 10° counterclockwise after 250 ms
+       × should keep the arc where the progress puts it after 250 ms
+     ❯ amplitude's change (3)
+       × should grow the wave on standard when the progress passes 0.1
+       × should flatten the wave on emphasized accelerate when the progress passes 0.95
+       × should start a change back from the current wave
+     ❯ rest and the first drawing (4)
+       ✓ should run no animation in a flat indicator after its change
+       ✓ should run no animation in a wavy indicator after its change to 0.05
+       ✓ should run no animation in a wavy indicator after its change to 0.97
+       × should draw the whole wave of an indicator created at 0.5 in its first frame
+     ❯ the first drawing of an upgraded indicator (4)
+       × should keep the whole wave of a wavy determinate at 0.5 indicator inserted as HTML
+       × should keep the whole wave of a wavy indeterminate indicator inserted as HTML
+       × should keep the whole wave of a wavy determinate at 0.5 indicator parsed before its module loads
+       × should keep the whole wave of a wavy indeterminate indicator parsed before its module loads
+     ↓ reduced motion (9)
+       ↓ should change the value at once
+       ↓ should change the wave at once
+       ↓ should not move the wave between 0 and 250 ms
+       ↓ should draw the arc at the rotation alone at 500 ms
+       ↓ should draw the arc at the rotation alone at 1500 ms
+       ↓ should draw the arc at the rotation alone at 4000 ms
+       ↓ should flatten the wave at once when an indicator first drawn indeterminate after reduced motion was turned on gets a value
+       ↓ should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+       ↓ should run no animation in a determinate indicator connected after reduced motion was turned on after an indicator was drawn and removed
+     ❯ right to left (1)
+       × should draw the arc from 12 to 3 o’clock at 0.25
+     ✓ focus (2)
+       ✓ should not be a tab stop
+       ✓ should not take focus from focus()
+     ❯ value's change (2)
+       × should move a flat arc's head on Compose's spring
+       × should move a wavy arc's head on Compose's spring
+     ❯ indeterminate track (4)
+       × should draw no track while flat
+       × should draw no track in --md-progress-indicator-track-color while flat
+       ↓ should draw no track in GrayText while flat under forced colors
+       × should draw the wavy track a gap from each of the arc's ends
+Safari's window grew from a frame to 1280 × 720 in a 1280 × 668 viewport to a frame to 1280 × 720 in a 1280 × 720 viewport
+
+## 48269620143: the per-file lines of the 15 files, reduced-motion's and switch-motion's
+↓ browser/material-x/safari tests/reduced-motion.browser.test.ts (65 tests | 65 skipped)
+❯ browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts (51 tests | 27 failed | 10 skipped)
+❯ browser/material-x/safari tests/progress-indicator/linear-progress-indicator.browser.test.ts (45 tests | 22 failed | 8 skipped)
+✓ browser/material-x/safari tests/loading-indicator/loading-indicator.browser.test.ts (47 tests | 18 skipped)
+↓ browser/material-x/safari tests/select/select-motion.browser.test.ts (4 tests | 4 skipped)
+✓ browser/material-x/safari tests/switch/switch-motion.browser.test.ts (5 tests | 3 skipped)
+↓ browser/material-x/safari tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test | 1 skipped)
+↓ browser/material-x/safari tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test | 1 skipped)
+↓ spec/material-x/safari tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests | 213 skipped)
+❯ spec/material-x/safari tests/card/interactive-card.spec.browser.test.ts (114 tests | 8 failed | 2 skipped)
+❯ spec/material-x/safari tests/divider/divider.spec.browser.test.ts (58 tests | 2 failed | 1 skipped)
+❯ spec/material-x/safari tests/search/search-view.spec.browser.test.ts (118 tests | 5 failed | 1 skipped)
+✓ spec/material-x/safari tests/switch/switch.spec.browser.test.ts (72 tests | 1 skipped)
+❯ spec/material-x/safari tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts (32 tests | 14 failed | 2 skipped)
+❯ spec/material-x/safari tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (28 tests | 5 failed | 2 skipped)
+❯ spec/material-x/safari tests/loading-indicator/loading-indicator.spec.browser.test.ts (28 tests | 14 failed | 2 skipped)
+✓ spec/material-x/safari tests/badge/badge.spec.browser.test.ts (23 tests | 2 skipped)
+
+## 'needs Playwright' lines: 0 in 48269620143, 993 in 47867734885

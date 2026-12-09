@@ -271,7 +271,9 @@ function fill(container: string, content: string): readonly string[] {
   ];
 }
 
-describe.skipIf(server.browser === 'webkit')('forced colors', () => {
+describe.skipIf(
+  server.browser === 'webkit' || server.provider !== 'playwright',
+)('forced colors', () => {
   afterEach(async () => {
     await commands.emulateForcedColors(false);
   });

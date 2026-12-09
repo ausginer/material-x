@@ -1,0 +1,26 @@
+# Safari run 47867734885 at 614c22266 (scheduled), its log read with gh run view --log on 2026-12-09.
+# Projects that exited non-zero:
+browser/material-x/safari (safari) exited with 1
+spec/material-x/safari (safari) exited with 1
+# Error lines naming a command that needs Playwright, by project section (each line is one error block of the default reporter):
+browser/material-x/safari:
+      1 Error: emulateForcedColors needs Playwright
+     28 Error: emulateReducedMotion needs Playwright
+spec/material-x/safari:
+     58 Error: emulateForcedColors needs Playwright
+# Files with a failed row whose error names such a command:
+tests/badge/badge.spec.browser.test.ts
+tests/card/interactive-card.spec.browser.test.ts
+tests/divider/divider.spec.browser.test.ts
+tests/forced-colors/forced-colors.spec.browser.test.ts
+tests/loading-indicator/loading-indicator.browser.test.ts
+tests/loading-indicator/loading-indicator.spec.browser.test.ts
+tests/navigation/navigation-item-reduced-motion.browser.test.ts
+tests/navigation/navigation-rail-reduced-motion.browser.test.ts
+tests/progress-indicator/circular-progress-indicator.browser.test.ts
+tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts
+tests/progress-indicator/linear-progress-indicator.browser.test.ts
+tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts
+tests/search/search-view.spec.browser.test.ts
+tests/select/select-motion.browser.test.ts
+tests/switch/switch.spec.browser.test.ts

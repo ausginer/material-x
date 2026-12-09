@@ -1,0 +1,20 @@
+# At 95a9945d8, slot h, in packages/material-x:
+# MX_TEST_ENGINES=<engine> aube exec just test <the 17 files of witnesses.sh>
+== chromium
+ Test Files  17 passed (17)
+      Tests  905 passed (905)
+== firefox
+ Test Files  17 passed (17)
+      Tests  905 passed (905)
+== webkit
+ Test Files  16 passed | 1 skipped (17)
+      Tests  677 passed | 228 skipped (905)
+
+# b454d95a8 then restores tests/reduced-motion.browser.test.ts as at origin/main bb27707ac; at b454d95a8:
+# MX_TEST_ENGINES=chromium aube exec just test tests/reduced-motion.browser.test.ts
+      Tests  65 passed (65)
+
+# At b454d95a8, WebKit, JSON reporter, the 16 changed files, against the same files as at origin/main bb27707ac:
+wk-head 613 passed 0 failed 227 skipped
+wk-main 613 passed 0 failed 227 skipped
+No row's status differs.
