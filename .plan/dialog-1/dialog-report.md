@@ -103,6 +103,18 @@ Brotli, by composition ([`checks/size.txt`](checks/size.txt)): `dialog/dialog` 3
 - **Size:** `dialog/dialog` reads 3844 B Brotli, 12 B more than at `e50b7ac58`.
 - The visual rows weren't run: V5 and V8 change, and their images come through the coordinator's proposal.
 
+## Remediation of #664's recheck
+
+**On the [recheck](../reviews/dialog-1/feature-proof-recheck-claude.md) at `ca55c4023`, from `5ea4857b3`.** In slot e, on 2026-12-09.
+
+- **`reviewer-6`, no row for the read at opening.** D8 has a row that scrolls the full-screen content to 200px, closes the dialog, replaces the content with one sentence and opens it again. The row reads a `scrollTop` of 0 and the header's resting colour and elevation. Firefox fires no `scroll` for content that shrinks while the dialog is closed, so there only `showModal()`'s read drops the state. The source doesn't change.
+
+**Verification.**
+
+- `dialog.spec.browser.test.ts`: 49 passed in Chromium and in Firefox. The file ran in Firefox because the row's property shows only there.
+- **Witness** ([output](checks/witnesses/reopen.txt), [script](checks/witnesses/reopen-mutate.py)): with the read at opening removed, the new row fails in Firefox, and it alone. Chromium fires a `scroll` at the reopening, so the row passes there, as the recheck's probe read. WebKit wasn't run: the recheck's probe reads that it fires the same `scroll`.
+- `just fmt`, `lint-fix`, `fmt`, `lint` on the changed test file: no error. `just typecheck`: clean.
+
 ## Open
 
 - **Engines:** the unit asks for a feature proof, which reads the dialog's name and role in Firefox's and WebKit's trees.

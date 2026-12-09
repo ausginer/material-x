@@ -663,6 +663,35 @@ describe('mx-dialog full-screen header on scroll (D8)', () => {
       ],
     ]);
   });
+
+  // Content that shrinks while the dialog is closed leaves it at its start.
+  // Firefox fires no `scroll` for that, so only the opening's read of the
+  // position drops the state there.
+  it('should drop the on-scroll colour and elevation on opening again over content that no longer scrolls', async () => {
+    const values = await resolve('full-screen-dialog', [
+      'header.container.color',
+      'header.container.elevation',
+    ]);
+    const paragraph = createParagraph(200);
+    const { host, dialog } = await openFullScreen({ content: paragraph });
+    const content = part(host, '.content');
+    await wheel(content, 200, 200);
+    host.close();
+    paragraph.replaceWith(createParagraph(1));
+    host.showModal();
+    await nextFrame();
+
+    expect([content.scrollTop, header(dialog)]).toEqual([
+      0,
+      [
+        resolveComputed(
+          'background-color',
+          String(values['header.container.color']),
+        ),
+        Number(values['header.container.elevation']) * 0.75,
+      ],
+    ]);
+  });
 });
 
 describe('mx-dialog full-screen content (D9)', () => {
