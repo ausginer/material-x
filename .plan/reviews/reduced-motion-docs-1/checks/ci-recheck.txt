@@ -1,0 +1,24 @@
+# verify run 48187199026 on 97c33fbbafd876e3656894c03b0fe2bd71a15bd2, event pull_request, merge ref cbb4fcfe0 (97c33fbba onto 1a39fad2c), concluded failure
+mode: full, because 97c33fbbafd876e3656894c03b0fe2bd71a15bd2's message carries no [noci]
+
+jobs: scope success, static success, docs success, measurements success, firefox success, webkit success, chromium failure (job 147905683142)
+
+## chromium (job 147905683142)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   rows/site  tests/snapshot.node.test.ts > PL-7: the serialization > should leave each page of the site, without what it adds, as Astro wrote it
+ FAIL   rows/site  tests/snapshot.node.test.ts > PL-7: the serialization > should serialize the site to the same bytes a second time
+ Test Files  1 failed | 319 passed (320)
+      Tests  3 failed | 10743 passed | 25 skipped (10771)
+ FAIL   rows/site  tests/snapshot.node.test.ts > PL-7: the serialization > should serialize the site to the same bytes with the network available
+
+## the first difference in 404.html (row 1), around byte 314 of the line that differs
+expected (Astro): ...<mx-icon slot="icon">star</mx-icon>GitHub</mx-link-button></mx-top-app-bar>...
+received (serialized): ...<mx-icon slot="icon">star</mx-icon>GitHub 5</mx-link-button></mx-top-app-bar>...
+
+# git diff --stat 1a39fad2c cbb4fcfe0
+ .agents/docs/accessibility.md                      | 12 ++++
+ .plan/reviews/reduced-motion-docs-1/checks/ci.txt  | 24 +++++++
+ .../reduced-motion-docs-1/checks/reading.txt       | 39 +++++++++++
+ .../reviews/reduced-motion-docs-1/review-claude.md | 77 ++++++++++++++++++++++
+ 4 files changed, 152 insertions(+)

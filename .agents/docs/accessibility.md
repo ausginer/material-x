@@ -2,6 +2,18 @@
 
 Note: `[Docs]` tag is for those requirements that cannot be fixed and considered an appropriate limitation we have to mention in documentation when documentation is ready.
 
+## Reduced motion (every element)
+
+### Fulfilled requirements
+
+- **Under `prefers-reduced-motion: reduce`, an element's motion takes no time, and its colour, opacity and presence keep theirs** ([`repo:RD-148`](../../.plan/decisions/RD-148.md)). The build writes a multiplier into each duration and delay that animates a change of position, size or shape, and the host sheet's one rule sets it to 0 under the preference. That holds whatever `--md-*-duration` the page sets. A menu, and so the select's popup, keeps its fade, and its growth takes no time. The ripple reads the preference at each press: its spread takes no time, and its fade keeps its 150 ms.
+- An infinite animation is its component's decision: the loading and progress indicators keep the motion that shows activity, as their sections say ([`repo:RD-84`](../../.plan/decisions/RD-84.md) property 4).
+- `tests/reduced-motion.browser.test.ts` reads every element's computed durations and the animations that a press, a check, a hover, a focus and a sortable item's lift and key move start, with the preference and without it, in Chromium, Firefox and WebKit.
+
+### Missing requirements
+
+- Reduced motion isn't verified in Safari, whose driver can't emulate the preference (`repo:RD-12` property 4).
+
 ## Button
 
 ### Fulfilled requirements

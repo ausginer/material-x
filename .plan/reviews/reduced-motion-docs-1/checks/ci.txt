@@ -1,0 +1,24 @@
+# #647's head 023ea65aa: verify run 48155805704, success (records-only: scope and records)
+scope success
+records success
+system-deps skipped
+static skipped
+chromium skipped
+webkit skipped
+firefox skipped
+measurements skipped
+docs skipped
+deploy skipped
+verify success
+
+# The scheduled Safari run 47867734885 on 614c22266 (main), reported on #210: the files whose rows set the preference without an engine condition
+select-motion: 2 failed rows; 4 "emulateReducedMotion needs Playwright" errors located in the file
+navigation-item-reduced-motion: 2 failed rows; 4 "emulateReducedMotion needs Playwright" errors located in the file
+navigation-rail-reduced-motion: 2 failed rows; 4 "emulateReducedMotion needs Playwright" errors located in the file
+loading-indicator: 65 failed rows; 71 "emulateReducedMotion needs Playwright" errors located in the file
+linear-progress-indicator: 75 failed rows; 60 "emulateReducedMotion needs Playwright" errors located in the file
+circular-progress-indicator: 88 failed rows; 71 "emulateReducedMotion needs Playwright" errors located in the file
+
+Sample:
+Error: emulateReducedMotion needs Playwright
+ ❯ tests/loading-indicator/loading-indicator.browser.test.ts:24:18
