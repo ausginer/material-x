@@ -148,7 +148,9 @@ function skipOnStaleMediaResult(element: Element, context: TestContext): void {
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
   document.body.replaceChildren();
-  await setReducedMotion(false);
+  if (server.provider === 'playwright') {
+    await setReducedMotion(false);
+  }
 });
 
 /** `value`, a CSS time, in milliseconds. */

@@ -48,7 +48,9 @@ const TOLERANCE = Math.SQRT1_2;
 const OVERRIDE = 'rgb(1, 2, 3)';
 
 afterEach(async () => {
-  await commands.emulateForcedColors(false);
+  if (server.provider === 'playwright') {
+    await commands.emulateForcedColors(false);
+  }
 });
 
 async function resolveTokens(...tokens: readonly string[]) {
@@ -234,7 +236,9 @@ describe('mx-loading-indicator visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(server.browser === 'webkit')('forced colors', () => {
+  describe.skipIf(
+    server.browser === 'webkit' || server.provider !== 'playwright',
+  )('forced colors', () => {
     // The indicator connects first: WebKit keeps a shared stylesheet's media
     // result when no connected shadow root uses it at the change, and the
     // other rows connect first for the same reason.
