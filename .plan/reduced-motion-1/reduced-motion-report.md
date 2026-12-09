@@ -144,3 +144,32 @@ The file passes 4 of 4 in Chromium, Firefox and WebKit. In WebKit with `useCore.
 - **`aube install` ran after the merge,** because `package-lock.json` changed.
 
 **Size.** The merge changes measured sheets. [`checks/size-merge-b37b76aa1.txt`](checks/size-merge-b37b76aa1.txt) compares material-x's rows on the merge with the merge's own tree, with material-x's and the plugin's sources as at `b37b76aa1`. Against `main`, the rows move from −28 B to +74 B (`text-field/text-field`), and `complete` by +24 B. `aube exec just size` exits 0.
+
+## `reviewer-6`: the sweep's WebKit failures come from WebKit, not from the rows' wait
+
+The [recheck](../reviews/reduced-motion-1/recheck-rd149-claude.md)'s `reviewer-6`, read at `93104ece0` in WebKit. The sweep was instrumented ([`probes/reviewer-6-instrumentation.diff.txt`](probes/reviewer-6-instrumentation.diff.txt)) and run 130 times, transcripts in [`checks/reviewer-6-webkit.txt`](checks/reviewer-6-webkit.txt). **Nothing in the source or the rows changes.**
+
+**Every failure has one signature.** At each failing reading under `reduce`:
+
+- `matchMedia('(prefers-reduced-motion: reduce)').matches` is `true`;
+- a light-DOM element under a document sheet's `@media (prefers-reduced-motion: reduce)` rule reads that rule's value;
+- a fresh custom element whose own shadow root adopts a sheet with such a rule reads it too;
+- **and the material-x root that the row reads doesn't:** its host's `--_motion` is empty, which is the host sheet's layered `initial`, so the unlayered media rule isn't applied in that root.
+
+The stale root is the FAB's in the extended FAB's open and closed rows, the text field's in its focus row, and the nested `mx-icon`'s in the radio's checked row. In that last row the radio's own host reads `0`, and its icon's `clip-path` keeps 212 ms. The FAB hover and `--md-fab-unfold-duration` rows failed in the same runs, uninstrumented.
+
+**The state isn't a late read** (set 2, 11 failures in 30 runs of the computed rows):
+
+- The FAB still reads empty a frame after the reading and 300 ms after it.
+- At that moment, a fresh `mx-button` connected beside it reads `0`, and a fresh clone of the FAB reads empty. The stale result outlives the root and comes back for a new root with the FAB's set of sheets.
+- An `insertRule(':host{}')` and `deleteRule(0)` on the host sheet, which is what #401's listener in `useCore` does at each change of the preference, makes the FAB read `0` at once.
+
+**So the rows' wait isn't the cause.** `setReducedMotion` resolves after the query's `change` event, and the document, a fresh shadow root and a fresh `mx-button` all follow the preference by then. A longer wait leaves the FAB stale. In WebKit, a shadow root whose sheets were last styled before the change can keep the host sheet's media result from before it, despite #401's repair, until the host sheet changes again. A page can reach this state: an element connected after the user changes the setting runs its motion. That fits `repo:RD-8`'s case of an engine fault, which is the architect's.
+
+**What the reading doesn't show:**
+
+- Why some changes escape #401's repair. The probe that repeats the sweep's sequence for one extended FAB alone ([`probes/reviewer-6-sequence-probe.browser.test.ts.txt`](probes/reviewer-6-sequence-probe.browser.test.ts.txt)) gave no stale reading in 300 iterations. The state needs the sweep's other elements and rows before it.
+- Whether it shows in Safari, or with the system's setting rather than Playwright's emulation.
+- The rate in CI, where `verify` passed the file.
+
+With the host sheet as at `e772be5bc`, the recheck saw the same rows fail, so the fault is older than `RD-149`.

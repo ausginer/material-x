@@ -1,0 +1,104 @@
+/**
+ * Probe for #646's reviewer-6: repeats the sweep's sequence for one element in
+ * WebKit and, at each reading under `reduce`, records what else matches the
+ * preference at that moment.
+ */
+import '../src/fab/fab.ts';
+import { expect, it } from 'vitest';
+import { nextFrame, setReducedMotion } from './browser.ts';
+
+const REDUCE = '@media (prefers-reduced-motion: reduce)';
+
+const documentSheet = new CSSStyleSheet();
+documentSheet.replaceSync(`${REDUCE} { .probe-light { --d: 0; } }`);
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, documentSheet];
+
+const shadowSheet = new CSSStyleSheet();
+shadowSheet.replaceSync(`${REDUCE} { :host { --m: 0; } }`);
+
+customElements.define(
+  'x-rm-probe',
+  class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' }).adoptedStyleSheets = [shadowSheet];
+    }
+  },
+);
+
+type Reading = Readonly<{
+  matches: boolean;
+  fab: string;
+  probe: string;
+  light: string;
+  duration: string;
+}>;
+
+function read(root: HTMLElement): Reading {
+  const fab = root.querySelector('mx-fab')!;
+  const button = fab.shadowRoot!.querySelector('button')!;
+
+  return {
+    matches: matchMedia('(prefers-reduced-motion: reduce)').matches,
+    fab: getComputedStyle(fab).getPropertyValue('--_motion').trim(),
+    probe: getComputedStyle(root.querySelector('x-rm-probe')!)
+      .getPropertyValue('--m')
+      .trim(),
+    light: getComputedStyle(root.querySelector('.probe-light')!)
+      .getPropertyValue('--d')
+      .trim(),
+    duration: getComputedStyle(button).transitionDuration,
+  };
+}
+
+function mount(): HTMLElement {
+  const root = document.createElement('div');
+  root.innerHTML =
+    '<mx-fab extended="closed">Label</mx-fab><x-rm-probe></x-rm-probe><div class="probe-light"></div>';
+  document.body.append(root);
+
+  return root;
+}
+
+it('should read the preference in every element connected after it changes', async () => {
+  const stale: string[] = [];
+  const iterations = Number(import.meta.env['VITE_RM_ITERATIONS'] ?? 300);
+
+  for (let index = 0; index < iterations; index += 1) {
+    // The sweep's order: the reduced reading first, then the plain one.
+    // oxlint-disable-next-line no-await-in-loop -- one step at a time
+    await setReducedMotion(true);
+    const root = mount();
+    // oxlint-disable-next-line no-await-in-loop -- one step at a time
+    await nextFrame();
+    const first = read(root);
+
+    if (first.fab !== '0') {
+      // oxlint-disable-next-line no-await-in-loop -- one step at a time
+      await nextFrame();
+      const later = read(root);
+      const fresh = mount();
+      const freshReading = read(fresh);
+      stale.push(
+        JSON.stringify({ index, first, afterFrame: later, fresh: freshReading }),
+      );
+      fresh.remove();
+    }
+
+    root.remove();
+    // oxlint-disable-next-line no-await-in-loop -- one step at a time
+    await setReducedMotion(false);
+    const plain = mount();
+    // oxlint-disable-next-line no-await-in-loop -- one step at a time
+    await nextFrame();
+    read(plain);
+    plain.remove();
+  }
+
+  console.log(`STALE ${stale.length} of ${iterations}`);
+  for (const line of stale) {
+    console.log(`STALE ${line}`);
+  }
+
+  expect(stale).toEqual([]);
+});
