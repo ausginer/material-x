@@ -1,0 +1,79 @@
+// Ordering, count, cost and collection cases, loaded into each page as window.cases.
+// Copied from Architect B's scratchpad on 2026-12-09; run with node from a directory holding the variants and the cases.
+// Runs in the page. Each case gets a fresh page.
+window.cases = (() => {
+  const frames = (n) => new Promise((r) => { const t = () => (n-- ? requestAnimationFrame(t) : r()); t(); });
+  const v = (el) => +(+getComputedStyle(el).getPropertyValue('--p')).toFixed(4);
+  const mk = (parent = document.body) => { const d = document.createElement('div'); d.className = 'e'; parent.append(d); return d; };
+  const sp = (el) => new Spring(el, '--p', '--k', '--z');
+  const cover = (el, opts) => el.animate([{ '--p': 0.5 }, { '--p': 0.5 }], { fill: 'forwards', ...opts });
+  return {
+    // (1) constructed idle, foreign created, then the first to().
+    async c1_idleThenForeign() { const el = mk(), s = sp(el); cover(el, { duration: 300 }); s.to(0.9); await frames(90); return { end: v(el), want: 0.9 }; },
+    // (2) a second Spring while the first's Animation is running, then the first again.
+    async c2_secondWhileRunning() { const el = mk(), a = sp(el); a.to(0.9); await frames(5); const b = sp(el); b.set(0.3); await frames(2); const mid = v(el); a.to(0.6); await frames(90); return { mid, wantMid: 0.3, end: v(el), want: 0.6 }; },
+    // (3) the foreign animation still running, infinite.
+    async c3_foreignInfinite() { const el = mk(), s = sp(el); cover(el, { duration: 1000, iterations: Infinity }); s.set(0.1); await frames(2); const held = v(el); s.to(0.9); await frames(90); return { held, wantHeld: 0.1, end: v(el), want: 0.9 }; },
+    // (4) the foreign one finished in this task, set() before remove-replaced.
+    async c4_sameFrame() { const el = mk(), s = sp(el); s.set(0.1); await frames(2); cover(el, { duration: 0 }); s.set(0.9); await frames(3); return { end: v(el), want: 0.9, anims: el.getAnimations().length }; },
+    // earlier case 1: the foreign one is running when to() is called.
+    async e1_overlap() { const el = mk(), s = sp(el); s.set(0.1); await frames(2); cover(el, { duration: 300 }); s.to(0.9); await frames(90); return { end: v(el), want: 0.9 }; },
+    // earlier case 2: B holds, then A, made first and never played, moves.
+    async e2_firstMadeMoves() { const el = mk(), a = sp(el), b = sp(el); b.set(0.3); await frames(2); a.to(0.9); await frames(10); const mid = v(el); await frames(80); return { mid, end: v(el), want: 0.9 }; },
+    // RD-106 property 5: at most one live Animation for one Spring, through set, to and per-frame retargets.
+    async oneLive() { const el = mk(), s = sp(el); let max = 0; const seen = () => { max = Math.max(max, el.getAnimations().length); };
+      s.set(0); seen(); await frames(2); seen(); s.to(1); seen(); for (let i = 0; i < 20; i++) { await frames(1); s.to(i % 2); seen(); } s.set(0.5); seen(); await frames(2); seen();
+      return { maxOnElement: max, end: el.getAnimations().length }; },
+    // 200 abandoned Springs on one property, then a style recalculation's cost.
+    async abandoned200() { const el = mk(), one = mk(); for (let i = 0; i < 200; i++) sp(el).set((i + 1) / 200); sp(one).set(1); await frames(2);
+      const recalc = (e) => { const n = 400; const t = performance.now(); for (let k = 0; k < n; k++) { e.style.setProperty('--d', String(k)); getComputedStyle(e).getPropertyValue('--p'); } return ((performance.now() - t) * 1000) / n; };
+      recalc(el); recalc(one); return { anims: el.getAnimations().length, value: v(el), recalcUs200: +recalc(el).toFixed(2), recalcUs1: +recalc(one).toFixed(2) }; },
+    // to() every frame moves as one call.
+    async perFrame() { const a = mk(), b = mk(), s1 = sp(a), s2 = sp(b); s1.set(0); s2.set(0); await frames(2); s1.to(1); s2.to(1); let max = 0;
+      for (let i = 0; i < 60; i++) { await frames(1); max = Math.max(max, Math.abs(v(a) - v(b))); s2.to(1); } return { maxDiff: max, within: max <= 0.001 }; },
+    // two to() calls in one task.
+    async twoInTask() { const a = mk(), b = mk(), s1 = sp(a), s2 = sp(b); s1.set(0); s2.set(0); await frames(2); s1.to(1); s2.to(1); s2.to(1); let max = 0;
+      for (let i = 0; i < 40; i++) { await frames(1); max = Math.max(max, Math.abs(v(a) - v(b))); } return { maxDiff: max, within: max <= 0.001 }; },
+    // a held value survives DOM moves, display: none and moveBefore.
+    async held() { const box = mk(), el = mk(box), s = sp(el); mk(box); s.set(0.9); await frames(2); const out = { held: v(el) };
+      box.append(el); await frames(2); out.move = v(el); el.remove(); await frames(2); box.append(el); await frames(2); out.reinsert = v(el);
+      el.style.display = 'none'; await frames(2); el.style.display = ''; await frames(2); out.displayNone = v(el);
+      if (box.moveBefore) { box.moveBefore(el, box.firstChild); await frames(2); out.moveBefore = v(el); } else out.moveBefore = 'n/a';
+      out.anims = el.getAnimations().length; return out; },
+    // time per set() and per to(), 1000 calls in one task.
+    async cost() { const el = mk(), s = sp(el); s.set(0); await frames(2); const n = 1000;
+      let t = performance.now(); for (let i = 0; i < n; i++) s.set(i % 2); const setUs = ((performance.now() - t) * 1000) / n; await frames(2);
+      t = performance.now(); for (let i = 0; i < n; i++) s.to(i % 2); const toUs = ((performance.now() - t) * 1000) / n; await frames(3);
+      // one call per frame, the hot path
+      let sum = 0; for (let i = 0; i < 60; i++) { await frames(1); const t0 = performance.now(); s.to(i % 2); sum += performance.now() - t0; }
+      return { setUs: +setUs.toFixed(2), toUs: +toUs.toFixed(2), toPerFrameUs: +((sum * 1000) / 60).toFixed(1), animsAfter: el.getAnimations().length }; },
+    // what happens to the previous Animation: events, state.
+    async oldAnimation() { const el = mk(), s = sp(el); const ev = []; const watch = (a, tag) => { for (const t of ['finish', 'cancel', 'remove']) a.addEventListener(t, () => ev.push(`${tag}:${t}`)); };
+      s.set(0); await frames(2); const held = el.getAnimations()[0]; watch(held, 'held');
+      s.to(1); await frames(5); const running = el.getAnimations().find((a) => a !== held) ?? el.getAnimations()[0]; if (running !== held) watch(running, 'running');
+      s.to(0); await frames(5); s.set(0.5); await frames(5);
+      const st = (a) => `${a.playState}/${a.replaceState}/effect:${a.effect ? 'yes' : 'null'}`;
+      return { events: ev.join(' ') || 'none', held: st(held), running: running === held ? 'same' : st(running), docAnims: document.getAnimations().length }; },
+  };
+})();
+Object.assign(window.cases, {
+  async gc() {
+    const frames = (n) => new Promise((r) => { const t = () => (n-- ? requestAnimationFrame(t) : r()); t(); });
+    const d = document.createElement('div'); d.className = 'e'; document.body.append(d);
+    const s = new Spring(d, '--p', '--k', '--z');
+    s.set(0); await frames(2);
+    let wrHeld = new WeakRef(d.getAnimations()[0]);
+    s.to(1); await frames(3);
+    let wrRunning = new WeakRef(d.getAnimations()[0]);
+    s.to(0); await frames(3); s.set(0.5); await frames(3);
+    let control = new WeakRef({ big: new Array(1000).fill(1) });
+    const how = typeof window.gc === 'function' ? 'gc()' : 'churn';
+    for (let i = 0; i < 40; i++) {
+      if (how === 'gc()') window.gc(); else { let junk = []; for (let k = 0; k < 200; k++) junk.push(new Array(20000).fill(k)); junk = null; }
+      await frames(1);
+      if (!control.deref() && !wrHeld.deref() && !wrRunning.deref()) break;
+    }
+    const same = wrHeld.deref() && wrHeld.deref() === d.getAnimations()[0];
+    return { how, controlCollected: !control.deref(), heldCollected: !wrHeld.deref(), runningCollected: !wrRunning.deref(), heldIsCurrent: !!same };
+  },
+});

@@ -1,0 +1,22 @@
+// 200 calls on one Spring, then WeakRefs to the replaced Animations after forced collection.
+// Copied from Architect B's scratchpad on 2026-12-09; run with node from a directory holding the variants and the cases.
+window.gc2 = async (n, ROUNDS = 30, WAIT = 3) => {
+  const frames = (k) => new Promise((r) => { const t = () => (k-- ? requestAnimationFrame(t) : r()); t(); });
+  const d = document.createElement('div'); d.className = 'e'; document.body.append(d);
+  const s = new Spring(d, '--p', '--k', '--z'); const refs = []; const events = { finish: 0, cancel: 0, remove: 0 };
+  for (let i = 0; i < n; i++) {
+    if (i % 2) s.set(i / n); else s.to(i / n);
+    const a = d.getAnimations()[0];
+    if (i < 10) for (const t of Object.keys(events)) a.addEventListener(t, () => events[t]++);
+    else refs.push(new WeakRef(a));
+    if (i % 20 === 0) await frames(1);
+  }
+  await frames(WAIT);
+  const control = []; for (let i = 0; i < 50; i++) control.push(new WeakRef({ x: new Array(1000).fill(i) }));
+  await frames(2);
+  for (let i = 0; i < ROUNDS; i++) { if (typeof window.gc === 'function') window.gc(); else { let j = []; for (let k = 0; k < 500; k++) j.push(new Array(20000).fill(k)); j = null; } await frames(1); }
+  // The current one is alive by construction; count the rest.
+  const cur = d.getAnimations()[0];
+  const alive = refs.filter((r) => { const a = r.deref(); return a && a !== cur; }).length;
+  return { old: refs.length - 1, alive, controlAlive: control.filter((r) => r.deref()).length, events };
+};

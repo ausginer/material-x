@@ -25,7 +25,7 @@ The probes are in [`probes/`](probes/), and their output is in [`checks/spring.t
   - a later script animation of the same property covers the `Spring` for good, so `set(0.9)` shows the later one's 0.5.
 - **The owner added a recreate on removal, and kept `persist()`.** So the first `Animation` is never removed, and the recreate never runs. The current source still keeps 200 animations, and the later animation still covers it. The same source without `persist()` keeps 1, shows 0.9 after `set(0.9)`, and moves after `to(0.2)`. Per-frame retargets keep one live animation either way ([`checks/spring.txt`](checks/spring.txt), `spring-persist-alt`).
 - **What holds:**
-  - a target set again every frame moves as one call does, within 0.001;
+  - a target set again every frame moves as one call does, within 0.001 until the frame before the single call settles, and within 0.0019 from there, under `RD-106`'s settle threshold 0.002·A. Corrected on 2026-12-09: this line said "within 0.001" throughout. Each form reads the same, the current one included ([`checks/spring-order.txt`](checks/spring-order.txt), its last section);
   - two `to` calls in one task start the second from the first's start and velocity;
   - a held value survives a move in the DOM, a removal and reinsertion, `display: none` and `moveBefore`;
   - an element moved into an iframe keeps moving.
@@ -34,6 +34,15 @@ The probes are in [`probes/`](probes/), and their output is in [`checks/spring.t
   - **A computed value that isn't a number.** `line-height: 1.5` computes to `24px`, so the first `to` starts at `line-height: 24`. `scale` computes to `none`, so it jumps. `RD-106` says "whose value is a number".
   - **A seek before 0** shows the stylesheet's value, and the next spring starts from the spring's extrapolation backwards (3.2 against 0.25). This is a use outside the spring, and it isn't addressed (CONTRIBUTING §1.1).
 - **`currentTime` is cheap:** 50 to 80 ns a read, and 0.34 to 2.4 µs with the style dirtied each time, against 35 to 73 µs for a `getComputedStyle` read ([probe](probes/spring-current-time.mjs.txt)).
+
+### The `Spring`'s composite order (2026-12-09)
+
+Architect B found it in an adversarial read of #653 (`architect-1`) and measured the options in Chromium, Firefox and WebKit. The architect ran the measurements again. The readings are in [`checks/spring-order.txt`](checks/spring-order.txt), the probes in [`probes/`](probes/) (`spring-order-*`), and the variants in [`probes/spring-order-variants.diff.txt`](probes/spring-order-variants.diff.txt).
+
+- **An `Animation` made at construction keeps its place in the composite order.** An animation of the property made after the `Spring` is above it for good, so `to` and `set` don't show. The recreate on removal restores the order only when the browser has removed the `Spring`'s animation. The current form (`6d1c62edd`) passes none of the six ordering cases: it shows the later animation's 0.5 where 0.9 is wanted, in all three engines. `main`'s form (#524) made its animation at each call, and didn't have this.
+- **Three forms pass all six:** (b) cancels and calls `element.animate()` at each call, as `main` did; (c) keeps one `KeyframeEffect` and makes a new `Animation` of it at each call; (c+cancel) does (c) and cancels the previous `Animation` first. Each keeps at most one animation on the element while `to` and `set` alternate, and 200 `Spring`s on one property, each `set`, leave one.
+- **The replaced `Animation`:** in (c+cancel) it is `idle` and has no effect, as in (b), where it keeps its effect. In (c) it is `finished` and has no effect. After 200 calls, WebKit still held all 189 replaced `Animation`s of (c) in two runs of forced collection, and none of (c+cancel)'s. Chromium collected every form's. Firefox's collection depends on the timing for every form: the same run collected all of one form's and none of another's.
+- **The owner chose (c+cancel)** on 2026-12-09, relayed by the coordinator. It keeps the owner's one `KeyframeEffect` (`88fad0d93`), and its time per call is within the spread of (b)'s.
 
 ### `@ydinjs/macros` in `@ydinjs/drag`
 
@@ -58,13 +67,18 @@ Each item states the property and the row that shows it. "Existing" means a row 
 
 **`@ydinjs/core`**
 
-1. **No `persist()`** in `Spring`'s constructor. The recreate on removal stays. Rows, new:
-   - two `Spring`s made on one element and property, each `set`, leave one animation on the element after two frames;
-   - after a later `fill: 'forwards'` animation of the property, `set` shows the `Spring`'s value, and `to` moves it.
+1. **One effect, and a new animation at each call** (`RD-106`'s note of 2026-12-09, the owner's choice (c+cancel)). Rewritten on 2026-12-09: the item asked for no `persist()` and a recreate on removal, which `6d1c62edd` implements and which passes none of the [ordering cases](#the-springs-composite-order-2026-12-09).
 
-   The existing _"should keep one animation and write no attribute"_ passes.
+   A `Spring` keeps one `KeyframeEffect` with `fill: 'forwards'`. `to` and `set` set its keyframes and duration, cancel the current animation, and make a new `Animation` of the effect on the element's document timeline. So the latest call's animation is above every animation of the property made before it. No `persist()`, and no recreate on removal. Rows, new:
+   - a `Spring` made, then a later `fill: 'forwards'` animation of the property: `to` shows the `Spring`'s target once it settles while the other animation runs, and `set` shows its value when the other has finished in the same task;
+   - with an infinite animation of the property running, `set` shows its value at once, and `to` moves it to its target;
+   - two `Spring`s on one element and property: the one called last shows, whichever was made first;
+   - 200 `Spring`s on one element and property, each `set`, leave one animation on the element after two frames;
+   - after `to` and after `set`, the replaced animation is `idle` and has no effect.
 
-2. **The JSDoc states `RD-106` property 5's precondition** without going beyond it. The property accepts every value the spring passes through, overshoot included, and its computed value is a `<number>`. `flex-grow` leaves the examples. A range-limited property is driven through a registered custom property, as `flex-grow: max(0, var(--x))`. No row: the class doesn't check the precondition.
+   The first three new rows fail on `6d1c62edd`'s form, the fourth fails with `persist()`, and the last fails without the `cancel`. The existing _"should keep one animation and write no attribute"_, _"should leave one animation of two springs on one property"_ and _"should show and move its value after a later animation of the property"_ pass.
+
+2. **The JSDoc states `RD-106` property 5's precondition** without going beyond it, as `6d1c62edd` wrote it: the property accepts every value the spring passes through, overshoot included, its computed value is a `<number>`, and a range-limited property is driven through a registered custom property, as `flex-grow: max(0, var(--grow))`. **It states the order too** (2026-12-09): _"A call to `to` or `set` puts the value's animation above every animation of the property made before the call, so the latest call wins. An animation of the property made after the call covers it until the next call. Each call replaces the `Animation`, so read it from `getAnimations()` after the call to pause or seek it."_ No row: the class doesn't check the precondition, and item 1's rows show the order.
 
 **`@ydinjs/macros`**
 
