@@ -1,0 +1,24 @@
+# verify run 48191472225 on dd2e0c6a7, event pull_request, concluded success
+mode: full, because dd2e0c6a7e3acc8590725faa64664f28de0f7884's message carries no [noci]
+## chromium
+ ✓  browser/drag (chromium)  tests/landing.browser.test.ts (57 tests)
+ ✓  browser/drag (chromium)  tests/displacement.browser.test.ts (140 tests)
+ ✓  consumer/drag (chromium)  tests/landing.browser.test.ts (57 tests)
+ ✓  consumer/drag (chromium)  tests/displacement.browser.test.ts (140 tests)
+ ✓  node/drag  tests/size.node.test.ts (21 tests | 10 skipped)
+ Test Files  322 passed (322)
+      Tests  10818 passed | 25 skipped (10843)
+## firefox
+ ✓  browser/drag/firefox (firefox)  tests/landing.browser.test.ts (57 tests)
+ ✓  browser/drag/firefox (firefox)  tests/displacement.browser.test.ts (140 tests)
+ ✓  consumer/drag/firefox (firefox)  tests/landing.browser.test.ts (57 tests)
+ ✓  consumer/drag/firefox (firefox)  tests/displacement.browser.test.ts (140 tests)
+ Test Files  225 passed | 1 skipped (226)
+      Tests  8416 passed | 1 expected fail | 373 skipped (8790)
+## webkit
+ ✓  browser/drag/webkit (webkit)  tests/landing.browser.test.ts (57 tests)
+ ✓  browser/drag/webkit (webkit)  tests/displacement.browser.test.ts (140 tests)
+ ✓  consumer/drag/webkit (webkit)  tests/landing.browser.test.ts (57 tests)
+ ✓  consumer/drag/webkit (webkit)  tests/displacement.browser.test.ts (140 tests)
+ Test Files  224 passed | 2 skipped (226)
+      Tests  8184 passed | 3 expected fail | 603 skipped (8790)
