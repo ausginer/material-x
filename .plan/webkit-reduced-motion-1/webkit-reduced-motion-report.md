@@ -60,3 +60,21 @@ The reading adds a fact: the third condition is the same operation as #401's rep
 - Safari on macOS and iOS, and a change of the system's setting. The page is for that.
 - Whether a change of the system's setting takes the same path as the inspector's override. `Page::accessibilitySettingsDidChange` is the function both would reach, but this reading didn't follow the system's path.
 - Firefox, which the task leaves to CI. The fault is WebKit's code.
+
+## #655 r4: the repair, stopped on the site's snapshot
+
+On the coordinator's task for #655 r4, which chose option 1, the work is committed in slot c and not pushed. `6c755ed61` contains `useCore.ts` and the sweep's row. The merge of `origin/main` at `db64448d8`, `8ec91f93f`, follows it.
+
+- **`useCore.ts`** adopts `changeSheet` after the host sheet in every root, and its listener replaces the sheet at each change of the setting, after #401's insertion and deletion. The sheet is built by `insertRule(':host{}')`, a rule that declares nothing. Its comment names #655 and #661.
+- **`reduced-motion.browser.test.ts`** no longer has the run-time check or the header's note. A new row, _"should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)"_, runs the sequence with a disabled sheet and calls no check.
+- **Readings, before the merge, the row alone:**
+  - without the repair: fails 10 of 10 in WebKit, reading `--_motion` as `''`; passes in Chromium and in Firefox;
+  - with the repair: passes 10 of 10 in WebKit, and passes in Chromium and Firefox;
+  - with the listener's replacement removed: fails 3 of 3 in WebKit;
+  - with a sheet that has no rule: fails 3 of 3 in WebKit, because WebKit leaves an empty sheet out of a root's set (`filterEnabledNonemptyCSSStyleSheets` in `StyleScope.cpp`).
+- **Other readings:**
+  - One run of the whole file in WebKit with the repair: 66 passed. The 30 runs weren't completed.
+  - Size: `complete` is 45,658 B Brotli at `833250ec8` and 45,648 B with the repair, −10 B. Single entries change by −6 to +73 B.
+  - Lint and typecheck are clean.
+- **The stop.** `nx run-many -t build` fails in `@ydinjs/site`. The site's snapshot (`packages/site/src/snapshot/page.ts`, `repo:RD-143`) serializes each adopted sheet from the text that `replaceSync` or `replace` gave it. It fails a sheet that has rules and no given text: _"mx-icon: sheet 2 has no given text, and 1 rules"_, for each element. A sheet that passes the snapshot without a given text has no rules, and WebKit leaves such a sheet out. So r4 property 3's construction and the snapshot's rule can't both hold.
+- **Read, and not chosen:** the sheet built by `replaceSync` with a text that is unique to each change in the page, `` `:host{}/*${n}*/` ``. The row passes 5 of 5 in WebKit, and the whole build passes, the site included. WebKit's cache shares contents only between sheets with the same text. Within one page, each change's text is new, so no root before the change has its contents. Pages in other documents can share contents, but each document has its own map of resolvers. This departs from r4 property 3's _"built otherwise"_. The other way is to change the snapshot so that it accepts a sheet whose rules declare nothing.
