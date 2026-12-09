@@ -2,7 +2,7 @@
 
 **Implemented on `material-x/dialog-1`, on the coordinator's task for #659, from the [plan](dialog-plan.md) and [`repo:RD-151`](../decisions/RD-151.md) at `810c76a8e`, to `e50b7ac58`.** Written by the implementer on 2026-12-09.
 
-**Stopped at the plan's [stopping boundary](dialog-plan.md#stopping-boundary):** D4's page row needs an engine condition that the boundary doesn't list. The row is skipped in Firefox. The rest of the work is done, and no pull request is open. The architect's points are listed [below](#for-the-architect).
+**The unit first stopped at the plan's [stopping boundary](dialog-plan.md#stopping-boundary),** at `da332ac42`: D4's page row needed an engine condition that the boundary didn't list. The architect's rulings at `e785c4e77`, which amend `RD-151` and the plan, settle the points listed [below](#for-the-architect), and are merged.
 
 ## Outcome
 
@@ -33,19 +33,21 @@
 
 ## For the architect
 
+Each point is settled by the rulings at `e785c4e77`, as its last sentence says.
+
 1. **D4's page row needs an engine condition (the boundary).** In Firefox, the row can't show `overscroll-behavior: contain`:
    - Under Vitest, which runs a test in an iframe, Firefox passes the wheel from a scroller at its end to the page from the second turn on, with `contain`. This holds for a plain light-DOM scroller with `contain` in a plain `<dialog>` too: the page scrolled 0, 300, 600 and 900px over four turns, for `mx-dialog` and for the plain scroller alike. Chromium and WebKit read 0 throughout.
    - Run by Playwright alone, Firefox doesn't pass the wheel to the page with `contain` or without it, in the top document or in an iframe ([probe](probes/overscroll.ts), [output](checks/overscroll.txt)), so it can't tell them apart either. Chromium and WebKit pass it on without `contain` and not with it.
 
-   The row is `it.skipIf(server.browser === 'firefox')`, with the reason. D4's other rows run in every engine.
+   The row is `it.skipIf(server.browser === 'firefox')`, and its comment states both readings. D4's other rows run in every engine, and a mechanism row, _should contain the content's scrolling_, reads the content's computed `overscroll-behavior-block` in every engine. **Ruled:** the skip is allowed as an instrument limit (`repo:RD-12` property 5), and the boundary names it.
 
-2. **D7's icon colour departs from `RD-151` property 9.** D7 says that a slotted `mx-icon-button`'s icon takes `header.icon.color`. Property 9 says that the slotted buttons draw their own, and the icon button draws its icon in its standard colour, `on-surface-variant`. `header.icon.color` is `on-surface`. The close slot gives `header.icon.color` and `.size` to what inherits them, a slotted `mx-icon`, as the top app bar's slots do. D7's colour and size row observes a slotted `mx-icon`. The icon button's position row observes the button.
+2. **D7's icon colour departs from `RD-151` property 9.** D7 says that a slotted `mx-icon-button`'s icon takes `header.icon.color`. Property 9 says that the slotted buttons draw their own, and the icon button draws its icon in its standard colour, `on-surface-variant`. `header.icon.color` is `on-surface`. The close slot gives `header.icon.color` and `.size` to what inherits them, a slotted `mx-icon`, as the top app bar's slots do. D7's colour and size row observes a slotted `mx-icon`. The icon button's position row observes the button. **Ruled:** D7 follows the implementation.
 
-3. **D2's headline type needs a rule on a slotted element.** A slotted `<h2>` keeps the browser's margins, size and weight. Like the top app bar, the sheet gives a slotted heading `margin: 0; font: inherit`, through `.headline::slotted(:is(h1, h2, h3, h4, h5, h6))`. Property 9 says that the dialog styles no slotted element.
+3. **D2's headline type needs a rule on a slotted element.** A slotted `<h2>` keeps the browser's margins, size and weight. Like the top app bar, the sheet gives a slotted heading `margin: 0; font: inherit`, through `.headline::slotted(:is(h1, h2, h3, h4, h5, h6))`. Property 9 said that the dialog styles no slotted element. **Ruled:** property 9 allows the rule, and a witness fails D2 without it.
 
-4. **axe reads no name for the alert dialog.** axe's `aria-dialog-name` checks only an explicit role, so it checks `alert`'s `alertdialog` and not the basic dialog. It reads the text of the `<slot>` that `aria-labelledby` references, and not the headline slotted into it. Chromium's tree names the dialog by the headline (D16). `axe.browser.test.ts` lists the violation with the owner `repo:RD-151`, which doesn't yet name it.
+4. **axe reads no name for the alert dialog.** axe's `aria-dialog-name` checks only an explicit role, so it checks `alert`'s `alertdialog` and not the basic dialog. It reads the text of the `<slot>` that `aria-labelledby` references, and not the headline slotted into it. Chromium's tree names the dialog by the headline (D16). `axe.browser.test.ts` lists the violation with the owner `repo:RD-151`. **Ruled:** property 7 names it, and the listing stays.
 
-5. **The template's `closedby` witness fails one row of D5, not two.** With the template's `closedby` as `any`, the row without the attribute fails. The row with `closedby="closerequest"` passes, because the host's value is given to the dialog.
+5. **The template's `closedby` witness fails one row of D5, not two.** With the template's `closedby` as `any`, the row without the attribute fails. The row with `closedby="closerequest"` passes, because the host's value is given to the dialog. **Ruled:** the plan's witness names that row.
 
 ## Verification, in Chromium
 
@@ -68,7 +70,9 @@ Each mutation of the plan's list, applied and run by [`checks/witnesses/mutate.p
 | the template's `closedby` as `any` | Chromium | D5 _without closedby_ |
 | the host's `closedby` not given to the dialog | Chromium | D20 _cancel, then close_, _focus_, _prevented_, _set on an open dialog_ |
 | the host's `cancel` not forwarded | Chromium | D13 _prevented_ for Escape and `requestClose()`, D20 _prevented_ |
-| `overscroll-behavior` removed from the content | Chromium | D4 _the page in place_ |
+| `overscroll-behavior` removed from the content | Chromium | D4 _the page in place_, _contain the content's scrolling_ |
+| `overscroll-behavior` removed from the content | Firefox | D4 _contain the content's scrolling_ |
+| the slotted heading's rule removed | Chromium | D2 _the headline's type_, LTR and RTL |
 | `show()` in place of `showModal()` | Chromium | D11 _modal_, _a page button takes no focus_ |
 | the on-scroll state removed | Chromium | D8 |
 | the `close` slot drawn in the basic layout | Chromium | D10 _no close button in a basic dialog_ |
@@ -80,6 +84,5 @@ Brotli, by composition ([`checks/size.txt`](checks/size.txt)): `dialog/dialog` 3
 
 ## Open
 
-- The architect's points [above](#for-the-architect), first D4's engine condition.
-- Once they are settled: the pull request, `Fixes #659`, with `record-baselines`, and `RD-151`'s status sentence in a commit after it opens.
 - **Engines:** the unit asks for a feature proof, which reads the dialog's name and role in Firefox's and WebKit's trees.
+- **The eight baselines** come through the owner's proposal flow.

@@ -375,9 +375,12 @@ describe('mx-dialog scrolling (D4)', () => {
   });
 
   /*
-   * Firefox, driven by Playwright's wheel, chains a wheel past a scroller's
-   * end to the page even for a light-DOM scroller with `overscroll-behavior:
-   * contain`, so it can't show the property.
+   * Firefox can't show the property with Playwright's wheel, an instrument
+   * limit (`repo:RD-12` property 5): in Vitest's frame, it chains a wheel past
+   * a scroller's end to the page even with `overscroll-behavior: contain`, also
+   * for a light-DOM scroller, and in a page of its own it never chains, even
+   * without it (`.plan/dialog-1/probes/overscroll.ts`). The next row holds the
+   * mechanism in every engine.
    */
   it.skipIf(server.browser === 'firefox')(
     'should keep the page in place when the wheel scrolls the content past its end',
@@ -405,6 +408,14 @@ describe('mx-dialog scrolling (D4)', () => {
       expect(scrollY).toBe(0);
     },
   );
+
+  it('should contain the content’s scrolling', async () => {
+    const dialog = await createDialog();
+
+    expect(
+      getComputedStyle(part(dialog.host, '.content')).overscrollBehaviorBlock,
+    ).toBe('contain');
+  });
 
   it('should keep the dialog in place when the page scrolls', async () => {
     const tall = document.createElement('div');

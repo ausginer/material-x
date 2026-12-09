@@ -22,6 +22,11 @@ M=[
  ('show() for showModal()', D, "    dialog.showModal();", "    dialog.show();", 'browser', 'tests/dialog/dialog.browser.test.ts', 'D11', 'chromium'),
  ('on-scroll state removed', D, "          toggleState(internals(this), 'scrolled', content.scrollTop > 0);", "          void content;", 'spec', 'tests/dialog/dialog.spec.browser.test.ts', 'D8', 'chromium'),
  ('close slot drawn in basic', C, ".close,\n.icon {\n  display: none;\n}", ".close {\n  display: flex;\n}\n\n.icon {\n  display: none;\n}", 'browser', 'tests/dialog/dialog.browser.test.ts', 'D10', 'chromium'),
+ ('slotted heading rule removed', C, """.headline::slotted(:is(h1, h2, h3, h4, h5, h6)) {
+  margin: 0;
+  font: inherit;
+}""", "", 'spec', 'tests/dialog/dialog.spec.browser.test.ts', 'D2', 'chromium'),
+ ('overscroll-behavior removed, mechanism row', C, "  overscroll-behavior: contain;\n", "", 'browser*', 'tests/dialog/dialog.browser.test.ts', 'contain the content', 'firefox'),
  ('overlay removed from exit', C, ",\n    overlay var(--_exit-duration) allow-discrete;", ";", 'browser', 'tests/dialog/dialog-motion.browser.test.ts', 'exit', 'chromium'),
 ]
 for name, f, a, b, project, test, pat, engine in M:

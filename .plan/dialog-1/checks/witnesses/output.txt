@@ -1,38 +1,44 @@
-## initial-focus step removed [chromium] Tests  2 failed | 3 passed | 44 skipped (49)
+## initial-focus step removed [chromium] Tests  2 failed | 3 passed | 45 skipped (50)
   - mx-dialog initial focus (D12) > should focus a slotted action with autofocus
   - mx-dialog initial focus (D12) > should focus the first action, and not a field of a slotted form
-## initial-focus step removed [firefox] Tests  4 failed | 1 passed | 44 skipped (49)
-  - mx-dialog initial focus (D12) > should focus a slotted action with autofocus
-  - mx-dialog initial focus (D12) > should focus the close button of a full-screen dialog
-  - mx-dialog initial focus (D12) > should focus the first action of a basic dialog with a paragraph
-  - mx-dialog initial focus (D12) > should focus the first action, and not a field of a slotted form
-## initial-focus step removed [webkit] Tests  4 failed | 1 passed | 44 skipped (49)
+## initial-focus step removed [firefox] Tests  4 failed | 1 passed | 45 skipped (50)
   - mx-dialog initial focus (D12) > should focus a slotted action with autofocus
   - mx-dialog initial focus (D12) > should focus the close button of a full-screen dialog
   - mx-dialog initial focus (D12) > should focus the first action of a basic dialog with a paragraph
   - mx-dialog initial focus (D12) > should focus the first action, and not a field of a slotted form
-## returnValue reset removed [firefox] Tests  2 failed | 10 passed | 37 skipped (49)
+## initial-focus step removed [webkit] Tests  4 failed | 1 passed | 45 skipped (50)
+  - mx-dialog initial focus (D12) > should focus a slotted action with autofocus
+  - mx-dialog initial focus (D12) > should focus the close button of a full-screen dialog
+  - mx-dialog initial focus (D12) > should focus the first action of a basic dialog with a paragraph
+  - mx-dialog initial focus (D12) > should focus the first action, and not a field of a slotted form
+## returnValue reset removed [firefox] Tests  2 failed | 10 passed | 38 skipped (50)
   - mx-dialog light dismiss (D20) > should read the return value as "" after a click on the scrim, also after a close with a value
   - mx-dialog opening (D11) > should read the return value as "" after showModal(), also after a close with a value
-## template closedby any [chromium] Tests  1 failed | 1 passed | 47 skipped (49)
+## template closedby any [chromium] Tests  1 failed | 1 passed | 48 skipped (50)
   - mx-dialog scrim (D5) > should stay open on a click on the scrim, without closedby
-## host closedby not given [chromium] Tests  4 failed | 3 passed | 42 skipped (49)
+## host closedby not given [chromium] Tests  4 failed | 3 passed | 43 skipped (50)
   - mx-dialog light dismiss (D20) > should fire cancel, then close, on a click on the scrim
   - mx-dialog light dismiss (D20) > should return focus to the opener after a click on the scrim
   - mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
   - mx-dialog light dismiss (D20) > should take closedby="any" set on an open dialog for the next click
-## cancel not forwarded [chromium] Tests  3 failed | 13 passed | 33 skipped (49)
+## cancel not forwarded [chromium] Tests  3 failed | 13 passed | 34 skipped (50)
   - mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented
   - mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented
   - mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
-## overscroll-behavior removed [chromium] Tests  1 failed | 2 passed | 46 skipped (49)
+## overscroll-behavior removed [chromium] Tests  2 failed | 2 passed | 46 skipped (50)
+  - mx-dialog scrolling (D4) > should contain the content’s scrolling
   - mx-dialog scrolling (D4) > should keep the page in place when the wheel scrolls the content past its end
-## show() for showModal() [chromium] Tests  2 failed | 3 passed | 44 skipped (49)
+## show() for showModal() [chromium] Tests  2 failed | 3 passed | 45 skipped (50)
   - mx-dialog opening (D11) > should keep a button of the page from taking focus
   - mx-dialog opening (D11) > should open as a modal dialog
 ## on-scroll state removed [chromium] Tests  1 failed | 46 skipped (47)
   - mx-dialog full-screen header on scroll (D8) > should take the on-scroll colour and elevation while the content is scrolled, and drop them once scrolled back
-## close slot drawn in basic [chromium] Tests  1 failed | 3 passed | 45 skipped (49)
+## close slot drawn in basic [chromium] Tests  1 failed | 3 passed | 46 skipped (50)
   - mx-dialog layouts (D10) > should draw no close button in a basic dialog, and give it no focus
+## slotted heading rule removed [chromium] Tests  2 failed | 8 passed | 37 skipped (47)
+  - mx-dialog basic content, ltr (D2) > should render the headline’s type, at the start
+  - mx-dialog basic content, rtl (D2) > should render the headline’s type, at the start
+## overscroll-behavior removed, mechanism row [firefox] Tests  1 failed | 49 skipped (50)
+  - mx-dialog scrolling (D4) > should contain the content’s scrolling
 ## overlay removed from exit [chromium] Tests  1 failed | 3 skipped (4)
   - mx-dialog exit (D18) > should draw the dialog at its place, between opacity 0 and 1, partway through its exit
