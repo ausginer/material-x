@@ -1,0 +1,76 @@
+# At b454d95a8, slot h, from the repository's root: .plan/reduced-motion-safari-1/witnesses.sh base
+# The 17 files as at origin/main bb27707ac, with the same mutation.
+ 18 files changed, 175 insertions(+), 223 deletions(-)
+== base: 190 passed, 650 failed, 65 skipped of 905
+  failed 648, first line in the JSON report: Error: empty
+  failed 2, first line in the JSON report: Error: expected false to be true // Object.is equality
+  skipped 65 in tests/reduced-motion.browser.test.ts
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button filled’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button outlined’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button elevated’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button text’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button text, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button tonal’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-split-button, closed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-split-button, open’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-checkbox, unchecked’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-radio, checked’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-fab, hovered’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-fab extended, open’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-sortable-list item’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-text-field, focused’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-switch’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-select’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-menu’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-slider, value indicator’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-top-app-bar’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-linear-progress-indicator wavy, a value’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-circular-progress-indicator wavy, a value’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+    - #183 reduced motion repo:RD-149 property 1: an ancestor’s multiplier should keep the time of mx-button’s border radius under a div that sets the multiplier to 0
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it presses a button
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it checks a checkbox
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it hovers a FAB
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it focuses a text field
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it lifts a sortable list item with a pointer
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it moves a sortable list item with an arrow key
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it presses a button
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it checks a checkbox
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it hovers a FAB
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it focuses a text field
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it lifts a sortable list item with a pointer
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it moves a sortable list item with an arrow key
+    - #183 reduced motion property 3: a change of the preference should follow the preference at each press of mx-button, without a reconnect
+    - #183 reduced motion property 3: a change of the preference should follow the preference at each check of mx-checkbox, without a reconnect
+    - #183 reduced motion property 3: a change of the preference should follow the preference at a press of mx-button of an element connected after the change (#401)
+    - #183 reduced motion property 3: a change of the preference should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+    - #183 reduced motion repo:RD-148 property 8: the ripple should scale and drift in no time, and fade in 150 ms, under reduced motion
+    - #183 reduced motion repo:RD-148 property 8: the ripple should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion true
+    - #183 reduced motion repo:RD-148 property 8: the ripple should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion false
+    - #183 reduced motion repo:RD-148 property 9: the variables that a script reads should leave --_drag-duration and --_ripple-duration as they are
+  error lines in the default reporter's output, by message:
+         2 AssertionError: expected false to be true // Object.is equality
+        54 Error: emulateForcedColors needs Playwright
+        32 Error: emulateReducedMotion needs Playwright
