@@ -10,7 +10,7 @@ export interface Fallible {
  * where neither `settle` nor `end` runs. A disposer added after release runs at
  * once.
  */
-export type DragDisposer = (outcome: Outcome | null) => void;
+export type DragDisposer = (this: void, outcome: Outcome | null) => void;
 
 /**
  * One operation, as a behavior sees it. The coordinates change between hooks, so
@@ -34,7 +34,7 @@ export type Drag<Operation = unknown> = Readonly<{
    * pass a bound method or an arrow. Every call is its own entry, so a disposer
    * registered twice runs twice.
    */
-  use(dispose: (outcome: Outcome | null) => void): void;
+  use(dispose: (this: void, outcome: Outcome | null) => void): void;
   /**
    * Runs `step` in a pass: at once when no pass is running, otherwise between
    * steps, in request order. The same step requested again before it runs runs
@@ -51,7 +51,7 @@ export type Drag<Operation = unknown> = Readonly<{
    * write operation state through this. Foreign code can run during any DOM write
    * the kernel makes, and a direct write would change the running step.
    */
-  requestStep(step: (operation: Operation | null) => void): void;
+  requestStep(step: (this: void, operation: Operation | null) => void): void;
   /** Acts only while this operation is current and undecided. */
   requestCancel(reason?: unknown): void;
 }>;

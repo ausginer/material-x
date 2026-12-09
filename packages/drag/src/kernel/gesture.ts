@@ -29,7 +29,7 @@ export interface DraggableController<Operation> {
    * receiver, so pass a bound method or an arrow. The same function requested
    * again before it runs runs once.
    */
-  requestStep(step: (operation: Operation | null) => void): void;
+  requestStep(step: (this: void, operation: Operation | null) => void): void;
   /** The first decision wins. Nothing happens on an idle controller. */
   requestCancel(reason?: unknown): void;
   /** Every call returns one promise, settled after teardown. */
@@ -41,7 +41,7 @@ export interface DraggableController<Operation> {
    * method or an arrow, as in `controller.use(() => lifter.cancelLanding())`.
    * Every call is its own entry, so a disposer registered twice runs twice.
    */
-  use(dispose: () => void): void;
+  use(dispose: (this: void) => void): void;
 }
 
 const DEFAULT_THRESHOLD = 8;
@@ -73,10 +73,11 @@ function ownsInteraction(event: Event, subject: EventTarget): boolean {
 }
 
 type Step<Operation extends BehaviorOperation> = (
+  this: void,
   operation: Operation | null,
 ) => void;
 
-type Disposer = () => void;
+type Disposer = (this: void) => void;
 
 /**
  * What exists across operations or with no operation: the root's listeners,
@@ -150,8 +151,11 @@ export class Gesture<
    * a pointer sample allocates nothing.
    */
   enter(): void;
-  enter<A>(step: (argument: A) => void, argument: A): void;
-  enter(step?: (argument: unknown) => void, argument?: unknown): void {
+  enter<A>(step: (this: void, argument: A) => void, argument: A): void;
+  enter(
+    step?: (this: void, argument: unknown) => void,
+    argument?: unknown,
+  ): void {
     if (this.#running || (this.#destroyed && !this.#resolveDestroyed)) {
       return;
     }
@@ -249,7 +253,7 @@ export class Gesture<
     return this.#destroyed;
   }
 
-  use(dispose: () => void): void {
+  use(dispose: Disposer): void {
     if (this.#destroyed && !this.#resolveDestroyed) {
       try {
         dispose();
