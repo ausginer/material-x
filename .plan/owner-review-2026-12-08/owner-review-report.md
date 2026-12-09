@@ -133,6 +133,21 @@ Each reading is at or below `main`'s ceiling, so each ceiling moves to its readi
 - drag, Chromium: the whole suite passes, 72 files and 1326 tests, the size rows included, after `aube exec nx run @ydinjs/macros:build`.
 - The root `just lint` exits 0, 20 of 20 tasks (`repo:RD-150`). Typecheck passes at the root. The root `just fmt-check` is clean.
 
+## The core feature proof's remediation (2026-12-09)
+
+**Implemented 2026-12-09 by the implementer,** on the plan's [rulings on the feature proof](owner-review-plan.md#rulings-on-the-feature-proof-2026-12-09), items 18 and 19, and the [feature proof](../reviews/owner-review-2026-12-08/feature-proof-core-claude.md)'s `reviewer-3` and `reviewer-5`, with decisions at `93afe2dac` (`repo:RD-106` and `repo:RD-150`, each with its note on the feature proof). The work is `576e20a2e` (core) and `be4b2c384` (the root ESLint configuration).
+
+| Item | Before this unit | Now | Rows and witnesses |
+| --- | --- | --- | --- |
+| 18. A replaced animation is cancelled | `#play` set the shared effect's keyframes and duration, then cancelled the `Animation` that still held it. In WebKit, that `Animation` finished when the effect's end moved to or before its current time | `#play` cancels the current `Animation` first, then sets the effect's keyframes and duration, then makes the new `Animation`. The class JSDoc adds: _"A later call cancels it, and its `finished` then rejects."_ | New: _"should cancel the animation that a set replaces in the next frame"_ and _"should cancel the animation that a shorter spring replaces after its end"_. Each reads the replaced `Animation`'s `finished` rejecting with `AbortError` and its events within two frames, `cancel` and no `finish`. The second seeks the replaced one to 300 ms and checks that the new spring ends before that. With the effect changed before the cancel, both fail in WebKit and pass in Chromium and Firefox. With the cancel first, all 49 rows pass in each of the three engines ([`spring-cancel-order.sh`](spring-cancel-order.sh), [`checks/spring-cancel-order.txt`](checks/spring-cancel-order.txt)) |
+| 19. The overload check | `bindOverloadRestriction` reported an implementation without `@bind` directly after a `this: void` overload | The architect's proposed selector: a `this: void` overload followed by anything other than another `this: void` overload or an implementation with `@bind`. The message: _"The `this: void` overloads sit directly above the implementation, which has `@bind`"_. The JSDoc above the entry says the same | The reading's cases, linted with the root configuration: S1 to S6, S8 and S13 reported, and nothing else. `@bind` removed from `Gesture`'s `raise` fails drag's `just lint` at 194:3 with `no-restricted-syntax`. The root `just lint` exits 0, 20 of 20 tasks ([`checks/bind-overload-root.txt`](checks/bind-overload-root.txt)) |
+| `reviewer-3` | `RD-150`'s status said that #653 is its unit | _"**Implemented** by #653"_ follows it | — |
+| `reviewer-5` | `to()` read the computed value when the `Animation` was `idle` | It does only before the first call, when there is no `Animation`. A caller's cancel isn't a state that `RD-106` specifies | No row held the branch, as the feature proof found |
+
+`RD-106`'s note on the feature proof and `RD-150`'s note each have _"**Implemented** by #653"_ after their status sentence. So does `RD-106`'s note of 2026-12-09 on the composite order: [Part A items 1 and 2](#part-a-items-1-and-2-the-springs-order-2026-12-09) had replaced its sentence with that one, and the sentence is now back as written, with the addition after it, as `documentation.md` §6 says.
+
+**Checks:** the Spring file passes in Chromium, Firefox and WebKit, 49 rows each. The root `just lint` exits 0, 20 of 20 tasks. Typecheck passes at the root, and the root `just fmt-check` is clean.
+
 ## Open
 
 - _Resolved on 2026-12-09:_ the Spring's order, by `repo:RD-106`'s note of 2026-12-09, implemented in [Part A items 1 and 2](#part-a-items-1-and-2-the-springs-order-2026-12-09) above.
