@@ -215,22 +215,22 @@ describe('mx-dialog closing (D13)', () => {
 });
 
 describe('mx-dialog scrim (D5)', () => {
-  it.each([null, 'closerequest'])(
-    'should stay open on a click on the scrim, with closedby %s',
-    async (closedby) => {
-      const dialog = await createDialog();
+  it.each([
+    ['without closedby', null],
+    ['with closedby="closerequest"', 'closerequest'],
+  ])('should stay open on a click on the scrim, %s', async (_, closedby) => {
+    const dialog = await createDialog();
 
-      if (closedby) {
-        dialog.host.setAttribute('closedby', closedby);
-      }
+    if (closedby) {
+      dialog.host.setAttribute('closedby', closedby);
+    }
 
-      const events = recordEvents(dialog);
-      await open(dialog);
-      await clickScrim();
+    const events = recordEvents(dialog);
+    await open(dialog);
+    await clickScrim();
 
-      expect([events, dialog.host.open]).toEqual([[], true]);
-    },
-  );
+    expect([events, dialog.host.open]).toEqual([[], true]);
+  });
 });
 
 describe('mx-dialog light dismiss (D20)', () => {
