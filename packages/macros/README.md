@@ -21,11 +21,13 @@ import { bind } from '@ydinjs/macros/bind.js';
 class Menu {
   #visible = false;
 
+  open(this: void): void;
   @bind
   open(): void {
     this.#visible = true;
   }
 
+  #onKey(this: void, event: KeyboardEvent): void;
   @bind #onKey(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
       this.#visible = false;
@@ -65,6 +67,8 @@ class Menu {
 - **On a private method,** it renames the method, as `#method_1`, and adds the field `#method = this.#method_1.bind(this);` first in the class body. `#method in instance` stays true.
 
 Each binding field comes first in the class body, so a field declared after it reads the bound function.
+
+**Declare the bound type.** A decorator doesn't change a method's type, so without more a `@bind` method's type still says that it needs its receiver. Give each of its signatures a `this: void` overload, directly above the `@bind` implementation, as `open` and `#onKey` have in the quick start, whether or not anything reads the method detached. The type then says what `@bind` does: `unbound-method` accepts a detached read, and the declarations that a library build emits keep only the overload, `open(this: void): void;`. The build doesn't check it.
 
 It refuses, with `bind-target` at the decorator, a static method, a getter, a setter, an `accessor`, a field, a computed key, a class and a call, `@bind(…)`. A decorator on a method with no body is a parse error before any macro runs.
 
