@@ -36,8 +36,12 @@ async function clickScrim(): Promise<void> {
 /** The host's `cancel` and `close`, in the order they fire. */
 function recordEvents({ host }: Dialog): string[] {
   const events: string[] = [];
-  host.addEventListener('cancel', () => events.push('cancel'));
-  host.addEventListener('close', () => events.push('close'));
+  for (const type of ['cancel', 'close']) {
+    host.addEventListener(type, () => {
+      events.push(type);
+    });
+  }
+
   return events;
 }
 

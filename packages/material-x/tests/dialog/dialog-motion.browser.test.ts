@@ -8,7 +8,7 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it, onTestFinished } from 'vitest';
 import { server } from 'vitest/browser';
-import { nextFrame, resolveComputed, setReducedMotion } from '../browser.ts';
+import { resolveComputed, setReducedMotion } from '../browser.ts';
 import { createDialog, open, type Dialog } from './dialog.fixtures.ts';
 
 const ENTER = 'expressive.default-effects' as const;
@@ -56,7 +56,7 @@ function transitions({ host, dialog }: Dialog): Transition[] {
     .map((animation) => {
       const effect = animation.effect as KeyframeEffect;
       const timing = effect.getTiming();
-      const property = (animation as CSSTransition).transitionProperty;
+      const property = animation.transitionProperty;
 
       return {
         target:

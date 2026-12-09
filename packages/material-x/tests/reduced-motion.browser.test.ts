@@ -248,6 +248,12 @@ async function press(element: HTMLElement): Promise<void> {
   await commands.pointerPress(...centerOf(element));
 }
 
+/** Opens a dialog, which starts its fade. */
+async function openDialog(element: HTMLElement): Promise<void> {
+  (element as HTMLElementTagNameMap['mx-dialog']).showModal();
+  await nextFrame();
+}
+
 async function hover(element: HTMLElement): Promise<void> {
   await commands.pointerMove(...centerOf(element), 2);
 }
@@ -434,9 +440,7 @@ const CASES: readonly Case[] = [
       mount(
         `<mx-dialog${layout}><h2 slot="headline">Title</h2>Text</mx-dialog>`,
       ),
-    act: (element) => {
-      (element as HTMLElementTagNameMap['mx-dialog']).showModal();
-    },
+    act: openDialog,
     expects: 'opacity',
   })),
   {
