@@ -99,9 +99,7 @@ function patchCustomElementsRegistry(): void {
   const { prototype } = CustomElementRegistry;
 
   // Not patched yet
-  // A membership test on the platform method, not a call: nothing is invoked
-  // through this reference.
-  // eslint-disable-next-line @typescript-eslint/unbound-method
+  // oxlint-disable-next-line typescript/unbound-method -- a membership test on the platform method, which nothing calls through this reference
   if (!(STATE_KEY in prototype.define)) {
     const define: CustomElementRegistry['define'] & { [STATE_KEY]: HMRState } =
       Object.assign(
@@ -145,9 +143,8 @@ function patchCustomElementsRegistry(): void {
         {
           [STATE_KEY]: {
             entries: new Map(),
-            // The platform method, kept so the wrapper can delegate to it. Invoked as
-            // `originalDefine.call(registry, …)`, which supplies the receiver.
-            // eslint-disable-next-line @typescript-eslint/unbound-method
+            // The platform method, kept so the wrapper can delegate to it.
+            // oxlint-disable-next-line typescript/unbound-method -- invoked as `originalDefine.call(registry, …)`, which supplies the receiver
             originalDefine: CustomElementRegistry.prototype.define,
           },
         },

@@ -17,7 +17,6 @@ const [{ Counter: BuiltCounter }, { PublicCounter: BuiltPublic }] =
 const counter = new BuiltCounter();
 const report = counter.reporter();
 counter.increment();
-// eslint-disable-next-line @typescript-eslint/unbound-method -- @bind binds it to each instance
 const { increment } = new BuiltPublic();
 increment();
 

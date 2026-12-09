@@ -96,17 +96,17 @@ type Pending = {
 function installEquivalence(Index: typeof RectIndex): void {
   const { prototype } = Index;
   const {
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    // oxlint-disable-next-line typescript/unbound-method -- called with `.call` on its index
     collect,
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    // oxlint-disable-next-line typescript/unbound-method -- called with `.call` on its index
     measure,
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    // oxlint-disable-next-line typescript/unbound-method -- called with `.call` on its index
     shift,
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    // oxlint-disable-next-line typescript/unbound-method -- called with `.call` on its index
     measurePlaceholder,
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    // oxlint-disable-next-line typescript/unbound-method -- called with `.call` on its index
     invalidate,
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its index
+    // oxlint-disable-next-line typescript/unbound-method -- called with `.call` on its index
     retire,
   } = prototype;
   const states = new WeakMap<RectIndex, Pending>();
@@ -262,7 +262,7 @@ function isEvent(value: unknown): value is Event {
  */
 function installRefusals(GestureClass: typeof Gesture): void {
   const { prototype } = GestureClass;
-  // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call` on its gesture
+  // oxlint-disable-next-line typescript/unbound-method -- called with `.call` on its gesture
   const { enter: originalEnter } = prototype;
   const depths = new WeakMap<AnyGesture, number>();
   const counted = new WeakSet<Event>();

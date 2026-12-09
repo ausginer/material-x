@@ -53,7 +53,7 @@ function recordDisplaced(
   const calls: DisplacedCall[] = [];
   let read: Element[] = [];
   let top = Number.NaN;
-  // eslint-disable-next-line @typescript-eslint/unbound-method -- the native method, restored afterwards and called with `.call`
+  // oxlint-disable-next-line typescript/unbound-method -- the native method, restored afterwards and called with `.call`
   const readRect = Element.prototype.getBoundingClientRect;
   const displaced = sink.displaced.bind(sink);
 

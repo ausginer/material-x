@@ -115,7 +115,9 @@
         // is the only linter that would run them.
         "no-use-before-define": "off",
         "import/no-duplicates": ["error", { "prefer-inline": true }],
-        // Allow voiding `this` to support `@bind` decorator
+        // `void` as a `this` parameter, which a `@bind` method read detached
+        // declares, passes, and `void` elsewhere is still reported
+        // (`repo:RD-150`).
         "typescript/no-invalid-void-type": [
           "error",
           { "allowAsThisParameter": true }

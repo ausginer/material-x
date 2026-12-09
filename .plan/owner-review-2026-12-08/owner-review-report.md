@@ -71,9 +71,28 @@ No row grows, so each ceiling moves down to its reading (`drag:DRD-76` property 
 
 - **`packages/drag/.plan/probes/callback-list/allocation.ts` is now `allocation.ts.txt`,** and `packages/drag/tsconfig.json` no longer includes it. The probe measures `queue()` and `stack()` from `kernel/callbacks.ts`, which `DRD-77` removes, so it no longer compiles. The links to it in drag's records point to the new name. `DRD-60` property 2's check of `tsconfig.json` was a one-time check of the rollback, and `DRD-60` calls its result historical.
 
+## Part B: the lint, `repo:RD-150`
+
+**Implemented 2026-12-09 by the implementer,** on the plan's Part B, with decisions at `fc817fe4c` (`repo:RD-150`, `drag:DRD-77` as its note of 2026-12-09 amends it, `drag:DRD-78`). The Spring is outside it.
+
+| Item | Now | Checks |
+| --- | --- | --- |
+| 13. The check of property 4 | The root `eslint.config.ts` exports `bindOverloadRestriction`, the architect's selector, and sets `no-restricted-syntax` to it for every TypeScript file, after oxlint's derived set. `packages/material-x/eslint.config.ts` adds it to its own list for `src` | With `@bind` removed from `Gesture`'s `raise`, and with it replaced by another decorator, drag's `just lint` fails with `no-restricted-syntax` on the implementation's line. `eslint --print-config` for `packages/material-x/src/button/button.ts` lists the entry beside the two `RD-136` entries ([`checks/rd-150-witnesses.txt`](checks/rd-150-witnesses.txt)) |
+| 14. The comments | `eslint.base.config.ts` says that oxlint runs `unbound-method` and that `eslint.config.ts` turns ESLint's form off, naming `RD-150`. `.oxlintrc.json`'s comment on `no-invalid-void-type` names `RD-150`. The root `eslint.config.ts` says the same at the `off` | — |
+| 15. `@bind` methods read detached | A `this: void` overload above the `@bind`: core's bind test (`increment`, `#decrement`), the macros example (`counter.ts`'s `#report`, `public.ts`'s `increment`, `main.ts`'s `increment` and `#describe`) and `.scripts/fixtures/macros/counter.ts`'s `increment`. The suppressions at `bind.browser.test.ts`, `example/lib/run.ts`, `example/src/main.ts` and `.scripts/macros.node.test.ts` go | Core's bind test passes. The macros suite passes after a clean build, and the example's expansion, library build, `run.ts` and page build pass; the library's `public.d.ts` declares `increment(this: void)` ([`checks/macros-example.txt`](checks/macros-example.txt)). `.scripts/macros.node.test.ts` passes |
+| 16. The other detachments | `// oxlint-disable-next-line typescript/unbound-method -- <reason>`: drag's 13 sites in `tests`, `activation.browser.test.ts`'s save of `requestAnimationFrame` (which gains its reason), `main.ts`'s read of `#firstSeen` (its reason names `@once`), `site/src/snapshot/page.ts`'s three, and `.scripts/ce-hmr.ts`'s two, whose reasons move into the directive. `git grep` finds no `eslint-disable` directive that names `unbound-method` in a code file | Below |
+| 17. `this: void` on the step and disposer types | `Drag.requestStep`, `Drag.use`, `DraggableController.requestStep` and `.use`, `DragDisposer`, and `Gesture`'s `Step`, `Disposer` and `enter`, and the session's `Disposer` and `requestStep`, declare `this: void`. `DRD-77`'s status loses its exception | New in `callbacks.declaration.test.ts`: a method declared `(this: Axis, …)` is refused at the four public signatures, and an arrow and a method with a `this: void` overload are accepted. With the four public types back without `this: void`, its four `@ts-expect-error` lines go unused |
+
+`callbacks.declaration.test.ts`'s four refused reads carry `@ts-expect-error` and, below it, an oxlint suppression whose reason is that the row is never run. Both directives apply to the line under them.
+
+**Checks:**
+
+- The root `just fmt`, then `just lint-fix`, changed no file. The root `just lint` then exits 0, 20 of 20 tasks, with no warning.
+- Typecheck passes in core, macros, drag and the root.
+- drag, Chromium: the whole suite passes, 70 files and 1290 tests.
+- `aube exec just size` in drag reads every row as in [`checks/size.txt`](checks/size.txt): the overloads are types.
+
 ## Open
 
-- **The root `just lint` fails in `@ydinjs/core` and `@ydinjs/macros`,** on the branch as the owner committed it at `e71459ebf`. The owner's `81a357ae6` turns oxlint's `unbound-method` on for the whole repository, and four sites read a `@bind`-bound private method without calling it: `packages/core/tests/bind.browser.test.ts:22` (a getter returns `this.#decrement`), `packages/macros/example/lib/src/counter.ts:19`, and `packages/macros/example/src/main.ts:22` and `:28`. Each detaches on purpose, to show that `@bind` keeps the method bound. `DRD-78` covers `packages/drag` only, so I didn't choose between a `this: void` overload and a suppression with its reason there. That is the architect's, or the owner's.
-
-- **The lint's place** (above): `DRD-78` properties 1 and 6 name ESLint and drag's own oxlint file, and the owner's `81a357ae6` puts both rules in the root's oxlint configuration. ESLint then reports each decided suppression as unused. That's for the architect: amend `DRD-78` to the owner's configuration, or move the rules back.
-- **The probe's retirement and the module list** (above) follow from `DRD-77` property 5, and no decision names them.
+- **The Spring** is the owner's, with Architect B's measurements. #653 stays a draft for it.
+- _Resolved on 2026-12-09:_ the root lint, the lint's place and the suppression form by `repo:RD-150`, implemented in Part B above. The probe's retirement and the module list by `DRD-77`'s note of 2026-12-09.

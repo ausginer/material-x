@@ -10,6 +10,7 @@ export class Counter {
     return this.count;
   }
 
+  #report(this: void): string;
   @bind #report(): string {
     return `count is ${this.count}`;
   }
