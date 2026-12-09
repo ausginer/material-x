@@ -1,0 +1,164 @@
+# At 3c7f48361, slot h, from the repository's root, on a clean tree:
+#   node probes/emulation-guards.ts <the 121 material-x *.browser.test.ts files that aren't visual>
+# Files that reach no emulating name are left out.
+== packages/material-x/tests/badge/badge.spec.browser.test.ts
+   emulating names: emulateForcedColors
+      44 emulateForcedColors: if (server.provider === 'playwright')
+     270 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+== packages/material-x/tests/card/interactive-card.spec.browser.test.ts
+   emulating names: emulateForcedColors
+      73 emulateForcedColors: if (server.provider === 'playwright')
+     476 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+== packages/material-x/tests/divider/divider.spec.browser.test.ts
+   emulating names: emulateForcedColors
+      61 emulateForcedColors: if (server.provider === 'playwright')
+     504 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+== packages/material-x/tests/forced-colors/forced-colors.spec.browser.test.ts
+   emulating names: emulateForcedColors, force, readAssigned, readState, read
+     278 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     285 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     292 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     302 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     310 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     321 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     337 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     349 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     368 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     383 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     403 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     415 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     429 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     452 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     468 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     488 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     504 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     527 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     566 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     578 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     739 readAssigned: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     748 readAssigned: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     759 readAssigned: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     770 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     800 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     813 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     825 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     868 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     900 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     978 readState: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     981 readState: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     987 readState: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     988 readState: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     989 readState: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     995 readState: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     996 readState: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+    1030 read: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+    1030 read: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+    1064 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+    1075 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+    1093 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+    1103 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+    1119 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+    1157 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+    1168 force: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+== packages/material-x/tests/list/sortable-list.browser.test.ts
+   emulating names: emulateReducedMotion, emulate
+     546 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+     566 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+    3187 emulate: skipIf(server.provider !== 'playwright')
+    3197 emulate: skipIf(server.provider !== 'playwright')
+    3215 emulate: skipIf(server.provider !== 'playwright')
+    3223 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+== packages/material-x/tests/loading-indicator/loading-indicator.browser.test.ts
+   emulating names: emulateReducedMotion, createReducedMotionIndicator
+      24 emulateReducedMotion: if (server.provider === 'playwright')
+     238 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     254 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     270 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+     273 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+     282 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+     285 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+== packages/material-x/tests/loading-indicator/loading-indicator.spec.browser.test.ts
+   emulating names: emulateForcedColors
+      52 emulateForcedColors: if (server.provider === 'playwright')
+     249 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+== packages/material-x/tests/navigation/navigation-item-reduced-motion.browser.test.ts
+   emulating names: emulateReducedMotion
+      18 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+      22 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+== packages/material-x/tests/navigation/navigation-rail-reduced-motion.browser.test.ts
+   emulating names: emulateReducedMotion
+      13 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+      17 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+== packages/material-x/tests/progress-indicator/circular-progress-indicator.browser.test.ts
+   emulating names: emulateReducedMotion, emulateForcedColors, createReducedMotionIndicator, createAfterReducedMotionChange
+     131 emulateReducedMotion: if (server.provider === 'playwright')
+     516 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     527 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     542 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     562 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     576 createAfterReducedMotionChange: skipIf(server.provider !== 'playwright')
+     592 createAfterReducedMotionChange: skipIf(server.provider !== 'playwright')
+     607 createAfterReducedMotionChange: skipIf(server.provider !== 'playwright')
+     692 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     693 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+== packages/material-x/tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts
+   emulating names: emulateForcedColors
+      48 emulateForcedColors: if (server.provider === 'playwright')
+     209 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+== packages/material-x/tests/progress-indicator/linear-progress-indicator.browser.test.ts
+   emulating names: emulateReducedMotion, createReducedMotionIndicator, createAfterReducedMotionChange
+      48 emulateReducedMotion: if (server.provider === 'playwright')
+     375 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     391 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     402 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     423 createReducedMotionIndicator: skipIf(server.provider !== 'playwright')
+     436 createAfterReducedMotionChange: skipIf(server.provider !== 'playwright')
+     453 createAfterReducedMotionChange: skipIf(server.provider !== 'playwright')
+== packages/material-x/tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts
+   emulating names: emulateForcedColors
+      78 emulateForcedColors: if (server.provider === 'playwright')
+     250 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+== packages/material-x/tests/reduced-motion.browser.test.ts
+   emulating names: setReducedMotion, computed, publicDuration, started, resting
+     151 setReducedMotion: UNGUARDED
+     768 computed: skipIf(server.provider !== 'playwright')
+     802 publicDuration: skipIf(server.provider !== 'playwright')
+     840 started: skipIf(server.provider !== 'playwright')
+     862 resting: skipIf(server.provider !== 'playwright')
+     873 setReducedMotion: skipIf(server.provider !== 'playwright')
+     879 setReducedMotion: skipIf(server.provider !== 'playwright')
+     898 setReducedMotion: skipIf(server.provider !== 'playwright')
+     924 setReducedMotion: skipIf(server.provider !== 'playwright')
+     955 setReducedMotion: skipIf(server.provider !== 'playwright')
+    1000 setReducedMotion: skipIf(server.provider !== 'playwright')
+    1002 setReducedMotion: skipIf(server.provider !== 'playwright')
+   row without its own emulation 808: 'should keep the time of mx-button’s border radius under a div that sets the multiplier to; hooks: afterEach@148
+== packages/material-x/tests/search/search-view.spec.browser.test.ts
+   emulating names: emulateForcedColors
+     519 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     525 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+== packages/material-x/tests/select/select-motion.browser.test.ts
+   emulating names: setReducedMotion, reduceMotion, withoutPreference
+      98 setReducedMotion: skipIf(server.provider !== 'playwright')
+     103 reduceMotion: skipIf(server.provider !== 'playwright')
+     105 withoutPreference: skipIf(server.provider !== 'playwright')
+     116 setReducedMotion: skipIf(server.provider !== 'playwright')
+     130 reduceMotion: skipIf(server.provider !== 'playwright')
+     132 withoutPreference: skipIf(server.provider !== 'playwright')
+     143 reduceMotion: skipIf(server.provider !== 'playwright')
+     145 withoutPreference: skipIf(server.provider !== 'playwright')
+     153 reduceMotion: skipIf(server.provider !== 'playwright')
+     155 withoutPreference: skipIf(server.provider !== 'playwright')
+== packages/material-x/tests/slider/slider.browser.test.ts
+   emulating names: emulateReducedMotion
+    2154 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+    2172 emulateReducedMotion: skipIf(server.provider !== 'playwright')
+== packages/material-x/tests/switch/switch-motion.browser.test.ts
+   emulating names: emulateReducedMotion, reduceMotion
+     110 reduceMotion: skipIf(server.provider !== 'playwright')
+     117 reduceMotion: skipIf(server.provider !== 'playwright')
+     126 reduceMotion: skipIf(server.provider !== 'playwright')
+== packages/material-x/tests/switch/switch.spec.browser.test.ts
+   emulating names: emulateForcedColors
+     506 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')
+     515 emulateForcedColors: skipIf(server.browser === 'webkit' || server.provider !== 'playwright')

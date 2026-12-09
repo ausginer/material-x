@@ -151,7 +151,10 @@ function skipOnStaleMediaResult(element: Element, context: TestContext): void {
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
   document.body.replaceChildren();
-  await setReducedMotion(false);
+
+  if (server.provider === 'playwright') {
+    await setReducedMotion(false);
+  }
 });
 
 /** `value`, a CSS time, in milliseconds. */
@@ -749,6 +752,23 @@ function eachRow<T>(
   }
 }
 
+// The row emulates no preference, so it runs in every engine, Safari's too.
+describe('repo:RD-149 property 1: an ancestor’s multiplier', () => {
+  it('should keep the time of mx-button’s border radius under a div that sets the multiplier to 0', async () => {
+    const reading = await durationsOf({
+      name: 'mx-button in a div',
+      mount: () =>
+        mount('<div style="--_motion: 0"><mx-button>Label</mx-button></div>')
+          .firstElementChild as HTMLElement,
+      expects: 'border-radius',
+    });
+    const radius = keysOf(reading, 'border-radius');
+
+    expect(radius).not.toEqual([]);
+    expect(radius.filter((key) => !(reading[key]! > 0))).toEqual([]);
+  });
+});
+
 describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
   describe('property 1: the computed durations', () => {
     const computed = async (c: Case, context: TestContext): Promise<void> => {
@@ -805,22 +825,6 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
         await publicDuration(...row, context);
       },
     );
-  });
-
-  describe('repo:RD-149 property 1: an ancestor’s multiplier', () => {
-    it('should keep the time of mx-button’s border radius under a div that sets the multiplier to 0', async () => {
-      const reading = await durationsOf({
-        name: 'mx-button in a div',
-        mount: () =>
-          mount('<div style="--_motion: 0"><mx-button>Label</mx-button></div>')
-            .firstElementChild as HTMLElement,
-        expects: 'border-radius',
-      });
-      const radius = keysOf(reading, 'border-radius');
-
-      expect(radius).not.toEqual([]);
-      expect(radius.filter((key) => !(reading[key]! > 0))).toEqual([]);
-    });
   });
 
   describe('#651 property 2: the hosts of the cards', () => {

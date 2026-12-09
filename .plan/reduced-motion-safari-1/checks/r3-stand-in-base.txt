@@ -1,0 +1,23 @@
+== chromium base:  18 files changed, 191 insertions(+), 241 deletions(-)
+190 passed, 650 failed, 65 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 0 passed, 47 failed, 0 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 1 failed, 0 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 1 failed, 0 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 0 passed, 51 failed, 0 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 0 passed, 45 failed, 0 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 4 failed, 0 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 3 failed, 0 skipped
+  tests/badge/badge.spec.browser.test.ts: 0 passed, 23 failed, 0 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 0 passed, 114 failed, 0 skipped
+  tests/divider/divider.spec.browser.test.ts: 0 passed, 58 failed, 0 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 213 failed, 0 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 0 passed, 28 failed, 0 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 0 passed, 32 failed, 0 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 0 passed, 28 failed, 0 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 1 failed, 0 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 1 failed, 0 skipped
+  error lines in the default reporter, by message:
+         2 AssertionError: expected false to be true // Object.is equality
+        54 Error: emulateForcedColors needs Playwright
+        32 Error: emulateReducedMotion needs Playwright

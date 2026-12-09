@@ -1,0 +1,22 @@
+== chromium reset:  18 files changed, 30 insertions(+), 30 deletions(-)
+190 passed, 380 failed, 335 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 1 failed, 64 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 0 passed, 29 failed, 18 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 0 passed, 41 failed, 10 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 0 passed, 37 failed, 8 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 0 failed, 4 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 0 failed, 3 skipped
+  tests/badge/badge.spec.browser.test.ts: 0 passed, 21 failed, 2 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 0 passed, 112 failed, 2 skipped
+  tests/divider/divider.spec.browser.test.ts: 0 passed, 57 failed, 1 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 0 failed, 213 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 0 passed, 30 failed, 2 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 0 failed, 1 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 0 failed, 1 skipped
+  error lines in the default reporter, by message:
+         6 Error: emulateForcedColors needs Playwright
+         5 Error: emulateReducedMotion needs Playwright

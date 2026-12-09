@@ -74,7 +74,9 @@ function springDuration(): number {
 }
 
 afterEach(async () => {
-  await commands.emulateForcedColors(false);
+  if (server.provider === 'playwright') {
+    await commands.emulateForcedColors(false);
+  }
 });
 
 async function resolveTokens(contract: string, ...tokens: readonly string[]) {
@@ -236,7 +238,9 @@ describe('mx-linear-progress-indicator visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(server.browser === 'webkit')('forced colors', () => {
+  describe.skipIf(
+    server.browser === 'webkit' || server.provider !== 'playwright',
+  )('forced colors', () => {
     // The indicator connects first: WebKit keeps a shared stylesheet's media
     // result when no connected shadow root uses it at the change.
     it.each(SHAPES)(
