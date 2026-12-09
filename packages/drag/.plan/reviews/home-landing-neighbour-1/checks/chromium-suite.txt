@@ -1,0 +1,5 @@
+ Test Files  70 passed (70)
+      Tests  1306 passed (1306)
+Type Errors  no errors
+   Start at  23:34:37
+   Duration  258.51s (tests 98%, worker 1%)

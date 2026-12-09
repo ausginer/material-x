@@ -1,0 +1,33 @@
+# Merge of origin/main at 9b9f2a769 into 0f1c9dd48, slot g, in packages/drag.
+# aube exec just size, with the three ceilings at 6792, 6741 and 7658:
+draggable alone                  6728 min   2422 gz   2189 br  7 modules
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+example: resize handle           9496 min   3607 gz   3265 br  9 modules
+example: drop zone              13626 min   5187 gz   4694 br  11 modules
+example: canvas group            9487 min   3573 gz   3261 br  9 modules
+freeDrag                        15610 min   5656 gz   5115 br  15 modules
+freeDrag + bounds + landing     16968 min   6171 gz   5583 br  17 modules
+sortable + y                    21651 min   7505 gz   6792 br  20 modules
+sortable + xy                   21344 min   7463 gz   6741 br  19 modules
+complete                        24174 min   8473 gz   7658 br  22 modules
+
+# The same, with packages/drag/src/sortable/operation.ts as at 9b9f2a769 (main):
+sortable + y                    21639 min   7500 gz   6785 br  20 modules
+sortable + xy                   21332 min   7458 gz   6736 br  19 modules
+complete                        24162 min   8468 gz   7653 br  22 modules
+# (the other seven rows read as above)
+
+# aube exec just test (Chromium, every project, the size rows included):
+ Test Files  72 passed (72)
+      Tests  1344 passed (1344)
+
+# MX_TEST_ENGINES=<engine> aube exec just test-engines tests/landing.browser.test.ts tests/displacement.browser.test.ts (the browser project):
+== chromium: landing and displacement
+ Test Files  2 passed (2)
+      Tests  197 passed (197)
+== firefox: landing and displacement
+ Test Files  2 passed (2)
+      Tests  197 passed (197)
+== webkit: landing and displacement
+ Test Files  2 passed (2)
+      Tests  197 passed (197)

@@ -1,0 +1,75 @@
+== m1 chromium
+      1 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'canceled' ], …(2) }
+      1 AssertionError: expected [ 'sortable/anchor-outside-container' ] to deeply equal []
+      1  × |browser (chromium)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and the verdict is canceled (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and the verdict is canceled (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and the verdict is canceled (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and rejects (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and rejects (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and rejects (#632)
+      1  × |browser (chromium)| tests/displacement.browser.test.ts:788 > #265 a return that has no place to go > should skip a landing with no report when the home gap's neighbor left the container (#632)
+      1  Test Files  2 failed (2)
+      1       Tests  7 failed | 189 skipped (196)
+== m1 firefox
+      2 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'canceled' ], …(2) }
+      1 AssertionError: expected [ 'sortable/anchor-outside-container' ] to deeply equal []
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and the verdict is canceled (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and the verdict is canceled (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and the verdict is canceled (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and rejects (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and rejects (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and rejects (#632)
+      1  × |browser/firefox (firefox)| tests/displacement.browser.test.ts:788 > #265 a return that has no place to go > should skip a landing with no report when the home gap's neighbor left the container (#632)
+      1  Test Files  2 failed (2)
+      1       Tests  7 failed | 189 skipped (196)
+== m1 webkit
+      2 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'canceled' ], …(2) }
+      1 AssertionError: expected [ 'sortable/anchor-outside-container' ] to deeply equal []
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and the verdict is canceled (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and the verdict is canceled (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and the verdict is canceled (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and rejects (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and rejects (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and rejects (#632)
+      1  × |browser/webkit (webkit)| tests/displacement.browser.test.ts:788 > #265 a return that has no place to go > should skip a landing with no report when the home gap's neighbor left the container (#632)
+      1  Test Files  2 failed (2)
+      1       Tests  7 failed | 189 skipped (196)
+== m2 chromium
+      1 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'canceled' ], …(2) }
+      1  ✓ |browser (chromium)| tests/displacement.browser.test.ts:788 > #265 a return that has no place to go > should skip a landing with no report when the home gap's neighbor left the container (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and the verdict is canceled (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and the verdict is canceled (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and the verdict is canceled (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and rejects (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and rejects (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and rejects (#632)
+      1  Test Files  1 failed | 1 passed (2)
+      1       Tests  6 failed | 1 passed | 189 skipped (196)
+== m2 firefox
+      2 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'canceled' ], …(2) }
+      1  ✓ |browser/firefox (firefox)| tests/displacement.browser.test.ts:788 > #265 a return that has no place to go > should skip a landing with no report when the home gap's neighbor left the container (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and the verdict is canceled (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and the verdict is canceled (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and the verdict is canceled (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and rejects (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and rejects (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and rejects (#632)
+      1  Test Files  1 failed | 1 passed (2)
+      1       Tests  6 failed | 1 passed | 189 skipped (196)
+== m2 webkit
+      2 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'canceled' ], …(2) }
+      1  ✓ |browser/webkit (webkit)| tests/displacement.browser.test.ts:788 > #265 a return that has no place to go > should skip a landing with no report when the home gap's neighbor left the container (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and the verdict is canceled (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and the verdict is canceled (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:801 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and the verdict is canceled (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and rejects (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and rejects (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:766 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and rejects (#632)
+      1  Test Files  1 failed | 1 passed (2)
+      1       Tests  6 failed | 1 passed | 189 skipped (196)

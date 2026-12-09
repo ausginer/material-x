@@ -748,6 +748,118 @@ describe('drag:DRI-13 sortable landing after the commit', () => {
     expect([outcomes, faultMessages()]).toEqual([['rejected'], []]);
   });
 
+  // The home gap's neighbor that the placeholder is moved against: the row
+  // after the item's place, or the row before it for the last item.
+  const neighbors = [
+    ['removes the row before the last item', 'r3', -60, 'r2', false],
+    ['removes the row after the first item', 'r0', 60, 'r1', false],
+    [
+      'moves the row after the first item to another list',
+      'r0',
+      60,
+      'r1',
+      true,
+    ],
+  ] as const;
+
+  it.each(neighbors)(
+    'should skip the home landing with no report when the consumer %s and rejects (#632)',
+    async (_name, dragged, dy, neighbor, moved) => {
+      const list = makeList(4);
+      const other = document.createElement('div');
+      const outcomes: string[] = [];
+
+      document.body.append(other);
+      basicSortable(list, {
+        landing: landing({ duration: 1000 }),
+        onReorder() {
+          if (moved) {
+            other.append(row(neighbor));
+          } else {
+            row(neighbor).remove();
+          }
+
+          return ReorderResolution.reject('no');
+        },
+        onEnd(result) {
+          outcomes.push(result.type);
+        },
+      });
+      await grab(`#${dragged}`, 0, dy);
+      await release();
+
+      // Within the 1000 ms that a landing of the item would still be running.
+      expect({
+        outcomes,
+        faults: faultMessages(),
+        animations: row(dragged).getAnimations().length,
+      }).toEqual({ outcomes: ['rejected'], faults: [], animations: 0 });
+    },
+  );
+
+  // The row before a middle item's home gap isn't the neighbor that the
+  // placeholder is moved against, so the gap keeps its place.
+  it('should run the home landing with no report when the consumer removes the row before a middle item and rejects (#632)', async () => {
+    const list = makeList(4);
+    const outcomes: string[] = [];
+
+    basicSortable(list, {
+      landing: landing({ duration: 1000 }),
+      onReorder() {
+        row('r0').remove();
+        return ReorderResolution.reject('no');
+      },
+      onEnd(result) {
+        outcomes.push(result.type);
+      },
+    });
+    await grab('#r1', 0, 60);
+    await release();
+
+    // Within the 1000 ms that the landing of the item runs.
+    expect({
+      outcomes,
+      faults: faultMessages(),
+      lands: row('r1').getAnimations().length > 0,
+    }).toEqual({ outcomes: ['rejected'], faults: [], lands: true });
+  });
+
+  it.each(neighbors)(
+    'should skip the home landing with no report when the consumer %s and the verdict is canceled (#632)',
+    async (_name, dragged, dy, neighbor, moved) => {
+      const list = makeList(4);
+      const other = document.createElement('div');
+      const outcomes: string[] = [];
+
+      document.body.append(other);
+      const controller = basicSortable(list, {
+        landing: landing({ duration: 1000 }),
+        onReorder() {
+          if (moved) {
+            other.append(row(neighbor));
+          } else {
+            row(neighbor).remove();
+          }
+
+          return new Promise<never>(() => {});
+        },
+        onEnd(result) {
+          outcomes.push(result.type);
+        },
+      });
+      await grab(`#${dragged}`, 0, dy);
+      await release();
+      controller.requestCancel();
+      await frames();
+
+      expect({
+        outcomes,
+        faults: faultMessages(),
+        animations: row(dragged).getAnimations().length,
+      }).toEqual({ outcomes: ['canceled'], faults: [], animations: 0 });
+    },
+  );
+
   it('should skip the home landing with no report when a cancel is requested after the root left the document (#200)', async () => {
     const list = makeList(4);
     const outcomes: string[] = [];
