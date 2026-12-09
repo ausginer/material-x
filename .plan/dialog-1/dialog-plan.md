@@ -1,8 +1,8 @@
 # `mx-dialog`, the basic and the full-screen dialog — plan
 
-**Status: decided as [`repo:RD-151`](../decisions/RD-151.md), with four questions for the owner. The owner reviews this plan before any implementation.** Written by the architect on 2026-12-09, on the coordinator's task for #659, a member of epic #420, on `material-x/dialog-1` from `origin/main` at `a320b8b56`. The owner chose one plan for both dialogs. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-151`](../decisions/RD-151.md), as amended on the owner's answers, with no question open. Ready for an implementer on this branch.** Written by the architect on 2026-12-09, on the coordinator's task for #659, a member of epic #420, on `material-x/dialog-1` from `origin/main` at `a320b8b56`. The owner chose one plan for both dialogs. Where the decision and this plan differ, the decision governs. Size: large.
 
-[The owner's questions](#the-owners-questions) Q1 to Q4 each name a recommendation, which `RD-151` writes as its property until the owner answers. An answer that differs amends the decision before the implementation starts.
+**Amended 2026-12-09 by the architect,** on the owner's answers to [the owner's questions](#the-owners-questions), relayed by the coordinator. Q1, Q2 and Q4 take the recommended option (a). Q3 takes (c): the page chooses light dismiss with `closedby="any"`, and without it a click on the scrim doesn't close the dialog. `RD-151` property 8 is amended. The element's table, D5, the new D20, the witnesses, the documentation, the size and the stopping boundary follow it. The [probe](probes/light-dismiss.ts) of light dismiss is added to the readings.
 
 ## Readings
 
@@ -38,6 +38,10 @@
     - a second Escape after a prevented first one is prevented again, with a key press between them;
     - `@starting-style` is supported in all three, and the `overlay` property only in Chromium;
     - 100 ms into a 400 ms exit of `opacity`, with `display` and `overlay` transitioned `allow-discrete`, Chromium still draws the dialog at its place at opacity 0.75, and Firefox and WebKit no longer draw it. A click there reaches the page in all three.
+  - [`probes/light-dismiss.ts`](probes/light-dismiss.ts), output in [`checks/light-dismiss.txt`](checks/light-dismiss.txt), added for the amendment, with a `<dialog closedby="any">` in a shadow tree, opened from a focused page button after a `close('ok')`:
+    - a click outside it fires a cancellable `cancel`, then `close`, and returns focus to the button, in all three. `returnValue` stays `"ok"` in all three;
+    - with `cancel` prevented, the click leaves it open, in all three;
+    - a click on the dialog's own box, outside its content, leaves it open, in all three.
 
 ## The element
 
@@ -45,7 +49,7 @@
 | --- | --- |
 | Tag, entry | `mx-dialog`, `dialog/dialog` in `files.json`, typed in `react.ts` |
 | Category | Native container: `<dialog class="host" part="impl" closedby="closerequest">`, the shadow root's only root element. The host is `display: contents` |
-| Attributes | `layout`: `'full-screen'`. Omitted, the basic dialog. `alert`, boolean: the role `alertdialog`, Q2's recommended option |
+| Attributes | `layout`: `'full-screen'`. Omitted, the basic dialog. `alert`, boolean: the role `alertdialog` (Q2). `closedby`: `'any'`, a click outside the dialog closes it. Omitted, it doesn't (Q3) |
 | Properties | `returnValue`, read and set. `open`, read-only |
 | Methods | `showModal()`, `close(returnValue?)`, `requestClose(returnValue?)` |
 | Events | `cancel`, cancellable, at the host, before a close request closes the dialog. `close`, at the host, each time it closes |
@@ -76,10 +80,10 @@ and calls `close('cancel')` and `close('discard')` from the two buttons' `click`
 2. **A native modal `<dialog>`** (property 2), the search view's mechanism: the top layer, the inert page, Escape, the return of focus and `cancel` come from the platform in the three engines, which the probes read. A popover doesn't make the page inert, and Material's dialog is modal.
 3. **The dialog owns its open state** (property 3), as the search view, the select and the menu own theirs, for `RD-113`'s reason: a close request closes a native dialog, and HTML skips the cancellable `cancel` without a user activation, so a consumer's `open` attribute couldn't stay true. No `show()`: Material's dialog is modal.
 4. **Close reasons are the platform's** (property 4): `returnValue`, `close(value)`, `requestClose(value)`, and `cancel` and `close` at the host. `showModal()` sets `returnValue` to `""`, because the engines differ after a reopening and a page reads it to tell how the dialog closed. A page that confirms the discarding of changes prevents `cancel` and opens a basic dialog over the full-screen one.
-5. **Initial focus** (property 5) is the dialog's own, because the engines differ when the content is slotted. Q1.
-6. **Role and name** (property 7). Named by the headline, or by a host `aria-label`. Role: Q2.
-7. **Tab order** (property 6). Q4.
-8. **The scrim** (property 8). Q3.
+5. **Initial focus** (property 5) is the dialog's own, because the engines differ when the content is slotted: the first slotted element with `autofocus`, else the first slotted element that takes focus, else the dialog. Q1 (a).
+6. **Role and name** (property 7). Named by the headline, or by a host `aria-label`. The role is `dialog`, and `alertdialog` with `alert`. Q2 (a).
+7. **Tab order** (property 6) is the platform's, with no wrap. Q4 (a).
+8. **The scrim** (property 8) doesn't close the dialog, unless the page sets `closedby="any"`. Q3 (c).
 9. **Motion: a fade** (property 11), as Material's video. Under `repo:RD-148` an opacity keeps its time, so reduced motion changes nothing in it.
 
 ## Tokens
@@ -106,7 +110,7 @@ and calls `close('cancel')` and `close('discard')` from the two buttons' `click`
 
 ## Required properties and their witnesses
 
-Every spec row compares rendered values with tproc's as the `test-visual-contract` skill says, or with a literal that cites the official page. Rows name no engine, except the accessibility tree rows, which read Chromium's tree as `repo:RD-99`'s P11 does, and the exit row, which only Chromium can show while Firefox and WebKit don't transition `overlay`. Each such property is also held by a row on its mechanism in every engine. Rows marked with a question follow the owner's answer, and are written here for the recommended option.
+Every spec row compares rendered values with tproc's as the `test-visual-contract` skill says, or with a literal that cites the official page. Rows name no engine, except the accessibility tree rows, which read Chromium's tree as `repo:RD-99`'s P11 does, and the exit row, which only Chromium can show while Firefox and WebKit don't transition `overlay`. Each such property is also held by a row on its mechanism in every engine. Rows marked with a question follow the owner's answer to it.
 
 | # | Property (`RD-151`) | Witness |
 | --- | --- | --- |
@@ -114,7 +118,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | D2 | **The basic content.** The headline in `headline.type` and `.color`, start-aligned, 16px above the content. The content in `supporting-text.type` and `.color`, which slotted text inherits. The actions 24px below the content, at the end, 8px apart, in their slotted order; when they don't fit on one line, they wrap and stay at the end. | A spec row with two text buttons, LTR and RTL, and one with long labels. It fails if RTL doesn't mirror. |
 | D3 | **The icon.** A slotted `mx-icon` takes `with-icon.icon.color` and `.size`, and is centred, 16px above the headline, which is centred too. Without an icon the headline is at the start. | A spec row with and without the icon, LTR and RTL. |
 | D4 | **The basic dialog scrolls inside.** With content taller than the dialog allows, the headline and the actions stay in place while the content scrolls between them. Scrolling the content past its end with the wheel doesn't scroll the page. Scrolling the page leaves the dialog where it is. | A browser row with real wheel input. It fails without `overscroll-behavior` on the content, or with the dialog scrolling as a whole. |
-| D5 | **The scrim** (Q3). The basic dialog's backdrop is `md.sys.color.scrim` at 0.32. A click on it leaves the dialog open, and no event of the dialog's fires. | A spec row on the backdrop's computed colour, and a browser row with a real click. It fails with `closedby="any"`. |
+| D5 | **The scrim** (Q3). The basic dialog's backdrop is `md.sys.color.scrim` at 0.32. Without `closedby`, and with `closedby="closerequest"`, a real click on it leaves the dialog open, and neither `cancel` nor `close` fires at the host. | A spec row on the backdrop's computed colour, and a browser row per attribute state with a real click. It fails with the template's `closedby` as `any`. |
 | D6 | **The full-screen container.** At 412×915 and at 800×600 it covers the window, in `container.color`, with `container.shape`'s square corners, no shadow and no visible backdrop. | A spec row per window. |
 | D7 | **The full-screen header.** `header.container.height` tall, in `header.container.color`. A slotted 48px `mx-icon-button` in `close` puts its icon 16px from the start edge, in `header.icon.color` and `.size`. The headline starts 56px from the start edge, or 24px without a close button, in `header.headline.type` and `.color`, on one line, and ends with an ellipsis when it doesn't fit. A slotted text button in `actions` ends 12px from the end edge, 8px or more after the headline. | A spec row with and without a close button, with a long headline, LTR and RTL. |
 | D8 | **The full-screen header on scroll.** While the content is scrolled from its start, the header is `header.on-scroll.container.color` with `header.on-scroll.container.elevation`'s level-2 shadow. Scrolled back, it is `header.container.color` with no shadow. | A spec row before, during and after a real scroll. It fails without the on-scroll state. |
@@ -129,12 +133,14 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | D17 | **`hidden`.** An open dialog with `hidden` stays open and modal, and shows again without it, as `RD-113` property 3 says of the search view. | A browser row. `tests/core/hidden.browser.test.ts` opens the dialog before its rows, as it opens the search view. |
 | D18 | **The fade.** Opening fades the dialog and its backdrop in from opacity 0 on `expressive.default-effects`, with its duration. Closing fades them out on `expressive.fast-effects`, with its duration, and transitions `display` and `overlay` with `allow-discrete` for that time. No other property animates. Under `prefers-reduced-motion: reduce`, the durations are the same. | A browser row on the running animations and the computed transitions, as `select-motion.browser.test.ts` reads them. In Chromium, a row that reads the dialog drawn at its place, between opacity 0 and 1, partway through its exit, because only Chromium transitions `overlay`. `tests/reduced-motion.browser.test.ts` lists the dialog. |
 | D19 | **Forced colors.** The basic container draws a 1px `CanvasText` edge along its shape. The full-screen header draws a 1px `CanvasText` edge at its block end while the content is scrolled. | A spec row under the existing emulation command. Like the package's other forced-colors rows, it is skipped in WebKit, which Playwright doesn't emulate. |
+| D20 | **Light dismiss** (Q3). With `closedby="any"`, a real click on the scrim fires `cancel` at the host, then closes the dialog: `close` fires once at the host, `returnValue` is `""`, also after a `close('ok')` before the opening, and focus returns to the element that had it when the dialog opened. With the host's `cancel` prevented, the click leaves the dialog open, and only `cancel` fires. A real click on the dialog's own padding leaves it open. Setting `closedby="any"` on an open dialog, and removing it, takes effect for the next click. | Browser rows with real clicks. They fail when the attribute isn't given to the dialog, or when the host's `cancel` isn't forwarded to the dialog's. |
 
 **Witnesses for the implementer's report, in Chromium unless the row says otherwise:**
 
 - the dialog's initial-focus step removed: D12's `<form>` case fails;
 - the reset of `returnValue` removed: D11 fails in Firefox, which runs that file only, as the [rule](../../.agents/docs/test-architecture.md#engines-in-development-and-in-review) allows;
-- `closedby="any"`: D5's click row fails;
+- the template's `closedby` as `any`: D5's click rows fail;
+- the host's `closedby` not given to the dialog: D20's closing row fails;
 - the host's `cancel` not forwarded to the dialog's: D13's prevented rows fail;
 - `overscroll-behavior` removed from the content: D4's page row fails;
 - `show()` in place of `showModal()`: D11 fails;
@@ -162,7 +168,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | --- | --- | --- |
 | node | `tests/support/visual-contracts.node.ts` and its test | The dialog's packages registered from its `styles/*/tokens.ts` |
 | spec | `tests/dialog/dialog.spec.browser.test.ts` | D1 to D3, D5's colour, D6 to D9, D19 |
-| browser | `tests/dialog/dialog.browser.test.ts`, `dialog-motion.browser.test.ts` | D4, D5's click, D10 to D18 |
+| browser | `tests/dialog/dialog.browser.test.ts`, `dialog-motion.browser.test.ts` | D4, D5's clicks, D10 to D18, D20 |
 | visual | `tests/dialog/dialog.visual.browser.test.ts` | V1 to V8 |
 | suites that list elements | `tests/axe.browser.test.ts` (the dialog open, in both layouts), `hidden.browser.test.ts`, `reduced-motion.browser.test.ts`, `traits-baseline.browser.test.ts`, `press-target`, `preflight-restore`, `package-entries.node.test.ts`, `manifest-exports.node.test.ts` | The element, as each suite lists the others |
 
@@ -177,6 +183,7 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 - the layout chosen by the page's window size class, and the change of `layout` on a dialog that stays open;
 - the close reasons: each button calls `close(value)`, and the page reads `returnValue` at `close`. A `<form method="dialog">` in the dialog doesn't close it;
 - unsaved changes: the page prevents `cancel` and opens a basic dialog over the full-screen one;
+- light dismiss: `closedby="any"`, for a dialog that a page lets a click on the scrim close, and the `cancel` and `close` that it fires;
 - the headline as a heading element of the page's level, and `aria-label` when there is no headline;
 - `autofocus` on the action or the field that the page wants focused, and a page that calls `focus()` on a field inside its own content after `showModal()`;
 - placing a basic dialog with `::part(impl)`;
@@ -194,7 +201,7 @@ How the template places the slots in the two layouts, how the full-screen header
 
 ## Size
 
-No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `dialog/dialog` and `complete`, and `complete` without the dialog, by composition (`CONTRIBUTING.md` §15). The search view, with the same `<dialog>` mechanism, roving focus and a field, read 2562 B. The dialog has no field and no roving focus, and has two token sets and the header's scroll observer, so its reading is expected to be of the same order. A reading above 4 KB returns to the architect with the composition of the entry.
+No limit applies before the first release (`repo:RD-24`). The report gives Brotli for `dialog/dialog` and `complete`, and `complete` without the dialog, by composition (`CONTRIBUTING.md` §15). The search view, with the same `<dialog>` mechanism, roving focus and a field, read 2562 B. The dialog has no field and no roving focus, and has two token sets, the header's scroll observer and two attributes that it gives the dialog, `closedby` and `alert`'s role, so its reading is expected to be of the same order. A reading above 4 KB returns to the architect with the composition of the entry.
 
 ## Stopping boundary
 
@@ -202,20 +209,20 @@ The implementer stops and returns to the architect if any of these happen:
 
 - a row needs an engine condition, other than the Chromium tree rows, D18's Chromium exit row, and the forced-colors row in WebKit;
 - the dialog's initial focus can't be met in an engine without reading descendants of the slotted elements;
-- one Escape doesn't close the dialog, a prevented `cancel` doesn't keep it open, or focus doesn't return to the opener, in an engine;
+- one Escape, or a click on the scrim with `closedby="any"`, doesn't close the dialog, a prevented `cancel` doesn't keep it open, or focus doesn't return to the opener, in an engine;
 - an engine renders slotted content outside the top layer, or the full-screen header can't stay in place over the scrolling content without script;
 - the dialog's name isn't the slotted headline's text in Chromium's tree;
 - the size reading is above 4 KB.
 
 ## The owner's questions
 
-Each is open, and `RD-151` writes the recommended option until the owner answers.
+**Answered 2026-12-09 by the owner,** relayed by the coordinator: Q1 (a), Q2 (a), Q3 (c) and Q4 (a). No question is open. `RD-151`'s amendment of that day records the answers, and the decision governs where the options below differ from it.
 
 ### Q1 — Which element takes focus when a dialog opens without `autofocus`?
 
 Material says the first interactive element. Chromium focuses the first focusable element in the flat tree, nested ones included; Firefox and WebKit focus the dialog and ignore a slotted `autofocus` ([probe](checks/slotted-dialog.txt)). `RD-125` lets a component read its slotted elements, and not their descendants, without a decision that names the exception.
 
-- **(a) Recommended: the slotted elements themselves.** The first slotted element with `autofocus`, else the first slotted element that takes focus, in the template's order, else the dialog. It meets Material's rule when the interactive elements are slotted, as the actions and the close button are, and reads nothing beyond `RD-125`. A field nested in a slotted `<form>` isn't found: a page that wants it focused gives it focus after `showModal()`, and the documentation shows it.
+- **(a) Recommended, and chosen: the slotted elements themselves.** The first slotted element with `autofocus`, else the first slotted element that takes focus, in the template's order, else the dialog. It meets Material's rule when the interactive elements are slotted, as the actions and the close button are, and reads nothing beyond `RD-125`. A field nested in a slotted `<form>` isn't found: a page that wants it focused gives it focus after `showModal()`, and the documentation shows it.
 - **(b)** The same, through the descendants of the slotted elements, as an exception to `RD-125` that `RD-151` names. Material's rule holds for nested fields too, at the cost of a walk of the page's content at each opening and of the exception.
 - **(c)** `autofocus` on a slotted element, else the dialog itself, in every engine. The smallest, and Material's rule holds only where the page marks the element.
 
@@ -223,7 +230,7 @@ Material says the first interactive element. Chromium focuses the first focusabl
 
 Material: _"On web, basic dialogs should have the alert dialog role."_ ARIA reserves `alertdialog` for an urgent message that interrupts, and a screen reader announces its description at once. Material's basic dialogs also hold lists to choose from and pickers.
 
-- **(a) Recommended: `dialog`, and `alertdialog` with a boolean `alert` attribute,** which also describes the dialog by its content. Material's alerts and confirmations get the role the page asks for, and a list dialog isn't announced as an alert.
+- **(a) Recommended, and chosen: `dialog`, and `alertdialog` with a boolean `alert` attribute,** which also describes the dialog by its content. Material's alerts and confirmations get the role the page asks for, and a list dialog isn't announced as an alert.
 - **(b)** `alertdialog` for every basic dialog, `dialog` for the full-screen one, and no attribute. Material's sentence as it stands.
 - **(c)** `dialog` only.
 
@@ -235,11 +242,13 @@ Material says basic dialogs remain until _"confirmed, dismissed, or a required a
 - **(b)** Yes, always, as a light dismiss: `closedby="any"`.
 - **(c)** The page's choice, through an attribute that sets `closedby`. One more attribute, and two behaviours to test.
 
+**The owner chose (c),** with (a)'s behaviour as the default: under (a), a page that is required to close its dialog on a click on the scrim couldn't do it. The attribute is `closedby`, with the one value `any`, as `RD-151` property 8 says.
+
 ### Q4 — Does Tab wrap from the last element to the first?
 
 Material's keyboard table wraps Tab and Shift+Tab inside the dialog. A native modal dialog doesn't: past its last element focus goes to the browser's own interface, or to the inert document in a test, and comes back on the next Tab. No element of the page can take focus ([probe](checks/slotted-dialog.txt)).
 
-- **(a) Recommended: the platform's order, no wrap.** No machinery, the browser's interface stays reachable, and the order matches every native modal dialog. Escape always closes.
+- **(a) Recommended, and chosen: the platform's order, no wrap.** No machinery, the browser's interface stays reachable, and the order matches every native modal dialog. Escape always closes.
 - **(b)** The dialog wraps Tab and Shift+Tab itself, as Material's table says. It needs a handler or two focusable sentinels in the shadow tree, a check of what takes focus among the slotted elements, and rows per engine for each edge.
 
 ## Not read

@@ -1,0 +1,12 @@
+chromium 158.0.8127.18
+  events: open false, events [cancel cancelable, close], returnValue "ok", focus opener
+  prevented: open true, events [cancel cancelable], returnValue "ok", focus d
+  inside: open true, events [], returnValue "ok", focus d
+firefox 159.0
+  events: open false, events [cancel cancelable, close], returnValue "ok", focus opener
+  prevented: open true, events [cancel cancelable], returnValue "ok", focus d
+  inside: open true, events [], returnValue "ok", focus d
+webkit 27.2
+  events: open false, events [cancel cancelable, close], returnValue "ok", focus opener
+  prevented: open true, events [cancel cancelable], returnValue "ok", focus d
+  inside: open true, events [], returnValue "ok", focus d
