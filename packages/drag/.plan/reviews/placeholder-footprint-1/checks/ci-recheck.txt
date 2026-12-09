@@ -1,0 +1,14 @@
+# verify run 48191492300 on 9ea4a8b14 (gh run view), completed: success
+scope: success
+static: success
+system-deps (firefox): success
+system-deps (webkit): success
+system-deps (chromium): success
+records: skipped
+firefox: success
+docs: success
+measurements: success
+chromium: success
+webkit: success
+deploy: skipped
+verify: success
