@@ -128,3 +128,26 @@ So the new row passes before the repair, as #632 r1 says, and it catches a repai
 **`reviewer-2`.** `DRD-75`'s status keeps its sentence as written at `1a39fad2c`: _"Property 2 and property 4's last sentence are #632's, and are not implemented yet."_ It adds _"**Implemented** by #639: property 2 and property 4's last sentence, with the owner's approval of its size on 2026-12-08"_ and names no branch. The architect's dated note of `2bd84177d` is unchanged.
 
 **Checks** ([`checks/r1-checks.txt`](checks/r1-checks.txt)). `landing` and `displacement` pass 197 of 197 in Chromium, Firefox and WebKit, in the browser project. Drag's suite passes in Chromium, 1308 in 70 files. `just size` reads 6777, 6722 and 7641, and the control holds at 2189. fmt, lint-fix, fmt and lint are clean on `landing.browser.test.ts`, and `just typecheck` in drag is clean.
+
+## #635 merged first: the merge of `9b9f2a769`
+
+#635 (#289, `drag:DRD-74`) merged into `main` before this unit. It changes `sortable/behavior.ts`, `placement.ts` and `y.ts`, and moves the same three ceilings to its readings, 6785, 6736 and 7653. `main` at `9b9f2a769` adds #654, which changes only the site. The merge of `origin/main` at `9b9f2a769` (no rebase) conflicts in two files. `contract.md` keeps both units' change-record rows: this unit's `DRI-13` row and #635's `DRI-14`, `DRI-15`, `DRI-22` row. `bench/size/measure.ts` conflicts on the three ceilings. `main` changes no line of `operation.ts`, so the merged file is this branch's.
+
+**The owner approved 6792, 6741 and 7658** on 2026-12-09, relayed by the coordinator as `639-size3` answer (a). The ceilings move to the readings (`drag:DRD-68` property 3 with `drag:DRD-76`). `aube exec just size` in `packages/drag` on the merged tree ([`checks/size-9b9f2a769.txt`](checks/size-9b9f2a769.txt)), with `main`'s `operation.ts` for the `main` column:
+
+| Row | `main` (`9b9f2a769`) and its ceiling | Reading, the new ceiling | against `main` |
+| --- | --: | --: | --: |
+| draggable alone (control 2189) | 2189 | 2189 | 0 |
+| draggable + lift | 4054 | 4054 | 0 |
+| example: resize handle | 3265 | 3265 | 0 |
+| example: drop zone | 4694 | 4694 | 0 |
+| example: canvas group | 3261 | 3261 | 0 |
+| freeDrag | 5115 | 5115 | 0 |
+| freeDrag + bounds + landing | 5583 | 5583 | 0 |
+| sortable + y | 6785 | 6792 | +7 |
+| sortable + xy | 6736 | 6741 | +5 |
+| complete | 7653 | 7658 | +5 |
+
+No row reads above the approved figure, and the control holds at 2189. `just size` exits 0.
+
+**Checks on the merged tree** ([`checks/size-9b9f2a769.txt`](checks/size-9b9f2a769.txt)). Drag's suite passes in Chromium, 1344 in 72 files, the size rows included. `landing` and `displacement` pass 197 of 197 in Chromium, Firefox and WebKit, in the browser project. fmt, lint-fix, fmt and lint are clean on `bench/size/measure.ts`, and `just typecheck` in drag is clean.
