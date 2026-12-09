@@ -83,17 +83,35 @@ No owner question is open. `RF-107` settles the policy, the mechanism and the pr
 Ruled by the architect under [`repo:RD-8`](../decisions/RD-8.md), on the coordinator's task. The inputs are the recheck's [`reviewer-6`](../reviews/reduced-motion-1/recheck-rd149-claude.md) at `afce1b57b` and the implementer's [reading](reduced-motion-report.md#reviewer-6-the-sweeps-webkit-failures-come-from-webkit-not-from-the-rows-wait) at `93104ece0`.
 
 - **The cause is WebKit's, and it reaches the product.** Under `reduce`, `matchMedia` matches, and a document sheet and another element's shadow root apply the media rule. A material-x root keeps the host sheet's result from before the change, a later read and a fresh clone of the FAB included, until the host sheet changes again. A page can reach the state by connecting elements and changing the setting, so it is a defect in WebKit and not in the rows. It is #655, tier A, because a consumer sees motion. `RD-8` property 4 routes a product cause as a unit of its own.
-- **The rows are skipped in WebKit,** not changed and not marked to fail. They are intermittent, and `RD-8` property 4 skips an intermittent row in the engine where it fails. A row that touched the host sheet before it read, or that ran in a fresh document, would hide the state that a page reaches. Seven rows are skipped, below `RD-8` property 5's stop of 15.
+- **The rows are skipped in WebKit,** not changed and not marked to fail. They are intermittent, and `RD-8` property 4 skips an intermittent row in the engine where it fails. A row that touched the host sheet before it read, or that ran in a fresh document, would hide the state that a page reaches. Seven rows are skipped, below `RD-8` property 5's stop of 15. _Replaced by the ruling of the same day below: the seven rows at `e105b22ea` weren't enough._
 - **#401's repair stays as it is.** The sequence that escapes it isn't known: the probe of one extended FAB found none in 300 iterations. A change made now would have no row to show that it works. Touching the host sheet at each connection would restyle every element at each connection. #655 property 1 finds the sequence first.
 - **#646 can be accepted with #655 registered and its property 2 met.** #183's other WebKit rows run, `RD-149`'s witnesses hold in all three engines, and the recheck's required property is to limit or register the cause as `RD-8` says.
 - **No WebKit bug report is owed yet.** The only reproduction is the sweep, which needs material-x's build and passes for one element alone. #655 property 1 asks for a page without material-x when the sequence doesn't need it, and the owner files the report from that page. #401's mechanism has no report either. The owner may file it now from the stand-in shadow trees of #401's evidence, which need no material-x, and add #655's page to it later.
 
-**What #646 owes:**
+**What #646 owed** under #655 r0, done at `e105b22ea`, and replaced by the ruling below:
 
 1. #655 property 2 in `packages/material-x/tests/reduced-motion.browser.test.ts`: the seven rows skipped in WebKit only, their titles naming #655, and every other row running in WebKit.
 2. The report records the treatment under its `reviewer-6` section, names #655, and lists the rows. The file's header says that some rows are skipped in WebKit for #655.
 3. The pull request's description names #655 as the WebKit limit, with no closing keyword.
 4. Checks: the file passes in Chromium. In WebKit, it passes with the seven rows skipped and no other row skipped. `verify` passes on the head.
+
+### `reviewer-6`: ruled again (2026-12-09, at `e105b22ea`)
+
+With #655 r0's seven rows skipped in WebKit, two more rows failed in 15 runs there, _"mx-text-field outlined, blurred"_ and _"mx-select"_. The first failed once more in 30 instrumented runs, with #655's signature ([readings](checks/655-skips-webkit.txt)). #655 r1, its Amendment 1, replaces property 2's list with a rule.
+
+- **A list can't bound the fault.** Every row that reads an element mounted under `reduce` can meet it, and a row joins the list only after it has failed. CI's `webkit` job would stay intermittent.
+- **Skipping every such row is past `RD-8` property 5's stop.** It would disable most of the file's 65 rows in WebKit. It would also drop WebKit's reading of everything else they check, such as the layered declaration's order against the media rule, the multiplied `var()` durations and the classes of properties. The stop is the architect's to rule, and this ruling doesn't take that road.
+- **A row skips itself when it finds #655's state, and runs otherwise.** In WebKit, before its reading under `reduce`, a row checks each material-x host in the element's trees. When a host's multiplier isn't `0`, it tests the three conditions that #655 property 2 names, of which the last is that touching the sheet fixes the host. Only when all three hold is the row skipped at run time, with a note that names #655. A product fault (the rule missing, a sheet that overrides the multiplier, a root that doesn't adopt the host sheet) fails one condition, and the row fails. #655 property 2 has the witnesses.
+- **The touch isn't a repair hidden in the row.** The row is skipped after the touch, not read again, so it can't pass a run in which the element ran its motion. The touch leaves the page as #401's listener would after a change of the setting.
+- **The rest of the first ruling stands:** #401's repair is unchanged, no WebKit bug report is owed yet, and #646 can be accepted with #655 registered and its property 2 met.
+
+**What #646 owes now:**
+
+1. #655 r1 property 2 in `packages/material-x/tests/reduced-motion.browser.test.ts`. The seven static skips and the `(#655)` in their titles go, and every row runs in every engine. In WebKit, a row that reads under `reduce` skips itself only on #655's three conditions, with a note naming #655. The header says so.
+2. #655 property 2's two witnesses, run in WebKit: with the host sheet's media rule removed, and with `--_motion: initial !important` on `:host` in the FAB's sheet. Each fails its rows, and no row skips. Their transcripts go in the record.
+3. 30 runs of the file in WebKit, one engine at a time with no other suite running: no failure, and the number of runs in which a row skipped itself, by row, in the record.
+4. The report's `reviewer-6` section records the rule, names #655 r1, and links the readings. The pull request's description names #655 as the WebKit limit, with no closing keyword.
+5. The file passes in Chromium and Firefox with no row skipped. `verify` passes on the head.
 
 ## Not in this unit
 
