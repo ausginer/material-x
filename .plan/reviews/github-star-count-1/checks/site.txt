@@ -1,0 +1,12 @@
+# packages/site at a34aeb4d2, slot c, MX_STAR_COUNT unset in the shell
+
+## aube exec just test (after rebuilding @ydinjs/core at the head; the first run, with a stale core build in the slot, failed three focus rows of tests/rows/snapshot.node.test.ts, and so did the same file with github.ts and build-site.node.ts as at b37b76aa1)
+ Test Files  8 passed (8)
+      Tests  230 passed (230)
+
+## the GitHub button in 404.html
+after the suite: dist star</mx-icon>GitHub 5</mx-link-button> | site-astro star</mx-icon>GitHub 5</mx-link-button>
+just build, no MX_STAR_COUNT: exit 0 star</mx-icon>GitHub 5</mx-link-button>
+astro build, MX_STAR_COUNT empty: exit 0 star</mx-icon>GitHub</mx-link-button>
+astro build, MX_STAR_COUNT=1234: exit 0 star</mx-icon>GitHub 1,234</mx-link-button>
+"stargazers_count": 5

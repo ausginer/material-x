@@ -7,6 +7,10 @@
  * the snapshot's fixture, built as the site is (`repo:RD-143`), under
  * `tests/fixture/dist/`.
  *
+ * The run reads the GitHub star count once, before its first build, and each
+ * build inherits it as `MX_STAR_COUNT`, so the builds that the snapshot's rows
+ * compare draw the same button (#652).
+ *
  * Each engine's project evaluates this module in its own module runner, so the
  * first one starts the build and keeps it on the process's global object, and
  * the others wait for it. A failure is provided rather than thrown, because a
@@ -102,6 +106,9 @@ async function build(): Promise<Builds> {
       fixtureFailOutput: null,
     };
   }
+
+  const { starCount } = await import('../../src/github.ts');
+  process.env['MX_STAR_COUNT'] ??= String(starCount ?? '');
 
   const failure =
     (await astroBuild({})) ??

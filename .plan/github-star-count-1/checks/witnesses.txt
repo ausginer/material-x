@@ -1,0 +1,46 @@
+# .plan/github-star-count-1/witnesses.sh [base] [varying], from the worktree's root, slot b, one run each.
+
+## Before the repair: HEAD b37b76aa1 (origin/main), witnesses.sh varying
+ packages/site/src/github.ts | 1 +
+ 1 file changed, 1 insertion(+)
+== snapshot rows (varying) at b37b76aa1
+     × should leave each page of the site, without what it adds, as Astro wrote it
+     × should serialize the site to the same bytes a second time
+     × should serialize the site to the same bytes with the network available
+ Test Files  1 failed (1)
+      Tests  3 failed | 27 passed (30)
+
+## At 8399b87a5: witnesses.sh, witnesses.sh varying, witnesses.sh base varying
+== snapshot rows at 8399b87a5
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+
+ packages/site/src/github.ts | 1 +
+ 1 file changed, 1 insertion(+)
+== snapshot rows (varying) at 8399b87a5
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+
+ packages/site/src/github.ts                    | 14 ++------------
+ packages/site/tests/support/build-site.node.ts |  7 -------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+== snapshot rows (base varying) at 8399b87a5
+     × should leave each page of the site, without what it adds, as Astro wrote it
+     × should serialize the site to the same bytes a second time
+     × should serialize the site to the same bytes with the network available
+ Test Files  1 failed (1)
+      Tests  3 failed | 27 passed (30)
+
+
+## At 8399b87a5: aube exec just test in packages/site (every project)
+ Test Files  8 passed (8)
+      Tests  230 passed (230)
+
+## The run's builds: the top bar's button in dist/404.html and tests/fixture/dist/site-astro/404.html after that run
+dist: GitHub 5
+site-astro: GitHub 5
+
+## repo:RD-139 property 8, at 8399b87a5, in packages/site with no MX_STAR_COUNT in the environment
+aube exec just build: exit 0; dist/index.html and dist/404.html draw 'GitHub 5'; GitHub's API gave stargazers_count 5 at the time
+MX_STAR_COUNT= astro build: 404.html draws 'GitHub'
+MX_STAR_COUNT=1234 astro build: 404.html draws 'GitHub 1,234'
