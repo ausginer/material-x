@@ -1,0 +1,11 @@
+type Op = { n: number };
+declare function plain(step: (operation: Op | null) => void): void;
+declare function voidThis(step: (this: void, operation: Op | null) => void): void;
+class Axis { #n = 0; invalidate(this: Axis, _op: Op | null): void { this.#n++; } plainMethod(_op: Op | null): void { this.#n++; } }
+class Bound { boundish(this: void, op: Op | null): void; boundish(_op: Op | null): void {} }
+const a = new Axis(); const b = new Bound();
+plain(a.invalidate);            // accepted?
+voidThis(a.invalidate);         // expect error
+voidThis(a.plainMethod);        // accepted (no explicit this)
+voidThis((op) => { void op; }); // accepted
+voidThis(b.boundish);           // accepted

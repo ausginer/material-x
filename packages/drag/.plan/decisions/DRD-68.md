@@ -24,7 +24,7 @@
 **Properties.**
 
 1. **Every row's ceiling equals its reading at `988643dc9`,** and the control equals 2189. No row has slack.
-2. The graph assertions (`present`, `absent`) and "draggable alone"'s module list don't change.
+2. The graph assertions (`present`, `absent`) and "draggable alone"'s module list don't change. _(Amended 2026-12-09 by [`DRD-77`](DRD-77.md) property 5: the list loses `kernel/callbacks.js` and `kernel/drag.js`, which that decision removes from the graph.)_
 3. **Until release, the ceilings follow the code (`DRO-20`).** A unit that lands a change the owner approved re-measures every row after its last change, and moves each ceiling, and the control, to its reading. Its report gives each row's reading against the unit's input. No further approval is asked. _(Amended 2026-12-07 by [`DRD-76`](DRD-76.md): until release, a change that grows no row also moves each ceiling above its reading down to it, whoever decided the change.)_
 4. **What still stops a unit until release:**
    - a row that grows from a change the owner hasn't approved;
