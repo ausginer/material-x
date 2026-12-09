@@ -3,17 +3,19 @@ import oxlint from 'eslint-plugin-oxlint';
 import base from './eslint.base.config.ts';
 
 /**
- * A class method whose last overload declares `this: void`, and whose
- * implementation has no `@bind`: the overload says that the method works
- * detached, and without `@bind` it reads `this` as `undefined` there
- * (`repo:RD-150` property 4). A configuration that sets `no-restricted-syntax`
+ * A class member that follows a `this: void` overload and is neither another
+ * `this: void` overload nor an implementation with `@bind`: the overload says
+ * that the method works detached, and only `@bind` on the implementation right
+ * below it makes that true (`repo:RD-150` property 4). Another overload, an
+ * implementation without the decorator, or another member between the overload
+ * and its implementation is reported. A configuration that sets `no-restricted-syntax`
  * for some files replaces this list for them, so it includes this entry.
  */
 export const bindOverloadRestriction = {
   selector:
-    "MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'] + MethodDefinition[value.type='FunctionExpression']:not(:has(> Decorator[expression.name='bind']))",
+    "MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'] + MethodDefinition:not(MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'], MethodDefinition[value.type='FunctionExpression']:has(> Decorator[expression.name='bind']))",
   message:
-    'A `this: void` overload needs `@bind` on its implementation (repo:RD-150 property 4).',
+    'The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).',
 } as const;
 
 const config: readonly Config[] = defineConfig(
