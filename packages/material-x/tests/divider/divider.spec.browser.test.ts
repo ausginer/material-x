@@ -57,7 +57,9 @@ const INSETS = [
 
 afterEach(async () => {
   document.getElementById('page-style')?.remove();
-  await commands.emulateForcedColors(false);
+  if (server.provider === 'playwright') {
+    await commands.emulateForcedColors(false);
+  }
 });
 
 function addPageStyle(css: string): void {
@@ -495,7 +497,9 @@ describe('mx-divider visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(server.browser === 'webkit')('forced colors', () => {
+  describe.skipIf(
+    server.browser === 'webkit' || server.provider !== 'playwright',
+  )('forced colors', () => {
     it('should draw the line in CanvasText', async () => {
       await commands.emulateForcedColors(true);
       const divider = createDivider();

@@ -102,28 +102,33 @@ describe('mx-switch motion', () => {
     );
   });
 
-  describe.skipIf(server.browser === 'safari')('under reduced motion', () => {
-    it('should run no transition of the handle when checked changes', async () => {
-      const element = await createRendered();
-      await reduceMotion();
+  describe.skipIf(server.provider !== 'playwright')(
+    'under reduced motion',
+    () => {
+      it('should run no transition of the handle when checked changes', async () => {
+        const element = await createRendered();
+        await reduceMotion();
 
-      expect(await durationsOnChange(element)).toStrictEqual([]);
-    });
+        expect(await durationsOnChange(element)).toStrictEqual([]);
+      });
 
-    it('should run no transition of the handle when pressed', async () => {
-      const element = await createRendered();
-      await reduceMotion();
+      it('should run no transition of the handle when pressed', async () => {
+        const element = await createRendered();
+        await reduceMotion();
 
-      expect(await durationsOnPress(element)).toStrictEqual([]);
-    });
+        expect(await durationsOnPress(element)).toStrictEqual([]);
+      });
 
-    // #401's sequence: a switch is drawn without reduced motion and removed,
-    // so no switch is connected when the setting changes.
-    it('should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)', async () => {
-      (await createRendered()).remove();
-      await reduceMotion();
+      // #401's sequence: a switch is drawn without reduced motion and removed,
+      // so no switch is connected when the setting changes.
+      it('should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)', async () => {
+        (await createRendered()).remove();
+        await reduceMotion();
 
-      expect(await durationsOnChange(await createRendered())).toStrictEqual([]);
-    });
-  });
+        expect(await durationsOnChange(await createRendered())).toStrictEqual(
+          [],
+        );
+      });
+    },
+  );
 });

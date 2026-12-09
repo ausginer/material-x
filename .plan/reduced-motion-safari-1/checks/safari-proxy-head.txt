@@ -1,0 +1,358 @@
+# At b454d95a8, slot h, from the repository's root: .plan/reduced-motion-safari-1/witnesses.sh
+ 18 files changed, 29 insertions(+), 29 deletions(-)
+== head: 569 passed, 0 failed, 336 skipped of 905
+  skipped 65 in tests/reduced-motion.browser.test.ts
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button filled’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button outlined’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button elevated’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button text’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button text, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button tonal’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-split-button, closed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-split-button, open’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-checkbox, unchecked’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-radio, checked’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-fab, hovered’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-fab extended, open’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-sortable-list item’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-text-field, focused’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-switch’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-select’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-menu’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-slider, value indicator’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-top-app-bar’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-linear-progress-indicator wavy, a value’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for mx-circular-progress-indicator wavy, a value’s motion, and keep its colour’s
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+    - #183 reduced motion property 1: the computed durations should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+    - #183 reduced motion repo:RD-149 property 1: an ancestor’s multiplier should keep the time of mx-button’s border radius under a div that sets the multiplier to 0
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it presses a button
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it checks a checkbox
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it hovers a FAB
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it focuses a text field
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it lifts a sortable list item with a pointer
+    - #183 reduced motion property 1: the animations that a change starts should start no motion that takes time when it moves a sortable list item with an arrow key
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it presses a button
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it checks a checkbox
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it hovers a FAB
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it focuses a text field
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it lifts a sortable list item with a pointer
+    - #183 reduced motion property 2: the resting appearance should rest at once where its animations end when it moves a sortable list item with an arrow key
+    - #183 reduced motion property 3: a change of the preference should follow the preference at each press of mx-button, without a reconnect
+    - #183 reduced motion property 3: a change of the preference should follow the preference at each check of mx-checkbox, without a reconnect
+    - #183 reduced motion property 3: a change of the preference should follow the preference at a press of mx-button of an element connected after the change (#401)
+    - #183 reduced motion property 3: a change of the preference should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+    - #183 reduced motion repo:RD-148 property 8: the ripple should scale and drift in no time, and fade in 150 ms, under reduced motion
+    - #183 reduced motion repo:RD-148 property 8: the ripple should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion true
+    - #183 reduced motion repo:RD-148 property 8: the ripple should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion false
+    - #183 reduced motion repo:RD-148 property 9: the variables that a script reads should leave --_drag-duration and --_ripple-duration as they are
+  skipped 18 in tests/loading-indicator/loading-indicator.browser.test.ts
+    - mx-loading-indicator reduced motion should rest as the first shape at scale 1 at 0 ticks
+    - mx-loading-indicator reduced motion should rest as the first shape at scale 1 at 1 ticks
+    - mx-loading-indicator reduced motion should rest as the first shape at scale 1 at 2 ticks
+    - mx-loading-indicator reduced motion should rest as the first shape at scale 1 at 3 ticks
+    - mx-loading-indicator reduced motion should rest as the first shape at scale 1 at 4 ticks
+    - mx-loading-indicator reduced motion should rest as the first shape at scale 1 at 5 ticks
+    - mx-loading-indicator reduced motion should rest as the first shape at scale 1 at 6 ticks
+    - mx-loading-indicator reduced motion should rest as the first shape at scale 1 at 7 ticks
+    - mx-loading-indicator reduced motion should keep the steady rotation at 0 ticks
+    - mx-loading-indicator reduced motion should keep the steady rotation at 1 ticks
+    - mx-loading-indicator reduced motion should keep the steady rotation at 2 ticks
+    - mx-loading-indicator reduced motion should keep the steady rotation at 3 ticks
+    - mx-loading-indicator reduced motion should keep the steady rotation at 4 ticks
+    - mx-loading-indicator reduced motion should keep the steady rotation at 5 ticks
+    - mx-loading-indicator reduced motion should keep the steady rotation at 6 ticks
+    - mx-loading-indicator reduced motion should keep the steady rotation at 7 ticks
+    - mx-loading-indicator reduced motion should keep only the rotation in an indicator connected after reduced motion was turned on after an indicator was drawn and removed (#401)
+    - mx-loading-indicator reduced motion should run every motion in an indicator connected after reduced motion was turned off after an indicator was drawn and removed (#401)
+  skipped 1 in tests/navigation/navigation-item-reduced-motion.browser.test.ts
+    - mx-navigation-item reduced motion should show the full indicator at once with reduced motion
+  skipped 1 in tests/navigation/navigation-rail-reduced-motion.browser.test.ts
+    - mx-navigation-rail reduced motion should change its width at once with reduced motion
+  skipped 10 in tests/progress-indicator/circular-progress-indicator.browser.test.ts
+    - mx-circular-progress-indicator reduced motion should change the value at once
+    - mx-circular-progress-indicator reduced motion should change the wave at once
+    - mx-circular-progress-indicator reduced motion should not move the wave between 0 and 250 ms
+    - mx-circular-progress-indicator reduced motion should draw the arc at the rotation alone at 500 ms
+    - mx-circular-progress-indicator reduced motion should draw the arc at the rotation alone at 1500 ms
+    - mx-circular-progress-indicator reduced motion should draw the arc at the rotation alone at 4000 ms
+    - mx-circular-progress-indicator reduced motion should flatten the wave at once when an indicator first drawn indeterminate after reduced motion was turned on gets a value
+    - mx-circular-progress-indicator reduced motion should run only the rotation and the arc in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+    - mx-circular-progress-indicator reduced motion should run no animation in a determinate indicator connected after reduced motion was turned on after an indicator was drawn and removed
+    - mx-circular-progress-indicator indeterminate track should draw no track in GrayText while flat under forced colors
+  skipped 8 in tests/progress-indicator/linear-progress-indicator.browser.test.ts
+    - mx-linear-progress-indicator reduced motion should change the value and the amplitude at once
+    - mx-linear-progress-indicator reduced motion should change a flat indicator's value at once
+    - mx-linear-progress-indicator reduced motion should not move the wave between 0 and 250 ms
+    - mx-linear-progress-indicator reduced motion should draw Compose's indeterminate lines at 650 ms
+    - mx-linear-progress-indicator reduced motion should draw Compose's indeterminate lines at 1000 ms
+    - mx-linear-progress-indicator reduced motion should draw Compose's indeterminate lines at 1500 ms
+    - mx-linear-progress-indicator reduced motion should run only the lines in an indeterminate indicator connected after reduced motion was turned on after an indicator was drawn and removed, and no animation once it gets a value (#401)
+    - mx-linear-progress-indicator reduced motion should run no animation in a determinate indicator connected after reduced motion was turned on after an indicator was drawn and removed
+  skipped 4 in tests/select/select-motion.browser.test.ts
+    - mx-select reduced motion should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)
+    - mx-select reduced motion should open with its fade and no growth in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)
+    - mx-select reduced motion should open with its fade and no growth
+    - mx-select reduced motion should close with its fade and its presence, and no growth
+  skipped 3 in tests/switch/switch-motion.browser.test.ts
+    - mx-switch motion under reduced motion should run no transition of the handle when checked changes
+    - mx-switch motion under reduced motion should run no transition of the handle when pressed
+    - mx-switch motion under reduced motion should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+  skipped 2 in tests/badge/badge.spec.browser.test.ts
+    - mx-badge visual contract forced colors should keep an edge on a small badge
+    - mx-badge visual contract forced colors should keep an edge on a large badge
+  skipped 2 in tests/card/interactive-card.spec.browser.test.ts
+    - mx-link-card outline (IC-2, IC-4) forced colors should draw the outline and the focus indicator
+    - mx-button-card outline (IC-2, IC-4) forced colors should draw the outline and the focus indicator
+  skipped 1 in tests/divider/divider.spec.browser.test.ts
+    - mx-divider visual contract forced colors should draw the line in CanvasText
+  skipped 213 in tests/forced-colors/forced-colors.spec.browser.test.ts
+    - forced colors a container (RD-123 property 3) mx-button  should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-button  should keep its box
+    - forced colors a container (RD-123 property 3) mx-button color="tonal" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-button color="tonal" should keep its box
+    - forced colors a container (RD-123 property 3) mx-button color="elevated" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-button color="elevated" should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-button should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-button should keep its box
+    - forced colors a container (RD-123 property 3) mx-split-button , its mx-button should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-split-button , its mx-button should keep its box
+    - forced colors a container (RD-123 property 3) mx-split-button , its mx-icon-button should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-split-button , its mx-icon-button should keep its box
+    - forced colors a container (RD-123 property 3) mx-split-button color="tonal", its mx-b… should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-split-button color="tonal", its mx-b… should keep its box
+    - forced colors a container (RD-123 property 3) mx-split-button color="tonal", its mx-i… should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-split-button color="tonal", its mx-i… should keep its box
+    - forced colors a container (RD-123 property 3) mx-split-button color="elevated", its m… should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-split-button color="elevated", its m… should keep its box
+    - forced colors a container (RD-123 property 3) mx-split-button color="elevated", its m… should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-split-button color="elevated", its m… should keep its box
+    - forced colors a container (RD-123 property 3) mx-icon-button  should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-icon-button  should keep its box
+    - forced colors a container (RD-123 property 3) mx-icon-button color="tonal" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-icon-button color="tonal" should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-icon-button  should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-icon-button  should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-icon-button color="tonal" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-icon-button color="tonal" should keep its box
+    - forced colors a container (RD-123 property 3) mx-switch-button , unchecked should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-switch-button , unchecked should keep its box
+    - forced colors a container (RD-123 property 3) mx-switch-button color="tonal", uncheck… should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-switch-button color="tonal", uncheck… should keep its box
+    - forced colors a container (RD-123 property 3) mx-switch-button color="elevated", unch… should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-switch-button color="elevated", unch… should keep its box
+    - forced colors a container (RD-123 property 3) mx-switch-icon-button , unchecked should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-switch-icon-button , unchecked should keep its box
+    - forced colors a container (RD-123 property 3) mx-switch-icon-button color="tonal", un… should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-switch-icon-button color="tonal", un… should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab  should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab  should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab color="primary" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab color="primary" should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab color="secondary" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab color="secondary" should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab tonal should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab tonal should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab color="primary" tonal should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab color="primary" tonal should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab color="secondary" tonal should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab color="secondary" tonal should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab size="medium" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab size="medium" should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab size="large" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab size="large" should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab extended="closed" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab extended="closed" should keep its box
+    - forced colors a container (RD-123 property 3) mx-fab extended="open" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-fab extended="open" should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab  should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab  should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab color="primary" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab color="primary" should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab color="secondary" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab color="secondary" should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab tonal should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab tonal should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab color="primary" tonal should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab color="primary" tonal should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab color="secondary" tonal should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab color="secondary" tonal should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab size="medium" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab size="medium" should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab size="large" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab size="large" should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab extended="closed" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab extended="closed" should keep its box
+    - forced colors a container (RD-123 property 3) mx-link-fab extended="open" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-link-fab extended="open" should keep its box
+    - forced colors a container (RD-123 property 3) mx-card  should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-card  should keep its box
+    - forced colors a container (RD-123 property 3) mx-card variant="elevated" should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-card variant="elevated" should keep its box
+    - forced colors a container (RD-123 property 3) mx-loading-indicator contained should have a 1px CanvasText edge
+    - forced colors a container (RD-123 property 3) mx-loading-indicator contained should keep its box
+    - forced colors a container (RD-123 property 3) should give the disabled mx-button  a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-button color="tonal" a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-button color="elevated" a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-link-button a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-split-button, its mx-button a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-split-button, its mx-icon-button a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-icon-button  a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-icon-button color="tonal" a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-link-icon-button  a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-link-icon-button color="tonal" a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-switch-button, unchecked a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give the disabled mx-fab a 1px GrayText edge
+    - forced colors a container (RD-123 property 3) should give mx-button text no edge
+    - forced colors a container (RD-123 property 3) should give mx-icon-button standard no edge
+    - forced colors a container (RD-123 property 3) should give mx-link-icon-button standard no edge
+    - forced colors a container (RD-123 property 3) should give mx-switch-icon-button standard, uncheck… no edge
+    - forced colors a selected state (RD-123 property 4) should fill mx-switch-button , checked with Highlight and draw its content in HighlightText
+    - forced colors a selected state (RD-123 property 4) should fill mx-switch-button color="tonal", checked with Highlight and draw its content in HighlightText
+    - forced colors a selected state (RD-123 property 4) should fill mx-switch-button color="elevated", chec… with Highlight and draw its content in HighlightText
+    - forced colors a selected state (RD-123 property 4) should fill mx-switch-button color="outlined", chec… with Highlight and draw its content in HighlightText
+    - forced colors a selected state (RD-123 property 4) should fill mx-switch-icon-button , checked with Highlight and draw its content in HighlightText
+    - forced colors a selected state (RD-123 property 4) should fill mx-switch-icon-button color="tonal", ch… with Highlight and draw its content in HighlightText
+    - forced colors a selected state (RD-123 property 4) should fill mx-switch-icon-button color="outlined",… with Highlight and draw its content in HighlightText
+    - forced colors a selected state (RD-123 property 4) should fill mx-switch-icon-button color="standard",… with Highlight and draw its content in HighlightText
+    - forced colors a selected state (RD-123 property 4) should fill mx-connected-button-group's checked but… with Highlight and draw its content in HighlightText
+    - forced colors a selected state (RD-123 property 4) should draw the icon of a checked mx-switch-icon-button in HighlightText
+    - forced colors a selected state (RD-123 property 4) should draw the icon of a checked disabled mx-switch-icon-button in Canvas
+    - forced colors a selected state (RD-123 property 4) should fill the disabled mx-switch-button, checked with GrayText and draw its content in Canvas
+    - forced colors a selected state (RD-123 property 4) should fill the disabled mx-switch-icon-button, checked with GrayText and draw its content in Canvas
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a selected mx-list-button-item with Highlight under a HighlightText label
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a selected mx-list-link-item with Highlight under a HighlightText label
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a disabled selected mx-list-button-item with GrayText under a Canvas label
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a selected mx-option with Highlight under a HighlightText label
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a disabled selected mx-option with GrayText under a Canvas label
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar 
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar layout="horizontal"
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail 
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail expanded
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should draw the label of a selected mx-navigation-item in HighlightText, in an expanded rail
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a checked mx-checkbox with Highlight under a HighlightText mark
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a indeterminate mx-checkbox with Highlight under a HighlightText mark
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should paint the checked box
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should paint the indeterminate box
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should draw a block assigned to a selected list item on the fill, with no backplate
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should fill a disabled checked mx-checkbox with GrayText under a Canvas mark
+    - forced colors a selected state of a list item, a navigation item and a checkbox (RD-123 property 4) should give an unchecked mx-checkbox a CanvasText edge
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-switch-button's label, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-switch-button's icon, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-switch-icon-button's icon, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-connected-button-group's button's la…, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-list-button-item's label, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-list-button-item's lead icon, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-list-button-item's trail icon, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-list-link-item's label, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-list-link-item's lead icon, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-option's label, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-option's lead icon, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-navigation-item's icon in a rail, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected mx-navigation-item's icon, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a selected horizontal mx-navigation-item's label, which the author does not color, in HighlightText
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-switch-button's label, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-switch-button's icon, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-switch-icon-button's icon, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-connected-button-group's button's la…, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-list-button-item's label, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-list-button-item's lead icon, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-list-button-item's trail icon, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-list-link-item's label, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-list-link-item's lead icon, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-option's label, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should draw an element assigned to a disabled selected mx-option's lead icon, which the author does not color, in Canvas
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-switch-button's label
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-switch-button's icon
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-switch-icon-button's icon
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-connected-button-group's button's la…
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's label
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's lead icon
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-list-button-item's trail icon
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's label
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-list-link-item's lead icon
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-option's label
+    - forced colors an element assigned to a selected part (RD-127) should force the color of an element that the author colors, assigned to an unselected mx-option's lead icon
+    - forced colors an element assigned to a selected part (RD-127) should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText
+    - forced colors an element assigned to a selected part (RD-127) should keep the forcing on an image assigned to a checked mx-switch-button
+    - forced colors an element assigned to a selected part (RD-127) should keep the forcing on an image assigned to a selected list item
+    - forced colors an element assigned to a selected part (RD-127) should keep the forcing on an image assigned to a selected mx-navigation-item's icon
+    - forced colors an element assigned to a selected part (RD-127) should keep the forcing on an image assigned to a selected mx-option
+    - forced colors a disabled item of a menu or a select (RD-123 property 5) should draw a disabled mx-menu-item in GrayText
+    - forced colors a disabled item of a menu or a select (RD-123 property 5) should draw a disabled mx-option in GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the content of a disabled mx-text-field  in opaque GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the content of a disabled mx-text-field outlined in opaque GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the content of a disabled mx-multiline-text-field  in opaque GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the content of a disabled mx-multiline-text-field outlined in opaque GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the content of a disabled mx-select  in opaque GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the content of a disabled mx-select outlined in opaque GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the edge of a disabled mx-text-field  in GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the edge of a disabled mx-text-field outlined in GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the edge of a disabled mx-multiline-text-field  in GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the edge of a disabled mx-multiline-text-field outlined in GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the edge of a disabled mx-select  in GrayText
+    - forced colors a disabled field (RD-123 properties 2 and 5) should draw the edge of a disabled mx-select outlined in GrayText
+    - forced colors an error field (RD-123 property 6) mx-text-field  should draw the error edge unlike the edge at rest, focused and disabled
+    - forced colors an error field (RD-123 property 6) mx-text-field  should draw the focused error edge unlike the error edge and the focused one
+    - forced colors an error field (RD-123 property 6) mx-text-field  should keep the error field's box
+    - forced colors an error field (RD-123 property 6) mx-text-field outlined should draw the error edge unlike the edge at rest, focused and disabled
+    - forced colors an error field (RD-123 property 6) mx-text-field outlined should draw the focused error edge unlike the error edge and the focused one
+    - forced colors an error field (RD-123 property 6) mx-text-field outlined should keep the error field's box
+    - forced colors an error field (RD-123 property 6) mx-multiline-text-field  should draw the error edge unlike the edge at rest, focused and disabled
+    - forced colors an error field (RD-123 property 6) mx-multiline-text-field  should draw the focused error edge unlike the error edge and the focused one
+    - forced colors an error field (RD-123 property 6) mx-multiline-text-field  should keep the error field's box
+    - forced colors an error field (RD-123 property 6) mx-multiline-text-field outlined should draw the error edge unlike the edge at rest, focused and disabled
+    - forced colors an error field (RD-123 property 6) mx-multiline-text-field outlined should draw the focused error edge unlike the error edge and the focused one
+    - forced colors an error field (RD-123 property 6) mx-multiline-text-field outlined should keep the error field's box
+    - forced colors an error field (RD-123 property 6) mx-select  should draw the error edge unlike the edge at rest, focused and disabled
+    - forced colors an error field (RD-123 property 6) mx-select  should draw the focused error edge unlike the error edge and the focused one
+    - forced colors an error field (RD-123 property 6) mx-select  should keep the error field's box
+    - forced colors an error field (RD-123 property 6) mx-select outlined should draw the error edge unlike the edge at rest, focused and disabled
+    - forced colors an error field (RD-123 property 6) mx-select outlined should draw the focused error edge unlike the error edge and the focused one
+    - forced colors an error field (RD-123 property 6) mx-select outlined should keep the error field's box
+    - forced colors an error field (RD-123 property 6) should draw the error edge of mx-checkbox unlike its edge rest
+    - forced colors an error field (RD-123 property 6) should draw the error edge of mx-checkbox unlike its edge focused
+    - forced colors an open select (RD-123 property 7) should fill the selected option that is active and outline it
+    - forced colors an open select (RD-123 property 7) should fill the selected option and outline the active one when they are two
+    - forced colors an open select (RD-123 property 7) should give the open select's surface a CanvasText edge
+    - forced colors an open select (RD-123 property 7) should give an open mx-menu's surface a CanvasText edge
+    - forced colors the select's dropdown arrow (RD-123 property 8) should draw the arrow of a select  in CanvasText
+    - forced colors the select's dropdown arrow (RD-123 property 8) should draw the arrow of a select disabled in GrayText
+    - forced colors a sortable list in flight (RD-123 property 9) should draw the lifted item as a Canvas surface with a CanvasText edge
+    - forced colors a sortable list in flight (RD-123 property 9) should give the drop zone a CanvasText edge
+  skipped 2 in tests/loading-indicator/loading-indicator.spec.browser.test.ts
+    - mx-loading-indicator visual contract forced colors should draw the shape in CanvasText when contained is false
+    - mx-loading-indicator visual contract forced colors should draw the shape in CanvasText when contained is true
+  skipped 2 in tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts
+    - mx-circular-progress-indicator visual contract forced colors should draw in CanvasText and the track in GrayText when flat
+    - mx-circular-progress-indicator visual contract forced colors should draw in CanvasText and the track in GrayText when wavy
+  skipped 2 in tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts
+    - mx-linear-progress-indicator visual contract forced colors should draw in CanvasText and the track in GrayText when flat
+    - mx-linear-progress-indicator visual contract forced colors should draw in CanvasText and the track in GrayText when wavy
+  skipped 1 in tests/search/search-view.spec.browser.test.ts
+    - mx-search-view docked results in forced colors should draw a CanvasText edge on each side beside every slotted item
+  skipped 1 in tests/switch/switch.spec.browser.test.ts
+    - mx-switch focus indicator contract should outline the focused track in Highlight in forced colours
+  error lines in the default reporter's output, by message:
+    none

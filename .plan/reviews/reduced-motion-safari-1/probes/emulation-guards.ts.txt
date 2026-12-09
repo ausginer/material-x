@@ -1,0 +1,147 @@
+// #656's review probe, from the repository's root:
+//   node emulation-guards.ts <test files...>
+// For each file, lists:
+//   - each reference to a command or helper that emulates reduced motion or
+//     forced colours, outside that helper's own definition, with the guard that
+//     keeps it from running under a provider other than Playwright, or UNGUARDED;
+//   - each row (it/test) under a provider guard whose own callback reaches no
+//     emulating name, with the hooks of its scope that do.
+// A guard is `describe|it|test.skipIf(<… server.provider !== 'playwright' …>)`,
+// `…runIf(<… server.provider === 'playwright' …>)`, or
+// `if (server.provider === 'playwright') { … }`.
+import { createRequire } from 'node:module';
+import { readFileSync } from 'node:fs';
+
+const require = createRequire(`${process.cwd()}/package.json`);
+const ts = require('typescript') as typeof import('typescript');
+
+const BASE = new Set(['emulateReducedMotion', 'emulateForcedColors', 'setReducedMotion']);
+const HOOKS = new Set(['beforeEach', 'afterEach', 'beforeAll', 'afterAll']);
+
+function rootName(expr: import('typescript').Expression): string | undefined {
+  let e = expr;
+  for (;;) {
+    if (ts.isCallExpression(e)) e = e.expression;
+    else if (ts.isPropertyAccessExpression(e)) e = e.expression;
+    else if (ts.isIdentifier(e)) return e.text;
+    else return undefined;
+  }
+}
+
+/** The guard that a callback argument of `call` sits under, if any. */
+function callGuard(call: import('typescript').CallExpression, sf: import('typescript').SourceFile): string | undefined {
+  // describe.skipIf(cond)(name, fn) / it.skipIf(cond).each(...)(name, fn)
+  let callee: import('typescript').Expression = call.expression;
+  while (ts.isCallExpression(callee) || ts.isPropertyAccessExpression(callee)) {
+    if (ts.isCallExpression(callee) && ts.isPropertyAccessExpression(callee.expression)) {
+      const method = callee.expression.name.text;
+      const cond = callee.arguments[0]?.getText(sf) ?? '';
+      if (method === 'skipIf' && /server\.provider !== 'playwright'/.test(cond)) return `skipIf(${cond.replace(/\s+/g, ' ')})`;
+      if (method === 'runIf' && /server\.provider === 'playwright'/.test(cond)) return `runIf(${cond.replace(/\s+/g, ' ')})`;
+    }
+    callee = ts.isCallExpression(callee) ? callee.expression : (callee as import('typescript').PropertyAccessExpression).expression;
+  }
+  return undefined;
+}
+
+function guardOf(node: import('typescript').Node, sf: import('typescript').SourceFile): string | undefined {
+  for (let n: import('typescript').Node = node; n.parent; n = n.parent) {
+    const p = n.parent;
+    if (ts.isCallExpression(p) && p.arguments.includes(n as import('typescript').Expression)) {
+      const g = callGuard(p, sf);
+      if (g) return g;
+    }
+    if (ts.isIfStatement(p) && p.thenStatement === n && /^server\.provider === 'playwright'$/.test(p.expression.getText(sf))) {
+      return `if (${p.expression.getText(sf)})`;
+    }
+  }
+  return undefined;
+}
+
+/** The name a function node defines, when it is a declaration or a const initializer. */
+function definedName(fn: import('typescript').Node): string | undefined {
+  if (ts.isFunctionDeclaration(fn)) return fn.name?.text;
+  if ((ts.isArrowFunction(fn) || ts.isFunctionExpression(fn)) && ts.isVariableDeclaration(fn.parent) && ts.isIdentifier(fn.parent.name)) return fn.parent.name.text;
+  return undefined;
+}
+
+function enclosingDefinition(node: import('typescript').Node, names: Set<string>): string | undefined {
+  for (let n: import('typescript').Node | undefined = node.parent; n; n = n.parent) {
+    const name = definedName(n);
+    if (name && names.has(name)) return name;
+  }
+  return undefined;
+}
+
+function references(node: import('typescript').Node, names: Set<string>): string[] {
+  const found: string[] = [];
+  const visit = (n: import('typescript').Node): void => {
+    if (ts.isIdentifier(n) && names.has(n.text)) {
+      const p = n.parent;
+      const isDecl = (ts.isFunctionDeclaration(p) || ts.isVariableDeclaration(p)) && p.name === n;
+      const isImport = ts.isImportSpecifier(p);
+      const isKey = ts.isPropertyAssignment(p) && p.name === n;
+      if (!isDecl && !isImport && !isKey) found.push(n.text);
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(node);
+  return found;
+}
+
+for (const file of process.argv.slice(2)) {
+  const sf = ts.createSourceFile(file, readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true);
+  // Local helpers that reach an emulating name, to a fixpoint.
+  const names = new Set(BASE);
+  const defs: Array<[string, import('typescript').Node]> = [];
+  const collect = (n: import('typescript').Node): void => {
+    const name = definedName(n);
+    if (name) defs.push([name, n]);
+    ts.forEachChild(n, collect);
+  };
+  collect(sf);
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const [name, n] of defs) if (!names.has(name) && references(n, names).length) { names.add(name); grew = true; }
+  }
+  console.log(`== ${file}`);
+  console.log(`   emulating names: ${[...names].filter((x) => !BASE.has(x) || references(sf, new Set([x])).length).join(', ')}`);
+  // 1. Every reference outside a helper's own definition is guarded.
+  const visit = (n: import('typescript').Node): void => {
+    if (ts.isIdentifier(n) && names.has(n.text)) {
+      const p = n.parent;
+      const skip = ts.isImportSpecifier(p) || ((ts.isFunctionDeclaration(p) || ts.isVariableDeclaration(p)) && p.name === n) || (ts.isPropertyAssignment(p) && p.name === n);
+      if (!skip && !enclosingDefinition(n, names)) {
+        const { line } = sf.getLineAndCharacterOfPosition(n.getStart(sf));
+        console.log(`   ${String(line + 1).padStart(5)} ${n.text}: ${guardOf(n, sf) ?? 'UNGUARDED'}`);
+      }
+    }
+    ts.forEachChild(n, visit);
+  };
+  visit(sf);
+  // 2. Each row under a guard whose own callback reaches no emulating name.
+  const rows = (n: import('typescript').Node): void => {
+    if (ts.isCallExpression(n)) {
+      const root = rootName(n.expression);
+      const fn = n.arguments.find((a) => ts.isArrowFunction(a) || ts.isFunctionExpression(a));
+      if ((root === 'it' || root === 'test') && fn && guardOf(n.arguments[n.arguments.indexOf(fn)]!, sf)) {
+        if (!references(fn, names).length) {
+          const { line } = sf.getLineAndCharacterOfPosition(n.getStart(sf));
+          // Hooks in the scopes around the row that reach an emulating name.
+          const hooks: string[] = [];
+          for (let s: import('typescript').Node | undefined = n.parent; s; s = s.parent) {
+            if (ts.isBlock(s) || ts.isSourceFile(s)) for (const st of (s as import('typescript').Block).statements) {
+              if (ts.isExpressionStatement(st) && ts.isCallExpression(st.expression) && HOOKS.has(rootName(st.expression.expression) ?? '') && references(st, names).length) {
+                hooks.push(`${rootName(st.expression.expression)}@${sf.getLineAndCharacterOfPosition(st.getStart(sf)).line + 1}`);
+              }
+            }
+          }
+          const title = n.arguments[0]?.getText(sf).slice(0, 90);
+          console.log(`   row without its own emulation ${line + 1}: ${title}; hooks: ${hooks.join(', ') || 'none'}`);
+        }
+      }
+    }
+    ts.forEachChild(n, rows);
+  };
+  rows(sf);
+}

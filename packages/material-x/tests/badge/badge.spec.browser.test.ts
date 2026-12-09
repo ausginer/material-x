@@ -40,7 +40,9 @@ const LABEL_TEXT_TOKENS = [
 ] as const;
 
 afterEach(async () => {
-  await commands.emulateForcedColors(false);
+  if (server.provider === 'playwright') {
+    await commands.emulateForcedColors(false);
+  }
 });
 
 async function createBadge(
@@ -258,7 +260,9 @@ describe('mx-badge visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(server.browser === 'webkit')('forced colors', () => {
+  describe.skipIf(
+    server.browser === 'webkit' || server.provider !== 'playwright',
+  )('forced colors', () => {
     it.each([
       ['small', ''],
       ['large', '3'],

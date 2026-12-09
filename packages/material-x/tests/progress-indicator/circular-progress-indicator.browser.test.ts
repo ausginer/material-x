@@ -127,7 +127,9 @@ function radii(circle: Circle, angles: readonly number[]): readonly number[] {
 }
 
 afterEach(async () => {
-  await commands.emulateReducedMotion(false);
+  if (server.provider === 'playwright') {
+    await commands.emulateReducedMotion(false);
+  }
 });
 
 /** An indicator that has rendered, so a change of its value transitions. */
@@ -509,7 +511,7 @@ document.body.dataset.ready = '';
     );
   });
 
-  describe('reduced motion', () => {
+  describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
     it('should change the value at once', async () => {
       const indicator = await createReducedMotionIndicator({ value: '0.2' });
       indicator.setAttribute('value', '0.5');
@@ -683,7 +685,7 @@ document.body.dataset.ready = '';
     });
 
     // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-    it.skipIf(server.browser === 'webkit')(
+    it.skipIf(server.browser === 'webkit' || server.provider !== 'playwright')(
       'should draw no track in GrayText while flat under forced colors',
       async () => {
         const indicator = createIndicator();

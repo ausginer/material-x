@@ -44,7 +44,9 @@ function spring(ms: number): number {
 }
 
 afterEach(async () => {
-  await commands.emulateReducedMotion(false);
+  if (server.provider === 'playwright') {
+    await commands.emulateReducedMotion(false);
+  }
 });
 
 /** A line end of Compose's at `time` ms into the cycle, as a share. */
@@ -368,7 +370,7 @@ describe('mx-linear-progress-indicator', () => {
     );
   });
 
-  describe('reduced motion', () => {
+  describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
     it('should change the value and the amplitude at once', async () => {
       const indicator = await createReducedMotionIndicator({
         value: '0.05',

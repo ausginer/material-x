@@ -1,0 +1,198 @@
+# At 3c7f48361, slot h, after aube exec nx run-many -t build; one engine at a time:
+== chromium head:  18 files changed, 29 insertions(+), 29 deletions(-)
+569 passed, 0 failed, 336 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 29 passed, 0 failed, 18 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 41 passed, 0 failed, 10 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 37 passed, 0 failed, 8 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 0 failed, 4 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 0 failed, 3 skipped
+  tests/badge/badge.spec.browser.test.ts: 21 passed, 0 failed, 2 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 112 passed, 0 failed, 2 skipped
+  tests/divider/divider.spec.browser.test.ts: 57 passed, 0 failed, 1 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 0 failed, 213 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 26 passed, 0 failed, 2 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 30 passed, 0 failed, 2 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 26 passed, 0 failed, 2 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 0 failed, 1 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 0 failed, 1 skipped
+  error lines in the default reporter, by message:
+    none
+== chromium base:  18 files changed, 174 insertions(+), 220 deletions(-)
+190 passed, 650 failed, 65 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 0 passed, 47 failed, 0 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 1 failed, 0 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 1 failed, 0 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 0 passed, 51 failed, 0 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 0 passed, 45 failed, 0 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 4 failed, 0 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 3 failed, 0 skipped
+  tests/badge/badge.spec.browser.test.ts: 0 passed, 23 failed, 0 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 0 passed, 114 failed, 0 skipped
+  tests/divider/divider.spec.browser.test.ts: 0 passed, 58 failed, 0 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 213 failed, 0 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 0 passed, 28 failed, 0 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 0 passed, 32 failed, 0 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 0 passed, 28 failed, 0 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 1 failed, 0 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 1 failed, 0 skipped
+  error lines in the default reporter, by message:
+         2 AssertionError: expected false to be true // Object.is equality
+        54 Error: emulateForcedColors needs Playwright
+        32 Error: emulateReducedMotion needs Playwright
+== chromium reset:  18 files changed, 29 insertions(+), 29 deletions(-)
+190 passed, 379 failed, 336 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 0 passed, 29 failed, 18 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 0 passed, 41 failed, 10 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 0 passed, 37 failed, 8 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 0 failed, 4 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 0 failed, 3 skipped
+  tests/badge/badge.spec.browser.test.ts: 0 passed, 21 failed, 2 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 0 passed, 112 failed, 2 skipped
+  tests/divider/divider.spec.browser.test.ts: 0 passed, 57 failed, 1 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 0 failed, 213 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 0 passed, 30 failed, 2 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 0 failed, 1 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 0 failed, 1 skipped
+  error lines in the default reporter, by message:
+         6 Error: emulateForcedColors needs Playwright
+         4 Error: emulateReducedMotion needs Playwright
+== firefox head:  18 files changed, 29 insertions(+), 29 deletions(-)
+569 passed, 0 failed, 336 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 29 passed, 0 failed, 18 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 41 passed, 0 failed, 10 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 37 passed, 0 failed, 8 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 0 failed, 4 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 0 failed, 3 skipped
+  tests/badge/badge.spec.browser.test.ts: 21 passed, 0 failed, 2 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 112 passed, 0 failed, 2 skipped
+  tests/divider/divider.spec.browser.test.ts: 57 passed, 0 failed, 1 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 0 failed, 213 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 26 passed, 0 failed, 2 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 30 passed, 0 failed, 2 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 26 passed, 0 failed, 2 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 0 failed, 1 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 0 failed, 1 skipped
+  error lines in the default reporter, by message:
+    none
+== firefox base:  18 files changed, 174 insertions(+), 220 deletions(-)
+190 passed, 650 failed, 65 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 0 passed, 47 failed, 0 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 1 failed, 0 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 1 failed, 0 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 0 passed, 51 failed, 0 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 0 passed, 45 failed, 0 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 4 failed, 0 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 3 failed, 0 skipped
+  tests/badge/badge.spec.browser.test.ts: 0 passed, 23 failed, 0 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 0 passed, 114 failed, 0 skipped
+  tests/divider/divider.spec.browser.test.ts: 0 passed, 58 failed, 0 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 213 failed, 0 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 0 passed, 28 failed, 0 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 1 failed, 0 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 0 passed, 32 failed, 0 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 0 passed, 28 failed, 0 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 1 failed, 0 skipped
+  error lines in the default reporter, by message:
+         2 AssertionError: expected false to be true // Object.is equality
+        60 Error: emulateForcedColors needs Playwright
+        35 Error: emulateReducedMotion needs Playwright
+== firefox reset:  18 files changed, 29 insertions(+), 29 deletions(-)
+190 passed, 379 failed, 336 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 0 passed, 29 failed, 18 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 0 passed, 41 failed, 10 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 0 passed, 37 failed, 8 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 0 failed, 4 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 0 failed, 3 skipped
+  tests/badge/badge.spec.browser.test.ts: 0 passed, 21 failed, 2 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 0 passed, 112 failed, 2 skipped
+  tests/divider/divider.spec.browser.test.ts: 0 passed, 57 failed, 1 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 0 failed, 213 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 0 passed, 30 failed, 2 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 0 failed, 1 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 0 failed, 1 skipped
+  error lines in the default reporter, by message:
+         7 Error: emulateForcedColors needs Playwright
+         5 Error: emulateReducedMotion needs Playwright
+== webkit head:  18 files changed, 29 insertions(+), 29 deletions(-)
+569 passed, 0 failed, 336 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 29 passed, 0 failed, 18 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 41 passed, 0 failed, 10 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 37 passed, 0 failed, 8 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 0 failed, 4 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 0 failed, 3 skipped
+  tests/badge/badge.spec.browser.test.ts: 21 passed, 0 failed, 2 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 112 passed, 0 failed, 2 skipped
+  tests/divider/divider.spec.browser.test.ts: 57 passed, 0 failed, 1 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 0 failed, 213 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 26 passed, 0 failed, 2 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 0 failed, 1 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 30 passed, 0 failed, 2 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 26 passed, 0 failed, 2 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 0 failed, 1 skipped
+  error lines in the default reporter, by message:
+    none
+== webkit base:  18 files changed, 174 insertions(+), 220 deletions(-)
+190 passed, 423 failed, 292 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 0 passed, 47 failed, 0 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 1 failed, 0 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 1 failed, 0 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 0 passed, 50 failed, 1 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 0 passed, 45 failed, 0 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 4 failed, 0 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 3 failed, 0 skipped
+  tests/badge/badge.spec.browser.test.ts: 0 passed, 21 failed, 2 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 0 passed, 112 failed, 2 skipped
+  tests/divider/divider.spec.browser.test.ts: 0 passed, 57 failed, 1 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 0 failed, 213 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 0 passed, 30 failed, 2 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 0 failed, 1 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 0 failed, 1 skipped
+  error lines in the default reporter, by message:
+         7 Error: emulateForcedColors needs Playwright
+        32 Error: emulateReducedMotion needs Playwright
+== webkit reset:  18 files changed, 29 insertions(+), 29 deletions(-)
+190 passed, 379 failed, 336 skipped of 905
+  tests/reduced-motion.browser.test.ts: 0 passed, 0 failed, 65 skipped
+  tests/loading-indicator/loading-indicator.browser.test.ts: 0 passed, 29 failed, 18 skipped
+  tests/navigation/navigation-item-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/navigation/navigation-rail-reduced-motion.browser.test.ts: 0 passed, 0 failed, 1 skipped
+  tests/progress-indicator/circular-progress-indicator.browser.test.ts: 0 passed, 41 failed, 10 skipped
+  tests/progress-indicator/linear-progress-indicator.browser.test.ts: 0 passed, 37 failed, 8 skipped
+  tests/select/select-motion.browser.test.ts: 0 passed, 0 failed, 4 skipped
+  tests/switch/switch-motion.browser.test.ts: 2 passed, 0 failed, 3 skipped
+  tests/badge/badge.spec.browser.test.ts: 0 passed, 21 failed, 2 skipped
+  tests/card/interactive-card.spec.browser.test.ts: 0 passed, 112 failed, 2 skipped
+  tests/divider/divider.spec.browser.test.ts: 0 passed, 57 failed, 1 skipped
+  tests/forced-colors/forced-colors.spec.browser.test.ts: 0 passed, 0 failed, 213 skipped
+  tests/loading-indicator/loading-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts: 0 passed, 30 failed, 2 skipped
+  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts: 0 passed, 26 failed, 2 skipped
+  tests/search/search-view.spec.browser.test.ts: 117 passed, 0 failed, 1 skipped
+  tests/switch/switch.spec.browser.test.ts: 71 passed, 0 failed, 1 skipped
+  error lines in the default reporter, by message:
+         7 Error: emulateForcedColors needs Playwright
+         4 Error: emulateReducedMotion needs Playwright

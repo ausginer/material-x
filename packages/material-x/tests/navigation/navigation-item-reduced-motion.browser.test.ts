@@ -3,7 +3,7 @@
  * item shows its full indicator at once.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import { commands } from 'vitest/browser';
+import { commands, server } from 'vitest/browser';
 import {
   createBar,
   fillScale,
@@ -11,21 +11,24 @@ import {
   selectFromComputedStyle,
 } from './navigation.fixtures.ts';
 
-describe('mx-navigation-item reduced motion', () => {
-  afterEach(async () => {
-    await commands.emulateReducedMotion(false);
-  });
+describe.skipIf(server.provider !== 'playwright')(
+  'mx-navigation-item reduced motion',
+  () => {
+    afterEach(async () => {
+      await commands.emulateReducedMotion(false);
+    });
 
-  it('should show the full indicator at once with reduced motion', async () => {
-    await commands.emulateReducedMotion(true);
-    const { items } = await createBar();
-    const item = items[1]!;
+    it('should show the full indicator at once with reduced motion', async () => {
+      await commands.emulateReducedMotion(true);
+      const { items } = await createBar();
+      const item = items[1]!;
 
-    selectFromComputedStyle(item);
+      selectFromComputedStyle(item);
 
-    expect([fillTransition(item), fillScale(item)]).toEqual([
-      undefined,
-      [1, 1],
-    ]);
-  });
-});
+      expect([fillTransition(item), fillScale(item)]).toEqual([
+        undefined,
+        [1, 1],
+      ]);
+    });
+  },
+);
