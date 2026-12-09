@@ -1,6 +1,6 @@
 #### DRD-78 — `unbound-method` applies to `packages/drag`, an internal method that the library passes detached declares `this: void` above its `@bind`, and every other detachment carries its reason
 
-**Status:** active, decided on 2026-12-08 by the architect on the owner's direction `DRO-22`, on `owner-review-2026-12-08`. **Unimplemented:** [`owner-review-plan.md`](../../../../.plan/owner-review-2026-12-08/owner-review-plan.md) Part A lists the work. **Implemented** by #653: properties 1, 2 and 4 to 6. Property 3's directive form is owed (the note of 2026-12-09). Supersedes `DRD-37`.
+**Status:** active, decided on 2026-12-08 by the architect on the owner's direction `DRO-22`, on `owner-review-2026-12-08`. **Unimplemented:** [`owner-review-plan.md`](../../../../.plan/owner-review-2026-12-08/owner-review-plan.md) Part A lists the work. **Implemented** by #653. Supersedes `DRD-37`.
 
 **Decided on 2026-12-08 by the architect.** Property 1 and property 3's suppressions are the owner's direction (`DRO-22`). Property 2, the `this: void` declaration, is the Explainer's proposal, which the owner read before he asked for everything to be written down. **The owner confirmed it on 2026-12-08** (the note of that date). `.scripts/next-id.sh` handed out the number.
 

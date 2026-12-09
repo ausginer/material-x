@@ -1,6 +1,6 @@
 #### DRO-22 — The owner removes `callbacks` and the receiver argument for `@bind`, and turns `unbound-method` on with a reason at each suppression
 
-**Decided by the owner on 2026-12-08,** with Mx Architect Explainer, on `owner-review-2026-12-08`, as uncommitted edits to `packages/drag/src` on `e2d372ee9`. Recorded the same day by the architect (Mx Architect Explainer), at the owner's request. `.scripts/next-id.sh` handed out the number. `drag:DRD-77` and `drag:DRD-78` carry it into requirements. **Unimplemented:** the owner's edits are in progress, and [`owner-review-plan.md`](../../../../.plan/owner-review-2026-12-08/owner-review-plan.md) lists what they still lack. `DRO-21` stands in full (the note of the same day below).
+**Decided by the owner on 2026-12-08,** with Mx Architect Explainer, on `owner-review-2026-12-08`, as uncommitted edits to `packages/drag/src` on `e2d372ee9`. Recorded the same day by the architect (Mx Architect Explainer), at the owner's request. `.scripts/next-id.sh` handed out the number. `drag:DRD-77` and `drag:DRD-78` carry it into requirements. **Unimplemented:** the owner's edits are in progress, and [`owner-review-plan.md`](../../../../.plan/owner-review-2026-12-08/owner-review-plan.md) lists what they still lack. **Implemented** by #653. `DRO-21` stands in full (the note of the same day below).
 
 **The owner's words, translated:**
 
