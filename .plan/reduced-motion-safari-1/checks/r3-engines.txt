@@ -1,0 +1,12 @@
+== chromium: tests/reduced-motion.browser.test.ts
+ Test Files  1 passed (1)
+      Tests  65 passed (65)
+  RD-149 row: passed
+== firefox: tests/reduced-motion.browser.test.ts
+ Test Files  1 passed (1)
+      Tests  65 passed (65)
+  RD-149 row: passed
+== webkit: tests/reduced-motion.browser.test.ts
+ Test Files  1 passed (1)
+      Tests  65 passed (65)
+  RD-149 row: passed

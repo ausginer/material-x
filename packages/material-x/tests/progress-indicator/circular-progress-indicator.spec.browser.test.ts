@@ -44,7 +44,9 @@ const HEAD = [0.1, 0.87] as const;
 const WAVE_TRAVEL = 1000;
 
 afterEach(async () => {
-  await commands.emulateForcedColors(false);
+  if (server.provider === 'playwright') {
+    await commands.emulateForcedColors(false);
+  }
 });
 
 async function token(contract: string, name: string): Promise<string> {
@@ -195,7 +197,9 @@ describe('mx-circular-progress-indicator visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(server.browser === 'webkit')('forced colors', () => {
+  describe.skipIf(
+    server.browser === 'webkit' || server.provider !== 'playwright',
+  )('forced colors', () => {
     // The indicator connects first: WebKit keeps a shared stylesheet's media
     // result when no connected shadow root uses it at the change.
     it.each(SHAPES)(

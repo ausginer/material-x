@@ -1,0 +1,45 @@
+== chromium head:  2 files changed, 4 insertions(+), 4 deletions(-)
+1 passed, 0 failed, 64 skipped of 65
+  RD-149 row: passed
+  error lines, by message:
+    none
+== chromium prior:  2 files changed, 20 insertions(+), 24 deletions(-)
+0 passed, 0 failed, 65 skipped of 65
+  RD-149 row: skipped
+  error lines, by message:
+    none
+== chromium reset:  2 files changed, 4 insertions(+), 4 deletions(-)
+0 passed, 1 failed, 64 skipped of 65
+  RD-149 row: failed :: Error: empty
+  error lines, by message:
+         1 Error: emulateReducedMotion needs Playwright
+== firefox head:  2 files changed, 4 insertions(+), 4 deletions(-)
+1 passed, 0 failed, 64 skipped of 65
+  RD-149 row: passed
+  error lines, by message:
+    none
+== firefox prior:  2 files changed, 20 insertions(+), 24 deletions(-)
+0 passed, 0 failed, 65 skipped of 65
+  RD-149 row: skipped
+  error lines, by message:
+    none
+== firefox reset:  2 files changed, 4 insertions(+), 4 deletions(-)
+0 passed, 1 failed, 64 skipped of 65
+  RD-149 row: failed :: triggerCommand@http://127.0.0.1:23315/__vitest_browser__/tester-wR_fig-w.js:1965:68
+  error lines, by message:
+         1 Error: emulateReducedMotion needs Playwright
+== webkit head:  2 files changed, 4 insertions(+), 4 deletions(-)
+1 passed, 0 failed, 64 skipped of 65
+  RD-149 row: passed
+  error lines, by message:
+    none
+== webkit prior:  2 files changed, 20 insertions(+), 24 deletions(-)
+0 passed, 0 failed, 65 skipped of 65
+  RD-149 row: skipped
+  error lines, by message:
+    none
+== webkit reset:  2 files changed, 4 insertions(+), 4 deletions(-)
+0 passed, 1 failed, 64 skipped of 65
+  RD-149 row: failed :: setReducedMotion@http://127.0.0.1:23315/tests/browser.ts:32:37
+  error lines, by message:
+         1 Error: emulateReducedMotion needs Playwright

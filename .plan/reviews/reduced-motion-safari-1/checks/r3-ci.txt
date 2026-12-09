@@ -1,0 +1,17 @@
+# verify run 48274267971 on 37f8af522 (https://github.com/ausginer/material-x/actions/runs/48274267971): conclusion success.
+# Jobs: scope, static, measurements, docs, chromium, firefox, webkit, verify success; records and deploy skipped.
+
+## firefox job 148200475486: reduced-motion.browser.test.ts, then the job's totals
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (65 tests)
+ Test Files  228 passed | 1 skipped (229)
+      Tests  8517 passed | 1 expected fail | 373 skipped (8891)
+
+## webkit job 148200475472: reduced-motion.browser.test.ts, then the job's totals
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (65 tests)
+ Test Files  227 passed | 2 skipped (229)
+      Tests  8285 passed | 3 expected fail | 603 skipped (8891)
+
+## chromium job 148200475324: reduced-motion.browser.test.ts, then the job's totals
+ ✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (65 tests)
+ Test Files  327 passed (327)
+      Tests  10947 passed | 25 skipped (10972)

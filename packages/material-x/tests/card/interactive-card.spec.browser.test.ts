@@ -69,7 +69,9 @@ const CASES = ELEMENTS.flatMap((element) =>
 const PADDING = 16;
 
 afterEach(async () => {
-  await commands.emulateForcedColors(false);
+  if (server.provider === 'playwright') {
+    await commands.emulateForcedColors(false);
+  }
 });
 
 function createCard(
@@ -467,7 +469,9 @@ describe.each(ELEMENTS)('$tag outline (IC-2, IC-4)', (element) => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(server.browser === 'webkit')('forced colors', () => {
+  describe.skipIf(
+    server.browser === 'webkit' || server.provider !== 'playwright',
+  )('forced colors', () => {
     it('should draw the outline and the focus indicator', async () => {
       await commands.emulateForcedColors(true);
       const card = createCard({ ...element, variant: 'outlined' });

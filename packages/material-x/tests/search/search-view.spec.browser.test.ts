@@ -512,33 +512,32 @@ function pixelAt(image: ImageData, x: number, y: number): readonly number[] {
 }
 
 // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-describe.skipIf(server.browser === 'webkit')(
-  'mx-search-view docked results in forced colors',
-  () => {
-    afterEach(async () => {
-      await commands.emulateForcedColors(false);
-    });
+describe.skipIf(
+  server.browser === 'webkit' || server.provider !== 'playwright',
+)('mx-search-view docked results in forced colors', () => {
+  afterEach(async () => {
+    await commands.emulateForcedColors(false);
+  });
 
-    // The list and its items have no page rule, so they paint their own
-    // surface, which forced colors make Canvas.
-    it('should draw a CanvasText edge on each side beside every slotted item', async () => {
-      await commands.emulateForcedColors(true);
-      const view = await createView({ layout: 'docked', results: 3 });
-      await open(view);
-      const image = await capture(view.dialog);
-      const box = view.dialog.getBoundingClientRect();
-      const scale = image.width / box.width;
-      const edge = srgb(resolveComputed('color', 'CanvasText')).slice(0, 3);
-      const items = [...view.list!.children].map((item) =>
-        item.shadowRoot!.querySelector('.host')!.getBoundingClientRect(),
-      );
+  // The list and its items have no page rule, so they paint their own
+  // surface, which forced colors make Canvas.
+  it('should draw a CanvasText edge on each side beside every slotted item', async () => {
+    await commands.emulateForcedColors(true);
+    const view = await createView({ layout: 'docked', results: 3 });
+    await open(view);
+    const image = await capture(view.dialog);
+    const box = view.dialog.getBoundingClientRect();
+    const scale = image.width / box.width;
+    const edge = srgb(resolveComputed('color', 'CanvasText')).slice(0, 3);
+    const items = [...view.list!.children].map((item) =>
+      item.shadowRoot!.querySelector('.host')!.getBoundingClientRect(),
+    );
 
-      expect(
-        items.map(({ top, height }) => {
-          const y = Math.round((top + height / 2 - box.top) * scale);
-          return [pixelAt(image, 0, y), pixelAt(image, image.width - 1, y)];
-        }),
-      ).toEqual(items.map(() => [edge, edge]));
-    });
-  },
-);
+    expect(
+      items.map(({ top, height }) => {
+        const y = Math.round((top + height / 2 - box.top) * scale);
+        return [pixelAt(image, 0, y), pixelAt(image, image.width - 1, y)];
+      }),
+    ).toEqual(items.map(() => [edge, edge]));
+  });
+});
