@@ -236,8 +236,8 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  * The value has one `Animation` at most, which holds it at rest. Its
  * `currentTime` is the state: pausing or seeking it moves where the next spring
  * starts. Each call replaces the `Animation`, so read it from `getAnimations()`
- * after the call to pause or seek it. The class writes no attribute and no
- * inline style.
+ * after the call to pause or seek it. A later call cancels it, and its
+ * `finished` then rejects. The class writes no attribute and no inline style.
  *
  * A call to `to` or `set` puts the value's animation above every animation of
  * the property made before the call, so the latest call wins. An animation of
@@ -315,7 +315,7 @@ export class Spring {
     let position = this.#target;
     let current = 0;
 
-    if (!this.#animation || this.#animation.playState === 'idle') {
+    if (!this.#animation) {
       position = parseFloat(style.getPropertyValue(this.#property));
     } else if (this.#motion && time < this.#motion.duration) {
       const [displacement, speed] = this.#motion.at(time / 1000);
@@ -364,12 +364,13 @@ export class Spring {
       }));
     }
 
+    // The replaced animation is cancelled before the shared effect changes:
+    // WebKit finishes an animation whose effect's end moves to or before its
+    // current time. A new animation is above every animation of the property
+    // made before it, and taking the effect leaves the replaced one with none.
+    this.#animation?.cancel();
     this.#effect.setKeyframes(keyframes);
     this.#effect.updateTiming({ duration });
-    // A new animation is above every animation of the property made before
-    // it. The cancel leaves the replaced one idle, and taking the effect
-    // leaves it with none.
-    this.#animation?.cancel();
     this.#animation = new Animation(
       this.#effect,
       this.#element.ownerDocument.timeline,
