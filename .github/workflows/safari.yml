@@ -46,6 +46,7 @@ jobs:
       macos: ${{ steps.versions.outputs.macos }}
       safari: ${{ steps.versions.outputs.safari }}
       failed: ${{ steps.failed.outputs.projects }}
+      ended: ${{ steps.failed.outputs.ended }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -91,14 +92,17 @@ jobs:
         run: |
           set -o pipefail
           aube exec -- just test-safari --tags-filter '!measurement' 2>&1 | tee "$RUNNER_TEMP/safari.log"
-      # A job cancelled by its limit runs this step too, and names the
-      # projects that ended with a failure before the cancellation.
+      # A job cancelled by its limit runs this step too. `projects` names the
+      # projects that ended with a failure, and `ended` every project that
+      # logged its status. Either is empty when no project did.
       - name: Failed projects
         id: failed
         if: failure() || cancelled()
         run: |
           projects="$(sed -n 's/^\(.*\) exited with [1-9][0-9]*$/\1/p' "$RUNNER_TEMP/safari.log" 2>/dev/null | paste -sd ',' - | sed 's/,/, /g')"
-          echo "projects=${projects:-none named: the job failed before a project reported its status}" >> "$GITHUB_OUTPUT"
+          ended="$(sed -n 's/^\(.*\) exited with [0-9][0-9]*$/\1/p' "$RUNNER_TEMP/safari.log" 2>/dev/null | paste -sd ',' - | sed 's/,/, /g')"
+          echo "projects=$projects" >> "$GITHUB_OUTPUT"
+          echo "ended=$ended" >> "$GITHUB_OUTPUT"
 
   # Reports a scheduled run whose `safari` job failed or was cancelled. It
   # holds the workflow's only write permission and runs no repository code: no
@@ -119,12 +123,17 @@ jobs:
           MACOS: ${{ needs.safari.outputs.macos }}
           SAFARI: ${{ needs.safari.outputs.safari }}
           FAILED: ${{ needs.safari.outputs.failed }}
+          ENDED: ${{ needs.safari.outputs.ended }}
           RESULT: ${{ needs.safari.result }}
         run: |
-          body="$(printf -- '- **Run:** %s\n- **Commit:** %s\n- **macOS:** %s\n- **Safari:** %s\n- **Failed projects:** %s\n' \
-            "$RUN_URL" "${COMMIT:-unknown}" "${MACOS:-unknown}" "${SAFARI:-unknown}" "${FAILED:-unknown}")"
+          body="$(printf -- '- **Run:** %s\n- **Commit:** %s\n- **macOS:** %s\n- **Safari:** %s\n' \
+            "$RUN_URL" "${COMMIT:-unknown}" "${MACOS:-unknown}" "${SAFARI:-unknown}")"
           if [ "$RESULT" = cancelled ]; then
-            body="$body"$'\n''- **Cancelled:** the job was cancelled before the other projects ended.'
+            title='The scheduled Safari run was cancelled'
+            body="$body"$'\n'"- **Ended projects:** ${ENDED:-none}"$'\n'"- **Failed projects:** ${FAILED:-none}"$'\n''- **Cancelled:** the job was cancelled before the other projects ended.'
+          else
+            title='The scheduled Safari run failed'
+            body="$body"$'\n'"- **Failed projects:** ${FAILED:-none named: the job failed before a project reported its status}"
           fi
           if ! gh label list --limit 1000 --json name --jq '.[].name' | grep -qx safari; then
             gh label create safari --description 'A failing scheduled Safari run' --color d93f0b
@@ -133,5 +142,5 @@ jobs:
           if [ -n "$number" ]; then
             gh issue comment "$number" --body "$body"
           else
-            gh issue create --label safari --title 'The scheduled Safari run failed' --body "$body"
+            gh issue create --label safari --title "$title" --body "$body"
           fi
