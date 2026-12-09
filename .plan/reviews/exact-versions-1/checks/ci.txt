@@ -1,0 +1,34 @@
+# verify on #649's head c8649cb53, run 48165969230: success
+
+## The jobs
+scope success 147830847471
+static success 147831144752
+system-deps (chromium) success 147831144811
+system-deps (webkit) success 147831144940
+system-deps (firefox) success 147831145000
+records skipped 147831147551
+chromium success 147831268819
+measurements success 147831268890
+firefox success 147831269052
+docs success 147831269140
+webkit success 147831269332
+deploy skipped 147832992390
+verify success 147844622594
+
+## static, job 147831144752: the lint step's first command
+##[group]Run aube exec just lint
+aube exec just lint
+shell: /usr/bin/bash -e {0}
+env:
+  NODE_VERSION: 26
+  AUBE_VERSION: 2.10.0
+##[endgroup]
+node .scripts/exact-versions.ts
+nx run-many -t lint --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,macros,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
+
+(the step passed: the job's conclusion is success)
+
+## chromium, job 147831268819: the repo project's test of the check
+ ✓  repo  .scripts/exact-versions.node.test.ts (9 tests) 38ms
+ Test Files  320 passed (320)
+      Tests  10736 passed | 25 skipped (10761)

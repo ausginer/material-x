@@ -1,0 +1,65 @@
+# DRF-57's decision unit: drag's size bench (aube run size, bench/size/measure.ts) at 614c22266, read by the architect on 2026-12-07.
+# Two trial edits, measured and reverted, not committed. Neither is a design: they price Q1 (a).
+## main at 614c22266
+draggable alone                  6728 min   2422 gz   2189 br  7 modules
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+example: resize handle           9496 min   3607 gz   3265 br  9 modules
+example: drop zone              13626 min   5187 gz   4694 br  11 modules
+example: canvas group            9487 min   3573 gz   3261 br  9 modules
+freeDrag                        15610 min   5656 gz   5115 br  15 modules
+freeDrag + bounds + landing     16968 min   6171 gz   5583 br  17 modules
+sortable + y                    21820 min   7534 gz   6822 br  20 modules
+sortable + xy                   21513 min   7496 gz   6768 br  19 modules
+complete                        24343 min   8500 gz   7678 br  22 modules
+
+## trial 1, in the lift: Lift gains 'margin', the four computed margins read with the lift's existing getComputedStyle at the grab, and sortable's activate writes placeholder.style.margin
+draggable alone                  6728 min   2422 gz   2189 br  7 modules
+draggable + lift                12107 min   4522 gz   4085 br  9 modules
+  VIOLATION: over its 4054 B ceiling by 31 B
+example: resize handle           9496 min   3607 gz   3265 br  9 modules
+example: drop zone              13717 min   5219 gz   4723 br  11 modules
+  VIOLATION: over its 4694 B ceiling by 29 B
+example: canvas group            9487 min   3573 gz   3261 br  9 modules
+freeDrag                        15701 min   5687 gz   5145 br  15 modules
+  VIOLATION: over its 5115 B ceiling by 30 B
+freeDrag + bounds + landing     17059 min   6202 gz   5616 br  17 modules
+  VIOLATION: over its 5583 B ceiling by 33 B
+sortable + y                    21935 min   7569 gz   6859 br  20 modules
+  VIOLATION: over its 6822 B ceiling by 37 B
+sortable + xy                   21628 min   7532 gz   6806 br  19 modules
+  VIOLATION: over its 6768 B ceiling by 38 B
+complete                        24458 min   8537 gz   7712 br  22 modules
+  VIOLATION: over its 7678 B ceiling by 34 B
+
+## trial 2, in sortable only: activate reads the visual's four computed margins with getComputedStyle before acquire, and writes placeholder.style.margin
+draggable alone                  6728 min   2422 gz   2189 br  7 modules
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+example: resize handle           9496 min   3607 gz   3265 br  9 modules
+example: drop zone              13626 min   5187 gz   4694 br  11 modules
+example: canvas group            9487 min   3573 gz   3261 br  9 modules
+freeDrag                        15610 min   5656 gz   5115 br  15 modules
+freeDrag + bounds + landing     16968 min   6171 gz   5583 br  17 modules
+sortable + y                    21968 min   7580 gz   6867 br  20 modules
+  VIOLATION: over its 6822 B ceiling by 45 B
+sortable + xy                   21661 min   7537 gz   6816 br  19 modules
+  VIOLATION: over its 6768 B ceiling by 48 B
+complete                        24491 min   8540 gz   7718 br  22 modules
+  VIOLATION: over its 7678 B ceiling by 40 B
+
+## P1's price, read by the architect on 2026-12-07 at 04bf63d36 (drag's source as at 614c22266), the same bench. Three trial edits of
+## sortable/behavior.ts, measured and reverted, not committed. Only the sortable compositions and the lift are shown; the others don't change.
+## trial 2 again: activate reads the visual's four computed margins before acquire and writes placeholder.style.margin
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+sortable + y                    21936 min   7566 gz   6858 br  20 modules
+sortable + xy                   21629 min   7528 gz   6802 br  19 modules
+complete                        24459 min   8531 gz   7713 br  22 modules
+## P1 by the shorthand: the write only when placeholder.style.margin is empty (all four sides set inline keeps them)
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+sortable + y                    21954 min   7573 gz   6862 br  20 modules
+sortable + xy                   21647 min   7532 gz   6807 br  19 modules
+complete                        24477 min   8536 gz   7712 br  22 modules
+## P1 by each side: placeholder.style[side] ||= the visual's computed margin on that side
+draggable + lift                12016 min   4489 gz   4054 br  9 modules
+sortable + y                    21962 min   7598 gz   6876 br  20 modules
+sortable + xy                   21655 min   7554 gz   6823 br  19 modules
+complete                        24485 min   8560 gz   7732 br  22 modules

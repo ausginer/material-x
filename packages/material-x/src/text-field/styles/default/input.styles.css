@@ -16,3 +16,26 @@ textarea.input {
   white-space: pre-wrap;
   overflow-wrap: break-word;
 }
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_active-indicator-opacity: initial;
+    --_container-opacity: initial;
+    --_input-text-opacity: initial;
+    --_label-text-opacity: initial;
+    --_lead-column-size: initial;
+    --_leading-icon-gap: initial;
+    --_leading-icon-opacity: initial;
+    --_prefix-column-size: initial;
+    --_state-layer: initial;
+    --_state-layer-opacity: initial;
+    --_suffix-column-size: initial;
+    --_supporting-text-opacity: initial;
+    --_trail-column-size: initial;
+    --_trailing-icon-gap: initial;
+    --_trailing-icon-opacity: initial;
+  }
+}

@@ -1,0 +1,40 @@
+# verify run 48187068316 on d0734da8d (gh run view), completed: success
+scope: success
+static: success
+system-deps (chromium): success
+system-deps (webkit): success
+system-deps (firefox): success
+records: skipped
+chromium: success
+docs: success
+measurements: success
+firefox: success
+webkit: success
+deploy: skipped
+verify: success
+
+## firefox job: the affected files, and the job's totals
+ ✓  browser/drag/firefox (firefox)  tests/equivalence-check.browser.test.ts (3 tests)
+ ✓  browser/drag/firefox (firefox)  tests/placeholder-footprint.browser.test.ts (18 tests)
+ ✓  browser/drag/firefox (firefox)  tests/y-geometry.browser.test.ts (13 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list-item-order.browser.test.ts (1 test)
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped)
+ ✓  consumer/drag/firefox (firefox)  tests/equivalence-check.browser.test.ts (3 tests)
+ ✓  consumer/drag/firefox (firefox)  tests/placeholder-footprint.browser.test.ts (18 tests)
+ ✓  consumer/drag/firefox (firefox)  tests/y-geometry.browser.test.ts (13 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/list/sortable-list.spec.browser.test.ts (41 tests)
+ Test Files  226 passed | 1 skipped (227)
+      Tests  8389 passed | 1 expected fail | 373 skipped (8763)
+
+## webkit job: the affected files, and the job's totals
+ ✓  browser/drag/webkit (webkit)  tests/equivalence-check.browser.test.ts (3 tests)
+ ✓  browser/drag/webkit (webkit)  tests/placeholder-footprint.browser.test.ts (18 tests)
+ ✓  browser/drag/webkit (webkit)  tests/y-geometry.browser.test.ts (13 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list-item-order.browser.test.ts (1 test)
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped)
+ ✓  consumer/drag/webkit (webkit)  tests/equivalence-check.browser.test.ts (3 tests)
+ ✓  consumer/drag/webkit (webkit)  tests/placeholder-footprint.browser.test.ts (18 tests)
+ ✓  consumer/drag/webkit (webkit)  tests/y-geometry.browser.test.ts (13 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/list/sortable-list.spec.browser.test.ts (41 tests)
+ Test Files  225 passed | 2 skipped (227)
+      Tests  8157 passed | 3 expected fail | 603 skipped (8763)

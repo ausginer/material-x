@@ -1,0 +1,50 @@
+# Feature proof of #649 at c8649cb53: local runs in slot d. Node only; no browser engine is involved.
+
+# python3 -I .plan/reviews/exact-versions-1/probes/mutate.py unmutated,CATALOG,NOOPTIONAL,NOOVERRIDES,NOCATALOG,ROOTONLY,PEERS,ALIAS,DEEP
+## unmutated: exit 0; Test Files 1 passed (1); Tests 9 passed (9)
+## CATALOG: exit 1; Test Files 1 failed (1); Tests 2 failed | 7 passed (9)
+    × should refuse a catalog reference and its catalog entry that is a range
+    × should refuse a catalog reference that the catalog has no entry for
+## NOOPTIONAL: exit 1; Test Files 1 failed (1); Tests 1 failed | 8 passed (9)
+    × should refuse a dist-tag in optionalDependencies
+## NOOVERRIDES: exit 1; Test Files 1 failed (1); Tests 1 failed | 8 passed (9)
+    × should refuse a range as an overrides value
+## NOCATALOG: exit 1; Test Files 1 failed (1); Tests 1 failed | 8 passed (9)
+    × should refuse a catalog reference and its catalog entry that is a range
+## ROOTONLY: exit 1; Test Files 1 failed (1); Tests 5 failed | 4 passed (9)
+    × should refuse a caret range in dependencies
+    × should refuse a tilde range in devDependencies
+    × should refuse a catalog reference and its catalog entry that is a range
+    × should refuse a catalog reference that the catalog has no entry for
+    × should refuse an npm alias at a range
+## PEERS: exit 1; Test Files 1 failed (1); Tests 1 failed | 8 passed (9)
+    × should pass exact versions, catalog references and npm aliases, with peer and engine ranges
+## ALIAS: exit 1; Test Files 1 failed (1); Tests 1 failed | 8 passed (9)
+    × should pass exact versions, catalog references and npm aliases, with peer and engine ranges
+## DEEP: exit 1; Test Files 1 failed (1); Tests 1 failed | 8 passed (9)
+    × should not read a manifest that the workspaces patterns do not match
+
+# ../probes/specifier-probe.ts.txt, run as a copy in .scripts/: specifiers that no row names
+namedCatalog: {"react":"catalog:foo"} -> refused
+defaultCatalog: {"react":"catalog:default"} -> refused
+aliasNoVersion: {"ts":"npm:typescript"} -> refused
+scopedAliasExact: {"ts":"npm:@typescript/native-preview@7.0.0-dev.1"} -> passes
+workspaceProtocol: {"@ydinjs/core":"workspace:*"} -> refused
+fileProtocol: {"x":"file:../x"} -> refused
+equalsVersion: {"x":"=1.2.3"} -> refused
+vPrefix: {"x":"v1.2.3"} -> refused
+buildMetadata: {"x":"1.2.3+build.1"} -> passes
+gitUrl: {"x":"github:owner/repo#v1.2.3"} -> refused
+nestedOverride: {"foo":{"bar":"^1"}} -> throws TypeError: specifier.startsWith is not a function
+
+# node .scripts/exact-versions.ts at the head
+exit 0, nothing printed
+
+# bash .plan/exact-versions-1/lint-witness.sh at the head (the implementer's script, repeated)
+== head c8649cb53: aube exec just lint
+exit 0
+== with packages/macros/package.json:  "magic-string": "^1.4.5",
+node .scripts/exact-versions.ts
+packages/macros/package.json: dependencies.magic-string is ^1.4.5, not an exact version
+error: recipe `lint` failed on line 188 with exit code 1
+exit 1

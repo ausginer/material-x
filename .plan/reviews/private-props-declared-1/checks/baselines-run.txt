@@ -1,0 +1,39 @@
+# baselines run 48176308911 on #624's head e752fa721 (pull_request): success
+record success 147867131520
+propose success 147867906607
+unlabel success 147868076453
+
+## record, job 147867131520: the commit checked out
+  ref: e752fa7217b02f61b05d6e118299e23f7b1d48a6
+
+## record: the visual project with --update
+ ✓  visual/material-x (chromium)  tests/button/split-button.visual.browser.test.ts (1 test) 165ms
+ Test Files  22 passed (22)
+      Tests  106 passed (106)
+
+## The artifact 'baselines' (id 16224612058, 346 bytes): its files
+environment.txt:
+  image=ubuntu24 20261129.29.1
+  processor=AMD EPYC 7763 64-Core Processor
+  chromium=158.0.8127.18
+files.txt: 0 bytes, empty
+
+## propose: .github/workflows/baselines.yml at e752fa721, the branch it takes for an empty files.txt
+157:          if [ ! -s "$files" ]; then
+158-            echo "Every baseline matches on the runner at $SHA. Nothing was pushed or opened." >> "$GITHUB_STEP_SUMMARY"
+159-            exit 0
+160-          fi
+
+## #625 after the run
+state=OPEN head=3fee126e8 base=material-x/private-props-declared-1
+head commit date: 2026-12-07 14:36:38 +0000
+
+## split-button-sizes-chromium-linux.png, its blob
+474c1c5f8    bb2e0766e9be85ce051f978d9bc0180567230e88
+e752fa721    bb2e0766e9be85ce051f978d9bc0180567230e88
+origin/main  bb2e0766e9be85ce051f978d9bc0180567230e88
+3fee126e8    c452a01df6f33c321d079d3894aef9b091db1816
+
+## verify on the head and on the merge
+48176243668: e752fa721 success; scope success; records success; system-deps skipped; measurements skipped; firefox skipped; static skipped; webkit skipped; chromium skipped; deploy skipped; docs skipped; verify success
+48165273999: 0a520e9c0 success; scope success; system-deps (webkit) success; system-deps (firefox) success; system-deps (chromium) success; static success; records skipped; webkit success; docs success; measurements success; firefox success; chromium success; deploy skipped; verify success

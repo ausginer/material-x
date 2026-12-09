@@ -1,0 +1,3 @@
+== main b1a443cb2's manifests: node .scripts/exact-versions.ts <root>
+packages/macros/package.json: dependencies.magic-string is ^1.4.5, not an exact version
+exit 1
