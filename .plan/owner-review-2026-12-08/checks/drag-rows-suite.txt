@@ -1,0 +1,5 @@
+ Test Files  72 passed (72)
+      Tests  1330 passed (1330)
+typecheck:
+tsrs -p tsconfig.json --noEmit
+exit 0

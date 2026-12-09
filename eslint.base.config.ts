@@ -42,9 +42,9 @@ const config: readonly Config[] = defineConfig(
   {
     files: ['**/*.{ts,tsx,mts,cts}'],
     rules: {
-      // `unbound-method` is not in this block. It is enforced at the end of
-      // `eslint.config.ts` instead, after Oxlint's derived disables — see
-      // there.
+      // `unbound-method` is not in this block: oxlint runs it, as
+      // `typescript/unbound-method`, and `eslint.config.ts` turns ESLint's
+      // form off (`repo:RD-150`).
       '@typescript-eslint/no-use-before-define': 'off',
       // CONTRIBUTING declares a receiver-dependent interface member as a
       // method and a detached-safe one as a function-type property. A single

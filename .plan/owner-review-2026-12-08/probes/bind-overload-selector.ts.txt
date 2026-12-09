@@ -1,0 +1,22 @@
+import { bind } from '@ydinjs/macros';
+
+declare function other(target: unknown, context: unknown): void;
+
+export class Probe {
+  #n = 0;
+  ok(this: void): void;
+  @bind
+  ok(): void { this.#n += 1; }
+  missing(this: void): void;
+  missing(): void { this.#n += 1; }
+  wrongDecorator(this: void): void;
+  @other
+  wrongDecorator(): void { this.#n += 1; }
+  #priv(this: void, a: number): void;
+  #priv(this: void, a: string): void;
+  @bind
+  #priv(_a: number | string): void { this.#n += 1; }
+  #privMissing(this: void): void;
+  #privMissing(): void { this.#n += 1; }
+  plain(): void { this.#n += 1; }
+}

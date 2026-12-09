@@ -1,0 +1,52 @@
+## unbound-endPending (engine chromium)
+ 1 file changed, 2 deletions(-)
+      1       Tests  1 failed | 4 passed (5)
+      1      × P1 ends a pending press at the next primary press with no fault
+      1  Test Files  1 failed (1)
+      1 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#motion')]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## walk-teardown-fifo (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 3 passed (5)
+      1      × P2 runs controller disposers last in first out
+      1      × P5 cancels the landing before it retires the sink at destruction
+      1  Test Files  1 failed (1)
+      1 AssertionError: expected [ 'first registered', …(1) ] to deeply equal [ 'last registered', …(1) ]
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-receiver (engine chromium)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 4 passed (5)
+      1      × P3 calls a controller disposer with no receiver at teardown and late
+      1  Test Files  1 failed (1)
+      1 AssertionError: expected [ [], undefined ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-controller (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 4 passed (5)
+      1      × P3 calls a controller disposer with no receiver at teardown and late
+      1  Test Files  1 failed (1)
+      1 AssertionError: expected [ undefined, …(1) ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-operation (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 4 passed (5)
+      1      × P4 calls a late operation disposer with no receiver
+      1  Test Files  1 failed (1)
+      1 AssertionError: expected [ Session{} ] to deeply equal [ undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## cancelLanding-first (engine chromium)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+      1       Tests  1 failed | 4 passed (5)
+      1      × P5 cancels the landing before it retires the sink at destruction
+      1  Test Files  1 failed (1)
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## done

@@ -1,0 +1,16 @@
+// Runs spring-order-gc.js against (c) and (c+cancel). The 600-frame runs pass gc2(200, 300, 600).
+import { readFileSync } from 'node:fs';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
+const pw = createRequire('/workspaces/worktrees/b/packages/core/package.json')('playwright');
+const dir = new URL('./', import.meta.url);
+const lib = (f) => stripTypeScriptTypes(readFileSync(new URL(f, dir), 'utf8')).replace(/^export /gm, '') + '\nwindow.Spring = Spring;';
+const html = `<!doctype html><style>@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.e{--k:700;--z:0.9;--p:0.25;width:10px;height:2px}</style><body></body>`;
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const br = await pw[engine].launch(engine === 'chromium' ? { args: ['--js-flags=--expose-gc'] } : {});
+  for (const [opt, file] of Object.entries({ c: 'spring.c.ts', 'c+cancel': 'spring.c2.ts' })) {
+    const page = await br.newPage(); await page.setContent(html); await page.addScriptTag({ content: lib(file) }); await page.addScriptTag({ content: readFileSync(new URL('gc2.js', dir), 'utf8') });
+    console.log(engine.padEnd(8), opt.padEnd(9), JSON.stringify(await page.evaluate(() => window.gc2(200, 80, 180)))); await page.close();
+  }
+  await br.close();
+}

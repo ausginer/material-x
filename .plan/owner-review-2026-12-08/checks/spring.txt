@@ -1,0 +1,68 @@
+# Spring probes, against packages/core/src/utils/spring.ts as the owner's working copy stood on 2026-12-08
+# (branch owner-review-2026-12-08, on e2d372ee9). Run with node from the probe's directory after spring-build.
+
+# spring-break loads the library once per browser; each probe resets the document. Its adoptedIntoIframe row is inconclusive:
+# the iframe registers no --p, so its "moving" 0 is the initial value. spring-adopt-opacity repeats it with opacity.
+## spring-break: Chromium, Firefox, WebKit
+chromium flexGrowOvershoot      {"during":"0.911 0.69 0.406 0.118 0.021 0.019 0.017 0.015 0.014 0.012 0.01 0.008 0.082 0.125 0.138 0.125 0.093 0.054 0.016 0.015","retargetBefore":0.0154369,"rightAfterRetarget":1,"frameAfter":0.0470025,"keyframe0":{"offset":0,"easing":"linear","composite":"auto","computedOffset":0}}
+chromium moveAndReinsert        {"held":0.9,"afterMove":0.9,"afterReinsert":0.9,"afterDisplayNone":0.9,"afterMoveBefore":0.9,"midFlightReinsert":-0.327245,"animations":1,"playState":"running"}
+chromium springPerConnection    {"animations":200,"value":"0.995","recalcUsWith200":120,"recalcUsWithNone":9}
+chromium laterAnimationWins     {"afterSpringSetAgain":0.5}
+chromium perFrameRetarget       {"onceVsEveryFrame":"0.074/0.073  0.222/0.222  0.381/0.381  0.526/0.527  0.647/0.647  0.742/0.742  0.813/0.814  0.867/0.867  0.906/0.906  0.934/0.934  0.954/0.954  0.968/0.968","sameTaskSecondStart":["0","0.10124446390452657"]}
+chromium tinyValues             {"a":"1e-07","b":"-2.5e-12"}
+chromium idleReadOfOtherNumbers {"lineHeightComputed":"384px","lineHeightFirst":"24","lineHeightKeyframes":81,"scaleFirst":"2","scaleKeyframes":1}
+chromium adoptedIntoIframe      {"held":"0.8","moving":"0","inGetAnimations":0}
+chromium negativeSeek           {"shownWhileSeekedBack":0.25,"nextSpringStartsAt":"3.205755990522552"}
+firefox  flexGrowOvershoot      {"during":"0.917 0.693 0.418 0.118 0.021 0.019 0.017 0.015 0.014 0.012 0.01 0.008 0.078 0.125 0.138 0.125 0.093 0.055 0.016 0.015","retargetBefore":0.0154558,"rightAfterRetarget":1,"frameAfter":0.0467168,"keyframe0":{"composite":"auto","easing":"linear","offset":0,"computedOffset":0}}
+firefox  moveAndReinsert        {"held":0.9,"afterMove":0.9,"afterReinsert":0.9,"afterDisplayNone":0.9,"afterMoveBefore":0.9,"midFlightReinsert":-0.326307,"animations":1,"playState":"running"}
+firefox  springPerConnection    {"animations":200,"value":"0.995","recalcUsWith200":4820,"recalcUsWithNone":65}
+firefox  laterAnimationWins     {"afterSpringSetAgain":0.5}
+firefox  perFrameRetarget       {"onceVsEveryFrame":"0.077/0.076  0.226/0.225  0.381/0.38  0.529/0.529  0.646/0.645  0.743/0.743  0.812/0.812  0.867/0.867  0.907/0.907  0.934/0.934  0.954/0.955  0.968/0.968","sameTaskSecondStart":["0","0.10124446390452657"]}
+firefox  tinyValues             {"a":"1e-7","b":"-2.5e-12"}
+firefox  idleReadOfOtherNumbers {"lineHeightComputed":"384px","lineHeightFirst":"24","lineHeightKeyframes":81,"scaleFirst":"2","scaleKeyframes":1}
+firefox  adoptedIntoIframe      {"held":"0.8","moving":"0","inGetAnimations":1}
+firefox  negativeSeek           {"shownWhileSeekedBack":0.25,"nextSpringStartsAt":"3.205755990522552"}
+webkit   flexGrowOvershoot      {"during":"0.787 0.529 0.248 0.022 0.02 0.018 0.015 0.013 0.012 0.01 0.009 0.083 0.127 0.138 0.124 0.094 0.042 0.016 0.015 0.014","retargetBefore":0.014262,"rightAfterRetarget":1,"frameAfter":0.08402,"keyframe0":{"composite":"auto","easing":"linear","offset":0,"computedOffset":0}}
+webkit   moveAndReinsert        {"held":0.9,"afterMove":0.9,"afterReinsert":0.9,"afterDisplayNone":0.9,"midFlightReinsert":-0.228902,"animations":1,"playState":"running"}
+webkit   springPerConnection    {"animations":200,"value":"0.995","recalcUsWith200":1485,"recalcUsWithNone":55}
+webkit   laterAnimationWins     {"afterSpringSetAgain":0.5}
+webkit   perFrameRetarget       {"onceVsEveryFrame":"0.076/0.075  0.228/0.227  0.453/0.454  0.582/0.582  0.644/0.644  0.75/0.751  0.802/0.803  0.858/0.858  0.904/0.904  0.936/0.936  0.954/0.955  0.968/0.968","sameTaskSecondStart":["0","0.10124446390452657"]}
+webkit   tinyValues             {"a":"0","b":"0"}
+webkit   idleReadOfOtherNumbers {"lineHeightComputed":"384px","lineHeightFirst":"24","lineHeightKeyframes":81,"scaleFirst":"2","scaleKeyframes":1}
+webkit   adoptedIntoIframe      {"held":"0.8","moving":"0","inGetAnimations":1}
+webkit   negativeSeek           {"shownWhileSeekedBack":0.25,"nextSpringStartsAt":"3.205755990522552"}
+
+## spring-adopt-opacity: the element moves into an iframe
+chromium Spring made before the move {"held":0.2,"trace":"0.249 0.346 0.447 0.537 0.609 0.664 0.704 0.734","timelineIsOwners":false}
+chromium Spring made after the move {"held":0.2,"trace":"0.249 0.346 0.447 0.537 0.609 0.664 0.704 0.734","timelineIsOwners":true}
+firefox  Spring made before the move {"held":0.2,"trace":"0.249 0.345 0.449 0.538 0.61 0.664 0.704 0.734","timelineIsOwners":false}
+firefox  Spring made after the move {"held":0.2,"trace":"0.249 0.345 0.446 0.537 0.609 0.663 0.704 0.733","timelineIsOwners":true}
+webkit   Spring made before the move {"held":0.2,"trace":"0.246 0.341 0.439 0.527 0.598 0.653 0.696 0.727","timelineIsOwners":false}
+webkit   Spring made after the move {"held":0.2,"trace":"0.249 0.341 0.439 0.527 0.6 0.655 0.697 0.727","timelineIsOwners":true}
+
+## spring-persist-alt: current (persist() in the constructor, recreate on removal) against the same source without persist()
+chromium current   {"abandoned":[200,0.995],"lastStillMoves":0.509,"afterLaterAnimation":0.5,"retargetAfterThat":0.5,"bAnimations":2,"hotPathMaxAlive":1}
+chromium no persist() {"abandoned":[1,0.995],"lastStillMoves":0.509,"afterLaterAnimation":0.9,"retargetAfterThat":0.683,"bAnimations":1,"hotPathMaxAlive":1}
+firefox  current   {"abandoned":[200,0.995],"lastStillMoves":0.509,"afterLaterAnimation":0.5,"retargetAfterThat":0.5,"bAnimations":2,"hotPathMaxAlive":1}
+firefox  no persist() {"abandoned":[1,0.995],"lastStillMoves":0.509,"afterLaterAnimation":0.9,"retargetAfterThat":0.685,"bAnimations":1,"hotPathMaxAlive":1}
+webkit   current   {"abandoned":[200,0.995],"lastStillMoves":0.509,"afterLaterAnimation":0.5,"retargetAfterThat":0.5,"bAnimations":2,"hotPathMaxAlive":1}
+webkit   no persist() {"abandoned":[1,0.995],"lastStillMoves":0.509,"afterLaterAnimation":0.9,"retargetAfterThat":0.699,"bAnimations":1,"hotPathMaxAlive":1}
+
+## spring-fuzz: 20000 random springs, the sampled polyline against the spring between stops
+worst gap / tolerance: {
+  ratio: 1.09451267244926,
+  k: 15457.927382104333,
+  z: 0.04689729251433164,
+  x0: 0.8284251159057021,
+  v0: 2408.6743174993535,
+  stops: 508
+}
+most stops: {
+  n: 544,
+  k: 1968.6332374083083,
+  z: 0.04507715900428594,
+  duration: 3086
+}
+k=700 z=0.05: 4652 ms, 478 keyframes
+k=700 z=0.1: 2292 ms, 238 keyframes
+k=700 z=0.3: 777 ms, 81 keyframes

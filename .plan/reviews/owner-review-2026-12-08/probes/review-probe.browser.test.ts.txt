@@ -1,0 +1,153 @@
+/**
+ * The feature proof's probe of #653's survivors. Not committed in the package:
+ * copied to the review's record as `.txt`.
+ */
+import { describe, expect, it, vi } from 'vitest';
+import type { Drag } from '../src/draggable.ts';
+import { Lifter } from '../src/lift.ts';
+import { layoutAnimation } from '../src/sortable/layout-animation.ts';
+import {
+  basicSortable,
+  centerOf,
+  commands,
+  dragAndDrop,
+  faultMessages,
+  frames,
+  log,
+  makeList,
+  managed,
+  onCleanup,
+  order,
+  release,
+  targetOf,
+} from './support/harness.ts';
+
+describe('probe', () => {
+  it('P1 ends a pending press at the next primary press with no fault', async () => {
+    const list = makeList(4);
+    const listening = new AbortController();
+    const hide = (event: Event): void => {
+      event.stopImmediatePropagation();
+    };
+
+    onCleanup(() => {
+      listening.abort();
+    });
+    basicSortable(list);
+
+    const first = centerOf('#r0');
+
+    await commands.pointerMove(first.x, first.y);
+    addEventListener('pointerup', hide, {
+      capture: true,
+      signal: listening.signal,
+    });
+    addEventListener('pointermove', hide, {
+      capture: true,
+      signal: listening.signal,
+    });
+    await commands.pointerDown();
+    await commands.pointerUp();
+
+    const next = centerOf('#r1');
+
+    await commands.pointerMove(next.x, next.y);
+    listening.abort();
+    await commands.pointerDown();
+    await commands.pointerMove(next.x, next.y + 45, 2);
+    await commands.pointerMove(next.x, next.y + 90, 2);
+    await frames();
+    await release();
+    expect(order(list)).toBe('r0,r2,r3,r1');
+    expect(log).toEqual(['start', 'end:accepted']);
+    expect(faultMessages()).toEqual([]);
+  });
+
+  it('P2 runs controller disposers last in first out', async () => {
+    const panel = managed(makeList(1), {
+      admit: () => null,
+      activate: () => null,
+    });
+
+    panel.use(() => log.push('first registered'));
+    panel.use(() => log.push('last registered'));
+    await panel.requestDestroy();
+    expect(log).toEqual(['last registered', 'first registered']);
+  });
+
+  it('P3 calls a controller disposer with no receiver at teardown and late', async () => {
+    const receivers: unknown[] = [];
+
+    function record(this: unknown): void {
+      receivers.push(this);
+    }
+
+    const panel = managed(makeList(1), {
+      admit: () => null,
+      activate: () => null,
+    });
+
+    panel.use(record);
+    await panel.requestDestroy();
+    panel.use(record);
+    expect(receivers).toEqual([undefined, undefined]);
+  });
+
+  it('P4 calls a late operation disposer with no receiver', async () => {
+    const receivers: unknown[] = [];
+    let kept: Drag | null = null;
+
+    function record(this: unknown): void {
+      receivers.push(this);
+    }
+
+    managed(makeList(2), {
+      admit: (event) => ({ item: targetOf(event) }),
+      activate(drag) {
+        kept = drag;
+        return {};
+      },
+    });
+
+    await dragAndDrop('#r0', 40);
+    kept!.use(record);
+    expect(receivers).toEqual([undefined]);
+  });
+
+  it('P5 cancels the landing before it retires the sink at destruction', async () => {
+    const list = makeList(4);
+    const sink = layoutAnimation()();
+    const cancelLanding = vi
+      .spyOn(Lifter.prototype, 'cancelLanding')
+      .mockImplementation(() => {
+        log.push('cancelLanding');
+      });
+    const retire = vi.spyOn(sink, 'retire').mockImplementation(() => {
+      log.push('retire');
+    });
+
+    onCleanup(() => {
+      cancelLanding.mockRestore();
+      retire.mockRestore();
+    });
+
+    const controller = basicSortable(list, { displacement: () => sink });
+
+    await controller.requestDestroy();
+    expect(log).toEqual(['cancelLanding', 'retire']);
+  });
+  it('P6 runs every controller disposer whatever another one throws', async () => {
+    const panel = managed(makeList(1), {
+      admit: () => null,
+      activate: () => null,
+    });
+
+    panel.use(() => log.push('first registered'));
+    panel.use(() => {
+      throw new Error('last registered');
+    });
+    await panel.requestDestroy();
+    expect(faultMessages()).toEqual(['last registered']);
+    expect(log).toEqual(['first registered']);
+  });
+});

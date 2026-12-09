@@ -1,0 +1,184 @@
+# 833250ec8's visitor, and the elevation :host rule with 'transition: --_level 1s' added; Chromium
+
+ RUN  v5.1.0 /workspaces/worktrees/b/packages/material-x
+
+ ❯ |browser (chromium)| tests/reduced-motion.browser.test.ts (80 tests | 15 failed | 65 skipped) 2882ms
+   ❯ #183 reduced motion (80)
+     ❯ #651 property 2: the hosts of the cards (15)
+       × should animate nothing on mx-card filled’s host, with and without reduced motion 360ms
+       × should animate nothing on mx-button-card filled’s host, with and without reduced motion 158ms
+       × should animate nothing on mx-button-card filled, hovered’s host, with and without reduced motion 201ms
+       × should animate nothing on mx-link-card filled’s host, with and without reduced motion 166ms
+       × should animate nothing on mx-link-card filled, hovered’s host, with and without reduced motion 217ms
+       × should animate nothing on mx-card elevated’s host, with and without reduced motion 149ms
+       × should animate nothing on mx-button-card elevated’s host, with and without reduced motion 150ms
+       × should animate nothing on mx-button-card elevated, hovered’s host, with and without reduced motion 200ms
+       × should animate nothing on mx-link-card elevated’s host, with and without reduced motion 148ms
+       × should animate nothing on mx-link-card elevated, hovered’s host, with and without reduced motion 204ms
+       × should animate nothing on mx-card outlined’s host, with and without reduced motion 163ms
+       × should animate nothing on mx-button-card outlined’s host, with and without reduced motion 154ms
+       × should animate nothing on mx-button-card outlined, hovered’s host, with and without reduced motion 217ms
+       × should animate nothing on mx-link-card outlined’s host, with and without reduced motion 166ms
+       × should animate nothing on mx-link-card outlined, hovered’s host, with and without reduced motion 214ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-card filled’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-card elevated’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-card outlined’s host, with and without reduced motion
+AssertionError: expected { 'mx-card --_level': 1000 } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "mx-card --_level": 1000,
++ }
+
+ ❯ tests/reduced-motion.browser.test.ts:879:41
+    877|
+    878|         expect(hostMotion(reduced, host)).toEqual({});
+    879|         expect(hostMotion(plain, host)).toEqual({});
+       |                                         ^
+    880|       },
+    881|     );
+ ❯ tests/reduced-motion.browser.test.ts:747:7
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +4ms     143ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      44ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      59ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-button-card filled’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-button-card filled, hovered’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-button-card elevated’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-button-card elevated, hovered’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-button-card outlined’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-button-card outlined, hovered’s host, with and without reduced motion
+AssertionError: expected { 'mx-button-card --_level': 1000 } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "mx-button-card --_level": 1000,
++ }
+
+ ❯ tests/reduced-motion.browser.test.ts:879:41
+    877|
+    878|         expect(hostMotion(reduced, host)).toEqual({});
+    879|         expect(hostMotion(plain, host)).toEqual({});
+       |                                         ^
+    880|       },
+    881|     );
+ ❯ tests/reduced-motion.browser.test.ts:747:7
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      52ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      44ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      47ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      44ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      46ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      59ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-link-card filled’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-link-card filled, hovered’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-link-card elevated’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-link-card elevated, hovered’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-link-card outlined’s host, with and without reduced motion
+ FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:746 > #183 reduced motion > #651 property 2: the hosts of the cards > should animate nothing on mx-link-card outlined, hovered’s host, with and without reduced motion
+AssertionError: expected { 'mx-link-card --_level': 1000 } to deeply equal {}
+
+- Expected
++ Received
+
+- {}
++ {
++   "mx-link-card --_level": 1000,
++ }
+
+ ❯ tests/reduced-motion.browser.test.ts:879:41
+    877|
+    878|         expect(hostMotion(reduced, host)).toEqual({});
+    879|         expect(hostMotion(plain, host)).toEqual({});
+       |                                         ^
+    880|       },
+    881|     );
+ ❯ tests/reduced-motion.browser.test.ts:747:7
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      60ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      60ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      45ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      47ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      58ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      59ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 65 skipped (80)
+   Start at  09:29:27
+   Duration  6.52s (tests 47%, import 40%, worker 7%, setup 5%)
+

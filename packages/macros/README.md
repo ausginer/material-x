@@ -190,6 +190,8 @@ class A {
 
 A decorator whose specifier isn't given is not a macro. A given specifier with no export of the decorator's name is `macro-missing`. `code` is `undefined` when the module has no macro, or when a diagnostic stops the expansion.
 
+`map` is the source map that Rolldown's `RolldownMagicString` generates, and `undefined` when `code` is. It is a native object: `map.toString()` gives its JSON, and `JSON.stringify(map)` gives `{}`.
+
 ## Limits
 
 - **On the dev server,** an edit to a module that a macro module imports isn't picked up until the server restarts. An edit to the macro module itself is. Each edit of a macro module leaves one more module instance in Node's cache for the life of the process.

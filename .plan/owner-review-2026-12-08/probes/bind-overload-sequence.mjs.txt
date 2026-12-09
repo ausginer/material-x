@@ -1,0 +1,16 @@
+// Written 2026-12-09 by the architect. Run from the repository's root as a copy there: node <copy> <directory holding probe.ts>.
+import { ESLint } from 'eslint';
+import tseslint from 'typescript-eslint';
+const VOID = "MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword']";
+const BOUND = "MethodDefinition[value.type='FunctionExpression']:has(> Decorator[expression.name='bind'])";
+const selectors = {
+  current: `${VOID} + MethodDefinition[value.type='FunctionExpression']:not(:has(> Decorator[expression.name='bind']))`,
+  proposed: `${VOID} + MethodDefinition:not(${VOID}, ${BOUND})`,
+};
+for (const [name, selector] of Object.entries(selectors)) {
+  const eslint = new ESLint({ cwd: process.argv[2], overrideConfigFile: true, overrideConfig: [{ files: ['**/*.ts'], languageOptions: { parser: tseslint.parser }, rules: { 'no-restricted-syntax': ['error', { selector, message: 'x' }] } }] });
+  const [r] = await eslint.lintFiles([process.argv[2] + '/probe.ts']);
+  const src = r.source ?? (await import('node:fs')).readFileSync(process.argv[2] + '/probe.ts', 'utf8');
+  const lines = src.split('\n');
+  console.log(name + ': ' + r.messages.map((m) => (m.message === 'x' ? lines[m.line - 1].trim().split('(')[0].replace('@other ', '').replace('@bind ', '').replace('@b ', '').replace('@macros.bind ', '') + '@' + m.line : 'ERR ' + m.message)).join(' '));
+}

@@ -1,0 +1,52 @@
+# motion.node.test.ts at the head, with the two delay rows
+vitest run -c vitest.config.ts tests/motion.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/b/packages/vite-custom-element-assets
+
+
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  10:03:25
+   Duration  143ms (transform 40%, tests 29%, import 27%, worker 4%)
+
+
+# the same, with motion.ts mutated: '} else if (entry.durations) {' -> '} else if (entry.durations || entry.delays) {'
+vitest run -c vitest.config.ts tests/motion.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/b/packages/vite-custom-element-assets
+
+ ❯ |node| tests/motion.node.test.ts (32 tests | 2 failed) 19ms
+   ❯ repo:RD-148 the motion multiplier (32)
+     ❯ what it fails the build on (16)
+       × should fail on a rule that sets transition-property and a delay and no duration, naming the file and the declaration 2ms
+       × should fail on a rule that sets animation-name and a delay and no duration, naming the file and the declaration 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| tests/motion.node.test.ts:256 > repo:RD-148 the motion multiplier > what it fails the build on > should fail on a rule that sets transition-property and a delay and no duration, naming the file and the declaration
+ FAIL  |node| tests/motion.node.test.ts:256 > repo:RD-148 the motion multiplier > what it fails the build on > should fail on a rule that sets animation-name and a delay and no duration, naming the file and the declaration
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/motion.node.test.ts:259:36
+    257|       'should fail on %s, naming the file and the declaration',
+    258|       (_, css, property) => {
+    259|         expect(() => compile(css)).toThrow(
+       |                                    ^
+    260|           new RegExp(`^${FILE}: .+, in "${property}: `, 'u'),
+    261|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 30 passed (32)
+   Start at  10:03:26
+   Duration  165ms (transform 40%, import 31%, tests 25%, worker 4%)
+
+error: recipe `test` failed on line 16 with exit code 1

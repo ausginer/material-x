@@ -1,0 +1,30 @@
+#!/bin/bash
+# The Spring's mutations, in one engine: bash spring-mutations.sh <engine>
+set -uo pipefail
+cd /workspaces/worktrees/c/packages/core
+FILE=tests/utils/spring.browser.test.ts
+SOURCE=src/utils/spring.ts
+ENGINE=${1:?}
+run() {
+  echo "## $ENGINE: $1"
+  MX_TEST_ENGINES=$ENGINE aube exec just test $FILE 2>&1 | grep -E '^\s+×|Test Files|Tests ' | sed 's/ [0-9]*ms$//' | sort -u
+  git checkout -q -- $SOURCE
+}
+edit() { python3 -c "
+import sys
+p='$SOURCE'; s=open(p).read(); o=sys.argv[1]; n=sys.argv[2]
+assert s.count(o)==1, o
+open(p,'w').write(s.replace(o,n))" "$1" "$2"; }
+run clean
+git show 6d1c62edd:packages/core/src/utils/spring.ts > $SOURCE; run "6d1c62edd's form"
+edit '    this.#animation.play();
+' '    this.#animation.play();
+    this.#animation.persist();
+'; run 'with persist()'
+edit '    this.#animation?.cancel();
+' ''; run 'without the cancel'
+edit "if (!this.#animation || this.#animation.playState === 'idle') {" 'if (!this.#animation) {'; run 'without the idle branch'
+edit '    this.#animation?.cancel();
+' ''
+edit '    this.#effect.setKeyframes(keyframes);' '    this.#animation?.cancel();
+    this.#effect.setKeyframes(keyframes);'; run 'cancel before the effect changes (control)'

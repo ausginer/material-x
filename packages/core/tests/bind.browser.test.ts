@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 class Counter {
   count = 0;
 
+  increment(this: void): number;
   @bind
   increment(): number {
     this.count += 1;
@@ -11,6 +12,7 @@ class Counter {
     return this.count;
   }
 
+  #decrement(this: void): number;
   @bind
   #decrement(): number {
     this.count -= 1;
@@ -29,7 +31,6 @@ describe('@bind', () => {
   it('should bind a public method to its instance', () => {
     const counter = new Counter();
     // The detached read is what the row tests, and `@bind` makes it safe.
-    // eslint-disable-next-line @typescript-eslint/unbound-method
     const { increment } = counter;
 
     expect(increment()).toBe(1);

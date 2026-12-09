@@ -1,0 +1,35 @@
+#!/bin/bash
+# Recheck of #653's drag part at 89e95ecdb: each mutation on a clean src, in the
+# engine MX_TEST_ENGINES names, on the files that hold the remediation's rows
+# (callbacks, input), and #632's rows (landing, displacement) for the merge.
+# Usage: recheck-drag.sh <mutations.py> <out-file>
+set -uo pipefail
+MUT="${1:?}"; OUT="${2:?}"
+cd /workspaces/worktrees/d/packages/drag
+ROWS='tests/callbacks.browser.test.ts tests/input.browser.test.ts'
+: > "${OUT:?}"
+run() { # name, files, [-t filter]
+  echo "## $1 (engine ${MX_TEST_ENGINES:-chromium})" >> "$OUT"
+  git diff --stat -- src | tail -1 >> "$OUT"
+  shift
+  # shellcheck disable=SC2086
+  aube exec vitest run -c vitest.config.ts --project 'browser*' --reporter=verbose "$@" 2>&1 \
+    | sed -E 's/\x1b\[[0-9;]*m//g' \
+    | grep -E '^ +(×|✗) |Test Files |Tests |^(AssertionError|Error|TypeError):|DragFault' \
+    | sed -E 's/ [0-9]+ms$//' | sort | uniq -c >> "$OUT"
+  echo >> "$OUT"
+}
+for name in none walk-teardown-fifo teardown-throw-stops teardown-throw-unreported \
+  cancelLanding-first teardown-receiver late-use-receiver-controller \
+  late-use-receiver-operation unbound-endPending; do
+  git checkout -q -- src
+  python3 "${MUT:?}" "$name" >> "$OUT" 2>&1 || { echo "## $name: NOT APPLIED" >> "$OUT"; continue; }
+  run "$name" $ROWS
+done
+git checkout -q -- src
+git show f6f07551d:packages/drag/src/sortable/operation.ts > src/sortable/operation.ts
+run "merge-632-reverted (operation.ts at f6f07551d)" -t '#632' tests/landing.browser.test.ts tests/displacement.browser.test.ts
+git checkout -q -- src
+run "merge-632-unmutated" -t '#632' tests/landing.browser.test.ts tests/displacement.browser.test.ts
+git status --short -- src >> "$OUT"
+echo "## done" >> "$OUT"

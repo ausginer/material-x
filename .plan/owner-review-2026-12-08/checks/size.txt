@@ -1,0 +1,12 @@
+# owner-review-2026-12-08 at 2b8760515, with the ceilings set to the readings: aube exec just size in packages/drag
+node bench/size/measure.ts 
+draggable alone                  6532 min   2358 gz   2111 br  5 modules
+draggable + lift                11817 min   4427 gz   3974 br  7 modules
+example: resize handle           9300 min   3547 gz   3195 br  7 modules
+example: drop zone              13433 min   5121 gz   4599 br  9 modules
+example: canvas group            9291 min   3513 gz   3176 br  7 modules
+freeDrag                        15416 min   5603 gz   5043 br  13 modules
+freeDrag + bounds + landing     16774 min   6120 gz   5516 br  15 modules
+sortable + y                    21410 min   7423 gz   6707 br  18 modules
+sortable + xy                   21101 min   7385 gz   6653 br  17 modules
+complete                        23921 min   8391 gz   7572 br  20 modules

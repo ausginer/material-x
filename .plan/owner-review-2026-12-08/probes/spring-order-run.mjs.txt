@@ -1,0 +1,29 @@
+// Runs each case against each variant in Chromium, Firefox and WebKit. OPTS selects the variants.
+// Copied from Architect B's scratchpad on 2026-12-09; run with node from a directory holding the variants and the cases.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
+const pw = createRequire('/workspaces/worktrees/b/packages/core/package.json')('playwright');
+const dir = new URL('./', import.meta.url);
+const lib = (f) => stripTypeScriptTypes(readFileSync(new URL(f, dir), 'utf8')).replace(/^export /gm, '') + '\nwindow.Spring = Spring;';
+const casesJs = readFileSync(new URL('cases.js', dir), 'utf8');
+const html = `<!doctype html><style>@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.e{--k:700;--z:0.9;--p:0.25;width:10px;height:2px}</style><body></body>`;
+const options = process.env.OPTS ? JSON.parse(process.env.OPTS) : { base: 'spring.base.ts', b: 'spring.b.ts', c: 'spring.c.ts' };
+const only = process.argv[2]?.split(',');
+const results = {};
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const br = await pw[engine].launch(engine === 'chromium' ? { args: ['--js-flags=--expose-gc'] } : {});
+  const names = await (async () => { const p = await br.newPage(); await p.setContent(html); await p.addScriptTag({ content: lib('spring.base.ts') }); await p.addScriptTag({ content: casesJs }); const n = await p.evaluate(() => Object.keys(window.cases)); await p.close(); return n; })();
+  for (const [opt, file] of Object.entries(options)) {
+    for (const name of names) {
+      if (only && !only.includes(name)) continue;
+      const page = await br.newPage(); await page.setContent(html);
+      await page.addScriptTag({ content: lib(file) }); await page.addScriptTag({ content: casesJs });
+      const r = await page.evaluate((n) => window.cases[n](), name).catch((e) => ({ error: String(e).slice(0, 120) }));
+      (results[name] ??= {})[`${engine}/${opt}`] = r; await page.close();
+      console.log(engine.padEnd(8), opt.padEnd(4), name.padEnd(20), JSON.stringify(r));
+    }
+  }
+  await br.close();
+}
+writeFileSync(new URL(process.env.OUT ?? 'results.json', dir), JSON.stringify(results, null, 1));

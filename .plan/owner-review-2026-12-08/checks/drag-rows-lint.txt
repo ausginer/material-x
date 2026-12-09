@@ -1,0 +1,7 @@
+nx run-many -t lint --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,macros,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
+ NX   20 tasks: 20 succeeded
+oxlint --ignore-pattern 'packages/**' .
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --ignore-pattern 'packages/**' .
+lint exit 0
+All matched files use the correct format.
+Finished in 89ms on 628 files using 12 threads.

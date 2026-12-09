@@ -1,0 +1,37 @@
+## none (engine firefox)
+      1       Tests  120 passed | 2 skipped (122)
+      1  Test Files  6 passed (6)
+
+## teardown-throw-stops (engine firefox)
+ 1 file changed, 1 insertion(+)
+      1       Tests  1 failed | 119 passed | 2 skipped (122)
+      1      × P6 runs every controller disposer whatever another one throws
+      1  Test Files  1 failed | 5 passed (6)
+      1 AssertionError: expected [] to deeply equal [ 'first registered' ]
+      1 [Error: DragFault: drag: last registered]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## release-throw-stops (engine firefox)
+ 1 file changed, 1 insertion(+)
+      1       Tests  5 failed | 115 passed | 2 skipped (122)
+      1      × should continue the walk past a throwing disposer
+      1      × should report a failed restoration after the acquisition fault, which decides
+      1      × should report disposer throws during destruction once each
+      1      × should run disposers last in first out, past a throw
+      1      × should start a named landing when releasing the top layer throws, and let the outcome stand
+      1  Test Files  4 failed | 2 passed (6)
+      1 AssertionError: expected [ 'disposer 2', 'controller use' ] to deeply equal [ 'disposer 2', 'disposer 1', …(1) ]
+      1 AssertionError: expected [ 'last added' ] to deeply equal [ 'last added', 'first added' ]
+      1 AssertionError: expected [ { …(2) } ] to deeply equal [ { …(2) } ]
+      1 AssertionError: expected [] to deeply equal [ 'a:skipped' ]
+      1 AssertionError: expected [] to deeply equal [ { type: 'canceled', …(2) } ]
+      1 [Error: DragFault: drag: controller use]
+      1 [Error: DragFault: drag: disposer 2]
+      1 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: hide]
+      1 [Error: DragFault: drag: middle]
+      1 [Error: DragFault: drag: restore]
+      1 [Error: DragFault: drag: show]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+## done

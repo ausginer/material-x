@@ -1,0 +1,106 @@
+// Attempts to break the owner's Spring in three engines.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const pw = createRequire('/workspaces/material-x/packages/core/package.json')('playwright');
+const lib = readFileSync(new URL('./spring.gen.js', import.meta.url), 'utf8');
+const html = `<!doctype html><style>@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.e{--k:700;--z:0.3;width:10px;height:10px;flex-grow:1;--p:0.25}</style>
+<div id=box style="display:flex"><div class=e id=a></div><div class=e id=b></div></div><iframe id=f></iframe>`;
+const probes = {
+  // A: an underdamped spring of flex-grow to 0 overshoots below 0, which flex-grow can't parse.
+  async flexGrowOvershoot() {
+    const el = document.getElementById('a'), s = new Spring(el, 'flex-grow', '--k', '--z');
+    const fg = () => +getComputedStyle(el).flexGrow, frames = (n) => new Promise((r) => { const t = () => (n-- ? requestAnimationFrame(t) : r()); t(); });
+    s.set(1); await frames(2);
+    s.to(0); const seen = []; for (let i = 0; i < 20; i++) { await frames(1); seen.push(fg()); }
+    const before = fg(); s.to(1); const right = fg();
+    await frames(1); const next = fg();
+    return { during: seen.map((v) => +v.toFixed(3)).join(' '), retargetBefore: before, rightAfterRetarget: right, frameAfter: next, keyframe0: el.getAnimations()[0].effect.getKeyframes()[0] };
+  },
+  // B: is the held value kept when the element is moved, removed and put back, or hidden?
+  async moveAndReinsert() {
+    const el = document.getElementById('a'), s = new Spring(el, '--p', '--k', '--z'), p = () => +getComputedStyle(el).getPropertyValue('--p');
+    const frames = (n) => new Promise((r) => { const t = () => (n-- ? requestAnimationFrame(t) : r()); t(); });
+    s.set(0.9); await frames(2); const out = { held: p() };
+    el.parentNode.append(el); await frames(2); out.afterMove = p();
+    const parent = el.parentNode; el.remove(); await frames(2); parent.append(el); await frames(2); out.afterReinsert = p();
+    el.style.display = 'none'; await frames(2); el.style.display = ''; await frames(2); out.afterDisplayNone = p();
+    if (parent.moveBefore) { parent.moveBefore(el, parent.firstChild); await frames(2); out.afterMoveBefore = p(); }
+    s.to(0); await frames(3); el.remove(); await frames(3); parent.append(el); await frames(1); out.midFlightReinsert = p();
+    out.animations = el.getAnimations().length; out.playState = el.getAnimations()[0]?.playState;
+    return out;
+  },
+  // C: a component that makes a Spring per connection: how many held animations stay?
+  async springPerConnection() {
+    const el = document.getElementById('a'); const frames = (n) => new Promise((r) => { const t = () => (n-- ? requestAnimationFrame(t) : r()); t(); });
+    for (let i = 0; i < 200; i++) new Spring(el, '--p', '--k', '--z').set(i / 200);
+    await frames(2);
+    const t0 = performance.now(); for (let i = 0; i < 200; i++) { el.style.width = 10 + (i % 2) + 'px'; getComputedStyle(el).getPropertyValue('--p'); } const recalc = (performance.now() - t0) / 200;
+    const other = document.getElementById('b'); const t1 = performance.now(); for (let i = 0; i < 200; i++) { other.style.width = 10 + (i % 2) + 'px'; getComputedStyle(other).getPropertyValue('--p'); } const base = (performance.now() - t1) / 200;
+    return { animations: el.getAnimations().length, value: getComputedStyle(el).getPropertyValue('--p'), recalcUsWith200: +(recalc * 1000).toFixed(1), recalcUsWithNone: +(base * 1000).toFixed(1) };
+  },
+  // C2: another script animation of the same property, made later, sits above the Spring for good.
+  async laterAnimationWins() {
+    const el = document.getElementById('a'), s = new Spring(el, '--p', '--k', '--z'), p = () => +getComputedStyle(el).getPropertyValue('--p');
+    const frames = (n) => new Promise((r) => { const t = () => (n-- ? requestAnimationFrame(t) : r()); t(); });
+    s.set(0.1); el.animate([{ '--p': 0.5 }], { duration: 0, fill: 'forwards' }); await frames(2);
+    s.set(0.9); await frames(2);
+    return { afterSpringSetAgain: p() };
+  },
+  // D: a target re-set every frame (as from pointermove) against one call: does the spring keep its pace?
+  async perFrameRetarget() {
+    const el = document.getElementById('a'), other = document.getElementById('b');
+    el.style.setProperty('--z', '1'); other.style.setProperty('--z', '1');
+    const s = new Spring(el, '--p', '--k', '--z'), t = new Spring(other, '--p', '--k', '--z');
+    const p = (e) => +getComputedStyle(e).getPropertyValue('--p'), frames = (n) => new Promise((r) => { const f = () => (n-- ? requestAnimationFrame(f) : r()); f(); });
+    s.set(0); t.set(0); await frames(2);
+    s.to(1); t.to(1); const rows = [];
+    for (let i = 0; i < 12; i++) { await frames(1); t.to(1); rows.push([+p(el).toFixed(3), +p(other).toFixed(3)]); }
+    // Same task twice: the second must start from the first's start.
+    const u = new Spring(document.getElementById('b'), '--p', '--k', '--z'); u.set(0); u.to(1, 50); u.to(1); const k0 = document.getElementById('b').getAnimations().at(-1).effect.getKeyframes();
+    return { onceVsEveryFrame: rows.map((r) => r.join('/')).join('  '), sameTaskSecondStart: [k0[0]['--p'], k0[1]['--p']] };
+  },
+  // F: tiny values become exponent notation in the keyframes.
+  async tinyValues() {
+    const el = document.getElementById('a'), s = new Spring(el, '--p', '--k', '--z'), frames = (n) => new Promise((r) => { const t = () => (n-- ? requestAnimationFrame(t) : r()); t(); });
+    s.set(1e-7); await frames(2); const a = getComputedStyle(el).getPropertyValue('--p');
+    s.set(-2.5e-12); await frames(2); const b = getComputedStyle(el).getPropertyValue('--p');
+    return { a, b };
+  },
+  // G: a <number> property whose computed value CSS resolves to a length or keyword.
+  async idleReadOfOtherNumbers() {
+    const el = document.getElementById('a'); el.style.lineHeight = '1.5'; el.style.fontSize = '16px';
+    const s = new Spring(el, 'line-height', '--k', '--z'); s.to(1.5);
+    const kf = el.getAnimations()[0].effect.getKeyframes();
+    const t = new Spring(document.getElementById('b'), 'scale', '--k', '--z'); t.to(2);
+    const kf2 = document.getElementById('b').getAnimations()[0].effect.getKeyframes();
+    return { lineHeightComputed: getComputedStyle(el).getPropertyValue('line-height'), lineHeightFirst: kf[0].lineHeight, lineHeightKeyframes: kf.length, scaleFirst: kf2[0].scale, scaleKeyframes: kf2.length };
+  },
+  // H: the element moves into an iframe's document after the Spring is made.
+  async adoptedIntoIframe() {
+    const el = document.getElementById('a'), s = new Spring(el, '--p', '--k', '--z');
+    const doc = document.getElementById('f').contentDocument; doc.head.innerHTML = `<style>@property --p{syntax:'<number>';inherits:false;initial-value:0}</style>`;
+    doc.body.append(el); const win = doc.defaultView; const frames = (n) => new Promise((r) => { const t = () => (n-- ? win.requestAnimationFrame(t) : r()); t(); });
+    s.set(0.8); await frames(3); const held = win.getComputedStyle(el).getPropertyValue('--p');
+    s.to(0); await frames(5); const moving = win.getComputedStyle(el).getPropertyValue('--p');
+    document.getElementById('f').remove(); return { held, moving, inGetAnimations: el.getAnimations().length };
+  },
+  // I: the animation is seeked before its start (the docs invite seeking).
+  async negativeSeek() {
+    const el = document.getElementById('a'), s = new Spring(el, '--p', '--k', '--z'), p = () => +getComputedStyle(el).getPropertyValue('--p');
+    s.set(0); s.to(1); const a = el.getAnimations()[0]; a.pause(); a.currentTime = -100;
+    const shown = p(); s.to(1); const start = a.effect.getKeyframes()[0]['--p'];
+    return { shownWhileSeekedBack: shown, nextSpringStartsAt: start };
+  },
+};
+const only = process.argv[2];
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[name].launch(); const page = await b.newPage();
+  for (const [key, fn] of Object.entries(probes)) {
+    if (only && key !== only) continue;
+    await page.setContent(html); await page.addScriptTag({ content: lib });
+    try { console.log(name.padEnd(8), key.padEnd(22), JSON.stringify(await page.evaluate(fn))); }
+    catch (e) { console.log(name.padEnd(8), key.padEnd(22), 'THREW', e.message.split('\n')[0]); }
+  }
+  await b.close();
+}

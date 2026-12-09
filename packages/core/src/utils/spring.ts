@@ -51,7 +51,8 @@ const TOLERANCE = 0.001;
  * extremum, after which the displacement only shrinks.
  */
 function solve(
-  { stiffness, damping }: SpringParameters,
+  stiffness: number,
+  damping: number,
   x0: number,
   v0: number,
   threshold: number,
@@ -142,6 +143,8 @@ function solve(
   return { at, duration: Math.ceil(to * 1000), amplitude };
 }
 
+type Sample = readonly [offsets: readonly number[], values: readonly number[]];
+
 /**
  * The offsets in [0, 1] of the stops that draw `value` with lines. A segment
  * is split until its line is within `tolerance` of `value` at its quarter
@@ -150,27 +153,38 @@ function solve(
  * The caller draws the last stop at the target, a step within the settle
  * threshold of where the spring is then.
  */
-function sample(value: (offset: number) => number, tolerance: number) {
+function sample(value: (offset: number) => number, tolerance: number): Sample {
   const offsets = [0];
+  const values = [value(0)];
 
-  const split = (from: number, to: number): void => {
-    const off = [0.25, 0.5, 0.75].some((share) => {
-      const line = value(from) + (value(to) - value(from)) * share;
+  // A segment's ends and middle are known. Its quarter points are its
+  // halves' middles, so each point is evaluated once.
+  const split = (
+    from: number,
+    to: number,
+    start: number,
+    middle: number,
+    end: number,
+  ): void => {
+    const first = value(from + (to - from) * 0.25);
+    const third = value(from + (to - from) * 0.75);
+    const off = (x: number, share: number) =>
+      Math.abs(x - (start + (end - start) * share)) > tolerance;
 
-      return Math.abs(value(from + (to - from) * share) - line) > tolerance;
-    });
+    if (off(first, 0.25) || off(middle, 0.5) || off(third, 0.75)) {
+      const half = from + (to - from) * 0.5;
 
-    if (off) {
-      split(from, (from + to) / 2);
-      split((from + to) / 2, to);
+      split(from, half, start, first, middle);
+      split(half, to, middle, third, end);
     } else {
       offsets.push(to);
+      values.push(end);
     }
   };
 
-  split(0, 1);
+  split(0, 1, values[0]!, value(0.5), value(1));
 
-  return offsets;
+  return [offsets, values];
 }
 
 /**
@@ -188,10 +202,16 @@ export function springTransition(
   spring: SpringParameters,
   threshold: number = DEFAULT_THRESHOLD,
 ): SpringTransition {
-  const { at, duration } = solve(spring, -1, 0, threshold);
+  const { at, duration } = solve(
+    spring.stiffness,
+    spring.damping,
+    -1,
+    0,
+    threshold,
+  );
   const seconds = duration / 1000;
   const displacement = (offset: number) => at(offset * seconds)[0];
-  const offsets = sample(displacement, TOLERANCE);
+  const [offsets] = sample(displacement, TOLERANCE);
 
   const stops = offsets.map((offset, i) =>
     i === 0
@@ -215,11 +235,20 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  *
  * The value has one `Animation` at most, which holds it at rest. Its
  * `currentTime` is the state: pausing or seeking it moves where the next spring
- * starts. The class writes no attribute and no inline style.
+ * starts. Each call replaces the `Animation`, so read it from `getAnimations()`
+ * after the call to pause or seek it. A later call cancels it, and its
+ * `finished` then rejects. The class writes no attribute and no inline style.
  *
- * The property is named as in CSS, and holds a `<number>`: a custom property
- * registered with `syntax: '<number>'`, or a property such as `opacity` or
- * `flex-grow`. A custom property that isn't registered doesn't interpolate.
+ * A call to `to` or `set` puts the value's animation above every animation of
+ * the property made before the call, so the latest call wins. An animation of
+ * the property made after the call covers it until the next call.
+ *
+ * The property is named as in CSS. It accepts every value the spring passes
+ * through, overshoot included, and its computed value is a `<number>`: a custom
+ * property registered with `syntax: '<number>'`, or a property such as
+ * `opacity`. A custom property that isn't registered doesn't interpolate. A
+ * property with a limited range is driven through a registered custom property,
+ * as `flex-grow: max(0, var(--grow))`. The class doesn't check this.
  * The spring's stiffness and damping are read from two custom properties of the
  * element, at each {@link Spring.to}, so the element is connected then. Under
  * `prefers-reduced-motion: reduce` the value moves to its target at once.
@@ -228,10 +257,13 @@ export class Spring {
   readonly #element: Element;
   readonly #property: string;
   // The name that a keyframe object takes: a custom property's as it is, and
-  // a standard property's in camelCase, as `flexGrow` for `flex-grow`.
+  // a standard property's in camelCase, as `fillOpacity` for `fill-opacity`.
   readonly #keyframeProperty: string;
   readonly #stiffness: string;
   readonly #damping: string;
+
+  readonly #effect: KeyframeEffect;
+
   #animation: Animation | undefined;
   #target = 0;
   // The running spring's motion, absent while the value is held.
@@ -239,8 +271,8 @@ export class Spring {
 
   /**
    * @param element - The element whose property moves.
-   * @param property - The property's CSS name, such as `--press`, `opacity`
-   *   or `flex-grow`.
+   * @param property - The property's CSS name, such as `--press` or
+   *   `opacity`.
    * @param stiffness - The name of the custom property that holds the
    *   spring's stiffness, a finite number greater than 0.
    * @param damping - The name of the custom property that holds the spring's
@@ -261,6 +293,8 @@ export class Spring {
         );
     this.#stiffness = stiffness;
     this.#damping = damping;
+
+    this.#effect = new KeyframeEffect(element, null, { fill: 'forwards' });
   }
 
   /**
@@ -276,16 +310,25 @@ export class Spring {
       return;
     }
 
-    const [position, current] = this.#state();
     const style = getComputedStyle(this.#element);
+    const time = this.#animation?.currentTime as number;
+    let position = this.#target;
+    let current = 0;
+
+    if (!this.#animation) {
+      position = parseFloat(style.getPropertyValue(this.#property));
+    } else if (this.#motion && time < this.#motion.duration) {
+      const [displacement, speed] = this.#motion.at(time / 1000);
+
+      position += displacement;
+      current = speed;
+    }
 
     this.#play(
       target,
       solve(
-        {
-          stiffness: parseFloat(style.getPropertyValue(this.#stiffness)),
-          damping: parseFloat(style.getPropertyValue(this.#damping)),
-        },
+        parseFloat(style.getPropertyValue(this.#stiffness)),
+        parseFloat(style.getPropertyValue(this.#damping)),
         position - target,
         velocity ?? current,
         DEFAULT_THRESHOLD,
@@ -302,50 +345,38 @@ export class Spring {
     this.#play(value, undefined);
   }
 
-  /** The value's position and velocity now. */
-  #state(): SpringState {
-    if (!this.#animation) {
-      return [
-        parseFloat(
-          getComputedStyle(this.#element).getPropertyValue(this.#property),
-        ),
-        0,
-      ];
-    }
-
-    const time = this.#animation.currentTime as number;
-
-    if (!this.#motion || time >= this.#motion.duration) {
-      return [this.#target, 0];
-    }
-
-    const [displacement, velocity] = this.#motion.at(time / 1000);
-
-    return [this.#target + displacement, velocity];
-  }
-
   #play(target: number, motion: SpringMotion | undefined): void {
-    const property = this.#keyframeProperty;
     const duration = motion?.duration ?? 0;
-    let keyframes: Keyframe[] = [{ [property]: target }];
+    let keyframes: Keyframe[] = [{ [this.#keyframeProperty]: target }];
 
     if (motion && duration) {
       const seconds = duration / 1000;
       const displacement = (offset: number) => motion.at(offset * seconds)[0];
 
-      keyframes = sample(displacement, TOLERANCE * motion.amplitude).map(
-        (offset) => ({
-          offset,
-          [property]: offset === 1 ? target : target + displacement(offset),
-        }),
+      const [offsets, values] = sample(
+        displacement,
+        TOLERANCE * motion.amplitude,
       );
+
+      keyframes = offsets.map((offset, i) => ({
+        offset,
+        [this.#keyframeProperty]: offset === 1 ? target : target + values[i]!,
+      }));
     }
 
+    // The replaced animation is cancelled before the shared effect changes:
+    // WebKit finishes an animation whose effect's end moves to or before its
+    // current time. A new animation is above every animation of the property
+    // made before it, and taking the effect leaves the replaced one with none.
     this.#animation?.cancel();
-    this.#animation = this.#element.animate(keyframes, {
-      duration,
-      fill: 'forwards',
-    });
+    this.#effect.setKeyframes(keyframes);
+    this.#effect.updateTiming({ duration });
+    this.#animation = new Animation(
+      this.#effect,
+      this.#element.ownerDocument.timeline,
+    );
+    this.#animation.play();
+
     this.#target = target;
     this.#motion = motion;
   }

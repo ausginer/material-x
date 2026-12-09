@@ -1,0 +1,43 @@
+vitest run -c vitest.config.ts tests/motion.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/b/packages/vite-custom-element-assets
+
+ ❯ |node| tests/motion.node.test.ts (30 tests | 4 failed) 70ms
+   ❯ repo:RD-148 the motion multiplier (30)
+     ❯ what it fails the build on (14)
+       × should fail on a rule that sets transition-property and no duration, naming the file and the declaration 7ms
+       × should fail on nested declarations that set transition-property and no duration, naming the file and the declaration 2ms
+       × should fail on a rule that sets animation-name and no duration, naming the file and the declaration 2ms
+       × should fail on a rule that sets animation-iteration-count and no duration, naming the file and the declaration 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| tests/motion.node.test.ts:246 > repo:RD-148 the motion multiplier > what it fails the build on > should fail on a rule that sets transition-property and no duration, naming the file and the declaration
+ FAIL  |node| tests/motion.node.test.ts:246 > repo:RD-148 the motion multiplier > what it fails the build on > should fail on nested declarations that set transition-property and no duration, naming the file and the declaration
+ FAIL  |node| tests/motion.node.test.ts:246 > repo:RD-148 the motion multiplier > what it fails the build on > should fail on a rule that sets animation-name and no duration, naming the file and the declaration
+ FAIL  |node| tests/motion.node.test.ts:246 > repo:RD-148 the motion multiplier > what it fails the build on > should fail on a rule that sets animation-iteration-count and no duration, naming the file and the declaration
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/motion.node.test.ts:249:36
+    247|       'should fail on %s, naming the file and the declaration',
+    248|       (_, css, property) => {
+    249|         expect(() => compile(css)).toThrow(
+       |                                    ^
+    250|           new RegExp(`^${FILE}: .+, in "${property}: `, 'u'),
+    251|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 26 passed (30)
+   Start at  09:25:26
+   Duration  378ms (tests 43%, import 41%, transform 10%, worker 6%)
+
+error: recipe `test` failed on line 16 with exit code 1

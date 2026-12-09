@@ -1,0 +1,26 @@
+// The recheck's cases, appended to the architect's probes/bind-overload-sequence.ts.txt (which imports bind, b and macros, and declares other).
+export class Mine {
+  // A1 two decorators, @bind among them: expect clean
+  a1(this: void): number;
+  @other @bind a1(): number { return 1; }
+  /** A2 a JSDoc comment between the overload and @bind: expect clean */
+  a2(this: void): number;
+  /** The implementation. */
+  @bind a2(): number { return 2; }
+}
+export class Sub extends Mine {
+  // A3 override with @bind: expect clean
+  override a1(this: void): number;
+  @bind override a1(): number { return 3; }
+}
+// A4 a class expression, no decorator: expect reported
+export const Expr = class {
+  e4(this: void): number;
+  e4(): number { return 4; }
+};
+// A5 an ambient class: no implementation, the next member follows: reported?
+declare class Ambient {
+  a5(this: void): number;
+  b5(): number;
+}
+export type { Ambient };

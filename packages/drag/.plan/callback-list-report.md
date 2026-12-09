@@ -80,7 +80,7 @@ Each one was applied to `53c87f988`, run in Chromium or by `tsc`, and reverted. 
 - **`npx just test-engines`,** with `webkit-env.sh` sourced: 72 files and 1041 tests passed, with 18 skipped. Chromium passed 353, Firefox 344 and WebKit 344. Firefox and WebKit skip 9 each, by conditions already in the tests. The engines config runs no size row.
 - **The per-sample tests in `hot-path.browser.test.ts`:** "should allocate per sample only the CSS string a lifted write needs" and the `drag:DRF-2` variant pass in Chromium. Firefox and WebKit skip them by their existing condition. "should run no consumer callback per sample" passes in all three engines.
 - **`npx just test`,** in Chromium with the node and declaration projects: 378 passed and 7 failed, all of them size rows (§Size). Typecheck errors: none.
-- **`npx just typecheck`** passes. The [handoff](../../../.agents/docs/handoff.md) loop ran on each changed TypeScript file. `just lint` reports nothing in `src/` and `tests/`. **On the probe, [`allocation.ts`](probes/callback-list/allocation.ts), `oxlint` reports three errors, which I left as they are:** `triple-slash-reference` on its `/// <reference types="node" />` line, and `no-console` on its two `console.log` calls. The probe prints its figures, and `tsconfig.json` doesn't include `.plan/`. The README, this report and the raw output were formatted with `just fmt`. Links were checked by hand, and `git diff --check` is clean. No Markdown linter is configured, so lint did not apply to the Markdown files.
+- **`npx just typecheck`** passes. The [handoff](../../../.agents/docs/handoff.md) loop ran on each changed TypeScript file. `just lint` reports nothing in `src/` and `tests/`. **On the probe, [`allocation.ts`](probes/callback-list/allocation.ts.txt), `oxlint` reports three errors, which I left as they are:** `triple-slash-reference` on its `/// <reference types="node" />` line, and `no-console` on its two `console.log` calls. The probe prints its figures, and `tsconfig.json` doesn't include `.plan/`. The README, this report and the raw output were formatted with `just fmt`. Links were checked by hand, and `git diff --check` is clean. No Markdown linter is configured, so lint did not apply to the Markdown files.
 
 ### `unbound-method` disables
 
@@ -124,7 +124,7 @@ Minified / Brotli bytes from `node bench/size/measure.ts`. The base was measured
 
 ### Allocation, measured
 
-[`allocation.ts`](probes/callback-list/allocation.ts), run three times with `node --expose-gc` on Node v26.13.0. Each figure is the heap growth across 200,000 retained instances, read after a full collection, divided by 200,000.
+[`allocation.ts`](probes/callback-list/allocation.ts.txt), run three times with `node --expose-gc` on Node v26.13.0. Each figure is the heap growth across 200,000 retained instances, read after a full collection, divided by 200,000.
 
 | Row | Run 1 | Run 2 | Run 3 |
 | --- | --: | --: | --: |

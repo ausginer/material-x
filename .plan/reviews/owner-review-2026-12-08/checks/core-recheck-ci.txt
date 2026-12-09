@@ -1,0 +1,23 @@
+# verify run 48205411330 on 9d742bd6b: conclusion success, every job. The core files in its engine jobs, from the job logs, and the static job's lint (2026-12-09)
+
+## chromium
+ ✓  browser/core (chromium)  tests/utils/spring.browser.test.ts (49 tests)
+ ✓  browser/core (chromium)  tests/utils/ActiveDescendant.browser.test.ts (21 tests)
+ ✓  browser/core (chromium)  tests/utils/Typeahead.browser.test.ts (15 tests)
+ ✓  browser/core (chromium)  tests/bind.browser.test.ts (2 tests)
+
+## firefox
+ ✓  browser/core/firefox (firefox)  tests/utils/spring.browser.test.ts (49 tests)
+ ✓  browser/core/firefox (firefox)  tests/utils/ActiveDescendant.browser.test.ts (21 tests)
+ ✓  browser/core/firefox (firefox)  tests/utils/Typeahead.browser.test.ts (15 tests)
+ ✓  browser/core/firefox (firefox)  tests/bind.browser.test.ts (2 tests)
+
+## webkit
+ ✓  browser/core/webkit (webkit)  tests/utils/spring.browser.test.ts (49 tests)
+ ✓  browser/core/webkit (webkit)  tests/utils/ActiveDescendant.browser.test.ts (21 tests)
+ ✓  browser/core/webkit (webkit)  tests/utils/Typeahead.browser.test.ts (15 tests)
+ ✓  browser/core/webkit (webkit)  tests/bind.browser.test.ts (2 tests)
+
+## static
+Run aube exec just lint: NX Successfully ran target lint for 11 projects and 9 tasks they depend on
+Run aube exec just typecheck: NX Successfully ran target typecheck for 11 projects and 9 tasks they depend on

@@ -100,6 +100,7 @@
   "devDependencies": {
     "@types/react": "19.3.0",
     "@types/react-dom": "19.3.0",
+    "@ydinjs/macros": "0.0.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "type-fest": "5.10.0"

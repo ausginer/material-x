@@ -1,0 +1,50 @@
+#!/bin/bash
+# The recheck's Spring runs: spring.browser.test.ts unmutated, and each mutation
+# of #play, in Chromium, Firefox and WebKit, one engine at a time. Run in slot d.
+set -uo pipefail
+cd /workspaces/worktrees/d/packages/core
+FILE=tests/utils/spring.browser.test.ts
+SOURCE=src/utils/spring.ts
+trap 'git checkout -q -- "${SOURCE:?}"' EXIT
+
+engines() {
+  for engine in chromium firefox webkit; do
+    echo "== $engine"
+    MX_TEST_ENGINES=$engine aube exec just test $FILE 2>&1 \
+      | grep -E '^\s+×|^(AssertionError|\+|-) |Test Files|Tests ' | sed 's/ [0-9]*ms$//'
+  done
+  echo
+}
+
+mutate() {
+  git checkout -q -- "${SOURCE:?}"
+  python3 - "$1" <<'PY'
+import sys
+p = 'src/utils/spring.ts'
+s = open(p).read()
+cancel = '    this.#animation?.cancel();\n'
+effect = '    this.#effect.setKeyframes(keyframes);\n    this.#effect.updateTiming({ duration });\n'
+name = sys.argv[1]
+if name == 'effect-before-cancel':
+    old, new = cancel + effect, effect + cancel
+elif name == 'no-cancel':
+    old, new = cancel + effect, effect
+elif name == 'keyframes-before-cancel':
+    old, new = cancel + effect, '    this.#effect.setKeyframes(keyframes);\n' + cancel + '    this.#effect.updateTiming({ duration });\n'
+elif name == 'timing-before-cancel':
+    old, new = cancel + effect, '    this.#effect.updateTiming({ duration });\n' + cancel + '    this.#effect.setKeyframes(keyframes);\n'
+elif name == 'idle-branch':
+    old, new = '    if (!this.#animation) {\n', "    if (!this.#animation || this.#animation.playState === 'idle') {\n"
+assert s.count(old) == 1, name
+open(p, 'w').write(s.replace(old, new))
+PY
+  echo "## $1"
+  git diff --stat -- "${SOURCE:?}" | tail -1
+}
+
+echo "## unmutated"
+engines
+for m in effect-before-cancel keyframes-before-cancel timing-before-cancel no-cancel idle-branch; do
+  mutate "$m"
+  engines
+done

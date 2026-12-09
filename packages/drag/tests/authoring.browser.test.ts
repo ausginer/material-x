@@ -233,7 +233,7 @@ describe('drag:DRD-27 the lift in the operation', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0');
     await release();
     return keys;

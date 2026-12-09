@@ -2,6 +2,22 @@ import { defineConfig, globalIgnores, type Config } from 'eslint/config';
 import oxlint from 'eslint-plugin-oxlint';
 import base from './eslint.base.config.ts';
 
+/**
+ * A class member that follows a `this: void` overload and is neither another
+ * `this: void` overload nor an implementation with `@bind`: the overload says
+ * that the method works detached, and only `@bind` on the implementation right
+ * below it makes that true (`repo:RD-150` property 4). Another overload, an
+ * implementation without the decorator, or another member between the overload
+ * and its implementation is reported. A configuration that sets `no-restricted-syntax`
+ * for some files replaces this list for them, so it includes this entry.
+ */
+export const bindOverloadRestriction = {
+  selector:
+    "MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'] + MethodDefinition:not(MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'], MethodDefinition[value.type='FunctionExpression']:has(> Decorator[expression.name='bind']))",
+  message:
+    'The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).',
+} as const;
+
 const config: readonly Config[] = defineConfig(
   ...base,
   ...oxlint.buildFromOxlintConfigFile('./.oxlintrc.json'),
@@ -27,34 +43,15 @@ const config: readonly Config[] = defineConfig(
       // turns an ESLint rule off only for an oxlint rule that is on, so the
       // allow doesn't reach ESLint.
       '@typescript-eslint/no-generated-empty-object-type': 'off',
+      // oxlint runs `typescript/unbound-method`, the one form of the check
+      // (`repo:RD-150`).
+      '@typescript-eslint/unbound-method': 'off',
     },
   },
   {
-    // **Last, and the position is the rule.** `buildFromOxlintConfigFile`
-    // resolves its argument against `process.cwd()`, so linting a package from
-    // its own directory loads that package's `.oxlintrc.json` and derives a
-    // wider disable set than the root's — 356 rules against 267, this one
-    // among them. The same config object and the same file therefore produced
-    // two severities depending only on the shell's directory, which is how a
-    // rule can be switched off in the one place it is meant to guard while
-    // reading as enforced from the root. Sitting after the spread is what
-    // makes the severity the same from every working directory; stating it
-    // above the spread does not.
-    //
-    // It is the only instrument in the pipeline for a method read without a
-    // receiver — Oxlint implements it in neither derived set — and that is the
-    // characteristic failure of converting a factory to a class: a member that
-    // stops working at a call site the conversion never touches (D-170). Where
-    // a platform method is captured to delegate to it, the site carries a
-    // narrow disable naming where its receiver comes from.
-    //
-    // **`ignoreStatic: true` is inherited from the preset rather than chosen
-    // here**, so a `static` member a converted class acquires is outside what
-    // this reports. Only the severity is set, which is what leaves that option
-    // where it is instead of silently re-deciding it.
     files: ['**/*.{ts,tsx,mts,cts}'],
     rules: {
-      '@typescript-eslint/unbound-method': 'error',
+      'no-restricted-syntax': ['error', bindOverloadRestriction],
     },
   },
 );

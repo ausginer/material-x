@@ -1,6 +1,6 @@
 #### DRD-37 — `@typescript-eslint/unbound-method` is off for `packages/drag`
 
-**Status:** active, decided on 2026-11-09 on the owner's direction. Supersedes `DRD-34` property 9 and `DRD-35` property 8. Implemented at `50ed18a17`, reported at `36dbd55db`. Read by the architect ([assessment](../callback-list-completion-assessment.md)): conforms. Property 3 was clarified on 2026-11-10: it is checked by reading lint's output. **Amended on 2026-11-14 by `DRD-63`:** property 4 covers all six built-in receiver sites **Property 4 is superseded on 2026-11-15 by `DRD-69`.**
+**Status:** active, decided on 2026-11-09 on the owner's direction. Supersedes `DRD-34` property 9 and `DRD-35` property 8. Implemented at `50ed18a17`, reported at `36dbd55db`. Read by the architect ([assessment](../callback-list-completion-assessment.md)): conforms. Property 3 was clarified on 2026-11-10: it is checked by reading lint's output. **Amended on 2026-11-14 by `DRD-63`:** property 4 covers all six built-in receiver sites **Property 4 is superseded on 2026-11-15 by `DRD-69`.** **Superseded on 2026-12-08 by `DRD-78`,** whole. `DRD-78` is unimplemented, so the code holds this decision until `DRD-78`'s pull request.
 
 **ESLint doesn't apply `@typescript-eslint/unbound-method` to `packages/drag`'s TypeScript files, and no file in the package carries a directive for it. Every other package keeps the rule at `error`.**
 
@@ -26,3 +26,5 @@ _Why, as the architect reads it:_ `DRD-34` and `DRD-35` make passing a method wi
 - **`DRD-35`'s direction "Lint policy stays unchanged for this unit"** applied to that unit, which is complete.
 
 **Amended 2026-11-14 by `DRD-63`.** Property 4 covers every built-in method passed with its receiver: the three named here, `sortable`'s `invalidate` step, and the drop-target tracker's release and resolve. Removing the receiver at any of them fails typecheck. The text above is unchanged.
+
+**Superseded 2026-12-08 by `DRD-78`,** on the owner's direction `DRO-22`: the rule applies to `packages/drag`, and each detachment that isn't declared carries a suppression with its reason. The text above is unchanged.

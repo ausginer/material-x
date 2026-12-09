@@ -1,0 +1,249 @@
+== chromium none
+      Tests  26 passed | 1 skipped (27)
+== chromium outcome-after-abort
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:217 > drag:DRI-9 release order > should write drag.outcome before drag.signal's abort listeners run
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== chromium polyfill-fifo
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:20 > DisposableStackPolyfill > should run its callbacks last in first out
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  7 failed | 19 passed | 1 skipped (27)
+== chromium polyfill-dispose-nothing
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:20 > DisposableStackPolyfill > should run its callbacks last in first out
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:38 > DisposableStackPolyfill > should do nothing on a second dispose
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  8 failed | 18 passed | 1 skipped (27)
+== chromium polyfill-no-empty
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:38 > DisposableStackPolyfill > should do nothing on a second dispose
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== chromium session-defer-runs-now
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:30 > drag:DRI-9 release order > should release in the fixed order
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:77 > drag:DRI-9 release order > should run the terminal in the task of the decision, before the landing ends
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:129 > drag:DRI-9 release order > should leave no style attribute when there was none
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:160 > drag:DRI-9 release order > should pass each outcome to a disposer
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:193 > drag:DRI-9 release order > should run disposers last in first out, past a throw
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:339 > drag:DRI-9 release order > should remove the sortable placeholder before the lift is released
+      Tests  9 failed | 17 passed | 1 skipped (27)
+== chromium gesture-defer-runs-now
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  3 failed | 23 passed | 1 skipped (27)
+== chromium session-unwrapped
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== chromium gesture-unwrapped
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== chromium release-no-dispose
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:30 > drag:DRI-9 release order > should release in the fixed order
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:77 > drag:DRI-9 release order > should run the terminal in the task of the decision, before the landing ends
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:129 > drag:DRI-9 release order > should leave no style attribute when there was none
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:160 > drag:DRI-9 release order > should pass each outcome to a disposer
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:193 > drag:DRI-9 release order > should run disposers last in first out, past a throw
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:339 > drag:DRI-9 release order > should remove the sortable placeholder before the lift is released
+      Tests  9 failed | 17 passed | 1 skipped (27)
+== chromium teardown-no-dispose
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  3 failed | 23 passed | 1 skipped (27)
+== chromium session-late-defers
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:235 > drag:DRI-9 release order > should run a late use at once with the outcome
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:255 > drag:DRI-9 release order > should report a throw from a late use
+      Tests  3 failed | 23 passed | 1 skipped (27)
+== chromium gesture-late-defers
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+ FAIL  |browser (chromium)| tests/release.browser.test.ts:274 > drag:DRI-9 release order > should run a late use on a destroyed controller at once
+      Tests  2 failed | 24 passed | 1 skipped (27)
+== chromium stack-always-polyfill
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:61 > Stack > should be the native stack where the engine has one
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== chromium stack-always-native
+      Tests  26 passed | 1 skipped (27)
+== chromium substitute-ignored
+ FAIL  |browser (chromium)| tests/disposable-drag-stack.browser.test.ts:92 > drag:DRD-80 the owners over DisposableStackPolyfill > should build the controller's and the session's stacks from the polyfill
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== firefox none
+      Tests  26 passed | 1 skipped (27)
+== firefox outcome-after-abort
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:217 > drag:DRI-9 release order > should write drag.outcome before drag.signal's abort listeners run
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== firefox polyfill-fifo
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:20 > DisposableStackPolyfill > should run its callbacks last in first out
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  7 failed | 19 passed | 1 skipped (27)
+== firefox polyfill-dispose-nothing
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:20 > DisposableStackPolyfill > should run its callbacks last in first out
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:38 > DisposableStackPolyfill > should do nothing on a second dispose
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  8 failed | 18 passed | 1 skipped (27)
+== firefox polyfill-no-empty
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:38 > DisposableStackPolyfill > should do nothing on a second dispose
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== firefox session-defer-runs-now
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:30 > drag:DRI-9 release order > should release in the fixed order
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:77 > drag:DRI-9 release order > should run the terminal in the task of the decision, before the landing ends
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:129 > drag:DRI-9 release order > should leave no style attribute when there was none
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:160 > drag:DRI-9 release order > should pass each outcome to a disposer
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:193 > drag:DRI-9 release order > should run disposers last in first out, past a throw
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:339 > drag:DRI-9 release order > should remove the sortable placeholder before the lift is released
+      Tests  9 failed | 17 passed | 1 skipped (27)
+== firefox gesture-defer-runs-now
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  3 failed | 23 passed | 1 skipped (27)
+== firefox session-unwrapped
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== firefox gesture-unwrapped
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== firefox release-no-dispose
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:30 > drag:DRI-9 release order > should release in the fixed order
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:77 > drag:DRI-9 release order > should run the terminal in the task of the decision, before the landing ends
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:129 > drag:DRI-9 release order > should leave no style attribute when there was none
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:160 > drag:DRI-9 release order > should pass each outcome to a disposer
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:193 > drag:DRI-9 release order > should run disposers last in first out, past a throw
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:339 > drag:DRI-9 release order > should remove the sortable placeholder before the lift is released
+      Tests  9 failed | 17 passed | 1 skipped (27)
+== firefox teardown-no-dispose
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  3 failed | 23 passed | 1 skipped (27)
+== firefox session-late-defers
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:235 > drag:DRI-9 release order > should run a late use at once with the outcome
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:255 > drag:DRI-9 release order > should report a throw from a late use
+      Tests  3 failed | 23 passed | 1 skipped (27)
+== firefox gesture-late-defers
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+ FAIL  |browser/firefox (firefox)| tests/release.browser.test.ts:274 > drag:DRI-9 release order > should run a late use on a destroyed controller at once
+      Tests  2 failed | 24 passed | 1 skipped (27)
+== firefox stack-always-polyfill
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:61 > Stack > should be the native stack where the engine has one
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== firefox stack-always-native
+      Tests  26 passed | 1 skipped (27)
+== firefox substitute-ignored
+ FAIL  |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:92 > drag:DRD-80 the owners over DisposableStackPolyfill > should build the controller's and the session's stacks from the polyfill
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== webkit none
+      Tests  26 passed | 1 skipped (27)
+== webkit outcome-after-abort
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:217 > drag:DRI-9 release order > should write drag.outcome before drag.signal's abort listeners run
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== webkit polyfill-fifo
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:20 > DisposableStackPolyfill > should run its callbacks last in first out
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  7 failed | 19 passed | 1 skipped (27)
+== webkit polyfill-dispose-nothing
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:20 > DisposableStackPolyfill > should run its callbacks last in first out
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:38 > DisposableStackPolyfill > should do nothing on a second dispose
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  8 failed | 18 passed | 1 skipped (27)
+== webkit polyfill-no-empty
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:38 > DisposableStackPolyfill > should do nothing on a second dispose
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== webkit session-defer-runs-now
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:30 > drag:DRI-9 release order > should release in the fixed order
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:77 > drag:DRI-9 release order > should run the terminal in the task of the decision, before the landing ends
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:129 > drag:DRI-9 release order > should leave no style attribute when there was none
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:160 > drag:DRI-9 release order > should pass each outcome to a disposer
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:193 > drag:DRI-9 release order > should run disposers last in first out, past a throw
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:339 > drag:DRI-9 release order > should remove the sortable placeholder before the lift is released
+      Tests  9 failed | 17 passed | 1 skipped (27)
+== webkit gesture-defer-runs-now
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  3 failed | 23 passed | 1 skipped (27)
+== webkit session-unwrapped
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== webkit gesture-unwrapped
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== webkit release-no-dispose
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:104 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session's disposers last in first out at release
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:124 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every session disposer when one throws, and report the throw once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:30 > drag:DRI-9 release order > should release in the fixed order
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:77 > drag:DRI-9 release order > should run the terminal in the task of the decision, before the landing ends
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:129 > drag:DRI-9 release order > should leave no style attribute when there was none
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:160 > drag:DRI-9 release order > should pass each outcome to a disposer
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:193 > drag:DRI-9 release order > should run disposers last in first out, past a throw
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:339 > drag:DRI-9 release order > should remove the sortable placeholder before the lift is released
+      Tests  9 failed | 17 passed | 1 skipped (27)
+== webkit teardown-no-dispose
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:178 > drag:DRD-80 the owners over DisposableStackPolyfill > should run the controller's disposers last in first out at teardown
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:196 > drag:DRD-80 the owners over DisposableStackPolyfill > should run every controller disposer when one throws, and report the throw once
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+      Tests  3 failed | 23 passed | 1 skipped (27)
+== webkit session-late-defers
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:150 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a session disposer used in the walk or after release at once
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:235 > drag:DRI-9 release order > should run a late use at once with the outcome
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:255 > drag:DRI-9 release order > should report a throw from a late use
+      Tests  3 failed | 23 passed | 1 skipped (27)
+== webkit gesture-late-defers
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:220 > drag:DRD-80 the owners over DisposableStackPolyfill > should run a controller disposer used in the walk or after teardown at once
+ FAIL  |browser/webkit (webkit)| tests/release.browser.test.ts:274 > drag:DRI-9 release order > should run a late use on a destroyed controller at once
+      Tests  2 failed | 24 passed | 1 skipped (27)
+== webkit stack-always-polyfill
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:61 > Stack > should be the native stack where the engine has one
+      Tests  1 failed | 25 passed | 1 skipped (27)
+== webkit stack-always-native
+      Tests  26 passed | 1 skipped (27)
+== webkit substitute-ignored
+ FAIL  |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:92 > drag:DRD-80 the owners over DisposableStackPolyfill > should build the controller's and the session's stacks from the polyfill
+      Tests  1 failed | 25 passed | 1 skipped (27)

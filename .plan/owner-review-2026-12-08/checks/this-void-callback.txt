@@ -1,0 +1,6 @@
+# tsc --ignoreConfig --strict --noEmit --target es2022 probes/this-void-callback.ts.txt (copied to a .ts file), TypeScript 7.0.2, run by the architect on 2026-12-09 at 184a58e1d
+# Line 7 (plain type, method declared this: Axis) and lines 9-11 report nothing; line 8 is refused.
+probe.ts(8,10): error TS2345: Argument of type '(this: Axis, _op: Op | null) => void' is not assignable to parameter of type '(this: void, operation: Op | null) => void'.
+  The 'this' types of each signature are incompatible.
+    Type 'void' is not assignable to type 'Axis'.
+tsc exit 1

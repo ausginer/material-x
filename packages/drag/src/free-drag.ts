@@ -62,7 +62,7 @@ export function freeDrag(
   const behavior = new FreeDragBehavior(root, config, lifter);
   const kernel = draggable(root, behavior);
 
-  kernel.use(lifter.cancelLanding);
+  kernel.use(() => lifter.cancelLanding());
 
   return {
     invalidate: () => kernel.requestStep(invalidate),
@@ -71,9 +71,7 @@ export function freeDrag(
       kernel.requestStep((operation) => {
         operation?.moveTo(point);
       }),
-    requestCancel(reason) {
-      kernel.requestCancel(reason);
-    },
+    requestCancel: (reason) => kernel.requestCancel(reason),
     requestDestroy: () => kernel.requestDestroy(),
   };
 }

@@ -141,6 +141,7 @@ describe('drag:DRI-17 hot path', () => {
     'should measure a landing target only with a landing composed: %s',
     async (composed, expected) => {
       const list = makeList(4);
+      // oxlint-disable-next-line typescript/unbound-method -- the native method, restored afterwards and called with `.call`
       const original = Element.prototype.getBoundingClientRect;
       let placeholderReads = 0;
 
@@ -348,7 +349,7 @@ describe('drag:DRI-17 hot path', () => {
             },
           };
         },
-      }).use(lifter.cancelLanding);
+      }).use(() => lifter.cancelLanding());
 
       const start = await press('#r0');
 

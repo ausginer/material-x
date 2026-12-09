@@ -1,0 +1,22 @@
+# Item 19: probes/bind-overload-sequence.ts.txt copied to .scripts/bind-overload-probe.ts (inside the root TypeScript project) and linted with the root eslint.config.ts, 2026-12-09:
+#   aube exec -- eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts .scripts/bind-overload-probe.ts -f json
+# Every message, by line of the .txt; the copy was removed afterwards. Expected: S1 to S6, S8 and S13 reported, and nothing else.
+no-restricted-syntax 14:3 [S1 no decorator] s1(): number { return this.count; } -- The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).
+no-restricted-syntax 18:3 [S2 another decorator] @other s2(): number { return this.count; } -- The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).
+no-restricted-syntax 23:3 [S3 this] s3(x?: number): number { return this.count + (x ?? 0); } -- The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).
+no-restricted-syntax 27:3 [S4 this] s4(x: number): number; -- The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).
+no-restricted-syntax 32:3 [S5 aliased bind] @b s5(): number { return this.count; } -- The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).
+no-restricted-syntax 36:3 [S6 namespace bind] @macros.bind s6(): number { return this.count; } -- The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).
+no-restricted-syntax 44:3 [S8 private, no decorator] #s8(): number { return this.count; } -- The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).
+no-restricted-syntax 71:3 [S13 this] m13(x: number): number; -- The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4).
+messages: 8
+
+# @bind removed from Gesture's raise (packages/drag/src/kernel/gesture.ts line 194), then aube exec just lint in packages/drag; the file restored afterwards:
+/workspaces/worktrees/e/packages/drag/src/kernel/gesture.ts
+  194:3  error  The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4)  no-restricted-syntax
+✖ 1 problem (1 error, 0 warnings)
+
+# The root just lint, with the selector committed:
+ NX   20 tasks: 20 succeeded
+  Critical path:     56.8s (5 tasks)
+    - Cache: drop --skip-nx-cache to restore unchanged tasks instantly.

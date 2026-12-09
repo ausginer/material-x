@@ -1,0 +1,23 @@
+node .scripts/exact-versions.ts
+nx run-many -t lint --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,macros,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
+
+ NX   20 tasks: 18 succeeded, 2 failed
+
+
+✖ nx run @ydinjs/macros:lint
+  full log: /home/node/.nx/f65c458f29365054/cache/terminalOutputs/1902232785619120440
+
+✖ nx run @ydinjs/core:lint
+  full log: /home/node/.nx/f65c458f29365054/cache/terminalOutputs/12614954875085620000
+
+Re-run with --output-style=static to inline logs.
+
+  Run duration:      1m 13s
+  Cache:             Skipped (--skip-nx-cache)
+  Critical path:     50.2s (5 tasks)
+  Recoverable time:  22.9s (31% of the run)
+
+  Recommendations:
+    - Increase parallelism to recover up to 22.9s → https://nx.dev/docs/concepts/ci-concepts/parallelization-distribution?utm_source=nx-cli&utm_medium=cli&utm_campaign=performance-report&utm_content=parallelization.
+    - Cache: drop --skip-nx-cache to restore unchanged tasks instantly.
+error: recipe `lint` failed on line 189 with exit code 1

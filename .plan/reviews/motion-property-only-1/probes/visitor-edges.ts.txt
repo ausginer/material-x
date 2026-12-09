@@ -1,0 +1,47 @@
+// #657's review: the visitor on rules that r4 property 1 reaches and the
+// implementer's rows don't. From packages/vite-custom-element-assets:
+//   node ../../.plan/reviews/motion-property-only-1/probes/visitor-edges.ts
+// Prints, for each sheet, "builds" with the rewritten rule, or the error.
+import transform from '../../../../packages/vite-custom-element-assets/src/css/transform.ts';
+
+const K = '@keyframes m { to { scale: 0; } } @keyframes f { to { opacity: 0; } }';
+const cases: ReadonlyArray<readonly [string, string, 'fails' | 'builds']> = [
+  ['CSS-wide inherit', ':host { transition: opacity 1s; } :host(:hover) { transition-property: inherit; }', 'fails'],
+  ['CSS-wide initial (all)', ':host { transition: opacity 1s; } :host(:hover) { transition-property: initial; }', 'fails'],
+  ['CSS-wide unset', ':host { transition: opacity 1s; } :host(:hover) { transition-property: unset; }', 'fails'],
+  ['CSS-wide revert-layer', ':host { transition: opacity 1s; } :host(:hover) { transition-property: revert-layer; }', 'fails'],
+  ['var() names', ':host { transition: opacity 1s; } :host(:hover) { transition-property: var(--p); }', 'fails'],
+  ['none, scale', ':host { transition: opacity 1s; } :host(:hover) { transition-property: none, scale; }', 'fails'],
+  ['all', ':host { transition: opacity 1s; } :host(:hover) { transition-property: all; }', 'fails'],
+  ['!important names', ':host { transition: opacity 1s; } :host(:hover) { transition-property: scale !important; }', 'fails'],
+  ['names + delay only', ':host { transition: opacity 1s; } :host(:hover) { transition-property: scale; transition-delay: 1s; }', 'fails'],
+  ['names + zero duration', ':host(:hover) { transition-property: scale; transition-duration: 0s; }', 'builds'],
+  ['names then shorthand', ':host(:hover) { transition-property: scale; transition: opacity 1s; }', 'builds'],
+  ['duration in other kind only', ':host(:hover) { transition-property: scale; animation-duration: 1s; }', 'fails'],
+  ['animation-name var()', `${K} :host { animation: f 1s; } :host(:hover) { animation-name: var(--a); }`, 'fails'],
+  ['animation-name none', `${K} :host { animation: f 1s; } :host(:hover) { animation-name: none; }`, 'builds'],
+  ['iteration-count var()', `${K} :host { animation: m 1s; } :host(:hover) { animation-iteration-count: var(--n); }`, 'fails'],
+  ['iteration-count infinite', `${K} :host { animation: m 1s; } :host(:hover) { animation-iteration-count: infinite; }`, 'fails'],
+  ['nested in @supports', ':host { transition: opacity 1s; @supports (scale: 1) { transition-property: scale; } }', 'fails'],
+  ['nested & rule', ':host { transition: opacity 1s; &:hover { transition-property: scale; } }', 'fails'],
+  ['in @media, top level', '@media (width >= 1px) { :host { transition-property: scale; } }', 'fails'],
+  ['in @layer', '@layer a { :host { transition-property: scale; } }', 'fails'],
+  ['in @scope', '@scope (.a) { .b { transition-property: scale; } }', 'fails'],
+  ['in @container', '@container (width > 1px) { .b { transition-property: scale; } }', 'fails'],
+  ['in @starting-style', ':host { transition: opacity 1s; @starting-style { transition-property: scale; } }', 'fails'],
+  ['parent sets names, nested sets duration', ':host { transition: scale 0s; @media (width >= 1px) { transition-duration: 1s; } }', 'fails'],
+];
+let wrong = 0;
+for (const [name, css, expected] of cases) {
+  let result: string;
+  try {
+    const code = transform(css, 'case.css', {}).code.replace(/\s+/g, ' ').trim();
+    result = `builds: ${code.slice(0, 160)}`;
+  } catch (error) {
+    result = `fails: ${(error as Error).message.split('\n')[0]}`;
+  }
+  const ok = result.startsWith(expected);
+  if (!ok) wrong++;
+  console.log(`${ok ? 'ok  ' : 'DIFF'} ${name} (expected ${expected})\n     ${result}`);
+}
+console.log(`${cases.length} cases, ${wrong} differ from the expectation`);

@@ -63,11 +63,11 @@ export function record(name: string): void {
   // The engine's own methods, which each recording one calls with the
   // receiver that the page called it on.
   const native = {
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call(this, …)`
+    // oxlint-disable-next-line typescript/unbound-method -- called with `.call(this, …)`
     replaceSync: sheet.replaceSync,
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call(this, …)`
+    // oxlint-disable-next-line typescript/unbound-method -- called with `.call(this, …)`
     replace: sheet.replace,
-    // eslint-disable-next-line @typescript-eslint/unbound-method -- called with `.call(this)`
+    // oxlint-disable-next-line typescript/unbound-method -- called with `.call(this)`
     attachInternals: HTMLElement.prototype.attachInternals,
   };
 

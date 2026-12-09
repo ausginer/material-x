@@ -1,0 +1,20 @@
+The setup-file mock that the owners-over-polyfill probe ran with, applied to
+packages/drag/tests/support/oracles.source.ts at 90ef06878 and restored after.
+
+--- a/packages/drag/tests/support/oracles.source.ts
++++ b/packages/drag/tests/support/oracles.source.ts
+@@
+ /**
+  * The source projects' setup: the oracles wrap the classes in `src`.
+  */
++import { vi } from 'vitest';
+ import { Gesture } from '../../src/kernel/gesture.ts';
+ import { RectIndex } from '../../src/sortable/rect-index.ts';
+ import { installOracles } from './oracles.ts';
+ 
++vi.mock(import('../../src/kernel/disposable-drag-stack.ts'), async (importOriginal) => {
++  const original = await importOriginal();
++  return { ...original, createDisposableDragStack: vi.fn(original.createDisposableDragStack) };
++});
++
+ installOracles(RectIndex, Gesture);

@@ -137,6 +137,48 @@ function valueAt(element: Element, ms: number, property = PROPERTY): number {
   return parseFloat(getComputedStyle(element).getPropertyValue(property));
 }
 
+/** The computed value of the spring's property. */
+function computedValue(element: Element): number {
+  return parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY));
+}
+
+/** Resolves at the next animation frame. */
+async function frame(): Promise<void> {
+  await new Promise((resolve) => {
+    requestAnimationFrame(resolve);
+  });
+}
+
+/**
+ * How `animation` ends when `replace` replaces it: the name of the error that
+ * its `finished` rejects with, or `resolved`, and the `cancel` and `finish`
+ * events that it fires, in their order, within two frames.
+ */
+async function endingOf(
+  animation: Animation,
+  replace: () => void,
+): Promise<readonly [string, readonly string[]]> {
+  const events: string[] = [];
+
+  for (const type of ['cancel', 'finish']) {
+    animation.addEventListener(type, () => {
+      events.push(type);
+    });
+  }
+
+  const ending = animation.finished.then(
+    () => 'resolved',
+    (error: unknown) => (error instanceof DOMException ? error.name : 'other'),
+  );
+
+  replace();
+  const result = await ending;
+  await frame();
+  await frame();
+
+  return [result, events];
+}
+
 function endOf(element: Element): number {
   return animationOf(element).effect!.getComputedTiming().endTime as number;
 }
@@ -315,6 +357,172 @@ describe('Spring', () => {
 
     expect(element.getAnimations()).toHaveLength(1);
     expect(records).toHaveLength(0);
+  });
+
+  it('should leave one animation of two springs on one property', async () => {
+    const element = createElement(FAST_SPATIAL);
+
+    createSpring(element).set(0.2);
+    createSpring(element).set(0.4);
+    await frame();
+    await frame();
+
+    expect(element.getAnimations()).toHaveLength(1);
+  });
+
+  it('should show and move its value after a later animation of the property', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.set(0.2);
+    await frame();
+    element.animate({ [PROPERTY]: 0.5 }, { duration: 0, fill: 'forwards' });
+    await frame();
+    await frame();
+    spring.set(0.9);
+
+    expect(
+      parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY)),
+    ).toBe(0.9);
+
+    spring.to(0.2);
+    const animation = element.getAnimations().at(-1)!;
+
+    animation.pause();
+    animation.currentTime = 50;
+    const [x] = oracle(FAST_SPATIAL, 0.7, 0, 0.05);
+
+    expect(
+      Math.abs(
+        parseFloat(getComputedStyle(element).getPropertyValue(PROPERTY)) -
+          (0.2 + x),
+      ),
+    ).toBeLessThanOrEqual(TOLERANCE * 0.7 + PRECISION);
+  });
+
+  it('should show its target and value above an animation of the property made after it', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+    const other = element.animate(
+      { [PROPERTY]: 0.5 },
+      { duration: 10_000, fill: 'forwards' },
+    );
+
+    spring.to(1);
+    const animation = element.getAnimations().find((a) => a !== other)!;
+
+    animation.pause();
+    animation.currentTime = 348;
+
+    expect(other.playState).toBe('running');
+    expect(computedValue(element)).toBe(1);
+
+    other.finish();
+    spring.set(0.3);
+
+    expect(computedValue(element)).toBe(0.3);
+  });
+
+  it('should show and move its value above an infinite animation of the property', () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+    const other = element.animate([{ [PROPERTY]: 0.5 }, { [PROPERTY]: 0.6 }], {
+      duration: 1000,
+      iterations: Infinity,
+    });
+
+    spring.set(0.7);
+
+    expect(computedValue(element)).toBe(0.7);
+
+    spring.to(0.1);
+    const animation = element.getAnimations().find((a) => a !== other)!;
+
+    animation.pause();
+    animation.currentTime = 348;
+
+    expect(computedValue(element)).toBe(0.1);
+  });
+
+  it('should show the spring of one property that was called last', () => {
+    const element = createElement(FAST_SPATIAL);
+    const first = createSpring(element);
+    const second = createSpring(element);
+
+    second.set(0.4);
+    first.set(0.2);
+
+    expect(computedValue(element)).toBe(0.2);
+
+    second.set(0.6);
+
+    expect(computedValue(element)).toBe(0.6);
+  });
+
+  it('should leave one animation of 200 springs on one property', async () => {
+    const element = createElement(FAST_SPATIAL);
+
+    for (let i = 0; i < 200; i += 1) {
+      createSpring(element).set(i / 200);
+    }
+
+    await frame();
+    await frame();
+
+    expect(element.getAnimations()).toHaveLength(1);
+  });
+
+  it.each([
+    ['to', (spring: Spring) => spring.to(0)],
+    ['set', (spring: Spring) => spring.set(0.5)],
+  ] as const)(
+    'should leave the animation that %s replaces idle with no effect',
+    (_, call) => {
+      const element = createElement(FAST_SPATIAL);
+      const spring = createSpring(element);
+
+      spring.to(1);
+      const replaced = animationOf(element);
+
+      call(spring);
+
+      expect(replaced.playState).toBe('idle');
+      expect(replaced.effect).toBeNull();
+    },
+  );
+
+  it('should cancel the animation that a set replaces in the next frame', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.to(1);
+    await frame();
+
+    expect(
+      await endingOf(animationOf(element), () => {
+        spring.set(0.5);
+      }),
+    ).toEqual(['AbortError', ['cancel']]);
+  });
+
+  it('should cancel the animation that a shorter spring replaces after its end', async () => {
+    const element = createElement(FAST_SPATIAL);
+    const spring = createSpring(element);
+
+    spring.to(1);
+    const replaced = animationOf(element);
+    // Past the 138 ms that the fast effects spring takes, and before the
+    // fast spatial spring's 348 ms.
+    replaced.currentTime = 300;
+    element.style.setProperty('--k', String(FAST_EFFECTS.stiffness));
+    element.style.setProperty('--z', String(FAST_EFFECTS.damping));
+
+    expect(
+      await endingOf(replaced, () => {
+        spring.to(0);
+        expect(endOf(element)).toBeLessThan(300);
+      }),
+    ).toEqual(['AbortError', ['cancel']]);
   });
 
   it('should hold a set value at rest', () => {

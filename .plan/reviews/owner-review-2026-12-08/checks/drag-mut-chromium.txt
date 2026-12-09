@@ -1,0 +1,1932 @@
+## walk-teardown-fifo (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  635 passed (635)
+      1  Test Files  33 passed (33)
+
+## walk-release-fifo (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  6 failed | 629 passed (635)
+      1      × should release in the fixed order
+      1      × should remove the sortable placeholder before the lift is released
+      1      × should report disposer throws during destruction once each
+      1      × should run a late disposer at once, inside the walk that adds it
+      1      × should run disposers last in first out, past a throw
+      1      × should run operation cleanup last in first out, once per call
+      1  Test Files  3 failed | 30 passed (33)
+      1 AssertionError: expected [ 'a:skipped', 'free', …(2) ] to deeply equal [ 'a:skipped', 'b:skipped', …(2) ]
+      1 AssertionError: expected [ 'disposer 1', 'disposer 2', …(1) ] to deeply equal [ 'disposer 2', 'disposer 1', …(1) ]
+      1 AssertionError: expected [ 'first added', 'last added' ] to deeply equal [ 'last added', 'first added' ]
+      1 AssertionError: expected [ 'first registered', …(3) ] to deeply equal [ Array(4) ]
+      1 AssertionError: expected [ 'settle:signal=false', …(4) ] to deeply equal [ 'settle:signal=false', …(4) ]
+      1 AssertionError: expected [ 'start', …(2) ] to deeply equal [ 'start', …(2) ]
+      1 [Error: Uncaught DragFault: drag: controller use]
+      1 [Error: Uncaught DragFault: drag: disposer 1]
+      1 [Error: Uncaught DragFault: drag: disposer 2]
+      1 [Error: Uncaught DragFault: drag: middle]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+## use-skip-controller (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 634 passed (635)
+      1      × should run controller cleanup last in first out at teardown, once per call, and a late one at once
+      1  Test Files  1 failed | 32 passed (33)
+      1 AssertionError: expected [ 'adder before', 'b', …(2) ] to deeply equal [ 'a', 'adder before', 'b', …(2) ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## use-skip-operation (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 634 passed (635)
+      1      × should run operation cleanup last in first out, once per call
+      1  Test Files  1 failed | 32 passed (33)
+      1 AssertionError: expected [ 'b:skipped', 'free', 'a:skipped' ] to deeply equal [ 'a:skipped', 'b:skipped', …(2) ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-receiver (engine chromium)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  635 passed (635)
+      1  Test Files  33 passed (33)
+
+## release-receiver (engine chromium)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 634 passed (635)
+      1      × should continue the walk past a throwing disposer
+      1  Test Files  1 failed | 32 passed (33)
+      1 AssertionError: expected [ [] ] to deeply equal [ undefined ]
+      1 [Error: Uncaught DragFault: drag: from a disposer]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-controller (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  635 passed (635)
+      1  Test Files  33 passed (33)
+
+## late-use-receiver-operation (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  635 passed (635)
+      1  Test Files  33 passed (33)
+
+## enter-receiver (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 633 passed (635)
+      1      × should call a step with no receiver, idle or from the list
+      1      × should call a step with no receiver, requested while idle and during a pass
+      1  Test Files  2 failed | 31 passed (33)
+      2 AssertionError: expected [ …(2) ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## list-step-receiver (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 633 passed (635)
+      1      × should call a step with no receiver, idle or from the list
+      1      × should call a step with no receiver, requested while idle and during a pass
+      1  Test Files  2 failed | 31 passed (33)
+      2 AssertionError: expected [ undefined, …(1) ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## step-no-coalesce (engine chromium)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  5 failed | 630 passed (635)
+      1      × should call a step with no receiver, idle or from the list
+      1      × should coalesce one function requested twice before it runs
+      1      × should pull once for two invalidate calls in one callback
+      1      × should run a step again when it requests itself, and coalesce a waiting one
+      1      × should run each step once, in request order
+      1  Test Files  2 failed | 31 passed (33)
+      1 AssertionError: expected 2 to be 1 // Object.is equality
+      1 AssertionError: expected [ 'step', 'step' ] to deeply equal [ 'step' ]
+      1 AssertionError: expected [ Array(4) ] to deeply equal [ 'loop:2', 'loop:1', 'other' ]
+      1 AssertionError: expected [ Array(5) ] to deeply equal [ 'start finished', 'a', 'b' ]
+      1 AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+## step-lifo (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  5 failed | 630 passed (635)
+      1      × should keep the order of moveTo closures in one pass
+      1      × should run a step again when it requests itself, and coalesce a waiting one
+      1      × should run each step once, in request order
+      1      × should run steps between steps in request order
+      1      × should see a request made by a deferred step on its next turn
+      1  Test Files  2 failed | 31 passed (33)
+      1 AssertionError: expected 100 to be close to 200, received difference is 100, but expected 0.5
+      1 AssertionError: expected [ 'second', 'first', 'nested' ] to deeply equal [ 'first', 'second', 'nested' ]
+      2 AssertionError: expected [ 'start finished', 'b', 'a' ] to deeply equal [ 'start finished', 'a', 'b' ]
+      1 AssertionError: expected [ Array(4) ] to deeply equal [ 'loop:2', 'loop:1', 'other' ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-raise (engine chromium)
+ 1 file changed, 2 deletions(-)
+      1       Tests  3 failed | 632 passed (635)
+      1      × should deliver a thrown and a rejected verdict as the reported fault
+      1      × should report a verdict's fault raised while idle as a DragFault of the error thrown
+      1      × should roll back and report a failed save
+      1  Test Files  2 failed | 31 passed (33)
+      1 AssertionError: expected TypeError: Cannot read properties of unde… to be Error: rejected while idle // Object.is equality
+      1 AssertionError: expected [ 'canceled:fault:thrown:true', …(1) ] to deeply equal [ 'canceled:fault:thrown:true', …(1) ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'save failed' ]
+      3 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#session')]
+      1 [Error: Uncaught DragFault: drag: thrown]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-press (engine chromium)
+ 1 file changed, 2 deletions(-)
+      4        × should be as many in a cancel
+      4        × should be as many in a drop after a resolved move
+      4        × should be drawn where they were after Escape
+      4        × should be drawn where they were after a cancel right after invalidate
+      4        × should be drawn where they were after a drop that puts every row back and rejects
+      4        × should be drawn where they were after a drop that puts every row back and throws
+      4        × should be drawn where they were after a drop that puts the item in another place
+      4        × should be drawn where they were after a drop that puts the item in the first place
+      4        × should be drawn where they were after a flick that appends every row
+      4        × should be drawn where they were after requestCancel
+      4        × should stay where they are after a drop down that appends every row
+      4        × should stay where they are after a drop up that appends every row
+      4        × should stay where they are after a drop whose later verdict appends every row
+      1       Tests  438 failed | 197 passed (635)
+      1      × drag:DRD-47 should drop under the release position after a scroll whose event has not arrived
+      1      × drag:DRD-48 should clamp the drop against the bounds after a scroll whose event has not arrived
+      1      × drag:DRD-48 should name the target under the release position after a scroll whose event has not arrived
+      1      × drag:DRD-49 should hold the gap a measurement of every row gives, across 20 rows of two heights down and back up
+      1      × drag:DRD-50 should settle a row in flight when the window grows over it, and hold the gap its flow position gives
+      1      × drag:DRD-50 should settle each row of an xy() rebuild by asking the sink about that row
+      1      × drag:DRD-50 should settle each row y() measures by asking the sink about that row
+      1      × should abort drag.signal at release while the verdict signal stays live
+      1      × should accept a commit that inserts content above the placeholder
+      1      × should accept a commit that mounts a new keyed row into the gap
+      1      × should acquire pointer capture on the root
+      1      × should activate only at the threshold
+      1      × should add the animation to a consumer animation on translate
+      1      × should add the animation to an authored translate
+      1      × should admit a press inside an open shadow root with no mark
+      1      × should admit a press on a handle that is itself marked data-drag-ignore
+      1      × should admit a primary press while a press whose release was missed is pending
+      1      × should admit the next press
+      1      × should agree on a block column whose margins collapse, with the library's placeholder and no rule (#289)
+      1      × should agree on rows of unequal heights
+      1      × should agree on sub-pixel geometry with a displacement running
+      1      × should agree under a flow gap between the rows
+      1      × should agree when the gap varies from row to row
+      1      × should agree with an authored rotate on a row
+      1      × should agree with an authored scale on a row
+      1      × should agree with item margins in a block column
+      1      × should agree with item margins in a flex column
+      1      × should animate displaced rows with layoutAnimation, in xy() too
+      1      × should animate every row a move across two slots crossed
+      1      × should animate only the row the move crossed
+      1      × should apply an idle request before the call returns
+      1      × should apply an invalidate from inside onStart
+      2      × should be drawn where they were after a drop whose last resolution moves the gap
+      1      × should build the request from the pointerup position
+      1      × should call a duration function with reduced motion, and still land at once
+      1      × should call a step with no receiver, idle or from the list
+      1      × should call a step with no receiver, requested while idle and during a pass
+      1      × should call an axis that is an object literal on itself
+      1      × should call the axis and the sink on themselves
+      1      × should call the layoutAnimation sink with its receiver, with rows in flight
+      1      × should cancel a pending verdict and keep a modal dialog open
+      1      × should cancel a running landing and the row animations
+      1      × should cancel and keep a modal dialog open
+      1      × should cancel and keep an auto popover open
+      1      × should cancel and report when an anchor leaves before the release
+      1      × should cancel and report when an anchor leaves the container
+      1      × should cancel on Escape with origin escape
+      1      × should cancel on lostpointercapture with origin interrupted
+      1      × should cancel once with a fault when move throws, and let the terminal run
+      1      × should cancel when the dragged item was removed
+      1      × should cancel when the gap loses its adjacency
+      1      × should cancel with a fault when a pull during a drag throws
+      1      × should cancel with origin interrupted when the platform cancels a touch
+      1      × should carry item, from, to, previous and next, so insertBefore applies
+      2      × should carry the value given to reject as its reason
+      1      × should change nothing with a cancel after the decision
+      1      × should check a plain column and record no mismatch
+      1      × should clamp against bounds measured again after a scroll between operations (drag:DRF-5)
+      1      × should clamp to bounds and place by moveTo
+      1      × should clamp to the rect the function returns
+      1      × should clear a stale slot when the item has none
+      1      × should clear the mark when the controller is destroyed mid-drag
+      1      × should coalesce one function requested twice before it runs
+      1      × should commit the visual where it was dropped through the local delta under an ancestor transform
+      1      × should commit the visual where it was dropped through the local delta under an ancestor zoom
+      1      × should commit where dropped without home in an unscrolled page
+      1      × should complete a touch drag with no platform cancel, and keep the next click
+      1      × should continue the walk past a throwing disposer
+      1      × should count a nested press from another realm
+      1      × should decline on altKey
+      1      × should decline quietly when the item left the collection during the press
+      1      × should decline quietly when the item left the document during the press
+      1      × should deliver a later click on the same list at once
+      1      × should deliver a real click after the release
+      1      × should deliver a thrown and a rejected verdict as the reported fault
+      1      × should deliver every hostile value once, typed, with cause identity
+      1      × should deliver no terminal when a global listener requests destruction
+      1      × should do nothing for a moveTo behind a cancel, and land from the prior position
+      1      × should end a press whose release the window never saw at the next sample with no button
+      1      × should end activation with a fault and no start when the second pull throws
+      1      × should end the press with no start, no end and no fault
+      1      × should finish the step when a custom element reaction asks to cancel during activate
+      1      × should finish the step when a custom element reaction asks to destroy during activate
+      1      × should finish the step when a custom element reaction asks to press during activate
+      1      × should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+      1      × should follow the pointer and ask at the drop
+      1      × should follow the pointer exactly under own rotate on the item
+      1      × should follow the pointer exactly under rotate
+      1      × should follow the pointer exactly under rotate, scale and zoom
+      1      × should follow the pointer exactly under scale
+      1      × should follow the pointer exactly under skew
+      1      × should follow the pointer exactly under zoom
+      1      × should follow the pointer for an item with its own zoom
+      1      × should follow the pointer under rotate
+      1      × should follow the pointer under rotate, scale and zoom
+      1      × should follow the pointer under rotation, through box-quad
+      1      × should follow the pointer under scale
+      1      × should follow the pointer under skew
+      1      × should follow the pointer under zoom
+      1      × should follow the pointer with own rotate
+      1      × should follow the primary touch and ignore a second finger
+      1      × should give a landing that `landing()` starts zero duration with reduced motion
+      1      × should give a late disposer null when destruction released its operation
+      1      × should give a late disposer the outcome after destruction of a concluded operation
+      1      × should give a lifted behavior a drag with only the kernel keys
+      1      × should give a step null behind a decision
+      1      × should give a step null while a verdict is pending
+      1      × should give a step requested in activate null behind a cancel requested there
+      1      × should give a step the operation activate returned while the operation is active
+      1      × should give disposers null and deliver no settle or end
+      1      × should give each controller its own runtime
+      1      × should give the lift exactly its nine keys
+      1      × should give the placeholder the box's width, visible under align-items: center
+      1      × should hide the placeholder from assistive technology and mirror the slot
+      1      × should hold a verdict through a pending drop, then finish
+      1      × should hold for a custom behavior with no lift
+      1      × should hold the rows after a cancel of a drag whose collection grew among them
+      1      × should hold the rows when the item leaves the collection and stays in the list, with landing
+      1      × should hold the rows when the item leaves the collection and stays in the list, without landing
+      1      × should honor box: a box around the visual keeps the rest of its footprint
+      1      × should honor box: a box inside the visual sizes the whole footprint
+      1      × should honor handle and visual
+      1      × should honor handle: a press elsewhere does not admit
+      1      × should honor visual: the named node is lifted and the item stays
+      1      × should ignore a second pointer during a drag
+      1      × should ignore a second pointer moving during a drag
+      1      × should ignore a transform authored on the dragged item itself
+      1      × should ignore a transformed wrapper between the item and its visual
+      1      × should keep a TransformedStage box where it was dropped
+      1      × should keep a bounded Interactive box where it was dropped
+      1      × should keep a cancel first when a callback also invalidates
+      1      × should keep a cancel recorded in activate when activate then declines
+      1      × should keep a cancel recorded in activate when activate then throws
+      1      × should keep a custom placeholder element and apply the mechanics
+      1      × should keep a custom property's transition with its function timing beside a standard property's transition
+      1      × should keep a late reject after a cancel from reaching the next drag
+      1      × should keep a late resolve after a cancel from reaching the next drag
+      1      × should keep a row animation past the terminal, until destruction
+      1      × should keep a translate committed in onEnd
+      1      × should keep an active drag following the pointer when the page stops pointermove
+      1      × should keep focus through a pointer reorder
+      1      × should keep following the pointer from the point it placed the visual at
+      1      × should keep left and top committed in onEnd
+      1      × should keep precedence: destruction before steps, steps before the decision
+      1      × should keep the first reason and origin
+      1      × should keep the free-drag example where it was dropped, across two drags
+      1      × should keep the landing through a press that never activates, and cancel at the next activation
+      1      × should keep the lifted visual under the pointer with a transition on the item
+      1      × should keep the order of moveTo closures in one pass
+      1      × should keep the outcome when a later fault is reported
+      1      × should keep the placeholder in place until the commit lands
+      1      × should keep the scrolling-container example where it was dropped, and land it home
+      1      × should keep the timing values returned at the land call when the timing reuses its object
+      1      × should keep the values that promotion would change on a visual with no author style
+      1      × should keep the visual under the pointer during a accepted landing
+      1      × should keep the visual under the pointer during a rejected landing
+      1      × should keep timing a custom landing named
+      1      × should land a canceled drag at home when the consumer reordered its own array
+      1      × should land additively from where it was dropped
+      1      × should land an accepted drop at its new slot
+      1      × should land an async verdict of false where it says
+      1      × should land an async verdict of true where it says
+      1      × should land at a custom home
+      1      × should land at home when a cancel comes between an in-place change and invalidate
+      1      × should land at the rebased home when a drag is canceled after a rebase
+      1      × should land home from the drop position after a drag into another slot and back, with xy()
+      1      × should land home from the drop position after a drag into another slot and back, with y()
+      1      × should land home from the drop position after a drag into another slot and back, with y() with a displacement
+      1      × should land home from the drop position after a drag sideways, with xy()
+      1      × should land home from the drop position after a drag sideways, with y()
+      1      × should land home from the drop position after a drag sideways, with y() with a displacement
+      1      × should land home from the drop position after a drag within its slot, with xy()
+      1      × should land home from the drop position after a drag within its slot, with y()
+      1      × should land home from the drop position after a drag within its slot, with y() with a displacement
+      1      × should land home on a rejection, only with a landing
+      1      × should land on the final rect when a morphdom-style patch strands the placeholder at the tail
+      1      × should land on the final rect when an append loop leaves the placeholder at the head
+      1      × should land r1 at its own place from where it was drawn, with xy()
+      1      × should land r1 at its own place from where it was drawn, with xy() and a displacement
+      1      × should land r1 at its own place from where it was drawn, with y()
+      1      × should land r1 at its own place from where it was drawn, with y() and a displacement
+      1      × should land r3 at its own place from where it was drawn, with xy()
+      1      × should land r3 at its own place from where it was drawn, with xy() and a displacement
+      1      × should land r3 at its own place from where it was drawn, with y()
+      1      × should land r3 at its own place from where it was drawn, with y() and a displacement
+      1      × should leave a consumer animation on transform running
+      1      × should leave a hook alone when it requests a cancel
+      1      × should leave a row where it was drawn when a second move crosses it mid-flight
+      1      × should leave an authored transform rendering while a row animates
+      1      × should leave no style attribute when there was none
+      1      × should leave origin fault when a global listener requests cancel
+      1      × should leave the drag unconstrained when the function returns null
+      1      × should let a late reject after destruction reach nothing
+      1      × should let a late resolve after destruction reach nothing
+      1      × should let a sortable placeholder reaction cancel during activation
+      1      × should let a sortable placeholder reaction destroy during activation
+      1      × should let the next drag reorder
+      1      × should let the press after a refused one activate
+      1      × should let the visual's own rules change its color and background-color during the lift
+      1      × should mark the target under the pointer, name it at the drop and clear the mark at release
+      1      × should measure every xy() candidate through box, not through the item
+      1      × should measure every y() candidate through box when visual is also given
+      1      × should measure every y() candidate through box, not through the item
+      1      × should measure every y() candidate through visual when there is no box
+      1      × should move a column from its header
+      1      × should move a factory result that is already in the document
+      1      × should move in canvas units under scale, and save
+      1      × should move nothing with a collection change after the drop
+      1      × should name no target without the capability
+      1      × should need a division by the element own zoom, which a behavior states
+      1      × should never animate a sibling that is not an item
+      1      × should never animate the dragged item
+      1      × should never animate the placeholder
+      1      × should not abort the signal on acceptance
+      1      × should not activate on a hover after a pointerup stopped on a child, and reorder at the next press
+      1      × should not activate on a hover after a pointerup stopped on an ancestor of the root, and reorder at the next press
+      1      × should not apply an Escape dispatched by the verdict abort during destruction
+      1      × should not expire at another pointer pointerup
+      1      × should not let a retained drag cancel a later operation
+      1      × should not pull when a release queues collection work and then cancels
+      1      × should not report a thenable rejected by the verdict abort during destruction
+      1      × should not run a step requested through a retained drag while a later operation is active
+      1      × should not run a step requested through a retained drag while idle
+      1      × should pass each outcome to a disposer
+      1      × should pass the AsyncDropConfirmation status through saving to accepted
+      1      × should pass the placeholder factory only item, visual, box and rect
+      1      × should prevent only the move that crosses the threshold
+      1      × should project onto one axis
+      1      × should propose the gap a full measurement gives with transitions on the rows and the item
+      1      × should pull again at activation, so a change during the press is seen
+      1      × should pull at admission, so a row added with no invalidate can be dragged
+      1      × should pull once for two invalidate calls in one callback
+      1      × should re-measure on scroll during a drag, nested scrollers included
+      1      × should re-read bounds on invalidate
+      1      × should re-read freeDrag bounds on invalidate called during a pass
+      1      × should re-read the targets after a scroll
+      1      × should re-read the targets on invalidate
+      1      × should reach the end gap with a null next
+      1      × should reach the first gap, moving a row to the start
+      1      × should read then once, and take the first completion
+      1      × should rebase a surviving gap on invalidate during a drag
+      1      × should refuse a command while a drag is active
+      1      × should refuse a command while a press is pending
+      1      × should refuse a nested press, and take the next real one
+      1      × should release a partial acquisition with the outcome when activate declines
+      1      × should release in the fixed order
+      1      × should release presentation at once on a cancel with the button held
+      1      × should release the operation and keep the controller when targets() throws
+      1      × should release with the fault when the operation constructor throws after a use
+      1      × should remove the sortable placeholder before the lift is released
+      1      × should render a nudge from foreign code through requestStep
+      2      × should render one slot of travel under an ancestor scale()
+      1      × should render the visual at the pointerup position while the drop is decided
+      1      × should reorder CustomPlaceholder twice in a row
+      1      × should reorder Grid twice in a row
+      1      × should reorder List twice in a row
+      1      × should reorder ZoomedContext twice in a row
+      1      × should reorder a list in a same-origin iframe the parent controls
+      1      × should reorder a list in a shadow root
+      1      × should reorder links marked draggable="false"
+      1      × should reorder the inner list only, with no attribute
+      1      × should reorder under ancestor scale(.5), following the pointer
+      1      × should reorder under ancestor zoom:2, following the pointer
+      1      × should reorder with the quick start
+      1      × should repeat a shorter transition longhand list for each custom property
+      1      × should report 'pointer' for the drag after a command
+      1      × should report 'pointer' once for a mouse drag
+      1      × should report 'pointer' once for a touch drag
+      1      × should report a block column whose margins collapse on both sides of each row, when the dragged row's margins differ
+      1      × should report a factory that returns the dragged item, whose disposer then removes it
+      1      × should report a failed restoration after the acquisition fault, which decides
+      1      × should report a fault raised after queued collection work once
+      1      × should report a landing that cannot run, and let the outcome stand
+      1      × should report a placeholder that a committed move displaces along x
+      1      × should report a slot in a block column whose margins collapse on both sides of each row but the dragged one's
+      1      × should report a throw at activation as one fault carrying the thrown value
+      1      × should report a throw during the drag as one fault carrying the thrown value
+      1      × should report a throw from a late use
+      1      × should report a throw from activate once and leave the list clean: nothing before the throw
+      1      × should report a throw from activate once and leave the list clean: requestCancel before the throw
+      1      × should report a throw from activate once and leave the list clean: requestDestroy before the throw
+      1      × should report a throw in a step as a fault that decides
+      1      × should report a throwing visual, with no operation
+      1      × should report a two-column grid driven by y(), whose prediction the equivalence oracle rejects
+      1      × should report a verdict's fault raised while idle as a DragFault of the error thrown
+      1      × should report a wrapping flex row driven by y(), whose prediction the equivalence oracle rejects
+      1      × should report disposer throws during destruction once each
+      1      × should report gap disagreements when the library measures another element than the instrument
+      1      × should report geometry to onStart and onMove with the local delta
+      1      × should report nothing when activate declines
+      1      × should report onMove currentRect as originRect moved by the viewport delta under an ancestor transform
+      1      × should report onMove currentRect as originRect moved by the viewport delta under an ancestor zoom
+      1      × should report one fault when the lift acquires a visual with no box, and keep the controller
+      1      × should report sortable/anchor-outside-container when a gap neighbor leaves without invalidate
+      1      × should report sortable/insertion-placeholder-lost when the placeholder leaves at insertion
+      1      × should report the throw as one fault and start nothing
+      1      × should report two faults in one pass once each, and let the first decide
+      1      × should resize along the pointer under rotate, scale and zoom, through the element Box
+      1      × should resize along the pointer under rotate, through the element Box
+      1      × should resize along the pointer under scale, through the element Box
+      1      × should resize along the pointer under skew, through the element Box
+      1      × should resize along the pointer under zoom, through the element Box
+      1      × should resize in viewport distance inside a scaled parent
+      1      × should resize with ResizeHandle and restore the size on Escape
+      1      × should resize with no lift, and Escape should restore
+      1      × should resolve a grid with xy()
+      1      × should resolve a pointer drop as a fresh measurement does, with no placeholder rule
+      1      × should resolve the release from the final sample, with no frame after it
+      1      × should resolve the target at the release, with no frame before it
+      1      × should resolve the verdict from a real layout effect
+      1      × should restore focus to a descendant of the item
+      1      × should restore the visual and let the acquisition fault decide
+      1      × should retain no drag view or state after a custom behavior is destroyed
+      1      × should retain no freeDrag behavior instance after destruction
+      1      × should retain no item, callback or behavior instance after 3 operations and destruction
+      1      × should roll back and report a failed save
+      1      × should run a late disposer at once, inside the walk that adds it
+      1      × should run a late use at once with the outcome
+      1      × should run a later use at once on the operation scope, with null
+      1      × should run a step again when it requests itself, and coalesce a waiting one
+      1      × should run a step requested in activate after it, with the returned operation
+      1      × should run a step requested in settle before end with null, and none requested in end
+      1      × should run deferred steps before the decision, with no drag behind it
+      1      × should run disposers last in first out, past a throw
+      1      × should run each step once, in request order
+      1      × should run end for a release that lands the item on its own gap
+      1      × should run end once for a drop with no verdict
+      1      × should run end once when start throws
+      1      × should run no hook for a custom behavior whose item was disconnected during the press
+      1      × should run operation cleanup last in first out, once per call
+      1      × should run steps between steps in request order
+      1      × should run the terminal in the task of the decision, before the landing ends
+      1      × should schedule one frame for several samples in one task
+      1      × should scope a step to its operation
+      1      × should see a list the framework rerendered during a press
+      1      × should see a request made by a deferred step on its next turn
+      1      × should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+      1      × should skip the home landing with no report when a cancel is requested after the root left the document (#200)
+      1      × should skip the home landing with no report when the consumer removes the item and rejects (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, accepted (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, rejected (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+      1      × should skip the landing with no report when the commit removes the placeholder and the item stays, accepted (#200)
+      1      × should skip the landing with no report when the commit removes the placeholder and the item stays, rejected (#200)
+      1      × should start a named landing when releasing the top layer throws, and let the outcome stand
+      1      × should start each animation where the row stood before the move
+      1      × should start no animation in a drop on its own gap
+      1      × should start no animation in a pointer drag
+      1      × should start the landing before the focus call
+      1      × should start the landing from the axis-locked position, not the pointer
+      1      × should start the landing from the clamped position, not the pointer
+      1      × should start the landing from the moveTo position, not the pointer
+      1      × should start the transition of a custom property that changes during the lift
+      1      × should start, settle and end with a cancel requested in activate
+      1      × should stay above a later positioned panel
+      1      × should stay above relative siblings for the whole flight
+      1      × should stay above static siblings for the whole flight
+      1      × should stay above z-index siblings for the whole flight
+      1      × should stay visible when dragged out of an overflow:hidden list
+      1      × should still cancel on Escape when the home anchor left
+      1      × should still skip the landing for a fault
+      1      × should still swallow a click in the task of that pointer pointerup
+      1      × should survive a commit that removes the placeholder with everything else
+      1      × should swallow a click while nothing has expired it
+      1      × should swallow one click only
+      1      × should swallow the trailing click after destruction with the button held
+      1      × should swallow the trailing click of a cancel with the button held
+      1      × should swallow the trailing click of a rejected drop, which produces one
+      1      × should swallow the trailing click of an accepted reorder, where the engine produces one
+      1      × should tear down totally when requested from activate
+      1      × should tear down totally when requested from admit
+      1      × should tear down totally when requested from dispose
+      1      × should tear down totally when requested from drop
+      1      × should tear down totally when requested from end
+      1      × should tear down totally when requested from listener
+      1      × should tear down totally when requested from move
+      1      × should tear down totally when requested from reaction
+      1      × should tear down totally when requested from settle
+      1      × should tear down totally when requested from start
+      1      × should tear down totally when requested from verdict
+      1      × should treat a throwing then accessor as a fault
+      1      × should treat a throwing then call as a fault
+      1      × should write the visual's four computed margins inline on a factory's placeholder, over its own
+      1  Test Files  33 failed (33)
+      1 AssertionError: expected '' not to be '' // Object.is equality
+      1 AssertionError: expected '' to be 'r0' // Object.is equality
+      1 AssertionError: expected 'card00,card01,card02' to be 'card01,card00,card02' // Object.is equality
+      1 AssertionError: expected 'col0,col1' to be 'col1,col0' // Object.is equality
+      1 AssertionError: expected 'idle' to be 'accepted' // Object.is equality
+      1 AssertionError: expected 'panel' to be 'r0' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2' to be 'r1,r2,r0' // Object.is equality
+      4 AssertionError: expected 'r0,r1,r2,r3' to be 'r0,r2,r3,r1' // Object.is equality
+      6 AssertionError: expected 'r0,r1,r2,r3' to be 'r1,r2,r0,r3' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3' to be 'r1,r2,r3' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3' to be 'r3,r0,r1,r2' // Object.is equality
+      4 AssertionError: expected 'r0,r1,r2,r3,r4' not to be 'r0,r1,r2,r3,r4' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3,r4' to be 'r1,r2,r0,r3,r4' // Object.is equality
+      8 AssertionError: expected +0 to be 1 // Object.is equality
+      1 AssertionError: expected +0 to be 11 // Object.is equality
+      1 AssertionError: expected +0 to be 2 // Object.is equality
+      1 AssertionError: expected +0 to be 5 // Object.is equality
+      1 AssertionError: expected +0 to be 9 // Object.is equality
+      1 AssertionError: expected +0 to be close to 200, received difference is 200, but expected 0.5
+      1 AssertionError: expected +0 to be close to 30, received difference is 30, but expected 0.5
+      1 AssertionError: expected +0 to be close to 60, received difference is 60, but expected 0.5
+      1 AssertionError: expected +0 to be close to 80, received difference is 80, but expected 0.5
+      1 AssertionError: expected -1 to be 3 // Object.is equality
+     11 AssertionError: expected 0 to be greater than 0
+      8 AssertionError: expected 0 to be greater than 10
+      1 AssertionError: expected 0 to be greater than 100
+      1 AssertionError: expected 0 to be greater than 4
+      1 AssertionError: expected 0 to be greater than 80
+      1 AssertionError: expected 0 to be greater than or equal to 4
+      1 AssertionError: expected 1 to be +0 // Object.is equality
+      1 AssertionError: expected 10 to be less than 1
+      1 AssertionError: expected 11.360299999999995 to be less than 1
+      1 AssertionError: expected 140 to be close to 250, received difference is 110, but expected 0.5
+      1 AssertionError: expected 17.99038105676658 to be less than 1
+      1 AssertionError: expected 20 to be close to 110, received difference is 90, but expected 0.5
+      1 AssertionError: expected 20 to be close to 60, received difference is 40, but expected 0.5
+      1 AssertionError: expected 200 to be greater than 250
+      1 AssertionError: expected 30 to be less than 1
+      1 AssertionError: expected 36.05551275463989 to be less than 1
+      1 AssertionError: expected 36.05551275463989 to be less than 1.5
+      1 AssertionError: expected 47.169905660283014 to be less than 1
+      1 AssertionError: expected 6.3470383697657695 to be less than 1
+      1 AssertionError: expected 60 to be less than 1
+      1 AssertionError: expected 63.24555320336759 to be less than 1
+      2 AssertionError: expected 65 to be close to 125, received difference is 60, but expected 0.5
+      1 AssertionError: expected 72.11102550927978 to be less than 1
+      1 AssertionError: expected 72.11102550927978 to be less than 1.5
+      2 AssertionError: expected 90 to be close to 200, received difference is 110, but expected 0.5
+      1 AssertionError: expected 90 to be close to 300, received difference is 210, but expected 0.5
+      1 AssertionError: expected <body style="margin: 0px;">…(2)</body> to be <div id="list" …(1)>…(4)</div> // Object.is equality
+      1 AssertionError: expected [ '1', '2', '3', '4', '5', '6', …(2) ] to deeply equal [ '2', '3', '1', '4', '5', '6', …(2) ]
+      3 AssertionError: expected [ 'BODY' ] to deeply equal []
+      1 AssertionError: expected [ 'BODY', 'BODY' ] to have a length of 1 but got 2
+      1 AssertionError: expected [ 'Inbox', 'Drafts', 'Sent', …(2) ] to deeply equal [ 'Drafts', 'Sent', 'Inbox', …(2) ]
+      1 AssertionError: expected [ 'a', 'b', 'c', 'd' ] to deeply equal [ 'b', 'c', 'a', 'd' ]
+      1 AssertionError: expected [ 'accepted', 'noop' ] to include undefined
+      1 AssertionError: expected [ 'destroyed' ] to deeply equal [ 'start', 'destroyed' ]
+      3 AssertionError: expected [ 'list' ] to deeply equal []
+      1 AssertionError: expected [ 'list', 'out' ] to deeply equal [ 'out' ]
+      1 AssertionError: expected [ 'list', 'r3' ] to deeply equal [ 'r3' ]
+      1 AssertionError: expected [ 'start:command' ] to deeply equal [ 'start:command', 'start:pointer' ]
+      3 AssertionError: expected [ 40, 40 ] to deeply equal [ 100, 80 ]
+      1 AssertionError: expected [ 40, 40 ] to deeply equal [ 1245, 685 ]
+      1 AssertionError: expected [ 40, 40 ] to deeply equal [ 210, 170 ]
+      1 AssertionError: expected [ 90, 90 ] to deeply equal [ 300, 200 ]
+      1 AssertionError: expected [ Animation{} ] to have a length of 2 but got 1
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'accessor' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'call' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'cancel' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'destroy' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'fault' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'from a disposer' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'items' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'lift/visual-no-box-space' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'save failed' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'sortable/anchor-outside-container' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'visual' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 AssertionError: expected [ [], 1 ] to deeply equal [ [ 'start', 'end:canceled' ], 1 ]
+      1 AssertionError: expected [ [], …(1) ] to deeply equal [ [ 'canceled' ], [] ]
+      1 AssertionError: expected [ [], …(1) ] to deeply equal [ [ 'rejected' ], [] ]
+      1 AssertionError: expected [ [], …(1) ] to deeply equal [ [ 'start', 'end:canceled' ], [] ]
+      1 AssertionError: expected [ false, false, false, false, false ] to deeply equal [ false, false, true, false, false ]
+      1 AssertionError: expected [ false, false, false, false, …(4) ] to deeply equal [ true, true, true, true, true, …(3) ]
+      2 AssertionError: expected [ true ] to deeply equal [ false ]
+      1 AssertionError: expected [ undefined ] to deeply equal [ Array(1) ]
+      2 AssertionError: expected [ undefined ] to deeply equal [ undefined, undefined ]
+      1 AssertionError: expected [ {}, undefined ] to deeply equal [ undefined, undefined ]
+      2 AssertionError: expected [ …(1) ] to deeply equal [ Error: bounds ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: hide ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: placeholder ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: show ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: show, Error: restore ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: targets ]
+      6 AssertionError: expected [ …(1) ] to deeply equal []
+      1 AssertionError: expected [ …(2) ] to deeply equal [ 'disposer 2', 'disposer 1', …(1) ]
+      1 AssertionError: expected [ …(2) ] to deeply equal [ 'from a step' ]
+      1 AssertionError: expected [ …(2) ] to deeply equal []
+      1 AssertionError: expected [] to deeply equal [ 'a', 'settle' ]
+      1 AssertionError: expected [] to deeply equal [ 'a:skipped', 'b:skipped', …(2) ]
+      1 AssertionError: expected [] to deeply equal [ 'accepted' ]
+      1 AssertionError: expected [] to deeply equal [ 'activate', 'start', 'step' ]
+      2 AssertionError: expected [] to deeply equal [ 'activate:before', …(3) ]
+      1 AssertionError: expected [] to deeply equal [ 'activate:before', …(4) ]
+      2 AssertionError: expected [] to deeply equal [ 'canceled' ]
+      3 AssertionError: expected [] to deeply equal [ 'canceled:fault' ]
+      1 AssertionError: expected [] to deeply equal [ 'canceled:fault:thrown:true', …(1) ]
+      1 AssertionError: expected [] to deeply equal [ 'end' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:accepted' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:canceled:escape' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:canceled:fault' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:canceled:interrupted' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:skipped' ]
+      1 AssertionError: expected [] to deeply equal [ 'fault:true' ]
+      1 AssertionError: expected [] to deeply equal [ 'fault:true:true' ]
+      1 AssertionError: expected [] to deeply equal [ 'first', 'second', 'nested' ]
+      1 AssertionError: expected [] to deeply equal [ 'first:pulls=0' ]
+      1 AssertionError: expected [] to deeply equal [ 'interrupted' ]
+      1 AssertionError: expected [] to deeply equal [ 'item', 'originX', 'originY', …(7) ]
+      1 AssertionError: expected [] to deeply equal [ 'last added', 'first added' ]
+      1 AssertionError: expected [] to deeply equal [ 'loop:2', 'loop:1', 'other' ]
+      1 AssertionError: expected [] to deeply equal [ 'move:before', 'move:after', …(2) ]
+      2 AssertionError: expected [] to deeply equal [ 'rejected' ]
+      1 AssertionError: expected [] to deeply equal [ 'save' ]
+      1 AssertionError: expected [] to deeply equal [ 'save:z2' ]
+      1 AssertionError: expected [] to deeply equal [ 'settle', 'settle step:null', 'end' ]
+      1 AssertionError: expected [] to deeply equal [ 'settle:signal=false', …(4) ]
+      2 AssertionError: expected [] to deeply equal [ 'start finished', 'a', 'b' ]
+      6 AssertionError: expected [] to deeply equal [ 'start' ]
+      1 AssertionError: expected [] to deeply equal [ 'start', 'canceled' ]
+      1 AssertionError: expected [] to deeply equal [ 'start', 'canceled:pulls=0' ]
+      1 AssertionError: expected [] to deeply equal [ 'start', 'destroyed' ]
+     11 AssertionError: expected [] to deeply equal [ 'start', 'end:accepted' ]
+      5 AssertionError: expected [] to deeply equal [ 'start', 'end:canceled' ]
+      2 AssertionError: expected [] to deeply equal [ 'start', 'end:noop' ]
+      2 AssertionError: expected [] to deeply equal [ 'start', 'end:rejected' ]
+      1 AssertionError: expected [] to deeply equal [ 'start', 'settle:canceled', …(1) ]
+      1 AssertionError: expected [] to deeply equal [ 'start', …(2) ]
+      2 AssertionError: expected [] to deeply equal [ 'start:pointer', 'reorder', …(1) ]
+      1 AssertionError: expected [] to deeply equal [ 'step' ]
+      1 AssertionError: expected [] to deeply equal [ 'verdict', 'skipped', 'canceled' ]
+      1 AssertionError: expected [] to deeply equal [ +0 ]
+      1 AssertionError: expected [] to deeply equal [ +0, 1 ]
+      2 AssertionError: expected [] to deeply equal [ 1 ]
+      1 AssertionError: expected [] to deeply equal [ 1, 2 ]
+      1 AssertionError: expected [] to deeply equal [ 40 ]
+      1 AssertionError: expected [] to deeply equal [ 80 ]
+      1 AssertionError: expected [] to deeply equal [ Array(1) ]
+      1 AssertionError: expected [] to deeply equal [ Array(4) ]
+      1 AssertionError: expected [] to deeply equal [ Array(9) ]
+      1 AssertionError: expected [] to deeply equal [ [ 'r0', +0, 2, 'r2', 'r3' ] ]
+      1 AssertionError: expected [] to deeply equal [ [ 130, 100 ] ]
+      1 AssertionError: expected [] to deeply equal [ false ]
+      6 AssertionError: expected [] to deeply equal [ null ]
+      2 AssertionError: expected [] to deeply equal [ { type: 'canceled', …(2) } ]
+      4 AssertionError: expected [] to deeply equal [ { type: 'skipped' } ]
+      1 AssertionError: expected [] to deeply equal [ { type: 'verdict', …(1) } ]
+      1 AssertionError: expected [] to deeply equal [ …(1) ]
+     11 AssertionError: expected [] to have a length of 1 but got +0
+      2 AssertionError: expected [] to have a length of 2 but got +0
+      1 AssertionError: expected [] to include 'add'
+      1 AssertionError: expected [] to include 'the placeholder'
+      1 AssertionError: expected [] to match object [ { pointerX: 155, …(3) } ]
+      1 AssertionError: expected [] to not have a length of +0
+     17 AssertionError: expected false to be true // Object.is equality
+      2 AssertionError: expected null not to be null
+      1 AssertionError: expected null to be <section slot="stale"></section> // Object.is equality
+      1 AssertionError: expected null to be Promise{…} // Object.is equality
+      1 AssertionError: expected null to deeply equal [ 33, 21 ]
+      1 AssertionError: expected true to be false // Object.is equality
+      4 AssertionError: expected undefined to be 'accepted' // Object.is equality
+      1 AssertionError: expected undefined to be 'pulled:0' // Object.is equality
+      1 AssertionError: expected undefined to be close to 2, received difference is NaN, but expected 0.000005
+      1 AssertionError: expected { arenaBefore: 200, …(2) } to deeply equal { arenaBefore: 200, …(2) }
+      1 AssertionError: expected { checked: false, mismatches: [] } to deeply equal { checked: true, mismatches: [] }
+      1 AssertionError: expected { dropped: true, …(2) } to deeply equal { dropped: false, …(2) }
+      1 AssertionError: expected { left: -1, targets: [], final: +0 } to deeply equal { Object (left, targets, ...) }
+      1 AssertionError: expected { left: -1, targets: [], final: +0 } to deeply equal { left: 4, targets: [ 80 ], final: 80 }
+      1 AssertionError: expected { log: [], …(1) } to deeply equal { log: [], faults: [] }
+      1 AssertionError: expected { outcomes: [], …(2) } to deeply equal { outcomes: [ 'accepted' ], …(2) }
+      1 AssertionError: expected { outcomes: [], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      2 AssertionError: expected { outcomes: [], …(3) } to deeply equal { outcomes: [ 'accepted' ], …(3) }
+      1 AssertionError: expected { outcomes: [], …(3) } to deeply equal { outcomes: [ 'rejected' ], …(3) }
+      1 AssertionError: expected { trusted: +0, untrusted: +0 } to deeply equal { trusted: +0, untrusted: 1 }
+      1 AssertionError: expected { width: 240, height: 140 } to not deeply equal { width: 240, height: 140 }
+      1 Caused by: Error: Matcher did not succeed in time.
+      1 TypeError: Cannot destructure property 'currentRect' of 'moves.at(...)' as it is undefined.
+      1 TypeError: Cannot read properties of null (reading 'aborted')
+      1 TypeError: Cannot read properties of null (reading 'getAnimations')
+      1 TypeError: Cannot read properties of null (reading 'getAttribute')
+     20 TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+      2 TypeError: Cannot read properties of null (reading 'previousElementSibling')
+      1 TypeError: Cannot read properties of null (reading 'requestCancel')
+      1 TypeError: Cannot read properties of null (reading 'requestStep')
+      3 TypeError: Cannot read properties of null (reading 'style')
+      5 TypeError: Cannot read properties of null (reading 'use')
+      1 TypeError: Cannot read properties of undefined (reading 'aborted')
+      2 TypeError: Cannot read properties of undefined (reading 'effect')
+      1 TypeError: Cannot read properties of undefined (reading 'pause')
+      2 TypeError: Cannot read properties of undefined (reading 'reason')
+      2 TypeError: Cannot read properties of undefined (reading 'requestStep')
+      1 TypeError: finish is not a function
+    464 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#session')]
+      1 [Error: Uncaught DragFault: drag: controller use]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 438 ⎯⎯⎯⎯⎯⎯
+
+## unbound-command (engine chromium)
+ 1 file changed, 2 deletions(-)
+      4        × should be as many in a key move
+      4        × should be drawn where they were after a key move down that appends every row
+      4        × should be drawn where they were after a key move that is committed after 100 ms
+      4        × should be drawn where they were after a key move that is committed at once
+      4        × should be drawn where they were after a key move that is committed by moving the neighbor's node
+      4        × should be drawn where they were after a key move up
+      4        × should be drawn where they were after a key move up that appends every row
+      4        × should be drawn where they were after a key move whose later verdict appends every row
+      4        × should be drawn where they were after a later rejection
+      4        × should be drawn where they were after a return when the consumer emptied its array
+      4        × should be drawn where they were after an accepted move that is never committed
+      4        × should stay where they are after a key move that puts every row back and rejects
+      4        × should stay where they are after an onReorder that throws
+      1       Tests  98 failed | 537 passed (635)
+      1      × should be 160 ms and ease-out without one
+      1      × should be called when an animation starts, and give its values
+      1      × should be drawn where it was, with its animation ended
+      1      × should be followed by another from where the row is drawn
+      1      × should be reported before onReorder
+      1      × should decline a command quietly when its item leaves during the lift
+      1      × should decline a command quietly when its move becomes impossible during the lift
+      1      × should end a running animation at the next report
+      1      × should end the operation with a fault when it throws
+      1      × should keep focus through two arrow presses that reorder in end
+      1      × should keep its animation when the press activates nothing
+      1      × should keep keyboard focus through a rewrite
+      2      × should keep their animations through the commit and the release
+      1      × should land a command on its own gap at the rebased home
+      1      × should land a keyboard command from the old slot
+      1      × should leave focus where the user moved it during a verdict
+      1      × should let two arrow presses in a row reorder twice
+      1      × should move one slot on a keyboard command, inert at the edge
+      1      × should move the focused row one slot toward the end on ArrowRight
+      1      × should move the focused row one slot toward the start on ArrowLeft
+      1      × should not restore focus when destruction is requested before the terminal
+      1      × should prevent an arrow that moves the row
+      1      × should propose a command's reorder from the retained array when onStart replaces it and defers
+      1      × should propose a command's reorder in the collection that onStart completed
+      1      × should refuse a command while a drag is active
+      1      × should reorder from a focused handle
+      1      × should reorder on ArrowRight from an unmarked input and keep its caret
+      1      × should report 'command' once for ArrowDown, before onReorder
+      1      × should report 'command' once for ArrowUp, before onReorder
+      1      × should report 'pointer' for the drag after a command
+      1      × should report what a landing reports without displacement
+      1      × should restore focus after an async verdict
+      1      × should restore focus inside an open shadow root
+      1      × should restore focus when end requests destruction
+      1      × should restore focus when end throws
+      1      × should run a keyboard command on the inner list only
+      1      × should start animations again once the preference is gone
+      1      × should start from the distance that the flow moved the row
+      1      × should start no animation and add no fault when the anchor left the container
+      1      × should start no animation and add no fault when the anchor of the drop left the container
+      1      × should start no animation and add no fault when the item was moved to another container
+      1      × should start no animation and add no fault when the item was removed
+      1      × should start no animation and add no fault when the placeholder was removed
+      1      × should start no animation in a key move of xy()
+      1      × should start no animation in a key move of y()
+      1  Test Files  9 failed | 24 passed (33)
+      1 AssertionError: expected 'Cannot read properties of undefined (…' to be 'no timing' // Object.is equality
+      1 AssertionError: expected 'card00,card01,card02' to be 'card01,card00,card02' // Object.is equality
+      5 AssertionError: expected 'r0,r1,r2' to be 'r1,r0,r2' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3' to be 'r1,r0,r2,r3' // Object.is equality
+      2 AssertionError: expected 'r0,r1,r2,r3' to be 'r1,r2,r0,r3' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3,r4' to be 'r1,r0,r2,r3,r4' // Object.is equality
+      1 AssertionError: expected +0 to be 1 // Object.is equality
+      1 AssertionError: expected +0 to be 10 // Object.is equality
+      1 AssertionError: expected +0 to be 2 // Object.is equality
+      1 AssertionError: expected +0 to be 4 // Object.is equality
+      7 AssertionError: expected 0 to be greater than 10
+      1 AssertionError: expected [ 'a', 'b', 'c', 'd' ] to deeply equal [ 'b', 'c', 'a', 'd' ]
+      1 AssertionError: expected [ 'start', 'end:canceled' ] to deeply equal [ 'start' ]
+      1 AssertionError: expected [ 'start:pointer' ] to deeply equal [ 'start:command', 'start:pointer' ]
+      1 AssertionError: expected [ +0, [] ] to deeply equal [ +0, [ 'start:command', 'end:noop' ] ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'no' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'sortable/anchor-outside-container' ]
+      4 AssertionError: expected [ Array(1) ] to deeply equal []
+      2 AssertionError: expected [ false ] to deeply equal [ true ]
+      2 AssertionError: expected [ …(1) ] to deeply equal []
+      4 AssertionError: expected [] to deeply equal [ 'start', 'end:accepted' ]
+      1 AssertionError: expected [] to deeply equal [ 'start', 'end:rejected' ]
+      1 AssertionError: expected [] to deeply equal [ 'start:command', 'reorder', …(1) ]
+      1 AssertionError: expected [] to deeply equal [ 1 ]
+      2 AssertionError: expected [] to deeply equal [ { item: <div …(4)></div>, …(4) } ]
+      3 AssertionError: expected [] to have a length of 1 but got +0
+      1 TypeError: Cannot read properties of null (reading 'remove')
+      2 TypeError: Cannot read properties of undefined (reading 'effect')
+      3 TypeError: Cannot read properties of undefined (reading 'pause')
+      1 TypeError: finish is not a function
+    104 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#session')]
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 98 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-move (engine chromium)
+ 1 file changed, 2 deletions(-)
+      4        × should be as many in a cancel
+      4        × should be as many in a drop after a resolved move
+      4        × should be drawn where they were after Escape
+      4        × should be drawn where they were after a cancel right after invalidate
+      4        × should be drawn where they were after a drop that puts every row back and rejects
+      4        × should be drawn where they were after a drop that puts every row back and throws
+      4        × should be drawn where they were after a drop that puts the item in another place
+      4        × should be drawn where they were after a drop that puts the item in the first place
+      4        × should be drawn where they were after a flick that appends every row
+      4        × should be drawn where they were after requestCancel
+      4        × should stay where they are after a drop down that appends every row
+      4        × should stay where they are after a drop up that appends every row
+      4        × should stay where they are after a drop whose later verdict appends every row
+      1       Tests  432 failed | 203 passed (635)
+      1      × drag:DRD-47 should drop under the release position after a scroll whose event has not arrived
+      1      × drag:DRD-48 should clamp the drop against the bounds after a scroll whose event has not arrived
+      1      × drag:DRD-48 should name the target under the release position after a scroll whose event has not arrived
+      1      × drag:DRD-49 should hold the gap a measurement of every row gives, across 20 rows of two heights down and back up
+      1      × drag:DRD-50 should settle a row in flight when the window grows over it, and hold the gap its flow position gives
+      1      × drag:DRD-50 should settle each row of an xy() rebuild by asking the sink about that row
+      1      × drag:DRD-50 should settle each row y() measures by asking the sink about that row
+      1      × should abort drag.signal at release while the verdict signal stays live
+      1      × should accept a commit that inserts content above the placeholder
+      1      × should accept a commit that mounts a new keyed row into the gap
+      1      × should acquire pointer capture on the root
+      1      × should activate only at the threshold
+      1      × should add the animation to a consumer animation on translate
+      1      × should add the animation to an authored translate
+      1      × should admit a press inside an open shadow root with no mark
+      1      × should admit a press on a handle that is itself marked data-drag-ignore
+      1      × should admit a primary press while a press whose release was missed is pending
+      1      × should admit the next press
+      1      × should agree on a block column whose margins collapse, with the library's placeholder and no rule (#289)
+      1      × should agree on rows of unequal heights
+      1      × should agree on sub-pixel geometry with a displacement running
+      1      × should agree under a flow gap between the rows
+      1      × should agree when the gap varies from row to row
+      1      × should agree with an authored rotate on a row
+      1      × should agree with an authored scale on a row
+      1      × should agree with item margins in a block column
+      1      × should agree with item margins in a flex column
+      1      × should animate displaced rows with layoutAnimation, in xy() too
+      1      × should animate every row a move across two slots crossed
+      1      × should animate only the row the move crossed
+      1      × should apply an idle request before the call returns
+      1      × should apply an invalidate from inside onStart
+      2      × should be drawn where they were after a drop whose last resolution moves the gap
+      1      × should build the request from the pointerup position
+      1      × should call a duration function with reduced motion, and still land at once
+      1      × should call a step with no receiver, idle or from the list
+      1      × should call a step with no receiver, requested while idle and during a pass
+      1      × should call an axis that is an object literal on itself
+      1      × should call the axis and the sink on themselves
+      1      × should call the layoutAnimation sink with its receiver, with rows in flight
+      1      × should cancel a pending verdict and keep a modal dialog open
+      1      × should cancel a running landing and the row animations
+      1      × should cancel and keep a modal dialog open
+      1      × should cancel and keep an auto popover open
+      1      × should cancel and report when an anchor leaves before the release
+      1      × should cancel and report when an anchor leaves the container
+      1      × should cancel on Escape with origin escape
+      1      × should cancel on lostpointercapture with origin interrupted
+      1      × should cancel once with a fault when move throws, and let the terminal run
+      1      × should cancel when the dragged item was removed
+      1      × should cancel when the gap loses its adjacency
+      1      × should cancel with a fault when a pull during a drag throws
+      1      × should cancel with origin interrupted when the platform cancels a touch
+      1      × should carry item, from, to, previous and next, so insertBefore applies
+      2      × should carry the value given to reject as its reason
+      1      × should change nothing with a cancel after the decision
+      1      × should check a plain column and record no mismatch
+      1      × should clamp against bounds measured again after a scroll between operations (drag:DRF-5)
+      1      × should clamp to bounds and place by moveTo
+      1      × should clamp to the rect the function returns
+      1      × should clear a stale slot when the item has none
+      1      × should clear the mark when the controller is destroyed mid-drag
+      1      × should coalesce one function requested twice before it runs
+      1      × should commit the visual where it was dropped through the local delta under an ancestor transform
+      1      × should commit the visual where it was dropped through the local delta under an ancestor zoom
+      1      × should commit where dropped without home in an unscrolled page
+      1      × should complete a touch drag with no platform cancel, and keep the next click
+      1      × should continue the walk past a throwing disposer
+      1      × should count a nested press from another realm
+      1      × should decline on altKey
+      1      × should decline quietly when the item left the collection during the press
+      1      × should decline quietly when the item left the document during the press
+      1      × should deliver a later click on the same list at once
+      1      × should deliver a real click after the release
+      1      × should deliver a thrown and a rejected verdict as the reported fault
+      1      × should deliver no terminal when a global listener requests destruction
+      1      × should do nothing for a moveTo behind a cancel, and land from the prior position
+      1      × should end a press whose release the window never saw at the next sample with no button
+      1      × should end activation with a fault and no start when the second pull throws
+      1      × should finish the step when a custom element reaction asks to cancel during activate
+      1      × should finish the step when a custom element reaction asks to destroy during activate
+      1      × should finish the step when a custom element reaction asks to press during activate
+      1      × should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+      1      × should follow the pointer and ask at the drop
+      1      × should follow the pointer exactly under own rotate on the item
+      1      × should follow the pointer exactly under rotate
+      1      × should follow the pointer exactly under rotate, scale and zoom
+      1      × should follow the pointer exactly under scale
+      1      × should follow the pointer exactly under skew
+      1      × should follow the pointer exactly under zoom
+      1      × should follow the pointer for an item with its own zoom
+      1      × should follow the pointer under rotate
+      1      × should follow the pointer under rotate, scale and zoom
+      1      × should follow the pointer under rotation, through box-quad
+      1      × should follow the pointer under scale
+      1      × should follow the pointer under skew
+      1      × should follow the pointer under zoom
+      1      × should follow the pointer with own rotate
+      1      × should follow the primary touch and ignore a second finger
+      1      × should give a landing that `landing()` starts zero duration with reduced motion
+      1      × should give a late disposer null when destruction released its operation
+      1      × should give a late disposer the outcome after destruction of a concluded operation
+      1      × should give a lifted behavior a drag with only the kernel keys
+      1      × should give a step null behind a decision
+      1      × should give a step null while a verdict is pending
+      1      × should give a step requested in activate null behind a cancel requested there
+      1      × should give a step the operation activate returned while the operation is active
+      1      × should give disposers null and deliver no settle or end
+      1      × should give each controller its own runtime
+      1      × should give the lift exactly its nine keys
+      1      × should give the placeholder the box's width, visible under align-items: center
+      1      × should hide the placeholder from assistive technology and mirror the slot
+      1      × should hold a verdict through a pending drop, then finish
+      1      × should hold for a custom behavior with no lift
+      1      × should hold the rows after a cancel of a drag whose collection grew among them
+      1      × should hold the rows when the item leaves the collection and stays in the list, with landing
+      1      × should hold the rows when the item leaves the collection and stays in the list, without landing
+      1      × should honor box: a box around the visual keeps the rest of its footprint
+      1      × should honor box: a box inside the visual sizes the whole footprint
+      1      × should honor handle and visual
+      1      × should honor handle: a press elsewhere does not admit
+      1      × should honor visual: the named node is lifted and the item stays
+      1      × should ignore a second pointer during a drag
+      1      × should ignore a second pointer moving during a drag
+      1      × should ignore a transform authored on the dragged item itself
+      1      × should ignore a transformed wrapper between the item and its visual
+      1      × should keep a TransformedStage box where it was dropped
+      1      × should keep a bounded Interactive box where it was dropped
+      1      × should keep a cancel first when a callback also invalidates
+      1      × should keep a cancel recorded in activate when activate then declines
+      1      × should keep a cancel recorded in activate when activate then throws
+      1      × should keep a custom placeholder element and apply the mechanics
+      1      × should keep a custom property's transition with its function timing beside a standard property's transition
+      1      × should keep a late reject after a cancel from reaching the next drag
+      1      × should keep a late resolve after a cancel from reaching the next drag
+      1      × should keep a row animation past the terminal, until destruction
+      1      × should keep a translate committed in onEnd
+      1      × should keep an active drag following the pointer when the page stops pointermove
+      1      × should keep focus through a pointer reorder
+      1      × should keep following the pointer from the point it placed the visual at
+      1      × should keep left and top committed in onEnd
+      1      × should keep precedence: destruction before steps, steps before the decision
+      1      × should keep the first reason and origin
+      1      × should keep the free-drag example where it was dropped, across two drags
+      1      × should keep the landing through a press that never activates, and cancel at the next activation
+      1      × should keep the lifted visual under the pointer with a transition on the item
+      1      × should keep the order of moveTo closures in one pass
+      1      × should keep the outcome when a later fault is reported
+      1      × should keep the placeholder in place until the commit lands
+      1      × should keep the scrolling-container example where it was dropped, and land it home
+      1      × should keep the timing values returned at the land call when the timing reuses its object
+      1      × should keep the values that promotion would change on a visual with no author style
+      1      × should keep the visual under the pointer during a accepted landing
+      1      × should keep the visual under the pointer during a rejected landing
+      1      × should keep timing a custom landing named
+      1      × should land a canceled drag at home when the consumer reordered its own array
+      1      × should land additively from where it was dropped
+      1      × should land an accepted drop at its new slot
+      1      × should land an async verdict of false where it says
+      1      × should land an async verdict of true where it says
+      1      × should land at a custom home
+      1      × should land at home when a cancel comes between an in-place change and invalidate
+      1      × should land at the rebased home when a drag is canceled after a rebase
+      1      × should land home from the drop position after a drag into another slot and back, with xy()
+      1      × should land home from the drop position after a drag into another slot and back, with y()
+      1      × should land home from the drop position after a drag into another slot and back, with y() with a displacement
+      1      × should land home from the drop position after a drag sideways, with xy()
+      1      × should land home from the drop position after a drag sideways, with y()
+      1      × should land home from the drop position after a drag sideways, with y() with a displacement
+      1      × should land home from the drop position after a drag within its slot, with xy()
+      1      × should land home from the drop position after a drag within its slot, with y()
+      1      × should land home from the drop position after a drag within its slot, with y() with a displacement
+      1      × should land home on a rejection, only with a landing
+      1      × should land on the final rect when a morphdom-style patch strands the placeholder at the tail
+      1      × should land on the final rect when an append loop leaves the placeholder at the head
+      1      × should land r1 at its own place from where it was drawn, with xy()
+      1      × should land r1 at its own place from where it was drawn, with xy() and a displacement
+      1      × should land r1 at its own place from where it was drawn, with y()
+      1      × should land r1 at its own place from where it was drawn, with y() and a displacement
+      1      × should land r3 at its own place from where it was drawn, with xy()
+      1      × should land r3 at its own place from where it was drawn, with xy() and a displacement
+      1      × should land r3 at its own place from where it was drawn, with y()
+      1      × should land r3 at its own place from where it was drawn, with y() and a displacement
+      1      × should leave a consumer animation on transform running
+      1      × should leave a hook alone when it requests a cancel
+      1      × should leave a row where it was drawn when a second move crosses it mid-flight
+      1      × should leave an authored transform rendering while a row animates
+      1      × should leave no style attribute when there was none
+      1      × should leave origin fault when a global listener requests cancel
+      1      × should leave the drag unconstrained when the function returns null
+      1      × should let a late reject after destruction reach nothing
+      1      × should let a late resolve after destruction reach nothing
+      1      × should let a sortable placeholder reaction cancel during activation
+      1      × should let a sortable placeholder reaction destroy during activation
+      1      × should let the next drag reorder
+      1      × should let the press after a refused one activate
+      1      × should let the visual's own rules change its color and background-color during the lift
+      1      × should mark the target under the pointer, name it at the drop and clear the mark at release
+      1      × should measure every xy() candidate through box, not through the item
+      1      × should measure every y() candidate through box when visual is also given
+      1      × should measure every y() candidate through box, not through the item
+      1      × should measure every y() candidate through visual when there is no box
+      1      × should move a column from its header
+      1      × should move a factory result that is already in the document
+      1      × should move in canvas units under scale, and save
+      1      × should move nothing with a collection change after the drop
+      1      × should name no target without the capability
+      1      × should need a division by the element own zoom, which a behavior states
+      1      × should never animate a sibling that is not an item
+      1      × should never animate the dragged item
+      1      × should never animate the placeholder
+      1      × should not abort the signal on acceptance
+      1      × should not activate on a hover after a pointerup stopped on a child, and reorder at the next press
+      1      × should not activate on a hover after a pointerup stopped on an ancestor of the root, and reorder at the next press
+      1      × should not apply an Escape dispatched by the verdict abort during destruction
+      1      × should not expire at another pointer pointerup
+      1      × should not let a retained drag cancel a later operation
+      1      × should not pull when a release queues collection work and then cancels
+      1      × should not report a thenable rejected by the verdict abort during destruction
+      1      × should not run a step requested through a retained drag while a later operation is active
+      1      × should not run a step requested through a retained drag while idle
+      1      × should pass each outcome to a disposer
+      1      × should pass the AsyncDropConfirmation status through saving to accepted
+      1      × should pass the placeholder factory only item, visual, box and rect
+      1      × should prevent only the move that crosses the threshold
+      1      × should project onto one axis
+      1      × should propose the gap a full measurement gives with transitions on the rows and the item
+      1      × should pull again at activation, so a change during the press is seen
+      1      × should pull at admission, so a row added with no invalidate can be dragged
+      1      × should re-measure on scroll during a drag, nested scrollers included
+      1      × should re-read bounds on invalidate
+      1      × should re-read freeDrag bounds on invalidate called during a pass
+      1      × should re-read the targets after a scroll
+      1      × should re-read the targets on invalidate
+      1      × should reach the end gap with a null next
+      1      × should reach the first gap, moving a row to the start
+      1      × should read then once, and take the first completion
+      1      × should rebase a surviving gap on invalidate during a drag
+      1      × should refuse a command while a drag is active
+      1      × should refuse a nested press, and take the next real one
+      1      × should release a partial acquisition with the outcome when activate declines
+      1      × should release in the fixed order
+      1      × should release presentation at once on a cancel with the button held
+      1      × should release the operation and keep the controller when targets() throws
+      1      × should release with the fault when the operation constructor throws after a use
+      1      × should remove the sortable placeholder before the lift is released
+      1      × should render a nudge from foreign code through requestStep
+      2      × should render one slot of travel under an ancestor scale()
+      1      × should render the visual at the pointerup position while the drop is decided
+      1      × should reorder CustomPlaceholder twice in a row
+      1      × should reorder Grid twice in a row
+      1      × should reorder List twice in a row
+      1      × should reorder ZoomedContext twice in a row
+      1      × should reorder a list in a same-origin iframe the parent controls
+      1      × should reorder a list in a shadow root
+      1      × should reorder links marked draggable="false"
+      1      × should reorder the inner list only, with no attribute
+      1      × should reorder under ancestor scale(.5), following the pointer
+      1      × should reorder under ancestor zoom:2, following the pointer
+      1      × should reorder with the quick start
+      1      × should repeat a shorter transition longhand list for each custom property
+      1      × should report 'pointer' for the drag after a command
+      1      × should report 'pointer' once for a mouse drag
+      1      × should report 'pointer' once for a touch drag
+      1      × should report a block column whose margins collapse on both sides of each row, when the dragged row's margins differ
+      1      × should report a factory that returns the dragged item, whose disposer then removes it
+      1      × should report a failed restoration after the acquisition fault, which decides
+      1      × should report a fault raised after queued collection work once
+      1      × should report a landing that cannot run, and let the outcome stand
+      1      × should report a placeholder that a committed move displaces along x
+      1      × should report a slot in a block column whose margins collapse on both sides of each row but the dragged one's
+      1      × should report a throw at activation as one fault carrying the thrown value
+      1      × should report a throw during the drag as one fault carrying the thrown value
+      1      × should report a throw from a late use
+      1      × should report a throw from activate once and leave the list clean: nothing before the throw
+      1      × should report a throw from activate once and leave the list clean: requestCancel before the throw
+      1      × should report a throw from activate once and leave the list clean: requestDestroy before the throw
+      1      × should report a throw in a step as a fault that decides
+      1      × should report a two-column grid driven by y(), whose prediction the equivalence oracle rejects
+      1      × should report a verdict's fault raised while idle as a DragFault of the error thrown
+      1      × should report a wrapping flex row driven by y(), whose prediction the equivalence oracle rejects
+      1      × should report disposer throws during destruction once each
+      1      × should report gap disagreements when the library measures another element than the instrument
+      1      × should report geometry to onStart and onMove with the local delta
+      1      × should report nothing when activate declines
+      1      × should report onMove currentRect as originRect moved by the viewport delta under an ancestor transform
+      1      × should report onMove currentRect as originRect moved by the viewport delta under an ancestor zoom
+      1      × should report one fault when the lift acquires a visual with no box, and keep the controller
+      1      × should report sortable/anchor-outside-container when a gap neighbor leaves without invalidate
+      1      × should report sortable/insertion-placeholder-lost when the placeholder leaves at insertion
+      1      × should report the throw as one fault and start nothing
+      1      × should report two faults in one pass once each, and let the first decide
+      1      × should resize along the pointer under rotate, scale and zoom, through the element Box
+      1      × should resize along the pointer under rotate, through the element Box
+      1      × should resize along the pointer under scale, through the element Box
+      1      × should resize along the pointer under skew, through the element Box
+      1      × should resize along the pointer under zoom, through the element Box
+      1      × should resize in viewport distance inside a scaled parent
+      1      × should resize with ResizeHandle and restore the size on Escape
+      1      × should resize with no lift, and Escape should restore
+      1      × should resolve a grid with xy()
+      1      × should resolve a pointer drop as a fresh measurement does, with no placeholder rule
+      1      × should resolve the release from the final sample, with no frame after it
+      1      × should resolve the target at the release, with no frame before it
+      1      × should resolve the verdict from a real layout effect
+      1      × should restore focus to a descendant of the item
+      1      × should restore the visual and let the acquisition fault decide
+      1      × should retain no drag view or state after a custom behavior is destroyed
+      1      × should retain no freeDrag behavior instance after destruction
+      1      × should retain no item, callback or behavior instance after 3 operations and destruction
+      1      × should roll back and report a failed save
+      1      × should run a late disposer at once, inside the walk that adds it
+      1      × should run a late use at once with the outcome
+      1      × should run a later use at once on the operation scope, with null
+      1      × should run a step again when it requests itself, and coalesce a waiting one
+      1      × should run a step requested in activate after it, with the returned operation
+      1      × should run a step requested in settle before end with null, and none requested in end
+      1      × should run deferred steps before the decision, with no drag behind it
+      1      × should run disposers last in first out, past a throw
+      1      × should run each step once, in request order
+      1      × should run end for a release that lands the item on its own gap
+      1      × should run end once for a drop with no verdict
+      1      × should run end once when start throws
+      1      × should run no hook for a custom behavior whose item was disconnected during the press
+      1      × should run operation cleanup last in first out, once per call
+      1      × should run steps between steps in request order
+      1      × should run the terminal in the task of the decision, before the landing ends
+      1      × should schedule one frame for several samples in one task
+      1      × should scope a step to its operation
+      1      × should see a list the framework rerendered during a press
+      1      × should see a request made by a deferred step on its next turn
+      1      × should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+      1      × should skip the home landing with no report when a cancel is requested after the root left the document (#200)
+      1      × should skip the home landing with no report when the consumer removes the item and rejects (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, accepted (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, rejected (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+      1      × should skip the landing with no report when the commit removes the placeholder and the item stays, accepted (#200)
+      1      × should skip the landing with no report when the commit removes the placeholder and the item stays, rejected (#200)
+      1      × should start a named landing when releasing the top layer throws, and let the outcome stand
+      1      × should start each animation where the row stood before the move
+      1      × should start no animation in a drop on its own gap
+      1      × should start no animation in a pointer drag
+      1      × should start the landing before the focus call
+      1      × should start the landing from the axis-locked position, not the pointer
+      1      × should start the landing from the clamped position, not the pointer
+      1      × should start the landing from the moveTo position, not the pointer
+      1      × should start the transition of a custom property that changes during the lift
+      1      × should start, settle and end with a cancel requested in activate
+      1      × should stay above a later positioned panel
+      1      × should stay above relative siblings for the whole flight
+      1      × should stay above static siblings for the whole flight
+      1      × should stay above z-index siblings for the whole flight
+      1      × should stay visible when dragged out of an overflow:hidden list
+      1      × should still cancel on Escape when the home anchor left
+      1      × should still skip the landing for a fault
+      1      × should still swallow a click in the task of that pointer pointerup
+      1      × should survive a commit that removes the placeholder with everything else
+      1      × should swallow a click while nothing has expired it
+      1      × should swallow one click only
+      1      × should swallow the trailing click after destruction with the button held
+      1      × should swallow the trailing click of a cancel with the button held
+      1      × should swallow the trailing click of a rejected drop, which produces one
+      1      × should swallow the trailing click of an accepted reorder, where the engine produces one
+      1      × should tear down totally when requested from activate
+      1      × should tear down totally when requested from dispose
+      1      × should tear down totally when requested from drop
+      1      × should tear down totally when requested from end
+      1      × should tear down totally when requested from listener
+      1      × should tear down totally when requested from move
+      1      × should tear down totally when requested from reaction
+      1      × should tear down totally when requested from settle
+      1      × should tear down totally when requested from start
+      1      × should tear down totally when requested from verdict
+      1      × should treat a throwing then accessor as a fault
+      1      × should treat a throwing then call as a fault
+      1      × should write the visual's four computed margins inline on a factory's placeholder, over its own
+      1  Test Files  33 failed (33)
+      1 AssertionError: expected '' not to be '' // Object.is equality
+      1 AssertionError: expected '' to be 'r0' // Object.is equality
+      1 AssertionError: expected 'card00,card01,card02' to be 'card01,card00,card02' // Object.is equality
+      1 AssertionError: expected 'col0,col1' to be 'col1,col0' // Object.is equality
+      1 AssertionError: expected 'idle' to be 'accepted' // Object.is equality
+      1 AssertionError: expected 'panel' to be 'r0' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2' to be 'r1,r2,r0' // Object.is equality
+      4 AssertionError: expected 'r0,r1,r2,r3' to be 'r0,r2,r3,r1' // Object.is equality
+      6 AssertionError: expected 'r0,r1,r2,r3' to be 'r1,r2,r0,r3' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3' to be 'r1,r2,r3' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3' to be 'r3,r0,r1,r2' // Object.is equality
+      4 AssertionError: expected 'r0,r1,r2,r3,r4' not to be 'r0,r1,r2,r3,r4' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3,r4' to be 'r1,r2,r0,r3,r4' // Object.is equality
+      6 AssertionError: expected +0 to be 1 // Object.is equality
+      1 AssertionError: expected +0 to be 11 // Object.is equality
+      1 AssertionError: expected +0 to be 2 // Object.is equality
+      1 AssertionError: expected +0 to be 5 // Object.is equality
+      1 AssertionError: expected +0 to be 9 // Object.is equality
+      1 AssertionError: expected +0 to be close to 200, received difference is 200, but expected 0.5
+      1 AssertionError: expected +0 to be close to 30, received difference is 30, but expected 0.5
+      1 AssertionError: expected +0 to be close to 60, received difference is 60, but expected 0.5
+      1 AssertionError: expected +0 to be close to 80, received difference is 80, but expected 0.5
+      1 AssertionError: expected -1 to be 3 // Object.is equality
+     11 AssertionError: expected 0 to be greater than 0
+      8 AssertionError: expected 0 to be greater than 10
+      1 AssertionError: expected 0 to be greater than 100
+      1 AssertionError: expected 0 to be greater than 4
+      1 AssertionError: expected 0 to be greater than 80
+      1 AssertionError: expected 0 to be greater than or equal to 4
+      1 AssertionError: expected 1 to be +0 // Object.is equality
+      1 AssertionError: expected 10 to be less than 1
+      1 AssertionError: expected 11.360299999999995 to be less than 1
+      1 AssertionError: expected 140 to be close to 250, received difference is 110, but expected 0.5
+      1 AssertionError: expected 17.99038105676658 to be less than 1
+      1 AssertionError: expected 20 to be close to 110, received difference is 90, but expected 0.5
+      1 AssertionError: expected 20 to be close to 60, received difference is 40, but expected 0.5
+      1 AssertionError: expected 200 to be greater than 250
+      1 AssertionError: expected 30 to be less than 1
+      1 AssertionError: expected 36.05551275463989 to be less than 1
+      1 AssertionError: expected 36.05551275463989 to be less than 1.5
+      1 AssertionError: expected 47.169905660283014 to be less than 1
+      1 AssertionError: expected 6.3470383697657695 to be less than 1
+      1 AssertionError: expected 60 to be less than 1
+      1 AssertionError: expected 63.24555320336759 to be less than 1
+      2 AssertionError: expected 65 to be close to 125, received difference is 60, but expected 0.5
+      1 AssertionError: expected 72.11102550927978 to be less than 1
+      1 AssertionError: expected 72.11102550927978 to be less than 1.5
+      2 AssertionError: expected 90 to be close to 200, received difference is 110, but expected 0.5
+      1 AssertionError: expected 90 to be close to 300, received difference is 210, but expected 0.5
+      1 AssertionError: expected <body style="margin: 0px;">…(2)</body> to be <div id="list" …(1)>…(4)</div> // Object.is equality
+      1 AssertionError: expected [ '1', '2', '3', '4', '5', '6', …(2) ] to deeply equal [ '2', '3', '1', '4', '5', '6', …(2) ]
+      3 AssertionError: expected [ 'BODY' ] to deeply equal []
+      1 AssertionError: expected [ 'BODY', 'BODY' ] to have a length of 1 but got 2
+      1 AssertionError: expected [ 'Inbox', 'Drafts', 'Sent', …(2) ] to deeply equal [ 'Drafts', 'Sent', 'Inbox', …(2) ]
+      1 AssertionError: expected [ 'a', 'b', 'c', 'd' ] to deeply equal [ 'b', 'c', 'a', 'd' ]
+      1 AssertionError: expected [ 'accepted', 'noop' ] to include undefined
+      1 AssertionError: expected [ 'destroyed' ] to deeply equal [ 'start', 'destroyed' ]
+      3 AssertionError: expected [ 'list' ] to deeply equal []
+      1 AssertionError: expected [ 'list', 'out' ] to deeply equal [ 'out' ]
+      1 AssertionError: expected [ 'list', 'r3' ] to deeply equal [ 'r3' ]
+      1 AssertionError: expected [ 'start:command' ] to deeply equal [ 'start:command', 'start:pointer' ]
+      3 AssertionError: expected [ 40, 40 ] to deeply equal [ 100, 80 ]
+      1 AssertionError: expected [ 40, 40 ] to deeply equal [ 1245, 685 ]
+      1 AssertionError: expected [ 40, 40 ] to deeply equal [ 210, 170 ]
+      1 AssertionError: expected [ 90, 90 ] to deeply equal [ 300, 200 ]
+      1 AssertionError: expected [ Animation{} ] to have a length of 2 but got 1
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'accessor' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'call' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'cancel' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'destroy' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'fault' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'from a disposer' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'items' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'lift/visual-no-box-space' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'save failed' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'sortable/anchor-outside-container' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      2 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 AssertionError: expected [ WeakRef{} ] to have a length of 2 but got 1
+      1 AssertionError: expected [ [], 1 ] to deeply equal [ [ 'start', 'end:canceled' ], 1 ]
+      1 AssertionError: expected [ [], …(1) ] to deeply equal [ [ 'canceled' ], [] ]
+      1 AssertionError: expected [ [], …(1) ] to deeply equal [ [ 'rejected' ], [] ]
+      1 AssertionError: expected [ [], …(1) ] to deeply equal [ [ 'start', 'end:canceled' ], [] ]
+      1 AssertionError: expected [ false, false, false, false, false ] to deeply equal [ false, false, true, false, false ]
+      1 AssertionError: expected [ true ] to deeply equal [ false ]
+      1 AssertionError: expected [ undefined ] to deeply equal [ Array(1) ]
+      2 AssertionError: expected [ undefined ] to deeply equal [ undefined, undefined ]
+      1 AssertionError: expected [ {}, <div class="row" …(2)></div> ] to deeply equal [ undefined, undefined ]
+      2 AssertionError: expected [ …(1) ] to deeply equal [ Error: bounds ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: hide ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: placeholder ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: show ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: show, Error: restore ]
+      1 AssertionError: expected [ …(1) ] to deeply equal [ Error: targets ]
+      6 AssertionError: expected [ …(1) ] to deeply equal []
+      1 AssertionError: expected [ …(2) ] to deeply equal [ 'disposer 2', 'disposer 1', …(1) ]
+      1 AssertionError: expected [ …(2) ] to deeply equal [ 'from a step' ]
+      1 AssertionError: expected [] to deeply equal [ 'a', 'settle' ]
+      1 AssertionError: expected [] to deeply equal [ 'a:skipped', 'b:skipped', …(2) ]
+      1 AssertionError: expected [] to deeply equal [ 'accepted' ]
+      1 AssertionError: expected [] to deeply equal [ 'activate', 'start', 'step' ]
+      2 AssertionError: expected [] to deeply equal [ 'activate:before', …(3) ]
+      1 AssertionError: expected [] to deeply equal [ 'activate:before', …(4) ]
+      2 AssertionError: expected [] to deeply equal [ 'canceled' ]
+      3 AssertionError: expected [] to deeply equal [ 'canceled:fault' ]
+      1 AssertionError: expected [] to deeply equal [ 'canceled:fault:thrown:true', …(1) ]
+      1 AssertionError: expected [] to deeply equal [ 'end' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:accepted' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:canceled:escape' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:canceled:fault' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:canceled:interrupted' ]
+      1 AssertionError: expected [] to deeply equal [ 'end:skipped' ]
+      1 AssertionError: expected [] to deeply equal [ 'fault:true' ]
+      1 AssertionError: expected [] to deeply equal [ 'fault:true:true' ]
+      1 AssertionError: expected [] to deeply equal [ 'first', 'second', 'nested' ]
+      1 AssertionError: expected [] to deeply equal [ 'first:pulls=0' ]
+      1 AssertionError: expected [] to deeply equal [ 'interrupted' ]
+      1 AssertionError: expected [] to deeply equal [ 'item', 'originX', 'originY', …(7) ]
+      1 AssertionError: expected [] to deeply equal [ 'last added', 'first added' ]
+      1 AssertionError: expected [] to deeply equal [ 'loop:2', 'loop:1', 'other' ]
+      1 AssertionError: expected [] to deeply equal [ 'move:before', 'move:after', …(2) ]
+      2 AssertionError: expected [] to deeply equal [ 'rejected' ]
+      1 AssertionError: expected [] to deeply equal [ 'save' ]
+      1 AssertionError: expected [] to deeply equal [ 'save:z2' ]
+      1 AssertionError: expected [] to deeply equal [ 'settle', 'settle step:null', 'end' ]
+      1 AssertionError: expected [] to deeply equal [ 'settle:signal=false', …(4) ]
+      2 AssertionError: expected [] to deeply equal [ 'start finished', 'a', 'b' ]
+      6 AssertionError: expected [] to deeply equal [ 'start' ]
+      1 AssertionError: expected [] to deeply equal [ 'start', 'canceled' ]
+      1 AssertionError: expected [] to deeply equal [ 'start', 'canceled:pulls=0' ]
+      1 AssertionError: expected [] to deeply equal [ 'start', 'destroyed' ]
+     11 AssertionError: expected [] to deeply equal [ 'start', 'end:accepted' ]
+      5 AssertionError: expected [] to deeply equal [ 'start', 'end:canceled' ]
+      2 AssertionError: expected [] to deeply equal [ 'start', 'end:noop' ]
+      2 AssertionError: expected [] to deeply equal [ 'start', 'end:rejected' ]
+      1 AssertionError: expected [] to deeply equal [ 'start', 'settle:canceled', …(1) ]
+      1 AssertionError: expected [] to deeply equal [ 'start', …(2) ]
+      2 AssertionError: expected [] to deeply equal [ 'start:pointer', 'reorder', …(1) ]
+      1 AssertionError: expected [] to deeply equal [ 'step' ]
+      1 AssertionError: expected [] to deeply equal [ 'verdict', 'skipped', 'canceled' ]
+      1 AssertionError: expected [] to deeply equal [ +0 ]
+      1 AssertionError: expected [] to deeply equal [ +0, 1 ]
+      2 AssertionError: expected [] to deeply equal [ 1 ]
+      1 AssertionError: expected [] to deeply equal [ 1, 2 ]
+      1 AssertionError: expected [] to deeply equal [ 40 ]
+      1 AssertionError: expected [] to deeply equal [ 80 ]
+      1 AssertionError: expected [] to deeply equal [ Array(1) ]
+      1 AssertionError: expected [] to deeply equal [ Array(4) ]
+      1 AssertionError: expected [] to deeply equal [ Array(9) ]
+      1 AssertionError: expected [] to deeply equal [ [ 'r0', +0, 2, 'r2', 'r3' ] ]
+      1 AssertionError: expected [] to deeply equal [ [ 130, 100 ] ]
+      1 AssertionError: expected [] to deeply equal [ false ]
+      6 AssertionError: expected [] to deeply equal [ null ]
+      2 AssertionError: expected [] to deeply equal [ { type: 'canceled', …(2) } ]
+      4 AssertionError: expected [] to deeply equal [ { type: 'skipped' } ]
+      1 AssertionError: expected [] to deeply equal [ { type: 'verdict', …(1) } ]
+      1 AssertionError: expected [] to deeply equal [ …(1) ]
+     11 AssertionError: expected [] to have a length of 1 but got +0
+      1 AssertionError: expected [] to have a length of 2 but got +0
+      1 AssertionError: expected [] to include 'add'
+      1 AssertionError: expected [] to include 'the placeholder'
+      1 AssertionError: expected [] to match object [ { pointerX: 155, …(3) } ]
+      1 AssertionError: expected [] to not have a length of +0
+     17 AssertionError: expected false to be true // Object.is equality
+      2 AssertionError: expected null not to be null
+      1 AssertionError: expected null to be <section slot="stale"></section> // Object.is equality
+      1 AssertionError: expected null to be Promise{…} // Object.is equality
+      1 AssertionError: expected null to deeply equal [ 33, 21 ]
+      1 AssertionError: expected true to be false // Object.is equality
+      4 AssertionError: expected undefined to be 'accepted' // Object.is equality
+      1 AssertionError: expected undefined to be 'pulled:0' // Object.is equality
+      1 AssertionError: expected undefined to be close to 2, received difference is NaN, but expected 0.000005
+      1 AssertionError: expected { arenaBefore: 200, …(2) } to deeply equal { arenaBefore: 200, …(2) }
+      1 AssertionError: expected { checked: false, mismatches: [] } to deeply equal { checked: true, mismatches: [] }
+      1 AssertionError: expected { dropped: true, …(2) } to deeply equal { dropped: false, …(2) }
+      1 AssertionError: expected { left: -1, targets: [], final: +0 } to deeply equal { Object (left, targets, ...) }
+      1 AssertionError: expected { left: -1, targets: [], final: +0 } to deeply equal { left: 4, targets: [ 80 ], final: 80 }
+      1 AssertionError: expected { outcomes: [], …(2) } to deeply equal { outcomes: [ 'accepted' ], …(2) }
+      1 AssertionError: expected { outcomes: [], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      2 AssertionError: expected { outcomes: [], …(3) } to deeply equal { outcomes: [ 'accepted' ], …(3) }
+      1 AssertionError: expected { outcomes: [], …(3) } to deeply equal { outcomes: [ 'rejected' ], …(3) }
+      2 AssertionError: expected { trusted: +0, untrusted: +0 } to deeply equal { trusted: +0, untrusted: 1 }
+      1 AssertionError: expected { width: 240, height: 140 } to not deeply equal { width: 240, height: 140 }
+      1 Caused by: Error: Matcher did not succeed in time.
+      1 TypeError: Cannot destructure property 'currentRect' of 'moves.at(...)' as it is undefined.
+      1 TypeError: Cannot read properties of null (reading 'aborted')
+      1 TypeError: Cannot read properties of null (reading 'getAnimations')
+      1 TypeError: Cannot read properties of null (reading 'getAttribute')
+     20 TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+      2 TypeError: Cannot read properties of null (reading 'previousElementSibling')
+      1 TypeError: Cannot read properties of null (reading 'requestCancel')
+      1 TypeError: Cannot read properties of null (reading 'requestStep')
+      3 TypeError: Cannot read properties of null (reading 'style')
+      5 TypeError: Cannot read properties of null (reading 'use')
+      1 TypeError: Cannot read properties of undefined (reading 'aborted')
+      2 TypeError: Cannot read properties of undefined (reading 'effect')
+      1 TypeError: Cannot read properties of undefined (reading 'pause')
+      2 TypeError: Cannot read properties of undefined (reading 'reason')
+      2 TypeError: Cannot read properties of undefined (reading 'requestStep')
+      1 TypeError: finish is not a function
+    443 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#phase')]
+      1 [Error: Uncaught DragFault: drag: controller use]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 432 ⎯⎯⎯⎯⎯⎯
+
+## unbound-up (engine chromium)
+ 1 file changed, 2 deletions(-)
+      4        × should be as many in a drop after a resolved move
+      4        × should be drawn where they were after a drop that puts every row back and rejects
+      4        × should be drawn where they were after a drop that puts every row back and throws
+      4        × should be drawn where they were after a drop that puts the item in another place
+      4        × should be drawn where they were after a drop that puts the item in the first place
+      4        × should be drawn where they were after a flick that appends every row
+      4        × should stay where they are after a drop down that appends every row
+      4        × should stay where they are after a drop up that appends every row
+      4        × should stay where they are after a drop whose later verdict appends every row
+      1       Tests  206 failed | 429 passed (635)
+      1      × drag:DRD-47 should drop under the release position after a scroll whose event has not arrived
+      1      × drag:DRD-48 should clamp the drop against the bounds after a scroll whose event has not arrived
+      1      × drag:DRD-48 should name the target under the release position after a scroll whose event has not arrived
+      1      × drag:DRD-49 should hold the gap a measurement of every row gives, across 20 rows of two heights down and back up
+      1      × drag:DRD-50 should settle each row of an xy() rebuild by asking the sink about that row
+      1      × drag:DRD-50 should settle each row y() measures by asking the sink about that row
+      1      × should abort drag.signal at release while the verdict signal stays live
+      1      × should accept a commit that inserts content above the placeholder
+      1      × should accept a commit that mounts a new keyed row into the gap
+      1      × should admit a press inside an open shadow root with no mark
+      1      × should admit a press on a handle that is itself marked data-drag-ignore
+      1      × should admit a primary press while a press whose release was missed is pending
+      1      × should admit the next press
+      1      × should apply an invalidate from inside onStart
+      2      × should be drawn where they were after a drop whose last resolution moves the gap
+      1      × should build the request from the pointerup position
+      1      × should call a duration function with reduced motion, and still land at once
+      1      × should call an axis that is an object literal on itself
+      1      × should call the axis and the sink on themselves
+      1      × should call the layoutAnimation sink with its receiver, with rows in flight
+      1      × should cancel a pending verdict and keep a modal dialog open
+      1      × should carry item, from, to, previous and next, so insertBefore applies
+      2      × should carry the value given to reject as its reason
+      1      × should change nothing with a cancel after the decision
+      1      × should clamp to bounds and place by moveTo
+      1      × should commit the visual where it was dropped through the local delta under an ancestor transform
+      1      × should commit the visual where it was dropped through the local delta under an ancestor zoom
+      1      × should commit where dropped without home in an unscrolled page
+      1      × should complete a touch drag with no platform cancel, and keep the next click
+      1      × should continue the walk past a throwing disposer
+      1      × should decline on altKey
+      1      × should decline quietly when the item left the document during the press
+      1      × should deliver a thrown and a rejected verdict as the reported fault
+      1      × should end a press whose release the window never saw at the next sample with no button
+      1      × should finish the step when a custom element reaction asks to press during activate
+      1      × should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+      1      × should follow the pointer and ask at the drop
+      1      × should give a late disposer the outcome after destruction of a concluded operation
+      1      × should give a step null while a verdict is pending
+      1      × should give each controller its own runtime
+      1      × should hold a verdict through a pending drop, then finish
+      1      × should honor handle: a press elsewhere does not admit
+      1      × should ignore a second pointer during a drag
+      1      × should ignore a second pointer moving during a drag
+      1      × should keep a TransformedStage box where it was dropped
+      1      × should keep a bounded Interactive box where it was dropped
+      1      × should keep a late reject after a cancel from reaching the next drag
+      1      × should keep a late resolve after a cancel from reaching the next drag
+      1      × should keep a translate committed in onEnd
+      1      × should keep an active drag following the pointer when the page stops pointermove
+      1      × should keep focus through a pointer reorder
+      1      × should keep left and top committed in onEnd
+      1      × should keep the free-drag example where it was dropped, across two drags
+      1      × should keep the landing through a press that never activates, and cancel at the next activation
+      1      × should keep the outcome when a later fault is reported
+      1      × should keep the placeholder in place until the commit lands
+      1      × should keep the scrolling-container example where it was dropped, and land it home
+      1      × should keep the visual under the pointer during a accepted landing
+      1      × should keep the visual under the pointer during a rejected landing
+      1      × should land additively from where it was dropped
+      1      × should land an accepted drop at its new slot
+      1      × should land an async verdict of false where it says
+      1      × should land an async verdict of true where it says
+      1      × should land at a custom home
+      1      × should land home from the drop position after a drag into another slot and back, with xy()
+      1      × should land home from the drop position after a drag into another slot and back, with y()
+      1      × should land home from the drop position after a drag into another slot and back, with y() with a displacement
+      1      × should land home from the drop position after a drag sideways, with xy()
+      1      × should land home from the drop position after a drag sideways, with y()
+      1      × should land home from the drop position after a drag sideways, with y() with a displacement
+      1      × should land home from the drop position after a drag within its slot, with xy()
+      1      × should land home from the drop position after a drag within its slot, with y()
+      1      × should land home from the drop position after a drag within its slot, with y() with a displacement
+      1      × should land home on a rejection, only with a landing
+      1      × should land on the final rect when a morphdom-style patch strands the placeholder at the tail
+      1      × should land on the final rect when an append loop leaves the placeholder at the head
+      1      × should leave no style attribute when there was none
+      1      × should let a late reject after destruction reach nothing
+      1      × should let a late resolve after destruction reach nothing
+      1      × should let a sortable placeholder reaction cancel during activation
+      1      × should let the next drag reorder
+      1      × should mark the target under the pointer, name it at the drop and clear the mark at release
+      1      × should move a column from its header
+      1      × should move a factory result that is already in the document
+      1      × should move in canvas units under scale, and save
+      1      × should move nothing with a collection change after the drop
+      1      × should name no target without the capability
+      1      × should not abort the signal on acceptance
+      1      × should not activate on a hover after a pointerup stopped on a child, and reorder at the next press
+      1      × should not activate on a hover after a pointerup stopped on an ancestor of the root, and reorder at the next press
+      1      × should not apply an Escape dispatched by the verdict abort during destruction
+      1      × should not let a retained drag cancel a later operation
+      1      × should not pull when a release queues collection work and then cancels
+      1      × should not report a thenable rejected by the verdict abort during destruction
+      1      × should pass each outcome to a disposer
+      1      × should pass the AsyncDropConfirmation status through saving to accepted
+      1      × should pull again at activation, so a change during the press is seen
+      1      × should pull at admission, so a row added with no invalidate can be dragged
+      1      × should re-measure on scroll during a drag, nested scrollers included
+      1      × should reach the end gap with a null next
+      1      × should reach the first gap, moving a row to the start
+      1      × should read then once, and take the first completion
+      1      × should rebase a surviving gap on invalidate during a drag
+      1      × should refuse a command while a drag is active
+      1      × should refuse a nested press, and take the next real one
+      1      × should release in the fixed order
+      1      × should release the operation and keep the controller when targets() throws
+      1      × should remove the sortable placeholder before the lift is released
+      1      × should render the visual at the pointerup position while the drop is decided
+      1      × should reorder CustomPlaceholder twice in a row
+      1      × should reorder Grid twice in a row
+      1      × should reorder List twice in a row
+      1      × should reorder ZoomedContext twice in a row
+      1      × should reorder a list in a same-origin iframe the parent controls
+      1      × should reorder a list in a shadow root
+      1      × should reorder links marked draggable="false"
+      1      × should reorder the inner list only, with no attribute
+      1      × should reorder with the quick start
+      1      × should report 'pointer' once for a mouse drag
+      1      × should report 'pointer' once for a touch drag
+      1      × should report a fault raised after queued collection work once
+      1      × should report a landing that cannot run, and let the outcome stand
+      1      × should report a throw from a late use
+      1      × should report a verdict's fault raised while idle as a DragFault of the error thrown
+      1      × should resize with ResizeHandle and restore the size on Escape
+      1      × should resolve a grid with xy()
+      1      × should resolve the release from the final sample, with no frame after it
+      1      × should resolve the target at the release, with no frame before it
+      1      × should resolve the verdict from a real layout effect
+      1      × should restore focus to a descendant of the item
+      1      × should retain no drag view or state after a custom behavior is destroyed
+      1      × should retain no freeDrag behavior instance after destruction
+      1      × should retain no item, callback or behavior instance after 3 operations and destruction
+      1      × should roll back and report a failed save
+      1      × should run a late disposer at once, inside the walk that adds it
+      1      × should run a late use at once with the outcome
+      1      × should run disposers last in first out, past a throw
+      1      × should run end for a release that lands the item on its own gap
+      1      × should run end once for a drop with no verdict
+      1      × should run operation cleanup last in first out, once per call
+      1      × should run the terminal in the task of the decision, before the landing ends
+      1      × should see a list the framework rerendered during a press
+      1      × should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+      1      × should skip the home landing with no report when the consumer removes the item and rejects (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, accepted (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, rejected (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+      1      × should skip the landing with no report when the commit removes the placeholder and the item stays, accepted (#200)
+      1      × should skip the landing with no report when the commit removes the placeholder and the item stays, rejected (#200)
+      1      × should start a named landing when releasing the top layer throws, and let the outcome stand
+      1      × should start no animation in a drop on its own gap
+      1      × should start no animation in a pointer drag
+      1      × should start the landing before the focus call
+      1      × should start the landing from the axis-locked position, not the pointer
+      1      × should start the landing from the clamped position, not the pointer
+      1      × should start the landing from the moveTo position, not the pointer
+      1      × should stay above relative siblings for the whole flight
+      1      × should stay above static siblings for the whole flight
+      1      × should stay above z-index siblings for the whole flight
+      1      × should survive a commit that removes the placeholder with everything else
+      1      × should swallow the trailing click of a rejected drop, which produces one
+      1      × should tear down totally when requested from dispose
+      1      × should tear down totally when requested from drop
+      1      × should tear down totally when requested from end
+      1      × should tear down totally when requested from settle
+      1      × should tear down totally when requested from verdict
+      1      × should treat a throwing then accessor as a fault
+      1      × should treat a throwing then call as a fault
+      1  Test Files  27 failed | 6 passed (33)
+      5 AssertionError: expected 'canceled' to be 'accepted' // Object.is equality
+      1 AssertionError: expected 'card00,card01,card02' to be 'card01,card00,card02' // Object.is equality
+      1 AssertionError: expected 'col0,col1' to be 'col1,col0' // Object.is equality
+      1 AssertionError: expected 'end:canceled' to be 'end:accepted' // Object.is equality
+      1 AssertionError: expected 'end:canceled' to be 'end:skipped' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2' to be 'r1,r2,r0' // Object.is equality
+      4 AssertionError: expected 'r0,r1,r2,r3' to be 'r0,r2,r3,r1' // Object.is equality
+      7 AssertionError: expected 'r0,r1,r2,r3' to be 'r1,r2,r0,r3' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3' to be 'r3,r0,r1,r2' // Object.is equality
+      3 AssertionError: expected 'r0,r1,r2,r3,r4' not to be 'r0,r1,r2,r3,r4' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3,r4' to be 'r1,r0,r2,r3,r4' // Object.is equality
+      1 AssertionError: expected 'r0,r1,r2,r3,r4' to be 'r1,r2,r0,r3,r4' // Object.is equality
+      2 AssertionError: expected +0 to be 1 // Object.is equality
+      1 AssertionError: expected +0 to be 2 // Object.is equality
+      1 AssertionError: expected +0 to be 4 // Object.is equality
+      8 AssertionError: expected 0 to be greater than 0
+      1 AssertionError: expected 0 to be greater than 4
+      1 AssertionError: expected 1 to be +0 // Object.is equality
+      1 AssertionError: expected 100.00188064575195 to be less than or equal to 1
+      1 AssertionError: expected 120 to be less than or equal to 1
+      2 AssertionError: expected 126.49110640673518 to be less than 1
+      1 AssertionError: expected 305 to be close to 365, received difference is 60, but expected 0.5
+      1 AssertionError: expected 4 to be 2 // Object.is equality
+      2 AssertionError: expected 40 to be less than 1
+      1 AssertionError: expected 620 to be close to 680, received difference is 60, but expected 0.5
+      1 AssertionError: expected 8 to be 2 // Object.is equality
+      1 AssertionError: expected 90 to be less than 1
+      1 AssertionError: expected [ '1', '2', '3', '4', '5', '6', …(2) ] to deeply equal [ '2', '3', '1', '4', '5', '6', …(2) ]
+      1 AssertionError: expected [ 'Inbox', 'Drafts', 'Sent', …(2) ] to deeply equal [ 'Drafts', 'Sent', 'Inbox', …(2) ]
+      1 AssertionError: expected [ 'a', 'b', 'c', 'd' ] to deeply equal [ 'b', 'c', 'a', 'd' ]
+      1 AssertionError: expected [ 'a:canceled', 'b:canceled', …(2) ] to deeply equal [ 'a:skipped', 'b:skipped', …(2) ]
+      1 AssertionError: expected [ 'accepted', 'noop' ] to include 'canceled'
+      1 AssertionError: expected [ 'adder before', …(3) ] to deeply equal [ Array(4) ]
+      2 AssertionError: expected [ 'canceled' ] to deeply equal [ 'accepted' ]
+      2 AssertionError: expected [ 'canceled' ] to deeply equal [ 'rejected' ]
+      1 AssertionError: expected [ 'canceled' ] to deeply equal [ 'skipped' ]
+      1 AssertionError: expected [ 'canceled', 'canceled', 'canceled' ] to deeply equal [ 'verdict', 'skipped', 'canceled' ]
+      1 AssertionError: expected [ 'end:canceled' ] to deeply equal [ 'end:accepted' ]
+      1 AssertionError: expected [ 'end:canceled' ] to deeply equal [ 'end:rejected' ]
+      2 AssertionError: expected [ 'end:canceled:fault' ] to deeply equal [ 'end:skipped' ]
+      1 AssertionError: expected [ 'end:canceled:fault', …(1) ] to deeply equal [ 'end:skipped', 'end:skipped' ]
+      1 AssertionError: expected [ 'settle:signal=false', …(4) ] to deeply equal [ 'settle:signal=false', …(4) ]
+      1 AssertionError: expected [ 'start', 'canceled:pulls=2' ] to deeply equal [ 'start', 'canceled:pulls=0' ]
+      1 AssertionError: expected [ 'start', 'end:canceled' ] to deeply equal [ 'start' ]
+     13 AssertionError: expected [ 'start', 'end:canceled' ] to deeply equal [ 'start', 'end:accepted' ]
+      6 AssertionError: expected [ 'start', 'end:canceled' ] to deeply equal [ 'start', 'end:noop' ]
+      3 AssertionError: expected [ 'start', 'end:canceled' ] to deeply equal [ 'start', 'end:rejected' ]
+      1 AssertionError: expected [ 'start', 'end:canceled', …(2) ] to deeply equal [ 'start', 'end:canceled', …(2) ]
+      1 AssertionError: expected [ 'start', …(2) ] to deeply equal [ 'start', …(2) ]
+      2 AssertionError: expected [ 'start:pointer', 'end:canceled' ] to deeply equal [ 'start:pointer', 'reorder', …(1) ]
+      3 AssertionError: expected [ 40, 40 ] to deeply equal [ 100, 80 ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'accessor' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'after the work' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'call' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'no' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'save failed' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+      2 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 AssertionError: expected [ [ 'canceled' ], …(1) ] to deeply equal [ [ 'rejected' ], [] ]
+      1 AssertionError: expected [ false ] to deeply equal [ …(1) ]
+      1 AssertionError: expected [ { lift: { …(9) } }, …(1) ] to deeply equal [ undefined, undefined ]
+      4 AssertionError: expected [ { type: 'canceled', …(2) } ] to deeply equal [ { type: 'skipped' } ]
+      1 AssertionError: expected [ { type: 'canceled', …(2) } ] to deeply equal [ { type: 'verdict', …(1) } ]
+      1 AssertionError: expected [ {}, <div class="row" …(2)></div> ] to deeply equal [ undefined, undefined ]
+      4 AssertionError: expected [ …(1) ] to deeply equal []
+      1 AssertionError: expected [ …(2) ] to deeply equal [ 'canceled:fault:thrown:true', …(1) ]
+      1 AssertionError: expected [ …(2) ] to deeply equal [ 'from a disposer' ]
+      1 AssertionError: expected [ …(2) ] to deeply equal [ 'late' ]
+      1 AssertionError: expected [ …(2) ] to deeply equal [ 'middle' ]
+      1 AssertionError: expected [ …(2) ] to deeply equal [ Error: hide ]
+      1 AssertionError: expected [] to deeply equal [ 'save' ]
+      1 AssertionError: expected [] to deeply equal [ 'save:z2' ]
+      1 AssertionError: expected [] to deeply equal [ 80 ]
+      1 AssertionError: expected [] to deeply equal [ [ 'r0', +0, 2, 'r2', 'r3' ] ]
+      1 AssertionError: expected [] to deeply equal [ [ 130, 100 ] ]
+      1 AssertionError: expected [] to deeply equal [ false ]
+      2 AssertionError: expected [] to deeply equal [ null ]
+      2 AssertionError: expected [] to deeply equal [ …(1) ]
+      1 AssertionError: expected [] to have a length of 1 but got +0
+      1 AssertionError: expected [] to include 'add'
+      1 AssertionError: expected [] to match object [ { pointerX: 155, …(3) } ]
+      1 AssertionError: expected [] to not have a length of +0
+      2 AssertionError: expected false to be true // Object.is equality
+      2 AssertionError: expected null not to be null
+      1 AssertionError: expected null to be Promise{…} // Object.is equality
+      1 AssertionError: expected null to deeply equal [ 33, 21 ]
+      3 AssertionError: expected { dropped: false, …(2) } to deeply equal { dropped: false, …(2) }
+      1 AssertionError: expected { left: -1, targets: [], final: +0 } to deeply equal { Object (left, targets, ...) }
+      1 AssertionError: expected { left: -1, targets: [], final: +0 } to deeply equal { left: 4, targets: [ 80 ], final: 80 }
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'accepted' ], …(2) }
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      2 AssertionError: expected { outcomes: [ 'canceled' ], …(3) } to deeply equal { outcomes: [ 'accepted' ], …(3) }
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(3) } to deeply equal { outcomes: [ 'rejected' ], …(3) }
+      1 AssertionError: expected { width: 240, height: 140 } to not deeply equal { width: 240, height: 140 }
+      1 Caused by: Error: Matcher did not succeed in time.
+      1 TypeError: Cannot read properties of null (reading 'aborted')
+      2 TypeError: Cannot read properties of undefined (reading 'aborted')
+      1 TypeError: Cannot read properties of undefined (reading 'localDeltaY')
+      1 TypeError: Cannot read properties of undefined (reading 'viewportDeltaX')
+      1 TypeError: finish is not a function
+    215 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#operation')]
+      1 [Error: Uncaught DragFault: drag: Failed to execute 'animate' on 'Element': duration must be non-negative or auto]
+      1 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: hide]
+      1 [Error: Uncaught DragFault: drag: late]
+      1 [Error: Uncaught DragFault: drag: middle]
+      1 [Error: Uncaught DragFault: drag: placeholder]
+      1 [Error: Uncaught DragFault: drag: settle]
+      1 [Error: Uncaught DragFault: drag: targets]
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 206 ⎯⎯⎯⎯⎯⎯
+
+## unbound-endPending (engine chromium)
+ 1 file changed, 2 deletions(-)
+      1       Tests  635 passed (635)
+      1  Test Files  33 passed (33)
+
+## unbound-sortable-invalidate (engine chromium)
+ 1 file changed, 2 deletions(-)
+      1       Tests  19 failed | 616 passed (635)
+      1      × drag:DRD-50 should settle a row in flight when the window grows over it, and hold the gap its flow position gives
+      1      × should agree on sub-pixel geometry with a displacement running
+      1      × should apply an invalidate from inside onStart
+      1      × should cancel when the dragged item was removed
+      1      × should cancel when the gap loses its adjacency
+      1      × should cancel with a fault when a pull during a drag throws
+      1      × should land a command on its own gap at the rebased home
+      1      × should land at the rebased home when a drag is canceled after a rebase
+      1      × should land r1 at its own place from where it was drawn, with xy()
+      1      × should land r1 at its own place from where it was drawn, with xy() and a displacement
+      1      × should land r1 at its own place from where it was drawn, with y()
+      1      × should land r1 at its own place from where it was drawn, with y() and a displacement
+      1      × should land r3 at its own place from where it was drawn, with xy()
+      1      × should land r3 at its own place from where it was drawn, with xy() and a displacement
+      1      × should land r3 at its own place from where it was drawn, with y()
+      1      × should land r3 at its own place from where it was drawn, with y() and a displacement
+      1      × should propose a command's reorder in the collection that onStart completed
+      1      × should pull once for two invalidate calls in one callback
+      1      × should rebase a surviving gap on invalidate during a drag
+      1  Test Files  5 failed | 28 passed (33)
+      1 AssertionError: expected 'end:canceled' to be 'end:accepted' // Object.is equality
+      1 AssertionError: expected +0 to be 1 // Object.is equality
+      1 AssertionError: expected 120 to be close to 50, received difference is 70, but expected 0.5
+      1 AssertionError: expected 40 to be close to 130, received difference is 90, but expected 0.5
+      1 AssertionError: expected DragFault: drag: Cannot read properties o… to be 'sortable:collection-invalidated' // Object.is equality
+      1 AssertionError: expected DragFault: drag: Cannot read properties o… to be 'sortable:item-removed' // Object.is equality
+      2 AssertionError: expected [ 'start', 'end:canceled' ] to deeply equal [ 'start' ]
+      1 AssertionError: expected [ +0, [ 'start:command', …(1) ] ] to deeply equal [ +0, [ 'start:command', 'end:noop' ] ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'items' ]
+      1 AssertionError: expected [] to deeply equal [ { item: <div …(4)></div>, …(4) } ]
+      1 TypeError: Cannot read properties of null (reading 'getBoundingClientRect')
+      1 TypeError: Cannot read properties of null (reading 'offsetTop')
+     19 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading 'SortableBehavior')]
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-resolve (engine chromium)
+ 1 file changed, 2 deletions(-)
+      1       Tests  8 failed | 627 passed (635)
+      1      × drag:DRD-48 should name the target under the release position after a scroll whose event has not arrived
+      1      × should clear the mark when the controller is destroyed mid-drag
+      1      × should give each controller its own runtime
+      1      × should mark the target under the pointer, name it at the drop and clear the mark at release
+      1      × should re-read the targets after a scroll
+      1      × should re-read the targets on invalidate
+      1      × should release the operation and keep the controller when targets() throws
+      1      × should resolve the target at the release, with no frame before it
+      1  Test Files  1 failed | 32 passed (33)
+      1 AssertionError: expected [] to deeply equal [ …(1) ]
+      7 AssertionError: expected false to be true // Object.is equality
+      8 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#stale')]
+      1 [Error: Uncaught DragFault: drag: targets]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-release (engine chromium)
+ 1 file changed, 2 deletions(-)
+      1       Tests  5 failed | 630 passed (635)
+      1      × should clear the mark when the controller is destroyed mid-drag
+      1      × should give each controller its own runtime
+      1      × should mark the target under the pointer, name it at the drop and clear the mark at release
+      1      × should re-read the targets on invalidate
+      1      × should release the operation and keep the controller when targets() throws
+      1  Test Files  1 failed | 32 passed (33)
+      1 AssertionError: expected [ Error: targets, …(1) ] to deeply equal [ Error: targets ]
+      4 AssertionError: expected true to be false // Object.is equality
+      5 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#frame')]
+      1 [Error: Uncaught DragFault: drag: targets]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+## axis-wrapper-per-event (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  635 passed (635)
+      1  Test Files  33 passed (33)
+
+## axis-retire-detached (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      4        × should be drawn where they were after a drop that puts every row back and throws
+      4        × should stay where they are after an onReorder that throws
+      1       Tests  58 failed | 577 passed (635)
+      1      × drag:DRD-50 should settle a row in flight when the window grows over it, and hold the gap its flow position gives
+      1      × drag:DRD-50 should settle each row of an xy() rebuild by asking the sink about that row
+      1      × drag:DRD-50 should settle each row y() measures by asking the sink about that row
+      1      × should admit a press inside an open shadow root with no mark
+      1      × should apply an invalidate from inside onStart
+      1      × should call an axis that is an object literal on itself
+      1      × should call the axis and the sink on themselves
+      1      × should call the layoutAnimation sink with its receiver, with rows in flight
+      1      × should cancel and report when an anchor leaves before the release
+      1      × should cancel and report when an anchor leaves the container
+      1      × should cancel with a fault when a pull during a drag throws
+      1      × should deliver a thrown and a rejected verdict as the reported fault
+      1      × should finish with no report and stay usable when the commit unmounts the dragged item (#200)
+      1      × should keep a late reject after a cancel from reaching the next drag
+      1      × should keep a late resolve after a cancel from reaching the next drag
+      1      × should land at home when a cancel comes between an in-place change and invalidate
+      1      × should land at the rebased home when a drag is canceled after a rebase
+      1      × should land r1 at its own place from where it was drawn, with xy()
+      1      × should land r1 at its own place from where it was drawn, with xy() and a displacement
+      1      × should land r1 at its own place from where it was drawn, with y()
+      1      × should land r1 at its own place from where it was drawn, with y() and a displacement
+      1      × should land r3 at its own place from where it was drawn, with xy()
+      1      × should land r3 at its own place from where it was drawn, with xy() and a displacement
+      1      × should land r3 at its own place from where it was drawn, with y()
+      1      × should land r3 at its own place from where it was drawn, with y() and a displacement
+      1      × should let a late reject after destruction reach nothing
+      1      × should let a late resolve after destruction reach nothing
+      1      × should propose a command's reorder from the retained array when onStart replaces it and defers
+      1      × should propose a command's reorder in the collection that onStart completed
+      1      × should report a fault raised after queued collection work once
+      1      × should report a verdict's fault raised while idle as a DragFault of the error thrown
+      1      × should report sortable/anchor-outside-container when a gap neighbor leaves without invalidate
+      1      × should report what a landing reports without displacement
+      1      × should retain no item, callback or behavior instance after 3 operations and destruction
+      1      × should see a list the framework rerendered during a press
+      1      × should skip a landing with no report when the consumer unmounted the item, and stay usable (#200)
+      1      × should skip the home landing with no report when a cancel is requested after the root left the document (#200)
+      1      × should skip the home landing with no report when the consumer removes the item and rejects (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, accepted (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container and removes the placeholder, rejected (#200)
+      1      × should skip the landing with no report when the commit moves the item to another container, and let the outcome stand (#200)
+      1      × should skip the landing with no report when the commit removes the placeholder and the item stays, accepted (#200)
+      1      × should skip the landing with no report when the commit removes the placeholder and the item stays, rejected (#200)
+      1      × should start no animation and add no fault when the anchor left the container
+      1      × should start no animation and add no fault when the anchor of the drop left the container
+      1      × should start no animation and add no fault when the item was moved to another container
+      1      × should start no animation and add no fault when the item was removed
+      1      × should start no animation and add no fault when the placeholder was removed
+      1      × should still skip the landing for a fault
+      1      × should survive a commit that removes the placeholder with everything else
+      1  Test Files  11 failed | 22 passed (33)
+      1 AssertionError: expected [ 'after the work', …(1) ] to deeply equal [ 'after the work' ]
+      1 AssertionError: expected [ 'canceled:fault:thrown:false', …(1) ] to deeply equal [ 'canceled:fault:thrown:true', …(1) ]
+      1 AssertionError: expected [ 'items', …(1) ] to deeply equal [ 'items' ]
+      4 AssertionError: expected [ 'no', …(1) ] to deeply equal [ 'no' ]
+     10 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 AssertionError: expected [ [ 'canceled' ], …(1) ] to deeply equal [ [ 'canceled' ], [] ]
+      1 AssertionError: expected [ [ 'rejected' ], …(1) ] to deeply equal [ [ 'rejected' ], [] ]
+      1 AssertionError: expected [ [ 'start', 'end:canceled' ], 2 ] to deeply equal [ [ 'start', 'end:canceled' ], 1 ]
+      2 AssertionError: expected [ [ 'start', 'end:canceled' ], …(1) ] to deeply equal [ [ 'start', 'end:canceled' ], [] ]
+      1 AssertionError: expected [ {}, <div class="row" …(2)></div> ] to deeply equal [ undefined, undefined ]
+     12 AssertionError: expected [ …(1) ] to deeply equal []
+      2 AssertionError: expected [ …(2) ] to deeply equal [ 'sortable/anchor-outside-container' ]
+      1 AssertionError: expected [ …(2) ] to deeply equal []
+      3 AssertionError: expected [ …(2) ] to have a length of 1 but got 2
+      1 AssertionError: expected { outcomes: [ 'accepted' ], …(2) } to deeply equal { outcomes: [ 'accepted' ], …(2) }
+      2 AssertionError: expected { outcomes: [ 'accepted' ], …(3) } to deeply equal { outcomes: [ 'accepted' ], …(3) }
+      1 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      1 AssertionError: expected { outcomes: [ 'rejected' ], …(3) } to deeply equal { outcomes: [ 'rejected' ], …(3) }
+     54 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#shift')]
+      1 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading 'inner')]
+      9 [Error: Uncaught DragFault: drag: Cannot set properties of undefined (setting '#last')]
+      1 [Error: Uncaught DragFault: drag: after the work]
+      1 [Error: Uncaught DragFault: drag: items]
+      8 [Error: Uncaught DragFault: drag: no]
+      1 [Error: Uncaught DragFault: drag: rejected while idle]
+      1 [Error: Uncaught DragFault: drag: rejected]
+      4 [Error: Uncaught DragFault: drag: sortable/anchor-outside-container]
+      2 [Error: Uncaught DragFault: drag: thrown]
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 58 ⎯⎯⎯⎯⎯⎯⎯
+
+## axis-invalidate-detached (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  3 failed | 632 passed (635)
+      1      × should call an axis that is an object literal on itself
+      1      × should call the axis and the sink on themselves
+      1      × should re-measure on scroll during a drag, nested scrollers included
+      1  Test Files  2 failed | 31 passed (33)
+      1 AssertionError: expected 0 to be greater than 4
+      2 AssertionError: expected [ Array(1) ] to deeply equal []
+      2 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#shift')]
+      1 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading 'inner')]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+## sink-retire-detached (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  4 failed | 631 passed (635)
+      1      × should call the axis and the sink on themselves
+      1      × should cancel a running landing and the row animations
+      1      × should keep a row animation past the terminal, until destruction
+      1      × should retain no item, callback or behavior instance after 3 operations and destruction
+      1  Test Files  3 failed | 30 passed (33)
+      2 AssertionError: expected 2 to be +0 // Object.is equality
+      1 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 AssertionError: expected [ {}, undefined ] to deeply equal [ undefined, undefined ]
+      4 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#running')]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+## controller-invalidate-per-call (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 634 passed (635)
+      1      × should pull once for two invalidate calls in one callback
+      1  Test Files  1 failed | 32 passed (33)
+      1 AssertionError: expected 2 to be 1 // Object.is equality
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## cancelLanding-first (engine chromium)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+      1       Tests  635 passed (635)
+      1  Test Files  33 passed (33)
+
+## done

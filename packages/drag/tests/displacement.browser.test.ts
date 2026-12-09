@@ -976,6 +976,7 @@ describe.runIf(canEmulateReducedMotion)('#265 prefers-reduced-motion', () => {
 describe('#265 the rects that an operation reads', () => {
   /** The rects that the library reads while `action` runs, with a landing. */
   async function reads(action: () => Promise<unknown>): Promise<number> {
+    // oxlint-disable-next-line typescript/unbound-method -- the native method, restored afterwards and called with `.call`
     const native = Element.prototype.getBoundingClientRect;
     let count = 0;
 

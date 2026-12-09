@@ -152,7 +152,7 @@ describe('drag:DRI-12 focus', () => {
         lifter.acquire(drag);
         return {};
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0', 0, 20);
     expect(document.activeElement).toBe(document.body);
     await commands.keyPress('Escape');
