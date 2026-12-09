@@ -1,0 +1,4 @@
+# bash probes/failed-projects-step.sh, 2026-12-09
+passed-then-cancelled: projects=none named: the job failed before a project reported its status
+failed-then-cancelled: projects=browser/material-x/safari
+cancelled-before-any-status: projects=none named: the job failed before a project reported its status

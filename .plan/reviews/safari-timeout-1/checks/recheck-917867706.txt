@@ -1,0 +1,218 @@
+# #663's recheck of reviewer-1 at 917867706, slot b, 2026-12-09.
+
+## The implementer's probe on the head's workflow: node .plan/safari-timeout-1/probes/report-shell.ts
+## Its output is identical to .plan/safari-timeout-1/checks/report-shell.txt from its first '==' line.
+== three projects exited 0, then cancelled, result cancelled
+step: projects="" ended="browser/core/safari (safari), browser/drag/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run was cancelled
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Ended projects:** browser/core/safari (safari), browser/drag/safari (safari), browser/material-x/safari (safari)
+- **Failed projects:** none
+- **Cancelled:** the job was cancelled before the other projects ended.
+
+== three projects exited 0, then cancelled, result failure
+step: projects="" ended="browser/core/safari (safari), browser/drag/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** none named: the job failed before a project reported its status
+
+== one exited 0, one exited 1, then cancelled, result cancelled
+step: projects="browser/material-x/safari (safari)" ended="browser/core/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run was cancelled
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Ended projects:** browser/core/safari (safari), browser/material-x/safari (safari)
+- **Failed projects:** browser/material-x/safari (safari)
+- **Cancelled:** the job was cancelled before the other projects ended.
+
+== one exited 0, one exited 1, then cancelled, result failure
+step: projects="browser/material-x/safari (safari)" ended="browser/core/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** browser/material-x/safari (safari)
+
+== no project reported a status, result cancelled
+step: projects="" ended=""
+--label
+safari
+--title
+The scheduled Safari run was cancelled
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Ended projects:** none
+- **Failed projects:** none
+- **Cancelled:** the job was cancelled before the other projects ended.
+
+== no project reported a status, result failure
+step: projects="" ended=""
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** none named: the job failed before a project reported its status
+
+== one project exited 1, then the job failed, result failure
+step: projects="browser/material-x/safari (safari)" ended="browser/core/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** browser/material-x/safari (safari)
+
+
+## The same probe on fdb271b1d's safari.yml (git show fdb271b1d:.github/workflows/safari.yml, in a scratch directory)
+== three projects exited 0, then cancelled, result cancelled
+step: projects="none named: the job failed before a project reported its status" ended=undefined
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** none named: the job failed before a project reported its status
+- **Cancelled:** the job was cancelled before the other projects ended.
+
+== three projects exited 0, then cancelled, result failure
+step: projects="none named: the job failed before a project reported its status" ended=undefined
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** none named: the job failed before a project reported its status
+
+== one exited 0, one exited 1, then cancelled, result cancelled
+step: projects="browser/material-x/safari (safari)" ended=undefined
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** browser/material-x/safari (safari)
+- **Cancelled:** the job was cancelled before the other projects ended.
+
+== one exited 0, one exited 1, then cancelled, result failure
+step: projects="browser/material-x/safari (safari)" ended=undefined
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** browser/material-x/safari (safari)
+
+== no project reported a status, result cancelled
+step: projects="none named: the job failed before a project reported its status" ended=undefined
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** none named: the job failed before a project reported its status
+- **Cancelled:** the job was cancelled before the other projects ended.
+
+== no project reported a status, result failure
+step: projects="none named: the job failed before a project reported its status" ended=undefined
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** none named: the job failed before a project reported its status
+
+== one project exited 1, then the job failed, result failure
+step: projects="browser/material-x/safari (safari)" ended=undefined
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** browser/material-x/safari (safari)
+
+
+## The recipe at 917867706: Justfile test-safari, lines 75-92
+75: test-safari *ARGS: _test-builds
+76:     #!/usr/bin/env bash
+77:     set -uo pipefail
+78:     export MX_TEST_ENGINES=safari
+79:     listing="$(vitest list --filesOnly --json --project '*/safari')" || { echo "The Safari project listing failed"; exit 1; }
+80:     # One name per line. macOS's bash is 3.2, which has no `mapfile`.
+81:     projects="$(node -e 'const s = require("fs").readFileSync(0, "utf8"); for (const name of new Set(JSON.parse(s).map((e) => e.projectName))) console.log(name);' <<< "$listing")" || { echo "The Safari project listing isn't readable"; exit 1; }
+82:     if [ -z "$projects" ]; then echo "The listing found no Safari project"; exit 1; fi
+83:     failed=0
+84:     while IFS= read -r project; do
+85:         echo "::group::$project"
+86:         vitest run --project "$project" {{ ARGS }} < /dev/null
+87:         status=$?
+88:         echo "::endgroup::"
+89:         echo "$project exited with $status"
+90:         [ "$status" -eq 0 ] || failed=1
+91:     done <<< "$projects"
+92:     exit "$failed"
+93: 

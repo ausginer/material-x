@@ -1,0 +1,97 @@
+== three projects exited 0, then cancelled, result cancelled
+step: projects="" ended="browser/core/safari (safari), browser/drag/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run was cancelled
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Ended projects:** browser/core/safari (safari), browser/drag/safari (safari), browser/material-x/safari (safari)
+- **Failed projects:** none
+- **Cancelled:** the job was cancelled before the other projects ended.
+
+== three projects exited 0, then cancelled, result failure
+step: projects="" ended="browser/core/safari (safari), browser/drag/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** none named: the job failed before a project reported its status
+
+== one exited 0, one exited 1, then cancelled, result cancelled
+step: projects="browser/material-x/safari (safari)" ended="browser/core/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run was cancelled
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Ended projects:** browser/core/safari (safari), browser/material-x/safari (safari)
+- **Failed projects:** browser/material-x/safari (safari)
+- **Cancelled:** the job was cancelled before the other projects ended.
+
+== one exited 0, one exited 1, then cancelled, result failure
+step: projects="browser/material-x/safari (safari)" ended="browser/core/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** browser/material-x/safari (safari)
+
+== no project reported a status, result cancelled
+step: projects="" ended=""
+--label
+safari
+--title
+The scheduled Safari run was cancelled
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Ended projects:** none
+- **Failed projects:** none
+- **Cancelled:** the job was cancelled before the other projects ended.
+
+== no project reported a status, result failure
+step: projects="" ended=""
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** none named: the job failed before a project reported its status
+
+== one project exited 1, then the job failed, result failure
+step: projects="browser/material-x/safari (safari)" ended="browser/core/safari (safari), browser/material-x/safari (safari)"
+--label
+safari
+--title
+The scheduled Safari run failed
+--body
+- **Run:** run
+- **Commit:** sha
+- **macOS:** m
+- **Safari:** s
+- **Failed projects:** browser/material-x/safari (safari)
+
