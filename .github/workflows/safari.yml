@@ -1,8 +1,8 @@
 # Real Safari, outside the gate: weekly, and by hand on any branch, tag or
 # commit (`repo:RD-12` property 12). No rule requires it, so it never blocks a
-# merge. A failing scheduled run opens an issue labelled `safari`, or comments
-# on the open one. A failing manual run is only its red run, which whoever
-# started it reads.
+# merge. A scheduled run that fails, or that is cancelled such as by its time
+# limit, opens an issue labelled `safari`, or comments on the open one. A
+# failing manual run is only its red run, which whoever started it reads.
 name: safari
 
 on:
@@ -36,7 +36,9 @@ jobs:
   # installs it: the runner image's Safari and its `safaridriver` run.
   safari:
     runs-on: macos-26
-    timeout-minutes: 30
+    # A job that takes more than 40 minutes, two thirds of the limit, needs a
+    # higher limit before it reaches this one.
+    timeout-minutes: 60
     permissions:
       contents: read
     outputs:
@@ -89,18 +91,21 @@ jobs:
         run: |
           set -o pipefail
           aube exec -- just test-safari --tags-filter '!measurement' 2>&1 | tee "$RUNNER_TEMP/safari.log"
+      # A job cancelled by its limit runs this step too, and names the
+      # projects that ended with a failure before the cancellation.
       - name: Failed projects
         id: failed
-        if: failure()
+        if: failure() || cancelled()
         run: |
           projects="$(sed -n 's/^\(.*\) exited with [1-9][0-9]*$/\1/p' "$RUNNER_TEMP/safari.log" 2>/dev/null | paste -sd ',' - | sed 's/,/, /g')"
           echo "projects=${projects:-none named: the job failed before a project reported its status}" >> "$GITHUB_OUTPUT"
 
-  # Reports a failing scheduled run. It holds the workflow's only write
-  # permission and runs no repository code: no checkout, no install.
+  # Reports a scheduled run whose `safari` job failed or was cancelled. It
+  # holds the workflow's only write permission and runs no repository code: no
+  # checkout, no install.
   issue:
     needs: safari
-    if: always() && needs.safari.result == 'failure' && github.event_name == 'schedule'
+    if: always() && (needs.safari.result == 'failure' || needs.safari.result == 'cancelled') && github.event_name == 'schedule'
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions:
@@ -114,9 +119,13 @@ jobs:
           MACOS: ${{ needs.safari.outputs.macos }}
           SAFARI: ${{ needs.safari.outputs.safari }}
           FAILED: ${{ needs.safari.outputs.failed }}
+          RESULT: ${{ needs.safari.result }}
         run: |
           body="$(printf -- '- **Run:** %s\n- **Commit:** %s\n- **macOS:** %s\n- **Safari:** %s\n- **Failed projects:** %s\n' \
             "$RUN_URL" "${COMMIT:-unknown}" "${MACOS:-unknown}" "${SAFARI:-unknown}" "${FAILED:-unknown}")"
+          if [ "$RESULT" = cancelled ]; then
+            body="$body"$'\n''- **Cancelled:** the job was cancelled before the other projects ended.'
+          fi
           if ! gh label list --limit 1000 --json name --jq '.[].name' | grep -qx safari; then
             gh label create safari --description 'A failing scheduled Safari run' --color d93f0b
           fi
