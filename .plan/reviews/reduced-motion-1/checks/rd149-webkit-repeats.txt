@@ -1,0 +1,49 @@
+# tests/reduced-motion.browser.test.ts (65 rows), WebKit, browser project, slot c. MX_TEST_ENGINES=webkit aube exec vitest run --project 'browser*' tests/reduced-motion.browser.test.ts
+
+## afce1b57b, unmutated: 15 runs
+runs 1-5: 65 passed, 65 passed, 65 passed, 1 failed | 64 passed, 65 passed
+  run 4: × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+  AssertionError: expected { …(8) } to deeply equal { …(8) }
+runs 6-15: 65 passed x8, run 14: 1 failed | 64 passed, run 15: 65 passed
+### run 9
+ FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:630 > #183 reduced motion > property 1: the computed durations > should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+AssertionError: expected { 'mx-fab --_level': 348, …(5) } to deeply equal { 'mx-fab --_level': +0, …(5) }
+
+- Expected
++ Received
+
+  {
+-   "mx-fab --_level": 0,
+-   "mx-fab>0:button gap": 0,
+-   "mx-fab>0:button grid-template-columns": 0,
++   "mx-fab --_level": 348,
++   "mx-fab>0:button gap": 348,
++   "mx-fab>0:button grid-template-columns": 348,
+    "mx-fab>2:slot opacity": 348,
+    "mx-fab>3:div::before background-color": 15,
+    "mx-fab>3:div::before opacity": 15,
+  }
+
+ ❯ tests/reduced-motion.browser.test.ts:641:24
+    639|         const [actual, wanted] = compareReadings(reduced, plain);
+    640|
+    641|         expect(actual).toEqual(wanted);
+       |                        ^
+    642|       },
+    643|     );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      44ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+## the host sheet as at e772be5bc (rd149-base): 10 runs
+each run: 1 failed, the RD-149 ancestor row (expected under this mutation)
+run 8: 2 failed: also × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+
+## the FAB hover rows alone (-t 'when it hovers a FAB', 2 rows), WebKit
+afce1b57b: 3 runs, 2 passed each
+rd149-base: 3 runs, 2 passed each
+In the first rd149-base pass of the three files (rd149-recheck-runs.txt), × should rest at once where its animations end when it hovers a FAB failed once in WebKit: expected { 'mx-fab --_level': '6', …(14) } to deeply equal { 'mx-fab --_level': '8', …(14) }
