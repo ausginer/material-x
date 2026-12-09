@@ -1,6 +1,6 @@
 #### DRO-23 — The owner moves the outcome onto the `Drag`, and the disposer lists onto a `DisposableStack` subset with a micro-polyfill
 
-**Decided by the owner on 2026-12-09,** with Mx Architect Explainer, on `owner-review-2026-12-08`, while reading `kernel/gesture.ts` at `6d737fb4e`. Recorded the same day by the architect (Mx Architect Explainer), at the owner's request. `.scripts/next-id.sh` handed out the number. `drag:DRD-79` and `drag:DRD-80` carry it into requirements. **Unimplemented.** **Implemented** by #653.
+**Decided by the owner on 2026-12-09,** with Mx Architect Explainer, on `owner-review-2026-12-08`, while reading `kernel/gesture.ts` at `6d737fb4e`. Recorded the same day by the architect (Mx Architect Explainer), at the owner's request. `.scripts/next-id.sh` handed out the number. `drag:DRD-79` and `drag:DRD-80` carry it into requirements. **Implemented** by #653.
 
 **The owner's words, translated:**
 

@@ -1,6 +1,6 @@
-// TODO: delete this module, and the test for `DisposableStack` in
-// `disposable-drag-stack.ts`, once every engine the package supports ships
-// `DisposableStack`. On 2026-12-09, Safari doesn't.
+// TODO: delete this module, and the test for `DisposableStack` in `Stack`'s
+// definition in `disposable-drag-stack.ts`, once every engine the package
+// supports ships `DisposableStack`. On 2026-12-09, Safari doesn't.
 
 import type { DisposableDragStack } from './disposable-drag-stack.ts';
 

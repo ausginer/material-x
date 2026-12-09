@@ -887,8 +887,6 @@ export const DRAG_SHIPPED_BROWSER_TESTS: readonly string[] = [
  * or the stories, which import `src`.
  */
 export const DRAG_SOURCE_ONLY_BROWSER_TESTS: readonly string[] = [
-  // `src/kernel/callbacks.ts`, which no entry publishes.
-  'tests/callbacks.browser.test.ts',
   // The disposer stack and its polyfill, which no entry publishes.
   'tests/disposable-drag-stack.browser.test.ts',
   // The displacement sink's `report` and `displaced`, which only the unpublished

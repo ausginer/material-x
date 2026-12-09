@@ -11,12 +11,8 @@ export interface DisposableDragStack {
   dispose(): void;
 }
 
-const Stack: new () => DisposableDragStack =
-  'DisposableStack' in globalThis ? DisposableStack : DisposableStackPolyfill;
-
 /**
  * The engine's `DisposableStack` where it has one, and the polyfill otherwise.
  */
-export function createDisposableDragStack(): DisposableDragStack {
-  return new Stack();
-}
+export const Stack: new () => DisposableDragStack =
+  'DisposableStack' in globalThis ? DisposableStack : DisposableStackPolyfill;

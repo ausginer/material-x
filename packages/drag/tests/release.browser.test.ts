@@ -1,9 +1,9 @@
 /** `drag:DRI-9`: release order and cleanup. */
 import { describe, expect, it } from 'vitest';
+import type { Drag } from '../src/draggable.ts';
 import { Lifter } from '../src/lift.ts';
 import { landing } from '../src/sortable/landing.ts';
 import { ReorderResolution } from '../src/sortable.ts';
-import type { Drag } from '../src/draggable.ts';
 import {
   basicSortable,
   commands,
@@ -212,6 +212,24 @@ describe('drag:DRI-9 release order', () => {
     await dragAndDrop('#r0', 30);
     expect(log).toEqual(['last added', 'first added']);
     expect(faultMessages()).toEqual(['middle']);
+  });
+
+  it("should write drag.outcome before drag.signal's abort listeners run", async () => {
+    const list = makeList(3);
+    const seen: unknown[] = [];
+
+    managed(list, {
+      admit: (event) => ({ item: targetOf(event) }),
+      activate(drag) {
+        drag.signal.addEventListener('abort', () => {
+          seen.push(drag.outcome);
+        });
+        return {};
+      },
+    });
+    await dragAndDrop('#r0', 30);
+
+    expect(seen).toEqual([{ type: 'skipped' }]);
   });
 
   it('should run a late use at once with the outcome', async () => {

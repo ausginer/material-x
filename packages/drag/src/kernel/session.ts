@@ -2,10 +2,7 @@ import { bind } from '@ydinjs/macros/bind.js';
 import { deepActiveElement } from '../shared/focus.ts';
 import type { Admission } from './admission.ts';
 import type { Behavior, BehaviorOperation } from './behavior.ts';
-import {
-  createDisposableDragStack,
-  type DisposableDragStack,
-} from './disposable-drag-stack.ts';
+import { Stack, type DisposableDragStack } from './disposable-drag-stack.ts';
 import type { DragDisposer, KernelDrag } from './drag.ts';
 import type { Gesture } from './gesture.ts';
 import type { CancelOrigin, Outcome, SkippedOutcome } from './outcome.ts';
@@ -147,7 +144,7 @@ export class Session<
   /** Escape and `drag.signal`, closed when the presentation is released. */
   readonly #presentation = new AbortController();
   /** Operation cleanup, run at release, last in first out. */
-  readonly #disposers: DisposableDragStack = createDisposableDragStack();
+  readonly #disposers: DisposableDragStack = new Stack();
   #phase:
     | typeof PENDING
     | typeof ACTIVE

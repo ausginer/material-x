@@ -14,10 +14,7 @@ import { bind } from '@ydinjs/macros/bind.js';
 import { DragFault } from '../fault.ts';
 import type { Admission } from './admission.ts';
 import type { Behavior, BehaviorOperation } from './behavior.ts';
-import {
-  createDisposableDragStack,
-  type DisposableDragStack,
-} from './disposable-drag-stack.ts';
+import { Stack, type DisposableDragStack } from './disposable-drag-stack.ts';
 import type { Fallible } from './drag.ts';
 import { Session } from './session.ts';
 
@@ -103,7 +100,7 @@ export class Gesture<
   readonly #threshold: number;
   readonly #listeners = new AbortController();
   /** Controller-lifetime cleanup, run at teardown, last in first out. */
-  readonly #disposers: DisposableDragStack = createDisposableDragStack();
+  readonly #disposers: DisposableDragStack = new Stack();
 
   /**
    * Deferred steps, the next one last: a request adds at the front and the
