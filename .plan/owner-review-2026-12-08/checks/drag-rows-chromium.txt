@@ -1,0 +1,66 @@
+## none (engine chromium)
+      1       Tests  36 passed (36)
+      1  Test Files  2 passed (2)
+
+## walk-teardown-fifo (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 34 passed (36)
+      1      × should cancel the landing before it retires the sink at destruction
+      1      × should run controller cleanup last in first out at teardown, once per call, and a late one at once
+      1  Test Files  1 failed | 1 passed (2)
+      1 AssertionError: expected [ 'a', 'adder before', 'b', …(3) ] to deeply equal [ 'a', 'c', 'adder before', 'b', …(2) ]
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-throw-stops (engine chromium)
+ 1 file changed, 1 insertion(+)
+      1       Tests  1 failed | 35 passed (36)
+      1      × should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1  Test Files  1 failed | 1 passed (2)
+      1 AssertionError: expected [] to deeply equal [ 'a' ]
+      1 [Error: Uncaught DragFault: drag: from a disposer]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## cancelLanding-first (engine chromium)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1      × should cancel the landing before it retires the sink at destruction
+      1  Test Files  1 failed | 1 passed (2)
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-receiver (engine chromium)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1      × should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1  Test Files  1 failed | 1 passed (2)
+      1 AssertionError: expected [ [] ] to deeply equal [ undefined ]
+      1 [Error: Uncaught DragFault: drag: from a disposer]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-controller (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 35 passed (36)
+      1      × should call a late controller disposer with no receiver
+      1  Test Files  1 failed | 1 passed (2)
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-operation (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 35 passed (36)
+      1      × should call a late disposer with no receiver
+      1  Test Files  1 failed | 1 passed (2)
+      1 AssertionError: expected [ Session{} ] to deeply equal [ undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-endPending (engine chromium)
+ 1 file changed, 2 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1      × should admit a primary press while a press whose release was missed is pending
+      1  Test Files  1 failed | 1 passed (2)
+      1 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#motion')]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## done

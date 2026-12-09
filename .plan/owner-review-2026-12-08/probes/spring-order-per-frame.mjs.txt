@@ -1,0 +1,30 @@
+// Written 2026-12-09 by the architect.
+// Per-frame retarget against one call: the frame of each difference over 0.001, and the single call's settle frame.
+import { readFileSync } from 'node:fs';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
+const pw = createRequire('/workspaces/worktrees/b/packages/core/package.json')('playwright');
+const dir = new URL('./', import.meta.url);
+const lib = (f) => stripTypeScriptTypes(readFileSync(new URL(f, dir), 'utf8')).replace(/^export /gm, '') + '\nwindow.Spring = Spring;';
+const html = `<!doctype html><style>@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.e{--k:700;--z:0.9;--p:0.25;width:10px;height:2px}</style><body></body>`;
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  const br = await pw[engine].launch();
+  for (const [opt, file] of Object.entries({ base: 'spring.base.ts', 'c+cancel': 'spring.c2.ts' })) {
+    const page = await br.newPage(); await page.setContent(html); await page.addScriptTag({ content: lib(file) });
+    console.log(engine.padEnd(8), opt.padEnd(9), JSON.stringify(await page.evaluate(async () => {
+      const frames = (n) => new Promise((r) => { const t = () => (n-- ? requestAnimationFrame(t) : r()); t(); });
+      const mk = () => { const e = document.createElement('div'); e.className = 'e'; document.body.append(e); return e; };
+      const v = (e) => +getComputedStyle(e).getPropertyValue('--p');
+      const a = mk(), b = mk(), s1 = new Spring(a, '--p', '--k', '--z'), s2 = new Spring(b, '--p', '--k', '--z');
+      s1.set(0); s2.set(0); await frames(2); s1.to(1); s2.to(1);
+      const over = []; let settled = null, maxBefore = 0, maxAfter = 0;
+      for (let i = 0; i < 60; i++) { await frames(1); const va = v(a), d = Math.abs(va - v(b));
+        if (settled === null && va === 1) settled = i;
+        if (settled === null) maxBefore = Math.max(maxBefore, d); else maxAfter = Math.max(maxAfter, d);
+        if (d > 0.001) over.push(`${i}:${va}/${v(b)}`); s2.to(1); }
+      return { singleSettlesAtFrame: settled, maxBefore: +maxBefore.toFixed(5), maxAfter: +maxAfter.toFixed(5), over: over.join(' ') };
+    })));
+    await page.close();
+  }
+  await br.close();
+}

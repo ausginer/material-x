@@ -1,6 +1,7 @@
 /** `drag:DRI-5`: the verdict. */
 import { describe, expect, it } from 'vitest';
 import type { Outcome } from '../src/draggable.ts';
+import { DragFault } from '../src/fault.ts';
 import {
   ReorderResolution,
   type SortableRejectedResult,
@@ -233,6 +234,21 @@ describe('drag:DRI-5 verdict', () => {
     ]);
     expect(faults).toHaveLength(2);
     expect(rejections).toEqual([]);
+  });
+
+  it("should report a verdict's fault raised while idle as a DragFault of the error thrown", async () => {
+    const error = new Error('rejected while idle');
+    const { pending } = holdingVerdicts();
+
+    await dragAndDrop('#r0', 90);
+    expect(pending).toHaveLength(1);
+    // No pass runs when the verdict settles, so `raise` enters a pass of its
+    // own, detached (drag:DRD-77 property 6).
+    pending[0]!.reject(error);
+    await frames();
+    expect(faults).toHaveLength(1);
+    expect(faults[0]).toBeInstanceOf(DragFault);
+    expect(faults[0]!.cause).toBe(error);
   });
 
   it('should hold a verdict through a pending drop, then finish', async () => {

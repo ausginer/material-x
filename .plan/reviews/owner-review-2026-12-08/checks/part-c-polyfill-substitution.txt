@@ -1,0 +1,23 @@
+# Part C feature proof, at 90ef06878, slot d. Where a module mock can substitute the polyfill into Gesture and Session.
+
+## 1. vi.mock of ../src/kernel/disposable-drag-stack.ts in the row file (probes/part-c-polyfill-owners-probe.browser.test.ts.txt, first form), Chromium:
+ FAIL  |browser (chromium)| tests/zz-polyfill-owners-probe.browser.test.ts
+Error: Failed to import test file .../packages/drag/tests/zz-polyfill-owners-probe.browser.test.ts
+Caused by: Error: Cannot mock "/src/kernel/disposable-drag-stack.ts" with an import map because the browser kept its original URL. The module was already imported before vi.mock was registered, for example by a setup file or by an earlier test file when "isolate" is false.
+# The `browser` project's setup file, tests/support/oracles.source.ts (DRAG_SOURCE_SETUP_FILES in .scripts/vitest-config.ts), imports Gesture, which imports the module, before any row file.
+
+## 2. A pass-through mock registered in oracles.source.ts (probes/part-c-oracles-source-mock.diff.txt), the row file replacing the factory's implementation with the polyfill per row (beforeEach/afterEach), --project browser/<engine>:
+# chromium
+      Tests  2 passed (2)
+# webkit
+PROBE DisposableStack in globalThis=true typeof=function SuppressedError=function UA=Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+ ✓ |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:41 > createDisposableDragStack > should return the native stack where the engine has one 0ms
+ ↓ |browser/webkit (webkit)| tests/disposable-drag-stack.browser.test.ts:48 > createDisposableDragStack > should return the polyfill where the engine has no native stack
+ ✓ |browser/webkit (webkit)| tests/zz-polyfill-owners-probe.browser.test.ts:36 > probe > session and controller run through the polyfill 95ms
+      Tests  5 passed | 1 skipped (6)
+# firefox
+PROBE DisposableStack in globalThis=true typeof=function SuppressedError=function UA=Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+ ✓ |browser/firefox (firefox)| tests/zz-polyfill-owners-probe.browser.test.ts:36 > probe > session and controller run through the polyfill 147ms
+ ↓ |browser/firefox (firefox)| tests/disposable-drag-stack.browser.test.ts:48 > createDisposableDragStack > should return the polyfill where the engine has no native stack
+      Tests  5 passed | 1 skipped (6)
+# Playwright is pinned at 1.65.0 in the root package.json; its WebKit is ~/.cache/ms-playwright/webkit-2388, the build verify's webkit job installs from the same pin.

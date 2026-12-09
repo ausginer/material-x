@@ -6,8 +6,8 @@ import type {
   Node,
   Program,
 } from '@oxc-project/types';
-import MagicString, { type SourceMap } from 'magic-string';
 import { parseSync } from 'oxc-parser';
+import { RolldownMagicString } from 'rolldown';
 import type {
   DecoratorContext,
   InstanceValueWrap,
@@ -48,6 +48,12 @@ export class MacroError extends Error {
  * fails the expansion.
  */
 export type MacroLookup = (use: MacroImport) => Promise<Macro | undefined>;
+
+/**
+ * The source map that `RolldownMagicString` generates. It is a native object:
+ * `toString()` gives its JSON, and `JSON.stringify` gives `{}`.
+ */
+export type SourceMap = ReturnType<RolldownMagicString['generateMap']>;
 
 /** The result of an expansion. `code` is `undefined` when nothing expanded. */
 export type Expansion = Readonly<{
@@ -557,7 +563,7 @@ function decoratorEnd(code: string, decorator: Decorator): number {
 
 /** Removes one import specifier, or its whole declaration. */
 function removeImports(
-  magic: MagicString,
+  magic: RolldownMagicString,
   code: string,
   declaration: ImportDeclaration,
   removed: ReadonlySet<Node>,
@@ -694,8 +700,8 @@ function assemble(
   source: string,
   records: readonly UseEdits[],
   assembly: Assembly,
-): MagicString {
-  const magic = new MagicString(source);
+): RolldownMagicString {
+  const magic = new RolldownMagicString(source);
   const removed = new Set<Decorator>();
   const expanded = new Set<string>();
 

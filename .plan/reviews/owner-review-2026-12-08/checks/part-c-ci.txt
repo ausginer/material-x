@@ -1,0 +1,57 @@
+# verify run 48281579080 on 90ef06878 (read 2026-12-09 at Part C's feature proof)
+status=completed conclusion=cancelled head=90ef068781dc8d0697cc7eeb4bdb346be28aaa2e
+scope: success
+static: failure
+system-deps (chromium): success
+system-deps (firefox): success
+system-deps (webkit): success
+records: skipped
+chromium: cancelled
+firefox: cancelled
+docs: success
+measurements: success
+webkit: cancelled
+deploy: skipped
+verify: failure
+
+# static job, the failing step's lint error
+/home/runner/work/material-x/material-x/packages/drag/tests/release.browser.test.ts
+  6:1  error  `../src/draggable.ts` type import should occur before import of `../src/lift.ts`  import-x/order
+error: recipe `lint` failed on line 52 with exit code 1
+error: recipe `lint` failed on line 189 with exit code 1
+
+# Later run on the branch: c602af7e3, the architect's records commit
+48283051300 c602af7e3 completed failure
+48281579080 90ef06878 completed cancelled
+
+# The engine jobs of 48283051300 on c602af7e3, whose tree differs from 90ef06878 only in .plan (git diff --stat: owner-review-plan.md, DRD-80.md). Affected files, and the job's totals:
+## firefox
+✓  browser/drag/firefox (firefox)  tests/callbacks.browser.test.ts (18 tests) 1923ms
+✓  browser/drag/firefox (firefox)  tests/destruction.browser.test.ts (23 tests | 2 skipped) 2908ms
+✓  browser/drag/firefox (firefox)  tests/faults.browser.test.ts (14 tests) 2043ms
+✓  browser/drag/firefox (firefox)  tests/release.browser.test.ts (15 tests) 2391ms
+✓  browser/drag/firefox (firefox)  tests/operation-lifecycle.browser.test.ts (7 tests) 1051ms
+✓  browser/drag/firefox (firefox)  tests/scoped-requests.browser.test.ts (4 tests) 750ms
+✓  browser/drag/firefox (firefox)  tests/disposable-drag-stack.browser.test.ts (4 tests | 1 skipped) 3ms
+✓  consumer/drag/firefox (firefox)  tests/destruction.browser.test.ts (23 tests | 2 skipped) 2905ms
+✓  consumer/drag/firefox (firefox)  tests/faults.browser.test.ts (14 tests) 2038ms
+✓  consumer/drag/firefox (firefox)  tests/release.browser.test.ts (15 tests) 2372ms
+✓  consumer/drag/firefox (firefox)  tests/operation-lifecycle.browser.test.ts (7 tests) 1052ms
+✓  consumer/drag/firefox (firefox)  tests/scoped-requests.browser.test.ts (4 tests) 740ms
+Test Files  229 passed | 1 skipped (230)
+Tests  8530 passed | 1 expected fail | 374 skipped (8905)
+## webkit
+✓  browser/drag/webkit (webkit)  tests/callbacks.browser.test.ts (18 tests) 1015ms
+✓  browser/drag/webkit (webkit)  tests/destruction.browser.test.ts (23 tests | 2 skipped) 1491ms
+✓  browser/drag/webkit (webkit)  tests/faults.browser.test.ts (14 tests) 1137ms
+✓  browser/drag/webkit (webkit)  tests/release.browser.test.ts (15 tests) 1316ms
+✓  browser/drag/webkit (webkit)  tests/operation-lifecycle.browser.test.ts (7 tests) 555ms
+✓  browser/drag/webkit (webkit)  tests/scoped-requests.browser.test.ts (4 tests) 425ms
+✓  browser/drag/webkit (webkit)  tests/disposable-drag-stack.browser.test.ts (4 tests | 1 skipped) 2ms
+✓  consumer/drag/webkit (webkit)  tests/destruction.browser.test.ts (23 tests | 2 skipped) 1500ms
+✓  consumer/drag/webkit (webkit)  tests/faults.browser.test.ts (14 tests) 1317ms
+✓  consumer/drag/webkit (webkit)  tests/release.browser.test.ts (15 tests) 1324ms
+✓  consumer/drag/webkit (webkit)  tests/operation-lifecycle.browser.test.ts (7 tests) 568ms
+✓  consumer/drag/webkit (webkit)  tests/scoped-requests.browser.test.ts (4 tests) 394ms
+Test Files  228 passed | 2 skipped (230)
+Tests  8298 passed | 3 expected fail | 604 skipped (8905)

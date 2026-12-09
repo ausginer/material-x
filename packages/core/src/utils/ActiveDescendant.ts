@@ -102,24 +102,23 @@ export class ActiveDescendant<T extends HTMLElement> {
   }
 
   #reveal(item: T): void {
-    const container = this.#container;
-    const box = container.getBoundingClientRect();
+    const box = this.#container.getBoundingClientRect();
     // The rendered size over the layout size: a transform's scale. A container
     // with no size shows nothing to scroll to.
-    const scale = box.height / container.offsetHeight;
+    const scale = box.height / this.#container.offsetHeight;
 
     if (!scale) {
       return;
     }
 
     const { top, bottom } = item.getBoundingClientRect();
-    const start = box.top + container.clientTop * scale;
-    const end = start + container.clientHeight * scale;
+    const start = box.top + this.#container.clientTop * scale;
+    const end = start + this.#container.clientHeight * scale;
 
     if (top < start) {
-      container.scrollTop -= (start - top) / scale;
+      this.#container.scrollTop -= (start - top) / scale;
     } else if (bottom > end) {
-      container.scrollTop += (bottom - end) / scale;
+      this.#container.scrollTop += (bottom - end) / scale;
     }
   }
 }

@@ -1,0 +1,36 @@
+# aube exec just size, packages/drag, Part C tree (before measure.ts moved). Ceilings at d4748dbcd in the VIOLATION lines.
+node bench/size/measure.ts 
+draggable alone                  6550 min   2393 gz   2156 br  7 modules
+  VIOLATION: over its 2111 B ceiling by 45 B
+  VIOLATION: control moved by 45 B
+draggable + lift                11835 min   4467 gz   4016 br  9 modules
+  VIOLATION: over its 3974 B ceiling by 42 B
+example: resize handle           9318 min   3579 gz   3224 br  9 modules
+  VIOLATION: over its 3195 B ceiling by 29 B
+example: drop zone              13451 min   5160 gz   4656 br  11 modules
+  VIOLATION: over its 4599 B ceiling by 57 B
+example: canvas group            9318 min   3551 gz   3220 br  9 modules
+  VIOLATION: over its 3176 B ceiling by 44 B
+freeDrag                        15434 min   5637 gz   5080 br  15 modules
+  VIOLATION: over its 5043 B ceiling by 37 B
+freeDrag + bounds + landing     16792 min   6157 gz   5553 br  17 modules
+  VIOLATION: over its 5516 B ceiling by 37 B
+sortable + y                    21506 min   7484 gz   6774 br  20 modules
+  VIOLATION: over its 6730 B ceiling by 44 B
+sortable + xy                   21197 min   7443 gz   6718 br  19 modules
+  VIOLATION: over its 6678 B ceiling by 40 B
+complete                        24023 min   8454 gz   7643 br  22 modules
+  VIOLATION: over its 7593 B ceiling by 50 B
+error: recipe `size` failed on line 61 with exit code 1
+
+# After measure.ts: node bench/size/measure.ts
+draggable alone                  6550 min   2393 gz   2156 br  7 modules
+draggable + lift                11835 min   4467 gz   4016 br  9 modules
+example: resize handle           9318 min   3579 gz   3224 br  9 modules
+example: drop zone              13451 min   5160 gz   4656 br  11 modules
+example: canvas group            9318 min   3551 gz   3220 br  9 modules
+freeDrag                        15434 min   5637 gz   5080 br  15 modules
+freeDrag + bounds + landing     16792 min   6157 gz   5553 br  17 modules
+sortable + y                    21506 min   7484 gz   6774 br  20 modules
+sortable + xy                   21197 min   7443 gz   6718 br  19 modules
+complete                        24023 min   8454 gz   7643 br  22 modules

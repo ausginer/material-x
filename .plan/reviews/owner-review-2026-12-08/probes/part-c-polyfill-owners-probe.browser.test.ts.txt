@@ -1,0 +1,82 @@
+/** Review probe (not committed): the owners through the polyfill, substituted at the factory. */
+import { describe, expect, it, vi } from 'vitest';
+import { DisposableStackPolyfill } from '../src/kernel/disposable-stack-polyfill.ts';
+import {
+  dragAndDrop,
+  faultMessages,
+  log,
+  makeList,
+  managed,
+  targetOf,
+} from './support/harness.ts';
+
+import { createDisposableDragStack } from '../src/kernel/disposable-drag-stack.ts';
+import { afterEach, beforeEach } from 'vitest';
+
+const made = { stacks: [] as unknown[] };
+beforeEach(() => {
+  made.stacks.length = 0;
+  vi.mocked(createDisposableDragStack).mockImplementation(() => {
+    const stack = new DisposableStackPolyfill();
+    made.stacks.push(stack);
+    return stack;
+  });
+});
+afterEach(() => {
+  vi.mocked(createDisposableDragStack).mockRestore();
+});
+
+describe('probe', () => {
+  it('engine', () => {
+    console.log(
+      `PROBE DisposableStack in globalThis=${'DisposableStack' in globalThis} typeof=${typeof (globalThis as any).DisposableStack} SuppressedError=${typeof (globalThis as any).SuppressedError} UA=${navigator.userAgent}`,
+    );
+  });
+
+  it('session and controller run through the polyfill', async () => {
+    const list = makeList(3);
+    let kept: { use(d: () => void): void } | null = null;
+    const panel = managed(list, {
+      admit: (event) => ({ item: targetOf(event) }),
+      activate(drag) {
+        kept = drag;
+        drag.use(() => log.push('op first'));
+        drag.use(() => {
+          throw new Error('op middle');
+        });
+        drag.use(() => {
+          log.push(`op last:${drag.outcome?.type}:${drag.signal.aborted}`);
+          drag.use(() => log.push('op nested'));
+        });
+        return {};
+      },
+    });
+    panel.use(() => log.push('ctl first'));
+    panel.use(() => {
+      throw new Error('ctl middle');
+    });
+    panel.use(() => {
+      log.push('ctl last');
+      panel.use(() => log.push('ctl nested'));
+    });
+
+    await dragAndDrop('#r0', 30);
+    kept!.use(() => log.push('op late'));
+    await panel.requestDestroy();
+    panel.use(() => log.push('ctl late'));
+
+    expect(made.stacks.length).toBeGreaterThanOrEqual(2);
+    expect(made.stacks.every((s) => s instanceof DisposableStackPolyfill)).toBe(true);
+    expect(log).toEqual([
+      'op last:skipped:true',
+      'op nested',
+      'op first',
+      'op late',
+      'ctl last',
+      'ctl nested',
+      'ctl first',
+      'ctl late',
+    ]);
+    expect(faultMessages()).toEqual(['op middle', 'ctl middle']);
+  });
+});

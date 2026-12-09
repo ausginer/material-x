@@ -85,16 +85,7 @@
     // its own. ESLint turns both off in `eslint.config.ts` as rules that oxlint
     // runs, so this is the one place that decides them.
     "typescript/no-unsafe-type-assertion": "off",
-    "typescript/promise-function-async": "off",
-    // ESLint's `@typescript-eslint/unbound-method`, last in
-    // `eslint.config.ts`, runs everywhere but in `drag`, which turns it off
-    // because it reports every method passed together with its receiver, as
-    // in `kernel.use(displacement.retire, displacement)`. Oxlint's port
-    // reports what ESLint reports on those methods, and also reports a
-    // private `#method` read without a receiver, which ESLint doesn't. Outside
-    // `drag` it reports nothing in the tree. In `drag` neither linter runs the
-    // rule, and this keeps it so.
-    "typescript/unbound-method": "off"
+    "typescript/promise-function-async": "off"
   },
   "overrides": [
     {
@@ -123,11 +114,13 @@
         // `eslint.base.config.ts` turns off ESLint's forms of both, so oxlint
         // is the only linter that would run them.
         "no-use-before-define": "off",
-        "import/no-duplicates": [
+        "import/no-duplicates": ["error", { "prefer-inline": true }],
+        // `void` as a `this` parameter, which a `@bind` method read detached
+        // declares, passes, and `void` elsewhere is still reported
+        // (`repo:RD-150`).
+        "typescript/no-invalid-void-type": [
           "error",
-          {
-            "prefer-inline": true
-          }
+          { "allowAsThisParameter": true }
         ]
       }
     }

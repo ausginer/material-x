@@ -1,0 +1,188 @@
+# spring.base.ts is packages/core/src/utils/spring.ts at 6d1c62edd. Each variant is the diff below applied to it. Blank context lines are written empty.
+
+## (b)
+--- spring.base.ts
++++ spring.b.ts
+@@ -256,9 +256,8 @@
+   readonly #stiffness: string;
+   readonly #damping: string;
+
+-  readonly #effect: KeyframeEffect;
+
+-  #animation: Animation;
++  #animation: Animation | undefined;
+   #target = 0;
+   // The running spring's motion, absent while the value is held.
+   #motion: SpringMotion | undefined;
+@@ -288,11 +287,6 @@
+     this.#stiffness = stiffness;
+     this.#damping = damping;
+
+-    this.#effect = new KeyframeEffect(element, null, { fill: 'forwards' });
+-    this.#animation = new Animation(
+-      this.#effect,
+-      element.ownerDocument.timeline,
+-    );
+   }
+
+   /**
+@@ -309,11 +303,11 @@
+     }
+
+     const style = getComputedStyle(this.#element);
+-    const time = this.#animation.currentTime as number;
++    const time = this.#animation?.currentTime as number;
+     let position = this.#target;
+     let current = 0;
+
+-    if (this.#animation.playState === 'idle') {
++    if (!this.#animation || this.#animation.playState === 'idle') {
+       position = parseFloat(style.getPropertyValue(this.#property));
+     } else if (this.#motion && time < this.#motion.duration) {
+       const [displacement, speed] = this.#motion.at(time / 1000);
+@@ -362,17 +356,11 @@
+       }));
+     }
+
+-    if (this.#animation.replaceState === 'removed') {
+-      this.#animation = new Animation(
+-        this.#effect,
+-        this.#element.ownerDocument.timeline,
+-      );
+-    }
+-
+-    this.#effect.setKeyframes(keyframes);
+-    this.#effect.updateTiming({ duration });
+-    this.#animation.currentTime = 0;
+-    this.#animation.play();
++    this.#animation?.cancel();
++    this.#animation = this.#element.animate(keyframes, {
++      duration,
++      fill: 'forwards',
++    });
+
+     this.#target = target;
+     this.#motion = motion;
+
+## (c)
+--- spring.base.ts
++++ spring.c.ts
+@@ -258,7 +258,7 @@
+
+   readonly #effect: KeyframeEffect;
+
+-  #animation: Animation;
++  #animation: Animation | undefined;
+   #target = 0;
+   // The running spring's motion, absent while the value is held.
+   #motion: SpringMotion | undefined;
+@@ -289,10 +289,6 @@
+     this.#damping = damping;
+
+     this.#effect = new KeyframeEffect(element, null, { fill: 'forwards' });
+-    this.#animation = new Animation(
+-      this.#effect,
+-      element.ownerDocument.timeline,
+-    );
+   }
+
+   /**
+@@ -309,11 +305,11 @@
+     }
+
+     const style = getComputedStyle(this.#element);
+-    const time = this.#animation.currentTime as number;
++    const time = this.#animation?.currentTime as number;
+     let position = this.#target;
+     let current = 0;
+
+-    if (this.#animation.playState === 'idle') {
++    if (!this.#animation || this.#animation.playState === 'idle') {
+       position = parseFloat(style.getPropertyValue(this.#property));
+     } else if (this.#motion && time < this.#motion.duration) {
+       const [displacement, speed] = this.#motion.at(time / 1000);
+@@ -362,16 +358,14 @@
+       }));
+     }
+
+-    if (this.#animation.replaceState === 'removed') {
+-      this.#animation = new Animation(
+-        this.#effect,
+-        this.#element.ownerDocument.timeline,
+-      );
+-    }
+-
+     this.#effect.setKeyframes(keyframes);
+     this.#effect.updateTiming({ duration });
+-    this.#animation.currentTime = 0;
++    // The newest animation is on top, and taking the effect leaves the
++    // previous one with none.
++    this.#animation = new Animation(
++      this.#effect,
++      this.#element.ownerDocument.timeline,
++    );
+     this.#animation.play();
+
+     this.#target = target;
+
+## (c+cancel)
+--- spring.base.ts
++++ spring.c2.ts
+@@ -258,7 +258,7 @@
+
+   readonly #effect: KeyframeEffect;
+
+-  #animation: Animation;
++  #animation: Animation | undefined;
+   #target = 0;
+   // The running spring's motion, absent while the value is held.
+   #motion: SpringMotion | undefined;
+@@ -289,10 +289,6 @@
+     this.#damping = damping;
+
+     this.#effect = new KeyframeEffect(element, null, { fill: 'forwards' });
+-    this.#animation = new Animation(
+-      this.#effect,
+-      element.ownerDocument.timeline,
+-    );
+   }
+
+   /**
+@@ -309,11 +305,11 @@
+     }
+
+     const style = getComputedStyle(this.#element);
+-    const time = this.#animation.currentTime as number;
++    const time = this.#animation?.currentTime as number;
+     let position = this.#target;
+     let current = 0;
+
+-    if (this.#animation.playState === 'idle') {
++    if (!this.#animation || this.#animation.playState === 'idle') {
+       position = parseFloat(style.getPropertyValue(this.#property));
+     } else if (this.#motion && time < this.#motion.duration) {
+       const [displacement, speed] = this.#motion.at(time / 1000);
+@@ -362,16 +358,15 @@
+       }));
+     }
+
+-    if (this.#animation.replaceState === 'removed') {
+-      this.#animation = new Animation(
+-        this.#effect,
+-        this.#element.ownerDocument.timeline,
+-      );
+-    }
+-
+     this.#effect.setKeyframes(keyframes);
+     this.#effect.updateTiming({ duration });
+-    this.#animation.currentTime = 0;
++    // The newest animation is on top, and taking the effect leaves the
++    // previous one with none.
++    this.#animation?.cancel();
++    this.#animation = new Animation(
++      this.#effect,
++      this.#element.ownerDocument.timeline,
++    );
+     this.#animation.play();
+
+     this.#target = target;

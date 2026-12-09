@@ -84,8 +84,10 @@ async function destroyFrom(where: Hook) {
         probe.setAttribute('data-poke', '1');
       }
 
-      drag.use((outcome) => {
-        after.push(`dispose:${outcome === null ? 'null' : outcome.type}`);
+      drag.use(() => {
+        after.push(
+          `dispose:${drag.outcome === null ? 'null' : drag.outcome?.type}`,
+        );
 
         if (where === 'dispose') {
           destroyHere('dispose');
@@ -115,7 +117,7 @@ async function destroyFrom(where: Hook) {
       };
     },
   });
-  panel.use(lifter.cancelLanding);
+  panel.use(() => lifter.cancelLanding());
 
   if (where === 'listener') {
     const listening = new AbortController();
@@ -230,8 +232,8 @@ describe('drag:DRI-10 destruction', () => {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
         lifter.acquire(drag);
-        drag.use((outcome) => {
-          seen.push(outcome);
+        drag.use(() => {
+          seen.push(drag.outcome);
         });
         return {
           settle() {
@@ -244,7 +246,7 @@ describe('drag:DRI-10 destruction', () => {
       },
     });
 
-    panel.use(lifter.cancelLanding);
+    panel.use(() => lifter.cancelLanding());
 
     await grab('#r0');
     await panel.requestDestroy();
@@ -290,12 +292,12 @@ describe('drag:DRI-10 destruction', () => {
       },
     });
 
-    panel.use(lifter.cancelLanding);
+    panel.use(() => lifter.cancelLanding());
 
     await grab('#r0');
     await panel.requestDestroy();
-    retained!.use((outcome) => {
-      seen.push(outcome);
+    retained!.use(() => {
+      seen.push(retained!.outcome);
     });
     expect(seen).toEqual([null]);
   });
@@ -366,7 +368,7 @@ describe('drag:DRI-10 destruction', () => {
         },
       });
 
-      panel.use(lifter.cancelLanding);
+      panel.use(() => lifter.cancelLanding());
 
       await dragAndDrop('#r0', 30);
       await panel.requestDestroy();

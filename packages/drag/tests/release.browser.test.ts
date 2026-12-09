@@ -1,5 +1,6 @@
 /** `drag:DRI-9`: release order and cleanup. */
 import { describe, expect, it } from 'vitest';
+import type { Drag } from '../src/draggable.ts';
 import { Lifter } from '../src/lift.ts';
 import { landing } from '../src/sortable/landing.ts';
 import { ReorderResolution } from '../src/sortable.ts';
@@ -44,9 +45,9 @@ describe('drag:DRI-9 release order', () => {
         const lift = lifter.acquire(drag);
 
         dragSignal = drag.signal;
-        drag.use((outcome) => {
+        drag.use(() => {
           log.push(
-            `dispose:${outcome?.type}:signal=${dragSignal!.aborted}:lifted=${row.matches(':popover-open')}`,
+            `dispose:${drag.outcome?.type}:signal=${dragSignal!.aborted}:lifted=${row.matches(':popover-open')}`,
           );
         });
 
@@ -62,7 +63,7 @@ describe('drag:DRI-9 release order', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await dragAndDrop('#r0', 30);
     expect(log).toEqual([
       'settle:signal=false',
@@ -163,8 +164,8 @@ describe('drag:DRI-9 release order', () => {
     managed<undefined, string>(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
-        drag.use((outcome) => {
-          outcomes.push(outcome);
+        drag.use(() => {
+          outcomes.push(drag.outcome);
         });
 
         return {
@@ -213,11 +214,28 @@ describe('drag:DRI-9 release order', () => {
     expect(faultMessages()).toEqual(['middle']);
   });
 
+  it("should write drag.outcome before drag.signal's abort listeners run", async () => {
+    const list = makeList(3);
+    const seen: unknown[] = [];
+
+    managed(list, {
+      admit: (event) => ({ item: targetOf(event) }),
+      activate(drag) {
+        drag.signal.addEventListener('abort', () => {
+          seen.push(drag.outcome);
+        });
+        return {};
+      },
+    });
+    await dragAndDrop('#r0', 30);
+
+    expect(seen).toEqual([{ type: 'skipped' }]);
+  });
+
   it('should run a late use at once with the outcome', async () => {
     const list = makeList(3);
     const seen: unknown[] = [];
-    let retained: { use(dispose: (outcome: unknown) => void): void } | null =
-      null;
+    let retained: Pick<Drag, 'use' | 'outcome'> | null = null;
 
     managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
@@ -228,8 +246,8 @@ describe('drag:DRI-9 release order', () => {
       }),
     });
     await dragAndDrop('#r0', 30);
-    retained!.use((outcome) => {
-      seen.push(outcome);
+    retained!.use(() => {
+      seen.push(retained!.outcome);
     });
     expect(seen).toEqual([{ type: 'skipped' }]);
   });
@@ -282,7 +300,7 @@ describe('drag:DRI-9 release order', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await dragAndDrop('#r0', 30);
     expect(list.querySelector('[data-drag-placeholder]')).toBeNull();
 

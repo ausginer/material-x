@@ -45,7 +45,7 @@ Each landing entry also exports the types `Landing`, `LandingOptions` and `Landi
 
 ### `draggable`
 
-Names may change only for clarity. The members may not grow without a decision. **The kernel reads each hook when it calls it, and calls it as a method: `admit`, `command` and `activate` of the behavior, and the others of the operation `activate` returned**, so either may be a class instance. **A member of a controller, of a `Lifter` or of a `Drag` is called on its object.** The contract makes no statement about calling a member detached (`DRD-69`). **A step or a disposer passed alone is called with no receiver.** Passed with a receiver, which is an object, it is called on that receiver. **`Drag` and `Lift` are types of values the library creates and gives to a behavior.** A consumer uses them and doesn't implement or augment them (`DRD-38`).
+Names may change only for clarity. The members may not grow without a decision. **The kernel reads each hook when it calls it, and calls it as a method: `admit`, `command` and `activate` of the behavior, and the others of the operation `activate` returned**, so either may be a class instance. **A member of a controller, of a `Lifter` or of a `Drag` is called on its object.** The contract makes no statement about calling a member detached (`DRD-69`). **A step or a disposer is a function, and is called with no receiver** (`DRD-77`). A method is passed bound, and a member of an interface that a third party implements is wrapped. **`Drag` and `Lift` are types of values the library creates and gives to a behavior.** A consumer uses them and doesn't implement or augment them (`DRD-38`).
 
 ```ts
 type Outcome<Verdict> =
@@ -86,46 +86,25 @@ type Drag<Operation> = Readonly<{
   originX: number;
   originY: number; // Viewport.
   signal: AbortSignal; // Aborts when the operation releases its presentation.
-  use(
-    dispose: (this: undefined, outcome: Outcome<unknown> | null) => void,
-  ): void; // `null`: destruction released this operation.
-  use<Receiver extends object>(
-    dispose: (this: Receiver, outcome: Outcome<unknown> | null) => void,
-    receiver: Receiver,
-  ): void; // Each call is its own registration.
-  requestStep(
-    step: (this: undefined, operation: Operation | null) => void,
-  ): void; // Acts only while this operation is the controller's current one.
-  requestStep<Receiver extends object>(
-    step: (this: Receiver, operation: Operation | null) => void,
-    receiver: Receiver,
-  ): void;
+  outcome?: Outcome<unknown> | null; // Written at release, before `signal` aborts. `null`: destruction released this operation.
+  use(dispose: (this: void) => void): void; // Each call is its own registration.
+  requestStep(step: (this: void, operation: Operation | null) => void): void; // Acts only while this operation is the controller's current one.
   requestCancel(reason?: unknown): void; // The same scope.
 }>;
 
 type DraggableController<Operation> = {
   // Methods: call them on the controller.
-  requestStep(
-    step: (this: undefined, operation: Operation | null) => void,
-  ): void;
-  requestStep<Receiver extends object>(
-    step: (this: Receiver, operation: Operation | null) => void,
-    receiver: Receiver,
-  ): void;
+  requestStep(step: (this: void, operation: Operation | null) => void): void;
   requestCancel(reason?: unknown): void;
   requestDestroy(): Promise<void>;
-  use(dispose: (this: undefined) => void): void; // Runs on destruction.
-  use<Receiver extends object>(
-    dispose: (this: Receiver) => void,
-    receiver: Receiver,
-  ): void;
+  use(dispose: (this: void) => void): void; // Runs on destruction.
 };
 
 // `lift.js`. Nothing in `draggable.js` names these.
 class Lifter {
   constructor(window: Window); // One per controller.
   acquire(drag: Drag<unknown>, visual?: HTMLElement, box?: HTMLElement): Lift; // First in `activate`. `visual` defaults to `drag.item`, `box` to `visual`.
-  readonly cancelLanding: () => void; // Pass it to the controller's `use`, with the lifter as its receiver.
+  cancelLanding(): void; // Call it on the lifter: pass `() => lifter.cancelLanding()` to the controller's `use`.
 }
 
 type Lift = Readonly<{
@@ -163,7 +142,7 @@ interface Landing {
 
 **The behavior and its operation.** The kernel builds a `Drag` when the operation opens, and writes only its `x` and `y` afterwards. It carries the admission's `state` to `activate` and never reads or writes it. It keeps the operation `activate` returns until the operation ends, and reads only its hooks. A step receives that operation. No kernel module names the lift, the landing or a behavior's resources (`DRD-27`, `DRD-30`). Each resource of an operation is released by a `use` disposer registered when it is acquired, by `activate` or by the operation, so a declined or failed activation is restored at release.
 
-**Composing the lift.** A behavior that lifts creates one `Lifter` with its controller, and passes `cancelLanding` to the controller's `use`. In `activate` it calls `acquire` before any other `drag.use`, and the operation it returns keeps the `Lift`. `acquire` registers the lift's release with `drag.use` before it writes anything. So the release runs after every disposer that the behavior adds later, and it also restores a failed acquisition. `land` from the operation's `settle` names the landing with a `Landing`, and the lift calls its `start` right after its release. Without `land`, nothing lands, and a lift composed without a landing carries no animation code. The next `acquire` cancels a running landing after it has measured, and so does `cancelLanding`.
+**Composing the lift.** A behavior that lifts creates one `Lifter` with its controller, and passes `() => lifter.cancelLanding()` to the controller's `use`. In `activate` it calls `acquire` before any other `drag.use`, and the operation it returns keeps the `Lift`. `acquire` registers the lift's release with `drag.use` before it writes anything. So the release runs after every disposer that the behavior adds later, and it also restores a failed acquisition. `land` from the operation's `settle` names the landing with a `Landing`, and the lift calls its `start` right after its release. Without `land`, nothing lands, and a lift composed without a landing carries no animation code. The next `acquire` cancels a running landing after it has measured, and so does `cancelLanding`.
 
 **What a behavior does not receive:** the session, its slots, its state or its next step, in types or at runtime.
 
@@ -206,8 +185,8 @@ A throw from a hook, a step, a disposer, a verdict or a platform call reaches th
 Code outside a hook writes behavior state through `requestStep`.
 
 - When no pass is running, the step runs at once. During a pass, it runs between steps, in request order.
-- A step passed with a receiver is called on it, and one passed alone is called with no receiver.
-- The same step requested again before it runs runs once when it comes with the same receiver, or again with none. So a stable `invalidate` coalesces, one method requested for two receivers runs once for each, and closures such as `moveTo` keep their order.
+- A step is a function, and it is called with no receiver. A method is passed bound.
+- The same function requested again before it runs runs once. So a stable `invalidate` coalesces, and closures such as `moveTo` keep their order.
 - **Through the controller,** the step receives the operation that `activate` returned only from the end of activation until the drop or the decision, whichever comes first. Otherwise it receives `null`, including before activation, while a verdict is pending and behind a cancel. So a `moveTo` behind a cancel changes nothing, and neither the view nor a landing moves.
 - **Through a `Drag`,** a request acts only while that operation is the controller's current one, and the same window applies. Afterwards it does nothing, and so does `drag.requestCancel`. A retained `Drag` never reaches a later operation.
 - A throw is a fault under DRI-7.
@@ -223,8 +202,8 @@ When a decision is applied, the order is:
 
 1. Motion closes and the pointer capture is released. The verdict's signal aborts if the decision is a cancel.
 2. The operation's `settle` runs if `start` was reached. A lifted behavior names the landing there with `lift.land`.
-3. `drag.signal` aborts.
-4. `use` disposers run last in first out, each with the outcome and on the receiver it was registered with, if any. Every `use` call is its own entry, so a disposer registered twice runs twice.
+3. `drag.outcome` is written, and `drag.signal` aborts.
+4. `use` disposers run last in first out. Every `use` call is its own entry, so a disposer registered twice runs twice.
 5. With the lift composed, `acquire` registered two disposers before any other `drag.use`: the landing's start, and then the release. So they are the last two of step 4, and the release runs first. After it, the visual's inline declarations and popover state are exactly as they were.
 6. The landing starts in its own disposer, right after the release, through the `Landing` that `land` named, with its target measured only if `settle` named one. It starts even when the release threw, and each throw is reported once.
 7. `end` runs as the next step, in the same task as the decision. A landing does not delay it.
@@ -232,16 +211,16 @@ When a decision is applied, the order is:
 
 **The lift owns what it writes.** From activation to release the lift owns the visual's inline declarations of every property it writes: position and inset, size, margin, `zoom`, `box-sizing`, `transform` and the individual transforms, `transform-origin`, the transitions of every property but custom properties, and padding, border, overflow, `color` and `background-color` where promotion changed them. Step 5 restores them over any write made during the lift. **A commit to one of those properties is made after release, in `end`.** A commit the lift doesn't own, such as DOM order, attributes, classes, custom properties, another element or a model, may be made in the verdict.
 
-Every disposer runs, whatever another one throws. A disposer added after release runs at once, on its receiver, with the operation's outcome, or `null` if destruction released it. After an operation, no placeholder, listener, capture or inline style from the library remains. The only exceptions are a running landing and the click guard, under DRI-11.
+Every disposer runs, whatever another one throws. A disposer added after release runs at once. A disposer reads the outcome from `drag.outcome`, which is `null` only if destruction released the operation. After an operation, no placeholder, listener, capture or inline style from the library remains. The only exceptions are a running landing and the click guard, under DRI-11.
 
 #### DRI-10 — Destruction
 
 `requestDestroy` returns one promise, by identity, on every call. It settles after teardown. Teardown closes the controller first. It then closes motion, aborts a pending verdict, releases the operation and runs controller disposers last in first out. A lifted composition's `cancelLanding` is a controller disposer, and the built-ins register it last, so it runs first.
 
-- Once destruction is applied, no hook runs except `use` disposers, which receive `null`.
+- Once destruction is applied, no hook runs except `use` disposers. An operation that destruction releases has `drag.outcome` `null`.
 - Destruction does not deliver `settle` or `end`, so framework cleanup receives no callback during unmount. An `end` already running finishes.
 - Destruction applied before the decision's terminal step removes that terminal.
-- Disposers, and the lift among them, are released with the same totality as DRI-9, each on its receiver and once per registration. A fault during teardown is reported and doesn't stop it.
+- Disposers, and the lift among them, are released with the same totality as DRI-9, each once per registration. A fault during teardown is reported and doesn't stop it.
 - A later request does nothing. A later `use` runs its disposer at once.
 - Focus is not restored.
 - **The click guard stays until it expires.** It holds no reference to the item, the behavior or the controller, and it runs no consumer code.
@@ -388,6 +367,9 @@ With `targets: dropTargets({ targets })`:
 
 | Date | Entry | Change |
 | --- | --- | --- |
+| 2026-12-09 | Public surface, `DRI-9`, `DRI-10` | **Changed:** a `Drag` disposer takes no argument. **Added:** `drag.outcome`, written at release before `drag.signal` aborts: the outcome, or `null` if destruction released the operation. A disposer used to receive that value as its argument. `DRD-79`, `DRO-23` |
+| 2026-12-09 | Public surface | **Changed:** the step and the disposer that `requestStep` and `use` take, on the controller and on a `Drag`, declare `this: void`, so a function that declares another `this` fails typecheck. They declared no `this` parameter after the row of 2026-12-08, and `this: undefined` before it. `DRD-77` property 1 |
+| 2026-12-08 | Public surface, `DRI-8`, `DRI-9`, `DRI-10` | **Changed:** `requestStep` and `use`, on the controller and on a `Drag`, take a function and nothing else, and call it with no receiver. A step coalesces with the same function. The composition passes `() => lifter.cancelLanding()` to the controller's `use`. They used to take an optional receiver, coalesce a step by step and receiver, and call each disposer on its receiver, and `cancelLanding` was passed with the lifter as its receiver. `DRD-77`, `DRO-22` |
 | 2026-12-08 | `DRI-13` | **Changed:** an item that left the collection and stays in its list lands at its own place, where it stands. It used to land at the gap before the collection's first item, so the visual was drawn away from the drop and flew from there. `DRD-72` property 2, `DRF-56`, #276 |
 | 2026-12-07 | `DRI-13` | **Changed:** a home landing whose gap's anchor, the row after the item's place or the row before it when the item is last, has left the list is skipped with no report too. It used to be reported as `sortable/anchor-outside-container`. `DRD-75` property 4, #632 |
 | 2026-12-07 | `DRI-14`, `DRI-15`, `DRI-22` | **Changed:** at activation, `sortable` writes the lifted visual's four computed margins inline on the placeholder with its size, on the default placeholder and on a factory's, and the placeholder stands for the visual and never for the item. A block column whose margins collapse on both sides of an item meets `y()`'s term with the library's placeholder when every item has the lifted visual's vertical margins. `DRI-22`'s limit states where rows still jump when the visual isn't the item, and its remedy. The placeholder used to have the visual's size and no margins, a consumer gave `[data-drag-placeholder]` the rows' margins, and such a column met the term only then. `DRD-74`, #289 |

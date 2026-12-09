@@ -1,0 +1,6 @@
+// Strips the owner's working copy of spring.ts to JS and exposes its private helpers.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { stripTypeScriptTypes } from 'node:module';
+const src = stripTypeScriptTypes(readFileSync('/workspaces/material-x/packages/core/src/utils/spring.ts', 'utf8'));
+writeFileSync(new URL('./spring.gen.mjs', import.meta.url), src + '\nexport { solve, sample };\n');
+writeFileSync(new URL('./spring.gen.js', import.meta.url), src.replace(/^export /gm, '') + '\nwindow.Spring = Spring; window.solve = solve;\n');

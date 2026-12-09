@@ -1,0 +1,25 @@
+#!/bin/bash
+# Applies each named mutation to packages/drag/src in slot d, runs the browser
+# project in the engine MX_TEST_ENGINES names (Chromium by default), lists the
+# failing rows, and restores src. Usage: mutate.sh <out-file> <name>...
+set -uo pipefail
+OUT="${1:?}"
+shift
+HERE="$(cd "$(dirname "$0")" && pwd)"
+cd /workspaces/worktrees/d/packages/drag
+FILES="${MX_FILES:-}"
+: > "${OUT:?}"
+for name in "$@"; do
+  git checkout -q -- src
+  if ! python3 "${HERE:?}/mutations.py" "$name" >> "$OUT" 2>&1; then
+    echo "## $name: NOT APPLIED" >> "$OUT"
+    continue
+  fi
+  echo "## $name (engine ${MX_TEST_ENGINES:-chromium})" >> "$OUT"
+  git diff --stat -- src | tail -1 >> "$OUT"
+  # shellcheck disable=SC2086
+  aube exec just test-engines --project 'browser*' $FILES 2>&1 | grep -E '^\s+(×|✗)|Test Files|Tests |Error:' | sed 's/ [0-9]*ms$//' | sort | uniq -c >> "$OUT"
+  echo >> "$OUT"
+done
+git checkout -q -- src
+echo "## done" >> "$OUT"

@@ -1,0 +1,204 @@
+# What a type can say about a member that works detached. 2026-12-08, on owner-review-2026-12-08 (e2d372ee9 and the owner's edits).
+
+## 1. this: void in an interface doesn't constrain an implementation
+
+interface Retirable { retire(this: void): void }
+class Axis implements Retirable {
+  #n = 0;
+  retire(): void { this.#n++; }
+}
+const literal: Retirable = { retire() { console.log(this); } };
+const r: Retirable = new Axis();
+const detached = r.retire;
+detached();
+
+$ cd packages/drag && aube exec tsc --ignoreConfig --noEmit --strict --target esnext <scratch>/a.ts
+exit 0
+
+## 2. A this: void overload above an @bind implementation
+# The file was written to packages/drag/src/zz-unbound-probe.ts for the run and removed after it.
+
+import { bind } from '@ydinjs/macros/bind.js';
+
+export class Probe {
+  #n = 0;
+
+  cancel(this: void): void;
+  @bind
+  cancel(): void {
+    this.#n++;
+  }
+
+  plain(): void {
+    this.#n++;
+  }
+}
+
+export interface Contract {
+  retire(this: void): void;
+}
+
+export function use(dispose: () => void): void {
+  dispose();
+}
+
+const probe = new Probe();
+use(probe.cancel);        // line 26
+use(probe.plain);         // line 27
+const contract: Contract = { retire() {} };
+use(contract.retire);     // line 30
+
+$ aube exec tsc --noEmit -p tsconfig.json | grep zz-unbound
+(nothing)
+
+$ aube exec eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --rule '{"@typescript-eslint/unbound-method":"error"}' src/zz-unbound-probe.ts
+   4:3  error  Private class member '#n' is defined but never used  @typescript-eslint/no-unused-private-class-members
+  27:5  error  A method that is not declared with `this: void` may cause unintentional scoping of `this` when separated from its object.
+(line 26, the overloaded @bind method, and line 30, the interface member, aren't reported)
+
+$ tsc --declaration --emitDeclarationOnly of the same file gives:
+export declare class Probe {
+    #private;
+    cancel(this: void): void;
+    plain(): void;
+}
+
+## 3. @bind's expansion of the overloaded method (expand() from the built @ydinjs/macros)
+
+import { expand } from '@ydinjs/macros';
+import * as bindMacros from '@ydinjs/macros/bind.macro.js';
+const r = await expand(`import { bind } from '@ydinjs/macros/bind.js';
+export class Probe {
+  #n = 0;
+  cancel(this: void): void;
+  @bind
+  cancel(): void { this.#n++; }
+}
+`, { '@ydinjs/macros/bind.js': bindMacros });
+console.log(r.code ?? r.diagnostics);
+
+export class Probe {
+  cancel = this.cancel.bind(this);
+  #n = 0;
+  cancel(this: void): void;
+  cancel(): void { this.#n++; }
+}
+
+## 4. oxlint's typescript/no-invalid-void-type and this: void (oxlint 1.93.0)
+# Probe file, written to packages/drag/zz-void-probe.ts for the run and removed after it:
+#   export class P { #n = 0; cancel(this: void): void; cancel(): void { this.#n += 1; } }
+#   export type Bad = string | void;
+
+$ aube exec -- oxlint -c .oxlintrc.json zz-void-probe.ts            # the package's configuration as is
+zz-void-probe.ts:3:16: error typescript(no-invalid-void-type): Use `void` only as a return type or generic type argument.
+zz-void-probe.ts:8:28: error typescript(no-invalid-void-type): Remove `void` from this union type constituent.
+
+# A configuration that extends ../../.oxlintrc.json with a top-level
+#   "rules": { "typescript/no-invalid-void-type": ["error", { "allowAsThisParameter": true }] }
+# gives the same two reports: the shared .oxlintrc.migrated.json sets the rule in an overrides entry for TypeScript files.
+
+# The same setting in an overrides entry, "files": ["**/*.{ts,tsx,mts,cts}"]:
+zz-void-probe.ts:8:28: error typescript(no-invalid-void-type): Use `void` only as a return type, generic type argument, or the type of a `this` parameter.
+
+$ aube exec eslint ... --print-config src/lift.ts   (packages/drag)
+@typescript-eslint/no-invalid-void-type: [0]
+
+## 5. What a standard decorator can do to a method's type (tsc --ignoreConfig --noEmit --strict --target esnext [--lib esnext,dom])
+
+### 5a. A decorator's return doesn't change the member's type
+
+// A decorator can't change a member's type, but its parameter types can refuse one.
+declare function detached<Args extends unknown[], Return>(
+  method: (this: void, ...args: Args) => Return,
+  context: ClassMethodDecoratorContext & { static: false },
+): void;
+
+// A decorator that tries to change the type: its return must fit the method, and the member keeps its declared type.
+declare function widen<T>(
+  method: (this: T) => void,
+  context: ClassMethodDecoratorContext<T>,
+): (this: void) => number;
+
+class Lifter {
+  #n = 0;
+
+  cancelLanding(this: void): void;          // A: overload + decorator
+  @detached
+  cancelLanding(): void {
+    this.#n += 1;
+  }
+
+  @detached                                 // B: no overload
+  forgot(): void {
+    this.#n += 1;
+  }
+
+  #press(this: void, event: string): void;  // C: a private overload
+  @detached
+  #press(event: string): void {
+    this.#n += event.length;
+  }
+
+  @widen                                    // D: a replacement of another type
+  changed(): void {
+    this.#n += 1;
+  }
+
+  run(): void {
+    this.#press('x');
+  }
+}
+
+const l = new Lifter();
+const n: number = l.changed();              // E: does the member's type follow the decorator's return?
+
+$ tsc ... d.ts
+d.ts(44,7): error TS2322: Type 'void' is not assignable to type 'number'.
+(B, a method with no overload, passes `@detached`: a method with no `this` parameter is assignable to `(this: void) => R`.
+ D's replacement of another type compiles, and E shows that the member keeps its declared `void`.)
+
+### 5b. A decorator receives the implementation's type, not the overload's
+
+// The decorator's parameter refuses a method whose type has no `this: void`.
+type DeclaresThisVoid<M> = unknown extends ThisParameterType<M>
+  ? { 'add a `this: void` overload above the method': never }
+  : unknown;
+
+declare function bind<M extends (this: void, ...args: never[]) => unknown>(
+  method: M & DeclaresThisVoid<M>,
+  context: ClassMethodDecoratorContext & { static: false },
+): void;
+
+class Lifter {
+  #n = 0;
+
+  cancelLanding(this: void): void;   // A: overload + decorator
+  @bind
+  cancelLanding(): void {
+    this.#n += 1;
+  }
+
+  @bind                              // B: no overload
+  forgot(): void {
+    this.#n += 1;
+  }
+
+  #press(this: void, event: PointerEvent): void;   // C: a private overload
+  @bind
+  #press(event: PointerEvent): void {
+    this.#n += event.button;
+  }
+
+  run(target: EventTarget): void {
+    target.addEventListener('pointerdown', this.#press);
+  }
+}
+new Lifter();
+
+$ tsc ... check.ts
+check.ts(15,4): error TS1241: Unable to resolve signature of method decorator when called as an expression.
+  Argument of type '() => void' is not assignable to parameter of type '(() => void) & { 'add a `this: void` overload above the method': never; }'.
+check.ts(20,4): error TS1241: (the same, for B)
+check.ts(26,4): error TS1241: (the same, for C, with '(event: PointerEvent) => void')
+check.ts(32,44): error TS2345: (the probe's own listener typing, unrelated)
+(A, which has the overload, is refused like B: the check can't tell them apart. C's private overload with `this: void` is accepted by tsc.)

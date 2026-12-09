@@ -1,6 +1,6 @@
 /* eslint-disable import-x/no-relative-packages */
 import { defineConfig, type Config } from 'eslint/config';
-import base from '../../eslint.config.ts';
+import base, { bindOverloadRestriction } from '../../eslint.config.ts';
 
 /** The DOM methods that add, move or copy a node. */
 const ADDING_METHODS = [
@@ -41,6 +41,9 @@ const config: readonly Config[] = defineConfig(...base, {
           'AssignmentExpression > MemberExpression.left[computed=false][property.name=/^(?:innerHTML|outerHTML)$/]',
         message: RULE,
       },
+      // This list replaces the root's for these files (`repo:RD-150`
+      // property 4).
+      bindOverloadRestriction,
     ],
   },
 });

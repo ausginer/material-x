@@ -1,0 +1,42 @@
+// The events and promises of one Animation that to() replaces, in one engine: node spring-replaced-events.mjs <engine>
+import { readFileSync } from 'node:fs';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
+const ROOT = '/workspaces/worktrees/c';
+const pw = createRequire(`${ROOT}/packages/core/package.json`)('playwright');
+const lib = stripTypeScriptTypes(readFileSync(`${ROOT}/packages/core/src/utils/spring.ts`, 'utf8')).replace(/^export /gm, '') + '\nwindow.Spring = Spring;';
+const html = `<!doctype html><style>@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.e{--k:700;--z:0.9;--p:0.25}</style><body></body>`;
+const engine = process.argv[2];
+const br = await pw[engine].launch();
+const page = await br.newPage();
+await page.setContent(html);
+await page.addScriptTag({ content: lib });
+const out = await page.evaluate(async () => {
+  const frames = (n) => new Promise((res) => { const t = () => (n-- ? requestAnimationFrame(t) : res()); t(); });
+  const run = async (label, first, second, gap) => {
+    const e = document.createElement('div'); e.className = 'e'; document.body.append(e);
+    const s = new Spring(e, '--p', '--k', '--z');
+    const log = [];
+    const t0 = performance.now();
+    first(s);
+    const a = e.getAnimations()[0];
+    for (const k of ['cancel', 'finish', 'remove']) a.addEventListener(k, () => log.push(`${k}@${Math.round(performance.now() - t0)}`));
+    a.finished.then(() => log.push(`finished:resolved@${Math.round(performance.now() - t0)}`), (err) => log.push(`finished:${err.name}`));
+    const duration = a.effect.getComputedTiming().duration;
+    await frames(gap);
+    log.push(`before:${a.playState}/t=${Math.round(a.currentTime)}`);
+    second(s);
+    log.push(`after:${a.playState}/effect=${a.effect === null ? 'null' : 'set'}`);
+    await frames(30);
+    log.push(`later:${a.playState}/t=${a.currentTime}`);
+    return `${label} (duration ${duration}): ${log.join(' ')}`;
+  };
+  return [
+    await run('to then to', (s) => s.to(1), (s) => s.to(0), 2),
+    await run('to then set', (s) => s.to(1), (s) => s.set(0.5), 2),
+    await run('set then to', (s) => s.set(0.5), (s) => s.to(1), 2),
+    await run('to then to, same task', (s) => s.to(1), (s) => s.to(0), 0),
+  ];
+});
+console.log(engine); for (const l of out) console.log('  ' + l);
+await br.close();

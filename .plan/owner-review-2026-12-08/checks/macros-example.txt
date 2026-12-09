@@ -1,0 +1,25 @@
+# packages/macros, 2026-12-09: just clean-build and build, the suite, then the example recipe's steps up to the dev server, each run directly
+--- aube exec just build
+✔ Build complete in 104ms
+--- aube exec just test
+ Test Files  4 passed (4)
+      Tests  113 passed (113)
+--- node example/expand.ts
+exit 0
+--- (cd example/lib && tsdown --config tsdown.config.ts --logLevel warn)
+exit 0
+--- example/lib/dist/public.d.ts
+/**
+ * `@bind` on a public method: a field under the method's name binds it. The
+ * plugin strips this module's types after the expansion, so rolldown reads
+ * the field beside its method as JavaScript.
+ */
+export declare class PublicCounter {
+  count: number;
+  increment(this: void): number;
+}
+--- node example/lib/run.ts
+the built Counter, its detached private method: count is 1
+the built PublicCounter, its detached public method: 2
+--- vite build --config example/vite.config.ts
+exit 0

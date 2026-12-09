@@ -1,0 +1,204 @@
+# The Spring's composite order: the current form (base, 6d1c62edd), (c) and (c+cancel), and (b) from Architect B's run.
+# base: no persist(), the Animation made at construction and recreated once the browser removed it.
+# (b): cancel, then element.animate() at each call, as main's #524 form. (c): one KeyframeEffect, a new Animation of it at each call.
+# (c+cancel): (c), cancelling the previous Animation first. The variants are in probes/spring-order-variants.diff.txt.
+# Probes: probes/spring-order-cases.js.txt, run by probes/spring-order-run.mjs.txt; the 200-call collection by
+# probes/spring-order-gc.js.txt and probes/spring-order-gc-run.mjs.txt; the per-frame retarget by probes/spring-order-per-frame.mjs.txt.
+# Ordering cases: c1 a Spring made, a later 300 ms animation of the property, then to(0.9); c2 Spring a to(0.9), Spring b
+# made later set(0.3), then a.to(0.6); c3 an infinite animation of the property running, set(0.1) then to(0.9); c4 set(0.1),
+# a later animation with duration 0, set(0.9) in the same frame; e1 set(0.1), a later 300 ms animation, to(0.9); e2 two
+# Springs made a then b, b.set(0.3), a.to(0.9). The later animation always animates --p to 0.5.
+
+## run 1, 2026-12-09, the architect: base, (c), (c+cancel); Chromium, Firefox, WebKit (Playwright)
+chromium base c1_idleThenForeign   {"end":0.5,"want":0.9}
+chromium base c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.3,"want":0.6}
+chromium base c3_foreignInfinite   {"held":0.5,"wantHeld":0.1,"end":0.5,"want":0.9}
+chromium base c4_sameFrame         {"end":0.5,"want":0.9,"anims":1}
+chromium base e1_overlap           {"end":0.5,"want":0.9}
+chromium base e2_firstMadeMoves    {"mid":0.3,"end":0.3,"want":0.9}
+chromium base oneLive              {"maxOnElement":1,"end":1}
+chromium base abandoned200         {"anims":1,"value":1,"recalcUs200":18.5,"recalcUs1":7}
+chromium base perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+chromium base twoInTask            {"maxDiff":0,"within":true}
+chromium base held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":0.9,"anims":1}
+chromium base cost                 {"setUs":5.5,"toUs":73.8,"toPerFrameUs":501.7,"animsAfter":1}
+chromium base oldAnimation         {"events":"held:finish","held":"finished/active/effect:yes","running":"same","docAnims":1}
+chromium base gc                   {"how":"gc()","controlCollected":false,"heldCollected":false,"runningCollected":false,"heldIsCurrent":true}
+chromium c    c1_idleThenForeign   {"end":0.9,"want":0.9}
+chromium c    c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.6,"want":0.6}
+chromium c    c3_foreignInfinite   {"held":0.1,"wantHeld":0.1,"end":0.9,"want":0.9}
+chromium c    c4_sameFrame         {"end":0.9,"want":0.9,"anims":1}
+chromium c    e1_overlap           {"end":0.9,"want":0.9}
+chromium c    e2_firstMadeMoves    {"mid":0.8817,"end":0.9,"want":0.9}
+chromium c    oneLive              {"maxOnElement":1,"end":1}
+chromium c    abandoned200         {"anims":1,"value":1,"recalcUs200":18.25,"recalcUs1":7.75}
+chromium c    perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+chromium c    twoInTask            {"maxDiff":0,"within":true}
+chromium c    held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":0.9,"anims":1}
+chromium c    cost                 {"setUs":5.3,"toUs":93.7,"toPerFrameUs":530,"animsAfter":1}
+chromium c    oldAnimation         {"events":"held:finish running:finish","held":"finished/active/effect:null","running":"finished/active/effect:null","docAnims":1}
+chromium c    gc                   {"how":"gc()","controlCollected":false,"heldCollected":true,"runningCollected":true,"heldIsCurrent":false}
+chromium c+cancel c1_idleThenForeign   {"end":0.9,"want":0.9}
+chromium c+cancel c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.6,"want":0.6}
+chromium c+cancel c3_foreignInfinite   {"held":0.1,"wantHeld":0.1,"end":0.9,"want":0.9}
+chromium c+cancel c4_sameFrame         {"end":0.9,"want":0.9,"anims":1}
+chromium c+cancel e1_overlap           {"end":0.9,"want":0.9}
+chromium c+cancel e2_firstMadeMoves    {"mid":0.8818,"end":0.9,"want":0.9}
+chromium c+cancel oneLive              {"maxOnElement":1,"end":1}
+chromium c+cancel abandoned200         {"anims":1,"value":1,"recalcUs200":16.5,"recalcUs1":8.25}
+chromium c+cancel perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+chromium c+cancel twoInTask            {"maxDiff":0,"within":true}
+chromium c+cancel held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":0.9,"anims":1}
+chromium c+cancel cost                 {"setUs":10.8,"toUs":94.3,"toPerFrameUs":515,"animsAfter":1}
+chromium c+cancel oldAnimation         {"events":"held:cancel running:cancel","held":"idle/active/effect:null","running":"idle/active/effect:null","docAnims":1}
+chromium c+cancel gc                   {"how":"gc()","controlCollected":false,"heldCollected":true,"runningCollected":true,"heldIsCurrent":false}
+firefox  base c1_idleThenForeign   {"end":0.5,"want":0.9}
+firefox  base c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.3,"want":0.6}
+firefox  base c3_foreignInfinite   {"held":0.5,"wantHeld":0.1,"end":0.5,"want":0.9}
+firefox  base c4_sameFrame         {"end":0.5,"want":0.9,"anims":1}
+firefox  base e1_overlap           {"end":0.5,"want":0.9}
+firefox  base e2_firstMadeMoves    {"mid":0.3,"end":0.3,"want":0.9}
+firefox  base oneLive              {"maxOnElement":1,"end":1}
+firefox  base abandoned200         {"anims":1,"value":1,"recalcUs200":12.5,"recalcUs1":12.5}
+firefox  base perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+firefox  base twoInTask            {"maxDiff":0,"within":true}
+firefox  base held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":0.9,"anims":1}
+firefox  base cost                 {"setUs":17,"toUs":125,"toPerFrameUs":466.7,"animsAfter":1}
+firefox  base oldAnimation         {"events":"held:finish","held":"finished/active/effect:yes","running":"same","docAnims":1}
+firefox  base gc                   {"how":"churn","controlCollected":false,"heldCollected":false,"runningCollected":false,"heldIsCurrent":true}
+firefox  c    c1_idleThenForeign   {"end":0.9,"want":0.9}
+firefox  c    c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.6,"want":0.6}
+firefox  c    c3_foreignInfinite   {"held":0.1,"wantHeld":0.1,"end":0.9,"want":0.9}
+firefox  c    c4_sameFrame         {"end":0.9,"want":0.9,"anims":1}
+firefox  c    e1_overlap           {"end":0.9,"want":0.9}
+firefox  c    e2_firstMadeMoves    {"mid":0.8819,"end":0.9,"want":0.9}
+firefox  c    oneLive              {"maxOnElement":1,"end":1}
+firefox  c    abandoned200         {"anims":1,"value":1,"recalcUs200":20,"recalcUs1":10}
+firefox  c    perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+firefox  c    twoInTask            {"maxDiff":0,"within":true}
+firefox  c    held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":0.9,"anims":1}
+firefox  c    cost                 {"setUs":24,"toUs":68,"toPerFrameUs":516.7,"animsAfter":1}
+firefox  c    oldAnimation         {"events":"held:finish running:finish","held":"finished/active/effect:null","running":"finished/active/effect:null","docAnims":1}
+firefox  c    gc                   {"how":"churn","controlCollected":false,"heldCollected":false,"runningCollected":false,"heldIsCurrent":false}
+firefox  c+cancel c1_idleThenForeign   {"end":0.9,"want":0.9}
+firefox  c+cancel c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.6,"want":0.6}
+firefox  c+cancel c3_foreignInfinite   {"held":0.1,"wantHeld":0.1,"end":0.9,"want":0.9}
+firefox  c+cancel c4_sameFrame         {"end":0.9,"want":0.9,"anims":1}
+firefox  c+cancel e1_overlap           {"end":0.9,"want":0.9}
+firefox  c+cancel e2_firstMadeMoves    {"mid":0.8815,"end":0.9,"want":0.9}
+firefox  c+cancel oneLive              {"maxOnElement":1,"end":1}
+firefox  c+cancel abandoned200         {"anims":1,"value":1,"recalcUs200":47.5,"recalcUs1":42.5}
+firefox  c+cancel perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+firefox  c+cancel twoInTask            {"maxDiff":0,"within":true}
+firefox  c+cancel held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":0.9,"anims":1}
+firefox  c+cancel cost                 {"setUs":19,"toUs":112,"toPerFrameUs":683.3,"animsAfter":1}
+firefox  c+cancel oldAnimation         {"events":"held:cancel running:cancel","held":"idle/active/effect:null","running":"idle/active/effect:null","docAnims":1}
+firefox  c+cancel gc                   {"how":"churn","controlCollected":false,"heldCollected":false,"runningCollected":false,"heldIsCurrent":false}
+webkit   base c1_idleThenForeign   {"end":0.5,"want":0.9}
+webkit   base c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.3,"want":0.6}
+webkit   base c3_foreignInfinite   {"held":0.5,"wantHeld":0.1,"end":0.5,"want":0.9}
+webkit   base c4_sameFrame         {"end":0.5,"want":0.9,"anims":1}
+webkit   base e1_overlap           {"end":0.5,"want":0.9}
+webkit   base e2_firstMadeMoves    {"mid":0.3,"end":0.3,"want":0.9}
+webkit   base oneLive              {"maxOnElement":1,"end":1}
+webkit   base abandoned200         {"anims":1,"value":1,"recalcUs200":110,"recalcUs1":67.5}
+webkit   base perFrame             {"maxDiff":0.0017000000000000348,"within":false}
+webkit   base twoInTask            {"maxDiff":0,"within":true}
+webkit   base held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":"n/a","anims":1}
+webkit   base cost                 {"setUs":12,"toUs":235,"toPerFrameUs":516.7,"animsAfter":1}
+webkit   base oldAnimation         {"events":"held:finish","held":"finished/active/effect:yes","running":"same","docAnims":1}
+webkit   base gc                   {"how":"churn","controlCollected":false,"heldCollected":false,"runningCollected":false,"heldIsCurrent":true}
+webkit   c    c1_idleThenForeign   {"end":0.9,"want":0.9}
+webkit   c    c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.6,"want":0.6}
+webkit   c    c3_foreignInfinite   {"held":0.1,"wantHeld":0.1,"end":0.9,"want":0.9}
+webkit   c    c4_sameFrame         {"end":0.9,"want":0.9,"anims":1}
+webkit   c    e1_overlap           {"end":0.9,"want":0.9}
+webkit   c    e2_firstMadeMoves    {"mid":0.871,"end":0.9,"want":0.9}
+webkit   c    oneLive              {"maxOnElement":1,"end":1}
+webkit   c    abandoned200         {"anims":1,"value":1,"recalcUs200":55,"recalcUs1":57.5}
+webkit   c    perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+webkit   c    twoInTask            {"maxDiff":0,"within":true}
+webkit   c    held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":"n/a","anims":1}
+webkit   c    cost                 {"setUs":15,"toUs":139,"toPerFrameUs":533.3,"animsAfter":1}
+webkit   c    oldAnimation         {"events":"held:finish running:finish","held":"finished/active/effect:null","running":"finished/active/effect:null","docAnims":1}
+webkit   c    gc                   {"how":"churn","controlCollected":true,"heldCollected":false,"runningCollected":false,"heldIsCurrent":false}
+webkit   c+cancel c1_idleThenForeign   {"end":0.9,"want":0.9}
+webkit   c+cancel c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.6,"want":0.6}
+webkit   c+cancel c3_foreignInfinite   {"held":0.1,"wantHeld":0.1,"end":0.9,"want":0.9}
+webkit   c+cancel c4_sameFrame         {"end":0.9,"want":0.9,"anims":1}
+webkit   c+cancel e1_overlap           {"end":0.9,"want":0.9}
+webkit   c+cancel e2_firstMadeMoves    {"mid":0.8702,"end":0.9,"want":0.9}
+webkit   c+cancel oneLive              {"maxOnElement":1,"end":1}
+webkit   c+cancel abandoned200         {"anims":1,"value":1,"recalcUs200":42.5,"recalcUs1":22.5}
+webkit   c+cancel perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+webkit   c+cancel twoInTask            {"maxDiff":0,"within":true}
+webkit   c+cancel held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":"n/a","anims":1}
+webkit   c+cancel cost                 {"setUs":13,"toUs":108,"toPerFrameUs":416.7,"animsAfter":1}
+webkit   c+cancel oldAnimation         {"events":"held:cancel running:cancel","held":"idle/active/effect:null","running":"idle/active/effect:null","docAnims":1}
+webkit   c+cancel gc                   {"how":"churn","controlCollected":false,"heldCollected":true,"runningCollected":true,"heldIsCurrent":false}
+
+## Architect B's run, 2026-12-09: (b), from its results.json
+chromium b    c1_idleThenForeign   {"end":0.9,"want":0.9}
+firefox  b    c1_idleThenForeign   {"end":0.9,"want":0.9}
+webkit   b    c1_idleThenForeign   {"end":0.9,"want":0.9}
+chromium b    c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.6,"want":0.6}
+firefox  b    c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.6,"want":0.6}
+webkit   b    c2_secondWhileRunning {"mid":0.3,"wantMid":0.3,"end":0.6,"want":0.6}
+chromium b    c3_foreignInfinite   {"held":0.1,"wantHeld":0.1,"end":0.9,"want":0.9}
+firefox  b    c3_foreignInfinite   {"held":0.1,"wantHeld":0.1,"end":0.9,"want":0.9}
+webkit   b    c3_foreignInfinite   {"held":0.1,"wantHeld":0.1,"end":0.9,"want":0.9}
+chromium b    c4_sameFrame         {"end":0.9,"want":0.9,"anims":1}
+firefox  b    c4_sameFrame         {"end":0.9,"want":0.9,"anims":1}
+webkit   b    c4_sameFrame         {"end":0.9,"want":0.9,"anims":1}
+chromium b    e1_overlap           {"end":0.9,"want":0.9}
+firefox  b    e1_overlap           {"end":0.9,"want":0.9}
+webkit   b    e1_overlap           {"end":0.9,"want":0.9}
+chromium b    e2_firstMadeMoves    {"mid":0.8817,"end":0.9,"want":0.9}
+firefox  b    e2_firstMadeMoves    {"mid":0.8815,"end":0.9,"want":0.9}
+webkit   b    e2_firstMadeMoves    {"mid":0.8718,"end":0.9,"want":0.9}
+chromium b    oneLive              {"maxOnElement":1,"end":1}
+firefox  b    oneLive              {"maxOnElement":1,"end":1}
+webkit   b    oneLive              {"maxOnElement":1,"end":1}
+chromium b    abandoned200         {"anims":1,"value":1,"recalcUs200":20,"recalcUs1":8}
+firefox  b    abandoned200         {"anims":1,"value":1,"recalcUs200":40,"recalcUs1":37.5}
+webkit   b    abandoned200         {"anims":1,"value":1,"recalcUs200":47.5,"recalcUs1":20}
+chromium b    perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+firefox  b    perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+webkit   b    perFrame             {"maxDiff":0.0015000000000000568,"within":false}
+chromium b    twoInTask            {"maxDiff":0,"within":true}
+firefox  b    twoInTask            {"maxDiff":0,"within":true}
+webkit   b    twoInTask            {"maxDiff":0,"within":true}
+chromium b    held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":0.9,"anims":1}
+firefox  b    held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":0.9,"anims":1}
+webkit   b    held                 {"held":0.9,"move":0.9,"reinsert":0.9,"displayNone":0.9,"moveBefore":"n/a","anims":1}
+chromium b    cost                 {"setUs":6.7,"toUs":235.9,"toPerFrameUs":841.7,"animsAfter":1}
+firefox  b    cost                 {"setUs":43,"toUs":198,"toPerFrameUs":816.7,"animsAfter":1}
+webkit   b    cost                 {"setUs":17,"toUs":112,"toPerFrameUs":550,"animsAfter":1}
+chromium b    oldAnimation         {"events":"held:cancel running:cancel","held":"idle/active/effect:yes","running":"idle/active/effect:yes","docAnims":1}
+firefox  b    oldAnimation         {"events":"held:cancel running:cancel","held":"idle/active/effect:yes","running":"idle/active/effect:yes","docAnims":1}
+webkit   b    oldAnimation         {"events":"held:cancel running:cancel","held":"idle/active/effect:yes","running":"idle/active/effect:yes","docAnims":1}
+
+## 200 calls on one Spring, alternating to and set; WeakRefs to the replaced Animations after forced collection
+## (gc() in Chromium, allocation churn elsewhere). alive: replaced Animations still reachable. controlAlive: plain objects.
+### 80 rounds, 180 frames
+chromium c         {"old":189,"alive":0,"controlAlive":0,"events":{"finish":10,"cancel":0,"remove":0}}
+chromium c+cancel  {"old":189,"alive":0,"controlAlive":0,"events":{"finish":0,"cancel":10,"remove":0}}
+firefox  c         {"old":189,"alive":189,"controlAlive":0,"events":{"finish":10,"cancel":0,"remove":0}}
+firefox  c+cancel  {"old":189,"alive":189,"controlAlive":0,"events":{"finish":0,"cancel":10,"remove":0}}
+webkit   c         {"old":189,"alive":189,"controlAlive":0,"events":{"finish":15,"cancel":0,"remove":0}}
+webkit   c+cancel  {"old":189,"alive":0,"controlAlive":0,"events":{"finish":10,"cancel":10,"remove":0}}
+### 300 rounds, 600 frames
+firefox  b         {"old":189,"alive":0,"controlAlive":0,"events":{"finish":0,"cancel":10,"remove":0}}
+firefox  c+cancel  {"old":189,"alive":0,"controlAlive":0,"events":{"finish":0,"cancel":10,"remove":0}}
+firefox  c         {"old":189,"alive":0,"controlAlive":0,"events":{"finish":10,"cancel":0,"remove":0}}
+firefox  c+cancel  {"old":189,"alive":189,"controlAlive":0,"events":{"finish":0,"cancel":10,"remove":0}}
+webkit   c         {"old":189,"alive":189,"controlAlive":0,"events":{"finish":15,"cancel":0,"remove":0}}
+webkit   c+cancel  {"old":189,"alive":0,"controlAlive":0,"events":{"finish":10,"cancel":10,"remove":0}}
+
+## to(1) again every frame against one to(1), from rest at 0, A = 1
+chromium base      {"singleSettlesAtFrame":13,"maxBefore":0.00124,"maxAfter":0.0015,"over":"12:0.99868/0.99744 14:1/1.00114 15:1/1.0015 16:1/1.00147 17:1/1.00126"}
+chromium c+cancel  {"singleSettlesAtFrame":13,"maxBefore":0.00128,"maxAfter":0.00151,"over":"12:0.998756/0.997481 14:1/1.00114 15:1/1.00151 16:1/1.00147 17:1/1.00126"}
+firefox  base      {"singleSettlesAtFrame":13,"maxBefore":0.0012,"maxAfter":0.0015,"over":"12:0.998529/0.997329 14:1/1.00111 15:1/1.0015 16:1/1.00148 17:1/1.00126 18:1/1.00101"}
+firefox  c+cancel  {"singleSettlesAtFrame":13,"maxBefore":0.00129,"maxAfter":0.0015,"over":"12:0.998714/0.997427 14:1/1.00113 15:1/1.0015 16:1/1.00147 17:1/1.00127"}
+webkit   base      {"singleSettlesAtFrame":13,"maxBefore":0.00067,"maxAfter":0.00187,"over":"13:1/0.998134 15:1/1.001215 16:1/1.001512 17:1/1.001463 18:1/1.00126 19:1/1.001011"}
+webkit   c+cancel  {"singleSettlesAtFrame":13,"maxBefore":0.00084,"maxAfter":0.00152,"over":"13:1/0.998486 15:1/1.00128 16:1/1.00152 17:1/1.001433 18:1/1.001214"}

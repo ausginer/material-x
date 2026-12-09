@@ -1,0 +1,35 @@
+# RD-150 witnesses, 2026-12-09, on owner-review-2026-12-08 at fc817fe4c with Part B's edits
+
+## property 4: @bind removed from Gesture's raise; just lint in packages/drag
+194:  raise(error: unknown): void {
+  194:3  error  A `this: void` overload needs `@bind` on its implementation (repo:RD-150 property 4)  no-restricted-syntax
+✖ 1 problem (1 error, 0 warnings)
+exit: lint failed as above
+
+## property 4: @bind replaced with another decorator, @logged (undeclared: the selector reads syntax only); just lint in packages/drag
+  194:3  error  A `this: void` overload needs `@bind` on its implementation (repo:RD-150 property 4)  no-restricted-syntax
+✖ 1 problem (1 error, 0 warnings)
+
+## property 4: eslint --print-config packages/material-x/src/button/button.ts, no-restricted-syntax
+[
+ 2,
+ {
+  "selector": "CallExpression > MemberExpression.callee[computed=false][property.name=/^(?:createElement|append|appendChild|prepend|insertBefore|insertAdjacentElement|insertAdjacentHTML|insertAdjacentText|replaceChildren|replaceWith|before|after|cloneNode|importNode)$/]",
+  "message": "CONTRIBUTING.md Part I, Shadow tree structure: a component's template holds every element of its shadow tree, with the parts that the build composes into it (repo:RD-136)"
+ },
+ {
+  "selector": "AssignmentExpression > MemberExpression.left[computed=false][property.name=/^(?:innerHTML|outerHTML)$/]",
+  "message": "CONTRIBUTING.md Part I, Shadow tree structure: a component's template holds every element of its shadow tree, with the parts that the build composes into it (repo:RD-136)"
+ },
+ {
+  "selector": "MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'] + MethodDefinition[value.type='FunctionExpression']:not(:has(> Decorator[expression.name='bind']))",
+  "message": "A `this: void` overload needs `@bind` on its implementation (repo:RD-150 property 4)."
+ }
+]
+
+## properties 1 to 3: git grep for an eslint-disable directive naming unbound-method, in code files
+(none)
+
+## property 5: root just lint-fix changed no file (git diff identical before and after); then the root just lint
+ NX   20 tasks: 20 succeeded
+exit 0

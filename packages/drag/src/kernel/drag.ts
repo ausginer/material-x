@@ -1,5 +1,4 @@
 import type { Writable } from 'type-fest';
-import type { List as CallbackList } from './callbacks.ts';
 import type { Outcome } from './outcome.ts';
 
 export interface Fallible {
@@ -7,11 +6,11 @@ export interface Fallible {
 }
 
 /**
- * Cleanup for an operation. It receives the outcome, or `null` on destruction,
- * where neither `settle` nor `end` runs. A disposer added after release runs at
+ * Cleanup for an operation. On destruction, neither `settle` nor `end` runs, so
+ * a rollback reads `drag.outcome` here. A disposer added after release runs at
  * once.
  */
-export type DragDisposer = (outcome: Outcome | null) => void;
+export type DragDisposer = (this: void) => void;
 
 /**
  * One operation, as a behavior sees it. The coordinates change between hooks, so
@@ -28,25 +27,28 @@ export type Drag<Operation = unknown> = Readonly<{
   /** Aborts when the operation releases its presentation. */
   signal: AbortSignal;
   /**
-   * Runs `dispose` when the operation releases its presentation, last in first
-   * out. It receives the outcome, or `null` when destruction released the
-   * operation. Added after release, it runs at once. Called with no receiver.
+   * `undefined` until the operation releases its presentation, then the outcome
+   * it released with, or `null` when destruction released it. Written right
+   * before `signal` aborts, so an `abort` listener, every disposer and `end`
+   * read it, and it doesn't change after that.
    */
-  use(dispose: (this: undefined, outcome: Outcome | null) => void): void;
+  outcome?: Outcome | null;
   /**
-   * As above, with `dispose` called on `receiver`. Every call is its own
-   * registration, so the same disposer registered twice runs twice.
+   * Runs `dispose` when the operation releases its presentation, last in first
+   * out, and every disposer runs whatever another one throws. Added after
+   * release, it runs at once. A disposer that needs the outcome reads `outcome`.
+   * It is called as a function, with no receiver, so pass a bound method or an
+   * arrow. Every call is its own entry, so a disposer registered twice runs
+   * twice.
    */
-  use<Receiver extends object>(
-    dispose: (this: Receiver, outcome: Outcome | null) => void,
-    receiver: Receiver,
-  ): void;
+  use(dispose: DragDisposer): void;
   /**
    * Runs `step` in a pass: at once when no pass is running, otherwise between
    * steps, in request order. The same step requested again before it runs runs
-   * once. The step receives the operation `activate` returned, from the end of
-   * activation until the drop or the decision, and `null` otherwise. Called with
-   * no receiver.
+   * once: steps coalesce by identity. The step receives the operation `activate`
+   * returned, from the end of activation until the drop or the decision, and
+   * `null` otherwise. It is called as a function, with no receiver, so pass a
+   * bound method or an arrow.
    *
    * Acts only while this operation is the controller's current one, so a
    * retained `Drag` never reaches a later operation. Afterwards it does nothing:
@@ -56,57 +58,10 @@ export type Drag<Operation = unknown> = Readonly<{
    * write operation state through this. Foreign code can run during any DOM write
    * the kernel makes, and a direct write would change the running step.
    */
-  requestStep(
-    step: (this: undefined, operation: Operation | null) => void,
-  ): void;
-  /**
-   * As above, with `step` called on `receiver`. The same step requested again
-   * before it runs runs once only when it comes with the same receiver, so one
-   * method requested for two receivers runs once for each.
-   */
-  requestStep<Receiver extends object>(
-    step: (this: Receiver, operation: Operation | null) => void,
-    receiver: Receiver,
-  ): void;
+  requestStep(step: (this: void, operation: Operation | null) => void): void;
   /** Acts only while this operation is current and undecided. */
   requestCancel(reason?: unknown): void;
 }>;
 
 /** `Drag` as the kernel writes it. No public entry exports it. */
 export type KernelDrag<Operation> = Writable<Drag<Operation>>;
-
-/**
- * Runs one disposer added after release, on its receiver or with none. A throw
- * is reported through `raise`, called on the controller.
- */
-export function runDragDisposer<Argument>(
-  dispose: (this: object | undefined, argument: Argument) => void,
-  argument: Argument,
-  controller: Fallible,
-  receiver: object | undefined,
-): void {
-  try {
-    dispose.call(receiver, argument);
-  } catch (error) {
-    controller.raise(error);
-  }
-}
-
-/**
- * Runs every disposer in `disposers`, a list `stack()` made, so last in first
- * out. A throw is reported through `raise`, called on the controller, and the
- * walk continues.
- */
-export function runDisposers<Argument>(
-  disposers: CallbackList<Argument>,
-  argument: Argument,
-  controller: Fallible,
-): void {
-  while (!disposers.empty) {
-    try {
-      disposers.run(argument);
-    } catch (error) {
-      controller.raise(error);
-    }
-  }
-}

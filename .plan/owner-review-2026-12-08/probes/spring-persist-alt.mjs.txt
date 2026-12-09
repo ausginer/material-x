@@ -1,0 +1,35 @@
+// persist() against recreating the Animation once the browser removed it.
+import { readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+const pw = createRequire('/workspaces/material-x/packages/core/package.json')('playwright');
+const html = `<!doctype html><style>@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.e{--k:700;--z:0.3;--p:0.25;width:10px}</style><div class=e id=a></div><div class=e id=b></div>`;
+const fn = async () => {
+  const el = document.getElementById('a'), p = () => +getComputedStyle(el).getPropertyValue('--p');
+  const frames = (n) => new Promise((r) => { const t = () => (n-- ? requestAnimationFrame(t) : r()); t(); });
+  const out = {};
+  // An abandoned Spring per connection.
+  let last; for (let i = 0; i < 200; i++) (last = new Spring(el, '--p', '--k', '--z')).set(i / 200);
+  await frames(2); out.abandoned = [el.getAnimations().length, p()];
+  // The last one still works, and a retarget runs.
+  last.to(0.5); await frames(30); out.lastStillMoves = +p().toFixed(3);
+  // One long-lived Spring under a later fill-forwards animation of the same property.
+  const b = document.getElementById('b'), q = () => +getComputedStyle(b).getPropertyValue('--p'), s = new Spring(b, '--p', '--k', '--z');
+  s.set(0.1); b.animate([{ '--p': 0.5 }], { duration: 0, fill: 'forwards' }); await frames(2);
+  s.set(0.9); await frames(2); out.afterLaterAnimation = q();
+  s.to(0.2); await frames(2); out.retargetAfterThat = +q().toFixed(3); out.bAnimations = b.getAnimations().length;
+  // Hot path: every frame retarget for 40 frames, the number of animations alive.
+  const c = document.createElement('div'); c.className = 'e'; document.body.append(c);
+  const h = new Spring(c, '--p', '--k', '--z'); let maxAlive = 0;
+  for (let i = 0; i < 40; i++) { h.to(i % 2); await frames(1); maxAlive = Math.max(maxAlive, c.getAnimations().length); }
+  out.hotPathMaxAlive = maxAlive;
+  return out;
+};
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const br = await pw[name].launch();
+  for (const file of ['spring.gen.js', 'spring.recreate.js']) {
+    const page = await br.newPage(); await page.setContent(html); await page.addScriptTag({ content: readFileSync(new URL(file, import.meta.url), 'utf8') });
+    console.log(name.padEnd(8), (file === 'spring.gen.js' ? 'current' : 'no persist()').padEnd(9), JSON.stringify(await page.evaluate(fn)));
+  }
+  await br.close();
+}

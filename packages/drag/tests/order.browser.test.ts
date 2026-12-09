@@ -58,6 +58,7 @@ describe('drag:DRI-9 and drag:DRI-12 release order', () => {
   it('should start the landing before the focus call', async () => {
     const list = focusableList(4);
     const seen: number[] = [];
+    // oxlint-disable-next-line typescript/unbound-method -- the native method, restored afterwards and called with `.call`
     const { focus: nativeFocus } = HTMLElement.prototype;
 
     onCleanup(() => {

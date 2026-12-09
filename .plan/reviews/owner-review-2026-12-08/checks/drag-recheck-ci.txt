@@ -1,0 +1,23 @@
+# verify run 48270474141 on 89e95ecdb (https://github.com/ausginer/material-x/actions/runs/48270474141): conclusion success.
+# Jobs: scope, static, measurements, docs, chromium, firefox, webkit, verify success; records and deploy skipped.
+
+## firefox job 148187091372: drag's affected files, then the job's totals
+ ✓  browser/drag/firefox (firefox)  tests/landing.browser.test.ts (57 tests)
+ ✓  browser/drag/firefox (firefox)  tests/displacement.browser.test.ts (140 tests)
+ ✓  browser/drag/firefox (firefox)  tests/input.browser.test.ts (18 tests)
+ ✓  browser/drag/firefox (firefox)  tests/callbacks.browser.test.ts (18 tests)
+ Test Files  228 passed | 1 skipped (229)
+      Tests  8527 passed | 1 expected fail | 373 skipped (8901)
+
+## webkit job 148187091232: drag's affected files, then the job's totals
+ ✓  browser/drag/webkit (webkit)  tests/landing.browser.test.ts (57 tests)
+ ✓  browser/drag/webkit (webkit)  tests/displacement.browser.test.ts (140 tests)
+ ✓  browser/drag/webkit (webkit)  tests/input.browser.test.ts (18 tests)
+ ✓  browser/drag/webkit (webkit)  tests/callbacks.browser.test.ts (18 tests)
+ Test Files  227 passed | 2 skipped (229)
+      Tests  8295 passed | 3 expected fail | 603 skipped (8901)
+
+## chromium job 148187091649: drag's affected files, then the job's totals
+ (the log lists no per-file line here; Chromium is read locally)
+ Test Files  327 passed (327)
+      Tests  10957 passed | 25 skipped (10982)

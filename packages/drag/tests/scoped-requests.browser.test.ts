@@ -72,7 +72,7 @@ describe('drag:DRI-8 scoped requests', () => {
   it('should give a late disposer the outcome after destruction of a concluded operation', async () => {
     const list = makeList(2);
     let kept: Drag | null = null;
-    const seen: Array<Outcome | null> = [];
+    const seen: Array<Outcome | null | undefined> = [];
     const controller = managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate: (drag) => ({
@@ -87,8 +87,8 @@ describe('drag:DRI-8 scoped requests', () => {
 
     await dragAndDrop('#r0', 40);
     await controller.requestDestroy();
-    kept!.use((outcome) => {
-      seen.push(outcome);
+    kept!.use(() => {
+      seen.push(kept!.outcome);
     });
     expect(log).toEqual(['skipped']);
     expect(seen).toEqual([{ type: 'skipped' }]);
@@ -97,7 +97,7 @@ describe('drag:DRI-8 scoped requests', () => {
   it('should give a late disposer null when destruction released its operation', async () => {
     const list = makeList(2);
     let kept: Drag | null = null;
-    const seen: Array<Outcome | null> = [];
+    const seen: Array<Outcome | null | undefined> = [];
     const controller = managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate: (drag) => ({
@@ -109,8 +109,8 @@ describe('drag:DRI-8 scoped requests', () => {
 
     await grab('#r0');
     await controller.requestDestroy();
-    kept!.use((outcome) => {
-      seen.push(outcome);
+    kept!.use(() => {
+      seen.push(kept!.outcome);
     });
     await release();
     expect(seen).toEqual([null]);

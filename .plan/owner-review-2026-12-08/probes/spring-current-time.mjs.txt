@@ -1,0 +1,18 @@
+// Cost of Animation#currentTime, with a style change pending, against a style read.
+import { createRequire } from 'node:module';
+const pw = createRequire('/workspaces/material-x/packages/core/package.json')('playwright');
+const probe = () => {
+  const el = document.createElement('div'); document.body.append(el);
+  const a = el.animate([{ opacity: 0 }, { opacity: 1 }], 10000);
+  const time = (f) => { const t0 = performance.now(); for (let i = 0; i < 100000; i++) f(i); return +((performance.now() - t0) * 10).toFixed(3); };
+  return {
+    'currentTime (ns)': time(() => a.currentTime),
+    'currentTime, style dirtied each time (ns)': time((i) => { el.style.width = `${i % 50}px`; a.currentTime; }),
+    'getComputedStyle read, style dirtied (ns)': time((i) => { el.style.width = `${i % 50}px`; getComputedStyle(el).width; }),
+  };
+};
+for (const name of ['chromium', 'firefox', 'webkit']) {
+  const b = await pw[name].launch(); const p = await b.newPage(); await p.setContent('<!doctype html>');
+  await p.evaluate(probe); console.log(name.padEnd(8), JSON.stringify(await p.evaluate(probe)));
+  await b.close();
+}

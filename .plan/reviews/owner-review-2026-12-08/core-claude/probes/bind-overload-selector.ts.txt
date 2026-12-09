@@ -1,0 +1,61 @@
+// Written 2026-12-09 by the reviewer. Placed for its run as packages/core/src/zz-selector-probe.ts, linted from
+// packages/core with `aube exec eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts <file>` and
+// `aube exec oxlint -f unix <file>`, and removed. Output: checks/lint.txt.
+import { bind as b } from '@ydinjs/macros/bind.js';
+import * as macros from '@ydinjs/macros/bind.js';
+import { bind } from '@ydinjs/macros/bind.js';
+
+const other = (_: unknown, __: unknown): void => {};
+
+export class Probe {
+  count = 0;
+
+  // S1 no decorator: expect reported
+  s1(this: void): number;
+  s1(): number { return this.count; }
+
+  // S2 another decorator: expect reported
+  s2(this: void): number;
+  @other s2(): number { return this.count; }
+
+  // S3 this: void on the first overload, another overload last, no @bind
+  s3(this: void): number;
+  s3(this: void, x: number): number;
+  s3(x?: number): number { return this.count + (x ?? 0); }
+
+  // S4 this: void overload first, a plain overload last, no @bind
+  s4(this: void): number;
+  s4(x: number): number;
+  s4(x?: number): number { return this.count + (x ?? 0); }
+
+  // S5 aliased bind: the macro binds it
+  s5(this: void): number;
+  @b s5(): number { return this.count; }
+
+  // S6 namespace bind: the macro binds it
+  s6(this: void): number;
+  @macros.bind s6(): number { return this.count; }
+
+  // S7 @bind: expect clean
+  s7(this: void): number;
+  @bind s7(): number { return this.count; }
+
+  // S8 private, no decorator
+  #s8(this: void): number;
+  #s8(): number { return this.count; }
+
+  // S9 'void' through an alias type
+  s9(this: Nothing): number;
+  s9(): number { return this.count; }
+
+  // S10 this: undefined
+  s10(this: undefined): number;
+  s10(): number { return this.count; }
+
+  read(): unknown[] {
+    // detached reads, so oxlint shows which overloads it accepts
+    const { s1, s2, s3, s4, s5, s6, s7, s9, s10 } = this;
+    return [s1, s2, s3, s4, s5, s6, s7, this.#s8, s9, s10];
+  }
+}
+type Nothing = void;

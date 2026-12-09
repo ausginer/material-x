@@ -9,3 +9,5 @@
 **The owner drops the remaining receiver and destructuring guarantees altogether:** the project no longer tells users which members may be called detached and which may not. The owner also wants TSDoc on `Invalidatable` and `Retirable`.
 
 **Applied by `DRD-69`.** At `988643dc9`, typecheck reports an unused `@ts-expect-error` at `tests/callbacks.declaration.test.ts:197`, which `DRD-69` property 4 removes with its test.
+
+**Read with `DRO-22` (2026-12-08),** the owner's direction to remove the receiver argument for `@bind`. This direction stands in full: `Lifter.cancelLanding` is called on the lifter, and a consumer passes an arrow that calls it to `use`. The text above is unchanged.

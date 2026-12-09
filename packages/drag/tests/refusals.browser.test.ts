@@ -59,7 +59,7 @@ describe('drag:DRI-1 a request does not change the running step', () => {
         },
       });
 
-      panel.use(lifter.cancelLanding);
+      panel.use(() => lifter.cancelLanding());
       ReactionProbe.react = () => {
         ReactionProbe.react = null;
         log.push(`request:${asked}`);

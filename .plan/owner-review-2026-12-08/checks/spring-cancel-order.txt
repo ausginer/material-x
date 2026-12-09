@@ -1,0 +1,26 @@
+# Item 18: bash .plan/owner-review-2026-12-08/spring-cancel-order.sh on 576e20a2e, 2026-12-09
+## the cancel first, as committed
+== chromium
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== firefox
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== webkit
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+
+## the effect changed before the cancel
+== chromium
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== firefox
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== webkit
+     × should cancel the animation that a set replaces in the next frame
+     × should cancel the animation that a shorter spring replaces after its end
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 47 passed (49)
+

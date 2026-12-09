@@ -1,6 +1,6 @@
 #### DRD-53 — Callback lists are made by `queue()` and `stack()` in `kernel/callbacks.ts`, and insert through a stored array method
 
-**Status:** active, decided on 2026-11-12 on the owner's direction, from the owner's commit `1d304128b`. Amends `DRD-35` property 5 and `DRD-36` properties 1, 3 and 4, and answers `DRO-14` item 1. [`size-pass-unit-handoff.md`](../size-pass-unit-handoff.md) completes it outside `src`. `example: resize handle` is 8 B over its ceiling from `1d304128b`. **Completed on 2026-11-12** at `15e9d1ef2` and accepted ([assessment](../size-pass-unit-assessment.md))
+**Status:** active, decided on 2026-11-12 on the owner's direction, from the owner's commit `1d304128b`. Amends `DRD-35` property 5 and `DRD-36` properties 1, 3 and 4, and answers `DRO-14` item 1. [`size-pass-unit-handoff.md`](../size-pass-unit-handoff.md) completes it outside `src`. `example: resize handle` is 8 B over its ceiling from `1d304128b`. **Completed on 2026-11-12** at `15e9d1ef2` and accepted ([assessment](../size-pass-unit-assessment.md)) **Superseded on 2026-12-08 by `DRD-77`,** whole. `DRD-77` is unimplemented, so the code holds this decision until `DRD-77`'s pull request.
 
 **`src/kernel/callbacks.ts` exports the factories `queue()` and `stack()`, and its class `List` only as a type. A list holds `Array.prototype.unshift` or `push` and calls it on its array to insert. The owner's commit `1d304128b` is the implementation in `src`, and [`size-pass-unit-handoff.md`](../size-pass-unit-handoff.md) completes what refers to the old module outside `src`.**
 
@@ -51,3 +51,5 @@ Minified: −2 B on the rows without `sortable`, and +6 B on the three with it. 
 - **Properties 1 and 4 hold.** The browser test and the allocation probe import the module's namespace and make every list with `queue()` or `stack()`. The size test expects `src/kernel/callbacks.ts`. `callbacks.ts`'s class comment and `drag.ts`'s `runDisposers` JSDoc no longer name a method's name or `CallbackList.stack()`.
 - **The owner's code changed only in those two comments.** The commit reads 0/0/0 against `1d304128b` on every row.
 - **The allocation probe,** run once and not gated: `queue()` and `stack()` 72 B each empty and 239 B used, against 32 B and 167 B for a bare array.
+
+**Superseded 2026-12-08 by `DRD-77`:** `kernel/callbacks.ts` goes. The text above is unchanged.

@@ -113,7 +113,7 @@ export function canvasGroup(
         element.classList.add('moving');
       }
 
-      drag.use((outcome) => {
+      drag.use(() => {
         cancelAnimationFrame(handle);
         handle = 0;
         guide(null, null);
@@ -122,7 +122,7 @@ export function canvasGroup(
           element.classList.remove('moving');
           element.style.translate = '';
 
-          if (outcome?.type !== 'verdict') {
+          if (drag.outcome?.type !== 'verdict') {
             element.style.left = `${left}px`;
             element.style.top = `${top}px`;
           }

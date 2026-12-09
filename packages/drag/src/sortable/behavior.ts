@@ -1,3 +1,4 @@
+import { bind } from '@ydinjs/macros/bind.js';
 import type { Admission, Behavior, Drag } from '../draggable.ts';
 import type { Lifter } from '../lift.ts';
 import { FrameTask, listenForInvalidation } from '../shared/invalidation.ts';
@@ -81,12 +82,11 @@ function updateInsertion(operation: SortableOperation | null): void {
 
 /**
  * The behavior `draggable` runs for one root: admission and activation. Each
- * step it requests is the same function on every request, or the axis's method
- * passed with the axis, so the kernel coalesces a step requested again before it
- * runs. A function it creates to hand elsewhere is created once per instance, or
- * once per operation when it closes over the operation. It holds only
- * controller-lifetime values, and the operation reads the ones it needs through
- * it.
+ * step it requests is the same function on every request, so the kernel
+ * coalesces a step requested again before it runs. A function it creates to
+ * hand elsewhere is created once per instance, or once per operation when it
+ * closes over the operation. It holds only controller-lifetime values, and the
+ * operation reads the ones it needs through it.
  */
 export class SortableBehavior implements Behavior<
   PressState,
@@ -124,7 +124,12 @@ export class SortableBehavior implements Behavior<
     this.#measuredBox = config.box ?? config.visual ?? null;
   }
 
-  /** Step, on `invalidate()`: re-reads the collection and rebases the gap. */
+  /**
+   * Step, on `invalidate()`: re-reads the collection and rebases the gap. Bound,
+   * because the controller passes it to `requestStep` alone.
+   */
+  invalidate(this: void, operation: SortableOperation | null): void;
+  @bind
   invalidate(operation: SortableOperation | null): void {
     if (operation) {
       operation.rebase(this.#pull());
@@ -198,9 +203,7 @@ export class SortableBehavior implements Behavior<
       margin,
     );
 
-    drag.use(() => {
-      placeholder.remove();
-    });
+    drag.use(() => placeholder.remove());
 
     drag.item.after(placeholder);
 
@@ -215,12 +218,14 @@ export class SortableBehavior implements Behavior<
       drag.requestStep(updateInsertion);
     });
 
-    drag.use(() => {
-      frame.cancel();
-    });
-    drag.use(this.axis.retire, this.axis);
+    drag.use(() => frame.cancel());
+    // The axis is a third party's, so its members are called on it, through
+    // functions made once per operation. One function per operation lets the
+    // invalidation steps it requests coalesce.
+    drag.use(() => this.axis.retire());
+    const invalidate = (): void => this.axis.invalidate();
     listenForInvalidation(this.#window, drag.signal, () => {
-      drag.requestStep(this.axis.invalidate, this.axis);
+      drag.requestStep(invalidate);
     });
 
     const operation = new SortableOperation(

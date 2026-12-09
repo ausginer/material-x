@@ -97,7 +97,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0', 0, 20);
     await commands.pointerUp();
     expect(row('r0').getAnimations()).toEqual([]);
@@ -135,7 +135,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await dragAndDrop('#r1', 30);
     expect(outcomes).toEqual([{ type: 'skipped' }]);
     expect(faultMessages()).toHaveLength(1);
@@ -276,8 +276,9 @@ describe('drag:DRI-13 landing', () => {
             },
           };
         },
-      }).use(lifter.cancelLanding);
+      }).use(() => lifter.cancelLanding());
 
+      // oxlint-disable-next-line typescript/unbound-method -- the native method, restored afterwards and called with `.call`
       const { animate: nativeAnimate } = Element.prototype;
 
       Element.prototype.animate = function animate(keyframes, options) {
@@ -387,7 +388,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0', 0, 45);
     await commands.pointerUp();
 
@@ -422,7 +423,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0', 0, 45);
     await commands.pointerUp();
 
@@ -464,7 +465,7 @@ describe('drag:DRI-13 landing', () => {
           },
         };
       },
-    }).use(lifter.cancelLanding);
+    }).use(() => lifter.cancelLanding());
     await grab('#r0', 0, 45);
     await release();
     expect(faults.map((fault) => fault.cause)).toEqual([hidden]);

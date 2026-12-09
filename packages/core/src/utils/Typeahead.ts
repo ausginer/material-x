@@ -69,10 +69,9 @@ export class Typeahead<T> {
     this.#time = time;
     this.#text += character.toLowerCase();
 
-    const text = this.#text;
-    const first = String.fromCodePoint(text.codePointAt(0)!);
-    const isRepeated = text.replaceAll(first, '') === '';
-    const search = isRepeated ? first : text;
+    const first = String.fromCodePoint(this.#text.codePointAt(0)!);
+    const isRepeated = this.#text.replaceAll(first, '') === '';
+    const search = isRepeated ? first : this.#text;
     const from = isRepeated ? active : this.#origin;
     // An item that isn't in `items` starts the search at the first one.
     const start = from === undefined ? 0 : items.indexOf(from) + 1;

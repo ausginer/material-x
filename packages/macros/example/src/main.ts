@@ -4,12 +4,14 @@ import { bind } from '@ydinjs/macros/bind.js';
 class Counter {
   count = 0;
 
+  increment(this: void): void;
   @bind
   increment(): void {
     this.count += 1;
     render();
   }
 
+  #describe(this: void, label: string): string;
   @bind #describe(label: string): string {
     return `${label}: count is ${this.count}`;
   }
@@ -25,6 +27,7 @@ class Counter {
   }
 
   firstSeen(): string {
+    // oxlint-disable-next-line typescript/unbound-method -- `@once` wraps it per instance and calls it on that instance
     const read = this.#firstSeen;
 
     return read();
@@ -51,7 +54,6 @@ function render(): void {
   ].join('\n');
 }
 
-// eslint-disable-next-line @typescript-eslint/unbound-method -- @bind binds it to each instance
 const { increment } = counter;
 increment();
 document.querySelector('#increment')!.addEventListener('click', increment);

@@ -1,0 +1,94 @@
+// Adversarial probes of the committed Spring (b9e5f62d1), one engine per run: node spring-attack.mjs <engine>
+import { readFileSync } from 'node:fs';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
+const ROOT = '/workspaces/worktrees/c';
+const pw = createRequire(`${ROOT}/packages/core/package.json`)('playwright');
+const lib = stripTypeScriptTypes(readFileSync(`${ROOT}/packages/core/src/utils/spring.ts`, 'utf8')).replace(/^export /gm, '') + '\nwindow.Spring = Spring;';
+const html = `<!doctype html><style>@property --p{syntax:'<number>';inherits:false;initial-value:0}
+.e{--k:700;--z:0.9;--p:0.25;width:10px;height:2px}</style><body><div id=a></div><div id=b></div><iframe id=f srcdoc="<!doctype html><style>@property --p{syntax:'<number>';inherits:false;initial-value:0}.e{--k:700;--z:0.9;--p:0.25}</style><body></body>"></iframe></body>`;
+const engine = process.argv[2];
+const br = await pw[engine].launch();
+const page = await br.newPage();
+await page.setContent(html);
+await page.waitForFunction(() => document.querySelector('iframe').contentDocument?.readyState === 'complete');
+await page.addScriptTag({ content: lib });
+const out = await page.evaluate(async () => {
+  const r = {};
+  const frames = (n) => new Promise((res) => { const t = () => (n-- ? requestAnimationFrame(t) : res()); t(); });
+  const mk = (parent = document.body) => { const e = parent.ownerDocument.createElement('div'); e.className = 'e'; parent.append(e); return e; };
+  const v = (e) => +getComputedStyle(e).getPropertyValue('--p');
+  const S = (e) => new Spring(e, '--p', '--k', '--z');
+  let unhandled = 0;
+  window.addEventListener('unhandledrejection', (ev) => { unhandled++; ev.preventDefault(); });
+
+  // 1. One animation at every point: alternate to/set 50 times in one task and across frames.
+  { const e = mk(), s = S(e); const counts = new Set();
+    for (let i = 0; i < 50; i++) { (i % 2 ? s.set(i / 50) : s.to(i / 50)); counts.add(e.getAnimations().length); if (i % 10 === 0) await frames(1); }
+    r.oneAnimationCounts = [...counts]; }
+
+  // 2. Events and promises of replaced Animations, unawaited and awaited.
+  { const e = mk(), s = S(e); const ev = { cancel: 0, finish: 0, remove: 0 }; const states = [];
+    let rejected = [], resolved = 0;
+    for (let i = 0; i < 6; i++) {
+      i % 2 ? s.set(0.5) : s.to(i % 4 ? 1 : 0);
+      const a = e.getAnimations()[0];
+      for (const k of Object.keys(ev)) a.addEventListener(k, () => ev[k]++);
+      if (i === 2) a.finished.then(() => resolved++, (err) => rejected.push(err.name));
+      await frames(2);
+    }
+    await frames(3);
+    r.replacedEvents = ev; r.awaitedFinishedOfReplaced = { resolved, rejected };
+    r.unhandledRejections = unhandled; }
+
+  // 3. A held value across DOM moves.
+  { const e = mk(document.querySelector('#a')), s = S(e); s.set(0.7); await frames(1);
+    const seen = {};
+    document.querySelector('#b').append(e); seen.moved = v(e);
+    e.remove(); await frames(1); document.body.append(e); seen.reinserted = v(e);
+    e.style.display = 'none'; await frames(1); e.style.display = ''; seen.displayNone = v(e);
+    if (Element.prototype.moveBefore) { document.querySelector('#a').moveBefore(e, null); seen.moveBefore = v(e); } else seen.moveBefore = 'unsupported';
+    seen.animations = e.getAnimations().length;
+    // to() after the moves moves from 0.7
+    s.to(0.1); const a = e.getAnimations()[0]; a.pause(); a.currentTime = 0; seen.toStartsAt = v(e);
+    // 3b. Adopted into the iframe: held, then to() on the iframe's timeline.
+    const fdoc = document.querySelector('#f').contentDocument;
+    s.set(0.6); await frames(1); fdoc.body.append(e); seen.adoptedHeld = +fdoc.defaultView.getComputedStyle(e).getPropertyValue('--p');
+    s.to(0.2); const fa = e.getAnimations()[0]; seen.adoptedTimeline = fa.timeline === fdoc.timeline ? 'iframe' : fa.timeline === document.timeline ? 'parent' : 'other';
+    await frames(30); seen.adoptedAfter30Frames = +fdoc.defaultView.getComputedStyle(e).getPropertyValue('--p');
+    r.domMoves = seen; }
+
+  // 4. Retarget every frame against one call (to 1 from 0) — committed source.
+  { const a = mk(), b = mk(), s1 = S(a), s2 = S(b); s1.set(0); s2.set(0); await frames(2); s1.to(1); s2.to(1);
+    let settled = null, maxBefore = 0, maxAfter = 0, moved = 0;
+    for (let i = 0; i < 60; i++) { await frames(1); const va = v(a), d = Math.abs(va - v(b));
+      if (v(b) > 0) moved = 1;
+      if (settled === null && va === 1) settled = i;
+      if (settled === null) maxBefore = Math.max(maxBefore, d); else maxAfter = Math.max(maxAfter, d);
+      s2.to(1); }
+    r.perFrame = { settled, maxBefore: +maxBefore.toFixed(5), maxAfter: +maxAfter.toFixed(5), retargetedMoves: !!moved, end: v(b) }; }
+
+  // 4b. Retarget every frame to a moving target (pointer-like), compared with no gap: never stuck.
+  { const e = mk(), s = S(e); s.set(0); await frames(2); const trace = [];
+    for (let i = 0; i < 30; i++) { s.to(i / 30); await frames(1); trace.push(+v(e).toFixed(3)); }
+    r.perFrameMovingTarget = trace.filter((_, i) => i % 5 === 4); }
+
+  // 5. 200 springs, each to() (running), on one property: after settle, how many animations.
+  { const e = mk(); const ss = []; for (let i = 0; i < 200; i++) { const s = S(e); s.to(i / 200); ss.push(s); }
+    const running = e.getAnimations().length; await frames(60);
+    r.twoHundredRunning = { whileRunning: running, afterSettle: e.getAnimations().length, value: v(e) }; }
+
+  // 6. Externally cancelled animation, then to(): where does it start (the idle branch).
+  { const e = mk(), s = S(e); s.set(0.8); await frames(1); e.getAnimations()[0].cancel();
+    const shown = v(e); s.to(0.1); const a = e.getAnimations()[0]; a.pause(); a.currentTime = 0;
+    r.afterExternalCancel = { shownAfterCancel: shown, toStartsAt: v(e) }; }
+
+  // 7. Removed by the browser (covered by a later finished animation), the other cancelled, then to().
+  { const e = mk(), s = S(e); s.set(0.8); await frames(1);
+    const o = e.animate({ '--p': 0.5 }, { duration: 0, fill: 'forwards' }); await frames(3);
+    const mine = e.getAnimations().length; o.cancel(); const shown = v(e);
+    s.to(0.1); const a = e.getAnimations().at(-1); a.pause(); a.currentTime = 0;
+    r.removedThenOtherCancelled = { animationsBeforeCancel: mine, shownAfterOtherCancel: shown, toStartsAt: v(e) }; }
+  return r;
+});
+console.log(engine, JSON.stringify(out, null, 0));
+await br.close();
