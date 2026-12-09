@@ -1,6 +1,6 @@
 #### DRD-78 — `unbound-method` applies to `packages/drag`, an internal method that the library passes detached declares `this: void` above its `@bind`, and every other detachment carries its reason
 
-**Status:** active, decided on 2026-12-08 by the architect on the owner's direction `DRO-22`, on `owner-review-2026-12-08`. **Unimplemented:** [`owner-review-plan.md`](../../../../.plan/owner-review-2026-12-08/owner-review-plan.md) Part A lists the work. **Implemented** by #653: properties 2, 4 and 5. Properties 1, 3 and 6 name where the lint is configured, which waits on the owner. Supersedes `DRD-37`.
+**Status:** active, decided on 2026-12-08 by the architect on the owner's direction `DRO-22`, on `owner-review-2026-12-08`. **Unimplemented:** [`owner-review-plan.md`](../../../../.plan/owner-review-2026-12-08/owner-review-plan.md) Part A lists the work. **Implemented** by #653: properties 1, 2 and 4 to 6. Property 3's directive form is owed (the note of 2026-12-09). Supersedes `DRD-37`.
 
 **Decided on 2026-12-08 by the architect.** Property 1 and property 3's suppressions are the owner's direction (`DRO-22`). Property 2, the `this: void` declaration, is the Explainer's proposal, which the owner read before he asked for everything to be written down. **The owner confirmed it on 2026-12-08** (the note of that date). `.scripts/next-id.sh` handed out the number.
 
@@ -18,7 +18,7 @@
 
 **Required properties:**
 
-1. **The rule applies.** `packages/drag/eslint.config.ts` loses its block that turns `@typescript-eslint/unbound-method` off, with its comment that cites `drag:DRD-37`. The package lints its TypeScript files with the shared configuration's `error`.
+1. **The rule applies, as [`repo:RD-150`](../../../../.plan/decisions/RD-150.md) says.** oxlint's type-aware `typescript/unbound-method` reports in `packages/drag` at `error`. `packages/drag/eslint.config.ts` imports the root's, and has no block of its own that turns a form of the rule off or on.
 2. **An internal method that the library passes detached declares it.** Such a method is bound by `@bind`, and a `this: void` overload directly above the implementation is its signature:
 
    ```ts
@@ -30,11 +30,10 @@
    - **No public member works detached.** `DRO-21` stands for every member of a controller, of a `Lifter` and of a `Drag`. `Lifter.cancelLanding` is a plain method, called on the lifter. The library's compositions and a consumer pass `() => lifter.cancelLanding()` to the controller's `use`.
    - **What it doesn't check:** TypeScript doesn't require `@bind` under the overload, and the decorator receives the implementation's type, not the overload's, so its own signature can't require one either ([reading](../../../../.plan/owner-review-2026-12-08/checks/this-void.txt), section 5). The two lines are adjacent, and a row that runs the method through the site that passes it shows a missing `@bind`.
 
-3. **Every other detachment carries its reason.** A site that reads a method without calling it, and isn't covered by property 2, has one `eslint-disable-next-line @typescript-eslint/unbound-method -- <reason>`, line-scoped. No file disables the rule. The reason says why the detachment is safe, as _"restored as the original and called with `.call`"_. A suppression without a reason is a finding.
+3. **Every other detachment carries its reason,** in `repo:RD-150` property 3's form: one `// oxlint-disable-next-line typescript/unbound-method -- <reason>`, on the line above the site. No file disables the rule. The reason says why the detachment is safe, as _"restored as the original and called with `.call`"_. A suppression without a reason is a finding.
 4. **A member of a third party's interface is never detached** (`drag:DRD-77` property 6), so no `src` site suppresses the rule for one.
 5. **No suppression in `src` is expected** once properties 2 and 4 hold. The tests keep their suppressions for saved prototype methods and spies.
-6. **oxlint accepts `this: void`.** `packages/drag/.oxlintrc.json` sets `typescript/no-invalid-void-type` to `["error", { "allowAsThisParameter": true }]` in an `overrides` entry for the package's TypeScript files. The rule stays on, so `void` elsewhere, as in `string | void`, is still reported. ESLint doesn't run the rule in this package (`--print-config` gives `0`).
-   - _Why an `overrides` entry:_ the shared `.oxlintrc.migrated.json` sets the rule inside an `overrides` entry for TypeScript files, and that entry outranks a top-level `rules` in the package's configuration. A top-level setting left both reports; the entry left only the union's ([reading](../../../../.plan/owner-review-2026-12-08/checks/this-void.txt), section 4).
+6. **oxlint accepts `this: void`** by the root `.oxlintrc.json`'s override that `repo:RD-150` property 1 names, which keeps `typescript/no-invalid-void-type` on with `allowAsThisParameter: true`. `packages/drag/.oxlintrc.json` sets nothing of its own for it, and `void` elsewhere, as in `string | void`, is still reported.
 
 **What this supersedes:**
 
@@ -59,3 +58,14 @@
   - property 2 said that _"`Lifter.cancelLanding` is the one such public member"_, with the overload as its public signature, and gave the consumer's lint as the reason;
   - the reading's bullet on `cancelLanding` said that the composition passes it _"by design"_.
 - **`DRO-21` and `DRD-69` stand in full** for `cancelLanding`, except `DRD-69` property 2's receiver argument, which `DRD-77` removes.
+
+**Dated 2026-12-09 by the architect: properties 1, 3 and 6 defer to [`repo:RD-150`](../../../../.plan/decisions/RD-150.md),** the owner's answer (a) to OR-lint, which puts the rule in oxlint for the whole repository, as his `81a357ae6` does. The decision is amended in place, because it isn't on `main`. Properties 2, 4 and 5 stand.
+
+- **What this note changed:** property 1, property 3 and property 6, and the status's last sentence, which said _"Properties 1, 3 and 6 name where the lint is configured, which waits on the owner."_ The texts they replace:
+
+  > 1. **The rule applies.** `packages/drag/eslint.config.ts` loses its block that turns `@typescript-eslint/unbound-method` off, with its comment that cites `drag:DRD-37`. The package lints its TypeScript files with the shared configuration's `error`.
+  >
+  > 2. **Every other detachment carries its reason.** A site that reads a method without calling it, and isn't covered by property 2, has one `eslint-disable-next-line @typescript-eslint/unbound-method -- <reason>`, line-scoped. No file disables the rule. The reason says why the detachment is safe, as _"restored as the original and called with `.call`"_. A suppression without a reason is a finding.
+  >
+  > 3. **oxlint accepts `this: void`.** `packages/drag/.oxlintrc.json` sets `typescript/no-invalid-void-type` to `["error", { "allowAsThisParameter": true }]` in an `overrides` entry for the package's TypeScript files. The rule stays on, so `void` elsewhere, as in `string | void`, is still reported. ESLint doesn't run the rule in this package (`--print-config` gives `0`).
+  >    - _Why an `overrides` entry:_ the shared `.oxlintrc.migrated.json` sets the rule inside an `overrides` entry for TypeScript files, and that entry outranks a top-level `rules` in the package's configuration. A top-level setting left both reports; the entry left only the union's ([reading](../../../../.plan/owner-review-2026-12-08/checks/this-void.txt), section 4).

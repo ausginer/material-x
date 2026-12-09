@@ -1,0 +1,16 @@
+# Read by the architect on 2026-12-09 at 53b916a7b, from packages/drag, on tests/displacement-sink.browser.test.ts line 56,
+# whose next line saves Element.prototype.getBoundingClientRect. The file was restored with `git checkout` after each edit.
+
+## ESLint, the directive as committed: `// eslint-disable-next-line @typescript-eslint/unbound-method -- <reason>`
+$ eslint -c eslint.config.ts tests/displacement-sink.browser.test.ts
+  56:3  warning  Unused eslint-disable directive (no problems were reported from '@typescript-eslint/unbound-method')
+✖ 1 problem (0 errors, 1 warning)
+  0 errors and 1 warning potentially fixable with the `--fix` option.
+$ eslint ... --fix-dry-run --format json tests/displacement-sink.browser.test.ts
+output present: true  still has directive: false      # `--fix`, as `just lint-fix` runs it, deletes the directive
+
+## oxlint
+- the ESLint form, as committed: no report
+- line 56 rewritten as `// oxlint-disable-next-line typescript/unbound-method -- <reason>`: no report
+- line 56 deleted:
+tests/displacement-sink.browser.test.ts:56:38: error typescript(unbound-method): Avoid referencing unbound methods which may cause unintentional scoping of `this`. help: If your function does not access `this`, you can annotate it with `this: void`, or consider using an arrow function instead.

@@ -84,6 +84,18 @@ Each item states the property and the row that shows it. "Existing" means a row 
 
 **The order of checks.** `aube exec nx run @ydinjs/macros:build` before `drag`'s tests, or `aube exec nx run @ydinjs/drag:test`. After any aube command that writes `package-lock.json`, `aube install --frozen-lockfile --force`, and `node_modules/@ydinjs/` lists the workspace packages.
 
+## Part B: the lint, `repo:RD-150` (2026-12-09)
+
+Added by the architect at `53b916a7b`, on the owner's answer (a) to OR-lint, which the coordinator relayed. [`repo:RD-150`](../decisions/RD-150.md) is the rule, and `drag:DRD-78` properties 1, 3 and 6 defer to it. The owner's `81a357ae6` already holds `RD-150` property 1's configuration. Each item states what #653's implementer owes.
+
+13. **The check of property 4.** The root `eslint.config.ts` has a `no-restricted-syntax` entry that reports a `this: void` overload whose implementation has no `@bind` ([reading](checks/bind-overload-selector.txt)). `packages/material-x/eslint.config.ts`, whose `src` block sets its own `no-restricted-syntax`, includes the entry in its list.
+14. **The comments of property 6.** `eslint.base.config.ts`'s comment that places the rule at the end of `eslint.config.ts`, and the root `.oxlintrc.json`'s comment on `no-invalid-void-type`, name `RD-150` and say that oxlint runs the rule.
+15. **The `@bind` methods read detached** (property 2) get a `this: void` overload directly above their `@bind`, and their sites lose the suppression: in `packages/core/tests/bind.browser.test.ts`, `#decrement` and `increment`; in `packages/macros/example/lib/src`, `counter.ts`'s `#report` and `public.ts`'s `increment`, which `example/lib/run.ts` reads; in `packages/macros/example/src/main.ts`, `#describe` and `increment`; and `.scripts/fixtures/macros/counter.ts`'s `increment`, which `.scripts/macros.node.test.ts` reads.
+16. **The other detachments** (property 3) carry `// oxlint-disable-next-line typescript/unbound-method -- <reason>`: drag's 13 sites in `tests` now in the ESLint form, and `tests/activation.browser.test.ts` line 234, which has the oxlint form and no reason; `packages/macros/example/src/main.ts`'s read of `#firstSeen`, whose reason names `@once`; `packages/site/src/snapshot/page.ts`'s three; and `.scripts/ce-hmr.ts`'s two, whose reasons move from the comment above into the directive. No `eslint-disable` directive names `unbound-method` afterwards.
+17. **`drag:DRD-77`'s `this: void` on the step and disposer types,** with its declaration rows, as its note of 2026-12-09 lists.
+
+**Checks.** The root `just lint` exits 0. `RD-150`'s witnesses: `@bind` removed from `Gesture`'s `raise`, and replaced with another decorator, each fail `just lint` in drag on its line; `eslint --print-config` for a file in `packages/material-x/src` lists the entry; `just lint-fix` at the root removes no suppression, and `just lint` then exits 0. Typecheck passes in core, macros, drag and the root. `packages/core/tests/bind.browser.test.ts`, the macros suite after `aube exec just build` with the example's library build and run, and `.scripts/macros.node.test.ts` pass. `aube exec just size` in `packages/drag` reads every row unchanged, because an overload is a type.
+
 ## Open
 
 - **The exact-version check** waits for the architect's issue.

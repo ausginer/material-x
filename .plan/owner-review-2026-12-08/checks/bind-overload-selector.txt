@@ -1,0 +1,8 @@
+# ESLint, run by the architect on 2026-12-09 at 53b916a7b from packages/drag, on probes/bind-overload-selector.ts.txt placed at src/zz-bind-probe.ts:
+#   eslint -c eslint.config.ts --rule '<below>' src/zz-bind-probe.ts
+# rule: {"no-restricted-syntax":["error",{"selector":"MethodDefinition[value.type='TSEmptyBodyFunctionExpression'][value.params.0.name='this'][value.params.0.typeAnnotation.typeAnnotation.type='TSVoidKeyword'] + MethodDefinition[value.type='FunctionExpression']:not(:has(> Decorator[expression.name='bind']))","message":"a this: void overload whose implementation has no @bind"}]}
+# Expected: lines 11 (missing), 13 (wrongDecorator) and 20 (#privMissing); not 8 (ok) or 17 (#priv, two overloads).
+# Another form of the @bind test was read and rejected: ':not(:has(> Decorator > Identifier[name=\'bind\']))' also reported 8 and 17.
+11:3  error  a this: void overload whose implementation has no @bind        no-restricted-syntax
+13:3  error  a this: void overload whose implementation has no @bind        no-restricted-syntax
+20:3  error  a this: void overload whose implementation has no @bind        no-restricted-syntax
