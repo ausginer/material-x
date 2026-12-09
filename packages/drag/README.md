@@ -178,11 +178,11 @@ Hooks also have `drag.requestStep` and `drag.requestCancel`. **They are scoped t
 
 ### Cleanup with `use`
 
-`drag.use(dispose)` runs when the operation releases its presentation, last in first out, and every disposer runs whatever another one throws. Like a step, a disposer is called with no receiver, so pass an arrow, as in `drag.use(() => this.release())`, or a bound method. Every `use` call is its own registration, so the same disposer registered twice runs twice. A disposer receives the outcome, or `null` when destruction released the operation, where neither `settle` nor `end` runs. A disposer added after release runs at once with the same value. So one disposer can state a rollback:
+`drag.use(dispose)` runs when the operation releases its presentation, last in first out, and every disposer runs whatever another one throws. Like a step, a disposer is called with no receiver, so pass an arrow, as in `drag.use(() => this.release())`, or a bound method. Every `use` call is its own registration, so the same disposer registered twice runs twice. A disposer added after release runs at once. At release, `drag.outcome` is written right before `drag.signal` aborts: the outcome, or `null` when destruction released the operation, where neither `settle` nor `end` runs. So one disposer can state a rollback:
 
 ```ts
-drag.use((outcome) => {
-  if (outcome?.type !== 'verdict') {
+drag.use(() => {
+  if (drag.outcome?.type !== 'verdict') {
     rollBack();
   }
 });

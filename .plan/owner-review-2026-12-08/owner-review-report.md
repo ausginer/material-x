@@ -175,6 +175,35 @@ Each reading is at or below `main`'s ceiling, so each ceiling moves to its readi
 
 `reviewer-4` and `reviewer-6` are the architect's, and this unit doesn't touch them.
 
+## Part C: `drag.outcome` and the disposer stack (2026-12-09)
+
+Plan items 20 to 23, on `drag:DRO-23`, `drag:DRD-79` and `drag:DRD-80`, at `d4748dbcd`.
+
+- **Item 20.** `Drag` has `outcome?: Outcome | null`, and `Session#release` writes it right before `#presentation.abort()`. `#releasedWith` is gone. `DragDisposer` and `Drag.use` take `(this: void) => void`. The README's rollback example, `tests/fixtures/canvas-group.ts` and the sites that read the argument read `drag.outcome`, with the same expectations: 13 sites in `operation-lifecycle`, `faults`, `destruction`, `scoped-requests`, `release` and `callbacks.declaration`, and `callbacks.browser.test.ts`'s `Cleanup`, whose three DRI-9 rows read the operation's `drag`. `callbacks.declaration.test.ts` has a new row, which refuses a disposer that declares a parameter. With `DragDisposer` taking an argument again, the row fails as an unused `@ts-expect-error`.
+- **Item 21.** `src/kernel/disposable-drag-stack.ts` declares `DisposableDragStack` and `createDisposableDragStack`. The factory tests `'DisposableStack' in globalThis` once, at the module's evaluation. `src/kernel/disposable-stack-polyfill.ts` is the polyfill, with its removal `TODO`. `tests/disposable-drag-stack.browser.test.ts` checks that the polyfill runs its callbacks last in first out, that a second `dispose()` does nothing, and that the factory returns the native stack where the engine has one. It is on the source-only list in `.scripts/vitest-config.ts`, because no entry publishes the modules it imports.
+- **Item 22.** `Gesture.use` and the session's `use` each wrap a disposer once in a `try`/`catch` that reports through `raise`. Each runs the wrapper at once when its own condition says closed, and defers it otherwise. `Gesture#teardown` and `Session#release` call `dispose()`. The DRI-9 and DRI-10 rows pass unchanged.
+- **The polyfill in the owners.** Chromium, Firefox and Playwright's WebKit all have `DisposableStack`, so in a normal run the owners never use the polyfill, and the factory's polyfill row is skipped in each engine. To check it, the factory's test was replaced by `false` for one run: the six disposer files passed in Chromium, 81 tests, through the polyfill. The test was restored after the run ([`checks/part-c-polyfill-probe.txt`](checks/part-c-polyfill-probe.txt)).
+- **Item 23, size.** Every row grew. `draggable alone`'s module list in `size.node.test.ts` adds the two kernel modules. The owner approved the ceilings in advance, so each ceiling, and `draggable alone`'s control, is set to its reading ([`checks/part-c-size.txt`](checks/part-c-size.txt)):
+
+| Row | Ceiling at `d4748dbcd` | Reading, Brotli | Change |
+| --- | --- | --- | --- |
+| draggable alone (and its control) | 2111 | 2156 | +45 |
+| draggable + lift | 3974 | 4016 | +42 |
+| example: resize handle | 3195 | 3224 | +29 |
+| example: drop zone | 4599 | 4656 | +57 |
+| example: canvas group | 3176 | 3220 | +44 |
+| freeDrag | 5043 | 5080 | +37 |
+| freeDrag + bounds + landing | 5516 | 5553 | +37 |
+| sortable + y | 6730 | 6774 | +44 |
+| sortable + xy | 6678 | 6718 | +40 |
+| complete | 7593 | 7643 | +50 |
+
+Minified, each row grew by 18 to 24 B. Each row also has two more modules.
+
+**Checks.** drag's suite passes in Chromium, with 73 files, 1348 tests and 1 skipped (the factory's polyfill row), and no type errors. The disposer files and the stack file pass in Firefox and WebKit, with 164 tests and 6 skipped. drag's `just typecheck` and the root `just typecheck` exit 0. fmt, lint-fix, fmt and lint ran on every changed file. Lint is clean. The record's status sentences for `DRD-79`, `DRD-80` and `DRO-23` name #653.
+
+**Limit.** [`drag-rows-witnesses.sh`](drag-rows-witnesses.sh) and [`drag-mutations.py`](drag-mutations.py) mutate the disposer walks and `#releasedWith` as they were at `d4748dbcd`, so most of their mutations no longer apply to this tree. They are evidence for that revision, and weren't rerun.
+
 ## Open
 
 - _Resolved on 2026-12-09:_ the Spring's order, by `repo:RD-106`'s note of 2026-12-09, implemented in [Part A items 1 and 2](#part-a-items-1-and-2-the-springs-order-2026-12-09) above.

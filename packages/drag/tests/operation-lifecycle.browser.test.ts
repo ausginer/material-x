@@ -37,13 +37,13 @@ class Failing implements BehaviorOperation {
 describe('drag:DRD-30 operation lifecycle', () => {
   it('should release a partial acquisition with the outcome when activate declines', async () => {
     const list = makeList(2);
-    const outcomes: Array<Outcome | null> = [];
+    const outcomes: Array<Outcome | null | undefined> = [];
 
     managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
-        drag.use((outcome) => {
-          outcomes.push(outcome);
+        drag.use(() => {
+          outcomes.push(drag.outcome);
         });
         return null;
       },
@@ -55,13 +55,13 @@ describe('drag:DRD-30 operation lifecycle', () => {
 
   it('should release with the fault when the operation constructor throws after a use', async () => {
     const list = makeList(2);
-    const outcomes: Array<Outcome | null> = [];
+    const outcomes: Array<Outcome | null | undefined> = [];
 
     managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
-        drag.use((outcome) => {
-          outcomes.push(outcome);
+        drag.use(() => {
+          outcomes.push(drag.outcome);
         });
         return new Failing();
       },
@@ -75,12 +75,12 @@ describe('drag:DRD-30 operation lifecycle', () => {
     'should keep a cancel recorded in activate when activate then %s',
     async (ending) => {
       const list = makeList(2);
-      const outcomes: Array<Outcome | null> = [];
+      const outcomes: Array<Outcome | null | undefined> = [];
       const panel = managed(list, {
         admit: (event) => ({ item: targetOf(event) }),
         activate(drag) {
-          drag.use((outcome) => {
-            outcomes.push(outcome);
+          drag.use(() => {
+            outcomes.push(drag.outcome);
           });
           panel.requestCancel('early');
 

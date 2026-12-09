@@ -84,8 +84,10 @@ async function destroyFrom(where: Hook) {
         probe.setAttribute('data-poke', '1');
       }
 
-      drag.use((outcome) => {
-        after.push(`dispose:${outcome === null ? 'null' : outcome.type}`);
+      drag.use(() => {
+        after.push(
+          `dispose:${drag.outcome === null ? 'null' : drag.outcome?.type}`,
+        );
 
         if (where === 'dispose') {
           destroyHere('dispose');
@@ -230,8 +232,8 @@ describe('drag:DRI-10 destruction', () => {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
         lifter.acquire(drag);
-        drag.use((outcome) => {
-          seen.push(outcome);
+        drag.use(() => {
+          seen.push(drag.outcome);
         });
         return {
           settle() {
@@ -294,8 +296,8 @@ describe('drag:DRI-10 destruction', () => {
 
     await grab('#r0');
     await panel.requestDestroy();
-    retained!.use((outcome) => {
-      seen.push(outcome);
+    retained!.use(() => {
+      seen.push(retained!.outcome);
     });
     expect(seen).toEqual([null]);
   });

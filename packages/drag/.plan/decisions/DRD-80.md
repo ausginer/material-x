@@ -1,6 +1,6 @@
 #### DRD-80 — The disposer lists are a `DisposableDragStack`: native `DisposableStack` where the engine has it, and a micro-polyfill marked for removal
 
-**Status:** active, decided on 2026-12-09 by the architect on the owner's direction `DRO-23`, on `owner-review-2026-12-08` at `6d737fb4e`. **Unimplemented.** Requires `drag:DRD-79`, because the stack's callbacks take no argument. Supersedes `DRD-77` property 5 for the two disposer lists. `.scripts/next-id.sh` handed out the number.
+**Status:** active, decided on 2026-12-09 by the architect on the owner's direction `DRO-23`, on `owner-review-2026-12-08` at `6d737fb4e`. **Unimplemented.** **Implemented** by #653. Requires `drag:DRD-79`, because the stack's callbacks take no argument. Supersedes `DRD-77` property 5 for the two disposer lists. `.scripts/next-id.sh` handed out the number.
 
 **What it replaces.** At `6d737fb4e`, `Gesture` and `Session` each hold a disposer array and write two `try`/`catch` blocks around it: one in `use`, for a late disposer, and one in the walk. `runDragDisposer` and `runDisposers`, before `DRD-77`, gathered them as free functions that took the list, the controller and the receiver, and the owner called that inside out (`DRO-23`).
 

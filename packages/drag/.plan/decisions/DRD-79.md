@@ -1,6 +1,6 @@
 #### DRD-79 — `drag.outcome` holds the outcome that the operation was released with, and a disposer takes no argument
 
-**Status:** active, decided on 2026-12-09 by the architect on the owner's direction `DRO-23`, on `owner-review-2026-12-08` at `6d737fb4e`. **Unimplemented.** Supersedes `DRD-7`'s argument, and amends `DRD-16`'s last sentence and `DRD-77` property 1. Amends the contract's public surface, `DRI-9` and `DRI-10` in this record's commit. `.scripts/next-id.sh` handed out the number.
+**Status:** active, decided on 2026-12-09 by the architect on the owner's direction `DRO-23`, on `owner-review-2026-12-08` at `6d737fb4e`. **Unimplemented.** **Implemented** by #653. Supersedes `DRD-7`'s argument, and amends `DRD-16`'s last sentence and `DRD-77` property 1. Amends the contract's public surface, `DRI-9` and `DRI-10` in this record's commit. `.scripts/next-id.sh` handed out the number.
 
 **Why the argument existed.** `DRD-7`: destruction runs no `settle` and no `end`, so a rollback has to live in a disposer, and the disposer needed the outcome. At `6d737fb4e` no disposer in `src` reads it. The `canvas-group` fixture and the README's rollback example read it, and 14 sites in 7 test files assert its value. Each owner of a disposer list kept the outcome for its late `use`, which made the list hold a value that belongs to the operation: `Session`'s `#releasedWith`, and the stack class the architect first sketched for `DRO-23`.
 

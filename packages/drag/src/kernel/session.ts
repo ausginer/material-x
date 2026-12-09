@@ -2,7 +2,11 @@ import { bind } from '@ydinjs/macros/bind.js';
 import { deepActiveElement } from '../shared/focus.ts';
 import type { Admission } from './admission.ts';
 import type { Behavior, BehaviorOperation } from './behavior.ts';
-import type { KernelDrag } from './drag.ts';
+import {
+  createDisposableDragStack,
+  type DisposableDragStack,
+} from './disposable-drag-stack.ts';
+import type { DragDisposer, KernelDrag } from './drag.ts';
 import type { Gesture } from './gesture.ts';
 import type { CancelOrigin, Outcome, SkippedOutcome } from './outcome.ts';
 
@@ -113,8 +117,6 @@ function armClickGuard(target: Window, pointerId: number): void {
   );
 }
 
-type Disposer = (this: void, outcome: Outcome | null) => void;
-
 /**
  * One operation, from admission to its release, and every transition it makes.
  * Its absence from the controller's slot means idle. It ends where it leaves the
@@ -145,7 +147,7 @@ export class Session<
   /** Escape and `drag.signal`, closed when the presentation is released. */
   readonly #presentation = new AbortController();
   /** Operation cleanup, run at release, last in first out. */
-  readonly #disposers: Disposer[] = [];
+  readonly #disposers: DisposableDragStack = createDisposableDragStack();
   #phase:
     | typeof PENDING
     | typeof ACTIVE
@@ -165,8 +167,6 @@ export class Session<
   #operation: Operation | null = null;
   /** The element to give focus back to, recorded at the drop or the decision. */
   #focused: HTMLElement | null = null;
-  /** What a disposer added after release receives: `null` after destruction. */
-  #releasedWith: Outcome | null = null;
 
   /** Opens the operation: builds its `Drag` and installs its listeners. */
   constructor(
@@ -194,15 +194,19 @@ export class Session<
       originX: x,
       originY: y,
       signal: this.#presentation.signal,
-      use: (dispose: Disposer) => {
-        if (this.#presentation.signal.aborted) {
+      use: (dispose: DragDisposer) => {
+        const run = () => {
           try {
-            dispose(this.#releasedWith);
+            dispose();
           } catch (error) {
             gesture.raise(error);
           }
+        };
+
+        if (this.#presentation.signal.aborted) {
+          run();
         } else {
-          this.#disposers.push(dispose);
+          this.#disposers.defer(run);
         }
       },
       // Steps drain before the pass that requested them ends, and an operation
@@ -552,23 +556,12 @@ export class Session<
       return;
     }
 
-    this.#releasedWith = outcome;
+    this.#drag.outcome = outcome;
     this.#presentation.abort();
 
     // Last in first out. A `use` from a disposer runs at once, because the
     // presentation is already aborted.
-    for (let i = this.#disposers.length - 1; i >= 0; i -= 1) {
-      // Read out first, so that the call has no receiver.
-      const dispose = this.#disposers[i]!;
-
-      try {
-        dispose(outcome);
-      } catch (error) {
-        this.#gesture.raise(error);
-      }
-    }
-
-    this.#disposers.length = 0;
+    this.#disposers.dispose();
   }
 
   /**

@@ -6,11 +6,11 @@ export interface Fallible {
 }
 
 /**
- * Cleanup for an operation. It receives the outcome, or `null` on destruction,
- * where neither `settle` nor `end` runs. A disposer added after release runs at
+ * Cleanup for an operation. On destruction, neither `settle` nor `end` runs, so
+ * a rollback reads `drag.outcome` here. A disposer added after release runs at
  * once.
  */
-export type DragDisposer = (this: void, outcome: Outcome | null) => void;
+export type DragDisposer = (this: void) => void;
 
 /**
  * One operation, as a behavior sees it. The coordinates change between hooks, so
@@ -27,14 +27,21 @@ export type Drag<Operation = unknown> = Readonly<{
   /** Aborts when the operation releases its presentation. */
   signal: AbortSignal;
   /**
-   * Runs `dispose` when the operation releases its presentation, last in first
-   * out, and every disposer runs whatever another one throws. It receives the
-   * outcome, or `null` when destruction released the operation. Added after
-   * release, it runs at once. It is called as a function, with no receiver, so
-   * pass a bound method or an arrow. Every call is its own entry, so a disposer
-   * registered twice runs twice.
+   * `undefined` until the operation releases its presentation, then the outcome
+   * it released with, or `null` when destruction released it. Written right
+   * before `signal` aborts, so an `abort` listener, every disposer and `end`
+   * read it, and it doesn't change after that.
    */
-  use(dispose: (this: void, outcome: Outcome | null) => void): void;
+  outcome?: Outcome | null;
+  /**
+   * Runs `dispose` when the operation releases its presentation, last in first
+   * out, and every disposer runs whatever another one throws. Added after
+   * release, it runs at once. A disposer that needs the outcome reads `outcome`.
+   * It is called as a function, with no receiver, so pass a bound method or an
+   * arrow. Every call is its own entry, so a disposer registered twice runs
+   * twice.
+   */
+  use(dispose: DragDisposer): void;
   /**
    * Runs `step` in a pass: at once when no pass is running, otherwise between
    * steps, in request order. The same step requested again before it runs runs

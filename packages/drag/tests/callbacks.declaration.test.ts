@@ -55,9 +55,24 @@ describe('drag:DRD-77 no receiver argument', () => {
     draggable(root, {
       admit: () => null,
       activate(drag) {
-        // @ts-expect-error Operation cleanup receives an outcome, not an operation.
+        // @ts-expect-error Operation cleanup receives nothing.
         drag.use((operation: BehaviorOperation) => {
           assertType(operation);
+        });
+        return null;
+      },
+    });
+  });
+});
+
+describe('drag:DRD-79 a disposer takes no argument', () => {
+  it('should refuse a disposer that declares a parameter at a Drag', () => {
+    draggable(root, {
+      admit: () => null,
+      activate(drag) {
+        // @ts-expect-error A disposer reads `drag.outcome`, and receives nothing.
+        drag.use((outcome: Outcome | null) => {
+          assertType(outcome);
         });
         return null;
       },
@@ -113,8 +128,8 @@ describe('drag:DRD-77 property 1 this: void', () => {
           axis.declared(operation);
         });
         drag.requestStep(axis.bound);
-        drag.use((outcome) => {
-          axis.declared(outcome);
+        drag.use(() => {
+          axis.declared(drag.outcome);
         });
         drag.use(axis.bound);
         return null;

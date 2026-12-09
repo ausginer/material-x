@@ -4,7 +4,7 @@
  * and every `use` call is its own entry.
  */
 import { describe, expect, it, vi } from 'vitest';
-import type { BehaviorOperation, Drag, Outcome } from '../src/draggable.ts';
+import type { BehaviorOperation, Drag } from '../src/draggable.ts';
 import { Lifter } from '../src/lift.ts';
 import type { InsertionGeometry } from '../src/sortable/axis.ts';
 import { layoutAnimation } from '../src/sortable/layout-animation.ts';
@@ -229,19 +229,21 @@ describe('drag:DRI-8 steps', () => {
   });
 });
 
-/** Records the argument of each call, under a name. */
+/**
+ * Records each call under a name, with the outcome of the operation in `drag`
+ * when it has one.
+ */
 class Cleanup {
   readonly name: string;
+  drag: Drag | null = null;
 
   constructor(name: string) {
     this.name = name;
   }
 
-  readonly dispose = (outcome?: Outcome | null): void => {
+  readonly dispose = (): void => {
     log.push(
-      outcome === undefined
-        ? this.name
-        : `${this.name}:${outcome?.type ?? null}`,
+      this.drag ? `${this.name}:${this.drag.outcome?.type ?? null}` : this.name,
     );
   };
 }
@@ -255,6 +257,8 @@ describe('drag:DRI-9 operation cleanup', () => {
     managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
+        a.drag = drag;
+        b.drag = drag;
         drag.use(a.dispose);
         drag.use(() => {
           log.push('free');
@@ -283,6 +287,7 @@ describe('drag:DRI-9 operation cleanup', () => {
     managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
+        a.drag = drag;
         drag.use(a.dispose);
         drag.use(thrower);
         return {};
@@ -304,6 +309,7 @@ describe('drag:DRI-9 operation cleanup', () => {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
         kept = drag;
+        late.drag = drag;
         drag.use(() => {
           log.push('first registered');
         });

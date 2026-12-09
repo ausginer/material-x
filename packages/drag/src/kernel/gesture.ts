@@ -14,6 +14,10 @@ import { bind } from '@ydinjs/macros/bind.js';
 import { DragFault } from '../fault.ts';
 import type { Admission } from './admission.ts';
 import type { Behavior, BehaviorOperation } from './behavior.ts';
+import {
+  createDisposableDragStack,
+  type DisposableDragStack,
+} from './disposable-drag-stack.ts';
 import type { Fallible } from './drag.ts';
 import { Session } from './session.ts';
 
@@ -99,7 +103,7 @@ export class Gesture<
   readonly #threshold: number;
   readonly #listeners = new AbortController();
   /** Controller-lifetime cleanup, run at teardown, last in first out. */
-  readonly #disposers: Disposer[] = [];
+  readonly #disposers: DisposableDragStack = createDisposableDragStack();
 
   /**
    * Deferred steps, the next one last: a request adds at the front and the
@@ -254,16 +258,20 @@ export class Gesture<
   }
 
   use(dispose: Disposer): void {
-    if (this.#destroyed && !this.#resolveDestroyed) {
+    const run = () => {
       try {
         dispose();
       } catch (error) {
         this.raise(error);
       }
+    };
+
+    if (this.#destroyed && !this.#resolveDestroyed) {
+      run();
     } else {
       // Every registration is its own entry, so the same disposer runs once per
       // call.
-      this.#disposers.push(dispose);
+      this.#disposers.defer(run);
     }
   }
 
@@ -363,18 +371,7 @@ export class Gesture<
 
     // Last in first out. A `use` from a disposer runs at once, because the
     // destruction slot is already cleared.
-    for (let i = this.#disposers.length - 1; i >= 0; i -= 1) {
-      // Read out first, so that the call has no receiver.
-      const dispose = this.#disposers[i]!;
-
-      try {
-        dispose();
-      } catch (error) {
-        this.raise(error);
-      }
-    }
-
-    this.#disposers.length = 0;
+    this.#disposers.dispose();
     this.#listeners.abort();
     resolveDestroyed();
   }

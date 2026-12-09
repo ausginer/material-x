@@ -296,8 +296,8 @@ describe('drag:DRI-7 a failed acquisition', () => {
     managed(list, {
       admit: (event) => ({ item: targetOf(event) }),
       activate(drag) {
-        drag.use((outcome) => {
-          outcomes.push(outcome!);
+        drag.use(() => {
+          outcomes.push(drag.outcome!);
         });
         lifter.acquire(drag);
         return {};
