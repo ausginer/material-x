@@ -5,6 +5,24 @@
  *
  * Stands on a public or private instance method with a body, with no
  * arguments.
+ *
+ * A decorator doesn't change a method's type, so give each signature of a
+ * `@bind` method a `this: void` overload, directly above the implementation,
+ * whether or not anything reads the method detached. A linter's
+ * `unbound-method` rule then accepts a detached read. `@ydinjs/macros` doesn't
+ * check for the overload: a `@bind` method without it builds.
+ *
+ * @example
+ * ```ts
+ * class Menu {
+ *   open(this: void): void;
+ *   @bind
+ *   open(): void {}
+ *
+ *   #onKey(this: void, event: KeyboardEvent): void;
+ *   @bind #onKey(event: KeyboardEvent): void {}
+ * }
+ * ```
  */
 export function bind<
   This,

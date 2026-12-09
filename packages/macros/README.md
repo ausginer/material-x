@@ -21,11 +21,13 @@ import { bind } from '@ydinjs/macros/bind.js';
 class Menu {
   #visible = false;
 
+  open(this: void): void;
   @bind
   open(): void {
     this.#visible = true;
   }
 
+  #onKey(this: void, event: KeyboardEvent): void;
   @bind #onKey(event: KeyboardEvent): void {
     if (event.key === 'Escape') {
       this.#visible = false;
@@ -65,6 +67,8 @@ class Menu {
 - **On a private method,** it renames the method, as `#method_1`, and adds the field `#method = this.#method_1.bind(this);` first in the class body. `#method in instance` stays true.
 
 Each binding field comes first in the class body, so a field declared after it reads the bound function.
+
+**Declare the bound type.** A decorator doesn't change a method's type, so without more a `@bind` method's type still says that it needs its receiver. Give each of its signatures a `this: void` overload, directly above the `@bind` implementation, as `open` and `#onKey` have in the quick start, whether or not anything reads the method detached. The type then says what `@bind` does. A linter's `unbound-method` rule, oxlint's `typescript/unbound-method` or typescript-eslint's `@typescript-eslint/unbound-method`, reports a detached read of a `@bind` method that has no overload, and accepts the read when the method has one. typescript-eslint's rule doesn't report a private method. The declarations that a library build emits keep only the overload, `open(this: void): void;`, so a consumer's linter reads the same. `@ydinjs/macros` doesn't check for the overload: a `@bind` method without it builds, and only such a lint rule, where it is on, reports its detached reads.
 
 It refuses, with `bind-target` at the decorator, a static method, a getter, a setter, an `accessor`, a field, a computed key, a class and a call, `@bind(…)`. A decorator on a method with no body is a parse error before any macro runs.
 
