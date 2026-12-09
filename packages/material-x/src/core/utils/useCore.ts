@@ -9,15 +9,16 @@ import hostStyles from '../styles/host/host.css.ts' with { type: 'css' };
 const hostSheet = hostStyles as unknown as CSSStyleSheet;
 
 /*
- * WebKit keeps the result of an adopted sheet's `@media` rule from before a
- * change of reduced motion for a shadow root that connects afterwards, when
- * an earlier root had been drawn and no connected root adopted the sheet at
- * the change (#401). A change to a sheet that a root adopts makes WebKit
- * evaluate the root's `@media` rules again, those of its other sheets too.
- * Every element adopts `hostSheet`, so a rule inserted into it and deleted
- * at each change of the setting covers every live root.
+ * WebKit and Firefox keep the result of an adopted sheet's `@media` rule from
+ * before a change of reduced motion for a shadow root that is alive and
+ * disconnected at the change, and connected again afterwards (#401). Such a
+ * root still adopts the change sheet from before the change. A change to a
+ * sheet that a root adopts makes the engine evaluate the root's `@media` rules
+ * again, those of its other sheets too. Every element adopts `hostSheet`, so a
+ * rule inserted into it and deleted at each change of the setting reaches
+ * every live root, a disconnected one included.
  *
- * WebKit also shares one style resolver between shadow roots with the same
+ * WebKit shares one style resolver between shadow roots with the same
  * sheets, and keeps it when no live root has those sheets at the change, so
  * a root connected afterwards takes the result from before (#655). Every root
  * adopts `changeSheet` last, and each change replaces it, so a root attached

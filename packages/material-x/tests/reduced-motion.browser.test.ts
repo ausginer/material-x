@@ -828,6 +828,23 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
 
       expect(getComputedStyle(later).getPropertyValue('--_motion')).toBe('0');
     });
+
+    // A root that is alive and disconnected at the change keeps the change
+    // sheet from before it when it is connected again, so only #401's
+    // insertion and deletion on the host sheet reach it.
+    it('should take no time for an mx-fab removed without reduced motion and connected again under it (#401)', async () => {
+      const element = mount('<mx-fab>Label</mx-fab>');
+      await nextFrame();
+      await nextFrame();
+      element.remove();
+
+      await setReducedMotion(true);
+      await nextFrame();
+      document.body.append(element);
+      await nextFrame();
+
+      expect(getComputedStyle(element).getPropertyValue('--_motion')).toBe('0');
+    });
   });
 
   describe('repo:RD-148 property 8: the ripple', () => {
