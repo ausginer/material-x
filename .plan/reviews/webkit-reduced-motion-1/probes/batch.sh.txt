@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# #660 feature proof's local runs, in order, one engine at a time.
+set -uo pipefail
+export PROBE="${1:?}"
+R="$PROBE/run.sh"
+RM=tests/reduced-motion.browser.test.ts
+SM=tests/select/select-motion.browser.test.ts
+echo "== Chromium, unmutated, the affected files"
+$R chromium none 1 $RM
+$R chromium none 1 $SM
+echo "== The sequence row alone, unmutated, in the three engines"
+for e in chromium firefox webkit; do $R $e none 3 $RM -t '#655'; done
+echo "== The sequence row alone, without the repair (useCore.ts as at db64448d8)"
+$R webkit no-repair 10 $RM -t '#655'
+for e in chromium firefox; do $R $e no-repair 3 $RM -t '#655'; done
+for m in same-text no-replacement not-adopted no-rule; do
+  echo "== The sequence row alone, $m"
+  $R webkit $m 10 $RM -t '#655'
+  for e in chromium firefox; do $R $e $m 1 $RM -t '#655'; done
+done
+echo "== no-401: the #401 rows of both files"
+for e in webkit chromium firefox; do
+  $R $e no-401 3 $SM -t '#401'
+  $R $e no-401 3 $RM -t '#401'
+done
+echo "== WebKit, unmutated, reduced-motion.browser.test.ts, 30 runs"
+$R webkit none 30 $RM
+echo "== done"
