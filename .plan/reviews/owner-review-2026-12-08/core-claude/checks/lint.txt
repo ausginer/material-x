@@ -1,0 +1,49 @@
+# The lint at b9e5f62d1, 2026-12-09, slot c after `aube install --frozen-lockfile --force`.
+
+## Coverage: a detached method read appended to every tracked TypeScript file
+# 897 tracked .ts/.tsx/.mts/.cts files, .d.ts and .plan excluded. Each got:
+#   class ZzUnboundProbe { m(): number { return 1; } }
+#   const zzUnboundProbe = new ZzUnboundProbe().m;
+#   console.log(zzUnboundProbe);
+# then `aube exec oxlint -f unix .` in each of the 11 packages, and `aube exec oxlint -f unix --ignore-pattern 'packages/**' .`
+# at the root, as `just lint` runs them; `git checkout -- .` afterwards.
+typescript(unbound-method) reported the probe in 897 of 897 files; files without a report: 0
+per run: box-quad 14, core 81, tproc 43, drag 107, vite-custom-element-assets 15, vite-traits-plugin 51, macros 25,
+  size-limit-preset-rolldown 3, mutator 18, material-x 439, site 30, root (.scripts, .storybook, root files) 71
+
+## Coverage: no-restricted-syntax's entry, by eslint --print-config, for the first tracked file of each directory
+# (40 directories: the root's files, .scripts, .storybook, and each package's root files, src, tests, bench, docs,
+# example, fixture, scripts). Every one: has-entry. Only eslint.config.ts and packages/material-x/eslint.config.ts set the rule.
+
+## Selector cases (probes/bind-overload-selector.ts.txt), packages/core
+eslint:
+ 12:3 error A `this: void` overload needs `@bind` on its implementation (repo:RD-150 property 4) no-restricted-syntax   <- S1, no decorator
+ 16:3 error ...                                                                                                       <- S2, another decorator
+ 21:3 error ...                                                                                                       <- S3, this: void on both overloads
+ 30:3 error ...                                                                                                       <- S5, @b, bind imported as b
+ 34:3 error ...                                                                                                       <- S6, @macros.bind
+ 42:3 error ...                                                                                                       <- S8, private, no decorator
+✖ 6 problems (6 errors, 0 warnings)
+(no report at S4's implementation, line 25: a this: void overload, then s4(x: number), then no decorator)
+oxlint:
+src/zz-selector-probe.ts:58:16: ... [Error/typescript(no-invalid-void-type)]          <- type Nothing = void
+src/zz-selector-probe.ts:54:41: ... [Error/typescript(unbound-method)]                 <- s9 (this: Nothing)
+src/zz-selector-probe.ts:54:45: ... [Error/typescript(unbound-method)]                 <- s10 (this: undefined)
+(no report at s4, column 25: its detached read passes)
+
+## RD-150 property 4's witnesses, packages/drag, `aube exec just lint`
+no @bind on Gesture.raise:    194:3 error A `this: void` overload needs `@bind` ... no-restricted-syntax; recipe `lint` failed, exit 1
+@once (a local function) on Gesture.raise:  194:3 error ... no-restricted-syntax; recipe `lint` failed, exit 1
+clean: exit 0
+
+## A suppression with no reason, packages/drag/tests/activation.browser.test.ts line 234 without its ` -- <reason>`
+`aube exec just lint tests/activation.browser.test.ts`: exit 0 (no instrument reads the reason; RD-150 property 3 makes it a review finding)
+
+## Directives in the tree (git grep, code files)
+24 `oxlint-disable-next-line typescript/unbound-method -- <reason>`; none without a reason; no eslint-disable directive names unbound-method
+
+## Root
+`aube exec just lint-fix`: exit 0, `git status` empty afterwards
+`aube exec just lint`: exit 0, NX 20 tasks: 20 succeeded, no warning
+`aube exec just typecheck`: exit 0; `aube exec just fmt-check`: exit 0
+typecheck in packages/core, packages/macros, packages/drag: exit 0

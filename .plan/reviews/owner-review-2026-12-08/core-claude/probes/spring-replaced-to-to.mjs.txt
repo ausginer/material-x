@@ -1,0 +1,23 @@
+// A to() replaced by a to() whose duration is below the replaced one's currentTime: node spring-replaced-to-to.mjs <engine>
+import { readFileSync } from 'node:fs';
+import { createRequire, stripTypeScriptTypes } from 'node:module';
+const ROOT = '/workspaces/worktrees/c';
+const pw = createRequire(`${ROOT}/packages/core/package.json`)('playwright');
+const lib = stripTypeScriptTypes(readFileSync(process.env.SPRING ?? `${ROOT}/packages/core/src/utils/spring.ts`, 'utf8')).replace(/^export /gm, '') + '\nwindow.Spring = Spring;';
+const br = await pw[process.argv[2]].launch();
+const page = await br.newPage();
+await page.setContent(`<!doctype html><style>@property --p{syntax:'<number>';inherits:false;initial-value:0}.e{--k:700;--z:0.9;--p:0.25}</style><body></body>`);
+await page.addScriptTag({ content: lib });
+console.log(process.argv[2], await page.evaluate(async () => {
+  const frames = (n) => new Promise((res) => { const t = () => (n-- ? requestAnimationFrame(t) : res()); t(); });
+  const e = document.createElement('div'); e.className = 'e'; document.body.append(e);
+  const s = new Spring(e, '--p', '--k', '--z'); const log = [];
+  s.to(1); const a = e.getAnimations()[0];
+  for (const k of ['cancel', 'finish']) a.addEventListener(k, () => log.push(k));
+  a.finished.then(() => log.push('finished:resolved'), (err) => log.push(`finished:${err.name}`));
+  await frames(6); log.push(`t=${Math.round(a.currentTime)}`);
+  e.style.setProperty('--k', '40000'); s.to(0);
+  log.push(`newDuration=${e.getAnimations()[0].effect.getComputedTiming().duration}`);
+  await frames(3); return log.join(' ');
+}));
+await br.close();

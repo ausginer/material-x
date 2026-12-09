@@ -1,0 +1,38 @@
+# The committed Spring (b9e5f62d1), probed in Playwright's Chromium, Firefox and WebKit, one engine at a time, 2026-12-09.
+# probes/spring-attack.mjs.txt: one animation at each call, the replaced Animations' events and an awaited finished,
+# unhandled rejections, a held value across DOM moves and an adoption into an iframe, to(1) again every frame against one
+# to(1), a target moving every frame, 200 springs each to() on one property, an external cancel then to(), and a Spring's
+# animation removed under a later finished animation that is then cancelled.
+## spring-attack
+chromium {"oneAnimationCounts":[1],"replacedEvents":{"cancel":5,"finish":3,"remove":0},"awaitedFinishedOfReplaced":{"resolved":0,"rejected":["AbortError"]},"unhandledRejections":0,"domMoves":{"moved":0.7,"reinserted":0.7,"displayNone":0.7,"moveBefore":0.7,"animations":1,"toStartsAt":0.7,"adoptedHeld":0.6,"adoptedTimeline":"iframe","adoptedAfter30Frames":0.2},"perFrame":{"settled":13,"maxBefore":0.00128,"maxAfter":0.0015,"retargetedMoves":true,"end":1},"perFrameMovingTarget":[0.042,0.182,0.347,0.514,0.681,0.847],"twoHundredRunning":{"whileRunning":200,"afterSettle":1,"value":0.995},"afterExternalCancel":{"shownAfterCancel":0.25,"toStartsAt":0.25},"removedThenOtherCancelled":{"animationsBeforeCancel":1,"shownAfterOtherCancel":0.25,"toStartsAt":0.8}}
+firefox {"oneAnimationCounts":[1],"replacedEvents":{"cancel":5,"finish":3,"remove":0},"awaitedFinishedOfReplaced":{"resolved":0,"rejected":["AbortError"]},"unhandledRejections":0,"domMoves":{"moved":0.7,"reinserted":0.7,"displayNone":0.7,"moveBefore":0.7,"animations":1,"toStartsAt":0.7,"adoptedHeld":0.6,"adoptedTimeline":"iframe","adoptedAfter30Frames":0.2},"perFrame":{"settled":13,"maxBefore":0.00116,"maxAfter":0.0015,"retargetedMoves":true,"end":1},"perFrameMovingTarget":[0.042,0.183,0.346,0.513,0.68,0.847],"twoHundredRunning":{"whileRunning":200,"afterSettle":1,"value":0.995},"afterExternalCancel":{"shownAfterCancel":0.25,"toStartsAt":0.25},"removedThenOtherCancelled":{"animationsBeforeCancel":1,"shownAfterOtherCancel":0.25,"toStartsAt":0.8}}
+webkit {"oneAnimationCounts":[1],"replacedEvents":{"cancel":5,"finish":6,"remove":0},"awaitedFinishedOfReplaced":{"resolved":1,"rejected":[]},"unhandledRejections":0,"domMoves":{"moved":0.7,"reinserted":0.7,"displayNone":0.7,"moveBefore":"unsupported","animations":1,"toStartsAt":0.7,"adoptedHeld":0.6,"adoptedTimeline":"iframe","adoptedAfter30Frames":0.2},"perFrame":{"settled":13,"maxBefore":0.00055,"maxAfter":0.00152,"retargetedMoves":true,"end":1},"perFrameMovingTarget":[0.04,0.178,0.342,0.51,0.675,0.844],"twoHundredRunning":{"whileRunning":200,"afterSettle":1,"value":0.995},"afterExternalCancel":{"shownAfterCancel":0.25,"toStartsAt":0.25},"removedThenOtherCancelled":{"animationsBeforeCancel":1,"shownAfterOtherCancel":0.25,"toStartsAt":0.8}}
+
+## spring-replaced-events (probes/spring-replaced-events.mjs.txt): one replaced Animation's events and finished promise
+chromium
+  to then to (duration 220): before:running/t=17 after:idle/effect=null finished:AbortError cancel@21 later:idle/t=null
+  to then set (duration 220): before:running/t=33 after:idle/effect=null finished:AbortError cancel@50 later:idle/t=null
+  set then to (duration 0): finished:resolved@1 finish@17 before:finished/t=0 after:idle/effect=null cancel@50 later:idle/t=null
+  to then to, same task (duration 220): before:running/t=0 after:idle/effect=null finished:AbortError cancel@17 later:idle/t=null
+firefox
+  to then to (duration 220): before:running/t=2 after:idle/effect=null finished:AbortError cancel@19 later:idle/t=null
+  to then set (duration 220): before:running/t=33 after:idle/effect=null finished:AbortError cancel@49 later:idle/t=null
+  set then to (duration 0): finished:resolved@1 finish@15 before:finished/t=0 after:idle/effect=null cancel@50 later:idle/t=null
+  to then to, same task (duration 220): before:running/t=0 after:idle/effect=null finished:AbortError cancel@18 later:idle/t=null
+webkit
+  to then to (duration 220): before:running/t=5 after:idle/effect=null finished:AbortError cancel@19 later:idle/t=null
+  to then set (duration 220): before:running/t=32 after:idle/effect=null finished:resolved@32 finish@48 cancel@48 later:idle/t=null
+  set then to (duration 0): finished:resolved@0 finish@16 before:finished/t=0 after:idle/effect=null cancel@48 later:idle/t=null
+  to then to, same task (duration 220): before:running/t=0 after:idle/effect=null finished:AbortError cancel@16 later:idle/t=null
+
+## the same, WebKit, with the cancel moved above setKeyframes and updateTiming (a control, not a proposal)
+webkit
+  to then to (duration 220): before:running/t=22 after:idle/effect=null finished:AbortError cancel@40 later:idle/t=null
+  to then set (duration 220): before:running/t=32 after:idle/effect=null finished:AbortError cancel@48 later:idle/t=null
+  set then to (duration 0): finished:resolved@0 finish@16 before:finished/t=0 after:idle/effect=null cancel@48 later:idle/t=null
+  to then to, same task (duration 220): before:running/t=0 after:idle/effect=null finished:AbortError cancel@15 later:idle/t=null
+
+## spring-replaced-to-to (probes/spring-replaced-to-to.mjs.txt): to(1), 6 frames, then --k: 40000 and to(0), whose duration is below the replaced one's currentTime
+chromium t=83 newDuration=30 finished:AbortError cancel
+firefox t=68 newDuration=30 finished:AbortError cancel
+webkit t=88 newDuration=30 finished:resolved finish cancel

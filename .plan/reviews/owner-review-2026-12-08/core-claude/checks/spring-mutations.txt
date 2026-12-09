@@ -1,0 +1,90 @@
+## chromium: clean
+      Tests  47 passed (47)
+ Test Files  1 passed (1)
+## chromium: 6d1c62edd's form
+      Tests  5 failed | 42 passed (47)
+     × should leave the animation that set replaces idle with no effect
+     × should leave the animation that to replaces idle with no effect
+     × should show and move its value above an infinite animation of the property
+     × should show its target and value above an animation of the property made after it
+     × should show the spring of one property that was called last
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+## chromium: with persist()
+      Tests  2 failed | 45 passed (47)
+     × should leave one animation of 200 springs on one property
+     × should leave one animation of two springs on one property
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## chromium: without the cancel
+      Tests  2 failed | 45 passed (47)
+     × should leave the animation that set replaces idle with no effect
+     × should leave the animation that to replaces idle with no effect
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## chromium: without the idle branch
+      Tests  47 passed (47)
+ Test Files  1 passed (1)
+## chromium: cancel before the effect changes (control)
+      Tests  47 passed (47)
+ Test Files  1 passed (1)
+## firefox: clean
+      Tests  47 passed (47)
+ Test Files  1 passed (1)
+## firefox: 6d1c62edd's form
+      Tests  5 failed | 42 passed (47)
+     × should leave the animation that set replaces idle with no effect
+     × should leave the animation that to replaces idle with no effect
+     × should show and move its value above an infinite animation of the property
+     × should show its target and value above an animation of the property made after it
+     × should show the spring of one property that was called last
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+## firefox: with persist()
+      Tests  2 failed | 45 passed (47)
+     × should leave one animation of 200 springs on one property
+     × should leave one animation of two springs on one property
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## firefox: without the cancel
+      Tests  2 failed | 45 passed (47)
+     × should leave the animation that set replaces idle with no effect
+     × should leave the animation that to replaces idle with no effect
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## firefox: without the idle branch
+      Tests  47 passed (47)
+ Test Files  1 passed (1)
+## firefox: cancel before the effect changes (control)
+      Tests  47 passed (47)
+ Test Files  1 passed (1)
+## webkit: clean
+      Tests  47 passed (47)
+ Test Files  1 passed (1)
+## webkit: 6d1c62edd's form
+      Tests  5 failed | 42 passed (47)
+     × should leave the animation that set replaces idle with no effect
+     × should leave the animation that to replaces idle with no effect
+     × should show and move its value above an infinite animation of the property
+     × should show its target and value above an animation of the property made after it
+     × should show the spring of one property that was called last
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+## webkit: with persist()
+      Tests  2 failed | 45 passed (47)
+     × should leave one animation of 200 springs on one property
+     × should leave one animation of two springs on one property
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## webkit: without the cancel
+      Tests  2 failed | 45 passed (47)
+     × should leave the animation that set replaces idle with no effect
+     × should leave the animation that to replaces idle with no effect
+ Test Files  1 failed (1)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## webkit: without the idle branch
+      Tests  47 passed (47)
+ Test Files  1 passed (1)
+## webkit: cancel before the effect changes (control)
+      Tests  47 passed (47)
+ Test Files  1 passed (1)

@@ -1,0 +1,83 @@
+// Written 2026-12-09 by the reviewer. Placed for its run as packages/macros/src/zz-probe-map.ts, beside
+// zz-probe-expand-ms.ts, a copy of src/expand.ts whose import is
+// `import RolldownMagicString from 'magic-string';` (magic-string 1.4.3 from the root's node_modules),
+// run with `node src/zz-probe-map.ts`, and removed. Output: checks/source-map.txt.
+// For each source, both expansions' maps resolve every identifier-like token of the expanded code, and the
+// counts say where the two maps disagree.
+import { TraceMap, originalPositionFor } from '@jridgewell/trace-mapping';
+import { bind } from './bind.macro.ts';
+import { expand as expandR } from './expand.ts';
+import { expand as expandM } from './zz-probe-expand-ms.ts';
+import { traced } from '../tests/support.ts';
+
+const MACROS = { bind: { bind }, t: { t: traced('./trace.ts') } };
+const sources: Record<string, string> = {
+  ascii: `import { bind } from 'bind';
+import { t } from 't';
+const before = 1;
+class A {
+  @t @bind #first() { return 'inside'; }
+  @bind second() {}
+  third() { return this.#first(); }
+}
+const after = 2;
+`,
+  unicode: `// é ✓ 😀 ü — non-ASCII before every edit
+import { bind } from 'bind';
+import { t } from 't';
+const before = 'ä😀';
+class A {
+  // ünïcödé 😀😀
+  @t @bind #first() { return 'inside😀'; }
+  @bind second() { return 'ß'; }
+  third() { return this.#first(); }
+}
+const after = '😀';
+`,
+  shared: `import { bind, other } from 'bind';
+class B { @bind m() { return other; } }
+`,
+  twoClasses: `import { bind } from 'bind';
+class A { @bind a() {} }
+class B extends A {
+  @bind
+  b(x: number): number { return x; }
+}
+`,
+};
+
+for (const [name, source] of Object.entries(sources)) {
+  const r = await expandR(source, MACROS);
+  const m = await expandM(source, MACROS);
+  const rJson = JSON.parse(r.map!.toString());
+  const mJson = JSON.parse(m.map!.toString());
+  const tm = [new TraceMap(rJson), new TraceMap(mJson)];
+  const lines = r.code!.split('\n');
+  const srcLines = source.split('\n');
+  let differ = 0, wrong = 0, total = 0;
+  const examples: string[] = [];
+  lines.forEach((line, i) => {
+    for (const match of line.matchAll(/[A-Za-z_#'][\w'😀äßü]*/gu)) {
+      const col = match.index!;
+      const [a, b] = tm.map((t) => originalPositionFor(t, { line: i + 1, column: col }));
+      total++;
+      if (a.line !== b.line || a.column !== b.column) {
+        differ++;
+        if (examples.length < 4) examples.push(`out ${i + 1}:${col} '${match[0]}' rolldown→${a.line}:${a.column} magic→${b.line}:${b.column}`);
+      }
+      if (a.line != null) {
+        const orig = srcLines[a.line - 1]!.slice(a.column!, a.column! + match[0].length);
+        if (orig !== match[0] && b.line != null && srcLines[b.line - 1]!.slice(b.column!, b.column! + match[0].length) === match[0]) {
+          wrong++;
+          if (examples.length < 8) examples.push(`WRONG '${match[0]}' rolldown→'${orig}'`);
+        }
+      }
+    }
+  });
+  console.log(`${name}: sameCode=${r.code === m.code} mappingsEqual=${rJson.mappings === mJson.mappings} tokens=${total} differ=${differ} rolldownWrongWhereMagicRight=${wrong}`);
+  console.log(`  rolldown keys: ${Object.keys(rJson).join(',')} sources=${JSON.stringify(rJson.sources)} content=${rJson.sourcesContent?.[0] === source}`);
+  console.log(`  magic keys: ${Object.keys(mJson).join(',')} sources=${JSON.stringify(mJson.sources)}`);
+  for (const e of examples) console.log('  ' + e);
+}
+const r = await expandR(sources.ascii!, MACROS);
+console.log('typeof map:', typeof r.map, 'JSON.stringify:', JSON.stringify(r.map), 'toUrl:', typeof (r.map as any).toUrl, 'proto keys:', Object.getOwnPropertyNames(Object.getPrototypeOf(r.map)).join(','));
