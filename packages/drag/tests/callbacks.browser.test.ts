@@ -5,6 +5,7 @@
  */
 import { describe, expect, it, vi } from 'vitest';
 import type { BehaviorOperation, Drag, Outcome } from '../src/draggable.ts';
+import { Lifter } from '../src/lift.ts';
 import type { InsertionGeometry } from '../src/sortable/axis.ts';
 import { layoutAnimation } from '../src/sortable/layout-animation.ts';
 import { y } from '../src/sortable/y.ts';
@@ -16,6 +17,7 @@ import {
   log,
   makeList,
   managed,
+  onCleanup,
   release,
   targetOf,
 } from './support/harness.ts';
@@ -325,6 +327,28 @@ describe('drag:DRI-9 operation cleanup', () => {
     kept!.use(late.dispose);
     expect(log).toEqual(['late:skipped']);
   });
+
+  it('should call a late disposer with no receiver', async () => {
+    const list = makeList(2);
+    const receivers: unknown[] = [];
+    let kept: Drag | null = null;
+
+    function record(this: unknown): void {
+      receivers.push(this);
+    }
+
+    managed(list, {
+      admit: (event) => ({ item: targetOf(event) }),
+      activate(drag) {
+        kept = drag;
+        return {};
+      },
+    });
+
+    await dragAndDrop('#r0', 40);
+    kept!.use(record);
+    expect(receivers).toEqual([undefined]);
+  });
 });
 
 describe('drag:DRI-10 controller cleanup', () => {
@@ -332,6 +356,7 @@ describe('drag:DRI-10 controller cleanup', () => {
     const list = makeList(1);
     const a = new Cleanup('a');
     const b = new Cleanup('b');
+    const c = new Cleanup('c');
     const panel = managed(list, { admit: () => null, activate: () => null });
 
     panel.use(a.dispose);
@@ -340,13 +365,72 @@ describe('drag:DRI-10 controller cleanup', () => {
       panel.use(b.dispose);
       log.push('adder after');
     });
+    panel.use(c.dispose);
     panel.use(a.dispose);
     await panel.requestDestroy();
     // A controller's disposer receives nothing.
-    expect(log).toEqual(['a', 'adder before', 'b', 'adder after', 'a']);
+    expect(log).toEqual(['a', 'c', 'adder before', 'b', 'adder after', 'a']);
     log.length = 0;
     panel.use(b.dispose);
     expect(log).toEqual(['b']);
+  });
+
+  it('should continue the teardown walk past a throwing disposer, and call each with no receiver', async () => {
+    const list = makeList(1);
+    const a = new Cleanup('a');
+    const receivers: unknown[] = [];
+
+    function thrower(this: unknown): void {
+      receivers.push(this);
+      throw new Error('from a disposer');
+    }
+
+    const panel = managed(list, { admit: () => null, activate: () => null });
+
+    panel.use(a.dispose);
+    panel.use(thrower);
+    await panel.requestDestroy();
+    expect(faultMessages()).toEqual(['from a disposer']);
+    expect(log).toEqual(['a']);
+    expect(receivers).toEqual([undefined]);
+  });
+
+  it('should call a late controller disposer with no receiver', async () => {
+    const list = makeList(1);
+    const receivers: unknown[] = [];
+
+    function record(this: unknown): void {
+      receivers.push(this);
+    }
+
+    const panel = managed(list, { admit: () => null, activate: () => null });
+
+    await panel.requestDestroy();
+    panel.use(record);
+    expect(receivers).toEqual([undefined]);
+  });
+
+  it('should cancel the landing before it retires the sink at destruction', async () => {
+    const list = makeList(4);
+    const sink = layoutAnimation()();
+    const cancelLanding = vi
+      .spyOn(Lifter.prototype, 'cancelLanding')
+      .mockImplementation(() => {
+        log.push('cancelLanding');
+      });
+    const retire = vi.spyOn(sink, 'retire').mockImplementation(() => {
+      log.push('retire');
+    });
+
+    onCleanup(() => {
+      cancelLanding.mockRestore();
+      retire.mockRestore();
+    });
+
+    const controller = basicSortable(list, { displacement: () => sink });
+
+    await controller.requestDestroy();
+    expect(log).toEqual(['cancelLanding', 'retire']);
   });
 
   it('should leave a step requested from a disposer during teardown unrun', async () => {

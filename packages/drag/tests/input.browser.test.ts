@@ -13,6 +13,7 @@ import {
   centerOf,
   commands,
   dragAndDrop,
+  faultMessages,
   faults,
   foreignErrors,
   frames,
@@ -152,6 +153,9 @@ describe('drag:DRI-19 input ownership', () => {
     await release();
     expect(order(list)).toBe('r0,r2,r3,r1');
     expect(log).toEqual(['start', 'end:accepted']);
+    // `#endPending` is passed detached, so unbound it would throw, and the
+    // pending press would end as a fault.
+    expect(faultMessages()).toEqual([]);
   });
 
   it('should keep an active drag following the pointer when the page stops pointermove', async () => {

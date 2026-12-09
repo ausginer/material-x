@@ -82,9 +82,8 @@ function updateInsertion(operation: SortableOperation | null): void {
 
 /**
  * The behavior `draggable` runs for one root: admission and activation. Each
- * step it requests is the same function on every request, or the axis's method
- * passed with the axis, so the kernel coalesces a step requested again before it
- * runs. A function it creates to hand elsewhere is created once per instance, or
+ * step it requests is the same function on every request, so the kernel
+ * coalesces a step requested again before it runs. A function it creates to hand elsewhere is created once per instance, or
  * once per operation when it closes over the operation. It holds only
  * controller-lifetime values, and the operation reads the ones it needs through
  * it.
