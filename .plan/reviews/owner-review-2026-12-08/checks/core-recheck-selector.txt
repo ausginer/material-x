@@ -1,0 +1,24 @@
+# bindOverloadRestriction as at be4b2c384, linted with the root eslint.config.ts in slot d at 9534ccc5b, 2026-12-09.
+# The file: the architect's probes/bind-overload-sequence.ts.txt (owner-review-2026-12-08), from its first import,
+# with the recheck's cases A1 to A5 appended (probes/core-recheck-selector-cases.ts.txt), written as
+# .scripts/recheck-bind-overload-probe.ts and removed afterwards:
+#   aube exec -- eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts .scripts/recheck-bind-overload-probe.ts -f json
+# Each no-restricted-syntax message, with the case it falls in:
+no-restricted-syntax 12:3 S1 no decorator | s1(): number { return this.count; }
+no-restricted-syntax 16:3 S2 another decorator | @other s2(): number { return this.count; }
+no-restricted-syntax 21:3 S3 this | s3(x?: number): number { return this.count + (x ?? 0); }
+no-restricted-syntax 25:3 S4 this | s4(x: number): number;
+no-restricted-syntax 30:3 S5 aliased bind | @b s5(): number { return this.count; }
+no-restricted-syntax 34:3 S6 namespace bind | @macros.bind s6(): number { return this.count; }
+no-restricted-syntax 42:3 S8 private, no decorator | #s8(): number { return this.count; }
+no-restricted-syntax 69:3 S13 this | m13(x: number): number;
+no-restricted-syntax 90:3 A4 a class expression, no decorator | e4(): number { return 4; }
+no-restricted-syntax 95:3 A5 an ambient class | b5(): number;
+all messages: 10
+# Not reported: S7, S9, S10, S11, S12, A1, A2, A3.
+
+# @bind removed from Gesture's raise (packages/drag/src/kernel/gesture.ts), the overload kept,
+# then aube exec just lint src/kernel/gesture.ts in packages/drag; the file restored afterwards:
+  194:3  error  The `this: void` overloads sit directly above the implementation, which has `@bind` (repo:RD-150 property 4)  no-restricted-syntax
+✖ 1 problem (1 error, 0 warnings)
+error: recipe `lint` failed on line 52 with exit code 1

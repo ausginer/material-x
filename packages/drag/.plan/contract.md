@@ -86,17 +86,17 @@ type Drag<Operation> = Readonly<{
   originX: number;
   originY: number; // Viewport.
   signal: AbortSignal; // Aborts when the operation releases its presentation.
-  use(dispose: (outcome: Outcome<unknown> | null) => void): void; // `null`: destruction released this operation. Each call is its own registration.
-  requestStep(step: (operation: Operation | null) => void): void; // Acts only while this operation is the controller's current one.
+  use(dispose: (this: void, outcome: Outcome<unknown> | null) => void): void; // `null`: destruction released this operation. Each call is its own registration.
+  requestStep(step: (this: void, operation: Operation | null) => void): void; // Acts only while this operation is the controller's current one.
   requestCancel(reason?: unknown): void; // The same scope.
 }>;
 
 type DraggableController<Operation> = {
   // Methods: call them on the controller.
-  requestStep(step: (operation: Operation | null) => void): void;
+  requestStep(step: (this: void, operation: Operation | null) => void): void;
   requestCancel(reason?: unknown): void;
   requestDestroy(): Promise<void>;
-  use(dispose: () => void): void; // Runs on destruction.
+  use(dispose: (this: void) => void): void; // Runs on destruction.
 };
 
 // `lift.js`. Nothing in `draggable.js` names these.
@@ -366,6 +366,7 @@ With `targets: dropTargets({ targets })`:
 
 | Date | Entry | Change |
 | --- | --- | --- |
+| 2026-12-09 | Public surface | **Changed:** the step and the disposer that `requestStep` and `use` take, on the controller and on a `Drag`, declare `this: void`, so a function that declares another `this` fails typecheck. They declared no `this` parameter after the row of 2026-12-08, and `this: undefined` before it. `DRD-77` property 1 |
 | 2026-12-08 | Public surface, `DRI-8`, `DRI-9`, `DRI-10` | **Changed:** `requestStep` and `use`, on the controller and on a `Drag`, take a function and nothing else, and call it with no receiver. A step coalesces with the same function. The composition passes `() => lifter.cancelLanding()` to the controller's `use`. They used to take an optional receiver, coalesce a step by step and receiver, and call each disposer on its receiver, and `cancelLanding` was passed with the lifter as its receiver. `DRD-77`, `DRO-22` |
 | 2026-12-08 | `DRI-13` | **Changed:** an item that left the collection and stays in its list lands at its own place, where it stands. It used to land at the gap before the collection's first item, so the visual was drawn away from the drop and flew from there. `DRD-72` property 2, `DRF-56`, #276 |
 | 2026-12-07 | `DRI-14`, `DRI-15`, `DRI-22` | **Changed:** at activation, `sortable` writes the lifted visual's four computed margins inline on the placeholder with its size, on the default placeholder and on a factory's, and the placeholder stands for the visual and never for the item. A block column whose margins collapse on both sides of an item meets `y()`'s term with the library's placeholder when every item has the lifted visual's vertical margins. `DRI-22`'s limit states where rows still jump when the visual isn't the item, and its remedy. The placeholder used to have the visual's size and no margins, a consumer gave `[data-drag-placeholder]` the rows' margins, and such a column met the term only then. `DRD-74`, #289 |

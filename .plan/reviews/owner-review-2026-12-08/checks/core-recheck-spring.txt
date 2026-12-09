@@ -1,0 +1,94 @@
+# The recheck's Spring runs, slot d at 9534ccc5b (spring.ts as at 576e20a2e), 2026-12-09: bash probes/core-recheck-spring.sh.txt
+
+## unmutated
+== chromium
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== firefox
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== webkit
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+
+## effect-before-cancel
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== chromium
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== firefox
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== webkit
+     × should cancel the animation that a set replaces in the next frame
+     × should cancel the animation that a shorter spring replaces after its end
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 47 passed (49)
+
+## keyframes-before-cancel
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== chromium
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== firefox
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== webkit
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+
+## timing-before-cancel
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== chromium
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== firefox
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== webkit
+     × should cancel the animation that a set replaces in the next frame
+     × should cancel the animation that a shorter spring replaces after its end
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 47 passed (49)
+
+## no-cancel
+ 1 file changed, 1 deletion(-)
+== chromium
+     × should leave the animation that to replaces idle with no effect
+     × should leave the animation that set replaces idle with no effect
+     × should cancel the animation that a set replaces in the next frame
+     × should cancel the animation that a shorter spring replaces after its end
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 45 passed (49)
+== firefox
+     × should leave the animation that to replaces idle with no effect
+     × should leave the animation that set replaces idle with no effect
+     × should cancel the animation that a set replaces in the next frame
+     × should cancel the animation that a shorter spring replaces after its end
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 45 passed (49)
+== webkit
+     × should leave the animation that to replaces idle with no effect
+     × should leave the animation that set replaces idle with no effect
+     × should cancel the animation that a set replaces in the next frame
+     × should cancel the animation that a shorter spring replaces after its end
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 45 passed (49)
+
+## idle-branch
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== chromium
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== firefox
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== webkit
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+
