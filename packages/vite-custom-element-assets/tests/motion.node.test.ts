@@ -243,6 +243,16 @@ describe('repo:RD-148 the motion multiplier', () => {
         `${KEYFRAMES} :host { animation: reveal 1s infinite; } :host(:hover) { animation-iteration-count: 1; }`,
         'animation-iteration-count',
       ],
+      [
+        'a rule that sets transition-property and a delay and no duration',
+        ':host { transition: opacity 1s; } :host(:hover) { transition-property: scale; transition-delay: 1s; }',
+        'transition-property',
+      ],
+      [
+        'a rule that sets animation-name and a delay and no duration',
+        `${KEYFRAMES} :host { animation: fade 1s; } :host(:hover) { animation-name: reveal; animation-delay: 1s; }`,
+        'animation-name',
+      ],
     ])(
       'should fail on %s, naming the file and the declaration',
       (_, css, property) => {

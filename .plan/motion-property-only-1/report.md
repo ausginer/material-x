@@ -24,6 +24,8 @@ The whole material-x suite passed in Chromium after `nx run-many -t build` at th
 
 **The error names the declaration as the build renamed it.** The file is `elevation.css`, and `--_level` is `--mx-sm`, because the private-property renaming runs before the visitor. This holds for every error of the visitor, property 4's included, and this unit leaves it as it is.
 
+**A delay isn't a duration** (#657's feature proof, `reviewer-1`). A rule that names what it animates and sets only a delay longhand gets the same refusal as one that sets no time. Two rows pin it: `transition-property: scale; transition-delay: 1s` and `animation-name: reveal; animation-delay: 1s`. With the mutation that counts a delay as a duration (`entry.durations || entry.delays`), both fail and the other 30 pass. At the head, all 32 pass ([visitor-rows-delay.txt](checks/visitor-rows-delay.txt)).
+
 ## Size
 
 `aube exec just size`, Brotli bytes. The two `checks/size-*.json` files hold every row. Of the 42 rows, 21 changed and 21 didn't, and none is over its limit:
