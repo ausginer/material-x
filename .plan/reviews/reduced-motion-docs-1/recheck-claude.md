@@ -38,3 +38,14 @@ The bullet now reads _"Reduced motion isn't verified in Safari, whose driver can
 
 - No test was run. The CI failure is read from its log, and its cause is inferred from the diff and from `github.ts`. It was not reproduced.
 - Safari wasn't run. The bullet's claim is read from the commands and the tests at `601115c68`, and from #650.
+
+## Acceptance after `verify`'s rerun
+
+**Dated 2026-12-09 by the reviewer: accepted at `97c33fbba`,** the last commit before #647's head `9b5d5183b` that changes more than records. On the owner's approval, the coordinator re-ran the failed jobs of `verify` run 48187199026. Attempt 2 concluded **success** ([transcript](checks/ci-recheck-rerun.txt)).
+
+- **It ran in full mode** on the same merge ref, `cbb4fcfe0`. Every job succeeded, except `records` and `deploy`, which were skipped.
+- **In `chromium`,** `site`'s `tests/snapshot.node.test.ts` passes its 30 rows, PL-7's three among them, and the job reads `Test Files 320 passed (320)`.
+- **The first attempt's failure was #652's** (#652 r1): the two test builds read different star counts. The rerun built the same tree, without #654's repair, and the two reads agreed. #654 makes the rows independent of that read on `main`.
+- `verify` run 48190694101 on `9b5d5183b`, which changes only records, concluded success.
+
+`reviewer-1` stays fixed, and there is no finding. The owner merges #647 after #646.

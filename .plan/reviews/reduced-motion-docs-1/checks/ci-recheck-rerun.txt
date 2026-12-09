@@ -1,0 +1,10 @@
+# verify run 48187199026, attempt 2 (the failed jobs re-run), on 97c33fbbafd876e3656894c03b0fe2bd71a15bd2, event pull_request, merge ref cbb4fcfe0 (97c33fbba onto 1a39fad2c), concluded success
+mode: full, because 97c33fbbafd876e3656894c03b0fe2bd71a15bd2's message carries no [noci]
+jobs: scope, static, docs, measurements, chromium (147924994698), firefox, webkit success; records and deploy skipped
+
+## chromium (job 147924994698)
+ ✓  rows/site  tests/snapshot.node.test.ts (30 tests)
+ Test Files  320 passed (320)
+      Tests  10746 passed | 25 skipped (10771)
+
+# 9b5d5183b (records only): verify run 48190694101, concluded success
