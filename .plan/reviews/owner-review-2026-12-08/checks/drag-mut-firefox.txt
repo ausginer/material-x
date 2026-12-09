@@ -1,0 +1,298 @@
+## none (engine firefox)
+      1       Tests  205 passed | 3 skipped (208)
+      1  Test Files  12 passed (12)
+
+## walk-release-fifo (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  6 failed | 199 passed | 3 skipped (208)
+      1      × should release in the fixed order
+      1      × should remove the sortable placeholder before the lift is released
+      1      × should report disposer throws during destruction once each
+      1      × should run a late disposer at once, inside the walk that adds it
+      1      × should run disposers last in first out, past a throw
+      1      × should run operation cleanup last in first out, once per call
+      1  Test Files  3 failed | 9 passed (12)
+      1 AssertionError: expected [ 'a:skipped', 'free', …(2) ] to deeply equal [ 'a:skipped', 'b:skipped', …(2) ]
+      1 AssertionError: expected [ 'disposer 1', 'disposer 2', …(1) ] to deeply equal [ 'disposer 2', 'disposer 1', …(1) ]
+      1 AssertionError: expected [ 'first added', 'last added' ] to deeply equal [ 'last added', 'first added' ]
+      1 AssertionError: expected [ 'first registered', …(3) ] to deeply equal [ Array(4) ]
+      1 AssertionError: expected [ 'settle:signal=false', …(4) ] to deeply equal [ 'settle:signal=false', …(4) ]
+      1 AssertionError: expected [ 'start', …(2) ] to deeply equal [ 'start', …(2) ]
+      1 [Error: DragFault: drag: controller use]
+      1 [Error: DragFault: drag: disposer 1]
+      1 [Error: DragFault: drag: disposer 2]
+      1 [Error: DragFault: drag: middle]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+## walk-teardown-fifo (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 203 passed | 3 skipped (208)
+      1      × P2 runs controller disposers last in first out
+      1      × P5 cancels the landing before it retires the sink at destruction
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ 'first registered', …(1) ] to deeply equal [ 'last registered', …(1) ]
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## use-skip-controller (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 204 passed | 3 skipped (208)
+      1      × should run controller cleanup last in first out at teardown, once per call, and a late one at once
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ 'adder before', 'b', …(2) ] to deeply equal [ 'a', 'adder before', 'b', …(2) ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## use-skip-operation (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 204 passed | 3 skipped (208)
+      1      × should run operation cleanup last in first out, once per call
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ 'b:skipped', 'free', 'a:skipped' ] to deeply equal [ 'a:skipped', 'b:skipped', …(2) ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## release-receiver (engine firefox)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 204 passed | 3 skipped (208)
+      1      × should continue the walk past a throwing disposer
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ [] ] to deeply equal [ undefined ]
+      1 [Error: DragFault: drag: from a disposer]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-receiver (engine firefox)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 204 passed | 3 skipped (208)
+      1      × P3 calls a controller disposer with no receiver at teardown and late
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ [], undefined ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-controller (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 204 passed | 3 skipped (208)
+      1      × P3 calls a controller disposer with no receiver at teardown and late
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ undefined, …(1) ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-operation (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 204 passed | 3 skipped (208)
+      1      × P4 calls a late operation disposer with no receiver
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ Session{} ] to deeply equal [ undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## enter-receiver (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 203 passed | 3 skipped (208)
+      1      × should call a step with no receiver, idle or from the list
+      1      × should call a step with no receiver, requested while idle and during a pass
+      1  Test Files  2 failed | 10 passed (12)
+      2 AssertionError: expected [ …(2) ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## list-step-receiver (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 203 passed | 3 skipped (208)
+      1      × should call a step with no receiver, idle or from the list
+      1      × should call a step with no receiver, requested while idle and during a pass
+      1  Test Files  2 failed | 10 passed (12)
+      2 AssertionError: expected [ undefined, …(1) ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## step-no-coalesce (engine firefox)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  5 failed | 200 passed | 3 skipped (208)
+      1      × should call a step with no receiver, idle or from the list
+      1      × should coalesce one function requested twice before it runs
+      1      × should pull once for two invalidate calls in one callback
+      1      × should run a step again when it requests itself, and coalesce a waiting one
+      1      × should run each step once, in request order
+      1  Test Files  2 failed | 10 passed (12)
+      1 AssertionError: expected 2 to be 1 // Object.is equality
+      1 AssertionError: expected [ 'step', 'step' ] to deeply equal [ 'step' ]
+      1 AssertionError: expected [ Array(4) ] to deeply equal [ 'loop:2', 'loop:1', 'other' ]
+      1 AssertionError: expected [ Array(5) ] to deeply equal [ 'start finished', 'a', 'b' ]
+      1 AssertionError: expected [ undefined, undefined, undefined ] to deeply equal [ undefined, undefined ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+## step-lifo (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  5 failed | 200 passed | 3 skipped (208)
+      1      × should keep the order of moveTo closures in one pass
+      1      × should run a step again when it requests itself, and coalesce a waiting one
+      1      × should run each step once, in request order
+      1      × should run steps between steps in request order
+      1      × should see a request made by a deferred step on its next turn
+      1  Test Files  2 failed | 10 passed (12)
+      1 AssertionError: expected 100 to be close to 200, received difference is 100, but expected 0.5
+      1 AssertionError: expected [ 'second', 'first', 'nested' ] to deeply equal [ 'first', 'second', 'nested' ]
+      2 AssertionError: expected [ 'start finished', 'b', 'a' ] to deeply equal [ 'start finished', 'a', 'b' ]
+      1 AssertionError: expected [ Array(4) ] to deeply equal [ 'loop:2', 'loop:1', 'other' ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-raise (engine firefox)
+ 1 file changed, 2 deletions(-)
+      1       Tests  3 failed | 202 passed | 3 skipped (208)
+      1      × should deliver a thrown and a rejected verdict as the reported fault
+      1      × should report a verdict's fault raised while idle as a DragFault of the error thrown
+      1      × should roll back and report a failed save
+      1  Test Files  2 failed | 10 passed (12)
+      1 AssertionError: expected TypeError: can't convert undefined to obj… to be Error: rejected while idle // Object.is equality
+      1 AssertionError: expected [ 'canceled:fault:thrown:true', …(1) ] to deeply equal [ 'canceled:fault:thrown:true', …(1) ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'save failed' ]
+      3 [Error: DragFault: drag: can't convert undefined to object]
+      1 [Error: DragFault: drag: thrown]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-endPending (engine firefox)
+ 1 file changed, 2 deletions(-)
+      1       Tests  1 failed | 204 passed | 3 skipped (208)
+      1      × P1 ends a pending press at the next primary press with no fault
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 [Error: DragFault: drag: can't convert undefined to object]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-sortable-invalidate (engine firefox)
+ 1 file changed, 2 deletions(-)
+      1       Tests  8 failed | 197 passed | 3 skipped (208)
+      1      × should apply an invalidate from inside onStart
+      1      × should cancel when the dragged item was removed
+      1      × should cancel when the gap loses its adjacency
+      1      × should cancel with a fault when a pull during a drag throws
+      1      × should land at the rebased home when a drag is canceled after a rebase
+      1      × should propose a command's reorder in the collection that onStart completed
+      1      × should pull once for two invalidate calls in one callback
+      1      × should rebase a surviving gap on invalidate during a drag
+      1  Test Files  2 failed | 10 passed (12)
+      1 AssertionError: expected 'end:canceled' to be 'end:accepted' // Object.is equality
+      1 AssertionError: expected +0 to be 1 // Object.is equality
+      1 AssertionError: expected DragFault: drag: can't convert undefined … to be 'sortable:collection-invalidated' // Object.is equality
+      1 AssertionError: expected DragFault: drag: can't convert undefined … to be 'sortable:item-removed' // Object.is equality
+      2 AssertionError: expected [ 'start', 'end:canceled' ] to deeply equal [ 'start' ]
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ 'items' ]
+      1 AssertionError: expected [] to deeply equal [ { item: <div …(4)></div>, …(4) } ]
+      8 [Error: DragFault: drag: can't convert undefined to object]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-resolve (engine firefox)
+ 1 file changed, 2 deletions(-)
+      1       Tests  8 failed | 197 passed | 3 skipped (208)
+      1      × drag:DRD-48 should name the target under the release position after a scroll whose event has not arrived
+      1      × should clear the mark when the controller is destroyed mid-drag
+      1      × should give each controller its own runtime
+      1      × should mark the target under the pointer, name it at the drop and clear the mark at release
+      1      × should re-read the targets after a scroll
+      1      × should re-read the targets on invalidate
+      1      × should release the operation and keep the controller when targets() throws
+      1      × should resolve the target at the release, with no frame before it
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [] to deeply equal [ …(1) ]
+      7 AssertionError: expected false to be true // Object.is equality
+      8 [Error: DragFault: drag: can't convert undefined to object]
+      1 [Error: DragFault: drag: targets]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-release (engine firefox)
+ 1 file changed, 2 deletions(-)
+      1       Tests  5 failed | 200 passed | 3 skipped (208)
+      1      × should clear the mark when the controller is destroyed mid-drag
+      1      × should give each controller its own runtime
+      1      × should mark the target under the pointer, name it at the drop and clear the mark at release
+      1      × should re-read the targets on invalidate
+      1      × should release the operation and keep the controller when targets() throws
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ Error: targets, …(1) ] to deeply equal [ Error: targets ]
+      4 AssertionError: expected true to be false // Object.is equality
+      5 [Error: DragFault: drag: can't convert undefined to object]
+      1 [Error: DragFault: drag: targets]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+## axis-wrapper-per-event (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  205 passed | 3 skipped (208)
+      1  Test Files  12 passed (12)
+
+## axis-retire-detached (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  19 failed | 186 passed | 3 skipped (208)
+      1      × P1 ends a pending press at the next primary press with no fault
+      1      × should admit a press inside an open shadow root with no mark
+      1      × should apply an invalidate from inside onStart
+      1      × should call an axis that is an object literal on itself
+      1      × should call the axis and the sink on themselves
+      1      × should cancel and report when an anchor leaves before the release
+      1      × should cancel and report when an anchor leaves the container
+      1      × should cancel with a fault when a pull during a drag throws
+      1      × should deliver a thrown and a rejected verdict as the reported fault
+      1      × should keep a late reject after a cancel from reaching the next drag
+      1      × should keep a late resolve after a cancel from reaching the next drag
+      1      × should land at home when a cancel comes between an in-place change and invalidate
+      1      × should land at the rebased home when a drag is canceled after a rebase
+      1      × should let a late reject after destruction reach nothing
+      1      × should let a late resolve after destruction reach nothing
+      1      × should propose a command's reorder from the retained array when onStart replaces it and defers
+      1      × should propose a command's reorder in the collection that onStart completed
+      1      × should report a fault raised after queued collection work once
+      1      × should report a verdict's fault raised while idle as a DragFault of the error thrown
+      1  Test Files  6 failed | 6 passed (12)
+      1 AssertionError: expected [ 'after the work', …(1) ] to deeply equal [ 'after the work' ]
+      1 AssertionError: expected [ 'canceled:fault:thrown:false', …(1) ] to deeply equal [ 'canceled:fault:thrown:true', …(1) ]
+      1 AssertionError: expected [ 'items', …(1) ] to deeply equal [ 'items' ]
+      3 AssertionError: expected [ Array(1) ] to deeply equal []
+      8 AssertionError: expected [ …(1) ] to deeply equal []
+      3 AssertionError: expected [ …(2) ] to have a length of 1 but got 2
+      1 [Error: DragFault: drag: after the work]
+      1 [Error: DragFault: drag: can't access property "inner", this is undefined]
+     21 [Error: DragFault: drag: can't convert undefined to object]
+      1 [Error: DragFault: drag: items]
+      1 [Error: DragFault: drag: rejected while idle]
+      1 [Error: DragFault: drag: rejected]
+      2 [Error: DragFault: drag: sortable/anchor-outside-container]
+      1 [Error: DragFault: drag: thrown]
+      1 ⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+## axis-invalidate-detached (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  3 failed | 202 passed | 3 skipped (208)
+      1      × should call an axis that is an object literal on itself
+      1      × should call the axis and the sink on themselves
+      1      × should re-measure on scroll during a drag, nested scrollers included
+      1  Test Files  2 failed | 10 passed (12)
+      1 AssertionError: expected 0 to be greater than 4
+      2 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 [Error: DragFault: drag: can't access property "inner", this is undefined]
+      2 [Error: DragFault: drag: can't convert undefined to object]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+## sink-retire-detached (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  3 failed | 202 passed | 3 skipped (208)
+      1      × should call the axis and the sink on themselves
+      1      × should cancel a running landing and the row animations
+      1      × should keep a row animation past the terminal, until destruction
+      1  Test Files  3 failed | 9 passed (12)
+      2 AssertionError: expected 2 to be +0 // Object.is equality
+      1 AssertionError: expected [ Array(1) ] to deeply equal []
+      3 [Error: DragFault: drag: can't convert undefined to object]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+## controller-invalidate-per-call (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 204 passed | 3 skipped (208)
+      1      × should pull once for two invalidate calls in one callback
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected 2 to be 1 // Object.is equality
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## cancelLanding-first (engine firefox)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+      1       Tests  1 failed | 204 passed | 3 skipped (208)
+      1      × P5 cancels the landing before it retires the sink at destruction
+      1  Test Files  1 failed | 11 passed (12)
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## done

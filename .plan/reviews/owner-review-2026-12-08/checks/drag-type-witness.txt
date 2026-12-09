@@ -1,0 +1,18 @@
+# The this: void rows of tests/callbacks.declaration.test.ts, witnessed in slot d at b9e5f62d1, 2026-12-09.
+# Mutation: `this: void` removed from Drag.use, Drag.requestStep, DraggableController.requestStep and .use
+# (src/kernel/drag.ts and src/kernel/gesture.ts). Then `aube exec just typecheck` in packages/drag.
+
+tsrs -p tsconfig.json --noEmit
+tests/callbacks.declaration.test.ts(89,9): error TS2578: Unused '@ts-expect-error' directive.
+tests/callbacks.declaration.test.ts(92,9): error TS2578: Unused '@ts-expect-error' directive.
+tests/callbacks.declaration.test.ts(99,5): error TS2578: Unused '@ts-expect-error' directive.
+tests/callbacks.declaration.test.ts(102,5): error TS2578: Unused '@ts-expect-error' directive.
+error: recipe `typecheck` failed on line 39 with exit code 2
+
+# Unmutated, the same command exits 0.
+# The built declarations after `aube exec just size` at the head:
+kernel/drag.d.ts:7:export type DragDisposer = (this: void, outcome: Outcome | null) => void;
+kernel/drag.d.ts:30:  use(dispose: (this: void, outcome: Outcome | null) => void): void;
+kernel/drag.d.ts:47:  requestStep(step: (this: void, operation: Operation | null) => void): void;
+kernel/gesture.d.ts:13:  requestStep(step: (this: void, operation: Operation | null) => void): void;
+kernel/gesture.d.ts:25:  use(dispose: (this: void) => void): void;
