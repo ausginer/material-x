@@ -1,0 +1,51 @@
+# At 2799c0e35, slot h, from packages/vite-custom-element-assets:
+#   node ../../.plan/reviews/motion-property-only-1/probes/visitor-edges.ts (saved as probes/visitor-edges.ts.txt)
+ok   CSS-wide inherit (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: inherit"
+ok   CSS-wide initial (all) (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: initial"
+ok   CSS-wide unset (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: unset"
+ok   CSS-wide revert-layer (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: revert-layer"
+ok   var() names (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: var(--p)"
+ok   none, scale (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: none, scale"
+ok   all (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: all"
+ok   !important names (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   names + delay only (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   names + zero duration (expected builds)
+     builds: :host(:hover) { transition-property: scale; transition-duration: 0s; }
+ok   names then shorthand (expected builds)
+     builds: :host(:hover) { transition: opacity 1s; }
+ok   duration in other kind only (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   animation-name var() (expected fails)
+     fails: case.css: a rule that names what it animates and sets no animation duration takes another rule's duration, in "animation-name: var(--a)"
+ok   animation-name none (expected builds)
+     builds: @keyframes m { to { scale: 0; } } @keyframes f { to { opacity: 0; } } :host { animation: 1s f; } :host(:hover) { animation-name: none; }
+ok   iteration-count var() (expected fails)
+     fails: case.css: a rule that names what it animates and sets no animation duration takes another rule's duration, in "animation-iteration-count: var(--n)"
+ok   iteration-count infinite (expected fails)
+     fails: case.css: a rule that names what it animates and sets no animation duration takes another rule's duration, in "animation-iteration-count: infinite"
+ok   nested in @supports (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   nested & rule (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   in @media, top level (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   in @layer (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   in @scope (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   in @container (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   in @starting-style (expected fails)
+     fails: case.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: scale"
+ok   parent sets names, nested sets duration (expected fails)
+     fails: case.css: a rule that names no properties can't be classified, in "transition-duration: 1s"
+24 cases, 0 differ from the expectation
