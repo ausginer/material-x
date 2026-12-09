@@ -23,13 +23,17 @@ const hostSheet = hostStyles as unknown as CSSStyleSheet;
  * adopts `changeSheet` last, and each change replaces it, so a root attached
  * after a change has a set of sheets that no root had before it. The sheet
  * declares nothing, and its rule keeps WebKit from leaving an empty sheet out
- * of the set. `insertRule` gives it contents of its own, which WebKit's cache
- * of parsed sheets can't share. The sheet goes once WebKit no longer gives a
- * root connected after a change a resolver from before it (#661).
+ * of the set. WebKit's cache of parsed sheets gives the contents of one text
+ * to every sheet given that text, so the comment that counts the changes
+ * makes each text new in the page. The sheet goes once WebKit no longer gives
+ * a root connected after a change a resolver from before it (#661).
  */
+let changes = 0;
+
 function createChangeSheet(): CSSStyleSheet {
   const sheet = new CSSStyleSheet();
-  sheet.insertRule(':host{}');
+  changes += 1;
+  sheet.replaceSync(`:host{}/*${changes}*/`);
   return sheet;
 }
 

@@ -78,3 +78,18 @@ On the coordinator's task for #655 r4, which chose option 1, the work is committ
   - Lint and typecheck are clean.
 - **The stop.** `nx run-many -t build` fails in `@ydinjs/site`. The site's snapshot (`packages/site/src/snapshot/page.ts`, `repo:RD-143`) serializes each adopted sheet from the text that `replaceSync` or `replace` gave it. It fails a sheet that has rules and no given text: _"mx-icon: sheet 2 has no given text, and 1 rules"_, for each element. A sheet that passes the snapshot without a given text has no rules, and WebKit leaves such a sheet out. So r4 property 3's construction and the snapshot's rule can't both hold.
 - **Read, and not chosen:** the sheet built by `replaceSync` with a text that is unique to each change in the page, `` `:host{}/*${n}*/` ``. The row passes 5 of 5 in WebKit, and the whole build passes, the site included. WebKit's cache shares contents only between sheets with the same text. Within one page, each change's text is new, so no root before the change has its contents. Pages in other documents can share contents, but each document has its own map of resolvers. This departs from r4 property 3's _"built otherwise"_. The other way is to change the snapshot so that it accepts a sheet whose rules declare nothing.
+
+## #655 r5: the repair with `replaceSync`, stopped on size
+
+On the coordinator's task for #655 r5, from `9ecdefbe5` in slot c. Committed and not pushed. Readings: [`checks/r5-readings.txt`](checks/r5-readings.txt).
+
+- **`useCore.ts`** builds the change sheet with ``replaceSync(`:host{}/*${changes}*/`)``, where `changes` counts the sheets that the module has built. Its comment says why the text holds a rule and why it differs at each change.
+- **Witnesses that hold:**
+  - `nx run-many -t build` passes, `@ydinjs/site`'s snapshot included.
+  - `reduced-motion.browser.test.ts` passes in 43 runs out of 43 in WebKit, 66 rows each, with no row skipped. The runner waited before each run until no other vitest ran. In 13 runs, another slot's vitest was running when the run ended, so 30 runs had no other suite at either end.
+  - The sequence row fails in 10 runs of 10 in WebKit without the repair, reading `''`, and passes in Chromium, Firefox and WebKit with it, 10 of 10 in WebKit.
+  - With the listener's replacement removed, the row fails in 3 runs of 3 in WebKit.
+  - The select's two `(#401)` rows pass in WebKit.
+  - Lint and typecheck are clean.
+- **The reading with the same text at each change**, ``replaceSync(`:host{}`)``: the row fails in 10 runs of 10 in WebKit. WebKit's cache of parsed sheets gives each new sheet the contents of the first, so the new sheet repairs nothing.
+- **The stop.** `complete` is 45,733 B Brotli. Without the repair it is 45,658 B, the reading at `833250ec8`, so the merge of `db64448d8` adds nothing, and the repair adds 75 B, over r5's 60 B. Two other spellings of the text measure 45,747 B (the comment first) and 45,735 B (a declaration of the count). r4's `insertRule` sheet measured 45,648 B, so the cost is in the counted text given through `replaceSync`, and not in the extra sheet.

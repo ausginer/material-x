@@ -1,0 +1,108 @@
+# #655 r5's readings in slot c, from 9ecdefbe5 with useCore.ts's change sheet given its text by replaceSync(`:host{}/*${changes}*/`).
+# Playwright's WebKit, Chromium and Firefox through Vitest, one engine at a time.
+
+== Sequence row alone, WebKit, useCore.ts as at db64448d8 (no repair)
+run 1: Tests  1 failed | 65 skipped (66)
+run 2: Tests  1 failed | 65 skipped (66)
+run 3: Tests  1 failed | 65 skipped (66)
+run 4: Tests  1 failed | 65 skipped (66)
+run 5: Tests  1 failed | 65 skipped (66)
+run 6: Tests  1 failed | 65 skipped (66)
+run 7: Tests  1 failed | 65 skipped (66)
+run 8: Tests  1 failed | 65 skipped (66)
+run 9: Tests  1 failed | 65 skipped (66)
+run 10: Tests  1 failed | 65 skipped (66)
+   each failure: AssertionError: expected '' to be '0'
+
+== Sequence row alone, WebKit, the same text :host{} at every change
+run 1: Tests  1 failed | 65 skipped (66)
+run 2: Tests  1 failed | 65 skipped (66)
+run 3: Tests  1 failed | 65 skipped (66)
+run 4: Tests  1 failed | 65 skipped (66)
+run 5: Tests  1 failed | 65 skipped (66)
+run 6: Tests  1 failed | 65 skipped (66)
+run 7: Tests  1 failed | 65 skipped (66)
+run 8: Tests  1 failed | 65 skipped (66)
+run 9: Tests  1 failed | 65 skipped (66)
+run 10: Tests  1 failed | 65 skipped (66)
+
+== Sequence row alone, WebKit, the listener's replacement of the sheet removed
+run 1: Tests  1 failed | 65 skipped (66)
+run 2: Tests  1 failed | 65 skipped (66)
+run 3: Tests  1 failed | 65 skipped (66)
+
+== Sequence row alone, WebKit, with the repair (counter written changes++ before lint; same texts)
+run 1: Tests  1 passed | 65 skipped (66)
+run 2: Tests  1 passed | 65 skipped (66)
+run 3: Tests  1 passed | 65 skipped (66)
+run 4: Tests  1 passed | 65 skipped (66)
+run 5: Tests  1 passed | 65 skipped (66)
+run 6: Tests  1 passed | 65 skipped (66)
+run 7: Tests  1 passed | 65 skipped (66)
+run 8: Tests  1 passed | 65 skipped (66)
+run 9: Tests  1 passed | 65 skipped (66)
+run 10: Tests  1 passed | 65 skipped (66)
+
+== Sequence row alone, with the repair as committed
+== chromium
+run 1: (Chromium: project name browser; rerun below)
+== firefox
+run 1: Tests  1 passed | 65 skipped (66)
+== webkit
+run 1: Tests  1 passed | 65 skipped (66)
+chromium rerun with --project browser: Tests  1 passed | 65 skipped (66)
+
+== select-motion.browser.test.ts -t '#401', WebKit, with the repair
+run 1: Tests  2 passed | 2 skipped (4)
+
+== reduced-motion.browser.test.ts, WebKit, 43 runs. (overlap): another slot's vitest was running when the run ended; the runner waited before each run until none ran.
+run 1: Tests  66 passed (66)
+run 2: Tests  66 passed (66)
+run 3: Tests  66 passed (66)
+run 4: Tests  66 passed (66)
+run 5: Tests  66 passed (66)
+run 6: Tests  66 passed (66)
+run 7: Tests  66 passed (66)
+run 8: Tests  66 passed (66)
+run 9: Tests  66 passed (66)
+run 10: Tests  66 passed (66)
+run 11: Tests  66 passed (66) (overlap)
+run 12: Tests  66 passed (66)
+run 13: Tests  66 passed (66) (overlap)
+run 14: Tests  66 passed (66)
+run 15: Tests  66 passed (66)
+run 16: Tests  66 passed (66) (overlap)
+run 17: Tests  66 passed (66)
+run 18: Tests  66 passed (66)
+run 19: Tests  66 passed (66) (overlap)
+run 20: Tests  66 passed (66)
+run 21: Tests  66 passed (66) (overlap)
+run 22: Tests  66 passed (66)
+run 23: Tests  66 passed (66) (overlap)
+run 24: Tests  66 passed (66)
+run 25: Tests  66 passed (66)
+run 26: Tests  66 passed (66)
+run 27: Tests  66 passed (66)
+run 28: Tests  66 passed (66)
+run 29: Tests  66 passed (66)
+run 30: Tests  66 passed (66)
+run 31: Tests  66 passed (66)
+run 32: Tests  66 passed (66)
+run 33: Tests  66 passed (66) (overlap)
+run 34: Tests  66 passed (66) (overlap)
+run 35: Tests  66 passed (66)
+run 36: Tests  66 passed (66)
+run 37: Tests  66 passed (66)
+run 38: Tests  66 passed (66) (overlap)
+run 39: Tests  66 passed (66) (overlap)
+run 40: Tests  66 passed (66) (overlap)
+run 41: Tests  66 passed (66) (overlap)
+run 42: Tests  66 passed (66)
+run 43: Tests  66 passed (66) (overlap)
+
+== Size, material-x's complete row, Brotli bytes, size-limit --json after just build
+useCore.ts as at db64448d8 (no repair):            45658
+r4, insertRule(':host{}') (6c755ed61):             45648
+r5, replaceSync(`:host{}/*${changes}*/`):        45733
+r5 variant, replaceSync(`/*${changes}*/:host{}`): 45747
+r5 variant, replaceSync(`:host{--_c:${changes}}`): 45735
