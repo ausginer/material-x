@@ -1,0 +1,123 @@
+# #657's review, slot h. Each size row bundled as size-limit-preset-rolldown bundles it, and measured as @size-limit/file measures it
+# (probes/size-bundles.ts.txt, run as a .ts), from a build of 833250ec8's motion.ts and elevation.styles.css (base) and of 2799c0e35 (head).
+# Built files: of the 209 built .js files of packages/material-x, only core/styles/elevation/elevation.css.js differs;
+# it loses ";transition-property:--mx-sm" (28 bytes). The private-property list (.scripts/css/collect-props.ts) is identical: 656 names, none renamed.
+
+## Rows whose reading differs (row, base, head, delta); every other row's bundle is byte-identical
+button-group/button-group	4231	4219	-12
+button-group/connected-button-group	5641	5629	-12
+button/button	5858	5855	-3
+button/icon-button	6135	6132	-3
+button/link-button	5870	5860	-10
+button/link-icon-button	6263	6252	-11
+button/split-button	9565	9545	-20
+button/switch-button	6400	6408	+8
+button/switch-icon-button	6806	6823	+17
+card/button-card	3907	3893	-14
+card/card	1598	1591	-7
+card/link-card	4002	3992	-10
+complete	45658	45659	+1
+fab/fab	4939	4941	+2
+fab/link-fab	4977	4978	+1
+list/list-button-item	5924	5913	-11
+list/list-item	3254	3270	+16
+list/list-link-item	6159	6158	-1
+menu/menu	4693	4684	-9
+select/select	9506	9545	+39
+text-field/text-field	9823	9816	-7
+21 rows differ
+
+## What differs in each differing row's bundle
+button-group/button-group.js removed ";transition-property:--mx-sm" added ""
+button-group/connected-button-group.js removed ";transition-property:--mx-sm" added ""
+button/button.js removed ";transition-property:--mx-sm" added ""
+button/icon-button.js removed ";transition-property:--mx-sm" added ""
+button/link-button.js removed ";transition-property:--mx-sm" added ""
+button/link-icon-button.js removed ";transition-property:--mx-sm" added ""
+button/split-button.js removed ";transition-property:--mx-sm" added ""
+button/switch-button.js removed ";transition-property:--mx-sm" added ""
+button/switch-icon-button.js removed ";transition-property:--mx-sm" added ""
+card/button-card.js removed ";transition-property:--mx-sm" added ""
+card/card.js removed ";transition-property:--mx-sm" added ""
+card/link-card.js removed ";transition-property:--mx-sm" added ""
+complete.js removed ";transition-property:--mx-sm" added ""
+fab/fab.js removed ";transition-property:--mx-sm" added ""
+fab/link-fab.js removed ";transition-property:--mx-sm" added ""
+list/list-button-item.js removed ";transition-property:--mx-sm" added ""
+list/list-item.js removed ";transition-property:--mx-sm" added ""
+list/list-link-item.js removed ";transition-property:--mx-sm" added ""
+menu/menu.js removed ";transition-property:--mx-sm" added ""
+select/select.js removed ";transition-property:--mx-sm" added ""
+text-field/text-field.js removed ";transition-property:--mx-sm" added ""
+
+## The same bundles under other compressors (probes/compression.ts.txt, run as a .ts)
+== select/select
+measure                       base    head   Δ
+raw bytes                    43534   43506 -28
+gzip -9                      10937   10932 -5
+brotli q5                    10269   10264 -5
+brotli q7                    10208   10201 -7
+brotli q9                    10184   10178 -6
+brotli q10                    9704    9674 -30
+brotli q11                    9506    9545 +39
+brotli q11 lgwin 18           9506    9545 +39
+brotli q11 lgwin 20           9506    9545 +39
+brotli q11 lgwin 24           9506    9545 +39
+brotli q11 text mode          9506    9545 +39
+brotli q11 + size hint        9506    9545 +39
+== complete
+measure                       base    head   Δ
+raw bytes                   281389  281361 -28
+gzip -9                      62227   62216 -11
+brotli q5                    51193   51183 -10
+brotli q7                    49938   49930 -8
+brotli q9                    49628   49617 -11
+brotli q10                   46194   46296 +102
+brotli q11                   45658   45659 +1
+brotli q11 lgwin 18          45693   45671 -22
+brotli q11 lgwin 20          45658   45659 +1
+brotli q11 lgwin 24          45658   45659 +1
+brotli q11 text mode         45658   45659 +1
+brotli q11 + size hint       45658   45659 +1
+== list/list-item
+measure                       base    head   Δ
+raw bytes                    12057   12029 -28
+gzip -9                       3797    3790 -7
+brotli q5                     3540    3532 -8
+brotli q7                     3522    3519 -3
+brotli q9                     3517    3510 -7
+brotli q10                    3301    3320 +19
+brotli q11                    3254    3270 +16
+brotli q11 lgwin 18           3254    3270 +16
+brotli q11 lgwin 20           3254    3270 +16
+brotli q11 lgwin 24           3254    3270 +16
+brotli q11 text mode          3254    3270 +16
+brotli q11 + size hint        3254    3270 +16
+== button/switch-icon-button
+measure                       base    head   Δ
+raw bytes                    32060   32032 -28
+gzip -9                       7908    7898 -10
+brotli q5                     7734    7727 -7
+brotli q7                     7663    7652 -11
+brotli q9                     7648    7641 -7
+brotli q10                    7011    6934 -77
+brotli q11                    6806    6823 +17
+brotli q11 lgwin 18           6806    6823 +17
+brotli q11 lgwin 20           6806    6823 +17
+brotli q11 lgwin 24           6806    6823 +17
+brotli q11 text mode          6806    6823 +17
+brotli q11 + size hint        6806    6823 +17
+== card/card
+measure                       base    head   Δ
+raw bytes                     4582    4554 -28
+gzip -9                       1877    1868 -9
+brotli q5                     1687    1675 -12
+brotli q7                     1684    1676 -8
+brotli q9                     1683    1674 -9
+brotli q10                    1632    1622 -10
+brotli q11                    1598    1591 -7
+brotli q11 lgwin 18           1598    1591 -7
+brotli q11 lgwin 20           1598    1591 -7
+brotli q11 lgwin 24           1598    1591 -7
+brotli q11 text mode          1598    1591 -7
+brotli q11 + size hint        1598    1591 -7

@@ -1,0 +1,19 @@
+// #657's review: a row's bundle at base and head, under several compressors.
+//   node compression.ts <base bundle> <head bundle>
+import { readFileSync } from 'node:fs';
+import { brotliCompressSync, constants, gzipSync } from 'node:zlib';
+
+const [a, b] = process.argv.slice(2).map((f) => readFileSync(f!));
+const row = (label: string, f: (x: Buffer) => number): void =>
+  console.log(`${label.padEnd(26)} ${String(f(a!)).padStart(7)} ${String(f(b!)).padStart(7)} ${(f(b!) - f(a!) >= 0 ? '+' : '') + (f(b!) - f(a!))}`);
+console.log(`${'measure'.padEnd(26)}    base    head   Δ`);
+row('raw bytes', (x) => x.length);
+row('gzip -9', (x) => gzipSync(x, { level: 9 }).length);
+for (const q of [5, 7, 9, 10, 11]) {
+  row(`brotli q${q}`, (x) => brotliCompressSync(x, { params: { [constants.BROTLI_PARAM_QUALITY]: q } }).length);
+}
+for (const w of [18, 20, 24]) {
+  row(`brotli q11 lgwin ${w}`, (x) => brotliCompressSync(x, { params: { [constants.BROTLI_PARAM_QUALITY]: 11, [constants.BROTLI_PARAM_LGWIN]: w } }).length);
+}
+row('brotli q11 text mode', (x) => brotliCompressSync(x, { params: { [constants.BROTLI_PARAM_QUALITY]: 11, [constants.BROTLI_PARAM_MODE]: constants.BROTLI_MODE_TEXT } }).length);
+row('brotli q11 + size hint', (x) => brotliCompressSync(x, { params: { [constants.BROTLI_PARAM_QUALITY]: 11, [constants.BROTLI_PARAM_SIZE_HINT]: x.length } }).length);
