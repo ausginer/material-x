@@ -26,7 +26,7 @@
 
 - **The template places the slots** in one `<dialog>`, which is a flex column in the basic layout and a grid in the full-screen layout: the close button, the headline and the actions share the header's row, over the content's. The header's box is the dialog's `::before`, under the header's slots and over the content, so the content scrolls under the header.
 - **The layout properties are the closed dialog's too.** Only `display` is declared on `[open]`. With `flex-direction` on `[open]`, the closing dialog laid out as a row partway through its exit, which D18's Chromium exit row caught.
-- **The header observes the content's scrolling** through the content slot's `scroll` event, which sets the custom state `scrolled` while the slot is scrolled from its start. Closing clears it.
+- **The header observes the content's scrolling** through the content slot's `scroll` event, which sets the custom state `scrolled` while the slot is scrolled from its start. Each opening reads the slot's position again.
 - **The scrim literal isn't shared** with the search view's: each package names `0.32` with its own reason, and each row cites it.
 - **The close slot is the close button's 48px target,** 4px from the start edge, with its content centred. A slotted 40px `mx-icon-button` puts its icon 16px from the edge. The target's size is a named literal, `header.close.target-size`, beside the other measurements of figure `specs-4`.
 - **Initial focus** is the dialog's own step after `showModal()`: the slotted element with `autofocus`, else the first slotted element whose `focus()` takes focus, in the template's order, else the dialog.
@@ -81,6 +81,27 @@ Each mutation of the plan's list, applied and run by [`checks/witnesses/mutate.p
 ## Size
 
 Brotli, by composition ([`checks/size.txt`](checks/size.txt)): `dialog/dialog` 3832 B. `complete` reads 46815 B, against 45676 B without the dialog, so the dialog adds 1139 B to `complete`. No limit applies before the first release (`repo:RD-24`), and the reading is under the boundary's 4 KB. The search view reads 4235 B on the same build, against the 2562 B that the plan cites from its report.
+
+## Remediation of #664's feature proof
+
+**On the [feature proof](../reviews/dialog-1/feature-proof-claude.md) at `c7d31535c`, from `5ea4857b3`, with `RD-151`'s third amendment.** In slot e, on 2026-12-09.
+
+- **`reviewer-1`, D18 in Firefox and WebKit.** `dialog-motion.browser.test.ts` reads what each engine reports for the same fade:
+  - the expected easing is the token's, as a `KeyframeEffect` serializes it, because WebKit's animations round a `linear()` stop to two decimals and its computed style doesn't;
+  - WebKit's backdrop effect, whose `pseudoElement` is `""`, reads as `::backdrop`;
+  - the closing row with its four transitions runs where the engine transitions `overlay`, `CSS.supports('overlay', 'auto')`. Elsewhere a new row reads that the dialog leaves at once, with no transition and `checkVisibility()` false, as property 11 says. The Chromium exit row takes the same condition.
+- **`reviewer-2`, nine spec rows in Firefox.** D2's, D3's and D7's positions compare within 0.05px (`expect.closeTo(value, 1)`), a difference that no engine draws.
+- **`reviewer-3`, the header on reopening.** `showModal()` sets `scrolled` from the content's `scrollTop` after it opens the dialog, and closing no longer clears it. D8 has a row that opens the dialog again over content still scrolled.
+- **`reviewer-4`, a second `showModal()`.** `showModal()` on an open dialog returns at once, so focus and `returnValue` stay, as the third amendment says. D11 has the plan's row of a second call.
+- **`reviewer-5`, V5's hovered field.** `userEvent.wheel` leaves the pointer at the content's centre, over a field. V5 then moves the pointer to the headline, and settles the dialog's animations again. V8 shares the step. A Chromium probe read one field matching `:hover` after the wheel and none after the move. The images are the coordinator's to propose again.
+
+**Verification.**
+
+- Chromium: `dialog.browser.test.ts`, `dialog.spec.browser.test.ts` and `dialog-motion.browser.test.ts`, 103 passed and 1 skipped. Firefox: 98 passed and 6 skipped. WebKit: 97 passed and 7 skipped. The three files ran in the three engines because `reviewer-1` and `reviewer-2` show only in Firefox and WebKit, and `reviewer-3` and `reviewer-4` in all three.
+- **Witnesses** ([output](checks/witnesses/remediation.txt), [script](checks/witnesses/remediation-mutate.py)): with the early return removed, D11's row of a second call fails in the three engines. With the read at opening removed and the clear at close restored, D8's row of an opening over scrolled content fails in the three engines. Each fails that row only.
+- `just fmt`, `lint-fix`, `fmt`, `lint` on the five changed files: no error. `just typecheck`: clean.
+- **Size:** `dialog/dialog` reads 3844 B Brotli, 12 B more than at `e50b7ac58`.
+- The visual rows weren't run: V5 and V8 change, and their images come through the coordinator's proposal.
 
 ## Open
 

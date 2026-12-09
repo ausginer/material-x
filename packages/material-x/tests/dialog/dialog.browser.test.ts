@@ -75,6 +75,19 @@ describe('mx-dialog opening (D11)', () => {
     expect(dialog.host.returnValue).toBe('');
   });
 
+  it('should keep the focus and the return value on showModal() of an open dialog, as a native dialog does', async () => {
+    const dialog = await createDialog();
+    await open(dialog);
+    dialog.actions[1]!.focus();
+    dialog.host.returnValue = 'kept';
+    dialog.host.showModal();
+
+    expect([focusedHost(), dialog.host.returnValue]).toEqual([
+      dialog.actions[1],
+      'kept',
+    ]);
+  });
+
   it('should read open as false once closed', async () => {
     const dialog = await createDialog();
     await open(dialog);

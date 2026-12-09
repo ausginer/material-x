@@ -121,6 +121,7 @@ const DialogConstructor: Composed<
  */
 export default class Dialog extends DialogConstructor {
   readonly #dialog: HTMLDialogElement;
+  readonly #content: HTMLSlotElement;
   readonly #slots: readonly HTMLSlotElement[];
 
   constructor() {
@@ -131,6 +132,7 @@ export default class Dialog extends DialogConstructor {
     const content = root.querySelector<HTMLSlotElement>('.content')!;
 
     this.#dialog = dialog;
+    this.#content = content;
     this.#slots = [...root.querySelectorAll('slot')];
 
     useHasSlottedPolyfill(this, this.#slots);
@@ -180,7 +182,6 @@ export default class Dialog extends DialogConstructor {
           }
         },
         close: () => {
-          toggleState(internals(this), 'scrolled', false);
           this.dispatchEvent(new Event('close'));
         },
       },
@@ -188,7 +189,8 @@ export default class Dialog extends DialogConstructor {
     );
 
     // The full-screen header takes its on-scroll colour while the content is
-    // scrolled from its start.
+    // scrolled from its start. Each opening reads the position again, because
+    // a closed dialog's content fires no `scroll`.
     useEvents(
       this,
       {
@@ -217,14 +219,22 @@ export default class Dialog extends DialogConstructor {
     this.#dialog.returnValue = value;
   }
 
-  /** Opens the dialog as a modal dialog, and focuses its first element. */
+  /**
+   * Opens the dialog as a modal dialog, and focuses its first element. Does
+   * nothing on an open dialog.
+   */
   showModal(): void {
     const dialog = this.#dialog;
+
+    if (dialog.open) {
+      return;
+    }
 
     // Engines differ on the value that a reopened dialog keeps after a close
     // request, so each opening starts from none.
     dialog.returnValue = '';
     dialog.showModal();
+    toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);
 
     // Engines differ on what a dialog focuses when its content is slotted:
     // Chromium a focusable element in the flat tree, Firefox and WebKit the

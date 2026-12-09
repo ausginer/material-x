@@ -74,6 +74,11 @@ function createForm(count: number): HTMLFormElement {
 async function openSettled(dialog: Dialog): Promise<void> {
   dialog.host.showModal();
   (deepActiveElement() as HTMLElement | null)?.blur();
+  await settle(dialog);
+}
+
+/** Ends the animations of the dialog and its slotted elements. */
+async function settle(dialog: Dialog): Promise<void> {
   await nextFrame();
   await Promise.all(
     [dialog.host, ...dialog.host.querySelectorAll('*')].map(
@@ -119,13 +124,18 @@ async function openFullScreen(fields = 4): Promise<Dialog> {
   return dialog;
 }
 
-/** V5: V4 with its content scrolled under the header. */
+/**
+ * V5: V4 with its content scrolled under the header, and the fields at rest.
+ * The wheel leaves the pointer at the content's centre, over a field, so the
+ * pointer then moves to the headline.
+ */
 async function openScrolled(): Promise<Dialog> {
   const dialog = await openFullScreen(14);
   const content = part(dialog.host, '.content');
   await userEvent.wheel(content, { delta: { y: 100 } });
   await expect.poll(() => content.scrollTop).toBe(100);
-  await nextFrame();
+  await userEvent.hover(dialog.headline!);
+  await settle(dialog);
   return dialog;
 }
 

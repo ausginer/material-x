@@ -143,6 +143,14 @@ function centre(rect: DOMRect): number {
   return rect.left + rect.width / 2;
 }
 
+/**
+ * A layout position within 0.05px of `value`. Firefox returns positions such
+ * as 255.99997 for 256, a difference that no engine draws.
+ */
+function drawn(value: number): unknown {
+  return expect.closeTo(value, 1);
+}
+
 /** The type that an element renders. */
 function typeOf(element: Element, pseudo?: string): unknown {
   const style = getComputedStyle(element, pseudo);
@@ -296,7 +304,7 @@ describe.each(['ltr', 'rtl'] as const)(
 
       expect([typeOf(headline!), span(textBox(headline!), dialog)[0]]).toEqual([
         expectedType(values, 'headline'),
-        LITERALS.padding.value,
+        drawn(LITERALS.padding.value),
       ]);
     });
 
@@ -322,8 +330,8 @@ describe.each(['ltr', 'rtl'] as const)(
         content!.top - headline!.bottom,
         actions!.top - content!.bottom,
       ]).toEqual([
-        LITERALS.spaces.value.headlineContent,
-        LITERALS.spaces.value.contentActions,
+        drawn(LITERALS.spaces.value.headlineContent),
+        drawn(LITERALS.spaces.value.contentActions),
       ]);
     });
 
@@ -336,8 +344,8 @@ describe.each(['ltr', 'rtl'] as const)(
         dialog.getBoundingClientRect().width - LITERALS.padding.value;
 
       expect([second![1], second![0] - first![1]]).toEqual([
-        inner,
-        LITERALS.spaces.value.buttons,
+        drawn(inner),
+        drawn(LITERALS.spaces.value.buttons),
       ]);
     });
 
@@ -357,7 +365,7 @@ describe.each(['ltr', 'rtl'] as const)(
         second!.top > first!.bottom,
         span(first!, dialog)[1],
         span(second!, dialog)[1],
-      ]).toEqual([true, inner, inner]);
+      ]).toEqual([true, drawn(inner), drawn(inner)]);
     });
   },
 );
@@ -390,7 +398,11 @@ describe.each(['ltr', 'rtl'] as const)('mx-dialog icon, %s (D3)', (dir) => {
       centre(iconBox),
       centre(textBox(headline!)),
       part(host, '.headline').getBoundingClientRect().top - iconBox.bottom,
-    ]).toEqual([centre(box), centre(box), LITERALS.spaces.value.iconHeadline]);
+    ]).toEqual([
+      drawn(centre(box)),
+      drawn(centre(box)),
+      drawn(LITERALS.spaces.value.iconHeadline),
+    ]);
   });
 });
 
@@ -475,8 +487,8 @@ describe.each(['ltr', 'rtl'] as const)(
       const { dialog, close } = await openFullScreen({ dir, close: true });
       const icon = close!.querySelector('mx-icon')!;
 
-      expect(span(icon.getBoundingClientRect(), dialog)[0]).toBe(
-        LITERALS.header.value.iconStart,
+      expect(span(icon.getBoundingClientRect(), dialog)[0]).toEqual(
+        drawn(LITERALS.header.value.iconStart),
       );
     });
 
@@ -512,7 +524,7 @@ describe.each(['ltr', 'rtl'] as const)(
 
         expect(
           span(part(host, '.headline').getBoundingClientRect(), dialog)[0],
-        ).toBe(start);
+        ).toEqual(drawn(start));
       },
     );
 
@@ -561,8 +573,8 @@ describe.each(['ltr', 'rtl'] as const)(
         dialog.getBoundingClientRect().width - action[1],
         action[0] - headline[1],
       ]).toEqual([
-        LITERALS.header.value.actionsEnd,
-        LITERALS.header.value.headlineActions,
+        drawn(LITERALS.header.value.actionsEnd),
+        drawn(LITERALS.header.value.headlineActions),
       ]);
     });
   },
@@ -622,6 +634,32 @@ describe('mx-dialog full-screen header on scroll (D8)', () => {
           String(values['header.container.color']),
         ),
         Number(values['header.container.elevation']) * 0.75,
+      ],
+    ]);
+  });
+
+  it('should take the on-scroll colour and elevation on opening again over content still scrolled', async () => {
+    const values = await resolve('full-screen-dialog', [
+      'header.on-scroll.container.color',
+      'header.on-scroll.container.elevation',
+    ]);
+    const { host, dialog } = await openFullScreen({
+      content: createParagraph(200),
+    });
+    const content = part(host, '.content');
+    await wheel(content, 200, 200);
+    host.close();
+    host.showModal();
+    await nextFrame();
+
+    expect([content.scrollTop, header(dialog)]).toEqual([
+      200,
+      [
+        resolveComputed(
+          'background-color',
+          String(values['header.on-scroll.container.color']),
+        ),
+        Number(values['header.on-scroll.container.elevation']) * 0.75,
       ],
     ]);
   });
