@@ -1,0 +1,339 @@
+######## chromium, at 89e95ecdb, slot d
+## none (engine chromium)
+      1       Tests  36 passed (36)
+      1  Test Files  2 passed (2)
+      2 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: from a step]
+
+## walk-teardown-fifo (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 34 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser (chromium)| tests/callbacks.browser.test.ts:355 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+      1  × |browser (chromium)| tests/callbacks.browser.test.ts:413 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+      1 AssertionError: expected [ 'a', 'adder before', 'b', …(3) ] to deeply equal [ 'a', 'c', 'adder before', 'b', …(2) ]
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      2 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-throw-stops (engine chromium)
+ 1 file changed, 1 insertion(+)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser (chromium)| tests/callbacks.browser.test.ts:378 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1 AssertionError: expected [] to deeply equal [ 'a' ]
+      2 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-throw-unreported (engine chromium)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser (chromium)| tests/callbacks.browser.test.ts:378 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1 AssertionError: expected [] to deeply equal [ 'from a disposer' ]
+      1 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## cancelLanding-first (engine chromium)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser (chromium)| tests/callbacks.browser.test.ts:413 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      2 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-receiver (engine chromium)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser (chromium)| tests/callbacks.browser.test.ts:378 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1 AssertionError: expected [ [] ] to deeply equal [ undefined ]
+      2 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-controller (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser (chromium)| tests/callbacks.browser.test.ts:398 > drag:DRI-10 controller cleanup > should call a late controller disposer with no receiver
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ undefined ]
+      2 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-operation (engine chromium)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser (chromium)| tests/callbacks.browser.test.ts:331 > drag:DRI-9 operation cleanup > should call a late disposer with no receiver
+      1 AssertionError: expected [ Session{} ] to deeply equal [ undefined ]
+      2 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-endPending (engine chromium)
+ 1 file changed, 2 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser (chromium)| tests/input.browser.test.ts:116 > drag:DRI-19 input ownership > should admit a primary press while a press whose release was missed is pending
+      1 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 [Error: Uncaught DragFault: drag: Cannot read properties of undefined (reading '#motion')]
+      2 [Error: Uncaught DragFault: drag: from a disposer]
+      1 [Error: Uncaught DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## merge-632-reverted (operation.ts at f6f07551d) (engine chromium)
+ 1 file changed, 8 insertions(+), 15 deletions(-)
+      1       Tests  7 failed | 1 passed | 189 skipped (197)
+      1  Test Files  2 failed (2)
+      1  × |browser (chromium)| tests/displacement.browser.test.ts:788 > #265 a return that has no place to go > should skip a landing with no report when the home gap's neighbor left the container (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:767 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and rejects (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:767 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and rejects (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:767 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and rejects (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:829 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and the verdict is canceled (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:829 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and the verdict is canceled (#632)
+      1  × |browser (chromium)| tests/landing.browser.test.ts:829 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and the verdict is canceled (#632)
+      1 AssertionError: expected [ 'sortable/anchor-outside-container' ] to deeply equal []
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'canceled' ], …(2) }
+      1 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      7 [Error: Uncaught DragFault: drag: sortable/anchor-outside-container]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+## merge-632-unmutated (engine chromium)
+      1       Tests  8 passed | 189 skipped (197)
+      1  Test Files  2 passed (2)
+
+## done
+
+######## firefox, at 89e95ecdb, slot d
+## none (engine firefox)
+      1       Tests  36 passed (36)
+      1  Test Files  2 passed (2)
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+
+## walk-teardown-fifo (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 34 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/firefox (firefox)| tests/callbacks.browser.test.ts:355 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+      1  × |browser/firefox (firefox)| tests/callbacks.browser.test.ts:413 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+      1 AssertionError: expected [ 'a', 'adder before', 'b', …(3) ] to deeply equal [ 'a', 'c', 'adder before', 'b', …(2) ]
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-throw-stops (engine firefox)
+ 1 file changed, 1 insertion(+)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/firefox (firefox)| tests/callbacks.browser.test.ts:378 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1 AssertionError: expected [] to deeply equal [ 'a' ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-throw-unreported (engine firefox)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/firefox (firefox)| tests/callbacks.browser.test.ts:378 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1 AssertionError: expected [] to deeply equal [ 'from a disposer' ]
+      1 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## cancelLanding-first (engine firefox)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/firefox (firefox)| tests/callbacks.browser.test.ts:413 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-receiver (engine firefox)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/firefox (firefox)| tests/callbacks.browser.test.ts:378 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1 AssertionError: expected [ [] ] to deeply equal [ undefined ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-controller (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/firefox (firefox)| tests/callbacks.browser.test.ts:398 > drag:DRI-10 controller cleanup > should call a late controller disposer with no receiver
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ undefined ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-operation (engine firefox)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/firefox (firefox)| tests/callbacks.browser.test.ts:331 > drag:DRI-9 operation cleanup > should call a late disposer with no receiver
+      1 AssertionError: expected [ Session{} ] to deeply equal [ undefined ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-endPending (engine firefox)
+ 1 file changed, 2 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/firefox (firefox)| tests/input.browser.test.ts:116 > drag:DRI-19 input ownership > should admit a primary press while a press whose release was missed is pending
+      1 AssertionError: expected [ Array(1) ] to deeply equal []
+      1 [Error: DragFault: drag: can't convert undefined to object]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## merge-632-reverted (operation.ts at f6f07551d) (engine firefox)
+ 1 file changed, 8 insertions(+), 15 deletions(-)
+      1       Tests  7 failed | 1 passed | 189 skipped (197)
+      1  Test Files  2 failed (2)
+      1  × |browser/firefox (firefox)| tests/displacement.browser.test.ts:788 > #265 a return that has no place to go > should skip a landing with no report when the home gap's neighbor left the container (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:767 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and rejects (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:767 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and rejects (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:767 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and rejects (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:829 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and the verdict is canceled (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:829 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and the verdict is canceled (#632)
+      1  × |browser/firefox (firefox)| tests/landing.browser.test.ts:829 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and the verdict is canceled (#632)
+      1 AssertionError: expected [ 'sortable/anchor-outside-container' ] to deeply equal []
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'canceled' ], …(2) }
+      2 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      7 [Error: DragFault: drag: sortable/anchor-outside-container]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+## merge-632-unmutated (engine firefox)
+      1       Tests  8 passed | 189 skipped (197)
+      1  Test Files  2 passed (2)
+
+## done
+
+######## webkit, at 89e95ecdb, slot d
+## none (engine webkit)
+      1       Tests  36 passed (36)
+      1  Test Files  2 passed (2)
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+
+## walk-teardown-fifo (engine webkit)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  2 failed | 34 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/webkit (webkit)| tests/callbacks.browser.test.ts:355 > drag:DRI-10 controller cleanup > should run controller cleanup last in first out at teardown, once per call, and a late one at once
+      1  × |browser/webkit (webkit)| tests/callbacks.browser.test.ts:413 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+      1 AssertionError: expected [ 'a', 'adder before', 'b', …(3) ] to deeply equal [ 'a', 'c', 'adder before', 'b', …(2) ]
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-throw-stops (engine webkit)
+ 1 file changed, 1 insertion(+)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/webkit (webkit)| tests/callbacks.browser.test.ts:378 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1 AssertionError: expected [] to deeply equal [ 'a' ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-throw-unreported (engine webkit)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/webkit (webkit)| tests/callbacks.browser.test.ts:378 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1 AssertionError: expected [] to deeply equal [ 'from a disposer' ]
+      1 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## cancelLanding-first (engine webkit)
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/webkit (webkit)| tests/callbacks.browser.test.ts:413 > drag:DRI-10 controller cleanup > should cancel the landing before it retires the sink at destruction
+      1 AssertionError: expected [ 'retire', 'cancelLanding' ] to deeply equal [ 'cancelLanding', 'retire' ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## teardown-receiver (engine webkit)
+ 1 file changed, 1 insertion(+), 3 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/webkit (webkit)| tests/callbacks.browser.test.ts:378 > drag:DRI-10 controller cleanup > should continue the teardown walk past a throwing disposer, and call each with no receiver
+      1 AssertionError: expected [ [] ] to deeply equal [ undefined ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-controller (engine webkit)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/webkit (webkit)| tests/callbacks.browser.test.ts:398 > drag:DRI-10 controller cleanup > should call a late controller disposer with no receiver
+      1 AssertionError: expected [ Array(1) ] to deeply equal [ undefined ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## late-use-receiver-operation (engine webkit)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/webkit (webkit)| tests/callbacks.browser.test.ts:331 > drag:DRI-9 operation cleanup > should call a late disposer with no receiver
+      1 AssertionError: expected [ Session{} ] to deeply equal [ undefined ]
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## unbound-endPending (engine webkit)
+ 1 file changed, 2 deletions(-)
+      1       Tests  1 failed | 35 passed (36)
+      1  Test Files  1 failed | 1 passed (2)
+      1  × |browser/webkit (webkit)| tests/input.browser.test.ts:116 > drag:DRI-19 input ownership > should admit a primary press while a press whose release was missed is pending
+      1 AssertionError: expected [ Array(1) ] to deeply equal []
+      2 [Error: DragFault: drag: from a disposer]
+      1 [Error: DragFault: drag: from a step]
+      1 [Error: DragFault: drag: undefined is not an object (evaluating 'this.#motion')]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+## merge-632-reverted (operation.ts at f6f07551d) (engine webkit)
+ 1 file changed, 8 insertions(+), 15 deletions(-)
+      1       Tests  7 failed | 1 passed | 189 skipped (197)
+      1  Test Files  2 failed (2)
+      1  × |browser/webkit (webkit)| tests/displacement.browser.test.ts:788 > #265 a return that has no place to go > should skip a landing with no report when the home gap's neighbor left the container (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:767 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and rejects (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:767 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and rejects (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:767 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and rejects (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:829 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer moves the row after the first item to another list and the verdict is canceled (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:829 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row after the first item and the verdict is canceled (#632)
+      1  × |browser/webkit (webkit)| tests/landing.browser.test.ts:829 > drag:DRI-13 sortable landing after the commit > should skip the home landing with no report when the consumer removes the row before the last item and the verdict is canceled (#632)
+      1 AssertionError: expected [ 'sortable/anchor-outside-container' ] to deeply equal []
+      1 AssertionError: expected { outcomes: [ 'canceled' ], …(2) } to deeply equal { outcomes: [ 'canceled' ], …(2) }
+      2 AssertionError: expected { outcomes: [ 'rejected' ], …(2) } to deeply equal { outcomes: [ 'rejected' ], …(2) }
+      7 [Error: DragFault: drag: sortable/anchor-outside-container]
+      1 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+## merge-632-unmutated (engine webkit)
+      1       Tests  8 passed | 189 skipped (197)
+      1  Test Files  2 passed (2)
+
+## done
+

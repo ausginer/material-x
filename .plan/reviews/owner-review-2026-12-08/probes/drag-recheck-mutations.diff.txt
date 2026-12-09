@@ -1,0 +1,3 @@
+65a66,67
+>     'teardown-throw-unreported': [(G, '        dispose();\n      } catch (error) {\n        this.raise(error);\n      }\n    }\n\n    this.#disposers.length = 0;',
+>                                    '        dispose();\n      } catch {}\n    }\n\n    this.#disposers.length = 0;')],
