@@ -78,6 +78,23 @@ No owner question is open. `RF-107` settles the policy, the mechanism and the pr
 - **Motion is the default class** (property 3): a property that no list names becomes instant under `reduce`.
 - **The ripple's minimum visible time counts from the press** (property 8), which also removes today's 87 ms wait after a long press without the preference.
 
+### `reviewer-6`: the ruling (2026-12-09)
+
+Ruled by the architect under [`repo:RD-8`](../decisions/RD-8.md), on the coordinator's task. The inputs are the recheck's [`reviewer-6`](../reviews/reduced-motion-1/recheck-rd149-claude.md) at `afce1b57b` and the implementer's [reading](reduced-motion-report.md#reviewer-6-the-sweeps-webkit-failures-come-from-webkit-not-from-the-rows-wait) at `93104ece0`.
+
+- **The cause is WebKit's, and it reaches the product.** Under `reduce`, `matchMedia` matches, and a document sheet and another element's shadow root apply the media rule. A material-x root keeps the host sheet's result from before the change, a later read and a fresh clone of the FAB included, until the host sheet changes again. A page can reach the state by connecting elements and changing the setting, so it is a defect in WebKit and not in the rows. It is #655, tier A, because a consumer sees motion. `RD-8` property 4 routes a product cause as a unit of its own.
+- **The rows are skipped in WebKit,** not changed and not marked to fail. They are intermittent, and `RD-8` property 4 skips an intermittent row in the engine where it fails. A row that touched the host sheet before it read, or that ran in a fresh document, would hide the state that a page reaches. Seven rows are skipped, below `RD-8` property 5's stop of 15.
+- **#401's repair stays as it is.** The sequence that escapes it isn't known: the probe of one extended FAB found none in 300 iterations. A change made now would have no row to show that it works. Touching the host sheet at each connection would restyle every element at each connection. #655 property 1 finds the sequence first.
+- **#646 can be accepted with #655 registered and its property 2 met.** #183's other WebKit rows run, `RD-149`'s witnesses hold in all three engines, and the recheck's required property is to limit or register the cause as `RD-8` says.
+- **No WebKit bug report is owed yet.** The only reproduction is the sweep, which needs material-x's build and passes for one element alone. #655 property 1 asks for a page without material-x when the sequence doesn't need it, and the owner files the report from that page. #401's mechanism has no report either. The owner may file it now from the stand-in shadow trees of #401's evidence, which need no material-x, and add #655's page to it later.
+
+**What #646 owes:**
+
+1. #655 property 2 in `packages/material-x/tests/reduced-motion.browser.test.ts`: the seven rows skipped in WebKit only, their titles naming #655, and every other row running in WebKit.
+2. The report records the treatment under its `reviewer-6` section, names #655, and lists the rows. The file's header says that some rows are skipped in WebKit for #655.
+3. The pull request's description names #655 as the WebKit limit, with no closing keyword.
+4. Checks: the file passes in Chromium. In WebKit, it passes with the seven rows skipped and no other row skipped. `verify` passes on the head.
+
 ## Not in this unit
 
 - `@media (forced-colors: active)` rules, and WebKit's handling of them, which #401's report named.
