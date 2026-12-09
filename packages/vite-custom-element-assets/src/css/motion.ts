@@ -32,7 +32,8 @@
  * In a `var()`-bearing segment, by the package's convention, the first `var()`,
  * time or `calc()` is the duration and a second time or `calc()` is the delay.
  * What the visitor can't classify fails the build, naming the file and the
- * declaration.
+ * declaration, and so does a rule that names what it animates and sets no
+ * duration, which takes another rule's (#651).
  */
 
 import type {
@@ -575,7 +576,11 @@ export function createMotionVisitor(
             ) ??
             entry.names ??
             (entry.durations ?? entry.delays)?.map((item) => print([item])) ??
-            []
+            (declaration.property === 'animation-iteration-count'
+              ? declaration.value.map((count) =>
+                  count.type === 'infinite' ? 'infinite' : String(count.value),
+                )
+              : [])
           ).join(', ');
 
     throw new Error(`${fileName}: ${reason}, in "${property}: ${value}"`);
@@ -718,6 +723,10 @@ export function createMotionVisitor(
       let names: ReadonlyArray<string | undefined> | undefined;
       let infinite: readonly boolean[] = [false];
       let unreadable: string | undefined;
+      let hasDuration = false;
+      // A declaration that names what the rule animates, with no duration of
+      // the rule's own, takes the duration that another rule wins.
+      let borrower: Entry | undefined;
 
       for (const entry of entries.values()) {
         if (entry.kind !== kind) {
@@ -728,12 +737,27 @@ export function createMotionVisitor(
           names = entry.segments.map((segment) => segment.name);
           infinite = entry.segments.map((segment) => segment.infinite);
           ({ unreadable } = entry);
+          hasDuration = true;
         } else if (entry.names) {
           ({ names, unreadable } = entry);
+
+          if (entry.names.some((name) => name !== 'none')) {
+            borrower ??= entry;
+          }
         } else if (entry.infinite) {
           ({ infinite } = entry);
           unreadable = entry.unreadable ?? unreadable;
+          borrower ??= entry;
+        } else if (entry.durations) {
+          hasDuration = true;
         }
+      }
+
+      if (borrower && !hasDuration) {
+        fail(
+          borrower,
+          `a rule that names what it animates and sets no ${kind} duration takes another rule's duration`,
+        );
       }
 
       targets.set(

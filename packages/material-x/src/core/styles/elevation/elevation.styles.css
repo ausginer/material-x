@@ -1,7 +1,3 @@
-:host {
-  transition-property: --_level;
-}
-
 .host {
   position: relative;
   box-shadow: var(--_elevation-penumbra);

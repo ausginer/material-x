@@ -22,6 +22,9 @@
  */
 import '../src/button/button.ts';
 import '../src/button/split-button.ts';
+import '../src/card/button-card.ts';
+import '../src/card/card.ts';
+import '../src/card/link-card.ts';
 import '../src/checkbox/checkbox.ts';
 import '../src/fab/fab.ts';
 import '../src/list/list-button-item.ts';
@@ -818,6 +821,64 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
       expect(radius).not.toEqual([]);
       expect(radius.filter((key) => !(reading[key]! > 0))).toEqual([]);
     });
+  });
+
+  describe('#651 property 2: the hosts of the cards', () => {
+    const cards = ['', 'elevated', 'outlined'].flatMap((variant): Case[] => {
+      const attribute = variant ? ` variant="${variant}"` : '';
+      const name = variant || 'filled';
+
+      return [
+        {
+          name: `mx-card ${name}`,
+          mount: () => mount(`<mx-card${attribute}>Text</mx-card>`),
+          expects: '',
+        },
+        ...[
+          `<mx-button-card${attribute}>Text</mx-button-card>`,
+          `<mx-link-card${attribute} href="#">Text</mx-link-card>`,
+        ].flatMap((html): Case[] => {
+          const tag = html.slice(1, html.search(/[ >]/u));
+
+          return [
+            { name: `${tag} ${name}`, mount: () => mount(html), expects: '' },
+            {
+              name: `${tag} ${name}, hovered`,
+              mount: () => mount(html),
+              act: hover,
+              expects: '',
+            },
+          ];
+        }),
+      ];
+    });
+
+    /** The host's own transitions and finite animations that take time. */
+    const hostMotion = (
+      reading: Record<string, number>,
+      host: string,
+    ): Record<string, number> =>
+      Object.fromEntries(
+        Object.entries(reading).filter(
+          ([key, duration]) => key.startsWith(`${host} `) && duration > 0,
+        ),
+      );
+
+    eachRow(
+      cards,
+      ({ name }) =>
+        `should animate nothing on ${name}’s host, with and without reduced motion`,
+      async (c, context) => {
+        const host = c.name.slice(0, c.name.indexOf(' '));
+        await setReducedMotion(true);
+        const reduced = await durationsOf(c, context);
+        await setReducedMotion(false);
+        const plain = await durationsOf(c);
+
+        expect(hostMotion(reduced, host)).toEqual({});
+        expect(hostMotion(plain, host)).toEqual({});
+      },
+    );
   });
 
   describe('property 1: the animations that a change starts', () => {

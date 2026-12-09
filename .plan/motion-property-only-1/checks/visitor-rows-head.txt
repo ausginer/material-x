@@ -1,0 +1,10 @@
+vitest run -c vitest.config.ts tests/motion.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/b/packages/vite-custom-element-assets
+
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  09:25:28
+   Duration  350ms (import 40%, tests 40%, transform 16%, worker 4%)
+

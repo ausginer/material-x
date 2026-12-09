@@ -215,13 +215,33 @@ describe('repo:RD-148 the motion multiplier', () => {
       ],
       [
         'a duration longhand in nested declarations that name no properties',
-        ':host { transition-property: scale; @media (width >= 1px) { transition-duration: 1s; } }',
+        ':host { transition: scale 0s; @media (width >= 1px) { transition-duration: 1s; } }',
         'transition-duration',
       ],
       [
         'a delay longhand in a rule that names no animations',
         ':host { animation-delay: var(--d); }',
         'animation-delay',
+      ],
+      [
+        'a rule that sets transition-property and no duration',
+        ':host { transition: opacity 1s; } :host(:hover) { transition-property: scale; }',
+        'transition-property',
+      ],
+      [
+        'nested declarations that set transition-property and no duration',
+        ':host { transition: opacity 1s; @media (width >= 1px) { transition-property: scale; } }',
+        'transition-property',
+      ],
+      [
+        'a rule that sets animation-name and no duration',
+        `${KEYFRAMES} :host { animation: fade 1s; } :host(:hover) { animation-name: reveal; }`,
+        'animation-name',
+      ],
+      [
+        'a rule that sets animation-iteration-count and no duration',
+        `${KEYFRAMES} :host { animation: reveal 1s infinite; } :host(:hover) { animation-iteration-count: 1; }`,
+        'animation-iteration-count',
       ],
     ])(
       'should fail on %s, naming the file and the declaration',
@@ -231,6 +251,22 @@ describe('repo:RD-148 the motion multiplier', () => {
         );
       },
     );
+
+    it('should leave transition-property: none in a rule that sets no duration as it is', () => {
+      expect(
+        compile(
+          ':host { transition: opacity 1s; } :host(:hover) { transition-property: none; }',
+        ),
+      ).toMatch(/:host\(:hover\) \{\s*transition-property: none;\s*\}/u);
+    });
+
+    it('should multiply the duration of a rule that names what it animates and sets no delay', () => {
+      expect(
+        compile(
+          ':host { transition: opacity 1s 1s; } :host(:hover) { transition-property: scale; transition-duration: 1s; }',
+        ),
+      ).toContain(`transition-duration: ${m('1s')};`);
+    });
 
     it('should not fail on a zero duration in a rule that names no properties', () => {
       expect(compile(':host { transition-duration: 0s; }')).not.toContain(
