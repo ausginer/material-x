@@ -1,0 +1,22 @@
+import transform from '/workspaces/worktrees/h/packages/vite-custom-element-assets/src/css/transform.ts';
+const cases: Record<string, string> = {
+  keyframeEasingFade: `@keyframes f { from { opacity: 0; animation-timing-function: ease-in } to { opacity: 1 } } :host { animation: f 200ms }`,
+  nestedDecl: `:host { color: red; @media (min-width: 1px) { transition: transform 200ms } }`,
+  nestedStyle: `:host { & .a { transition: transform 200ms } }`,
+  varDelay: `:host { transition: transform var(--d) var(--e) var(--delay) }`,
+  timeDelayAfterVarEasing: `:host { transition: transform var(--d) var(--e) 50ms }`,
+  mixedParsed: `:host { transition: transform 200ms, color 200ms; }`,
+  mixedOneDuration: `:host { transition-property: translate, color; transition-duration: var(--d); }`,
+  startingStyle: `:host { @starting-style { transition: transform 200ms } }`,
+  propThenShorthandOtherRule: `:host { transition: color 200ms } :host(:hover) { transition-property: transform }`,
+};
+for (const [name, css] of Object.entries(cases)) {
+  for (const minify of [false, true]) {
+    try {
+      const { code } = transform(css, 'probe.css', { minify, motionMultiplier: '--_motion' });
+      console.log(`${name}${minify ? ' (min)' : ''}: ${code.replace(/\s+/g, ' ')}`);
+    } catch (e) {
+      console.log(`${name}${minify ? ' (min)' : ''}: ERROR ${(e as Error).message}`);
+    }
+  }
+}

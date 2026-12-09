@@ -10,3 +10,29 @@
 :host([hidden]:not([hidden='until-found' i])) {
   display: none;
 }
+
+/*
+ * The reduced-motion multiplier (`repo:RD-148`, `repo:RD-149`). The build
+ * writes it, with the fallback 1, into each duration and delay that animates
+ * motion, so under the preference motion takes no time while colour and
+ * opacity keep theirs.
+ *
+ * Each host declares it `initial`, so without the preference a multiplier reads
+ * its fallback whatever an ancestor sets. The declaration is in an anonymous
+ * layer, so the unlayered media rule wins over it under the preference,
+ * whatever the order of the two rules. The media rule is the package's one rule
+ * that gives the multiplier a value. `useCore` changes this sheet at each
+ * change of the preference, so a root that connects afterwards reads the media
+ * rule again (#401).
+ */
+@layer {
+  :host {
+    --_motion: initial;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :host {
+    --_motion: 0;
+  }
+}

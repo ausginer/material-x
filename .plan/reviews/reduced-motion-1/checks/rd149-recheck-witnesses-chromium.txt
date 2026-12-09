@@ -1,0 +1,10 @@
+== chromium
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  471 passed (471)

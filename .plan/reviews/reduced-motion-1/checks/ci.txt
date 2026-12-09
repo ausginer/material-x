@@ -1,0 +1,60 @@
+# verify run 48155563145 on 931f3e172 (pull_request), read 2026-12-08
+# https://github.com/ausginer/material-x/actions/runs/48155563145
+
+scope: SUCCESS
+records: SKIPPED
+system-deps (chromium): SUCCESS
+system-deps (firefox): SUCCESS
+system-deps (webkit): SUCCESS
+static: FAILURE
+chromium: SUCCESS
+firefox: SUCCESS
+webkit: FAILURE
+docs: SUCCESS
+measurements: SUCCESS
+verify: FAILURE
+deploy: SKIPPED
+codecov/patch: SUCCESS
+codecov/project: SUCCESS
+
+## static: fmt-check
+.plan/reduced-motion-1/checks/size-report.md (0ms)
+Format issues found in above 1 files. Run without `--check` to fix.
+error: recipe `fmt-check` failed on line 177 with exit code 1
+
+## webkit: the failed row and the job's totals
+      Tests  1 failed | 8014 passed | 3 expected fail | 597 skipped (8615)
+     × should close with its fade and its presence, and no growth 161ms
+ Test Files  1 failed | 217 passed | 2 skipped (220)
+ ❯  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (3 tests | 1 failed) 768ms
+##[error]AssertionError: expected [ '0.138s', '0.348s', '0.348s', …(1) ] to deeply equal [ '0.138s', '0s', '0.348s', '0.348s' ]
+AssertionError: expected [ '0.138s', '0.348s', '0.348s', …(1) ] to deeply equal [ '0.138s', '0s', '0.348s', '0.348s' ]
+
+## the affected files in the webkit job's log
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests) 2259ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple.browser.test.ts (30 tests) 17944ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list.browser.test.ts (230 tests | 14 skipped) 36037ms
+ ✓  browser/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator-a11y.browser.test.ts (4 tests | 2 skipped) 136ms
+ ✓  browser/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator.browser.test.ts (47 tests) 2745ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 119ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 107ms
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 276ms
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/circular-progress-indicator.browser.test.ts (51 tests | 1 skipped) 6503ms
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 274ms
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (45 tests) 5049ms
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (64 tests) 14248ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch-motion.browser.test.ts (5 tests) 758ms
+ ✓  spec/material-x/webkit (webkit)  tests/loading-indicator/loading-indicator.spec.browser.test.ts (28 tests | 2 skipped) 2419ms
+ ✓  spec/material-x/webkit (webkit)  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts (32 tests | 2 skipped) 2903ms
+ ✓  spec/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (28 tests | 2 skipped) 1812ms
+ ❯  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (3 tests | 1 failed) 768ms
+ ❯ tests/select/select-motion.browser.test.ts:88:27
+
+## firefox job 147794315759: success
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (64 tests) 14075ms
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch-motion.browser.test.ts (5 tests) 690ms
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (3 tests) 377ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 85ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 86ms
+ Test Files  219 passed | 1 skipped (220)
+      Tests  8247 passed | 1 expected fail | 367 skipped (8615)

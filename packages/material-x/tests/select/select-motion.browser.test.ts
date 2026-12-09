@@ -1,13 +1,15 @@
 /**
- * The select's reduced motion: with `prefers-reduced-motion: reduce`, the menu
- * opens and closes and the arrow turns with no duration, also in a select
- * connected after the setting changed while no select was connected (#401).
+ * The select's reduced motion (`repo:RD-148` property 7): with
+ * `prefers-reduced-motion: reduce`, the menu opens and closes with its fade and
+ * no growth, and the arrow turns with no duration, also in a select connected
+ * after the setting changed while no select was connected (#401). Each change
+ * of the preference waits until the page has delivered it.
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
-import { commands, userEvent } from 'vitest/browser';
+import { userEvent } from 'vitest/browser';
 import '../../src/select/select.ts';
 import type Select from '../../src/select/select.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, setReducedMotion } from '../browser.ts';
 
 function createSelect(): Select {
   const select = document.createElement('mx-select');
@@ -28,8 +30,10 @@ function menuOf(select: Select): HTMLElement {
 }
 
 async function reduceMotion(): Promise<void> {
-  await commands.emulateReducedMotion(true);
-  onTestFinished(() => commands.emulateReducedMotion(false));
+  await setReducedMotion(true);
+  onTestFinished(async () => {
+    await setReducedMotion(false);
+  });
 }
 
 /**
@@ -55,39 +59,59 @@ afterEach(() => {
   document.body.replaceChildren();
 });
 
+/**
+ * A fresh select's durations: the open menu's animations, its arrow's
+ * transition, and the menu's transition once it has closed.
+ */
+async function durations(): Promise<
+  Readonly<{ open: string[]; arrow: string; close: string[] }>
+> {
+  const select = createSelect();
+
+  select.focus();
+  await userEvent.keyboard('{ArrowDown}');
+  const open = getComputedStyle(menuOf(select)).animationDuration.split(', ');
+  const arrow = getComputedStyle(select, '::after').transitionDuration;
+  await userEvent.keyboard('{Escape}');
+  const close = getComputedStyle(menuOf(select)).transitionDuration.split(', ');
+  select.remove();
+
+  return { open, arrow, close };
+}
+
+/** The durations without reduced motion, read after the rows' own. */
+async function withoutPreference(): ReturnType<typeof durations> {
+  await setReducedMotion(false);
+  return await durations();
+}
+
+// The menu keeps its fade, `expressive.fast-effects`, and its presence, and
+// its growth takes no time (`repo:RD-148` property 7).
 describe('mx-select reduced motion', () => {
   // #401's sequences: an earlier select is drawn without reduced motion and
   // removed, so no select is connected when the setting changes. They come
   // first: in WebKit without #401's repair, a select drawn with reduced motion
   // earlier in the document keeps them from reading the fault.
-  it('should open with no duration in a select connected after reduced motion was turned on after a select was drawn and removed (#401)', async () => {
-    await commands.emulateReducedMotion(false);
+  it('should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401)', async () => {
+    await setReducedMotion(false);
     createSelect();
     await nextFrame();
     await nextFrame();
     document.body.replaceChildren();
     await reduceMotion();
-    const select = createSelect();
-    await nextFrame();
-    await nextFrame();
+    const reduced = await durations();
+    const without = await withoutPreference();
 
-    select.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    const menu = getComputedStyle(menuOf(select));
-
-    expect({
-      menuAnimation: menu.animationDuration,
-      menuTransition: menu.transitionDuration,
-      arrowTransition: getComputedStyle(select, '::after').transitionDuration,
-    }).toStrictEqual({
-      menuAnimation: '0s',
-      menuTransition: '0s',
-      arrowTransition: '0s',
+    expect(without.arrow).not.toBe('0s');
+    expect(reduced).toStrictEqual({
+      open: [without.open[0], '0s'],
+      arrow: '0s',
+      close: [without.close[0], '0s', without.close[2], without.close[3]],
     });
   });
 
-  it('should open with no duration in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)', async () => {
-    await commands.emulateReducedMotion(false);
+  it('should open with its fade and no growth in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401)', async () => {
+    await setReducedMotion(false);
     const earlier = createSelect();
     const earlierMenu = menuOf(earlier);
     await nextFrame();
@@ -102,43 +126,34 @@ describe('mx-select reduced motion', () => {
     await settled(earlierMenu);
     earlier.remove();
     await reduceMotion();
-    const select = createSelect();
-    await nextFrame();
-    await nextFrame();
+    const reduced = await durations();
+    const without = await withoutPreference();
 
-    select.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    const menu = getComputedStyle(menuOf(select));
-
-    expect({
-      menuAnimation: menu.animationDuration,
-      menuTransition: menu.transitionDuration,
-      arrowTransition: getComputedStyle(select, '::after').transitionDuration,
-    }).toStrictEqual({
-      menuAnimation: '0s',
-      menuTransition: '0s',
-      arrowTransition: '0s',
+    expect(without.arrow).not.toBe('0s');
+    expect(reduced).toStrictEqual({
+      open: [without.open[0], '0s'],
+      arrow: '0s',
+      close: [without.close[0], '0s', without.close[2], without.close[3]],
     });
   });
 
-  it('should open with no duration', async () => {
+  it('should open with its fade and no growth', async () => {
     await reduceMotion();
-    const select = createSelect();
+    const reduced = await durations();
+    const { open } = await withoutPreference();
+    const [fade, grow] = open;
 
-    select.focus();
-    await userEvent.keyboard('{ArrowDown}');
-
-    expect(getComputedStyle(menuOf(select)).animationDuration).toBe('0s');
+    expect(grow).not.toBe('0s');
+    expect(reduced.open).toEqual([fade, '0s']);
   });
 
-  it('should close with no duration', async () => {
+  it('should close with its fade and its presence, and no growth', async () => {
     await reduceMotion();
-    const select = createSelect();
+    const reduced = await durations();
+    const { close } = await withoutPreference();
+    const [fade, scale, display, overlay] = close;
 
-    select.focus();
-    await userEvent.keyboard('{ArrowDown}');
-    await userEvent.keyboard('{Escape}');
-
-    expect(getComputedStyle(menuOf(select)).transitionDuration).toBe('0s');
+    expect(scale).not.toBe('0s');
+    expect(reduced.close).toEqual([fade, '0s', display, overlay]);
   });
 });

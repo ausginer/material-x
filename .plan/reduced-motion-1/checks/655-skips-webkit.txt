@@ -1,0 +1,46 @@
+# #655 property 2's seven rows skipped in WebKit (tests/reduced-motion.browser.test.ts as committed with this record), slot h, on b87ea0592 with that change, one engine at a time.
+
+## Chromium and Firefox, one run each; WebKit, 15 runs
+== chromium
+ Test Files  1 passed (1)
+      Tests  65 passed (65)
+== firefox
+ Test Files  1 passed (1)
+      Tests  65 passed (65)
+== webkit run 1
+      Tests  58 passed | 7 skipped (65)
+== webkit run 2
+      Tests  58 passed | 7 skipped (65)
+== webkit run 3
+      Tests  58 passed | 7 skipped (65)
+== webkit run 4
+      Tests  58 passed | 7 skipped (65)
+== webkit run 5
+      Tests  58 passed | 7 skipped (65)
+== webkit run 6
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+      Tests  1 failed | 57 passed | 7 skipped (65)
+== webkit run 7
+      Tests  58 passed | 7 skipped (65)
+== webkit run 8
+      Tests  58 passed | 7 skipped (65)
+== webkit run 9
+      Tests  58 passed | 7 skipped (65)
+== webkit run 10
+       × should take no time for mx-select’s motion, and keep its colour’s
+      Tests  1 failed | 57 passed | 7 skipped (65)
+== webkit run 11
+      Tests  58 passed | 7 skipped (65)
+== webkit run 12
+      Tests  58 passed | 7 skipped (65)
+== webkit run 13
+      Tests  58 passed | 7 skipped (65)
+== webkit run 14
+      Tests  58 passed | 7 skipped (65)
+== webkit run 15
+      Tests  58 passed | 7 skipped (65)
+
+
+## WebKit, 30 runs with durationsOf instrumented: under reduce, each material-x host in the element's trees whose --_motion isn't 0, and a fresh mx-button's --_motion at that moment
+      1        × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+      1 RMSTALE mx-text-field outlined, blurred stale=mx-text-field= freshButton=0

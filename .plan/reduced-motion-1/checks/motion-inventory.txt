@@ -1,0 +1,66 @@
+# Every transition and animation declaration in packages/material-x/src's CSS, outside @keyframes, read by the architect
+# on 2026-12-07 at ac309bf46 with
+#   grep -rnE -A3 "^\s*(transition|animation)(-[a-z-]+)?\s*:" --include=*.css packages/material-x/src
+# and each sheet read where a segment's property or keyframes needed it. Paths are under packages/material-x/src.
+# Class, by repo:RD-148 property 3: M motion, K keeps its time (colour, opacity, presence), I infinite (RD-84 property 4's),
+# 0 a hand-written reduce rule.
+
+file:line                                              segments                                                    class
+button/styles/default/main.styles.css:84               border-radius, background-color, color, padding-inline      M K K M
+button/styles/default/main.styles.css:99               color                                                       K
+button/styles/split/main.styles.css:48                 border-radius                                               M
+button/styles/split/main.styles.css:84                 transform (the menu button's icon rotation)                 M
+checkbox/styles/default/main.styles.css:38             background-color, border-color                              K K
+checkbox/styles/default/main.styles.css:119            animation check-reveal (clip-path keyframes), forwards      M
+checkbox/styles/default/main.styles.css:127            animation indeterminate-reveal (clip-path), forwards        M
+core/animations/notched-outline/notched-outline.ctr.css:63   transform (the notch)                                 M
+core/animations/ripple/styles/main.styles.css:15       opacity, background-color                                   K K
+core/styles/elevation/elevation.styles.css:2           transition-property: --_level alone, no duration in the rule  -
+core/styles/field/field.styles.css:249                 transform (prefix and suffix)                               M
+core/styles/field/field.styles.css:305-313             longhands: translate, scale, font-size, color; one duration M M M K
+fab/styles/default/main.styles.css:3                   --_level (elevation)                                        M
+fab/styles/extended/main.styles.css:15-17              shorthand with no property, then transition-property: grid-template-columns, gap   M M
+fab/styles/extended/main.styles.css:32-34              shorthand with no property, then transition-property: opacity                      K
+list/styles/item/main.styles.css:23                    --_level (the lift), var(--_drag-duration), which drag's landing also reads in JS  M
+list/styles/item/interactive-box.styles.css:31         border-radius                                               M
+loading-indicator/styles/default/main.styles.css:37    rotation, turn, morph, pulse: all infinite                  I
+loading-indicator/styles/default/main.styles.css:45-49 @media reduce: rotation alone (RD-84 property 4)            0, stays
+menu/styles/default/main.styles.css:35                 opacity, scale, display allow-discrete, overlay allow-discrete   K M K K
+menu/styles/default/main.styles.css:94                 animation menu-fade (opacity), menu-grow (scale)            K M
+menu/styles/default/main.styles.css:103                transition: none (a rule of its own, not reduced motion)    -
+menu/styles/default/main.styles.css:127-135            @media reduce: transition-duration 0s, animation-duration 0s, which zero the fade too   0, removed
+navigation/styles/item/main.styles.css:166             scale (the indicator)                                       M
+navigation/styles/item/main.styles.css:185-189         @media reduce: transition none                              0, removed
+navigation/styles/rail/main.styles.css:34              inline-size                                                 M
+navigation/styles/rail/main.styles.css:41-45           @media reduce: transition none                              0, removed
+progress-indicator/styles/circular/main.styles.css:53  --_progress-indicator-progress                              M
+progress-indicator/styles/circular/main.styles.css:103-111   rotation, arc-head, spins: infinite                   I
+progress-indicator/styles/circular/main.styles.css:120 phase (wave travel): infinite                               I
+progress-indicator/styles/circular/main.styles.css:133-142   @media reduce: .indicator transition none (removed); animation none on g and .arc (stays)   0
+progress-indicator/styles/linear/main.styles.css:54    --_progress-indicator-progress                              M
+progress-indicator/styles/linear/main.styles.css:224   --_progress-indicator-progress, --_progress-indicator-amplitude   M M
+progress-indicator/styles/linear/main.styles.css:229   phase: infinite                                             I
+progress-indicator/styles/linear/main.styles.css:247,257   head1, tail1, head2, tail2: infinite                    I
+progress-indicator/styles/linear/main.styles.css:273-291   @media reduce: transition none (removed); animation none, and the indeterminate animations restated (stay)   0
+radio/styles/default/main.styles.css:47                color                                                       K
+radio/styles/default/main.styles.css:54                clip-path                                                   M
+select/styles/default/main.styles.css:49               rotate (the arrow)                                          M
+select/styles/default/main.styles.css:127-131          @media reduce: transition-duration 0s on ::after            0, removed
+slider/styles/default/main.styles.css:182              opacity, display allow-discrete (the value indicator)       K K
+switch/styles/default/main.styles.css:203              inset-inline-start (the handle)                             M
+switch/styles/default/main.styles.css:214-216          longhands: inline-size, block-size; one duration            M M
+switch/styles/default/main.styles.css:259-264          @media reduce: transition-duration 0s                       0, removed
+top-app-bar/styles/default/main.styles.css:16          background-color                                            K
+
+# Script: core/animations/ripple/ripple.ts animates the ripple's ::after with Web Animations: scale and size (M), translate (M)
+# and the exit opacity (K, 150 ms). Its durations come from --_ripple-duration (138 ms, expressive.fast-effects) and
+# --_ripple-drift-duration, read once per connection by useCSSProps. Its minimum visible time, 225 ms, is measured from the
+# scale animation's currentTime (endAnimation).
+# Script that already follows the preference: core's spring (RD-106), the circular progress indicator's value change, drag's
+# landing (DRD-72 property 9).
+# No transition of `all`, and none without a property apart from the extended FAB's two shorthands, whose rule names the
+# properties after them. No delay is set anywhere.
+#
+# The build (packages/vite-custom-element-assets/src/css/css.ts, compileCSS): every .css.ts module's sheet and every .ctr.css
+# file goes through `transform`, which composes hasSlottedFallbackVisitor with an optional visitor. In a production build,
+# compileCSS renames each --_* name by css-private-props.json *before* `transform` runs.

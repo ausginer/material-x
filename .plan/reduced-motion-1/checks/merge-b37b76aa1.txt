@@ -1,0 +1,59 @@
+# On 930e29b12, the merge of origin/main b37b76aa1 into material-x/reduced-motion-1 at 601115c68, slot h, after aube install and a core build.
+
+## #624's check, packages/material-x/tests/private-properties.browser.test.ts as on main; it names no --_motion exception (grep -c _motion: 0). One run per engine.
+== chromium
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== firefox
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+== webkit
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+
+## .plan/reduced-motion-1/witnesses.sh <engine>, unmutated, one run per engine
+== chromium
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  471 passed (471)
+== firefox
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  451 passed | 20 skipped (471)
+== webkit
+-- the visitor's node rows
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+-- the built package's and the sources' node rows
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+-- the sweep, the select's rows, and the reduced-motion rows that the repair keeps
+ Test Files  12 passed (12)
+      Tests  450 passed | 21 skipped (471)
+
+## tests/select/select-motion.browser.test.ts as resolved, one run per engine
+chromium, firefox, webkit: 4 passed (4) each
+
+## The same file in WebKit with useCore.ts's hostSheet.insertRule and deleteRule (#401's repair) removed
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select was drawn and removed (#401) 349ms
+     × should open with its fade and no growth in a select connected after reduced motion was turned on after a select had opened and closed its menu and was removed (#401) 1280ms
+     × should open with its fade and no growth 152ms
+     × should close with its fade and its presence, and no growth 183ms
+AssertionError: expected { open: [ '0.138s', '0.348s' ], …(2) } to strictly equal { open: [ '0.138s', '0s' ], …(2) }
+AssertionError: expected { open: [ '0.138s', '0.348s' ], …(2) } to strictly equal { open: [ '0.138s', '0s' ], …(2) }
+AssertionError: expected [ '0.138s', '0.348s' ] to deeply equal [ '0.138s', '0s' ]
+AssertionError: expected [ '0.138s', '0.348s', '0.348s', …(1) ] to deeply equal [ '0.138s', '0s', '0.348s', '0.348s' ]
+ Test Files  1 failed (1)
+      Tests  4 failed (4)

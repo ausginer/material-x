@@ -81,6 +81,8 @@ const SplitButtonConstructor: Composed<
  * label.
  * @cssprop --md-button-label-text-line-height - Overrides label line height.
  * @cssprop --md-button-press-duration - Overrides press transition duration.
+ *   Under `prefers-reduced-motion: reduce`, the shape and the padding change
+ *   at once, and the colours keep this duration.
  * @cssprop --md-button-press-easing - Overrides press transition easing.
  *
  * @event secondaryaction - Fired when the trailing action is activated.

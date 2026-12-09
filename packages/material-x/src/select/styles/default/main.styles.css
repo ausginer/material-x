@@ -124,12 +124,6 @@
   max-block-size: min(100%, var(--md-select-menu-max-block-size, 100%));
 }
 
-@media (prefers-reduced-motion: reduce) {
-  :host::after {
-    transition-duration: 0s;
-  }
-}
-
 /* Forced colors replace a background, so the arrow takes a system color. */
 @media (forced-colors: active) {
   :host::after {

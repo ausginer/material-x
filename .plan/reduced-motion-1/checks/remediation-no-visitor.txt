@@ -1,0 +1,11 @@
+== no-visitor at 634ed231a
+ packages/vite-custom-element-assets/src/css/transform.ts | 1 -
+ 1 file changed, 1 deletion(-)
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it checks a checkbox
+       × should rest at once where its animations end when it checks a checkbox
+       × should follow the preference at each check of mx-checkbox, without a reconnect
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+      Tests  57 failed | 7 passed (64)

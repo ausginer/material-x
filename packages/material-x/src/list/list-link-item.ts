@@ -39,6 +39,9 @@ const ListLinkItemConstructor: Composed<
  *
  * @summary Interactive list items navigate with native anchor behavior.
  *
+ * Under `prefers-reduced-motion: reduce`, a press changes the item's shape,
+ * and a lift in `mx-sortable-list` its elevation, at once.
+ *
  * @attr {boolean} selected - Applies selected visual state, and sets the link's
  *   own `aria-current="page"`. An `aria-current` of the host comes first.
  * @attr {boolean} disabled - Disables navigation and focus. In

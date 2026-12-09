@@ -52,6 +52,8 @@ const LinkFABConstructor: Composed<
  * @cssprop --md-fab-icon-size - Overrides icon size.
  * @cssprop --md-fab-icon-label-space - Overrides icon and label spacing.
  * @cssprop --md-fab-unfold-duration - Overrides unfold transition duration.
+ *   Under `prefers-reduced-motion: reduce`, the unfolding and the elevation
+ *   change at once, and the label's fade keeps this duration.
  * @cssprop --md-fab-unfold-easing - Overrides unfold transition easing.
  * @cssprop --md-fab-level - Overrides default elevation level.
  * @cssprop --md-fab-hover-level - Overrides hovered elevation level.
