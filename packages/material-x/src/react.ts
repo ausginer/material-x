@@ -227,6 +227,18 @@ import type {
   TextFieldEvents,
   TextFieldProperties,
 } from './text-field/TextFieldCore.ts';
+import type RichTooltip from './tooltip/rich-tooltip.ts';
+import type {
+  RichTooltipCSSProperties,
+  RichTooltipEvents,
+  RichTooltipProperties,
+} from './tooltip/rich-tooltip.ts';
+import type Tooltip from './tooltip/tooltip.ts';
+import type {
+  TooltipCSSProperties,
+  TooltipEvents,
+  TooltipProperties,
+} from './tooltip/tooltip.ts';
 import type TopAppBar from './top-app-bar/top-app-bar.ts';
 import type {
   TopAppBarCSSProperties,
@@ -398,6 +410,13 @@ type NavigationRailJSX = JSXWrapper<
   NavigationRailEvents
 >;
 
+type TooltipJSX = JSXWrapper<Tooltip, TooltipProperties, TooltipEvents>;
+type RichTooltipJSX = JSXWrapper<
+  RichTooltip,
+  RichTooltipProperties,
+  RichTooltipEvents
+>;
+
 type TopAppBarJSX = JSXWrapper<TopAppBar, TopAppBarProperties, TopAppBarEvents>;
 
 declare module 'react' {
@@ -444,6 +463,8 @@ declare module 'react' {
       'mx-circular-progress-indicator': CircularProgressIndicatorJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
+      'mx-tooltip': TooltipJSX;
+      'mx-rich-tooltip': RichTooltipJSX;
       'mx-top-app-bar': TopAppBarJSX;
     }
   }
@@ -486,5 +507,7 @@ declare module 'react' {
       SliderCSSProperties,
       SwitchCSSProperties,
       TextFieldCSSProperties,
+      TooltipCSSProperties,
+      RichTooltipCSSProperties,
       TopAppBarCSSProperties {}
 }

@@ -23,8 +23,13 @@ export type TooltipCSSProperties = EmptyObject;
  *
  * @description
  * The tooltip wraps its anchor: the first element in its default slot is the
- * element that it describes, and the host takes no place in the layout. The
- * text is in the `supporting-text` slot.
+ * element that it describes. The text is in the `supporting-text` slot.
+ *
+ * The tooltip's box is its anchor's, so the anchor keeps its size and place,
+ * and the tooltip is the item of the page's flex or grid container: the page
+ * writes an item's properties, such as `flex`, `grid-area`, `align-self`,
+ * `order` and its margins, on the tooltip, and sizes the tooltip for a
+ * percentage size of the anchor. A page's `anchor-name` goes on the anchor.
  *
  * The tooltip shows 250 ms after a mouse or a pen enters the anchor, at once
  * when the anchor takes focus from the keyboard, and when a touch has held the
@@ -33,6 +38,11 @@ export type TooltipCSSProperties = EmptyObject;
  * outside close it, and one tooltip is open at a time: opening one closes the
  * other. An engine without `popover="hint"`, such as Safari before 27.3,
  * leaves the others open and doesn't close one on Escape or a press outside.
+ *
+ * An anchor shows the tooltip on focus when it takes focus itself, as a
+ * `<button>` does, or is one of this package's buttons, FABs, navigation items
+ * or search bars. Another anchor, such as `mx-split-button` or an element of
+ * `display: contents`, shows it on hover and a long press only.
  *
  * The anchor's `ariaDescribedByElements` is the slotted text, so a screen
  * reader reads the text with the anchor, while the tooltip is closed too. An

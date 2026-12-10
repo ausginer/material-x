@@ -49,7 +49,13 @@ const RichTooltipConstructor: Composed<
  *
  * @description
  * The tooltip wraps its anchor: the first element in its default slot is the
- * element that it describes, and the host takes no place in the layout.
+ * element that it describes.
+ *
+ * The tooltip's box is its anchor's, so the anchor keeps its size and place,
+ * and the tooltip is the item of the page's flex or grid container: the page
+ * writes an item's properties, such as `flex`, `grid-area`, `align-self`,
+ * `order` and its margins, on the tooltip, and sizes the tooltip for a
+ * percentage size of the anchor. A page's `anchor-name` goes on the anchor.
  *
  * A transient tooltip shows 250 ms after a mouse or a pen enters the anchor,
  * at once when the anchor takes focus from the keyboard, and when a touch has
@@ -59,8 +65,14 @@ const RichTooltipConstructor: Composed<
  * `popover="hint"`, such as Safari before 27.3, leaves the others open and
  * doesn't close one on Escape or a press outside.
  *
+ * An anchor shows the tooltip on focus when it takes focus itself, as a
+ * `<button>` does, or is one of this package's buttons, FABs, navigation items
+ * or search bars. Another anchor, such as `mx-split-button` or an element of
+ * `display: contents`, shows it on hover and a long press only.
+ *
  * The actions take focus after the anchor, and focus in them keeps the tooltip
- * open. When the tooltip closes with focus in it, focus returns to the anchor.
+ * open. When Escape or `close()` closes the tooltip with focus in it, the
+ * tooltip focuses the anchor. A press outside leaves focus where it put it.
  *
  * The anchor's `ariaDescribedByElements` is the slotted subhead and text, so a
  * screen reader reads them with the anchor, while the tooltip is closed too.
@@ -99,6 +111,7 @@ export default class RichTooltip extends RichTooltipConstructor {
       anchorSlot!,
       root.querySelector('.host')!,
       slots.slice(0, 2),
+      slots.slice(2),
       () => this.persistent,
     );
   }

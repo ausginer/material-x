@@ -15,6 +15,7 @@ import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { FABLike } from './fab-like.ts';
 import colorStyles from './styles/color/main.css.ts' with { type: 'css' };
@@ -78,6 +79,7 @@ export function useFABBehavior(
   useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
+  nativeElements.set(host, target);
 
   useRipple(host, ripple, target);
 

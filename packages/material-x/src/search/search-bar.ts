@@ -17,6 +17,7 @@ import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './search-bar.tpl.html' with { type: 'html' };
 import styles from './styles/bar/main.css.ts' with { type: 'css' };
@@ -68,6 +69,7 @@ export default class SearchBar extends SearchBarConstructor {
     const resolveReferences = useARIAReferences(this, [target], [target]);
     useEvents(this, { focus: resolveReferences }, target);
     useFocusForwarding(this, target);
+    nativeElements.set(this, target);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }

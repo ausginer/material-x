@@ -1,17 +1,22 @@
 /*
- * What the plain and the rich tooltip share. The host is `display: contents`,
- * so the anchor, slotted into the default slot, takes its place in the page's
- * layout. The popover is the container, in the top layer, placed by CSS
- * anchor positioning on the anchor that opened it.
+ * What the plain and the rich tooltip share. The host is `inline-grid`, and
+ * the anchor, slotted into the default slot, fills its one area, so the host's
+ * box is the anchor's margin box, and the anchor's box is the one that it has
+ * without the host, also where the page's container stretches its items. The
+ * popover is the container, in the top layer, placed by CSS anchor
+ * positioning at the host's box, which names itself. The name is scoped to
+ * the shadow tree, so each popover finds its own host.
  *
  * The container scales from its centre and fades in when it opens, and back
  * when it closes, through which it keeps its place in the top layer.
  */
 :host {
-  display: contents;
+  display: inline-grid;
+  anchor-name: --mx-tooltip;
 }
 
 .host {
+  position-anchor: --mx-tooltip;
   box-sizing: border-box;
   inset: auto;
   margin: 0;

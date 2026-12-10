@@ -1,5 +1,6 @@
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 
 /** What a tooltip element's public members call. */
 export type TooltipControl = Readonly<{
@@ -18,18 +19,24 @@ const HIDE_DELAY = 1500;
 /**
  * Attaches a tooltip's behaviour to the elements of its shadow tree that the
  * component finds and passes: the default slot, whose first element is the
- * anchor, the popover, and the slots whose elements describe the anchor, in
- * order.
+ * anchor, the popover, the slots whose elements describe the anchor, in
+ * order, and the slots of the actions.
  *
  * A transient tooltip shows 250 ms after a mouse or a pen enters the anchor,
- * at once when the anchor takes focus and matches `:focus-visible`, and 500 ms
- * into a touch held on the anchor. It hides 1500 ms after the pointer has left
+ * at once when the anchor takes focus and its native element, or the anchor
+ * when it registers none, matches `:focus-visible`, and 500 ms into a touch
+ * held on the anchor. It hides 1500 ms after the pointer has left
  * the anchor and the tooltip, focus has left them, and the touch has ended.
  * Escape, a press outside and another transient tooltip that opens close it,
  * because its popover is a `hint` popover.
  *
  * A persistent tooltip, which `isPersistent` tells when it opens, is an `auto`
  * popover, and a click on the anchor shows and closes it.
+ *
+ * When the tooltip closes with focus in one of its slotted elements other than
+ * the anchor, by Escape or `close()`, it focuses the anchor, as the platform
+ * returns focus only from a popover's own descendants. A press outside has
+ * already moved focus when the platform closes the tooltip.
  *
  * The anchor's `ariaDescribedByElements` is the text slots' elements, unless
  * the anchor has a description of the page's: an `aria-describedby` attribute,
@@ -44,6 +51,7 @@ export function useTooltipBehavior(
   anchorSlot: HTMLSlotElement,
   popover: HTMLElement,
   textSlots: readonly HTMLSlotElement[],
+  actionSlots: readonly HTMLSlotElement[] = [],
   isPersistent: () => boolean = () => false,
 ): TooltipControl {
   let anchor: HTMLElement | undefined;
@@ -57,6 +65,9 @@ export function useTooltipBehavior(
   let touching = false;
   // Whether the tooltip was persistent when it last opened.
   let persistent = false;
+  // Whether the tooltip was open at the pointer's press on the anchor, before
+  // an `auto` popover's light dismiss closes it, and until the `click`.
+  let openAtPress: boolean | undefined;
 
   const isOpen = () => popover.matches(':popover-open');
 
@@ -85,7 +96,7 @@ export function useTooltipBehavior(
       popover.popover = 'hint';
     }
 
-    popover.showPopover({ source: anchor });
+    popover.showPopover();
   };
 
   const close = () => {
@@ -177,18 +188,17 @@ export function useTooltipBehavior(
         update();
       }
     },
-    // The anchor's focus shows the tooltip when the focused element, which
-    // can be in the anchor's shadow tree, matches `:focus-visible`. Focus in
-    // the tooltip keeps it open.
-    focusin: (event) => {
+    // The anchor's focus shows the tooltip when its native element, which a
+    // host without a box registers because the host never matches it, or the
+    // anchor matches `:focus-visible`. Focus in the tooltip keeps it open.
+    focusin: ({ target }) => {
       if (!isTransient()) {
         return;
       }
 
       focused =
-        !isInAnchor(event.target) ||
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        (event.composedPath()[0] as Element).matches(':focus-visible');
+        !isInAnchor(target) ||
+        (nativeElements.get(anchor!) ?? anchor!).matches(':focus-visible');
       update();
 
       if (focused) {
@@ -203,7 +213,13 @@ export function useTooltipBehavior(
       }
     },
     pointerdown: ({ pointerType, target }) => {
-      if (pointerType === 'touch' && isTransient() && isInAnchor(target)) {
+      if (!isInAnchor(target)) {
+        return;
+      }
+
+      openAtPress = isOpen();
+
+      if (pointerType === 'touch' && isTransient()) {
         touching = true;
         update();
         showTimer = setTimeout(show, LONG_PRESS);
@@ -211,9 +227,13 @@ export function useTooltipBehavior(
     },
     pointerup: endTouch,
     pointercancel: endTouch,
+    // A click from the keyboard has no press, and reads the open state.
     click: ({ target }) => {
+      const wasOpen = openAtPress ?? isOpen();
+      openAtPress = undefined;
+
       if (!isTransient() && isInAnchor(target)) {
-        if (isOpen()) {
+        if (wasOpen) {
           close();
         } else {
           show();
@@ -227,6 +247,18 @@ export function useTooltipBehavior(
     {
       // The popover's `toggle` doesn't reach the host. A tooltip removed from
       // the document while open closes with no `close`.
+      beforetoggle: ({ newState }) => {
+        if (
+          newState === 'closed' &&
+          [...textSlots, ...actionSlots].some((slot) =>
+            slot
+              .assignedElements()
+              .some((element) => element.matches(':focus-within')),
+          )
+        ) {
+          anchor?.focus();
+        }
+      },
       toggle: ({ newState }) => {
         if (newState === 'closed' && host.isConnected) {
           host.dispatchEvent(new Event('close'));

@@ -28,6 +28,7 @@ import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './navigation-item.tpl.html' with { type: 'html' };
@@ -94,6 +95,7 @@ export default class NavigationItem extends NavigationItemConstructor {
     useARIAReferences(this, [anchor], [anchor]);
     useLinkable(this, anchor);
     useFocusForwarding(this, anchor);
+    nativeElements.set(this, anchor);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, indicator);
 
     useAttributes(this, {

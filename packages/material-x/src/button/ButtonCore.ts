@@ -28,6 +28,7 @@ import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import disabledStyles from './styles/default/disabled.css.ts' with { type: 'css' };
@@ -203,6 +204,7 @@ export function useButtonBehavior(
   useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
+  nativeElements.set(host, target);
 
   useRipple(host, ripple, target);
 
