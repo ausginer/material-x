@@ -25,8 +25,10 @@ const HIDE_DELAY = 1500;
  * A transient tooltip shows 250 ms after a mouse or a pen enters the anchor,
  * at once when the anchor takes focus and its native element, or the anchor
  * when it registers none, matches `:focus-visible`, and 500 ms into a touch
- * held on the anchor. It hides 1500 ms after the pointer has left
- * the anchor and the tooltip, focus has left them, and the touch has ended.
+ * held on the anchor. That touch's `touchend` is cancelled, so its release
+ * neither clicks the anchor nor closes the tooltip. It hides 1500 ms after
+ * the pointer has left the anchor and the tooltip, focus has left them, and
+ * the touch has ended.
  * Escape, a press outside and another transient tooltip that opens close it,
  * because its popover is a `hint` popover.
  *
@@ -63,6 +65,9 @@ export function useTooltipBehavior(
   let hovering = false;
   let focused = false;
   let touching = false;
+  // Whether the touch on the anchor has been held for `LONG_PRESS`, so its
+  // `touchend` is cancelled.
+  let held = false;
   // Whether the tooltip was persistent when it last opened.
   let persistent = false;
   // Whether the tooltip was open at the pointer's press on the anchor, before
@@ -218,15 +223,29 @@ export function useTooltipBehavior(
       }
 
       openAtPress = isOpen();
+      held = false;
 
       if (pointerType === 'touch' && isTransient()) {
         touching = true;
         update();
-        showTimer = setTimeout(show, LONG_PRESS);
+        showTimer = setTimeout(() => {
+          held = true;
+          show();
+        }, LONG_PRESS);
       }
     },
     pointerup: endTouch,
     pointercancel: endTouch,
+    // A long press doesn't click the anchor, and the click doesn't close the
+    // tooltip that the long press showed as a press outside it. A shorter
+    // touch's click reaches the anchor. The listener isn't passive, as no
+    // `touchend` listener on an element is by default.
+    touchend: (event) => {
+      if (held) {
+        held = false;
+        event.preventDefault();
+      }
+    },
     // A click from the keyboard has no press, and reads the open state.
     click: ({ target }) => {
       const wasOpen = openAtPress ?? isOpen();

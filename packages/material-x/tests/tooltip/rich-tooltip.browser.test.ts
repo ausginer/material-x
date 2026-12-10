@@ -52,6 +52,32 @@ function dispatchTouch(target: Element, type: 'pointerdown' | 'pointerup') {
   );
 }
 
+/**
+ * A cancelable `touchend` at `target`, as a touch's release dispatches it.
+ * A plain `Event`, because Firefox and WebKit on the desktop have no
+ * `TouchEvent` constructor. Returns whether its default was prevented.
+ */
+function dispatchTouchEnd(target: Element): boolean {
+  const event = new Event('touchend', {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+  });
+  target.dispatchEvent(event);
+
+  return event.defaultPrevented;
+}
+
+/** Counts the `click` events that reach `element`. */
+function countClicks(element: Element): { count: number } {
+  const counter = { count: 0 };
+  element.addEventListener('click', () => {
+    counter.count += 1;
+  });
+
+  return counter;
+}
+
 describe('mx-tooltip on a long press (T10)', () => {
   beforeEach(fakeTimers);
 
@@ -83,9 +109,42 @@ describe('mx-tooltip on a long press (T10)', () => {
     expect(host.open).toBe(false);
   });
 
+  it("should prevent the default of the long press's touchend", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS);
+    dispatchTouch(anchor, 'pointerup');
+
+    expect(dispatchTouchEnd(anchor)).toBe(true);
+  });
+
+  it("should leave the default of a shorter touch's touchend", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS - 1);
+    dispatchTouch(anchor, 'pointerup');
+
+    expect(dispatchTouchEnd(anchor)).toBe(false);
+  });
+
+  it('should leave the default of the touchend of a touch after a long press', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS);
+    dispatchTouch(anchor, 'pointerup');
+    dispatchTouchEnd(anchor);
+    dispatchTouch(anchor, 'pointerdown');
+    dispatchTouch(anchor, 'pointerup');
+
+    expect(dispatchTouchEnd(anchor)).toBe(false);
+  });
+
   // Only Chromium's touch input is held through CDP.
   describe.runIf(server.browser === 'chromium')('with real touch input', () => {
-    it('should show at 500 ms of a held touch, not at 499 ms, and hide 1500 ms after it ends', async () => {
+    it('should show at 500 ms of a held touch, not at 499 ms', async () => {
       const host = await createTooltip(ICON_BUTTON);
       const [x, y] = centreOf(anchorOf(host));
       await commands.touch('touchStart', [x, y]);
@@ -94,23 +153,49 @@ describe('mx-tooltip on a long press (T10)', () => {
       vi.advanceTimersByTime(1);
       states.push(host.open);
       await commands.touch('touchEnd');
-      vi.advanceTimersByTime(HIDE_DELAY - 1);
-      states.push(host.open);
-      vi.advanceTimersByTime(1);
-      states.push(host.open);
 
-      expect(states).toEqual([false, true, true, false]);
+      expect(states).toEqual([false, true]);
     });
 
-    it('should show nothing for a touch shorter than 500 ms', async () => {
+    it('should not click the anchor at the release of a long press, and hide 1500 ms after it with one close', async () => {
       const host = await createTooltip(ICON_BUTTON);
-      const [x, y] = centreOf(anchorOf(host));
+      const anchor = anchorOf(host);
+      const clicks = countClicks(anchor);
+      const closes = countCloses(host);
+      const [x, y] = centreOf(anchor);
+      await commands.touch('touchStart', [x, y]);
+      vi.advanceTimersByTime(LONG_PRESS);
+      await commands.touch('touchEnd');
+      await nextFrame();
+      vi.advanceTimersByTime(HIDE_DELAY - 1);
+      const states = [host.open];
+      vi.advanceTimersByTime(1);
+      states.push(host.open);
+      // The popover's `toggle`, which fires `close`, is queued as a task.
+      await nextFrame();
+
+      expect({ states, clicks: clicks.count, closes: closes.count }).toEqual({
+        states: [true, false],
+        clicks: 0,
+        closes: 1,
+      });
+    });
+
+    it('should show nothing for a touch shorter than 500 ms, and click the anchor', async () => {
+      const host = await createTooltip(ICON_BUTTON);
+      const anchor = anchorOf(host);
+      const clicks = countClicks(anchor);
+      const [x, y] = centreOf(anchor);
       await commands.touch('touchStart', [x, y]);
       vi.advanceTimersByTime(LONG_PRESS - 1);
       await commands.touch('touchEnd');
+      await nextFrame();
       vi.advanceTimersByTime(HIDE_DELAY * 2);
 
-      expect(host.open).toBe(false);
+      expect({ open: host.open, clicks: clicks.count }).toEqual({
+        open: false,
+        clicks: 1,
+      });
     });
   });
 });
