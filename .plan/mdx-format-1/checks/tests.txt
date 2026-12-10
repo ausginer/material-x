@@ -1,5 +1,1 @@
- ✓ |repo| .scripts/mdx-snippets.node.test.ts:16 > checkMdxSnippets > should refuse a snippet whose blank line a CSS comment and rule follow 97ms
- ✓ |repo| .scripts/mdx-snippets.node.test.ts:26 > checkMdxSnippets > should refuse a snippet that the formatter has already joined to the next export 8ms
- ✓ |repo| .scripts/mdx-snippets.node.test.ts:36 > checkMdxSnippets > should read a snippet past an escaped backtick 4ms
- ✓ |repo| .scripts/mdx-snippets.node.test.ts:45 > checkMdxSnippets > should pass multi-line snippets without a blank line 10ms
-      Tests  4 passed (4)
+      Tests  12 passed (12)

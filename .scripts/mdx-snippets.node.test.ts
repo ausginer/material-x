@@ -20,7 +20,7 @@ describe('checkMdxSnippets', () => {
 
     expect(
       await checkMdxSnippets(path, await readFile(path, 'utf8'), config),
-    ).toEqual(['cssSnippet']);
+    ).toEqual([{ name: 'cssSnippet', line: 1 }]);
   });
 
   it('should refuse a snippet that the formatter has already joined to the next export', async () => {
@@ -28,8 +28,8 @@ describe('checkMdxSnippets', () => {
       'export const morphSnippet = `.a {\n  color: red;\n}\n\n.b { color: blue; }`; export const overrideSnippet = `:root { --x: 0; }`;\n';
 
     expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([
-      'morphSnippet',
-      'overrideSnippet',
+      { name: 'morphSnippet', line: 1 },
+      { name: 'overrideSnippet', line: 5 },
     ]);
   });
 
@@ -38,13 +38,81 @@ describe('checkMdxSnippets', () => {
       'export const scriptSnippet = `el.textContent = \\`results\\`;\n\nel.hidden = false;`;\nexport const nextExport = 0;\n';
 
     expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([
-      'scriptSnippet',
+      { name: 'scriptSnippet', line: 1 },
     ]);
   });
 
   it('should pass multi-line snippets without a blank line', async () => {
     const source =
       'export const morphSnippet = `.a {\n  color: red;\n}\n.b {\n  color: blue;\n}`;\nexport const scriptSnippet = `el.textContent = \\`results\\`;`;\n\n# Page\n';
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([]);
+  });
+
+  it('should refuse a snippet without a semicolon that is the last export', async () => {
+    const source =
+      'export const cssSnippet = `a {\n  color: red;\n}\n\n/* A comment. */\nb {\n  color: blue;\n}`\n\n# Page\n';
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([
+      { name: 'cssSnippet', line: 1 },
+    ]);
+  });
+
+  it('should refuse a tagged snippet', async () => {
+    const source =
+      'export const cssSnippet = String.raw`a {\n  color: red;\n}\n\n/* A comment. */\nb {\n  color: blue;\n}`;\nexport const nextExport = 0;\n';
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([
+      { name: 'cssSnippet', line: 1 },
+    ]);
+  });
+
+  it('should refuse a snippet on the line after its name', async () => {
+    const source =
+      '# Page\n\nexport const cssSnippet =\n  `a {\n  color: red;\n}\n\n/* A comment. */\nb {\n  color: blue;\n}`;\nexport const nextExport = 0;\n';
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([
+      { name: 'cssSnippet', line: 3 },
+    ]);
+  });
+
+  it('should refuse a snippet past a substitution that holds a template literal', async () => {
+    const source =
+      'export const jsSnippet = `el.title = $' +
+      '{`x`};\n\n/* A comment. */\nel.hidden = false;`;\nexport const nextExport = 0;\n';
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([
+      { name: 'jsSnippet', line: 1 },
+    ]);
+  });
+
+  it('should refuse an ESM block that does not parse', async () => {
+    const source =
+      'export const cssSnippet = `a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }` export const nextExport = 0;\n\n# Page\n';
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([
+      { name: null, line: 1 },
+    ]);
+  });
+
+  it('should pass a snippet without a semicolon or a blank line', async () => {
+    const source =
+      'export const cssSnippet = `a {\n  color: red;\n}`\n\n# Page\n';
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([]);
+  });
+
+  it('should pass a tagged snippet and a nested substitution without a blank line', async () => {
+    const source =
+      'export const taggedSnippet = String.raw`a {\n  color: red;\n}`;\nexport const nestedSnippet = `el.title = $' +
+      '{`x`};\nel.hidden = false;`;\n\n# Page\n';
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([]);
+  });
+
+  it('should not read an export in a fenced code block', async () => {
+    const source =
+      '# Page\n\n```js\nexport default {\n```\n\nexport const cssSnippet = `a {\n  color: red;\n}`;\n';
 
     expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([]);
   });

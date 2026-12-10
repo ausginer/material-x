@@ -49,6 +49,7 @@
     "@vitest/browser-webdriverio": "5.0.0",
     "@vitest/coverage-v8": "5.1.0",
     "@vitest/ui": "5.1.0",
+    "acorn": "8.19.0",
     "concurrently": "10.0.7",
     "esbuild": "0.28.1",
     "eslint": "catalog:",

@@ -4,8 +4,15 @@ check-runs.txt  the check on the tree (passes), on the fixture (refuses
                 cssSnippet) and on shape.mdx at f5b0ee879 (refuses both
                 damaged snippets, which `oxfmt --check` accepts).
 tests.txt       .scripts/mdx-snippets.node.test.ts in the repo project.
+reviewer-1.txt  the remedy of the feature proof's reviewer-1: the check
+                parses each ESM block with acorn and probes every top-level
+                statement that holds a template literal, in any form. The
+                new tests against the old scanner, the mutations that
+                replace those below, the reviewer's cases probe, and the
+                check on the tree and on the fixture.
 
-Mutations, each run against the tests and reverted:
+Mutations of the first scanner, at de1e960cb, each run against the tests and
+reverted (reviewer-1.txt has the current ones):
 - the probe's comparison replaced by `null` (never refuse): the fixture and
   the already-joined tests fail.
 - every probe's statement name returned (always refuse): the multi-line test
