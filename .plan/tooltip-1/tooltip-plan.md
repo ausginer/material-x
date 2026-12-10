@@ -1,6 +1,8 @@
 # `mx-tooltip` and `mx-rich-tooltip` — plan
 
-**Status: decided as [`repo:RD-155`](../decisions/RD-155.md), with three questions for the owner, [Q1 to Q3](#the-owners-questions). Not ready for an implementer until they are answered.** Written by the architect on 2026-12-10, on the coordinator's task for #680, a member of epic #420, on `material-x/tooltip-1` from `origin/main` at `f5b0ee879`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-155`](../decisions/RD-155.md), as amended on the owner's answers, with no question open. Ready for an implementer on this branch.** Written by the architect on 2026-12-10, on the coordinator's task for #680, a member of epic #420, on `material-x/tooltip-1` from `origin/main` at `f5b0ee879`. Where the decision and this plan differ, the decision governs. Size: large.
+
+**Amended 2026-12-10 by the architect,** on the owner's answers to [the owner's questions](#the-owners-questions), Q1 (a), Q2 (b) and Q3 (a), given to the coordinator and relayed from `8afda9f6c`. Each answer is the recommended option. `RD-155` is amended: properties 2, 4, 7, 11 and 12 change, and property 14 is new. T19 to T21 state the chosen options with their witnesses, and the documentation, the witnesses for the report and the stopping boundary follow them.
 
 ## Readings
 
@@ -73,7 +75,7 @@ The two share one module for the anchor's input and the open state, in `src/tool
 
 ## Required properties and their witnesses
 
-Every spec row compares rendered values with tproc's as the `test-visual-contract` skill says, or with a literal that cites the official page or Compose's source. Rows name no engine, except the accessibility tree rows, which read Chromium's tree as `repo:RD-99`'s P11 does, the long press, which only Chromium's touch input holds through CDP, and the exit row, which only Chromium shows while Firefox and WebKit don't transition `overlay`. Each such property is also held by a row on its mechanism in every engine. Rows that time use the test's fake timers. T19 to T21 wait for Q1 to Q3.
+Every spec row compares rendered values with tproc's as the `test-visual-contract` skill says, or with a literal that cites the official page or Compose's source. Rows name no engine, except the accessibility tree rows, which read Chromium's tree as `repo:RD-99`'s P11 does, the long press, which only Chromium's touch input holds through CDP, and the exit row, which only Chromium shows while Firefox and WebKit don't transition `overlay`. Each such property is also held by a row on its mechanism in every engine. Rows that time use the test's fake timers.
 
 | # | Property (`RD-155`) | Witness |
 | --- | --- | --- |
@@ -84,7 +86,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | T5 | **The wrapper takes no place.** The host's box is `display: contents`: in a flex container with a gap, the anchor is the flex item, and the host adds no gap and no box. The host has no role, and the anchor's role and name are unchanged. | A browser row, and in Chromium's tree the anchor's node directly below the flex container's. It fails with a host of `display: inline-block`. |
 | T6 | **The plain placement.** Shown, the plain tooltip is centred above its anchor, `gap.trigger-tooltip` from it. With the anchor at the window's top edge, it is below, at that distance. With the anchor at the window's start edge, it is in the window. A page's `position-area: bottom` on `::part(impl)` puts it below. | A spec row per case, LTR and RTL. The top edge's row fails without the fallback. |
 | T7 | **The rich placement.** Shown, the rich tooltip's block-start inline-start corner is 4px from the anchor's block-end inline-end corner, outside it. At the window's inline-end edge it is at the anchor's inline-start side; at the bottom edge, above it; at the bottom inline-end corner, both. | A spec row per case, LTR and RTL. Each fallback's row fails without that fallback. |
-| T8 | **Hover.** A real pointer moved onto the anchor shows the tooltip after Q2's delay (T20). Moved off it, the tooltip is open at 1499 ms and closed at 1500 ms, with one `close`. Moved from the anchor across the gap onto the tooltip, and kept there for 3000 ms, the tooltip stays open. Moved back onto the anchor at 1000 ms, it stays open. | Browser rows with real pointer moves. The gap's row fails when only the anchor's pointer keeps the tooltip. |
+| T8 | **Hover.** A real pointer moved onto the anchor shows the tooltip after 250 ms (T20). Moved off it, the tooltip is open at 1499 ms and closed at 1500 ms, with one `close`. Moved from the anchor across the gap onto the tooltip, and kept there for 3000 ms, the tooltip stays open. Moved back onto the anchor at 1000 ms, it stays open. | Browser rows with real pointer moves. The gap's row fails when only the anchor's pointer keeps the tooltip. |
 | T9 | **Focus.** A real Tab onto the anchor shows the tooltip at once. A real click on the anchor, which focuses it, doesn't. Tab away from the anchor: open at 1499 ms, closed at 1500 ms. With the anchor focused and the pointer moved off, it stays open. | Browser rows with real key presses. The click row fails without the `:focus-visible` test. |
 | T10 | **Long press.** A touch held on the anchor shows the tooltip at 500 ms and not at 499 ms; 1500 ms after the touch ends, it hides. A touch shorter than 500 ms shows nothing. | In Chromium, rows with touch input held through CDP. In every engine, a row of `pointerdown` and `pointerup` events of `pointerType` `touch` dispatched at the anchor, on the mechanism. |
 | T11 | **One at a time and Escape** (Q3). With one tooltip shown by hover, a second's anchor hovered: the first is closed when the second shows, with one `close`. Escape with focus on a page element closes an open transient tooltip. A press outside closes it. An open `mx-menu` stays open while a tooltip shows and hides. | Browser rows with real input. The menu row fails with an `auto` popover. |
@@ -95,9 +97,9 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | T16 | **`hidden`.** An open tooltip with `hidden` on its host stays open, and neither it nor the anchor is drawn. It shows again without `hidden`. | A browser row. `tests/core/hidden.browser.test.ts` opens each tooltip before its rows, as it opens the dialog. |
 | T17 | **The motion.** Opening scales the container from 0.8 to 1 on `expressive.fast-spatial` and fades it in on `expressive.fast-effects`, with their durations, from its centre. Closing reverses both and transitions `display` and `overlay` with `allow-discrete`. No other property animates. Under `prefers-reduced-motion: reduce`, the scale's duration is 0s and the fade's is unchanged. | A browser row on the running animations and the computed transitions, as `dialog-motion.browser.test.ts` reads them. In Chromium, a row that reads the container drawn at its place partway through its exit. `tests/reduced-motion.browser.test.ts` lists both elements. |
 | T18 | **The listeners stay in the component** (`RD-125`). The tooltip adds no listener to `document` or `window`. | A browser row that spies on `document.addEventListener` and `window.addEventListener` while both elements connect, show by each input, and close. |
-| T19 | **The anchor's relation to the text** (Q1). Rows by the answer: under (a), in Chromium's tree, the anchor's description is the tooltip's supporting text, and for the rich tooltip its subhead and supporting text, while the tooltip is closed and open; a page's own `aria-describedby` on the anchor is kept; an anchor that leaves the default slot loses the description. Under (b) or (c), the documentation's example's tree. | By the answer. |
-| T20 | **The hover delay** (Q2). Under (a), the tooltip is open as soon as the pointer is over the anchor; under (b), closed at 249 ms and open at 250 ms; a pointer that leaves before then shows nothing. | Browser rows. |
-| T21 | **Without `hint`** (Q3). Under (a), with the popover's value read as `manual`, as in an engine without `hint`, each tooltip still shows and hides on T8 to T10's input. | A browser row that replaces the value before the tooltip connects. |
+| T19 | **The tooltip describes its anchor** (`RD-155` properties 7 and 14, Q1). The anchor's `ariaDescribedByElements` is the slotted `supporting-text` elements of a plain tooltip, and the `subhead` elements then the `supporting-text` elements of a rich tooltip, with no action; the tooltip is closed. Changing the slotted text changes the list. An anchor with the page's `aria-describedby`, and one with the page's `ariaDescribedByElements`, keeps it, before the tooltip connects and when the page sets it after. An anchor moved out of the default slot has no list that the tooltip set; one moved in gets it. In Chromium's tree, the anchor's description is the text, while the tooltip is closed and while it is open. | In every engine, rows on the anchor's property. In Chromium, the tree rows. The page's rows fail with a tooltip that sets the list whatever the anchor has, and the moved anchor's row with one that doesn't clear it. |
+| T20 | **The hover delay** (`RD-155` property 4, Q2). A real pointer kept on the anchor: closed at 249 ms, open at 250 ms. A pointer that leaves the anchor at 200 ms shows nothing at 250 ms or later. A real Tab onto the anchor shows it at 0 ms, and a long press at 500 ms with no further delay. | Browser rows with real input, and T10's rows for the long press. The 249 ms row fails without the delay, and the Tab row with a delay on focus. |
+| T21 | **Without `hint`** (`RD-155` property 12, Q3). With the popover's `popover` value read as `manual`, as in an engine without `hint`, each transient tooltip still shows and hides on T8 to T10's input, `show()` and `close()`; and the tooltip adds nothing that closes another tooltip or listens to Escape outside its host. | A browser row that replaces the value before the tooltip connects, with T18's spy. |
 
 **Witnesses for the implementer's report, in Chromium:**
 
@@ -108,7 +110,9 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - `popover="auto"` for a transient tooltip: T11's menu row fails;
 - the persistent tooltip's toggle on a second click removed: T12's second click row fails;
 - `close` fired by `close()` on a closed tooltip: T13 fails;
-- the scale's transition removed: T17 fails.
+- the scale's transition removed: T17 fails;
+- the anchor's list set whatever the anchor has: T19's page rows fail; not cleared when the anchor leaves the default slot: T19's moved anchor row fails;
+- the hover delay removed: T20's 249 ms row fails; applied to focus: T20's Tab row fails.
 
 **Engines.** The top layer, anchor positioning and its fallbacks, the popover kinds, focus, touch input, the accessibility tree and the exit's `overlay` differ between engines, so the unit asks for a feature proof. The feature proof reads Firefox's and WebKit's trees for T15 and T19 with a probe.
 
@@ -143,12 +147,12 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 
 - the anchor in the default slot, one element, and the text in the named slots;
 - the plain tooltip on an icon button, which keeps its own `aria-label`, and Material's _Don't_: no plain tooltip on an element that already shows its label;
-- the anchor's relation to the text, as Q1's answer says;
+- the description that the tooltip gives its anchor, and that a page's own `aria-describedby` on the anchor is kept and the tooltip then adds nothing, so the page names the text itself if it wants both;
 - moving a tooltip through `::part(impl)`: below an anchor in an app bar, and 8px from text without a visual boundary;
 - the rich tooltip's five configurations, with at most two short actions, and no critical information, which belongs in a dialog;
 - `persistent`: shown by a click, and by `show()` when a page introduces a new feature on load; not on an icon button, as Material says;
 - the input that shows and hides a transient tooltip, and its times;
-- the engines without `hint`, as Q3's answer says.
+- released Safari, before 27.3, which reads `hint` as `manual`: two tooltips can be open together there, and Escape and a press outside don't close one; each still hides 1500 ms after the pointer and focus leave.
 
 ## Work
 
@@ -173,10 +177,13 @@ The implementer stops and returns to the architect if any of these happen:
 - a `hint` popover closes an open `mx-menu`, or doesn't close another `hint`, in an engine;
 - the wrapper changes the page's layout in an engine;
 - a rich tooltip's actions aren't reached by Tab after the anchor, or focus doesn't return to the anchor on Escape, in an engine;
-- the tooltip needs a listener outside its host and shadow tree;
+- the tooltip needs a listener outside its host and shadow tree, or reads or writes more of its anchor than `RD-155` property 14 names;
+- in Chromium's tree, the anchor's description isn't the tooltip's text while the tooltip is closed;
 - a size reading is above its limit.
 
 ## The owner's questions
+
+**Answered 2026-12-10 by the owner,** given to the coordinator and relayed: Q1 (a), Q2 (b) and Q3 (a). No question is open. `RD-155`'s amendment of that day records the answers, and the decision governs where the options below differ from it. Each chosen option's rows are in the table above, as T19 to T21.
 
 ### Q1 — How is the anchor related to the tooltip's text?
 
@@ -187,6 +194,8 @@ A screen reader doesn't hover, so the text reaches its user only through a relat
 - (c) **No relation for the plain tooltip,** whose popover is `aria-hidden`, because the anchor's own label carries the same words, as Material's plain tooltip on an icon button does; (b) for the rich tooltip.
 - **Recommendation: (a).** Material's first use case is that a person receives the tooltip's message with assistive technology, and under (b) a page that forgets the attribute shows the message only to the eye, which the package otherwise prevents by default, as `RD-148` does for the motion setting. The anchor is an assigned element, which the owner's rule names as a component's concern. (a) never overrides a page's own relation. (c) loses the rich tooltip's and a plain tooltip's own words where they differ from the label.
 
+- **Answer: (a),** the owner's, on 2026-12-10.
+
 ### Q2 — Does a tooltip wait before it shows on hover?
 
 Material states no delay. Compose shows a tooltip at once when the pointer enters. The CSS property `interest-delay-start` leaves its initial value, `normal`, to the browser, and Chromium's interest invokers showed a `hint` popover about 256 ms after the pointer entered, in 3 runs ([probe](probes/interest-delay.ts), [readings](checks/interest-delay.txt)).
@@ -196,6 +205,8 @@ Material states no delay. Compose shows a tooltip at once when the pointer enter
 - (c) **A page setting,** an attribute with (b) as its default.
 - **Recommendation: (b).** On the web, a pointer crosses a toolbar on its way elsewhere, and without a delay each icon button it crosses shows a tooltip that stays for 1.5 s. The only engine with hover-shown hints waits about this long, which is the web's precedent. (c) adds an attribute that Material doesn't ask for.
 
+- **Answer: (b),** the owner's, on 2026-12-10.
+
 ### Q3 — Is a transient tooltip a `hint` popover before Safari ships `hint`?
 
 Safari 27.3's beta notes of 2026-12-07 list `popover="hint"`, and released Safari reads the value as `manual`. Material asks for one tooltip at a time, and WCAG 1.4.13 for a way to dismiss content shown on hover without moving the pointer or focus.
@@ -204,6 +215,8 @@ Safari 27.3's beta notes of 2026-12-07 list `popover="hint"`, and released Safar
 - (b) **`manual`, with the tooltip doing what `hint` does:** a module-level record of the open tooltip, which the next one closes, and a `keydown` listener on the document while one is open. It is two exceptions to `RD-125` property 1, a look at the other tooltips and a listener on the document.
 - (c) **`hint`, and a fallback of (b) where the engine reads `manual`,** removed once Safari 27.3 has shipped.
 - **Recommendation: (a).** The degradation is a second tooltip that hides on its own within 1.5 s, in one engine, for the months until 27.3 reaches its users, and the package's `browserslist` target before 1.0.0 is _Baseline newly available_, which `hint` becomes with Safari 27.3. (b) and (c) put code and two exceptions to `RD-125` into the package for that window, and (b) keeps them after it.
+
+- **Answer: (a),** the owner's, on 2026-12-10.
 
 ## Not read
 
