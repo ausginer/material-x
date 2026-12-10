@@ -8,8 +8,16 @@
 import { execFileSync } from 'node:child_process';
 
 const [BASE, HEAD] = process.argv.slice(2) as [string, string];
-const git = (...args: string[]) => execFileSync('git', args, { encoding: 'utf8' });
-const files = git('diff', '--name-only', BASE, HEAD, '--', 'packages/material-x/src')
+const git = (...args: string[]) =>
+  execFileSync('git', args, { encoding: 'utf8' });
+const files = git(
+  'diff',
+  '--name-only',
+  BASE,
+  HEAD,
+  '--',
+  'packages/material-x/src',
+)
   .trim()
   .split('\n')
   .filter((f) => f.endsWith('.ts'));
@@ -25,7 +33,9 @@ function paragraphs(lines: string[]): string[] {
 }
 
 function parse(source: string): Doc {
-  const block = [...source.matchAll(/\/\*\*([\s\S]*?)\*\//gu)].find((m) => /@tag\s/u.test(m[1]!));
+  const block = [...source.matchAll(/\/\*\*([\s\S]*?)\*\//gu)].find((m) =>
+    /@tag\s/u.test(m[1]!),
+  );
   if (!block) throw new Error('no @tag block');
   const lines = block[1]!.split('\n').map((l) => l.replace(/^\s*\* ?/u, ''));
   const doc: Doc = { pre: [], tags: [] };
@@ -48,18 +58,33 @@ let bad = 0;
 for (const file of files) {
   const base = parse(git('show', `${BASE}:${file}`));
   const head = parse(git('show', `${HEAD}:${file}`));
-  const text = (d: Doc, t: string) => d.tags.filter(([n]) => n === t).flatMap(([, l]) => paragraphs(l));
+  const text = (d: Doc, t: string) =>
+    d.tags.filter(([n]) => n === t).flatMap(([, l]) => paragraphs(l));
   const baseSummary = text(base, 'summary');
-  const expectedPre = [...paragraphs(base.pre), ...baseSummary.slice(1), ...text(base, 'description')];
+  const expectedPre = [
+    ...paragraphs(base.pre),
+    ...baseSummary.slice(1),
+    ...text(base, 'description'),
+  ];
   const others = (d: Doc) =>
-    d.tags.filter(([n]) => !['summary', 'description'].includes(n)).map(([n, l]) => `@${n} ${paragraphs(l).join(' ¶ ')}`);
+    d.tags
+      .filter(([n]) => !['summary', 'description'].includes(n))
+      .map(([n, l]) => `@${n} ${paragraphs(l).join(' ¶ ')}`);
   const problems: string[] = [];
-  if (JSON.stringify(text(head, 'summary')) !== JSON.stringify(baseSummary.slice(0, 1))) problems.push('summary differs');
-  if (JSON.stringify(paragraphs(head.pre)) !== JSON.stringify(expectedPre)) problems.push('description differs');
+  if (
+    JSON.stringify(text(head, 'summary')) !==
+    JSON.stringify(baseSummary.slice(0, 1))
+  )
+    problems.push('summary differs');
+  if (JSON.stringify(paragraphs(head.pre)) !== JSON.stringify(expectedPre))
+    problems.push('description differs');
   if (text(head, 'description').length) problems.push('@description remains');
-  if (JSON.stringify(others(head)) !== JSON.stringify(others(base))) problems.push('other tags differ');
+  if (JSON.stringify(others(head)) !== JSON.stringify(others(base)))
+    problems.push('other tags differ');
   const tag = head.tags.find(([n]) => n === 'tag')?.[1][0];
-  console.log(`${problems.length ? 'DIFF' : 'same'}  ${tag?.padEnd(32)} summary ${baseSummary.length}→${text(head, 'summary').length} ¶, description ${expectedPre.length} ¶${problems.length ? '  ' + problems.join('; ') : ''}`);
+  console.log(
+    `${problems.length ? 'DIFF' : 'same'}  ${tag?.padEnd(32)} summary ${baseSummary.length}→${text(head, 'summary').length} ¶, description ${expectedPre.length} ¶${problems.length ? '  ' + problems.join('; ') : ''}`,
+  );
   if (problems.length) {
     bad++;
     console.log('  expected pre:', JSON.stringify(expectedPre));
