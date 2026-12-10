@@ -1,0 +1,36 @@
+# #660 recheck at 396b2457a (#655 r9), slot d, detached head, after aube install and nx run-many -t build
+# (NX: Successfully ran target build for 10 projects)
+
+## material-x, at 396b2457a
+== just typecheck
+tsrs -p tsconfig.json --noEmit
+exit 0
+== just lint
+oxlint .
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts .
+exit 0
+
+## reduced-motion.browser.test.ts, Chromium, unmutated, 1 run
+## (one vitest from slot c, snackbar.spec S16, was running when it started)
+$ MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' tests/reduced-motion.browser.test.ts
+ Test Files  1 passed (1)
+      Tests  84 passed (84)
+
+## unchanged since 52a12aae5
+$ git diff --quiet 52a12aae5 396b2457a -- packages/material-x/src/core/utils/useCore.ts && echo unchanged
+unchanged
+$ git rev-parse origin/main; git merge-base 396b2457a origin/main
+f5b0ee879c5779ba9ccad28a6dd0fc7d734a4f92
+f5b0ee879c5779ba9ccad28a6dd0fc7d734a4f92
+
+## verify run 48533739558 on 396b2457a (pull_request): success, every job; records and deploy skipped
+## the file's line and the summary from each engine's job log
+== firefox job 149107882386
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (84 tests) 10392ms
+ Test Files  233 passed | 1 skipped (234)
+== webkit job 149107882457
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (84 tests) 12500ms
+ Test Files  232 passed | 2 skipped (234)
+== chromium job 149107882398
+ ✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (84 tests) 14849ms
+ Test Files  334 passed (334)
