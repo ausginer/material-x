@@ -33,10 +33,6 @@ const TEXT_OBSERVER_OPTIONS: MutationObserverInit = {
 };
 
 /**
- * @tag mx-badge
- *
- * @summary Badges show a count or a status on a navigation item or an icon.
- *
  * With no text, or only white space, the badge is the small badge, a dot. With
  * text it is the large badge, which grows with its text. Material limits the
  * text to four characters, including a `+`, such as `999+`, and the badge
@@ -52,6 +48,10 @@ const TEXT_OBSERVER_OPTIONS: MutationObserverInit = {
  *
  * The default colours keep a 3:1 contrast with their surroundings, as Material
  * asks of a badge. A page that changes them keeps that contrast.
+ *
+ * @tag mx-badge
+ *
+ * @summary Badges show a count or a status on a navigation item or an icon.
  *
  * @attr {string} label - What the badge announces in place of its text.
  *

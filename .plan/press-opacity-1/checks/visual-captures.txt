@@ -1,0 +1,102 @@
+The visual project in Vitest's Chromium (MX_TEST_VISUAL=1), run on 2026-12-10 once with src/button at f5b0ee879 and once at this unit's head.
+Each run's captures under .vitest/attachments, by SHA-1, sorted. The two lists are identical.
+Both runs fail the same 94 rows: this machine's renderer differs from the baselines' runner, so only the comparison between the two runs is read.
+
+base: 470 images, head: 470 images
+diff of the two sorted SHA-1 lists: none
+
+Failed rows (the same names at both):
+× should match a basic dialog in forced colors (V7)
+× should match a basic dialog over a page (V1)
+× should match a basic dialog right to left (V3)
+× should match a basic dialog with an icon (V2)
+× should match a collapsed rail
+× should match a collapsed rail in forced colors
+× should match a connected group with a selected button
+× should match a disabled standard group
+× should match a docked view in forced colors
+× should match a docked view open on the bar
+× should match a horizontal bar
+× should match a scrolled full-screen dialog in forced colors (V8)
+× should match a sortable list in flight
+× should match a vertical bar
+× should match a vertical bar in forced colors
+× should match a vertical bar right to left
+× should match an expanded rail
+× should match an expanded rail right to left
+× should match buttons composed with a leading icon
+× should match enabled and disabled buttons
+× should match the  fields at rest, with error and disabled
+× should match the FABs in every color, size and extended form
+× should match the badges in forced colors
+× should match the bar at rest
+× should match the bar in a top app bar
+× should match the bar in a top app bar in forced colors
+× should match the bar in a top app bar right to left
+× should match the buttons and the icon buttons in every color 
+× should match the buttons and the icon buttons in every color disabled
+× should match the cards
+× should match the checkbox in each state
+× should match the color variant matrix
+× should match the connected button group and the open split button
+× should match the connected size matrix
+× should match the disabled selection matrix
+× should match the disabled state matrix
+× should match the disabled state matrix
+× should match the elevated card focused from the keyboard
+× should match the enabled variants
+× should match the error state matrix
+× should match the filled card focused from the keyboard
+× should match the filled select empty, populated and with an error
+× should match the focused field  
+× should match the focused field  
+× should match the focused field  error
+× should match the focused field  error
+× should match the focused field outlined 
+× should match the focused field outlined 
+× should match the focused field outlined error
+× should match the focused field outlined error
+× should match the held slider with its value indicator
+× should match the hovered checkbox
+× should match the hovered elevated button
+× should match the hovered elevated card
+× should match the hovered filled card
+× should match the hovered outlined card
+× should match the hovered radio
+× should match the hovered selected switch
+× should match the hovered unselected switch
+× should match the insets, a vertical divider, a list and a card
+× should match the keyboard-focused button
+× should match the keyboard-focused radio
+× should match the keyboard-focused selected switch
+× should match the keyboard-focused slider
+× should match the keyboard-focused unselected switch
+× should match the link FABs in every color, size and extended form
+× should match the link icon buttons in every color 
+× should match the link icon buttons in every color disabled
+× should match the list items selected, disabled and both
+× should match the navigation items, vertical and horizontal
+× should match the open filled menu with a selected, an active and a disabled option
+× should match the open outlined menu with a selected, an active and a disabled option
+× should match the open select with a selected, an active and a disabled option
+× should match the outlined card focused from the keyboard
+× should match the outlined fields at rest, with error and disabled
+× should match the outlined select empty, populated and with an error
+× should match the pressed selected switch
+× should match the pressed unselected switch
+× should match the scrolled bar
+× should match the selection matrix, ltr
+× should match the selection matrix, rtl
+× should match the selection state matrix
+× should match the selection state matrix
+× should match the size and shape matrix
+× should match the sizes, closed and open
+× should match the small badge and the large badge
+× should match the standard menu
+× should match the standard size matrix
+× should match the switch buttons unchecked and checked, in every color 
+× should match the switch buttons unchecked and checked, in every color disabled
+× should match the switch variant matrix
+× should match the switches in forced colors
+× should match the variant matrix
+× should match the vibrant menu

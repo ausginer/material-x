@@ -25,10 +25,6 @@ const ButtonCardConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-button-card
- *
- * @summary A card that is one button: its whole box is the target.
- *
  * The card's native `<button>`, of type `button`, is its box and its only tab
  * stop. Enter and Space activate it, and it has the button role. The card's
  * name is its content's text. An `aria-*` attribute on the card stands.
@@ -47,6 +43,10 @@ const ButtonCardConstructor: Composed<
  * the card's corner with `border-radius: inherit`, or with one corner's
  * property. A horizontal `mx-divider` that is a direct child of the card
  * reaches the card's edges.
+ *
+ * @tag mx-button-card
+ *
+ * @summary A card that is one button: its whole box is the target.
  *
  * @attr {"elevated"|"outlined"} variant - Card variant. Omit to use the filled
  * default.

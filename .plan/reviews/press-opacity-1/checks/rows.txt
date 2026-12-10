@@ -1,0 +1,40 @@
+# tests/button/press-wave.spec.browser.test.ts, MX_TEST_ENGINES=<engine> aube exec just test, one engine at a time
+# chromium, unmutated, at 6971d873f
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=outlined]
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=elevated]
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=text]
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=tonal]
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=elevated]
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=outlined]
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=tonal]
+ ✓ |spec (chromium)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=standard]
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+# firefox, unmutated, at 6971d873f
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=outlined]
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=elevated]
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=text]
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=tonal]
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=elevated]
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=outlined]
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=tonal]
+ ✓ |spec/firefox (firefox)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=standard]
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+# webkit, unmutated, at 6971d873f
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=outlined]
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=elevated]
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=text]
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-button[color=tonal]
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=elevated]
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=outlined]
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=tonal]
+ ✓ |spec/webkit (webkit)| tests/button/press-wave.spec.browser.test.ts:92 > button press wave visual contract > should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=standard]
+ Test Files  1 passed (1)
+      Tests  10 passed (10)

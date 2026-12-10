@@ -28,12 +28,6 @@ const SearchBarConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-search-bar
- *
- * @summary Search bars are an entry point to search: a button that opens the
- * page's `mx-search-view`.
- *
- * @description
  * The bar is a button with `aria-haspopup="dialog"`. It doesn't open a view by
  * itself: the page calls the view's `showModal()` on the bar's `click`. The
  * hinted text names the button, unless the bar has `aria-label` or
@@ -42,6 +36,11 @@ const SearchBarConstructor: Composed<
  *
  * In a block container the bar is as wide as the container, up to 720px. Set
  * another width on its part `impl`.
+ *
+ * @tag mx-search-bar
+ *
+ * @summary Search bars are an entry point to search: a button that opens the
+ * page's `mx-search-view`.
  *
  * @slot - The hinted search text, which names the button.
  * @slot icon - The leading icon, such as a search icon.

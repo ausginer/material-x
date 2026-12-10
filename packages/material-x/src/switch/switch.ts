@@ -31,11 +31,6 @@ const SwitchConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-switch
- *
- * @summary Switches toggle the selection of an item on or off.
- *
- * @description
  * This is a controlled component: it doesn't manage its own state. The page
  * sets `checked` in response to `change`.
  *
@@ -65,6 +60,10 @@ const SwitchConstructor: Composed<
  *
  * **Motion.** The handle moves and resizes on Material's fast spatial
  * motion, and at once when the user prefers reduced motion.
+ *
+ * @tag mx-switch
+ *
+ * @summary Switches toggle the selection of an item on or off.
  *
  * @attr {boolean} checked - Whether the switch is selected.
  * @attr {boolean} disabled - Disables focus, activation and form

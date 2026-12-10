@@ -33,11 +33,6 @@ const CircularProgressIndicatorConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-circular-progress-indicator
- *
- * @summary Circular progress indicators show the progress of a process, or
- * that it is running, as an arc along a circle.
- *
  * Set `value`, and optionally `max`, for a process whose progress is known: the
  * arc runs clockwise from 12 o'clock for `value / max` of the circle. Without
  * `value`, the indicator is indeterminate and its arc turns, growing and
@@ -57,6 +52,11 @@ const CircularProgressIndicatorConstructor: Composed<
  * Under `prefers-reduced-motion: reduce`, a change of the value or of the wave
  * takes no time, the wave doesn't travel, and the indeterminate arc turns and
  * grows without its quarter-turn spins.
+ *
+ * @tag mx-circular-progress-indicator
+ *
+ * @summary Circular progress indicators show the progress of a process, or
+ * that it is running, as an arc along a circle.
  *
  * @attr {number} value - The progress, from 0 to `max`. Omit it for an
  * indeterminate indicator.
