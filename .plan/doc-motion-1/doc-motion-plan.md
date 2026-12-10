@@ -1,6 +1,6 @@
 # The document-level reduced-motion multiplier — plan
 
-**Status: decided as [`repo:RD-153`](../decisions/RD-153.md), with no question open. Ready for an implementer on this branch once #660 has merged.** Written by the architect on 2026-12-10, on the coordinator's task for #671, on `material-x/doc-motion-1` from `origin/main` at `e73f5b60a`. #671's body holds the required properties' witnesses, and this plan restates none of them. Where the decision and this plan differ, the decision governs. Size: medium.
+**Status: decided as [`repo:RD-153`](../decisions/RD-153.md), with no question open. Ready for an implementer on this branch once #660 has merged.** Written by the architect on 2026-12-10, on the coordinator's task for #671, on `material-x/doc-motion-1` from `origin/main` at `e73f5b60a`. #671 r1's body holds the required properties' witnesses, and this plan restates none of them. Where the decision and this plan differ, the decision governs. Size: large, as #671 r1 says.
 
 **The base is `main` after #660.** #660 repairs #655 at its revision 7's scope: it adds the change sheet to `useCore` and its rows. This unit removes the change sheet, #401's listener and `repo:RD-149`'s declaration, so the implementer merges `origin/main` into this branch once #660 has merged, and starts from there. Nothing here is implemented before that.
 
