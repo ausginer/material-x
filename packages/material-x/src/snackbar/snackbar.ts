@@ -43,12 +43,6 @@ const SnackbarConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-snackbar
- *
- * @summary Snackbars show a short message about a process at the bottom of
- * the window, in front of the page, which stays interactive.
- *
- * @description
  * The element is a polite status region, so a screen reader announces the
  * message when the snackbar opens and when the page changes it while it is
  * open. Its content gives its configuration: one or two lines of text, with
@@ -67,6 +61,11 @@ const SnackbarConstructor: Composed<
  * show the next one at the previous one's `close`. Inside an open modal
  * dialog, put the snackbar in the dialog's content, because the page outside
  * the dialog is inert.
+ *
+ * @tag mx-snackbar
+ *
+ * @summary Snackbars show a short message about a process at the bottom of
+ * the window, in front of the page, which stays interactive.
  *
  * @attr {"stretch"} layout - Material's compact snackbar: as wide as the
  * window less its margins. Omit for a snackbar as wide as its content, at the
