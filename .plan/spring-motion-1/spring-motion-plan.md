@@ -138,6 +138,8 @@ The implementer stops and returns to the architect if any of these happen:
 
 These are the architect's recommendations for the next plans, not decisions.
 
+**Dated 2026-12-10 by the architect: S2 is decided as [`repo:RD-156`](../decisions/RD-156.md),** with its [plan](../spring-press-1/spring-press-plan.md), on `material-x/spring-press-1`. It follows the recommendations below, except in two places. A press is the button's own, from a pointer, a touch after the ripple's delay and `Space` held, and not the ripple's press as it is. The resting corners and paddings keep their CSS transitions on registered `<length>` values, and the geometry has none, because the plan's probe read that a transition of the geometry restarts at each change of the press value in two engines and hides it in all three.
+
 **S2, the press of the button family.**
 
 - One press value per button, a registered `<number>`, 0 at rest and 1 pressed, moved by the runtime class with the button's `pressed.container.corner-size.motion.spring` tokens.

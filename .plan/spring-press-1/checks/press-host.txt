@@ -1,0 +1,45 @@
+# press-host.browser.test.ts, at origin/main f5b0ee879, in slot h, 2026-12-10
+# Playwright 1.65.0; browsers chromium-1254, firefox-1572, webkit-2388.
+# From packages/material-x: MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --silent=false tests/<copy>
+
+== chromium
+Q1 widths at rest => 57.25, 58.81, 68.64
+Q1 middle paddings at rest => 16px 16px
+Q1 middle host display, host padding-inline-start => contents, 16px
+Q1 middle :active => true
+Q1 widths pressed => 57.25, 58.81, 68.64
+Q1 middle paddings pressed => 16px 16px
+Q1 first paddings pressed => 16px 16px
+Q1 middle host padding-inline-start pressed => 18.4px
+Q2 host display => contents
+Q2 press on the host, on .host => 0.5, 0.5
+Q2 press on .host while it plays (between 0.5 and 1) => 0.533268
+      Tests  2 passed (2)
+
+== firefox
+Q1 widths at rest => 57.25, 58.80, 68.63
+Q1 middle paddings at rest => 16px 16px
+Q1 middle host display, host padding-inline-start => contents, 16px
+Q1 middle :active => true
+Q1 widths pressed => 57.25, 58.80, 68.63
+Q1 middle paddings pressed => 16px 16px
+Q1 first paddings pressed => 16px 16px
+Q1 middle host padding-inline-start pressed => 18.4px
+Q2 host display => contents
+Q2 press on the host, on .host => 0.5, 0.5
+Q2 press on .host while it plays (between 0.5 and 1) => 0.533239
+      Tests  2 passed (2)
+
+== webkit
+Q1 widths at rest => 57.25, 58.81, 68.64
+Q1 middle paddings at rest => 16px 16px
+Q1 middle host display, host padding-inline-start => contents, 16px
+Q1 middle :active => true
+Q1 widths pressed => 57.25, 58.81, 68.64
+Q1 middle paddings pressed => 16px 16px
+Q1 first paddings pressed => 16px 16px
+Q1 middle host padding-inline-start pressed => 18.4px
+Q2 host display => contents
+Q2 press on the host, on .host => 0.5, 0.5
+Q2 press on .host while it plays (between 0.5 and 1) => 0.533
+      Tests  2 passed (2)
