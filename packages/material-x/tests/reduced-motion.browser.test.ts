@@ -26,6 +26,11 @@ import '../src/card/button-card.ts';
 import '../src/card/card.ts';
 import '../src/card/link-card.ts';
 import '../src/checkbox/checkbox.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/suggestion-chip.ts';
 import '../src/dialog/dialog.ts';
 import '../src/fab/fab.ts';
 import '../src/list/list-button-item.ts';
@@ -465,6 +470,40 @@ const CASES: readonly Case[] = [
       expects: '--_progress-indicator-progress',
     })),
   ),
+];
+
+/**
+ * The chips, each hovered (`repo:RD-154` property 16): an elevated chip changes
+ * its level, and an input chip, which is flat, its state layer.
+ */
+const CHIPS: readonly Case[] = [
+  ...['assist', 'filter', 'suggestion'].map((variant): Case => ({
+    name: `mx-${variant}-chip elevated, hovered`,
+    mount: () =>
+      mount(`<mx-${variant}-chip elevated>Label</mx-${variant}-chip>`),
+    act: hover,
+    expects: '',
+  })),
+  {
+    name: 'mx-input-chip, hovered',
+    mount: () =>
+      mount(
+        '<mx-input-chip removelabel="Remove label">A longer label</mx-input-chip>',
+      ),
+    act: hover,
+    expects: '',
+  },
+  {
+    name: 'mx-chip-set, with an elevated chip hovered',
+    mount: () =>
+      mount(
+        '<mx-chip-set aria-label="Chips"><mx-assist-chip elevated>Label</mx-assist-chip></mx-chip-set>',
+      ),
+    act: async (set) => {
+      await hover(set.firstElementChild as HTMLElement);
+    },
+    expects: '',
+  },
 ];
 
 /** A public duration of 1s, set on the element that reads it. */
@@ -988,6 +1027,23 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
     );
   });
 
+  describe('repo:RD-154 property 16: the chips', () => {
+    eachRow(
+      CHIPS,
+      ({ name }) =>
+        `should take no time for ${name}’s motion, and keep its colour’s`,
+      async (c, context) => {
+        await setReducedMotion(true);
+        const reduced = await durationsOf(c, context);
+        await setReducedMotion(false);
+        const plain = await durationsOf(c);
+        const [actual, wanted] = compareReadings(reduced, plain);
+
+        expect(actual).toEqual(wanted);
+      },
+    );
+  });
+
   describe('repo:RD-148 property 8: the ripple', () => {
     const rippleOf = (button: HTMLElement): HTMLElement =>
       button.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
@@ -1030,6 +1086,33 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
         )
         .toEqual([150]);
     });
+
+    it.for([
+      '<mx-assist-chip>Label</mx-assist-chip>',
+      '<mx-filter-chip>Label</mx-filter-chip>',
+      '<mx-suggestion-chip>Label</mx-suggestion-chip>',
+      '<mx-input-chip removelabel="Remove label">A longer label</mx-input-chip>',
+    ])(
+      'should scale and drift the ripple in no time under reduced motion: %s',
+      async (html, context) => {
+        await setReducedMotion(true);
+        const chip = mount(html);
+        await nextFrame();
+
+        await press(chip);
+        skipOnStaleMediaResult(chip, context);
+        const pressed = rippleAnimations(chip).map((animation) => [
+          animatedProperties(animation),
+          durationOf(animation),
+        ]);
+        await commands.pointerRelease();
+
+        expect(pressed).toEqual([
+          [['height', 'scale', 'width'], 0],
+          [['translate'], 0],
+        ]);
+      },
+    );
 
     it.for([true, false])(
       'should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion %s',

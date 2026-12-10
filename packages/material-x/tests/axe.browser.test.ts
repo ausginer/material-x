@@ -214,6 +214,67 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       html: '<mx-connected-button-group aria-label="View"><mx-switch-button value="a" checked>A</mx-switch-button><mx-switch-button value="b">B</mx-switch-button></mx-connected-button-group>',
     },
   ],
+  'mx-chip-set': [
+    {
+      state: 'named, with a chip of each kind',
+      html: `<mx-chip-set aria-label="Actions"><mx-assist-chip>${ICON_SLOT}Copy</mx-assist-chip><mx-filter-chip selected>Images</mx-filter-chip><mx-input-chip removelabel="Remove Ping Qiang">Ping Qiang</mx-input-chip><mx-suggestion-chip>Reply</mx-suggestion-chip></mx-chip-set>`,
+    },
+  ],
+  'mx-assist-chip': [
+    {
+      state: 'in a set, with an icon',
+      html: `<mx-chip-set aria-label="Actions"><mx-assist-chip>${ICON_SLOT}Copy</mx-assist-chip><mx-assist-chip elevated>Share</mx-assist-chip></mx-chip-set>`,
+    },
+    {
+      state: 'disabled',
+      html: '<mx-chip-set aria-label="Actions"><mx-assist-chip disabled>Copy</mx-assist-chip></mx-chip-set>',
+    },
+  ],
+  'mx-suggestion-chip': [
+    {
+      state: 'in a set',
+      html: '<mx-chip-set aria-label="Suggestions"><mx-suggestion-chip>Reply</mx-suggestion-chip><mx-suggestion-chip elevated>Forward</mx-suggestion-chip></mx-chip-set>',
+    },
+    {
+      state: 'disabled',
+      html: '<mx-chip-set aria-label="Suggestions"><mx-suggestion-chip disabled>Reply</mx-suggestion-chip></mx-chip-set>',
+    },
+  ],
+  'mx-filter-chip': [
+    {
+      state: 'in a set, selected and unselected',
+      html: `<mx-chip-set aria-label="Filter by type"><mx-filter-chip selected>Images</mx-filter-chip><mx-filter-chip>${ICON_SLOT}Videos</mx-filter-chip></mx-chip-set>`,
+    },
+    {
+      state: 'disabled and selected',
+      html: '<mx-chip-set aria-label="Filter by type"><mx-filter-chip disabled selected>Images</mx-filter-chip></mx-chip-set>',
+    },
+  ],
+  'mx-input-chip': [
+    {
+      state: 'in a set, with an avatar and with an icon',
+      html: `<mx-chip-set aria-label="Recipients"><mx-input-chip removelabel="Remove Ping Qiang"><img slot="avatar" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" />Ping Qiang</mx-input-chip><mx-input-chip removelabel="Remove Alex Rivera">${ICON_SLOT}Alex Rivera</mx-input-chip></mx-chip-set>`,
+    },
+    {
+      state: 'remove-only',
+      html: '<mx-chip-set aria-label="Tags"><mx-input-chip removeonly removelabel="Remove travel">Travel</mx-input-chip></mx-chip-set>',
+    },
+    {
+      state: 'disabled',
+      html: '<mx-chip-set aria-label="Recipients"><mx-input-chip disabled removelabel="Remove Ping Qiang">Ping Qiang</mx-input-chip></mx-chip-set>',
+    },
+    {
+      state: 'without removelabel',
+      html: '<mx-chip-set aria-label="Recipients"><mx-input-chip>Ping Qiang</mx-input-chip></mx-chip-set>',
+      violations: [
+        {
+          rule: 'button-name',
+          target: 'mx-input-chip > .remove',
+          owner: 'repo:RD-154',
+        },
+      ],
+    },
+  ],
   'mx-card': [
     { state: 'static', html: '<mx-card>Card</mx-card>', hasNoRule: true },
   ],

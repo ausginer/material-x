@@ -17,6 +17,7 @@ const CHIP_TOKENS = [
   'container.shape',
   'container.color',
   'container.elevation',
+  'elevated.container.elevation',
   'container.opacity',
   'outline.color',
   'outline.width',
@@ -61,7 +62,6 @@ function createPackage(
   elevated: boolean,
   names: readonly string[],
   selectable = true,
-  ...bases: readonly TokenPackage[]
 ): TokenPackage {
   const processor = t
     .set(setName)
@@ -74,15 +74,19 @@ function createPackage(
     .renderDeclarations(createChipRenderer(elevated));
 
   return (elevated ? processor : processor.append('default', DERIVED_TOKENS))
-    .extend(createChipExtensions(...bases))
+    .extend(createChipExtensions())
     .build();
 }
 
+/**
+ * A variant set's flat chip and its elevated one. The flat package draws every
+ * chip; the elevated one holds only the tokens that the set names for the
+ * elevated chip, its container's colour, opacity, level and shadow colour,
+ * and its rules draw them over the flat package's.
+ */
 function createVariantPackages(setName: string) {
   const flat = computed(() => createPackage(setName, false, CHIP_TOKENS));
-  const elevated = computed(() =>
-    createPackage(setName, true, CHIP_TOKENS, true, flat.value),
-  );
+  const elevated = computed(() => createPackage(setName, true, CHIP_TOKENS));
 
   return [flat, elevated] as const;
 }

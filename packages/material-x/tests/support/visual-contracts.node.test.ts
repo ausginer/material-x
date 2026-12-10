@@ -240,6 +240,95 @@ describe('resolveTokenContract', () => {
     });
   });
 
+  it.each(['assist-chip', 'suggestion-chip', 'filter-chip', 'input-chip'])(
+    "should resolve the %s's corners at rest",
+    async (contract) => {
+      const result = await resolveTokenContract({
+        contract,
+        state: 'default',
+        tokens: ['container.shape'],
+      });
+
+      expect(result.values['container.shape']).toBe('8px');
+    },
+  );
+
+  it("should resolve the flat chip's elevation", async () => {
+    const result = await resolveTokenContract({
+      contract: 'assist-chip',
+      state: 'default',
+      tokens: ['container.elevation'],
+    });
+
+    expect(result.values['container.elevation']).toBe('0');
+  });
+
+  it.each(
+    [
+      'assist-chip.elevated',
+      'suggestion-chip.elevated',
+      'filter-chip.elevated',
+    ].flatMap((contract) =>
+      [
+        ['default', '1'],
+        ['hovered', '3'],
+        ['focused', '1'],
+        ['pressed', '1'],
+        ['disabled', '0'],
+      ].flatMap(([state, level]) => [
+        [contract, state!, level!],
+        [contract, `selected.${state!}`, level!],
+      ]),
+    ),
+  )(
+    "should resolve the %s's elevated elevation in the %s state",
+    async (contract, state, level) => {
+      const result = await resolveTokenContract({
+        contract,
+        state,
+        tokens: ['elevated.container.elevation'],
+      });
+
+      expect(result.values['elevated.container.elevation']).toBe(level);
+    },
+  );
+
+  it.each([
+    'assist-chip.elevated',
+    'suggestion-chip.elevated',
+    'filter-chip.elevated',
+  ])("should leave the flat chip's tokens out of the %s", async (contract) => {
+    await expect(
+      resolveTokenContract({
+        contract,
+        state: 'default',
+        tokens: ['label-text.color'],
+      }),
+    ).rejects.toThrow('Missing token "label-text.color"');
+  });
+
+  it("should resolve the selected filter chip's container colour", async () => {
+    const result = await resolveTokenContract({
+      contract: 'filter-chip',
+      state: 'selected.default',
+      tokens: ['container.color'],
+    });
+
+    expect(result.values['container.color']).toMatch(
+      /^var\(--md-sys-color-secondary-container, /u,
+    );
+  });
+
+  it("should leave the input chip's container colour out", async () => {
+    await expect(
+      resolveTokenContract({
+        contract: 'input-chip',
+        state: 'default',
+        tokens: ['container.color'],
+      }),
+    ).rejects.toThrow('Missing token "container.color"');
+  });
+
   it('should reject an unknown contract', async () => {
     await expect(
       resolveTokenContract({

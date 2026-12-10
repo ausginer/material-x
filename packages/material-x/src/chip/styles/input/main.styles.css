@@ -210,5 +210,7 @@
     --_label-text-opacity: initial;
     --_outline-opacity: initial;
     --_remove-icon-opacity: initial;
+    --_state-layer-color: initial;
+    --_state-layer-opacity: initial;
   }
 }

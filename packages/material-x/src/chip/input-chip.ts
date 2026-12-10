@@ -238,18 +238,28 @@ export default class InputChip extends InputChipConstructor {
         onKeyDown(event);
         updateFocusVisible();
       },
-      focusin(event) {
-        const [button] = event.composedPath();
-
-        if (button === primary || button === remove) {
-          last = button === primary ? primary : remove;
-          updateTabStops();
-        }
-
-        updateFocusVisible();
-      },
+      focusin: updateFocusVisible,
       focusout: updateFocusVisible,
     });
+
+    // Focus that moves between the two buttons fires no `focusin` at the
+    // host, so each button reports its own focus.
+    const trackFocus = (button: HTMLButtonElement) => {
+      useEvents(
+        this,
+        {
+          focus() {
+            last = button;
+            updateTabStops();
+            updateFocusVisible();
+          },
+        },
+        button,
+      );
+    };
+
+    trackFocus(primary);
+    trackFocus(remove);
   }
 }
 

@@ -84,6 +84,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     searchView,
     navigationRail,
     dialog,
+    chip,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -126,6 +127,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/search/styles/view/tokens.ts'),
     import('../../src/navigation/styles/rail/tokens.ts'),
     import('../../src/dialog/styles/tokens.ts'),
+    import('../../src/chip/styles/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -198,6 +200,13 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'search-view': searchView.searchViewTokens,
     dialog: dialog.dialogTokens,
     'full-screen-dialog': dialog.fullScreenDialogTokens,
+    'assist-chip': chip.assistTokens,
+    'assist-chip.elevated': chip.assistElevatedTokens,
+    'suggestion-chip': chip.suggestionTokens,
+    'suggestion-chip.elevated': chip.suggestionElevatedTokens,
+    'filter-chip': chip.filterTokens,
+    'filter-chip.elevated': chip.filterElevatedTokens,
+    'input-chip': chip.inputTokens,
     'navigation-rail': navigationRail.navigationRailTokens,
     'navigation-rail.collapsed': navigationRail.collapsedRailTokens,
     'navigation-rail.expanded': navigationRail.expandedRailTokens,

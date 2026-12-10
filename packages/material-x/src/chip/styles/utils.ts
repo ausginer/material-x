@@ -30,10 +30,22 @@ const STATE_PARAMS: Readonly<Record<string, Param>> = {
   disabled: pseudoClass('state', 'disabled'),
 };
 
-/** Keeps a hover or press rule off a disabled chip. */
+/** Keeps a press rule off a disabled chip. */
 const notDisabled = pseudoClass(
   'where',
   pseudoClass('not', pseudoClass('state', 'disabled')),
+);
+
+/**
+ * Keeps a hover rule off a disabled chip and a pressed one, so that a pressed
+ * chip draws the pressed state over the rest state, as its tokens extend it.
+ */
+const notDisabledOrPressed = pseudoClass(
+  'where',
+  pseudoClass(
+    'not',
+    `${pseudoClass('state', 'disabled')}, ${pseudoClass('active')}`,
+  ),
 );
 
 /**
@@ -53,7 +65,8 @@ const PART_NAMES: Readonly<Record<string, string>> = {
  * one are left out, as are the dragged state's, which no chip has. The
  * `with-…` prefixes, which name the content that a token draws, are dropped.
  * The focused state's state layer is the focus layer, which the focus
- * indicator's trigger draws rather than the host's `:focus-within`.
+ * indicator's trigger draws rather than the host's `:focus-within`. An
+ * elevated chip's `container.elevation` is `elevated.container.elevation`.
  */
 export function createChipGrouper(
   elevated: boolean,
@@ -90,6 +103,13 @@ export function createChipGrouper(
       nameParts[0] = 'focus-layer';
     }
 
+    // The elevated chip's levels have a property of their own, so that no
+    // rule of the flat chip's, such as a selected flat chip's pressed level,
+    // reaches an elevated chip.
+    if (elevated && nameParts.join('.') === 'container.elevation') {
+      nameParts.unshift('elevated');
+    }
+
     return {
       path: selection === 'selected' ? `selected.${state}` : state,
       tokenName: nameParts.join('.'),
@@ -118,7 +138,8 @@ export function createChipRenderer(
           elevated ? pseudoClass('state', 'elevated') : null,
           isSelected ? pseudoClass('state', 'selected') : null,
           state === 'default' ? null : STATE_PARAMS[state],
-          state === 'hovered' || state === 'pressed' ? notDisabled : null,
+          state === 'hovered' ? notDisabledOrPressed : null,
+          state === 'pressed' ? notDisabled : null,
         ),
       ],
     };
@@ -128,28 +149,16 @@ export function createChipRenderer(
 /**
  * Makes each state carry the tokens of the states under it: an interaction
  * state the rest state's, and a selected state the unselected one's and the
- * selected rest state's. `bases` are the effective tokens of packages that
- * this one draws over, such as the flat chip's under the elevated one's.
+ * selected rest state's.
  */
-export function createChipExtensions(
-  ...bases: readonly TokenPackage[]
-): ExtensionCallback {
-  const of = (path: string) => bases.map((base) => base.effective(path) ?? {});
-
+export function createChipExtensions(): ExtensionCallback {
   return (m) => {
-    const rest = m.state('default').extends(...of('default'));
-    const selectedRest = m
-      .state('selected.default')
-      .extends(rest, ...of('default'), ...of('selected.default'));
+    const rest = m.state('default').extends();
+    const selectedRest = m.state('selected.default').extends(rest);
 
     for (const state of CHIP_STATES.slice(1)) {
-      const unselected = m.state(state).extends(rest, ...of(state));
-      m.state(`selected.${state}`).extends(
-        unselected,
-        selectedRest,
-        ...of(state),
-        ...of(`selected.${state}`),
-      );
+      const unselected = m.state(state).extends(rest);
+      m.state(`selected.${state}`).extends(selectedRest, unselected);
     }
   };
 }
@@ -164,15 +173,18 @@ export function createChipTokenSelector(
 }
 
 /**
- * Renders the packages' rules state by state, the unselected rule before the
- * selected one, and each package before the next, so that a later rule of
- * the same specificity wins: an elevated chip's over a flat one's.
+ * Renders each package's rules state by state, the unselected rule before the
+ * selected one, and a package after the one before it, so that a later rule
+ * of the same specificity wins: an elevated chip's container colour over a
+ * selected flat chip's.
  */
 export function renderChipTokens(
   packages: ReadonlyArray<ReadonlySignal<TokenPackage>>,
 ): string {
-  return CHIP_STATES.flatMap((state) => [state, `selected.${state}`])
-    .flatMap((state) => packages.map((pack) => pack.value.render({ state })))
+  const states = CHIP_STATES.flatMap((state) => [state, `selected.${state}`]);
+
+  return packages
+    .flatMap((pack) => states.map((state) => pack.value.render({ state })))
     .filter(Boolean)
     .join('\n\n');
 }

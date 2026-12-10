@@ -38,6 +38,7 @@
 
 :host(:state(elevated)) {
   --_outline-width: 0px;
+  --_level: var(--_elevated-container-elevation);
 
   .host::before,
   .host::after {
@@ -141,10 +142,14 @@
   :host {
     --_container-color: initial;
     --_container-opacity: initial;
+    --_elevated-container-elevation: initial;
     --_focus-layer-color: initial;
     --_focus-layer-opacity: initial;
     --_icon-opacity: initial;
     --_label-text-opacity: initial;
     --_outline-opacity: initial;
+    --_shadow-color: initial;
+    --_state-layer-color: initial;
+    --_state-layer-opacity: initial;
   }
 }
