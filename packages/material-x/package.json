@@ -35,6 +35,7 @@
     "select",
     "shape",
     "slider",
+    "snackbar",
     "switch",
     "text-field",
     "tooltip",
@@ -193,6 +194,10 @@
     "./slider/slider.js": {
       "types": "./slider/slider.d.ts",
       "default": "./slider/slider.js"
+    },
+    "./snackbar/snackbar.js": {
+      "types": "./snackbar/snackbar.d.ts",
+      "default": "./snackbar/snackbar.js"
     },
     "./switch/switch.js": {
       "types": "./switch/switch.d.ts",

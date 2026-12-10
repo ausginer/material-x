@@ -1,0 +1,263 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './snackbar.stories';
+
+export const TAG = 'mx-snackbar';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/snackbar/snackbar.js';`;
+export const usageSnippet = `<mx-snackbar id="archived">
+  Email archived
+  <mx-button slot="action" color="text" id="undo">Undo</mx-button>
+</mx-snackbar>`;
+export const showSnippet = `const snackbar = document.getElementById('archived');
+function archive() {
+  // Archive the email.
+  snackbar.show();
+}
+document.getElementById('undo').addEventListener('click', () => {
+  // Undo the archiving.
+  snackbar.close();
+});
+snackbar.addEventListener('close', () => {
+  // The snackbar is closed, by the page, Escape or its timeout.
+});`;
+export const closeSnippet = `<mx-snackbar id="saved">
+  Draft saved
+  <mx-icon-button slot="close" color="standard" aria-label="Close">
+    <mx-icon>close</mx-icon>
+  </mx-icon-button>
+</mx-snackbar>`;
+export const closeScript = `const snackbar = document.getElementById('saved');
+snackbar.querySelector('[slot=close]').addEventListener('click', () => {
+  snackbar.close();
+});`;
+export const layoutSnippet = `const snackbar = document.getElementById('archived');
+const compact = matchMedia('(width < 600px)');
+function update() {
+  if (compact.matches) {
+    snackbar.setAttribute('layout', 'stretch');
+  } else {
+    snackbar.removeAttribute('layout');
+  }
+}
+compact.addEventListener('change', update);
+update();`;
+export const placeSnippet = `/* Centres the snackbar. */
+#archived::part(impl) {
+  margin-inline: auto;
+}
+/* Moves it above a navigation bar. */
+#archived::part(impl) {
+  inset-block-end: calc(80px + 24px);
+}`;
+export const shortcutSnippet = `// Alt+G moves focus to the open snackbar's action. Document it for the
+// page's users.
+document.addEventListener('keydown', (event) => {
+  if (event.altKey && event.key === 'g' && snackbar.open) {
+    event.preventDefault();
+    document.getElementById('undo').focus();
+  }
+});`;
+export const timeoutSnippet = `<mx-button id="save">Save</mx-button>
+
+<output id="status"></output>
+<mx-snackbar id="saved" timeout="4000">Draft saved</mx-snackbar>`;
+export const timeoutScript = `document.getElementById('save').addEventListener('click', () => {
+  // Save the draft. The inline message stays after the snackbar closes.
+  document.getElementById('status').textContent = 'Saved';
+  document.getElementById('saved').show();
+});`;
+export const reuseSnippet = `function notify(message) {
+  snackbar.firstChild.textContent = message;
+  snackbar.show();
+}`;
+export const queueSnippet = `const queue = [];
+function notify(next) {
+  if (queue.push(next) === 1) {
+    next.show();
+  }
+}
+for (const snackbar of document.querySelectorAll('mx-snackbar')) {
+  snackbar.addEventListener('close', () => {
+    queue.shift();
+    queue[0]?.show();
+  });
+}`;
+export const dialogSnippet = `<mx-dialog id="edit">
+  <h2 slot="headline">Edit photo</h2>
+  <!-- the dialog's content -->
+  <mx-snackbar id="copied">
+    Link copied
+    <mx-icon-button slot="close" color="standard" aria-label="Close">
+      <mx-icon>close</mx-icon>
+    </mx-icon-button>
+  </mx-snackbar>
+  <mx-button slot="actions" color="text">Done</mx-button>
+</mx-dialog>`;
+
+<Meta of={Stories} />
+
+# Snackbar
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+`mx-snackbar` shows a short message about a process at the bottom of the window, in front of the page, which stays interactive. Its content gives its configuration: one or two lines of text, with an action, a close button, or both.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The page shows the snackbar with `show()` after the process, and its action calls `close()`:
+
+<Source code={showSnippet} language="js" />
+
+## Examples
+
+### One line
+
+<Canvas of={Stories.SingleLine} />
+
+### With an action
+
+<Canvas of={Stories.WithAction} />
+
+### Two lines
+
+<Canvas of={Stories.TwoLines} />
+
+### With an action and a close button
+
+<Canvas of={Stories.WithActionAndClose} />
+
+### Long action
+
+An action wider than half the snackbar goes on its own line, below the text, at the end. With a close button, the action and the close button go on that line together, the close button after the action, when the two are wider than half the snackbar.
+
+<Canvas of={Stories.LongAction} />
+
+<Canvas of={Stories.LongActionAndClose} />
+
+## Playground
+
+<LinkTo kind="Snackbar" story="Playground">
+  Playground
+</LinkTo>
+
+## Actions and closing
+
+The action and the close button are the page's elements. The snackbar listens to neither: the page calls `close()` from their `click`.
+
+<Source code={closeSnippet} language="html" />
+
+<Source code={closeScript} language="js" />
+
+- `show()` opens the snackbar, and doesn't move focus. `show()` on an open snackbar starts its `timeout` again, and changes nothing else.
+- `close()`, Escape on an element in the snackbar, and the end of `timeout` close it, and it fires `close`. `close()` on a closed snackbar does nothing. Removed from the document, it closes and fires no `close`.
+- `open` reads whether it is open. `hidden` hides an open snackbar, and doesn't close it.
+
+Material asks the web for a snackbar that keeps an action until the user acts, or for an inline message near the control that triggered the snackbar, such as _Saved_ by the _Save_ button. A snackbar with neither leaves a user with no time to read it.
+
+## Layouts
+
+The snackbar states no breakpoint. The page chooses the layout by its window size class:
+
+- Omitted, `layout` gives a snackbar as wide as its content, 24px from the start and bottom edges of the window, with lines of at most 60 characters.
+- `layout="stretch"` is Material's compact snackbar, 16px from the start, end and bottom edges. Give it to a page in a compact window.
+
+<Source code={layoutSnippet} language="js" />
+
+A page centres the first layout, or moves either up, above a FAB or a navigation bar, by the `inset` and `margin` of the `impl` part:
+
+<Source code={placeSnippet} language="css" />
+
+## Timing
+
+`timeout` closes the snackbar that many milliseconds after `show()`. Omitted, the snackbar stays until it is closed. Give it only to a snackbar without an action whose message the page also shows inline, with a value between 4000 and 10000, as Material says. A change of `timeout` takes effect at the next `show()`.
+
+<Source code={timeoutSnippet} language="html" />
+
+<Source code={timeoutScript} language="js" />
+
+<Canvas of={Stories.Timed} />
+
+## One snackbar at a time
+
+Showing a snackbar affects no other snackbar, so the page shows one at a time. A page that reuses one element changes its message, which the snackbar announces, and shows it again:
+
+<Source code={reuseSnippet} language="js" />
+
+<Canvas of={Stories.Reused} />
+
+A page with several snackbars shows the next one at the previous one's `close`:
+
+<Source code={queueSnippet} language="js" />
+
+## With a modal dialog
+
+While a modal dialog is open, the page outside it is inert, so a snackbar there can't be reached and isn't announced. Put the snackbar in the dialog's content. Escape in the snackbar closes the snackbar and leaves the dialog open.
+
+<Source code={dialogSnippet} language="html" />
+
+## Accessibility
+
+- **Role:** the element is a polite `status` region, which stays in the page while the snackbar is closed. A screen reader announces the message when the snackbar opens, and when the page changes it while it is open, without moving focus.
+- **Focus:** opening doesn't move focus, and the snackbar doesn't trap it. Don't put `autofocus` in a snackbar. Its action and close button take focus in the page's order, at the element's place.
+- **Shortcut:** Material asks the web for a shortcut that moves focus to a snackbar's action, such as Alt+G. The page gives it, and documents it for its users:
+
+<Source code={shortcutSnippet} language="js" />
+
+- **Return of focus:** when the snackbar closes with focus in it, by `close()`, Escape or its `timeout`, focus returns to the element that had it before it entered the snackbar, if that element is still in the document.
+- **Keyboard:** Tab and Shift+Tab move between the action and the close button. Escape on either closes the snackbar.
+
+## Anatomy
+
+- Default slot: the supporting text.
+- `action` slot: the action, a text button.
+- `close` slot: the close button, an icon button.
+
+The snackbar gives its slotted buttons its colours: a text button draws its label in the inverse primary colour, and an icon button its icon in the inverse on-surface colour.
+
+## Theming
+
+Uses Material 3 Expressive snackbar tokens, and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/snackbar/overview](https://m3.material.io/components/snackbar/overview)
+- Deltas:
+  - Two lines are 68px tall, the token's height. The guidelines' text says 64dp.
+  - The slotted buttons' focus indicator draws in the inverse primary colour, which keeps its contrast with the container.
+  - The snackbar enters and exits with a fade.
+  - Not built: a leading icon, which Material advises against; a snackbar that spans the window's whole width; moving a FAB up with the snackbar.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

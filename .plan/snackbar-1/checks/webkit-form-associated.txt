@@ -1,0 +1,62 @@
+# node ../probes/webkit-form-associated.ts <packages> 1, at 38c64abc8's build
+# webkit 27.2
+  mx-snackbar, mx-button: open: host: display contents, attributes slot color
+  mx-snackbar, mx-button: open                     {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\">","generic <slot class=\"text has-slotted\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  mx-snackbar, mx-button: closed after open: host: display contents, attributes slot color
+  mx-snackbar, mx-button: closed after open        {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+  mx-snackbar, <button>: open                      {"role":"status","below":["generic <slot class=\"text has-slotted\">","button \"Undo\" <button slot=\"action\">"]}
+  mx-snackbar, <button>: closed after open         {"role":"status","below":[]}
+  mx-snackbar, x-button: open                      {"role":"status","below":["generic <slot class=\"text has-slotted\">","generic <x-button slot=\"action\">","button \"Undo\" <button>"]}
+  mx-snackbar, x-button: closed after open         {"role":"status","below":[]}
+  mx-snackbar, x-button internals: open            {"role":"status","below":["generic <slot class=\"text has-slotted\">","generic <x-button-internals slot=\"action\">","button \"Undo\" <button>"]}
+  mx-snackbar, x-button internals: closed after open {"role":"status","below":[]}
+  mx-snackbar, x-button form-associated: open      {"role":"status","below":["generic <slot class=\"text has-slotted\">","button \"Undo\" <button>"]}
+  mx-snackbar, x-button form-associated: closed after open {"role":"status","below":[]}
+  mx-snackbar, x-button contents: open             {"role":"status","below":["generic <slot class=\"text has-slotted\">","button \"Undo\" <button>"]}
+  mx-snackbar, x-button contents: closed after open {"role":"status","below":[]}
+  mx-snackbar, mx-icon-button: open                {"role":"status","below":["group \"Close\" <mx-icon-button slot=\"close\" aria-label=\"Close\">","generic <slot class=\"text has-slotted\">","button \"Close\" <button class=\"host\" part=\"impl\" type=\"button\" aria-label=\"Close\">"]}
+  mx-snackbar, mx-icon-button: closed after open   {"role":"status","below":["group \"Close\" <mx-icon-button slot=\"close\" aria-label=\"Close\">"]}
+  mx-snackbar, <span>: open                        {"role":"status","below":["generic <slot class=\"text has-slotted\">"]}
+  mx-snackbar, <span>: closed after open           {"role":"status","below":[]}
+  mx-snackbar, span with shadow: open              {"role":"status","below":["generic <slot class=\"text has-slotted\">","generic <x-span slot=\"action\">"]}
+  mx-snackbar, span with shadow: closed after open {"role":"status","below":[]}
+  x-status, mx-button: open: host: display contents, attributes slot color
+  x-status, mx-button: open                        {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  x-status, mx-button: closed after open: host: display contents, attributes slot color
+  x-status, mx-button: closed after open           {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+  x-status, x-button internals: open               {"role":"status","below":["generic <x-button-internals slot=\"action\">","button \"Undo\" <button>"]}
+  x-status, x-button internals: closed after open  {"role":"status","below":[]}
+  x-status, x-button form-associated: open         {"role":"status","below":["button \"Undo\" <button>"]}
+  x-status, x-button form-associated: closed after open {"role":"status","below":[]}
+# node ../probes/webkit-form-associated.ts <packages> 2, at 38c64abc8's build
+# webkit 27.2
+  x-hide (no popover), mx-button: open: host: display contents, attributes slot color
+  x-hide (no popover), mx-button: open             {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  x-hide (no popover), mx-button: closed after open: host: display contents, attributes slot color
+  x-hide (no popover), mx-button: closed after open {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+  x-hide (no popover), <button>: open              {"role":"status","below":["button \"Undo\" <button slot=\"action\">"]}
+  x-hide (no popover), <button>: closed after open {"role":"status","below":[]}
+  x-status, mx-button display:contents: open: host: display contents, attributes slot color style
+  x-status, mx-button display:contents: open       {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\" style=\"display: contents\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  x-status, mx-button display:contents: closed after open: host: display contents, attributes slot color style
+  x-status, mx-button display:contents: closed after open {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\" style=\"display: contents\">"]}
+  x-status, mx-button display:inline-block: open: host: display block, attributes slot color style
+  x-status, mx-button display:inline-block: open   {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\" style=\"display: inline-block\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  x-status, mx-button display:inline-block: closed after open: host: display inline-block, attributes slot color style
+  x-status, mx-button display:inline-block: closed after open {"role":"status","below":[]}
+  x-status, mx-button display:block: open: host: display block, attributes slot color style
+  x-status, mx-button display:block: open          {"role":"status","below":["group <mx-button slot=\"action\" color=\"text\" style=\"display: block\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  x-status, mx-button display:block: closed after open: host: display block, attributes slot color style
+  x-status, mx-button display:block: closed after open {"role":"status","below":[]}
+# node ../probes/webkit-form-associated.ts <packages> 3, at 38c64abc8's build
+# webkit 27.2
+  x-status, contents: open                         {"role":"status","below":["button \"Undo\" <button>"]}
+  x-status, contents: closed after open            {"role":"status","below":[]}
+  x-status, contents + internals: open             {"role":"status","below":["button \"Undo\" <button>"]}
+  x-status, contents + internals: closed after open {"role":"status","below":[]}
+  x-status, contents + internals + state: open     {"role":"status","below":["button \"Undo\" <button>"]}
+  x-status, contents + internals + state: closed after open {"role":"status","below":[]}
+  x-status, contents + form-associated: open       {"role":"status","below":["group <x-cf slot=\"action\">","button \"Undo\" <button>"]}
+  x-status, contents + form-associated: closed after open {"role":"status","below":["group <x-cf slot=\"action\">"]}
+  x-status, contents + form-associated + state: open {"role":"status","below":["group <x-cfs slot=\"action\">","button \"Undo\" <button>"]}
+  x-status, contents + form-associated + state: closed after open {"role":"status","below":["group <x-cfs slot=\"action\">"]}

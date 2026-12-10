@@ -17,6 +17,7 @@ import '../src/card/card.ts';
 import '../src/card/link-card.ts';
 import '../src/checkbox/checkbox.ts';
 import '../src/dialog/dialog.ts';
+import '../src/snackbar/snackbar.ts';
 import '../src/fab/fab.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-item.ts';
@@ -174,6 +175,12 @@ function centerOf(element: HTMLElement): readonly [number, number] {
 
 async function press(element: HTMLElement): Promise<void> {
   await commands.pointerPress(...centerOf(element));
+}
+
+/** Opens a snackbar, which starts its fade. */
+async function openSnackbar(element: HTMLElement): Promise<void> {
+  (element as HTMLElementTagNameMap['mx-snackbar']).show();
+  await nextFrame();
 }
 
 /** Opens a dialog, which starts its fade. */
@@ -374,6 +381,13 @@ const CASES: readonly Case[] = [
     },
     expects: 'scale',
   })),
+  {
+    // The container fades, and keeps its time (`repo:RD-152`).
+    name: 'mx-snackbar, opening',
+    mount: () => mount('<mx-snackbar>Text</mx-snackbar>'),
+    act: openSnackbar,
+    expects: 'opacity',
+  },
   {
     // The bar changes its colour only.
     name: 'mx-top-app-bar',

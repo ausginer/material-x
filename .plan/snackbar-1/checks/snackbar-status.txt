@@ -1,0 +1,18 @@
+chromium 158.0.8127.18
+  internals: role true
+  box: 0x0, the block after it at x 28
+  tree closed: status, live polite, below it nothing
+  tree open: status, live polite, below it group "Email archived" button "Undo"
+  tree open, text changed: status, live polite, below it group "Email deleted" button "Undo"
+  escape inside a modal dialog, default prevented: clicks on the action 1, popover open false, dialog open true
+  escape inside a modal dialog, default not prevented: clicks on the action 1, popover open false, dialog open false
+firefox 159.0
+  internals: role true
+  box: 0x0, the block after it at x 28
+  escape inside a modal dialog, default prevented: clicks on the action 1, popover open false, dialog open true
+  escape inside a modal dialog, default not prevented: clicks on the action 1, popover open false, dialog open false
+webkit 27.2
+  internals: role true
+  box: 0x0, the block after it at x 28
+  escape inside a modal dialog, default prevented: clicks on the action 1, popover open false, dialog open true
+  escape inside a modal dialog, default not prevented: clicks on the action 1, popover open false, dialog open false
