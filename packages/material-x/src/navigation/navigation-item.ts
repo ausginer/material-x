@@ -24,6 +24,10 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './navigation-item.tpl.html' with { type: 'html' };
@@ -44,17 +48,16 @@ const NavigationItemConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-navigation-item
- *
- * @summary A destination of a navigation bar or a navigation rail: a link with
- * an icon and a label.
- *
- * @description
  * The item belongs in an `mx-navigation-bar` or an `mx-navigation-rail`, which
  * lays it out and gives it its colours. It needs `href`, a label and an icon.
  * Enter follows the link and Space doesn't, as for any link. The page selects
  * the item of the current destination, and the item never changes `selected`
  * itself.
+ *
+ * @tag mx-navigation-item
+ *
+ * @summary A destination of a navigation bar or a navigation rail: a link with
+ * an icon and a label.
  *
  * @attr {string} href - The destination's URL.
  * @attr {string} target - Navigation target (for example `_blank`).
@@ -87,7 +90,8 @@ export default class NavigationItem extends NavigationItemConstructor {
     const indicator = root.querySelector<HTMLElement>('.indicator')!;
     const innards = internals(this);
 
-    useARIA(this, anchor);
+    useARIA(this, anchor, withoutReferences);
+    useARIAReferences(this, [anchor], [anchor]);
     useLinkable(this, anchor);
     useFocusForwarding(this, anchor);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, indicator);

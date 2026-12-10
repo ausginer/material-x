@@ -26,11 +26,6 @@ const DividerConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-divider
- *
- * @summary Dividers are thin lines that group content in lists or other
- * containers.
- *
  * The divider is decorative: it is presentational, adds no tab stop and isn't in the
  * accessibility tree. Don't give a decorative divider an `aria-label`, which
  * makes it a node. Set `role="separator"` on a
@@ -50,6 +45,11 @@ const DividerConstructor: Composed<
  * margin on it replaces the margin that pulls it to the card's edges.
  * `mx-sortable-list`
  * doesn't support a divider, because it would sort the divider with its items.
+ *
+ * @tag mx-divider
+ *
+ * @summary Dividers are thin lines that group content in lists or other
+ * containers.
  *
  * @attr {"start"|"middle"} inset - Indents the line by 16px at the start, or at
  * both ends. Omit for a full-width divider.

@@ -43,14 +43,14 @@ const ConnectedButtonGroupConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
+ * A member hidden with its `hidden` attribute, or disabled, isn't the group's
+ * tab stop, and no key moves focus to it. The outer corners are on the first
+ * and the last member that isn't hidden.
+ *
  * @tag mx-connected-button-group
  *
  * @summary Connected button groups arrange checkable buttons as a segmented
  * control.
- *
- * A member hidden with its `hidden` attribute, or disabled, isn't the group's
- * tab stop, and no key moves focus to it. The outer corners are on the first
- * and the last member that isn't hidden.
  *
  * @attr {"outlined"|"elevated"|"text"|"tonal"} color - Shared color variant
  * for child buttons.

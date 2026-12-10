@@ -25,14 +25,14 @@ const ListItemConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-list-item
- *
- * @summary Static list items display content inside a list.
- *
  * The item element is the list item's box. A static item takes no focus of
  * its own, and a `tabindex` set on it stands, in either list. In
  * `mx-sortable-list`, an item without a handle is a tab stop, with the list
  * item's focus indicator.
+ *
+ * @tag mx-list-item
+ *
+ * @summary Static list items display content inside a list.
  *
  * @slot - Primary label text.
  * @slot lead - Leading icon, avatar, or image.

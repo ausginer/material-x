@@ -26,6 +26,7 @@ const SET_NAME = 'md.comp.button.outlined';
 const specialTokens = {
   'container.color': 'transparent',
   'state-layer.color': `${SET_NAME}.pressed.state-layer.color`,
+  'press-layer.opacity': `${SET_NAME}.pressed.state-layer.opacity`,
   'focus-layer.color': `${SET_NAME}.focused.state-layer.color`,
 };
 

@@ -1,0 +1,5 @@
+# vitest run --project node tests/manifest-exports.node.test.ts, on a manifest built from f5b0ee879's JSDoc (the change's src reverted)
+     × should give each element a summary of one paragraph (#676) 7ms
+     × should give the class JSDoc’s text beyond the summary as the description (#676) 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 42 passed (44)

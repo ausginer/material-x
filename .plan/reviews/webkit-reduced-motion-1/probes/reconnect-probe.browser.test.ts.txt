@@ -1,0 +1,33 @@
+/** #660 feature proof probe: a root alive and disconnected at the change, reconnected after it. */
+import '../src/fab/fab.ts';
+import '../src/button/button.ts';
+import { afterEach, describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { nextFrame, setReducedMotion } from './browser.ts';
+
+const motion = (element: Element): string =>
+  getComputedStyle(element).getPropertyValue('--_motion').trim();
+
+afterEach(async () => {
+  document.body.replaceChildren();
+  await setReducedMotion(false);
+});
+
+describe.skipIf(server.provider !== 'playwright')('#401 reconnect probe', () => {
+  for (const tag of ['mx-fab', 'mx-button']) {
+    it(`should read 0 on a ${tag} removed before reduced motion and reconnected after it`, async () => {
+      const element = document.createElement(tag);
+      element.textContent = 'Label';
+      document.body.append(element);
+      await nextFrame();
+      await nextFrame();
+      element.remove();
+      await setReducedMotion(true);
+      await nextFrame();
+      document.body.append(element);
+      await nextFrame();
+
+      expect(motion(element)).toBe('0');
+    });
+  }
+});

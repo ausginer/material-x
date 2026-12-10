@@ -1,9 +1,9 @@
 /**
- * `repo:RD-148` properties 1, 5 and 6 and `repo:RD-149` properties 1 and 3,
- * over the built package and the sources: the host sheet declares the
- * reduced-motion multiplier `initial` in an anonymous layer and sets it to 0
- * under the preference, both rules and each built multiplier name one
- * property, and no other sheet sets or repeats it.
+ * `repo:RD-153` properties 1, 4 and 5 and `repo:RD-148` property 5, over the
+ * built package and the sources: the document sheet's one rule sets the
+ * reduced-motion multiplier to 0 under the preference, that rule, each built
+ * multiplier and each indicator's style query name one property, no other
+ * sheet sets it, and no component sheet has a reduced-motion rule.
  */
 import { glob, readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
@@ -11,11 +11,13 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = resolve(import.meta.dirname, '..');
 const SRC = resolve(ROOT, 'src');
-const HOST = 'core/styles/host/host.css.js';
+const DOCUMENT = 'core/styles/document/document.css.js';
 
 /** The rule that sets the multiplier, as the production build writes it. */
 const SETTER =
-  /@media \(prefers-reduced-motion:reduce\)\{:host\{(--[\w-]+):0\}\}/u;
+  /^@media \(prefers-reduced-motion:reduce\)\{:root\{(--[\w-]+):0\}\}$/u;
+/** An indicator's style query of the multiplier. */
+const QUERY = /@container style\((--[\w-]+):0\)/gu;
 /** A multiplier that the build writes into a duration. */
 const MULTIPLIER = /\* var\((--[\w-]+),1\)\)/gu;
 /** A rule under the preference, in a source sheet without its comments. */
@@ -72,45 +74,77 @@ function declarationsOf(css: string, name: string): string[] {
   return declarations;
 }
 
-describe('repo:RD-148 and repo:RD-149 the built package', () => {
-  it('should set the multiplier in two rules, the host sheet’s: initial in an anonymous layer, and 0 under reduced motion', async () => {
+/** The multiplier's name in the built package, from the document sheet. */
+function multiplierOf(sheets: ReadonlyMap<string, string>): string {
+  const [, name = ''] = SETTER.exec(sheets.get(DOCUMENT)!) ?? [];
+
+  return name;
+}
+
+/** The names that `pattern` captures in each sheet, by the sheet's path. */
+function namesBy(
+  sheets: ReadonlyMap<string, string>,
+  pattern: RegExp,
+): ReadonlyMap<string, ReadonlySet<string>> {
+  const names = new Map<string, Set<string>>();
+
+  for (const [file, css] of sheets) {
+    for (const [, written] of css.matchAll(pattern)) {
+      names.set(file, (names.get(file) ?? new Set()).add(written!));
+    }
+  }
+
+  return names;
+}
+
+/** The sheets of `names` that name anything but `name`. */
+const namingOther = (
+  names: ReadonlyMap<string, ReadonlySet<string>>,
+  name: string,
+): string[] =>
+  [...names]
+    .filter(([, written]) => [...written].some((item) => item !== name))
+    .map(([file]) => file);
+
+describe('repo:RD-153 the built package', () => {
+  it('should set the multiplier in one rule, the document sheet’s: 0 on the root under reduced motion', async () => {
     const sheets = await builtSheets();
-    const [, name = ''] = SETTER.exec(sheets.get(HOST)!) ?? [];
+    const name = multiplierOf(sheets);
     const declarations = [...sheets].flatMap(([file, css]) =>
       declarationsOf(css, name).map((declaration) => `${file} ${declaration}`),
     );
 
     expect(name).toMatch(/^--/u);
     expect(declarations).toEqual([
-      `${HOST} @layer :host initial`,
-      `${HOST} @media (prefers-reduced-motion:reduce) :host 0`,
+      `${DOCUMENT} @media (prefers-reduced-motion:reduce) :root 0`,
     ]);
   });
 
-  it('should name, in each multiplier of each sheet, the property that the host sheet’s two rules set', async () => {
+  it('should name, in each multiplier of each sheet, the property that the document sheet’s rule sets', async () => {
     const sheets = await builtSheets();
-    const [, name] = SETTER.exec(sheets.get(HOST)!) ?? [];
-    const names = new Map<string, Set<string>>();
-
-    for (const [file, css] of sheets) {
-      for (const [, written] of css.matchAll(MULTIPLIER)) {
-        names.set(file, (names.get(file) ?? new Set()).add(written!));
-      }
-    }
+    const names = namesBy(sheets, MULTIPLIER);
 
     // Motion is in the button's, the checkbox's and the text field's sheets,
     // so a build that writes no multiplier fails here too.
     expect(names.size).toBeGreaterThan(10);
-    expect(
-      [...names].filter(([, written]) =>
-        [...written].some((item) => item !== name),
-      ),
-    ).toEqual([]);
+    expect(namingOther(names, multiplierOf(sheets))).toEqual([]);
+  });
+
+  it('should name, in each indicator’s style query, the property that the document sheet’s rule sets', async () => {
+    const sheets = await builtSheets();
+    const names = namesBy(sheets, QUERY);
+
+    expect([...names.keys()].toSorted()).toEqual([
+      'loading-indicator/styles/default/main.css.js',
+      'progress-indicator/styles/circular/main.css.js',
+      'progress-indicator/styles/linear/main.css.js',
+    ]);
+    expect(namingOther(names, multiplierOf(sheets))).toEqual([]);
   });
 });
 
-describe('repo:RD-148 the sources', () => {
-  it('should keep a reduced-motion rule only in the host sheet and the indicators’ sheets', async () => {
+describe('repo:RD-153 the sources', () => {
+  it('should keep a reduced-motion rule only in the document sheet', async () => {
     const files: string[] = [];
 
     for await (const file of glob('**/*.css', { cwd: SRC })) {
@@ -124,15 +158,10 @@ describe('repo:RD-148 the sources', () => {
       }
     }
 
-    expect(files.toSorted()).toEqual([
-      'core/styles/host/host.styles.css',
-      'loading-indicator/styles/default/main.styles.css',
-      'progress-indicator/styles/circular/main.styles.css',
-      'progress-indicator/styles/linear/main.styles.css',
-    ]);
+    expect(files).toEqual(['core/styles/document/document.styles.css']);
   });
 
-  it('should name the multiplier in no source sheet but the host sheet', async () => {
+  it('should name the multiplier in no source sheet but the document sheet and the indicators’ sheets', async () => {
     const files: string[] = [];
 
     for await (const file of glob(['**/*.css', '**/*.css.ts'], { cwd: SRC })) {
@@ -141,6 +170,11 @@ describe('repo:RD-148 the sources', () => {
       }
     }
 
-    expect(files).toEqual(['core/styles/host/host.styles.css']);
+    expect(files.toSorted()).toEqual([
+      'core/styles/document/document.styles.css',
+      'loading-indicator/styles/default/main.styles.css',
+      'progress-indicator/styles/circular/main.styles.css',
+      'progress-indicator/styles/linear/main.styles.css',
+    ]);
   });
 });

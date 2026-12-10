@@ -17,18 +17,17 @@ const NavigationBarConstructor: Composed<
 > = compose(NavigationCore);
 
 /**
- * @tag mx-navigation-bar
- *
- * @summary Navigation bars let people switch between a page's main
- * destinations in compact and medium windows.
- *
- * @description
  * The bar is a `navigation` landmark: name it with `aria-label`. It is as wide
  * as its containing block and doesn't position itself, so the page places it
  * at the window's bottom. The page also selects the item of the current
  * destination, and sets `layout` by its own window size class: vertical items
  * in a compact window, horizontal ones in a medium window. From a medium
  * window, a page may show an `mx-navigation-rail` instead, never both.
+ *
+ * @tag mx-navigation-bar
+ *
+ * @summary Navigation bars let people switch between a page's main
+ * destinations in compact and medium windows.
  *
  * @attr {"horizontal"} layout - Lays the items out horizontally, with the icon
  * beside the label. Omit for vertical items, with the label below the icon.

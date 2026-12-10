@@ -29,16 +29,15 @@ const SwitchIconButtonConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-switch-icon-button
- *
- * @summary Switch icon buttons expose icon-only button visuals with switch
- * semantics.
- *
- * @description
  * **Validation.** The element has no native validators. `setCustomValidity()`
  * sets its validity and the `error` attribute sets its error display. Nothing
  * else changes either, a form reset included. Set `error` and `required`
  * rather than `aria-invalid` and `aria-required` on the host.
+ *
+ * @tag mx-switch-icon-button
+ *
+ * @summary Switch icon buttons expose icon-only button visuals with switch
+ * semantics.
  *
  * @attr {"outlined"|"elevated"|"tonal"|"standard"} color - Visual style
  * variant. Omit to use the default filled style.

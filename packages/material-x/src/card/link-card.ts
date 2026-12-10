@@ -33,10 +33,6 @@ const LinkCardConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-link-card
- *
- * @summary A card that is one link: its whole box is the target.
- *
  * The card's native `<a>` is its box and its only tab stop. Activation, a
  * middle click, a copied address and the link role are the browser's. Without
  * `href`, the card is no link and no tab stop, as an `<a>` without `href` isn't.
@@ -57,6 +53,10 @@ const LinkCardConstructor: Composed<
  * the card's corner with `border-radius: inherit`, or with one corner's
  * property. A horizontal `mx-divider` that is a direct child of the card
  * reaches the card's edges.
+ *
+ * @tag mx-link-card
+ *
+ * @summary A card that is one link: its whole box is the target.
  *
  * @attr {"elevated"|"outlined"} variant - Card variant. Omit to use the filled
  * default.
