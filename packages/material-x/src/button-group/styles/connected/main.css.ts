@@ -1,5 +1,5 @@
-import css from './main.styles.css';
 import { MEMBER_PATH } from '../utils.ts';
+import css from './main.styles.css';
 import { connectedTokens } from './tokens.ts';
 
 // The pressed inner corners apply to every member at rest, and the member's

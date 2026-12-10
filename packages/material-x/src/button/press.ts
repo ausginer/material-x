@@ -125,7 +125,7 @@ export function usePress(
       return;
     }
 
-    pointerId = event.pointerId;
+    ({ pointerId } = event);
     const { ownerDocument } = host;
     ownerDocument.addEventListener('pointerup', onPointerEnd, true);
     ownerDocument.addEventListener('pointercancel', onPointerEnd, true);
