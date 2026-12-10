@@ -1,0 +1,39 @@
+# .scripts/mdx-snippets.node.test.ts at 92697decb, acorn 8.19.0, each mutation reverted after its run
+## unmutated
+      Tests  12 passed (12)
+## never refuse a probe
+     × should refuse a snippet whose blank line a CSS comment and rule follow
+     × should refuse a snippet that the formatter has already joined to the next export
+     × should read a snippet past an escaped backtick
+     × should refuse a snippet without a semicolon that is the last export
+     × should refuse a tagged snippet
+     × should refuse a snippet on the line after its name
+     × should refuse a snippet past a substitution that holds a template literal
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed | 5 passed (12)
+## the probe adds no ; to a statement without one
+     × should pass a snippet without a semicolon or a blank line
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed (12)
+## a block isn't read past its first blank line
+     × should refuse a snippet whose blank line a CSS comment and rule follow
+     × should refuse a snippet that the formatter has already joined to the next export
+     × should read a snippet past an escaped backtick
+     × should refuse a snippet without a semicolon that is the last export
+     × should refuse a tagged snippet
+     × should refuse a snippet on the line after its name
+     × should refuse a snippet past a substitution that holds a template literal
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed | 5 passed (12)
+## a block that doesn't parse passes (not in the implementer's list)
+     × should refuse an ESM block that does not parse
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed (12)
+## a statement with no template literal is probed too (not in the implementer's list)
+     × should refuse a snippet whose blank line a CSS comment and rule follow
+     × should read a snippet past an escaped backtick
+     × should refuse a tagged snippet
+     × should refuse a snippet on the line after its name
+     × should refuse a snippet past a substitution that holds a template literal
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 7 passed (12)

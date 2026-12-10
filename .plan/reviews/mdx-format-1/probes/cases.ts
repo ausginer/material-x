@@ -5,6 +5,7 @@
 // whether Storybook's MDX loader compiles it, and what `checkMdxSnippets` says
 // of the source and of the committed file.
 // node cases.ts, in the repository.
+// Rechecked at 92697decb, where checkMdxSnippets returns { name, line }.
 import { readFile } from 'node:fs/promises';
 import loader from '@storybook/addon-docs/mdx-loader';
 import { format } from 'oxfmt';
@@ -33,6 +34,10 @@ const cases: Record<string, string> = {
   'literal on the line after =': `export const cssSnippet =\n  \`${css}\`;\nexport const nextExport = 0;\n${page}`,
   'substitution holding a template literal': `export const jsSnippet = \`el.title = \${\`x\`};\n\n/* A comment. */\nel.hidden = false;\`;\nexport const nextExport = 0;\n${page}`,
   'HTML after the blank line, next export': `export const htmlSnippet = \`<p>One</p>\n\n<p>Two</p>\`;\nexport const nextExport = 0;\n${page}`,
+  'recheck: a snippet in an arrow function': `export const make = (x) => \`${css}\`;\nexport const nextExport = 0;\n${page}`,
+  'recheck: a snippet in an object': `export const snippets = { css: \`${css}\` };\nexport const nextExport = 0;\n${page}`,
+  'recheck: a snippet after a fenced code block that holds an export': `# Page\n\n\`\`\`js\nexport const a = 1;\n\`\`\`\n\nexport const cssSnippet = \`${css}\`;\nexport const nextExport = 0;\n${page}`,
+  'recheck: an export whose value is JSX, and a healthy snippet': `export const icon = <span>add</span>;\nexport const cssSnippet = \`a {\n  color: red;\n}\`;\n${page}`,
   'interactive-card.mdx as it is': card,
   'interactive-card.mdx without inertSnippet and layoutSnippet': `${cardHead!.trimEnd()}\n${cardTail!.slice(cardTail!.indexOf('\n<Meta'))}`,
 };
@@ -72,6 +77,13 @@ function literals(source: string): Map<string, string> {
     found.set(match[1]!, source.slice(start, literalEnd(source, start)));
   }
   return found;
+}
+
+/** A refusal as `name@line`, `null` naming a block that does not parse. */
+function shown(refusal: unknown): string {
+  return typeof refusal === 'string'
+    ? refusal
+    : `${(refusal as { name: string | null }).name}@${(refusal as { line: number }).line}`;
 }
 
 /** Whether Storybook's MDX loader compiles a source. */
@@ -115,6 +127,6 @@ for (const [label, source] of Object.entries(cases)) {
   }
   console.log(`committed file compiles: ${await compiles(committed)}`);
   console.log(
-    `check on the source: [${(await checkMdxSnippets('page.mdx', source, config)).join(', ')}]; on the committed file: [${(await checkMdxSnippets('page.mdx', committed, config)).join(', ')}]`,
+    `check on the source: [${(await checkMdxSnippets('page.mdx', source, config)).map(shown).join(', ')}]; on the committed file: [${(await checkMdxSnippets('page.mdx', committed, config)).map(shown).join(', ')}]`,
   );
 }
