@@ -1,0 +1,16 @@
+#!/bin/bash
+# usage: mut.sh <label> <perl-substitution> <file relative to package>   (label "base" restores src/css from e73f5b60a)
+set -u
+P=/workspaces/worktrees/e/packages/vite-custom-element-assets
+cd "$P"
+label=$1
+if [ "$label" = base ]; then
+  git checkout e73f5b60a -- src/css
+else
+  perl -0pi -e "$2" "$3"
+  git diff --stat -- src | tail -1
+fi
+echo "== $label"
+aube exec vitest run -c vitest.config.ts tests/css.node.test.ts 2>&1 | grep -E "✓|×|✗|FAIL|Tests " | sed 's/\x1b\[[0-9;]*m//g'
+git checkout HEAD -- src
+git status --short -- src
