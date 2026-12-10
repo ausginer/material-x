@@ -1,0 +1,224 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './dialog.stories';
+
+export const TAG = 'mx-dialog';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/dialog/dialog.js';`;
+export const usageSnippet = `<mx-button id="discard">Discard draft</mx-button>
+<mx-dialog id="confirm">
+  <h2 slot="headline">Discard draft?</h2>
+  Your changes to this draft will be lost.
+  <mx-button slot="actions" color="text" data-value="cancel">Cancel</mx-button>
+  <mx-button slot="actions" color="text" data-value="discard">Discard</mx-button>
+</mx-dialog>`;
+export const openSnippet = `const dialog = document.getElementById('confirm');
+document.getElementById('discard').addEventListener('click', () => {
+  dialog.showModal();
+});
+for (const button of dialog.querySelectorAll('[slot=actions]')) {
+  button.addEventListener('click', () => dialog.close(button.dataset.value));
+}
+dialog.addEventListener('close', () => {
+  if (dialog.returnValue === 'discard') {
+    // Discard the draft.
+  }
+});`;
+export const fullScreenSnippet = `<mx-dialog id="event" layout="full-screen">
+  <mx-icon-button slot="close" color="standard" aria-label="Close">
+    <mx-icon>close</mx-icon>
+  </mx-icon-button>
+  <h2 slot="headline">New event</h2>
+  <form><!-- the page's fields --></form>
+  <mx-button slot="actions" color="text">Save</mx-button>
+</mx-dialog>`;
+export const fullScreenScript = `const dialog = document.getElementById('event');
+dialog.querySelector('[slot=close]').addEventListener('click', () => {
+  dialog.requestClose();
+});
+dialog.querySelector('[slot=actions]').addEventListener('click', () => {
+  dialog.close('save');
+});`;
+export const layoutSnippet = `const dialog = document.getElementById('event');
+const compact = matchMedia('(width < 600px)');
+function update() {
+  if (compact.matches) {
+    dialog.setAttribute('layout', 'full-screen');
+  } else {
+    dialog.removeAttribute('layout');
+  }
+}
+compact.addEventListener('change', update);
+update();`;
+export const unsavedSnippet = `let edited = false;
+form.addEventListener('input', () => {
+  edited = true;
+});
+dialog.addEventListener('cancel', (event) => {
+  if (edited) {
+    event.preventDefault();
+    confirm.showModal(); // a basic dialog over the full-screen one
+  }
+});`;
+export const lightDismissSnippet = `<mx-dialog closedby="any">
+  <h2 slot="headline">Storage</h2>
+  12 GB of 15 GB used.
+  <mx-button slot="actions" color="text">OK</mx-button>
+</mx-dialog>`;
+export const focusSnippet = `dialog.showModal();
+dialog.querySelector('mx-text-field').focus();`;
+export const placeSnippet = `#details::part(impl) {
+  inset: 16px 16px auto auto;
+  margin: 0;
+}`;
+
+<Meta of={Stories} />
+
+# Dialog
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+`mx-dialog` is a modal dialog with two layouts. A basic dialog is centred in the window, over a scrim: an optional icon, a headline, the content, and the actions. A full-screen dialog fills the window: a header with a close button, the headline and the actions, above the content.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The page opens the dialog with `showModal()`, and each action closes it with its own value, which the page reads at `close`:
+
+<Source code={openSnippet} language="js" />
+
+## Examples
+
+### Confirm
+
+<Canvas of={Stories.Confirm} />
+
+### Acknowledge
+
+<Canvas of={Stories.Acknowledge} />
+
+### With an icon
+
+<Canvas of={Stories.WithIcon} />
+
+### Choose from a list
+
+<Canvas of={Stories.ChooseFromList} />
+
+### Full-screen
+
+<Canvas of={Stories.FullScreen} />
+
+## Playground
+
+<LinkTo kind="Dialog" story="Playground">
+  Playground
+</LinkTo>
+
+## Layouts
+
+- Omitted, `layout` gives a basic dialog, between 280px and 560px wide, and at least 56px from the window's edges. Its content scrolls between the headline and the actions.
+- `layout="full-screen"` fills the window. The `close` slot takes the header's close button, and the content scrolls under the header, which takes its on-scroll colour while the content is scrolled.
+- The `icon` slot is drawn only in a basic dialog, and the `close` slot only in a full-screen one.
+
+<Source code={fullScreenSnippet} language="html" />
+
+<Source code={fullScreenScript} language="js" />
+
+The dialog states no breakpoint. The page chooses the layout by its window size class, and may change it while the dialog is open: the dialog draws the other layout and stays open.
+
+<Source code={layoutSnippet} language="js" />
+
+<Canvas of={Stories.Adaptive} />
+
+## Opening and closing
+
+- `showModal()` opens the dialog and makes the page outside it inert. It focuses the first slotted element with `autofocus`, else the first slotted element that takes focus, in the order close, icon, headline, content, actions, else the dialog.
+- A field inside a slotted element, such as a form's, isn't found. The page focuses it after `showModal()`:
+
+<Source code={focusSnippet} language="js" />
+
+- Escape and `requestClose(value)` are close requests: the dialog fires `cancel`, which the page may prevent to keep it open, and then closes. `close(value)` closes it at once, without `cancel`.
+- Each time it closes, focus returns to the element that had it when the dialog opened, and the dialog fires `close`. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` after Escape or a close without one.
+- A `<form method="dialog">` in the dialog doesn't close it. Its buttons call `close(value)`.
+
+### Unsaved changes
+
+The page prevents `cancel` while its form has edits, and asks in a basic dialog opened over the full-screen one:
+
+<Source code={unsavedSnippet} language="js" />
+
+<Canvas of={Stories.UnsavedChanges} />
+
+### Light dismiss
+
+A click on the scrim doesn't close the dialog. With `closedby="any"`, it is a close request: the dialog fires `cancel`, then closes, and fires `close`. Give it to a dialog whose dismissal loses nothing.
+
+<Source code={lightDismissSnippet} language="html" />
+
+<Canvas of={Stories.LightDismiss} />
+
+## Placement
+
+A basic dialog is centred. A page places it elsewhere by the `inset` and `margin` of its `impl` part, respecting the window's margins:
+
+<Source code={placeSnippet} language="css" />
+
+## Accessibility
+
+- **Role:** the dialog's role is `dialog`. With `alert`, it is `alertdialog`, for an urgent message, and its content describes it.
+- **Name:** the slotted headline names the dialog. Give it a heading element of the page's level, such as `<h2 slot="headline">`, which keeps its heading role. Without a headline, name the dialog with `aria-label` on the host.
+- **Focus:** put `autofocus` on the action or the field that the page wants focused on opening, such as the action that loses nothing.
+- **Keyboard:** Tab and Shift+Tab move through the slotted elements in the order of the slots, and never reach the page. Escape requests the close.
+
+## Anatomy
+
+- `close` slot: the full-screen dialog's close button.
+- `icon` slot: the basic dialog's icon, above the headline, which it centres.
+- `headline` slot: the headline.
+- Default slot: the content, which scrolls.
+- `actions` slot: the buttons, at the end.
+
+## Theming
+
+Uses Material 3 Expressive dialog and full-screen dialog tokens, and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/dialogs/overview](https://m3.material.io/components/dialogs/overview)
+- Deltas:
+  - The dialog enters and exits with a fade.
+  - Not built yet: the container transform from a FAB, and the dividers.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

@@ -1,0 +1,12 @@
+# #664's reviewer-6, in slot e at ca55c4023 with D8's row of an opening over content that no longer scrolls: reopen-mutate.py removes the read of the content's scrollTop in showModal() (read-removed), in packages/material-x. tests/dialog/dialog.spec.browser.test.ts ran unmutated in Chromium and Firefox, and mutated in Chromium and Firefox, one engine at a time; the source was restored after.
+== head chromium
+      Tests  49 passed (49)
+== head firefox
+      Tests  49 passed (49)
+== read-removed chromium
+      Tests  49 passed (49)
+== read-removed firefox
+     × should drop the on-scroll colour and elevation on opening again over content that no longer scrolls 591ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/dialog/dialog.spec.browser.test.ts:670 > mx-dialog full-screen header on scroll (D8) > should drop the on-scroll colour and elevation on opening again over content that no longer scrolls
+      Tests  1 failed | 48 passed (49)

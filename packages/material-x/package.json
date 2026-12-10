@@ -18,6 +18,7 @@
     "button-group",
     "card",
     "checkbox",
+    "dialog",
     "custom-elements.json",
     "divider",
     "fab",
@@ -95,6 +96,10 @@
     "./checkbox/checkbox.js": {
       "types": "./checkbox/checkbox.d.ts",
       "default": "./checkbox/checkbox.js"
+    },
+    "./dialog/dialog.js": {
+      "types": "./dialog/dialog.d.ts",
+      "default": "./dialog/dialog.js"
     },
     "./divider/divider.js": {
       "types": "./divider/divider.d.ts",

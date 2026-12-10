@@ -1,0 +1,15 @@
+chromium 158.0.8127.18
+  top, contain: scrollY [0,0,0]
+  top, auto: scrollY [300,600,900]
+  iframe, contain: scrollY [0,0,0]
+  iframe, auto: scrollY [300,600,900]
+firefox 159.0
+  top, contain: scrollY [0,0,0]
+  top, auto: scrollY [0,0,0]
+  iframe, contain: scrollY [0,0,0]
+  iframe, auto: scrollY [0,0,0]
+webkit 27.2
+  top, contain: scrollY [0,0,0]
+  top, auto: scrollY [300,600,900]
+  iframe, contain: scrollY [0,0,0]
+  iframe, auto: scrollY [300,600,900]

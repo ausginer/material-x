@@ -48,6 +48,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -223,6 +224,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -367,6 +369,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -535,6 +538,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -660,6 +664,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -852,6 +857,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1075,6 +1081,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1243,6 +1250,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1320,6 +1328,166 @@
     ]
   },
   {
+    "tag": "mx-dialog",
+    "className": "Dialog",
+    "observedAttributes": [
+      "layout",
+      "alert",
+      "closedby"
+    ],
+    "reflection": [
+      {
+        "name": "layout",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "alert",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "closedby",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": true,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Dialog"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Dialog",
+        "keys": [
+          {
+            "key": "alert",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "closedby",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "layout",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "requestClose",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "returnValue",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "showModal",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:DialogLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-divider",
     "className": "Divider",
     "observedAttributes": [
@@ -1385,6 +1553,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1548,6 +1717,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -1658,6 +1828,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1820,6 +1991,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -1998,6 +2170,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2183,6 +2356,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2352,6 +2526,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2552,6 +2727,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2801,6 +2977,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2937,6 +3114,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3031,6 +3209,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3112,6 +3291,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3240,6 +3420,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3355,6 +3536,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3445,6 +3627,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3535,6 +3718,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3761,6 +3945,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3967,6 +4152,7 @@
       "NavigationBarLike": true,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4101,6 +4287,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -4216,6 +4403,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": true,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4333,6 +4521,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4518,6 +4707,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4678,6 +4868,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -4782,6 +4973,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": true,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -5004,6 +5196,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5363,6 +5556,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5543,6 +5737,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5705,6 +5900,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5919,6 +6115,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6217,6 +6414,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -6552,6 +6750,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -6897,6 +7096,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -7084,6 +7284,7 @@
       "NavigationBarLike": false,
       "NavigationRailLike": false,
       "SearchViewLike": false,
+      "DialogLike": false,
       "FocusForwarding": false
     },
     "statics": [

@@ -1,0 +1,57 @@
+# probes/recheck-mutate.py at 5a9ceaa18, slot e, one engine at a time, the source restored after each
+## the early return on an open dialog removed [chromium] Tests  1 failed | 5 passed | 45 skipped (51)
+  - mx-dialog opening (D11) > should keep the focus and the return value on showModal() of an open dialog, as a native dialog does
+## the early return on an open dialog removed [firefox] Tests  1 failed | 5 passed | 45 skipped (51)
+  - mx-dialog opening (D11) > should keep the focus and the return value on showModal() of an open dialog, as a native dialog does
+## the early return on an open dialog removed [webkit] Tests  1 failed | 5 passed | 45 skipped (51)
+  - mx-dialog opening (D11) > should keep the focus and the return value on showModal() of an open dialog, as a native dialog does
+## the read at opening removed, alone [chromium] Tests  2 passed | 46 skipped (48)
+## the read at opening removed, alone [firefox] Tests  2 passed | 46 skipped (48)
+## the read at opening removed, alone [webkit] Tests  2 passed | 46 skipped (48)
+## the dialog's opening fade on the exit easing [chromium] Tests  2 failed | 2 passed | 1 skipped (5)
+  - mx-dialog fade (D18) > should fade the dialog and its backdrop in on opening, and animate nothing else
+  - mx-dialog fade (D18) > should keep the durations under reduced motion
+## the dialog's opening fade on the exit easing [firefox] Tests  2 failed | 1 passed | 2 skipped (5)
+  - mx-dialog fade (D18) > should fade the dialog and its backdrop in on opening, and animate nothing else
+  - mx-dialog fade (D18) > should keep the durations under reduced motion
+## the dialog's opening fade on the exit easing [webkit] Tests  2 failed | 1 passed | 2 skipped (5)
+  - mx-dialog fade (D18) > should fade the dialog and its backdrop in on opening, and animate nothing else
+  - mx-dialog fade (D18) > should keep the durations under reduced motion
+## the backdrop's opening fade removed [chromium] Tests  2 failed | 2 passed | 1 skipped (5)
+  - mx-dialog fade (D18) > should fade the dialog and its backdrop in on opening, and animate nothing else
+  - mx-dialog fade (D18) > should keep the durations under reduced motion
+## the backdrop's opening fade removed [firefox] Tests  2 failed | 1 passed | 2 skipped (5)
+  - mx-dialog fade (D18) > should fade the dialog and its backdrop in on opening, and animate nothing else
+  - mx-dialog fade (D18) > should keep the durations under reduced motion
+## the backdrop's opening fade removed [webkit] Tests  2 failed | 1 passed | 2 skipped (5)
+  - mx-dialog fade (D18) > should fade the dialog and its backdrop in on opening, and animate nothing else
+  - mx-dialog fade (D18) > should keep the durations under reduced motion
+## overlay removed from the exit's transitions [chromium] Tests  3 failed | 1 passed | 1 skipped (5)
+  - mx-dialog exit (D18) > should draw the dialog at its place, between opacity 0 and 1, partway through its exit
+  - mx-dialog fade (D18) > should fade the dialog and its backdrop out on closing, and animate nothing else but its presence
+  - mx-dialog fade (D18) > should keep the durations under reduced motion
+## overlay removed from the exit's transitions [firefox] Tests  1 failed | 2 passed | 2 skipped (5)
+  - mx-dialog fade (D18) > should keep the durations under reduced motion
+## overlay removed from the exit's transitions [webkit] Tests  1 failed | 2 passed | 2 skipped (5)
+  - mx-dialog fade (D18) > should keep the durations under reduced motion
+## the basic dialog's padding 1px wider [chromium] Tests  6 failed | 4 passed | 38 skipped (48)
+  - mx-dialog basic content, ltr (D2) > should lay the actions out at the end, in their order, 8px apart
+  - mx-dialog basic content, ltr (D2) > should render the headline’s type, at the start
+  - mx-dialog basic content, ltr (D2) > should wrap actions that don’t fit on one line, and keep each at the end
+  - mx-dialog basic content, rtl (D2) > should lay the actions out at the end, in their order, 8px apart
+  - mx-dialog basic content, rtl (D2) > should render the headline’s type, at the start
+  - mx-dialog basic content, rtl (D2) > should wrap actions that don’t fit on one line, and keep each at the end
+## the basic dialog's padding 1px wider [firefox] Tests  6 failed | 4 passed | 38 skipped (48)
+  - mx-dialog basic content, ltr (D2) > should lay the actions out at the end, in their order, 8px apart
+  - mx-dialog basic content, ltr (D2) > should render the headline’s type, at the start
+  - mx-dialog basic content, ltr (D2) > should wrap actions that don’t fit on one line, and keep each at the end
+  - mx-dialog basic content, rtl (D2) > should lay the actions out at the end, in their order, 8px apart
+  - mx-dialog basic content, rtl (D2) > should render the headline’s type, at the start
+  - mx-dialog basic content, rtl (D2) > should wrap actions that don’t fit on one line, and keep each at the end
+## the basic dialog's padding 1px wider [webkit] Tests  6 failed | 4 passed | 38 skipped (48)
+  - mx-dialog basic content, ltr (D2) > should lay the actions out at the end, in their order, 8px apart
+  - mx-dialog basic content, ltr (D2) > should render the headline’s type, at the start
+  - mx-dialog basic content, ltr (D2) > should wrap actions that don’t fit on one line, and keep each at the end
+  - mx-dialog basic content, rtl (D2) > should lay the actions out at the end, in their order, 8px apart
+  - mx-dialog basic content, rtl (D2) > should render the headline’s type, at the start
+  - mx-dialog basic content, rtl (D2) > should wrap actions that don’t fit on one line, and keep each at the end

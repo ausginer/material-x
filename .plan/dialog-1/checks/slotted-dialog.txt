@@ -1,0 +1,39 @@
+chromium 158.0.8127.18
+  focus, nothing marked: button#cancel
+  focus, autofocus on the slotted OK: button#ok
+  focus, no focusable content: d shadow dialog
+  tab from the last button: body
+  shift+tab from the first button: body
+  form method=dialog, open after submit: true
+  returnValue after close('ok'), reopen, Escape: ""
+  cancel prevented, open after Escape: true
+  closedby=closerequest, open after a click outside: true
+  closedby=any, open after a click outside: false
+  nested, focus in the second: button#close2
+  nested, focus after the second closes: button#ok, first open: true
+firefox 159.0
+  focus, nothing marked: d shadow dialog
+  focus, autofocus on the slotted OK: d shadow dialog
+  focus, no focusable content: d shadow dialog
+  tab from the last button: body
+  shift+tab from the first button: d shadow dialog
+  form method=dialog, open after submit: true
+  returnValue after close('ok'), reopen, Escape: "ok"
+  cancel prevented, open after Escape: true
+  closedby=closerequest, open after a click outside: true
+  closedby=any, open after a click outside: false
+  nested, focus in the second: d2 shadow dialog
+  nested, focus after the second closes: button#ok, first open: true
+webkit 27.2
+  focus, nothing marked: d shadow dialog
+  focus, autofocus on the slotted OK: d shadow dialog
+  focus, no focusable content: d shadow dialog
+  tab from the last button: body
+  shift+tab from the first button: d shadow dialog
+  form method=dialog, open after submit: true
+  returnValue after close('ok'), reopen, Escape: "ok"
+  cancel prevented, open after Escape: true
+  closedby=closerequest, open after a click outside: true
+  closedby=any, open after a click outside: false
+  nested, focus in the second: d2 shadow dialog
+  nested, focus after the second closes: button#ok, first open: true

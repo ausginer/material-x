@@ -1,0 +1,75 @@
+# python3 .plan/reviews/dialog-1/probes/mutate.py, slot e at c7d31535c after a build, 2026-12-09
+## returnValue reset removed [webkit] Tests  2 failed | 10 passed | 38 skipped (50)
+  - mx-dialog light dismiss (D20) > should read the return value as "" after a click on the scrim, also after a close with a value
+  - mx-dialog opening (D11) > should read the return value as "" after showModal(), also after a close with a value
+## template closedby any [firefox] Tests  1 failed | 1 passed | 48 skipped (50)
+  - mx-dialog scrim (D5) > should stay open on a click on the scrim, without closedby
+## template closedby any [webkit] Tests  1 failed | 1 passed | 48 skipped (50)
+  - mx-dialog scrim (D5) > should stay open on a click on the scrim, without closedby
+## host closedby not given [firefox] Tests  4 failed | 3 passed | 43 skipped (50)
+  - mx-dialog light dismiss (D20) > should fire cancel, then close, on a click on the scrim
+  - mx-dialog light dismiss (D20) > should return focus to the opener after a click on the scrim
+  - mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+  - mx-dialog light dismiss (D20) > should take closedby="any" set on an open dialog for the next click
+## host closedby not given [webkit] Tests  4 failed | 3 passed | 43 skipped (50)
+  - mx-dialog light dismiss (D20) > should fire cancel, then close, on a click on the scrim
+  - mx-dialog light dismiss (D20) > should return focus to the opener after a click on the scrim
+  - mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+  - mx-dialog light dismiss (D20) > should take closedby="any" set on an open dialog for the next click
+## cancel not forwarded [firefox] Tests  3 failed | 13 passed | 34 skipped (50)
+  - mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented
+  - mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented
+  - mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+## cancel not forwarded [webkit] Tests  3 failed | 13 passed | 34 skipped (50)
+  - mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented
+  - mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented
+  - mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+## overscroll-behavior removed [webkit] Tests  2 failed | 2 passed | 46 skipped (50)
+  - mx-dialog scrolling (D4) > should contain the content’s scrolling
+  - mx-dialog scrolling (D4) > should keep the page in place when the wheel scrolls the content past its end
+## show() for showModal() [firefox] Tests  2 failed | 3 passed | 45 skipped (50)
+  - mx-dialog opening (D11) > should keep a button of the page from taking focus
+  - mx-dialog opening (D11) > should open as a modal dialog
+## show() for showModal() [webkit] Tests  2 failed | 3 passed | 45 skipped (50)
+  - mx-dialog opening (D11) > should keep a button of the page from taking focus
+  - mx-dialog opening (D11) > should open as a modal dialog
+## on-scroll state removed [firefox] Tests  1 failed | 46 skipped (47)
+  - mx-dialog full-screen header on scroll (D8) > should take the on-scroll colour and elevation while the content is scrolled, and drop them once scrolled back
+## on-scroll state removed [webkit] Tests  1 failed | 46 skipped (47)
+  - mx-dialog full-screen header on scroll (D8) > should take the on-scroll colour and elevation while the content is scrolled, and drop them once scrolled back
+## close slot drawn in basic [firefox] Tests  1 failed | 3 passed | 46 skipped (50)
+  - mx-dialog layouts (D10) > should draw no close button in a basic dialog, and give it no focus
+## close slot drawn in basic [webkit] Tests  1 failed | 3 passed | 46 skipped (50)
+  - mx-dialog layouts (D10) > should draw no close button in a basic dialog, and give it no focus
+## slotted heading rule removed [firefox] Tests  5 failed | 5 passed | 37 skipped (47)
+  - mx-dialog basic content, ltr (D2) > should lay the actions out at the end, in their order, 8px apart
+  - mx-dialog basic content, ltr (D2) > should render the headline’s type, at the start
+  - mx-dialog basic content, ltr (D2) > should wrap actions that don’t fit on one line, and keep each at the end
+  - mx-dialog basic content, rtl (D2) > should lay the actions out at the end, in their order, 8px apart
+  - mx-dialog basic content, rtl (D2) > should render the headline’s type, at the start
+## slotted heading rule removed [webkit] Tests  2 failed | 8 passed | 37 skipped (47)
+  - mx-dialog basic content, ltr (D2) > should render the headline’s type, at the start
+  - mx-dialog basic content, rtl (D2) > should render the headline’s type, at the start
+## no aria-labelledby to the headline [chromium] Tests  3 failed | 4 passed | 43 skipped (50)
+  - mx-dialog accessibility tree (D16) > should expose a dialog named by the slotted headline, which keeps its heading role
+  - mx-dialog accessibility tree (D16) > should expose an alertdialog described by its content
+  - mx-dialog role and name (D16) > should give the dialog the headline slot as its name
+## no aria-labelledby to the headline [firefox] Tests  1 failed | 3 passed | 46 skipped (50)
+  - mx-dialog role and name (D16) > should give the dialog the headline slot as its name
+## no aria-labelledby to the headline [webkit] Tests  1 failed | 3 passed | 46 skipped (50)
+  - mx-dialog role and name (D16) > should give the dialog the headline slot as its name
+## no alertdialog role [chromium] Tests  2 failed | 5 passed | 43 skipped (50)
+  - mx-dialog accessibility tree (D16) > should expose an alertdialog described by its content
+  - mx-dialog role and name (D16) > should give the dialog no role of its own, and alertdialog with alert
+## no alertdialog role [firefox] Tests  1 failed | 3 passed | 46 skipped (50)
+  - mx-dialog role and name (D16) > should give the dialog no role of its own, and alertdialog with alert
+## no alertdialog role [webkit] Tests  1 failed | 3 passed | 46 skipped (50)
+  - mx-dialog role and name (D16) > should give the dialog no role of its own, and alertdialog with alert
+## focuses() always true [chromium] Tests  1 failed | 4 passed | 45 skipped (50)
+  - mx-dialog initial focus (D12) > should focus the first action, and not a field of a slotted form
+## focuses() always true [firefox] Tests  2 failed | 3 passed | 45 skipped (50)
+  - mx-dialog initial focus (D12) > should focus the first action of a basic dialog with a paragraph
+  - mx-dialog initial focus (D12) > should focus the first action, and not a field of a slotted form
+## focuses() always true [webkit] Tests  2 failed | 3 passed | 45 skipped (50)
+  - mx-dialog initial focus (D12) > should focus the first action of a basic dialog with a paragraph
+  - mx-dialog initial focus (D12) > should focus the first action, and not a field of a slotted form

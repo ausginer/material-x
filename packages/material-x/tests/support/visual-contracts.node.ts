@@ -83,6 +83,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     searchBar,
     searchView,
     navigationRail,
+    dialog,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -124,6 +125,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/search/styles/bar/tokens.ts'),
     import('../../src/search/styles/view/tokens.ts'),
     import('../../src/navigation/styles/rail/tokens.ts'),
+    import('../../src/dialog/styles/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -194,6 +196,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'navigation-bar.item.horizontal': navigationBar.horizontalItemTokens,
     'search-bar': searchBar.searchBarTokens,
     'search-view': searchView.searchViewTokens,
+    dialog: dialog.dialogTokens,
+    'full-screen-dialog': dialog.fullScreenDialogTokens,
     'navigation-rail': navigationRail.navigationRailTokens,
     'navigation-rail.collapsed': navigationRail.collapsedRailTokens,
     'navigation-rail.expanded': navigationRail.expandedRailTokens,

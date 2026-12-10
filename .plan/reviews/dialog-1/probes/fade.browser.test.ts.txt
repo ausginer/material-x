@@ -1,0 +1,36 @@
+// #664's feature proof probe: what each engine reports for the dialog's fade.
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { createDialog, open } from './dialog.fixtures.ts';
+
+const read = (root: ShadowRoot, dialog: Element) =>
+  root.getAnimations().map((a) => {
+    const e = a.effect as KeyframeEffect;
+    return {
+      kind: a.constructor.name,
+      property: (a as CSSTransition).transitionProperty,
+      targetIsDialog: e.target === dialog,
+      pseudoElement: e.pseudoElement,
+      duration: e.getTiming().duration,
+      easing: String(e.getTiming().easing).slice(0, 40),
+    };
+  });
+
+it('reports the fade', async () => {
+  const d = await createDialog();
+  const root = d.host.shadowRoot!;
+  d.host.showModal();
+  const opening = read(root, d.dialog);
+  const backdrop = getComputedStyle(d.dialog, '::backdrop').transitionProperty;
+  await Promise.all(root.getAnimations().map(async (a) => await a.finished));
+  d.host.close();
+  const closing = read(root, d.dialog);
+  const after = {
+    open: d.host.open,
+    visible: d.dialog.checkVisibility(),
+    opacity: getComputedStyle(d.dialog).opacity,
+    transition: getComputedStyle(d.dialog).transition.slice(0, 120),
+  };
+  console.log(`PROBE ${server.browser} ${JSON.stringify({ opening, backdrop, closing, after })}`);
+  expect(true).toBe(true);
+});

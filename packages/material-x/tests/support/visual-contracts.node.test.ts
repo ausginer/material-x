@@ -144,6 +144,19 @@ describe('resolveTokenContract', () => {
     expect(result.values['full-screen.header.container.height']).toBe('72px');
   });
 
+  it.each([
+    ['dialog', 'container.elevation', '6'],
+    ['full-screen-dialog', 'header.container.height', '56px'],
+  ])("should resolve the %s's %s", async (contract, token, value) => {
+    const result = await resolveTokenContract({
+      contract,
+      state: 'default',
+      tokens: [token],
+    });
+
+    expect(result.values[token]).toBe(value);
+  });
+
   it("should resolve the navigation rail's state layer opacities for any item", async () => {
     const result = await resolveTokenContract({
       contract: 'navigation-rail',

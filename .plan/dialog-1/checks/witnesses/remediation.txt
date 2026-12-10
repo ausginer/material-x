@@ -1,0 +1,31 @@
+# #664's remediation, in slot e: remediation-mutate.py undoes each source repair, one at a time, in packages/material-x (open-guard: the early return on an open dialog removed; scrolled: the read at opening removed, and the clear at close restored). Each ran in Chromium, Firefox and WebKit on tests/dialog/dialog.browser.test.ts and dialog.spec.browser.test.ts, one engine at a time, and the source was restored after each.
+== open-guard chromium
+      Tests  1 failed | 98 passed (99)
+     × should keep the focus and the return value on showModal() of an open dialog, as a native dialog does 161ms
+ FAIL  |browser (chromium)| tests/dialog/dialog.browser.test.ts:78 > mx-dialog opening (D11) > should keep the focus and the return value on showModal() of an open dialog, as a native dialog does
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== open-guard firefox
+      Tests  1 failed | 94 passed | 4 skipped (99)
+     × should keep the focus and the return value on showModal() of an open dialog, as a native dialog does 248ms
+ FAIL  |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:78 > mx-dialog opening (D11) > should keep the focus and the return value on showModal() of an open dialog, as a native dialog does
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== open-guard webkit
+      Tests  1 failed | 93 passed | 5 skipped (99)
+     × should keep the focus and the return value on showModal() of an open dialog, as a native dialog does 157ms
+ FAIL  |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:78 > mx-dialog opening (D11) > should keep the focus and the return value on showModal() of an open dialog, as a native dialog does
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== scrolled chromium
+      Tests  1 failed | 98 passed (99)
+     × should take the on-scroll colour and elevation on opening again over content still scrolled 487ms
+ FAIL  |spec (chromium)| tests/dialog/dialog.spec.browser.test.ts:641 > mx-dialog full-screen header on scroll (D8) > should take the on-scroll colour and elevation on opening again over content still scrolled
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== scrolled firefox
+      Tests  1 failed | 94 passed | 4 skipped (99)
+     × should take the on-scroll colour and elevation on opening again over content still scrolled 697ms
+ FAIL  |spec/firefox (firefox)| tests/dialog/dialog.spec.browser.test.ts:641 > mx-dialog full-screen header on scroll (D8) > should take the on-scroll colour and elevation on opening again over content still scrolled
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+== scrolled webkit
+      Tests  1 failed | 93 passed | 5 skipped (99)
+     × should take the on-scroll colour and elevation on opening again over content still scrolled 713ms
+ FAIL  |spec/webkit (webkit)| tests/dialog/dialog.spec.browser.test.ts:641 > mx-dialog full-screen header on scroll (D8) > should take the on-scroll colour and elevation on opening again over content still scrolled
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

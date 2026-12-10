@@ -1,0 +1,9 @@
+# probes/reopen.browser.test.ts.txt, run as tests/dialog/zz-review-reopen.browser.test.ts with --silent=false, then removed; slot e at 5a9ceaa18.
+# "read-removed": the line `toggleState(internals(this), 'scrolled', this.#content.scrollTop > 0);` removed from showModal(), and restored after.
+# before/after: [content scrollTop, host matches :state(scrolled)]; scrollEvents: the content's scroll events after the reopening.
+[head] PROBE chromium reopen-shorter {"before":[200,true],"after":[0,false],"scrollEvents":1}
+[head] PROBE firefox reopen-shorter {"before":[200,true],"after":[0,false],"scrollEvents":0}
+[head] PROBE webkit reopen-shorter {"before":[200,true],"after":[0,false],"scrollEvents":1}
+[read-removed] PROBE chromium reopen-shorter {"before":[200,true],"after":[0,false],"scrollEvents":1}
+[read-removed] PROBE firefox reopen-shorter {"before":[200,true],"after":[0,true],"scrollEvents":0}
+[read-removed] PROBE webkit reopen-shorter {"before":[200,true],"after":[0,false],"scrollEvents":1}
