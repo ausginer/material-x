@@ -1,0 +1,21 @@
+== firefox
+  "animations": 0,
+  "next": "rgb(220, 231, 200)",
+  "read": false,
+  "animations": 1,
+  "next": "rgba(220, 231, 200, 0.067)",
+  "read": true,
+== chromium
+  "animations": 1,
+  "next": "rgba(220, 231, 200, 0.07)",
+  "read": false,
+  "animations": 1,
+  "next": "rgba(220, 231, 200, 0.07)",
+  "read": true,
+== webkit
+  "animations": 1,
+  "next": "rgba(220, 231, 200, 0.075)",
+  "read": false,
+  "animations": 1,
+  "next": "rgba(220, 231, 200, 0.075)",
+  "read": true,
