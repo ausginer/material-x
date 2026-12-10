@@ -26,10 +26,13 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './search-view.tpl.html' with { type: 'html' };
 import styles from './styles/view/main.css.ts' with { type: 'css' };
-import { useARIAReferences, withoutReferences } from './utils.ts';
 
 export type SearchViewLayout = 'docked';
 
