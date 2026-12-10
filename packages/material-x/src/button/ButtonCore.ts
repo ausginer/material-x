@@ -26,6 +26,7 @@ import {
 } from '../core/traits/focus-forwarding.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
+import { usePress } from './press.ts';
 import disabledStyles from './styles/default/disabled.css.ts' with { type: 'css' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import shapeStyles from './styles/shape/main.css.ts' with { type: 'css' };
@@ -76,6 +77,12 @@ export type GroupMember = Readonly<{
    * published and would then import `useChildren`'s module.
    */
   release?: (() => void) | undefined;
+  /**
+   * Takes the member's press, `true` when it starts and `false` when it
+   * ends, in the same task as the member's spring. A standard group gives it,
+   * to move the neighbours' presses (`repo:RD-156` property 5).
+   */
+  press?: ((pressed: boolean) => void) | undefined;
 };
 
 /**
@@ -123,8 +130,6 @@ export type ButtonSharedCSSProperties = Readonly<{
   '--md-button-icon-size'?: string;
   '--md-button-icon-label-space'?: string;
   '--md-button-label-text-line-height'?: string;
-  '--md-button-press-duration'?: string;
-  '--md-button-press-easing'?: string;
 }>;
 
 /**
@@ -185,6 +190,10 @@ export function useButtonCore(
  *
  * The `focus-visible` custom state follows the target's `:focus-visible`,
  * which the host never matches, so that a group's styles can read it.
+ *
+ * The button's press moves the host's `--_press` (`repo:RD-156`). It ends
+ * when the button is disabled, and the button's group takes it through the
+ * button's receiver.
  */
 export function useButtonBehavior(
   host: ButtonCore,
@@ -204,11 +213,23 @@ export function useButtonBehavior(
   const innards = internals(host);
   let isGroupDisabled = false;
   let isFormDisabled = false;
+  let isDisabled = false;
+
+  const press = usePress(
+    host,
+    target,
+    () => isDisabled,
+    (pressed) => groupMembers.get(host)!.press?.(pressed),
+  );
 
   const updateDisabled = () => {
-    const disabled = host.disabled || isFormDisabled || isGroupDisabled;
-    toggleState(innards, 'disabled', disabled);
-    setDisabled(disabled);
+    isDisabled = host.disabled || isFormDisabled || isGroupDisabled;
+    toggleState(innards, 'disabled', isDisabled);
+    setDisabled(isDisabled);
+
+    if (isDisabled) {
+      press.end();
+    }
   };
 
   // The group's current value of each attribute, `null` when no group gives

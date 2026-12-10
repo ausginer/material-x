@@ -1,0 +1,175 @@
+import { use, type ControlledElement } from '@ydinjs/core/element.js';
+import { Spring } from '@ydinjs/core/utils/spring.js';
+import { TOUCH_DELAY_MS } from '../core/animations/ripple/ripple.ts';
+import './press.runtime.ts';
+
+/** What holds a press: a pointer, or `Space` held on the focused button. */
+type Source = 'pointer' | 'key';
+
+/** A button's press, which {@link usePress} returns. */
+export type Press = Readonly<{
+  /** Ends the press from every source, as a release does. */
+  end: () => void;
+}>;
+
+/**
+ * Tracks a button's press and moves the host's `--_press`, 0 at rest and 1
+ * pressed, with a spring (`repo:RD-156` properties 2 and 3).
+ *
+ * A press is held while any of its sources holds it:
+ * - a primary pointer, with the primary button of a mouse or a pen, from its
+ *   `pointerdown` on `target` to its `pointerup` or `pointercancel`, wherever
+ *   the pointer is then;
+ * - a touch, from the ripple's touch delay after its `pointerdown`, or from
+ *   its release if that comes first, to its release. A touch that the browser
+ *   cancels during the delay presses nothing;
+ * - `Space` held on `target`, when it's a `<button>`, from a `keydown` that
+ *   isn't a repeat to its `keyup`, or until `target` loses focus.
+ *
+ * No press starts while `isDisabled` returns `true`. The caller ends the press
+ * when the button is disabled. A press ends at once when the host disconnects,
+ * so that it is at rest when it connects again.
+ *
+ * `onChange` runs when the press starts and when it ends, in the same task as
+ * the spring.
+ *
+ * @param host - The host whose `--_press` moves.
+ * @param target - The button's native element.
+ * @param isDisabled - Whether the button is disabled.
+ * @param onChange - Takes `true` when the press starts and `false` when it
+ *   ends.
+ */
+export function usePress(
+  host: ControlledElement,
+  target: HTMLElement,
+  isDisabled: () => boolean,
+  onChange?: (pressed: boolean) => void,
+): Press {
+  const spring = new Spring(
+    host,
+    '--_press',
+    '--_press-stiffness',
+    '--_press-damping',
+  );
+  const sources = new Set<Source>();
+  let pointerId: number | undefined;
+  let touchTimer: ReturnType<typeof setTimeout> | undefined;
+
+  const start = (source: Source) => {
+    if (sources.size === 0) {
+      spring.to(1);
+      onChange?.(true);
+    }
+
+    sources.add(source);
+  };
+
+  const stop = (source: Source) => {
+    if (sources.delete(source) && sources.size === 0) {
+      spring.to(0);
+      onChange?.(false);
+    }
+  };
+
+  const onPointerEnd = (event: PointerEvent) => {
+    if (event.pointerId !== pointerId) {
+      return;
+    }
+
+    releasePointer();
+
+    if (touchTimer !== undefined) {
+      clearTimeout(touchTimer);
+      touchTimer = undefined;
+
+      // A tap shorter than the delay starts its press and ends it at once.
+      if (event.type === 'pointercancel') {
+        return;
+      }
+
+      start('pointer');
+    }
+
+    stop('pointer');
+  };
+
+  const releasePointer = () => {
+    const { ownerDocument } = host;
+    ownerDocument.removeEventListener('pointerup', onPointerEnd, true);
+    ownerDocument.removeEventListener('pointercancel', onPointerEnd, true);
+    pointerId = undefined;
+  };
+
+  const forget = () => {
+    if (pointerId !== undefined) {
+      releasePointer();
+    }
+
+    clearTimeout(touchTimer);
+    touchTimer = undefined;
+  };
+
+  const end = () => {
+    forget();
+    stop('pointer');
+    stop('key');
+  };
+
+  target.addEventListener('pointerdown', (event) => {
+    if (
+      !event.isPrimary ||
+      (event.pointerType !== 'touch' && event.button !== 0) ||
+      pointerId !== undefined ||
+      isDisabled()
+    ) {
+      return;
+    }
+
+    pointerId = event.pointerId;
+    const { ownerDocument } = host;
+    ownerDocument.addEventListener('pointerup', onPointerEnd, true);
+    ownerDocument.addEventListener('pointercancel', onPointerEnd, true);
+
+    if (event.pointerType === 'touch') {
+      touchTimer = setTimeout(() => {
+        touchTimer = undefined;
+        start('pointer');
+      }, TOUCH_DELAY_MS);
+    } else {
+      start('pointer');
+    }
+  });
+
+  if (target instanceof HTMLButtonElement) {
+    target.addEventListener('keydown', (event) => {
+      if (event.key === ' ' && !event.repeat && !isDisabled()) {
+        start('key');
+      }
+    });
+    target.addEventListener('keyup', (event) => {
+      if (event.key === ' ') {
+        stop('key');
+      }
+    });
+    target.addEventListener('focusout', () => {
+      stop('key');
+    });
+  }
+
+  // A disconnected host has no computed style to start a spring from, so the
+  // press comes to rest at once.
+  use(host, {
+    disconnected() {
+      forget();
+
+      if (sources.size > 0) {
+        sources.clear();
+        onChange?.(false);
+      }
+
+      spring.set(0);
+    },
+  });
+
+  return { end };
+}

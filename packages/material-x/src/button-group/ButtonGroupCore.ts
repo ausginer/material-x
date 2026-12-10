@@ -80,7 +80,8 @@ const GROUP_ATTRIBUTES: readonly GroupAttribute[] = Object.keys({
  * each its group's `color`, `size`, `shape`, `disabled` and `value`, when it
  * joins and on each change. A member that leaves drops them. `update` runs
  * after each read of the members, and `append` after a member that announced
- * its connection joins after the last one, as `useChildren` says.
+ * its connection joins after the last one, as `useChildren` says. `press`
+ * takes each member's press while the member is in the group.
  *
  * @returns The members, in their slot's order.
  */
@@ -89,14 +90,22 @@ export function useButtonGroupMembers(
   slot: HTMLSlotElement,
   update?: (members: readonly ControlledElement[]) => void,
   append?: (member: ControlledElement) => void,
+  press?: (member: ControlledElement, pressed: boolean) => void,
 ): () => readonly ControlledElement[] {
   const getMembers = useChildren(host, slot, groupMembers, {
-    join(_, member) {
+    join(child, member) {
       for (const attr of GROUP_ATTRIBUTES) {
         member.receive(attr, host.getAttribute(attr));
       }
+
+      if (press) {
+        member.press = (pressed) => press(child, pressed);
+      }
     },
-    leave: (_, member) => member.leave(),
+    leave(_, member) {
+      member.press = undefined;
+      member.leave();
+    },
     update,
     append,
   });

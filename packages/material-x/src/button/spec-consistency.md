@@ -50,17 +50,17 @@ Square radii are an **exact** match to the spec's "Corner sizes" table.
 
 ### Pressed corner radius / shape-morph (compiled CSS)
 
-Spec "Shape morph → Pressed state": when pressed, buttons morph to a smaller radius. The compiled CSS injects `:host(:active)` rules that set `--_container-shape` per size:
+Spec "Shape morph → Pressed state": when pressed, buttons morph to a smaller radius. Each size's pressed shape is declared at rest as `--_container-shape-pressed`, and `.host` mixes it with the resting shape by the button's press, which a spring moves (`repo:RD-156`):
 
-| Size | Spec pressed | Compiled rule | Status |
-| --- | --- | --- | --- |
-| XS | 8dp | `:host(:active)` → 8px (default, not overridden) | ✅ |
-| S | 8dp | `:host(:active)` → 8px | ✅ |
-| M | 12dp | `:host(:state(medium):active)` → 12px | ✅ |
-| L | 16dp | `:host(:state(large):active)` → 16px | ✅ |
-| XL | 16dp | `:host(:state(xlarge):active)` → 16px | ✅ |
+| Size | Spec pressed | Compiled declaration           | Status |
+| ---- | ------------ | ------------------------------ | ------ |
+| XS   | 8dp          | `:host(:state(xsmall))` → 8px  | ✅     |
+| S    | 8dp          | `:host` → 8px                  | ✅     |
+| M    | 12dp         | `:host(:state(medium))` → 12px | ✅     |
+| L    | 16dp         | `:host(:state(large))` → 16px  | ✅     |
+| XL   | 16dp         | `:host(:state(xlarge))` → 16px | ✅     |
 
-Exact match. The `border-radius` transition in `default/main.styles.css` animates the morph. (This is only visible under a real pointer/keyboard `:active`; synthetic `pointerdown` events do **not** trigger the `:active` pseudo-class, so DOM-event simulation is not a valid way to test it — read the compiled CSS instead.)
+Exact match. The press moves on the `md.comp.button.<size>.pressed.container.corner-size.motion.spring` tokens, stiffness 800 and damping 0.6, so the corner overshoots and settles as the spec's spring does. A pointer, a touch after the ripple's delay, and `Space` held press the button; `tests/button/press.spec.browser.test.ts` reads the corners at seeked press values.
 
 ### Color roles (measured against spec "Color" table — Default column)
 

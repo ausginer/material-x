@@ -45,9 +45,9 @@ const EXIT_OPACITY_DURATION_MS = 150;
 
 /**
  * Delay reacting to touch so that we do not show the ripple for a swipe or
- * scroll interaction.
+ * scroll interaction. A button's press waits as long (`repo:RD-156`).
  */
-const TOUCH_DELAY_MS = 150;
+export const TOUCH_DELAY_MS = 150;
 const FORCED_COLORS = matchMedia('(forced-colors: active)');
 /**
  * Read at each press: the ripple animates in script, so the host sheet's

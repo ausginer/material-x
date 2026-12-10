@@ -1,11 +1,12 @@
 import css from './main.styles.css';
+import { MEMBER_PATH } from '../utils.ts';
 import { connectedTokens } from './tokens.ts';
 
-// A pressed button's corners follow the press while it is pressed, also when
-// it is selected, so `pressed` renders after `selected` at equal specificity.
+// The pressed inner corners apply to every member at rest, and the member's
+// press mixes them in (`repo:RD-156` property 4).
 const tokens = connectedTokens
   .flatMap((set) =>
-    ['default', 'selected', 'pressed'].map((state) =>
+    ['default', 'selected', MEMBER_PATH].map((state) =>
       set.value.render({ state }),
     ),
   )

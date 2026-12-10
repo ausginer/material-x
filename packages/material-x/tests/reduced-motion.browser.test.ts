@@ -211,23 +211,25 @@ const CASES: readonly Case[] = [
     const html = `<mx-button${color ? ` color="${color}"` : ''}>Label</mx-button>`;
 
     return [
+      // The corner's resting value has the transition, and the press moves
+      // the corner on a spring (`repo:RD-156` property 6).
       {
         name: `mx-button ${color ?? 'filled'}`,
         mount: () => mount(html),
-        expects: 'border-radius',
+        expects: '--_rest-outer-corner',
       },
       {
         name: `mx-button ${color ?? 'filled'}, pressed`,
         mount: () => mount(html),
         act: press,
-        expects: 'border-radius',
+        expects: '--_rest-outer-corner',
       },
     ];
   }),
   {
     name: 'mx-split-button, closed',
     mount: () => mount('<mx-split-button>Label</mx-split-button>'),
-    expects: 'border-radius',
+    expects: '--_rest-outer-corner',
   },
   {
     name: 'mx-split-button, open',
@@ -381,11 +383,6 @@ const CASES: readonly Case[] = [
 const PUBLIC_DURATIONS: ReadonlyArray<
   readonly [property: string, html: string, motion: string]
 > = [
-  [
-    '--md-button-press-duration',
-    '<mx-button>Label</mx-button>',
-    'border-radius',
-  ],
   [
     '--md-checkbox-check-duration',
     '<mx-checkbox checked></mx-checkbox>',
@@ -665,15 +662,15 @@ function eachRow<T>(
 
 // The row emulates no preference, so it runs in every engine, Safari's too.
 describe('repo:RD-149 property 1: an ancestor’s multiplier', () => {
-  it('should keep the time of mx-button’s border radius under a div that sets the multiplier to 0', async () => {
+  it('should keep the time of mx-button’s resting corner under a div that sets the multiplier to 0', async () => {
     const reading = await durationsOf({
       name: 'mx-button in a div',
       mount: () =>
         mount('<div style="--_motion: 0"><mx-button>Label</mx-button></div>')
           .firstElementChild as HTMLElement,
-      expects: 'border-radius',
+      expects: '--_rest-outer-corner',
     });
-    const radius = keysOf(reading, 'border-radius');
+    const radius = keysOf(reading, '--_rest-outer-corner');
 
     expect(radius).not.toEqual([]);
     expect(radius.filter((key) => !(reading[key]! > 0))).toEqual([]);

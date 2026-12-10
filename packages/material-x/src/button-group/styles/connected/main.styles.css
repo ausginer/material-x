@@ -8,7 +8,9 @@
    * Each button's corners are declared on the button itself, so the group's
    * pressed and selected sizes, and `--_shape-full`, resolve against the
    * button's own height. `--md-button-group-inner-corner-size` overrides the
-   * resting inner corners only.
+   * resting inner corners only. The button draws each corner as its outer or
+   * its inner corner, by its `--_inner-<corner>`, and mixes the corner's
+   * value at rest and pressed by its press (`repo:RD-156` property 4).
    *
    * A member's press target is extended along the block axis only: the
    * members stand 2px apart, so an inline extension would take presses inside
@@ -20,33 +22,33 @@
       --md-button-group-inner-corner-size,
       var(--_inner-corner-corner-size)
     );
+    --_inner-corner-pressed: var(--_inner-corner-corner-size-pressed);
     --_outer-corner: var(--_container-shape);
-    --_border-radius: var(--_inner-corner);
-  }
-
-  ::slotted(:state(checked)),
-  ::slotted(:active:where(:not(:state(disabled)))) {
-    --_inner-corner: var(--_inner-corner-corner-size);
+    --_outer-corner-pressed: var(
+      --_container-shape-pressed,
+      var(--_container-shape)
+    );
+    --_inner-top-left: 1;
+    --_inner-top-right: 1;
+    --_inner-bottom-right: 1;
+    --_inner-bottom-left: 1;
   }
 
   /* The group's shape, not the button's own toggle shape. */
   ::slotted(:state(checked)) {
+    --_inner-corner: var(--_inner-corner-corner-size);
     --_outer-corner: var(--_outer-corner-corner-size);
+    --_outer-corner-pressed: var(--_outer-corner-corner-size);
   }
 
   ::slotted(:state(group-first)) {
-    --_border-radius: var(--_outer-corner) var(--_inner-corner)
-      var(--_inner-corner) var(--_outer-corner);
+    --_inner-top-left: 0;
+    --_inner-bottom-left: 0;
   }
 
   ::slotted(:state(group-last)) {
-    --_border-radius: var(--_inner-corner) var(--_outer-corner)
-      var(--_outer-corner) var(--_inner-corner);
-  }
-
-  /* The only member that isn't hidden. */
-  ::slotted(:state(group-first):state(group-last)) {
-    --_border-radius: var(--_outer-corner);
+    --_inner-top-right: 0;
+    --_inner-bottom-right: 0;
   }
 }
 
@@ -56,14 +58,26 @@
  * corners, as logical corner properties on the member would.
  */
 :host(:dir(rtl)) {
-  ::slotted(:state(group-first):not(:state(group-last))) {
-    --_border-radius: var(--_inner-corner) var(--_outer-corner)
-      var(--_outer-corner) var(--_inner-corner);
+  ::slotted(:state(group-first)) {
+    --_inner-top-left: 1;
+    --_inner-bottom-left: 1;
+    --_inner-top-right: 0;
+    --_inner-bottom-right: 0;
   }
 
-  ::slotted(:state(group-last):not(:state(group-first))) {
-    --_border-radius: var(--_outer-corner) var(--_inner-corner)
-      var(--_inner-corner) var(--_outer-corner);
+  ::slotted(:state(group-last)) {
+    --_inner-top-right: 1;
+    --_inner-bottom-right: 1;
+    --_inner-top-left: 0;
+    --_inner-bottom-left: 0;
+  }
+
+  /* The only member that isn't hidden. */
+  ::slotted(:state(group-first):state(group-last)) {
+    --_inner-top-left: 0;
+    --_inner-top-right: 0;
+    --_inner-bottom-right: 0;
+    --_inner-bottom-left: 0;
   }
 }
 
@@ -89,7 +103,9 @@
 @layer {
   :host {
     --_container-height: initial;
+    --_container-shape-pressed: initial;
     --_inner-corner: initial;
+    --_inner-corner-corner-size-pressed: initial;
     --_outer-corner: initial;
     --_outer-corner-corner-size: initial;
   }

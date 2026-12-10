@@ -13,6 +13,7 @@ import {
   connectedAllowedTokensWithShapeSelector,
   createButtonGroupDeclarationRenderer,
   groupButtonGroupTokens,
+  MEMBER_PATH,
 } from '../utils.ts';
 
 const SET_BASE_NAME = 'md.comp.button-group.connected';
@@ -43,6 +44,9 @@ const createPackage = (
       // group's container shape, not the button's own toggle shape.
       .append('selected', {
         'outer-corner.corner-size': `${setName}.container.shape`,
+      })
+      .append(MEMBER_PATH, {
+        'inner-corner.corner-size.pressed': `${setName}.pressed.inner-corner.corner-size`,
       })
       .adjustTokens(fixFullShape, fixHalfCorner)
       // The pressed and selected sizes are declared on the slotted button, so
