@@ -1,0 +1,199 @@
+/**
+ * #655's reading: in WebKit, a shadow root connected after a change of
+ * `prefers-reduced-motion` keeps the result of its sheets' `@media` rule from
+ * before the change when no live root adopts its set of sheets at the change.
+ *
+ * WebKit shares one style resolver between shadow roots whose sheets are the
+ * same, keyed by the sheets' contents, in a document-level map. A change of the
+ * setting evaluates the media rules of connected roots' resolvers only. #401's
+ * repair, a rule inserted into the sheet and deleted, removes the map's entry
+ * through each live root that adopts the sheet. When every root with that set
+ * of sheets has been destroyed, or no longer has that set, the entry keeps the
+ * resolver built before the change, and a new root with the same sheets takes
+ * it.
+ *
+ * Each iteration: draws an element without the preference and removes it,
+ * keeps it, collects it or changes its set of sheets, turns the preference on,
+ * connects a new element and reads its custom property. The previous
+ * iteration's elements are alive at the change back, so each iteration starts
+ * with no shared resolver from before.
+ *
+ * Run, one engine at a time, from packages/material-x with this file copied to
+ * tests/shared-resolver-probe.browser.test.ts:
+ *   MX_TEST_ENGINES=webkit aube exec just test \
+ *     tests/shared-resolver-probe.browser.test.ts --silent=false
+ */
+import '../src/fab/fab.ts';
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { nextFrame, setReducedMotion } from './browser.ts';
+
+const ITERATIONS = 20;
+const REDUCE = '(prefers-reduced-motion: reduce)';
+
+// A page without material-x: an element whose root adopts a sheet with a
+// reduced-motion rule, and #401's repair on that sheet.
+const sheet = new CSSStyleSheet();
+sheet.replaceSync(`@media ${REDUCE} { :host { --m: 0; } }`);
+const other = new CSSStyleSheet();
+other.replaceSync(':host { display: block; }');
+
+matchMedia(REDUCE).addEventListener('change', () => {
+  sheet.insertRule(':host{}');
+  sheet.deleteRule(0);
+});
+
+customElements.define(
+  'x-probe',
+  class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' }).adoptedStyleSheets = [other, sheet];
+    }
+  },
+);
+
+// Option: a sheet that a change replaces, so a root connected after the change
+// has a set of sheets that no root had before it. Built by insertRule, which
+// WebKit's cache of parsed sheets doesn't share.
+let epoch = new CSSStyleSheet();
+epoch.insertRule(':host { --epoch: 0; }');
+matchMedia(REDUCE).addEventListener('change', () => {
+  epoch = new CSSStyleSheet();
+  epoch.insertRule(':host { --epoch: 0; }');
+});
+
+customElements.define(
+  'x-probe-epoch',
+  class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' }).adoptedStyleSheets = [
+        other,
+        sheet,
+        epoch,
+      ];
+    }
+  },
+);
+
+// Option rejected by this reading: a rule that script writes at each change in
+// place of the media rule. The shared resolver keeps the rules from before.
+const scripted = new CSSStyleSheet();
+scripted.replaceSync(':host { display: block; }');
+matchMedia(REDUCE).addEventListener('change', (event) => {
+  if (event.matches) {
+    scripted.insertRule(':host { --m: 0; }', scripted.cssRules.length);
+  } else {
+    scripted.deleteRule(scripted.cssRules.length - 1);
+  }
+});
+
+customElements.define(
+  'x-probe-scripted',
+  class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' }).adoptedStyleSheets = [
+        other,
+        scripted,
+      ];
+    }
+  },
+);
+
+type Kind = Readonly<{ name: string; property: string }>;
+
+const FAB: Kind = { name: 'mx-fab', property: '--_motion' };
+const PLAIN: Kind = { name: 'x-probe', property: '--m' };
+const EPOCH: Kind = { name: 'x-probe-epoch', property: '--m' };
+const SCRIPTED: Kind = { name: 'x-probe-scripted', property: '--m' };
+
+const refs: Array<WeakRef<HTMLElement>> = [];
+const kept: HTMLElement[] = [];
+
+function mount(kind: Kind): HTMLElement {
+  const element = document.createElement(kind.name);
+  element.textContent = 'Label';
+  document.body.append(element);
+  refs.push(new WeakRef(element));
+  return element;
+}
+
+/**
+ * Draws an element and removes it. Its own frame ends, so nothing of this
+ * module holds the element unless `keep`.
+ */
+async function drawAndRemove(kind: Kind, keep: boolean): Promise<void> {
+  const element = mount(kind);
+  await nextFrame();
+  await nextFrame();
+  element.remove();
+
+  if (keep) {
+    kept.push(element);
+  }
+}
+
+type Mode = 'kept' | 'collected' | 'sheet disabled';
+
+async function sequence(kind: Kind, mode: Mode): Promise<string> {
+  await setReducedMotion(false);
+  kept.length = 0;
+  await drawAndRemove(kind, mode !== 'collected');
+  let note = '';
+
+  if (mode === 'collected') {
+    // WebKit holds a removed element until a later update.
+    await nextFrame();
+    await commands.requestGC();
+    note = ` (${refs.filter((ref) => ref.deref()).length} elements alive)`;
+  } else if (mode === 'sheet disabled') {
+    // The kept root's set of sheets loses `other` without the map's entry
+    // being removed, so the repair at the change reaches no root with the
+    // entry's set.
+    other.disabled = true;
+    await nextFrame();
+  }
+
+  await setReducedMotion(true);
+
+  if (mode === 'sheet disabled') {
+    other.disabled = false;
+    await nextFrame();
+  }
+
+  const later = mount(kind);
+  await nextFrame();
+  const reading = getComputedStyle(later).getPropertyValue(kind.property);
+  later.remove();
+  kept.push(later);
+
+  return `${reading.trim() === '0' ? 'reads 0' : `STALE, reads ${JSON.stringify(reading)}`}${note}`;
+}
+
+const CASES: ReadonlyArray<readonly [Kind, Mode]> = [
+  [PLAIN, 'kept'],
+  [PLAIN, 'collected'],
+  [PLAIN, 'sheet disabled'],
+  [FAB, 'kept'],
+  [FAB, 'collected'],
+  [EPOCH, 'collected'],
+  [EPOCH, 'sheet disabled'],
+  [SCRIPTED, 'kept'],
+  [SCRIPTED, 'collected'],
+];
+
+it.for(CASES)('reading %s', { timeout: 900_000 }, async ([kind, mode]) => {
+  const lines: string[] = [];
+
+  for (let index = 0; index < ITERATIONS; index += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- one step at a time
+    lines.push(`${index}: ${await sequence(kind, mode)}`);
+  }
+
+  const stale = lines.filter((line) => line.includes('STALE')).length;
+  console.log(
+    `READING ${kind.name}, ${mode}: ${stale} stale of ${ITERATIONS}\n${lines.join('\n')}`,
+  );
+});

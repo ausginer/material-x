@@ -1,0 +1,23 @@
+"""#660 feature proof mutations: python3 mutate.py <name>, from packages/material-x.
+Each is a string replacement in src/core/utils/useCore.ts on a clean tree. `none` changes nothing."""
+import sys
+U = 'src/core/utils/useCore.ts'
+M = {
+    'none': [],
+    # The repair's sheet is new text each change: the same text at every change.
+    'same-text': [("sheet.replaceSync(`:host{}/*${changes}*/`);", "sheet.replaceSync(`:host{}`);")],
+    # The listener's replacement of the sheet.
+    'no-replacement': [("    changeSheet = createChangeSheet();\n", "")],
+    # The rule in the text: a text with no rule, still new at each change.
+    'no-rule': [("sheet.replaceSync(`:host{}/*${changes}*/`);", "sheet.replaceSync(`/*${changes}*/`);")],
+    # The sheet is not adopted at all (the repair's adoption).
+    'not-adopted': [("[...styles, hostSheet, changeSheet]", "[...styles, hostSheet]")],
+    # #401's insertion and deletion on the host sheet, with the repair kept.
+    'no-401': [("    hostSheet.insertRule(':host{}');\n    hostSheet.deleteRule(0);\n", "")],
+}
+name = sys.argv[1]
+for old, new in M[name]:
+    t = open(U).read()
+    if t.count(old) != 1:
+        sys.exit(f'{name}: {t.count(old)} matches')
+    open(U, 'w').write(t.replace(old, new))
