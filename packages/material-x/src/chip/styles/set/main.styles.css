@@ -1,0 +1,12 @@
+/*
+ * The set lays its chips out in rows that wrap: 8px apart inline and 16px
+ * apart between rows, Material's guidelines' "Placement" and its figure
+ * `guidelines-49` (`RD-154` 7). No token gives either. A page that wants one
+ * row that scrolls sets `flex-wrap` and `overflow` on the host.
+ */
+:host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 8px;
+}

@@ -1,0 +1,150 @@
+/*
+ * The assist, filter and suggestion chips: a native `<button class="host">`
+ * that is the chip's box, under a `display: contents` host.
+ *
+ * The label's space and the gap between a leading icon or the checkmark and
+ * the label are 8px, each measurements table's "Padding between elements"
+ * (`RD-154` 13). No token gives it.
+ */
+:host {
+  display: contents;
+}
+
+.host {
+  all: unset;
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  gap: 8px;
+  box-sizing: border-box;
+  block-size: var(--_container-height);
+  max-inline-size: 100%;
+  /* The outline is the border, inside the padding that the tokens give. */
+  padding-inline: calc(var(--_leading-space) - var(--_outline-width))
+    calc(var(--_trailing-space) - var(--_outline-width));
+  border: var(--_outline-width) solid var(--_outline-color);
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color, transparent);
+  color: var(--_label-text-color);
+  font-family: var(--_label-text-type-font-name);
+  font-size: var(--_label-text-type-font-size);
+  font-weight: var(--_label-text-type-font-weight);
+  letter-spacing: var(--_label-text-type-font-tracking);
+  line-height: var(--_label-text-type-line-height);
+  white-space: nowrap;
+  cursor: default;
+  user-select: none;
+}
+
+:host(:state(elevated)) {
+  --_outline-width: 0px;
+
+  .host::before,
+  .host::after {
+    content: '';
+  }
+}
+
+:host:has(.icon:has-slotted),
+:host(:state(selected)) {
+  --_leading-space: var(--_icon-leading-space);
+}
+
+.label {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon {
+  display: contents;
+}
+
+.icon::slotted(*) {
+  flex: none;
+  inline-size: var(--_icon-size);
+  block-size: var(--_icon-size);
+  font-size: var(--_icon-size);
+  color: var(--_icon-color);
+  pointer-events: none;
+}
+
+.host:focus-visible {
+  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
+  outline-offset: var(--_focus-indicator-outline-offset);
+}
+
+.host:focus-visible > .ripple::before {
+  background-color: var(--_focus-layer-color);
+  opacity: var(--_focus-layer-opacity, 0);
+}
+
+:host(:state(disabled)) {
+  .host {
+    border-color: color-mix(
+      in srgb,
+      var(--_outline-color),
+      transparent calc(100% - var(--_outline-opacity, 1) * 100%)
+    );
+    background-color: color-mix(
+      in srgb,
+      var(--_container-color, transparent),
+      transparent calc(100% - var(--_container-opacity, 1) * 100%)
+    );
+    color: color-mix(
+      in srgb,
+      var(--_label-text-color),
+      transparent calc(100% - var(--_label-text-opacity, 1) * 100%)
+    );
+  }
+
+  .icon::slotted(*) {
+    color: color-mix(
+      in srgb,
+      var(--_icon-color),
+      transparent calc(100% - var(--_icon-opacity, 1) * 100%)
+    );
+  }
+}
+
+/*
+ * Forced colors replace the fill and the shadow, so an elevated chip draws a
+ * 1px edge along its shape, and a flat chip keeps its border (`RD-154` 12).
+ */
+@media (forced-colors: active) {
+  :host(:state(elevated)) .host:not(:focus-visible) {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+
+  :host(:state(disabled)) {
+    .host {
+      color: GrayText;
+      border-color: GrayText;
+    }
+
+    .icon::slotted(*) {
+      color: GrayText;
+    }
+  }
+
+  :host(:state(elevated):state(disabled)) .host:not(:focus-visible) {
+    outline-color: GrayText;
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_container-color: initial;
+    --_container-opacity: initial;
+    --_focus-layer-color: initial;
+    --_focus-layer-opacity: initial;
+    --_icon-opacity: initial;
+    --_label-text-opacity: initial;
+    --_outline-opacity: initial;
+  }
+}

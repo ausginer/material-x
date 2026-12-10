@@ -18,6 +18,7 @@
     "button-group",
     "card",
     "checkbox",
+    "chip",
     "dialog",
     "custom-elements.json",
     "divider",
@@ -96,6 +97,26 @@
     "./checkbox/checkbox.js": {
       "types": "./checkbox/checkbox.d.ts",
       "default": "./checkbox/checkbox.js"
+    },
+    "./chip/assist-chip.js": {
+      "types": "./chip/assist-chip.d.ts",
+      "default": "./chip/assist-chip.js"
+    },
+    "./chip/chip-set.js": {
+      "types": "./chip/chip-set.d.ts",
+      "default": "./chip/chip-set.js"
+    },
+    "./chip/filter-chip.js": {
+      "types": "./chip/filter-chip.d.ts",
+      "default": "./chip/filter-chip.js"
+    },
+    "./chip/input-chip.js": {
+      "types": "./chip/input-chip.d.ts",
+      "default": "./chip/input-chip.js"
+    },
+    "./chip/suggestion-chip.js": {
+      "types": "./chip/suggestion-chip.d.ts",
+      "default": "./chip/suggestion-chip.js"
     },
     "./dialog/dialog.js": {
       "types": "./dialog/dialog.d.ts",
