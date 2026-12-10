@@ -1,33 +1,46 @@
 # `mx-tooltip` and `mx-rich-tooltip` — implementer's report
 
-**Status: stopped on a contract question, returned to the architect.** Written by the implementer on 2026-12-10, on the coordinator's task for #680, on `material-x/tooltip-1` from `543d7fbc8` with `origin/main` merged in (#693 included), implementing [`repo:RD-155`](../decisions/RD-155.md) as amended three times and [the plan](tooltip-plan.md). The first stop, at `df7285b0d`, on anchors without a box, is ruled by the decision's second and third amendments.
+**Status: implemented, for the feature proof. The visual rows' baselines aren't recorded.** Written by the implementer on 2026-12-10, on the coordinator's task for #680, on `material-x/tooltip-1` from `555c4324a`, implementing [`repo:RD-155`](../decisions/RD-155.md) as amended four times and [the plan](tooltip-plan.md). `origin/main` is merged in at `5b4630c4d`, `mx-snackbar` (#673) included. The two stops, at `df7285b0d` on anchors without a box and at `8272a5a7b` on a touch's release, are ruled by the decision's second to fourth amendments.
 
-## What stops the unit
+## What is implemented
 
-**A touch released on the anchor closes the tooltip at once in Chromium,** where `RD-155` property 4 says it hides 1500 ms after the touch ends. T10's row with real touch input fails: the tooltip is open at 500 ms and closed right after the release ([probe](probes/touch-release.browser.test.ts.txt), [readings](checks/touch-release.txt), Chromium 158):
+The plan's work items 1 to 5, at the source paths:
 
-- Playwright's touch through CDP, held 100, 700 or 1200 ms on a page `<button>`, ends in `pointerup`, `touchend` and a `click`, and no `contextmenu`. An open `hint` popover is open in the `pointerup` and `touchend` listeners and closed in the `click` listener: the platform's light dismiss of a press outside the popover, which property 2 names, takes it at the tap.
-- `preventDefault()` on `touchstart` or `touchend` cancels the `click` and keeps the popover open. On `pointerdown` or `pointerup` it changes nothing.
-- `mx-tooltip` around an `mx-icon-button`, held 700 ms: open before the release, closed 100 ms after it.
+- **The elements** (`RD-155` properties 1 to 10): `src/tooltip/`, with the host of `display: inline-grid` named by `anchor-name: --mx-tooltip`, the popover's `position-anchor`, and `showPopover()` with no `source`. The shared module is `useTooltipBehavior.ts`.
+- **The long press's release** (property 4, fourth amendment): when a touch has been held on the anchor for 500 ms, the host's `touchend` listener calls `preventDefault()` on that touch's `touchend`. A shorter touch's `touchend` is left as it is. The listener is on the host and isn't passive, as no `touchend` listener on an element is by default.
+- **The native element** (property 15): `src/core/utils/nativeElements.ts`, a `WeakMap` that imports no element, set by the button family through `useButtonBehavior`, the FAB family through `useFABBehavior`, `mx-navigation-item` and `mx-search-bar`.
+- **The entries:** `files.json`, `package.json`'s `files` and exports, `react.ts`, `preflight-restore.css`.
+- **The rows:** T1 to T4, T6 and T7 in `tests/tooltip/tooltip.spec.browser.test.ts` and `rich-tooltip.spec.browser.test.ts`, with the two packages registered in `tests/support/visual-contracts.node.ts`; T5, T8 to T16 and T18 to T22 in `tooltip.browser.test.ts` and `rich-tooltip.browser.test.ts`; T17 in `tooltip-motion.browser.test.ts`; V1 to V8 in `tooltip.visual.browser.test.ts`. The suites that list elements list both: `axe` (each open), `hidden` (each open, beside T16's own row), `reduced-motion` (each opening), `traits-baseline` (`RichTooltipLike`, and the snapshot), and those that read `files.json`.
+- **The documentation:** `src/tooltip/tooltip.mdx`, `rich-tooltip.mdx` and their stories, on the plan's list.
 
-Properties 2 and 4 disagree for a touch, and the plan's rows assume property 4. Firefox and WebKit weren't read: Playwright holds touch input only in Chromium, and the HTML standard's light dismiss runs on every press outside a `hint` popover. **The question for the architect, and the owner's if it changes the contract:**
+The rich sheet's padding with actions, `:host(:state(has-action))`, which the stop said no row read, is read by T2's configuration rows: 8px below the actions, 12px below the text without them.
 
-- (a) **A long press that shows the tooltip cancels the touch's default,** by `preventDefault()` on the `touchend` that ends it, from a listener on the host that isn't passive. The platform then neither clicks the anchor nor closes the tooltip, which hides 1500 ms later as property 4 says. A long press then doesn't activate the anchor, as Compose's tooltip on Android doesn't. The probe read it in Chromium only.
-- (b) **The platform's behaviour stands:** a tooltip shown by a long press closes when the touch ends, and the anchor gets the touch's `click`. Property 4's hiding after a touch and T10's rows change.
+## Verification, in Chromium 158
 
-Nothing else of the plan depends on the answer: only the touch path of the shared module and T10's rows.
+- `tests/tooltip/` in the browser project: 98 rows pass and 2 skip, the motion rows for an engine that doesn't transition `overlay`. With the suites that list elements, 663 pass and 2 skip on the merge.
+- The spec project, `tests/tooltip/`: 62 pass. The node project, `tests/`: 586 pass, the two registered contracts included.
+- `fmt`, `lint` and the package's `typecheck` pass on the changed files, and on the merge.
+- The visual rows run only in CI. A scratch copy, run once and deleted, read in place of each screenshot that every tooltip of the row was open and inside the frame, that the `settings` glyph's font had loaded, and that V7's focus was on the first action.
 
-## What is committed
+**Witnesses** ([readings](checks/witnesses.txt), [runner](checks/witnesses/mutate.py)): each mutation that the plan lists fails the rows it names. Three of the rows didn't fail on their witness as first written, and were strengthened:
 
-Provisional, at the source paths, on the plan's work items 1 to 3:
+- T5's line of text: an `inline-block` host was the anchor's box in a line no taller than the anchor. The line is 48px now, where the host's strut makes it taller.
+- T9's click row: without the `:focus-visible` test, the click's focus showed the tooltip and the same click's light dismiss closed it before the row read it. The row counts openings now.
+- T8's gap row: the plan's mutation, only the anchor's pointer keeping the tooltip, needs `pointerover` from the tooltip ignored as well as `pointerout` to it, which the reading changes.
 
-- **The host and the placement** (`RD-155` properties 1 to 3): the host is `display: inline-grid` with `anchor-name: --mx-tooltip`, the popover's `position-anchor` is that name, and `showPopover()` takes no `source`.
-- **The native element** (property 15): `src/core/utils/nativeElements.ts`, a `WeakMap` from a host to its native element that imports no element. The button family (through `useButtonBehavior`), the FAB family (through `useFABBehavior`), `mx-navigation-item` and `mx-search-bar` set their entry. The tooltip tests `:focus-visible` on the anchor's entry, or on the anchor without one, and no longer reads the focused element through the event's composed path.
-- **Focus** (property 8): at the popover's `beforetoggle` to closed, when one of the tooltip's slotted text or action elements matches `:focus-within`, the tooltip focuses its anchor. A press outside has moved focus before the platform closes the popover, so it leaves focus there.
-- **The persistent toggle** (property 5): the open state is read at the anchor's `pointerdown`, before the `auto` popover's light dismiss, and a keyboard's `click` reads it at the click.
-- **The entries:** `files.json`, `package.json`'s `files` and the exports that the build writes, `react.ts` and `preflight-restore.css`.
-- **Rows:** `tests/tooltip/tooltip.browser.test.ts` (T5, T8, T9, T11, T13, T18, T20 to T22) and `rich-tooltip.browser.test.ts` (T10, T12, T14, T15, T19), with `tooltip.fixtures.ts`. In Chromium, 82 of 83 pass, T10's real touch row failing as above. T19's button-family rows hold with #693 merged. The node suites that list the entries, and the button, FAB, navigation item, search bar and private-property suites, pass. `fmt`, `lint` and the package's `typecheck` pass on the changed files.
+**A row that failed outside its witnesses.** T10's release row with real touch input, _should not click the anchor at the release of a long press_, failed in 2 of about 30 runs of the two browser files, each while other processes ran on the machine, with no detail kept. It passed in 6 runs alone and in 12 runs of the two files with nothing else running. One other run failed every focus row whose anchor is a package element, as if the registration were missing. It ran while `just size` rebuilt the package's modules, which is the probable cause, not established.
 
-## Not done
+## Size
 
-The spec rows T1 to T4, T6 and T7; T16 in `hidden.browser.test.ts`; T17 and the reduced-motion and other suites that list elements; the visual rows V1 to V8; the documentation pages and stories; the witnesses; the size reading; Firefox's and WebKit's runs. The rich sheet's `:host(:state(has-action))` padding relies on `useHasSlottedPolyfill`'s `has-action` state, which no row reads yet.
+Brotli, by composition ([readings](checks/size.txt)), on `aa10ce931`'s source: `tooltip/tooltip` 2497 B and `tooltip/rich-tooltip` 3252 B, under the plan's 3 KB and 4 KB. `complete` reads 48010 B, against 46785 B without the two entries, so the tooltips add 1225 B. The registration adds 15 B to `button/button` (6006 → 6021), 13 B to `button/icon-button` (6273 → 6286), 12 B to `fab/fab`, 18 B to `navigation/navigation-item` and 10 B to `search/search-bar`, and 0 B to `complete`. The built `tooltip/tooltip.js` and its shared module import no element's module.
+
+## Not done, and limits
+
+- **The visual rows' baselines:** the pull request needs `record-baselines` for V1 to V8, eight new images, none changed.
+- **Firefox and WebKit** aren't run here, by the rule for implementers; CI's run on the head reads them. The feature proof reads Firefox's and WebKit's trees for T15 and T19 with a probe, as the plan says.
+- **`RD-155`'s status sentence** names the pull request in a commit after it opens.
+- Not read, as the plan lists them: a real long press in Firefox and WebKit and on a phone, and the production build's sheets.
+
+## Next
+
+The feature proof of the unit, once `verify` passes on the head and the baselines are recorded.
