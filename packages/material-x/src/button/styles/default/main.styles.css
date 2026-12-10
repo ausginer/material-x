@@ -119,6 +119,16 @@
 }
 
 /*
+ * The press wave: the pressed state's opacity, hovered or not. A press under
+ * the pointer also hovers the host, and the hovered state's opacity is the
+ * ripple's own, so the wave takes its opacity here. It is more specific than
+ * the ripple's rule. The ripple's fade animates the opacity from this value.
+ */
+:host .ripple::after {
+  opacity: var(--_press-layer-opacity);
+}
+
+/*
  * Forced colors replace the container's fill, so a container that Material
  * draws by a fill or an elevation keeps an edge, and a checked container is a
  * Highlight fill under HighlightText. A text, outlined or standard button draws no container. The

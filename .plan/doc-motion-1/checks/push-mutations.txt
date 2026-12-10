@@ -1,0 +1,54 @@
+# checks/push-mutate.sh runs of tests/reduced-motion-document.browser.test.ts in slot b on 2026-12-10, at abcd310ae with the new rows; Playwright's engines.
+## none, chromium
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+## assign, chromium
+ packages/material-x/src/core/utils/useCore.ts | 2 +-
+     × should keep the page’s adopted sheets in order and add one sheet after them
+     × should keep the value that the page’s sheet sets on the root
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 40 passed (42)
+## per-element, chromium
+ packages/material-x/src/core/utils/useCore.ts | 2 +-
+     × should keep the page’s adopted sheets in order and add one sheet after them
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+## none, firefox
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+## assign, firefox
+ packages/material-x/src/core/utils/useCore.ts | 2 +-
+     × should keep the page’s adopted sheets in order and add one sheet after them
+     × should keep the value that the page’s sheet sets on the root
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 40 passed (42)
+## per-element, firefox
+ packages/material-x/src/core/utils/useCore.ts | 2 +-
+     × should keep the page’s adopted sheets in order and add one sheet after them
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+## none, webkit
+       × should follow reduce for a new element in the page’s listener
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+## assign, webkit
+ packages/material-x/src/core/utils/useCore.ts | 2 +-
+     × should keep the page’s adopted sheets in order and add one sheet after them
+     × should keep the value that the page’s sheet sets on the root
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 40 passed (42)
+## per-element, webkit
+ packages/material-x/src/core/utils/useCore.ts | 2 +-
+     × should keep the page’s adopted sheets in order and add one sheet after them
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+# The unmutated WebKit run above failed one of property 1's rows. Run again, unmutated, in WebKit:
+# with the new rows, 5 more runs: 42 of 42 pass in each.
+# the file as at abcd310ae, without them, 3 runs: 40 of 40 pass in each.

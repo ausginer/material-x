@@ -19,12 +19,6 @@ const NavigationRailConstructor: Composed<
 > = compose(NavigationCore);
 
 /**
- * @tag mx-navigation-rail
- *
- * @summary Navigation rails let people switch between a page's main
- * destinations in medium and larger windows.
- *
- * @description
  * The rail is a `navigation` landmark: name it with `aria-label`. It doesn't
  * position itself, so the page places it on the window's leading edge and sets
  * its block size. Its content scrolls when it is taller than the rail. The
@@ -40,6 +34,11 @@ const NavigationRailConstructor: Composed<
  * clips them until it reaches it.
  *
  * Tab visits the menu button, the FAB, then each item.
+ *
+ * @tag mx-navigation-rail
+ *
+ * @summary Navigation rails let people switch between a page's main
+ * destinations in medium and larger windows.
  *
  * @attr {boolean} expanded - Expands the rail, with the label beside each
  * item's icon. The expanded rail is 220px wide unless the page sets its

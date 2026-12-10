@@ -1,0 +1,50 @@
+# node ../probes/read-pages.ts .docs packages/material-x/custom-elements.json, on the Storybook built at 886f976c3 (nx run @ydinjs/material-x:docs:build), in Chromium
+37 docs entries, 35 with a Summary heading
+badge--docs: 1 element(s) under Summary, 1 manifest summary (mx-badge), nothing after; 6 API cells
+button-group-standard--docs: 1 element(s) under Summary, 1 manifest summary (mx-button-group), nothing after; 10 API cells
+button-group-connected--docs: 1 element(s) under Summary, 1 manifest summary (mx-connected-button-group), nothing after; 11 API cells
+button-regular--docs: 1 element(s) under Summary, 1 manifest summary (mx-button), nothing after; 18 API cells
+button-icon--docs: 1 element(s) under Summary, 1 manifest summary (mx-icon-button), nothing after; 16 API cells
+button-link--docs: 1 element(s) under Summary, 1 manifest summary (mx-link-button), nothing after; 18 API cells
+button-link-icon--docs: 1 element(s) under Summary, 1 manifest summary (mx-link-icon-button), nothing after; 19 API cells
+button-split--docs: 1 element(s) under Summary, 1 manifest summary (mx-split-button), nothing after; 23 API cells
+button-switch--docs: 1 element(s) under Summary, 1 manifest summary (mx-switch-button), nothing after; 23 API cells
+button-switch-icon--docs: 1 element(s) under Summary, 1 manifest summary (mx-switch-icon-button), nothing after; 23 API cells
+card--docs: 1 element(s) under Summary, 1 manifest summary (mx-card), nothing after; 9 API cells
+interactive-card--docs: 3 element(s) under Summary, 2 manifest summaries (mx-link-card, mx-button-card), P after; 20 API cells
+checkbox--docs: 1 element(s) under Summary, 1 manifest summary (mx-checkbox), nothing after; 14 API cells
+dialog--docs: 2 element(s) under Summary, 1 manifest summary (mx-dialog), P after; 12 API cells
+divider--docs: 1 element(s) under Summary, 1 manifest summary (mx-divider), nothing after; 7 API cells
+fab-extended--docs: 1 element(s) under Summary, 1 manifest summary (mx-fab), nothing after; 17 API cells
+fab-regular--docs: 1 element(s) under Summary, 1 manifest summary (mx-fab), nothing after; 17 API cells
+fab-link--docs: 1 element(s) under Summary, 1 manifest summary (mx-link-fab), nothing after; 18 API cells
+icon--docs: 1 element(s) under Summary, 1 manifest summary (mx-icon), nothing after; 6 API cells
+list--docs: 1 element(s) under Summary, 1 manifest summary (mx-list), nothing after; 46 API cells
+loading-indicator--docs: 1 element(s) under Summary, 1 manifest summary (mx-loading-indicator), nothing after; 6 API cells
+menu--docs: 1 element(s) under Summary, 1 manifest summary (mx-menu), nothing after; 14 API cells
+navigation-bar--docs: 1 element(s) under Summary, 1 manifest summary (mx-navigation-bar), nothing after; 14 API cells
+navigation-rail--docs: 1 element(s) under Summary, 1 manifest summary (mx-navigation-rail), nothing after; 7 API cells
+circular-progress-indicator--docs: 1 element(s) under Summary, 1 manifest summary (mx-circular-progress-indicator), nothing after; 8 API cells
+linear-progress-indicator--docs: 1 element(s) under Summary, 1 manifest summary (mx-linear-progress-indicator), nothing after; 8 API cells
+radio--docs: 1 element(s) under Summary, 1 manifest summary (mx-radio), nothing after; 13 API cells
+search--docs: 2 element(s) under Summary, 1 manifest summary (mx-search-view), P after; 17 API cells
+select--docs: 1 element(s) under Summary, 1 manifest summary (mx-select), nothing after; 38 API cells
+shape--docs: 3 element(s) under Summary, 0 manifest summaries (), P DIV DIV after; 0 API cells
+slider--docs: 1 element(s) under Summary, 1 manifest summary (mx-slider), nothing after; 20 API cells
+switch--docs: 1 element(s) under Summary, 1 manifest summary (mx-switch), nothing after; 13 API cells
+text-field-multiline--docs: 1 element(s) under Summary, 1 manifest summary (mx-multiline-text-field), nothing after; 36 API cells
+text-field-regular--docs: 1 element(s) under Summary, 1 manifest summary (mx-text-field), nothing after; 37 API cells
+top-app-bar--docs: 1 element(s) under Summary, 1 manifest summary (mx-top-app-bar), nothing after; 8 API cells
+
+514 API cells are a manifest description, 101 of them with a code span; each one's <code> elements are checked
+mx-button's witness cells:
+  Name submitted with form data. → <code>: []
+  Native button type. Defaults to "submit" when inside a form. → <code>: ["\"submit\""]
+  Overrides press transition duration. Under prefers-reduced-motion: reduce, the shape and the padding change at once, and the colours keep this duration. → <code>: ["prefers-reduced-motion: reduce"]
+
+5 problem(s)
+card--docs: shows a paragraph of mx-card's description: A horizontal mx-divider that is a direct child of the card reaches the card's ed
+card--docs: shows a paragraph of mx-card's description: A page's outline on an outlined card replaces the card's.
+circular-progress-indicator--docs: shows a paragraph of mx-circular-progress-indicator's description: The indicator is a square inline box, 40px, or 48px with wavy. Set its inline-si
+linear-progress-indicator--docs: shows a paragraph of mx-linear-progress-indicator's description: The indicator is a block that fills its container's inline size, up to 3840px. S
+shape--docs: no <p> under Summary is a manifest summary: <p>Material's 35 shapes, from Compose's <code class="css-ztvjyi">MaterialShapes</code>, as CSS custom properties. Each shape is a file, <code class="css-ztvjyi">@ydinjs/material-x/shape/&lt;name&gt;.css</code>, which defines <code class="css-ztvjyi">--md-shape-&lt;name&gt;</code> as a <code class="css-ztvjyi">polygon()</code>. Use it with <code class="css-ztvjyi">clip-path</code> on any element.</ | <div class="sbdocs sbdocs-preview sb-unstyled css-1l25kea"><div class="docs-story css-1cvjpgl"><div scale="1" class="css-1kbotm3"><div class="innerZoomElementWrapper"><div><div id="story--shape--gallery" class="sb-story sb-unstyled" data-story-block="true"><div id="story--shape--gallery-inner" data-name="Gallery" lang="en"><div class="_layout_6imkb_1"><div style="display: grid; grid-template-colum | <div class="sbdocs sbdocs-preview-actions css-ct7rbi"><div class="css-vhjnte"><button role="switch" aria-checked="false" lang="en" aria-expanded="false" aria-controls="react-aria6886414630-_r_2_" class="docblock-code-toggle css-o7if34"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.982 1.632a.5.5 0 00-.964-.263l-3 11a.5.5 0 10.964.263l3-1

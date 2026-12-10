@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# #660 feature proof: run.sh <engine> <mutation|no-repair> <runs> <file> [-t pattern]
+# From packages/material-x. Waits before each run until no other vitest runs,
+# and notes when one started during the run.
+set -uo pipefail
+P="${PROBE:?}"
+engine="${1:?}" name="${2:?}" runs="${3:?}" file="${4:?}"; shift 4
+others() { pgrep -f 'node .*vitest' | grep -v -x "$$" || true; }
+for i in $(seq 1 "$runs"); do
+  while [ -n "$(others)" ]; do sleep 5; done
+  if [ "$name" = no-repair ]; then git show db64448d8:packages/material-x/src/core/utils/useCore.ts > src/core/utils/useCore.ts
+  else python3 "$P/mutate.py" "$name" || exit 1; fi
+  MX_TEST_ENGINES=$engine aube exec vitest run -c vitest.config.ts --project 'browser*' "$file" "$@" > "$P/last.txt" 2>&1 &
+  pid=$!; overlap=""
+  while kill -0 $pid 2>/dev/null; do
+    sleep 3
+    for o in $(pgrep -f 'node .*vitest'); do
+      grep -q "worktrees/d/" /proc/$o/cmdline 2>/dev/null || overlap=" (another vitest ran during the run)"
+    done
+  done
+  git checkout -q -- src
+  echo "$engine $name run $i: $(grep -E '^ +Tests ' "$P/last.txt" | sed -E 's/ +Tests +//')$overlap"
+  grep -E '^ FAIL .*>|AssertionError' "$P/last.txt" | sed -E 's/ [0-9]+ms$//' | sort -u | sed 's/^/    /'
+done

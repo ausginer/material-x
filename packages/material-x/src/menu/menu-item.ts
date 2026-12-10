@@ -31,11 +31,6 @@ const MenuItemConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-menu-item
- *
- * @summary An item of an `mx-menu`.
- *
- * @description
  * An item is a child of an `mx-menu`. It takes focus from the menu's keys and
  * from a press, and has no tab stop: it writes `tabindex="-1"` when it
  * connects without a `tabindex`.
@@ -44,6 +39,10 @@ const MenuItemConstructor: Composed<
  * the `click` reaches the menu, the menu closes, unless a listener cancelled
  * it. A `click` stopped before it reaches the menu closes nothing. Listen for
  * `click` to act on the item. Activation changes no state of the item.
+ *
+ * @tag mx-menu-item
+ *
+ * @summary An item of an `mx-menu`.
  *
  * @attr {boolean} disabled - Disables the item. It still takes focus, so that
  *   a screen reader finds it, and it fires no `click`.

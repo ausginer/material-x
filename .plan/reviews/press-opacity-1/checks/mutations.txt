@@ -1,0 +1,27 @@
+# mutation A: the rule ':host .ripple::after { opacity: var(--_press-layer-opacity); }' removed from src/button/styles/default/main.styles.css
+## chromium
+      Tests  10 failed (10)
+AssertionError: expected 0.08 to be 0.1 // Object.is equality
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+## firefox
+      Tests  10 failed (10)
+AssertionError: expected 0.08 to be 0.1 // Object.is equality
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+## webkit
+      Tests  10 failed (10)
+AssertionError: expected 0.08 to be 0.1 // Object.is equality
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+# mutation B: 'press-layer.opacity' removed from src/button/styles/default/tokens.ts's general special tokens
+## chromium
+      Tests  1 failed | 9 passed (10)
+AssertionError: expected 1 to be 0.1 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## firefox
+      Tests  1 failed | 9 passed (10)
+AssertionError: expected 1 to be 0.1 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## webkit
+      Tests  1 failed | 9 passed (10)
+AssertionError: expected 1 to be 0.1 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+(chromium, mutation B: the failing row is 'mx-button', the one with no colour; the other 9 take the value from their colour's own entry)

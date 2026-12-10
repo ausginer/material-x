@@ -268,10 +268,11 @@ path {
 
 /*
  * Only the indeterminate lines show activity, and the wave doesn't travel
- * (`repo:RD-84` property 4). A change of the value or of the amplitude takes no
- * time through the host sheet's multiplier (`repo:RD-148`).
+ * (`repo:RD-84` property 4), where the document sheet's reduced-motion
+ * multiplier is 0 (`repo:RD-153`). A change of the value or of the amplitude
+ * takes no time through the multiplier.
  */
-@media (prefers-reduced-motion: reduce) {
+@container style(--_motion: 0) {
   :host(:state(wavy)) .indicator {
     animation: none;
   }

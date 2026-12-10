@@ -12,13 +12,13 @@ export type IconCSSProperties = Readonly<{
 }>;
 
 /**
- * @tag mx-icon
- *
- * @summary Icons display a single symbol from an icon font.
- *
  * The content is hidden from assistive technology, so it is in no accessible
  * name, and a page doesn't set `aria-hidden` itself. An icon with a meaning
  * takes `role="img"` and `aria-label`.
+ *
+ * @tag mx-icon
+ *
+ * @summary Icons display a single symbol from an icon font.
  *
  * @slot - Icon glyph text/content.
  *

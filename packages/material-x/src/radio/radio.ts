@@ -31,11 +31,6 @@ const RadioConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-radio
- *
- * @summary Radio buttons allow users to select one option from a set.
- *
- * @description
  * This is a controlled component — it does not manage its own state. The host
  * application is responsible for updating `checked` in response to
  * `change`/`input` events.
@@ -57,6 +52,10 @@ const RadioConstructor: Composed<
  * native radio grouping does not apply: same-named radios can all be `checked`
  * at once. Enforcing one selection per group, arrow-key roving, and
  * `role="radiogroup"` semantics are the host application's responsibility.
+ *
+ * @tag mx-radio
+ *
+ * @summary Radio buttons allow users to select one option from a set.
  *
  * @attr {boolean} checked - Whether this radio button is selected.
  * @attr {boolean} disabled - Disables interaction and form participation.

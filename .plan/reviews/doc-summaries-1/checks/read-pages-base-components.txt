@@ -1,0 +1,183 @@
+# node ../probes/read-pages.ts on a build of 886f976c3 with .storybook/docs/ApiTables.tsx and SummaryOrWarning.tsx as at f5b0ee879, the source then restored
+37 docs entries, 35 with a Summary heading
+badge--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 6 API cells
+button-group-standard--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 10 API cells
+button-group-connected--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 11 API cells
+button-regular--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 18 API cells
+button-icon--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 16 API cells
+button-link--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 18 API cells
+button-link-icon--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 19 API cells
+button-split--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 23 API cells
+button-switch--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 23 API cells
+button-switch-icon--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 23 API cells
+card--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 9 API cells
+interactive-card--docs: 1 element(s) under Summary, 0 manifest summaries (), P after; 20 API cells
+checkbox--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 14 API cells
+dialog--docs: 1 element(s) under Summary, 0 manifest summaries (), P after; 12 API cells
+divider--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 7 API cells
+fab-extended--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 17 API cells
+fab-regular--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 17 API cells
+fab-link--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 18 API cells
+icon--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 6 API cells
+list--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 46 API cells
+loading-indicator--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 6 API cells
+menu--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 14 API cells
+navigation-bar--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 14 API cells
+navigation-rail--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 7 API cells
+circular-progress-indicator--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 8 API cells
+linear-progress-indicator--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 8 API cells
+radio--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 13 API cells
+search--docs: 1 element(s) under Summary, 0 manifest summaries (), P after; 17 API cells
+select--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 38 API cells
+shape--docs: 3 element(s) under Summary, 0 manifest summaries (), P DIV DIV after; 0 API cells
+slider--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 20 API cells
+switch--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 13 API cells
+text-field-multiline--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 36 API cells
+text-field-regular--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 37 API cells
+top-app-bar--docs: 0 element(s) under Summary, 0 manifest summaries (), nothing after; 8 API cells
+
+413 API cells are a manifest description, 0 of them with a code span; each one's <code> elements are checked
+mx-button's witness cells:
+  Name submitted with form data. → <code>: []
+
+140 problem(s)
+badge--docs: no <p> under Summary is a manifest summary: 
+button-group-standard--docs: no <p> under Summary is a manifest summary: 
+button-group-connected--docs: no <p> under Summary is a manifest summary: 
+button-regular--docs: no <p> under Summary is a manifest summary: 
+button-regular--docs: API cell with a backtick: Native button type. Defaults to `"submit"` when inside a form.
+button-regular--docs: API cell with a backtick: Overrides press transition duration. Under `prefers-reduced-motion: reduce`, the shape and the padding change at once, a
+button-icon--docs: no <p> under Summary is a manifest summary: 
+button-icon--docs: API cell with a backtick: Overrides press transition duration. Under `prefers-reduced-motion: reduce`, the shape and the padding change at once, a
+button-link--docs: no <p> under Summary is a manifest summary: 
+button-link--docs: API cell with a backtick: Navigation target (for example `_blank`).
+button-link--docs: API cell with a backtick: Overrides press transition duration. Under `prefers-reduced-motion: reduce`, the shape and the padding change at once, a
+button-link-icon--docs: no <p> under Summary is a manifest summary: 
+button-link-icon--docs: API cell with a backtick: Navigation target (for example `_blank`).
+button-link-icon--docs: API cell with a backtick: Overrides press transition duration. Under `prefers-reduced-motion: reduce`, the shape and the padding change at once, a
+button-split--docs: no <p> under Summary is a manifest summary: 
+button-split--docs: API cell with a backtick: Overrides press transition duration. Under `prefers-reduced-motion: reduce`, the shape and the padding change at once, a
+button-switch--docs: no <p> under Summary is a manifest summary: 
+button-switch--docs: API cell with a backtick: Shows the error display: `:state(error)`, and the control announced as invalid. Material defines no error appearance for
+button-switch--docs: API cell with a backtick: Announces the control as required. It doesn't change validity, block submission or make `:required` match.
+button-switch--docs: API cell with a backtick: Overrides press transition duration. Under `prefers-reduced-motion: reduce`, the shape and the padding change at once, a
+button-switch--docs: API cell with a backtick: Fired after `click` when the switch is activated. The switch is controlled: activation doesn't change `checked`.
+button-switch--docs: API cell with a backtick: Fired after `input` when the switch is activated.
+button-switch-icon--docs: no <p> under Summary is a manifest summary: 
+button-switch-icon--docs: API cell with a backtick: Shows the error display: `:state(error)`, and the control announced as invalid. Material defines no error appearance for
+button-switch-icon--docs: API cell with a backtick: Announces the control as required. It doesn't change validity, block submission or make `:required` match.
+button-switch-icon--docs: API cell with a backtick: Overrides press transition duration. Under `prefers-reduced-motion: reduce`, the shape and the padding change at once, a
+button-switch-icon--docs: API cell with a backtick: Fired after `click` when the switch is activated. The switch is controlled: activation doesn't change `checked`.
+button-switch-icon--docs: API cell with a backtick: Fired after `input` when the switch is activated.
+card--docs: no <p> under Summary is a manifest summary: 
+card--docs: API cell with a backtick: Overrides the space between the container's block edges and the content. Set both to `0` for full-bleed content.
+card--docs: API cell with a backtick: Overrides the space between the container's inline edges and the content. Set both to `0` for full-bleed content.
+card--docs: shows a paragraph of mx-card's description: A horizontal mx-divider that is a direct child of the card reaches the card's ed
+card--docs: shows a paragraph of mx-card's description: A page's outline on an outlined card replaces the card's.
+interactive-card--docs: no <p> under Summary is a manifest summary: <p><code class="css-ztvjyi">mx-link-card</code> and <code class="css-ztvjyi">mx-button-card</code> are cards that are directly actionable: the whole card is one link or one button. They have <code class="css-ztvjyi">mx-card</code>'s variants, slot and CSS properties, and add the hovered, focused and pressed states.</p>
+interactive-card--docs: API cell with a backtick: Navigation target (for example `_blank`).
+interactive-card--docs: API cell with a backtick: Overrides the space between the container's block edges and the content. Set both to `0` for full-bleed content.
+interactive-card--docs: API cell with a backtick: Overrides the space between the container's inline edges and the content. Set both to `0` for full-bleed content.
+interactive-card--docs: API cell with a backtick: Overrides the space between the container's block edges and the content. Set both to `0` for full-bleed content.
+interactive-card--docs: API cell with a backtick: Overrides the space between the container's inline edges and the content. Set both to `0` for full-bleed content.
+checkbox--docs: no <p> under Summary is a manifest summary: 
+checkbox--docs: API cell with a backtick: Whether the checkbox is in an indeterminate state. Visually overrides `checked` — clear this attribute first to show the
+checkbox--docs: API cell with a backtick: Shows the error display: Material's error appearance, `:state(error)`, and the checkbox announced as invalid. A disabled
+checkbox--docs: API cell with a backtick: Announces the control as required. It doesn't change validity, block submission or make `:required` match.
+checkbox--docs: API cell with a backtick: The value submitted with a form when checked. Defaults to `"on"`.
+checkbox--docs: API cell with a backtick: Overrides check/indeterminate animation duration. Under `prefers-reduced-motion: reduce`, the mark appears at once, and 
+checkbox--docs: API cell with a backtick: Fired after `input` when the user activates the checkbox. Activation doesn't change `checked` or `indeterminate`.
+checkbox--docs: API cell with a backtick: Fired after `click` when the user activates the checkbox.
+dialog--docs: no <p> under Summary is a manifest summary: <p><code class="css-ztvjyi">mx-dialog</code> is a modal dialog with two layouts. A basic dialog is centred in the window, over a scrim: an optional icon, a headline, the content, and the actions. A full-screen dialog fills the window: a header with a close button, the headline and the actions, above the content.</p>
+dialog--docs: API cell with a backtick: Gives the dialog the role `alertdialog`, described by its content, for an urgent message.
+dialog--docs: API cell with a backtick: The full-screen dialog's close button, such as an `mx-icon-button`. Not drawn in a basic dialog.
+dialog--docs: API cell with a backtick: The native dialog element. A page places a basic dialog by its `inset` and `margin`.
+divider--docs: no <p> under Summary is a manifest summary: 
+fab-extended--docs: no <p> under Summary is a manifest summary: 
+fab-extended--docs: API cell with a backtick: Overrides unfold transition duration. Under `prefers-reduced-motion: reduce`, the unfolding and the elevation change at 
+fab-regular--docs: no <p> under Summary is a manifest summary: 
+fab-regular--docs: API cell with a backtick: Overrides unfold transition duration. Under `prefers-reduced-motion: reduce`, the unfolding and the elevation change at 
+fab-link--docs: no <p> under Summary is a manifest summary: 
+fab-link--docs: API cell with a backtick: Navigation target (for example `_blank`).
+fab-link--docs: API cell with a backtick: Overrides unfold transition duration. Under `prefers-reduced-motion: reduce`, the unfolding and the elevation change at 
+icon--docs: no <p> under Summary is a manifest summary: 
+list--docs: no <p> under Summary is a manifest summary: 
+list--docs: API cell with a backtick: A `ReorderEvent`, fired on the list for each move the user proposes. It carries `item`, `from`, `to`, `previous` and `ne
+list--docs: API cell with a backtick: Secondary actions and controls, after `trail`, as in the interactive items. They take at most half of the item.
+list--docs: API cell with a backtick: Applies selected visual state, and sets the button's own `aria-current="true"`. An `aria-current` of the host comes firs
+list--docs: API cell with a backtick: Disables interaction. In `mx-sortable-list`, the user can't reorder the item. Controls in `actions` aren't disabled.
+list--docs: API cell with a backtick: Trailing icon or text. Nothing interactive, as for `lead`.
+list--docs: API cell with a backtick: The item's secondary actions and controls, such as an `mx-icon-button`, a checkbox, a switch or a sortable handle. They 
+list--docs: API cell with a backtick: Fired when the item is activated, with the item as its target, or the element of `lead`, `trail` or the label that the u
+list--docs: API cell with a backtick: Applies selected visual state, and sets the link's own `aria-current="page"`. An `aria-current` of the host comes first.
+list--docs: API cell with a backtick: Disables navigation and focus. In `mx-sortable-list`, the user can't reorder the item. Controls in `actions` aren't disa
+list--docs: API cell with a backtick: Navigation target (for example `_blank`).
+list--docs: API cell with a backtick: Trailing icon or text. Nothing interactive, as for `lead`.
+list--docs: API cell with a backtick: The item's secondary actions and controls, such as an `mx-icon-button`, a checkbox, a switch or a sortable handle. They 
+list--docs: API cell with a backtick: Fired when the item is activated, with the item as its target, or the element of `lead`, `trail` or the label that the u
+loading-indicator--docs: no <p> under Summary is a manifest summary: 
+menu--docs: no <p> under Summary is a manifest summary: 
+menu--docs: API cell with a backtick: The `mx-menu-item` elements, and `mx-divider` elements between them.
+menu--docs: API cell with a backtick: Disables the item. It still takes focus, so that a screen reader finds it, and it fires no `click`.
+navigation-bar--docs: no <p> under Summary is a manifest summary: 
+navigation-bar--docs: API cell with a backtick: The `mx-navigation-item` elements.
+navigation-bar--docs: API cell with a backtick: Navigation target (for example `_blank`).
+navigation-bar--docs: API cell with a backtick: Shows the item as the current destination, and gives the link `aria-current="page"`. An `aria-current` of the host comes
+navigation-bar--docs: API cell with a backtick: The icon, an `mx-icon`. While the item is selected, the icon takes the variation of `--md-navigation-item-selected-icon-
+navigation-bar--docs: API cell with a backtick: An `mx-badge`. It overlaps the icon's top trailing corner, except in an expanded `mx-navigation-rail`, where it follows 
+navigation-bar--docs: API cell with a backtick: The selected icon's `font-variation-settings`, `'FILL' 1` by default. Set it for an icon font that has no fill axis.
+navigation-rail--docs: no <p> under Summary is a manifest summary: 
+navigation-rail--docs: API cell with a backtick: Expands the rail, with the label beside each item's icon. The expanded rail is 220px wide unless the page sets its `inli
+navigation-rail--docs: API cell with a backtick: The `mx-navigation-item` elements.
+navigation-rail--docs: API cell with a backtick: The menu button, an `mx-icon-button`, which the page gives an accessible name and a handler.
+navigation-rail--docs: API cell with a backtick: An `mx-fab` or an `mx-link-fab`. It rests at elevation level 0 unless the page sets its `--md-fab-level`.
+circular-progress-indicator--docs: no <p> under Summary is a manifest summary: 
+circular-progress-indicator--docs: API cell with a backtick: The progress, from 0 to `max`. Omit it for an indeterminate indicator.
+circular-progress-indicator--docs: API cell with a backtick: Overrides the track's color. A flat indicator without `value` draws no track.
+circular-progress-indicator--docs: shows a paragraph of mx-circular-progress-indicator's description: The indicator is a square inline box, 40px, or 48px with wavy. Set its inline-si
+linear-progress-indicator--docs: no <p> under Summary is a manifest summary: 
+linear-progress-indicator--docs: API cell with a backtick: The progress, from 0 to `max`. Omit it for an indeterminate indicator.
+linear-progress-indicator--docs: shows a paragraph of mx-linear-progress-indicator's description: The indicator is a block that fills its container's inline size, up to 3840px. S
+radio--docs: no <p> under Summary is a manifest summary: 
+radio--docs: API cell with a backtick: The form-data key submitted with `value`, shared by the radios of a group. Does not by itself enforce single selection.
+radio--docs: API cell with a backtick: Shows the error display: `:state(error)`, and the control announced as invalid. Material defines no error appearance for
+radio--docs: API cell with a backtick: Announces the control as required. It doesn't change validity, block submission or make `:required` match.
+radio--docs: API cell with a backtick: The value submitted with a form when checked. Defaults to `"on"`.
+radio--docs: API cell with a backtick: Overrides selection animation duration. Under `prefers-reduced-motion: reduce`, the dot appears at once, and its colour 
+radio--docs: API cell with a backtick: Fired after `input` when the user activates an unchecked radio. Activation doesn't change `checked`.
+radio--docs: API cell with a backtick: Fired after `click` when the user activates an unchecked radio.
+search--docs: no <p> under Summary is a manifest summary: <p>Search is two elements. <code class="css-ztvjyi">mx-search-bar</code> is an entry point that the page places: a button. <code class="css-ztvjyi">mx-search-view</code> is focused search: a modal dialog with a search field, the page's header actions and the page's results. Neither refers to the other, so any entry point can open the view: the bar, an icon button in a compact window, or a keyboard
+search--docs: API cell with a backtick: The hinted search text, which names the field and the view, unless the view has `aria-label` or `aria-labelledby`. The v
+select--docs: no <p> under Summary is a manifest summary: 
+select--docs: API cell with a backtick: Shows the error display: `:state(error)`, Material's error appearance, and the select announced as invalid. Set by the c
+select--docs: API cell with a backtick: Announces the select as required. It doesn't change validity, block submission or make `:required` match.
+select--docs: API cell with a backtick: The `mx-option` elements.
+select--docs: API cell with a backtick: The menu, an `mx-menu` that is a popover listbox.
+select--docs: API cell with a backtick: Overrides focus transition duration. Under `prefers-reduced-motion: reduce`, the label moves and the prefix and the suff
+select--docs: API cell with a backtick: Fired at the chosen `mx-option`, before `change`. It bubbles and is composed. Its target is the chosen option.
+select--docs: API cell with a backtick: Fired at the chosen `mx-option`. It bubbles and isn't composed. Its target is the chosen option.
+select--docs: API cell with a backtick: The value the option stands for. Defaults to its label's text, with the white space collapsed, as a native `<option>`'s.
+select--docs: API cell with a backtick: Fired at the option when the user chooses it, before `change`. It bubbles and is composed.
+shape--docs: no <p> under Summary is a manifest summary: <p>Material's 35 shapes, from Compose's <code class="css-ztvjyi">MaterialShapes</code>, as CSS custom properties. Each shape is a file, <code class="css-ztvjyi">@ydinjs/material-x/shape/&lt;name&gt;.css</code>, which defines <code class="css-ztvjyi">--md-shape-&lt;name&gt;</code> as a <code class="css-ztvjyi">polygon()</code>. Use it with <code class="css-ztvjyi">clip-path</code> on any element.</ | <div class="sbdocs sbdocs-preview sb-unstyled css-1l25kea"><div class="docs-story css-1cvjpgl"><div scale="1" class="css-1kbotm3"><div class="innerZoomElementWrapper"><div><div id="story--shape--gallery" class="sb-story sb-unstyled" data-story-block="true"><div id="story--shape--gallery-inner" data-name="Gallery" lang="en"><div class="_layout_6imkb_1"><div style="display: grid; grid-template-colum | <div class="sbdocs sbdocs-preview-actions css-ct7rbi"><div class="css-vhjnte"><button role="switch" aria-checked="false" lang="en" aria-expanded="false" aria-controls="react-aria3029666191-_r_2_" class="docblock-code-toggle css-o7if34"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.982 1.632a.5.5 0 00-.964-.263l-3 11a.5.5 0 10.964.263l3-1
+slider--docs: no <p> under Summary is a manifest summary: 
+slider--docs: API cell with a backtick: Initial value. The slider follows it until the user moves the handle or a script sets the `value` property, and takes it
+slider--docs: API cell with a backtick: The value in words, such as a number with a unit. The value indicator and assistive technology show it instead of the nu
+slider--docs: API cell with a backtick: Shows the error display: `:state(error)`, and the control announced as invalid. It draws no error appearance. Set by the
+switch--docs: no <p> under Summary is a manifest summary: 
+switch--docs: API cell with a backtick: The value submitted with a form while checked. Defaults to `"on"`.
+switch--docs: API cell with a backtick: Gives `:state(error)` and announces the switch as invalid. Set by the consumer only.
+switch--docs: API cell with a backtick: Announces the switch as required. It doesn't change validity, block submission or make `:required` match.
+switch--docs: API cell with a backtick: An icon, such as an `mx-icon`, shown in the handle while the switch is selected.
+switch--docs: API cell with a backtick: Fired after `click` when the user activates the switch.
+switch--docs: API cell with a backtick: Fired after `input`. Activation doesn't change `checked`.
+text-field-multiline--docs: no <p> under Summary is a manifest summary: 
+text-field-multiline--docs: API cell with a backtick: Default value. The field takes it at upgrade and on a form reset, and follows changes to it until the user edits the val
+text-field-multiline--docs: API cell with a backtick: Shows the error display: `:state(error)`, Material's error appearance, and the textarea announced as invalid. Set by the
+text-field-multiline--docs: API cell with a backtick: Announces the control as required. It doesn't change validity, block submission or make `:required` match.
+text-field-multiline--docs: API cell with a backtick: Overrides focus transition duration. Under `prefers-reduced-motion: reduce`, the label moves and the prefix and the suff
+text-field-regular--docs: no <p> under Summary is a manifest summary: 
+text-field-regular--docs: API cell with a backtick: Default value. The field takes it at upgrade and on a form reset, and follows changes to it until the user edits the val
+text-field-regular--docs: API cell with a backtick: Shows the error display: `:state(error)`, Material's error appearance, and the input announced as invalid. Set by the co
+text-field-regular--docs: API cell with a backtick: Announces the control as required. It doesn't change validity, block submission or make `:required` match.
+text-field-regular--docs: API cell with a backtick: Overrides focus transition duration. Under `prefers-reduced-motion: reduce`, the label moves and the prefix and the suff
+top-app-bar--docs: no <p> under Summary is a manifest summary: 

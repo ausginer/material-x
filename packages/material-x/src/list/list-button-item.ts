@@ -26,12 +26,12 @@ const ListButtonItemConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
+ * Under `prefers-reduced-motion: reduce`, a press changes the item's shape,
+ * and a lift in `mx-sortable-list` its elevation, at once.
+ *
  * @tag mx-list-button-item
  *
  * @summary Interactive list items trigger actions with native button behavior.
- *
- * Under `prefers-reduced-motion: reduce`, a press changes the item's shape,
- * and a lift in `mx-sortable-list` its elevation, at once.
  *
  * @attr {boolean} selected - Applies selected visual state, and sets the
  *   button's own `aria-current="true"`. An `aria-current` of the host comes
