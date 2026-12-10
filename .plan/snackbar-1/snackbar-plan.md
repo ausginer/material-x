@@ -1,8 +1,8 @@
 # `mx-snackbar` — plan
 
-**Status: decided as [`repo:RD-152`](../decisions/RD-152.md), with four of the owner's questions open, [Q1 to Q4](#the-owners-questions). Not ready for an implementer until they are answered.** Written by the architect on 2026-12-10, on the coordinator's task for #669, a member of epic #420, on `material-x/snackbar-1` from `origin/main` at `e73f5b60a`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-152`](../decisions/RD-152.md), as amended on the owner's answers, with no question open. Ready for an implementer on this branch.** Written by the architect on 2026-12-10, on the coordinator's task for #669, a member of epic #420, on `material-x/snackbar-1` from `origin/main` at `e73f5b60a`. Where the decision and this plan differ, the decision governs. Size: large.
 
-The rows in [Required properties](#required-properties-and-their-witnesses) don't depend on a question. Each question lists the rows that its recommended option would add, and the architect moves the rows of the chosen option into the table when the owner answers. No work of this plan starts before then: the placement, the timer and the focus return change the element's attributes and its script, and the unit has one pull request.
+**Amended 2026-12-10 by the architect,** on the owner's answers to [the owner's questions](#the-owners-questions), _"669-Q1–Q4: (a)"_, relayed by the coordinator from `e0abe5570`. Each answer is the recommended option. `RD-152` is amended: properties 4, 6, 9 and 10 change, and properties 13 and 14 are new. The rows of each chosen option are in the table as S16 to S20, with their witnesses. The element's table, the documentation, the engines and the stopping boundary follow them.
 
 ## Readings
 
@@ -48,7 +48,7 @@ The rows in [Required properties](#required-properties-and-their-witnesses) don'
 | --- | --- |
 | Tag, entry | `mx-snackbar`, `snackbar/snackbar` in `files.json`, typed in `react.ts` |
 | Category | Native container: `<div popover="manual" class="host" part="impl">`, the shadow root's only root element. The host carries the role `status` through its internals, and is a fixed box of no size |
-| Attributes | None, until Q1 and Q2 are answered: their recommended options add `layout` and `timeout` |
+| Attributes | `layout`: `'stretch'`, Material's compact snackbar. Omitted, the snackbar is as wide as its content (Q1). `timeout`: the time in milliseconds after which the snackbar closes itself. Omitted, it stays until it is closed (Q2) |
 | Properties | `open`, read-only |
 | Methods | `show()`, `close()`. `show()` on a snackbar outside the document throws, as `showPopover()` does |
 | Events | `close`, at the host, each time it closes |
@@ -65,7 +65,7 @@ A page writes, for example:
 </mx-snackbar>
 ```
 
-and calls `archived.show()` after it archives, and `archived.close()` from the button's `click` once it has undone the archiving.
+and calls `archived.show()` after it archives, and `archived.close()` from the button's `click` once it has undone the archiving. A page with a compact window size class sets `layout="stretch"`. A snackbar without an action, whose message the page also shows inline, may have `timeout="4000"`.
 
 **The order of the template** is the default slot, `action`, `close`. It is the order of focus and of drawing.
 
@@ -78,9 +78,12 @@ and calls `archived.show()` after it archives, and `archived.close()` from the b
 3. **The host is a polite `status` region** (property 3), present while the snackbar is closed, so that opening adds content to an existing region and a screen reader announces it. No text is copied and no exception to `RD-125` is needed.
 4. **The snackbar owns its open state** (property 4): `show()`, `close()`, `open` and the host's `close`. Escape in the snackbar closes it and prevents the key's default.
 5. **The page acts** (property 5): its action and its close button call `close()`.
-6. **Focus** (property 6): opening doesn't move it, and the shortcut to the action is the page's.
+6. **Focus** (properties 6 and 14): opening doesn't move it, and the shortcut to the action is the page's. Closing with focus in the snackbar returns focus to the element it came from (Q4), an exception to `RD-125` that the decision names.
 7. **The inverse roles** (property 7): the container defines the system colour roles that its slotted buttons read, so a text button and a standard icon button draw the snackbar's tokens, and the focus indicator draws in `inverse-primary`.
 8. **A fade** (property 11), as the dialog's.
+9. **Two layouts, which the page chooses** (property 9, Q1): as wide as the content with 24px margins, or `layout="stretch"` with 16px margins.
+10. **The page times the snackbar** (property 10, Q2) with `timeout`. Omitted, the snackbar stays.
+11. **One at a time is the page's** (property 13, Q3).
 
 ## Tokens
 
@@ -92,7 +95,8 @@ and calls `archived.show()` after it archives, and `archived.close()` from the b
 **Literals,** each with `source`, `reviewed` and `reason` in its row:
 
 - the supporting text's start padding, 16px; the action's box 8px from the end edge; the close icon 12px from the end edge and 12px after the action's box (_Specs_, _Measurements_, figure `specs-3`, each by its marked value). A slotted 40px `mx-icon-button` puts its 24px icon there with its box 4px from the end edge and 4px after the action's box;
-- the long action's threshold, half the container (`RD-152` property 8).
+- the long action's threshold, half the container (`RD-152` property 8);
+- the margins, 24px without `layout` and 16px with `layout="stretch"` (`foundations/layout/breakpoints`, the compact window's _Margins_ and the medium window's _Margins_), and the text's limit, `60ch` (_Guidelines_, _Responsive layout_, _Medium & expanded breakpoints_, the ideal line length).
 
 **Differences from the page:**
 
@@ -121,6 +125,11 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | S13 | **The page acts.** A real click on the slotted action, and on the close button, leaves the snackbar open when the page doesn't call `close()`. | A browser row. It fails with a listener of the snackbar that closes it. |
 | S14 | **`hidden`.** An open snackbar with `hidden` stays open and isn't drawn, and in Chromium's tree has no `status` node. It shows again without `hidden`. | A browser row. `tests/core/hidden.browser.test.ts` opens the snackbar before its rows, as it opens the dialog. |
 | S15 | **The fade.** Opening fades the container in from opacity 0 on `expressive.default-effects`, with its duration. Closing fades it out on `expressive.fast-effects`, with its duration, and transitions `display` and `overlay` with `allow-discrete` for that time. No other property animates. Under `prefers-reduced-motion: reduce`, the durations are the same. | A browser row on the running animations and the computed transitions, as `dialog-motion.browser.test.ts` reads them. In Chromium, a row that reads the container drawn at its place, between opacity 0 and 1, partway through its exit. `tests/reduced-motion.browser.test.ts` lists the snackbar. |
+| S16 | **The default layout** (Q1). Without `layout`, in a 1200×800 window: with one short line, the container is 24px from the start and bottom edges and as wide as its content; with a long line, its text is `60ch` wide. In a 330px window it is at most 282px wide. A page's `inset-block-end` on `::part(impl)` moves it up, and `margin-inline: auto` centres it. | A spec row per case, LTR and RTL. The long line's row fails without the `60ch` limit. |
+| S17 | **`layout="stretch"`** (Q1). In a 412×915 window, the container is 380px wide, 16px from the start, end and bottom edges, with one short line and with two lines. Changing `layout` on an open snackbar draws the other layout, and it stays open. | A spec row per line count, and a browser row that changes `layout` while open. It fails with the default layout's width. |
+| S18 | **`timeout`** (Q2). Under the test's fake timers, with `timeout="4000"`: open at 3999 ms, closed at 4000 ms, with one `close`. `show()` at 3000 ms keeps it open until 7000 ms. `close()` at 1000 ms fires one `close`, and none at 4000 ms. With focus on its action when the timer ends, focus returns as S19 says. A change of `timeout` on an open snackbar takes effect at the next `show()`. Without `timeout`, it is open after 60 s. | Browser rows. The `show()` row fails without the restart, and the `close()` row with a timer that isn't stopped. |
+| S19 | **The return of focus** (Q4). With a page button focused, then the slotted action focused by the page's `focus()`, `close()` puts focus on the button. The same after a real Tab from the button to the action, and after a real Escape on the action. With focus moved from the action to the close button before `close()`, focus returns to the page button. With the button removed before `close()`, focus is where the platform puts it, on `body`. With focus on a page element at `close()`, it stays there. | Browser rows with real key presses. The first row fails without the restoring step, and the close button's row when focus moving inside the snackbar replaces the kept element. |
+| S20 | **One at a time is the page's** (Q3). Two snackbars shown one after the other are both open, and neither fires `close`. Changing the text of an open snackbar keeps it open, and Chromium's tree shows the new text below the `status` node (S11). | A browser row. It fails with a `show()` that closes another snackbar. |
 
 **Witnesses for the implementer's report, in Chromium:**
 
@@ -134,13 +143,17 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - its `preventDefault()` removed: S10's dialog row fails;
 - the role `status` moved from the host's internals to the popover: S11's closed row fails;
 - a `click` listener on the `action` slot that closes the snackbar: S13 fails;
-- `overlay` removed from the exit's transitions: S15's Chromium exit row fails.
+- `overlay` removed from the exit's transitions: S15's Chromium exit row fails;
+- the `60ch` limit removed: S16's long line row fails;
+- `layout="stretch"` drawn as the default layout: S17 fails;
+- the timer's restart at `show()` removed: S18's `show()` row fails;
+- the restoring step removed: S19's first row fails.
 
-**Engines.** The top layer, the popover's Escape, focus, the accessibility tree and the exit's `overlay` differ between engines, so the unit asks for a feature proof. The feature proof reads Firefox's and WebKit's trees for S11 with a probe.
+**Engines.** The top layer, the popover's Escape, focus and its return, timers, the accessibility tree and the exit's `overlay` differ between engines, so the unit asks for a feature proof. The feature proof reads Firefox's and WebKit's trees for S11 with a probe.
 
 ## Visual rows
 
-`tests/snackbar/snackbar.visual.browser.test.ts`, which adds eight baselines and changes none. Each row captures the container, so the placement of Q1 doesn't change it. The pull request opens with `record-baselines` once the rows are in.
+`tests/snackbar/snackbar.visual.browser.test.ts`, which adds eight baselines and changes none. Each row captures the container, so the layouts' placement doesn't change it. The pull request opens with `record-baselines` once the rows are in.
 
 - **V1:** a single line, _Photo archived_.
 - **V2:** V1 with an _Undo_ text button.
@@ -156,10 +169,10 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | Layer | File | What |
 | --- | --- | --- |
 | node | `tests/support/visual-contracts.node.ts` and its test | The snackbar's package registered from its `styles/tokens.ts` |
-| spec | `tests/snackbar/snackbar.spec.browser.test.ts` | S1 to S7 |
-| browser | `tests/snackbar/snackbar.browser.test.ts`, `snackbar-motion.browser.test.ts` | S8 to S15 |
+| spec | `tests/snackbar/snackbar.spec.browser.test.ts` | S1 to S7, S16, S17's widths |
+| browser | `tests/snackbar/snackbar.browser.test.ts`, `snackbar-motion.browser.test.ts` | S8 to S15, S17's change of `layout`, S18 to S20 |
 | visual | `tests/snackbar/snackbar.visual.browser.test.ts` | V1 to V8 |
-| suites that list elements | `tests/axe.browser.test.ts` (the snackbar open, with an action and a close button), `hidden.browser.test.ts`, `reduced-motion.browser.test.ts`, `traits-baseline.browser.test.ts`, `private-properties.browser.test.ts`, `preflight-restore`, `package-entries.node.test.ts`, `manifest-exports.node.test.ts` | The element, as each suite lists the others |
+| suites that list elements | `tests/axe.browser.test.ts` (the snackbar open, with an action and a close button), `hidden.browser.test.ts`, `reduced-motion.browser.test.ts`, `traits-baseline.browser.test.ts` (`SnackbarLike`, with `layout` and `timeout`), `private-properties.browser.test.ts`, `preflight-restore`, `package-entries.node.test.ts`, `manifest-exports.node.test.ts` | The element, as each suite lists the others |
 
 The `test-component` and `test-visual-contract` skills govern placement and oracles.
 
@@ -170,11 +183,12 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 - the configurations: one line, two lines, with an action, with a close button, with a long action;
 - the page's action and close button calling `close()`, and the page's `close` handler;
 - Material's web requirement: an inline message near the control that triggered the snackbar, such as _Saved_ on the _Save_ button, or an action;
-- the page's shortcut to the action, such as Alt+G, which the page documents for its users, and focus returning when the snackbar closes, as Q4's answer says;
-- moving the snackbar above a FAB or a navigation bar through `::part(impl)`;
+- the page's shortcut to the action, such as Alt+G, which the page documents for its users, and focus returning to where it came from when the snackbar closes;
+- the layout chosen by the page's window size class, `layout="stretch"` in compact windows, and centring the default layout or moving either above a FAB or a navigation bar through `::part(impl)`;
 - a snackbar while a modal dialog is open: outside the dialog it is inert and isn't announced, so the page puts it in the dialog's content;
 - no `autofocus` in a snackbar, which would move focus when it opens;
-- one snackbar at a time, and the timer, as Q3's and Q2's answers say.
+- one snackbar at a time: a page that reuses one element and changes its message, and a page that shows the next snackbar at the previous one's `close`;
+- `timeout`, only for a snackbar without an action whose message the page also shows inline, between 4000 and 10000 ms, as Material says.
 
 ## Work
 
@@ -199,17 +213,18 @@ The implementer stops and returns to the architect if any of these happen:
 - a slotted button doesn't draw the snackbar's colours through the container's roles in an engine;
 - one Escape doesn't close the snackbar, or closes a modal dialog that holds it, in an engine;
 - the host's box changes the page's layout in an engine;
+- focus doesn't return to the element it came from, by `close()`, Escape or the timer, in an engine;
 - the size reading is above 4 KB.
 
 ## The owner's questions
 
-Each is open. The rows under an option are those it adds to the table above.
+**Answered 2026-12-10 by the owner,** relayed by the coordinator: Q1 (a), Q2 (a), Q3 (a) and Q4 (a). No question is open. `RD-152`'s amendment of that day records the answers, and the decision governs where the options below differ from it. Each chosen option's rows are in the table above, as S16 to S20.
 
 ### Q1 — Where is the snackbar, and how wide?
 
 Material asks for a fixed distance from the leading, trailing and bottom edges in compact windows, and for a width that follows the text, start-aligned or centred, in wider ones. The layout page gives the margins: 16dp in compact windows, 24dp in the others. No page states a width. `RD-99`, `RD-113` and `RD-151` let the page choose a layout by its window size class, and keep breakpoints out of the element.
 
-- **(a) Recommended: two layouts, which the page chooses.** Omitted, the snackbar is as wide as its content, at the bottom start of the window, 24px from the start and bottom edges, its text at most 60 characters wide (`60ch`), and at most the window's width less 48px. With `layout="stretch"`, Material's compact snackbar: as wide as the window less 32px, 16px from the start, end and bottom edges. A page centres the first layout, or moves either up, through `::part(impl)`.
+- **(a) Recommended, and chosen: two layouts, which the page chooses.** Omitted, the snackbar is as wide as its content, at the bottom start of the window, 24px from the start and bottom edges, its text at most 60 characters wide (`60ch`), and at most the window's width less 48px. With `layout="stretch"`, Material's compact snackbar: as wide as the window less 32px, 16px from the start, end and bottom edges. A page centres the first layout, or moves either up, through `::part(impl)`.
   - _Rows:_ in a 1200×800 window, one short line: 24px from the start and bottom edges, as wide as its content; a long line: its text 60ch wide; LTR and RTL. In a 412×915 window with `layout="stretch"`: 380px wide, 16px from each edge. In a 330px window without the attribute: 282px wide at most. A page's `inset-block-end` on `::part(impl)` moves it up. _Witness:_ the `60ch` limit removed fails the long line's row.
 - **(b) One layout, no attribute:** (a)'s first layout, with 16px margins. A compact page stretches it through `::part(impl)`. One attribute less, and Material's compact snackbar is the page's CSS.
 - **(c) One layout, no attribute: always stretched,** 16px from each edge, centred above a maximum width that no Material page states.
@@ -218,7 +233,7 @@ Material asks for a fixed distance from the leading, trailing and bottom edges i
 
 Material: without an action, a snackbar _"can auto-dismiss after 4–10 seconds, depending on platform"_; on the web, _"avoid using auto-dismissing snackbars … unless there's also inline feedback"_; actionable snackbars shouldn't auto-dismiss. Only the page knows whether it shows inline feedback.
 
-- **(a) Recommended: the page opts in, with `timeout`,** in milliseconds. Omitted, the snackbar stays until it is closed. The timer starts at `show()`, starts again at `show()` on an open snackbar, and stops when it closes. The element doesn't check Material's rules: the documentation states them.
+- **(a) Recommended, and chosen: the page opts in, with `timeout`,** in milliseconds. Omitted, the snackbar stays until it is closed. The timer starts at `show()`, starts again at `show()` on an open snackbar, and stops when it closes. The element doesn't check Material's rules: the documentation states them.
   - _Rows:_ with `timeout="4000"`, under the test's fake timers, the snackbar is open at 3999 ms and closed at 4000 ms, with one `close`; `show()` at 3000 ms keeps it open until 7000 ms; `close()` at 1000 ms fires one `close`, and none at 4000 ms. Without `timeout`, it is open after 60 s. _Witness:_ the restart removed fails the `show()` row.
 - **(b) Material's mobile default:** a snackbar whose `action` and `close` slots hold nothing closes itself after 4000 ms, and `timeout` changes the time. With an action or a close button it stays. The web guidance's inline feedback becomes every page's duty.
 - **(c) (a), and the timer pauses** while the pointer is over the snackbar or focus is in it, and resumes with the time that was left. More machinery, for a snackbar that Material would give an action instead.
@@ -227,7 +242,7 @@ Material: without an action, a snackbar _"can auto-dismiss after 4–10 seconds,
 
 Material: one snackbar at a time, one after another, and updated information may replace an outdated snackbar at once. `RD-125` property 1 keeps a component from taking account of other elements, and property 2 makes an exception a decision.
 
-- **(a) Recommended: no. One at a time is the page's.** A page that reuses one `mx-snackbar` changes its content, which the region announces, and calls `show()`. A page that queues calls `show()` on the next snackbar at the first one's `close`, which the documentation shows. No exception to `RD-125`.
+- **(a) Recommended, and chosen: no. One at a time is the page's.** A page that reuses one `mx-snackbar` changes its content, which the region announces, and calls `show()`. A page that queues calls `show()` on the next snackbar at the first one's `close`, which the documentation shows. No exception to `RD-125`.
   - _Rows:_ two snackbars shown one after the other are both open. Changing the text of an open snackbar keeps it open, and Chromium's tree shows the new text below the `status` node (S11).
 - **(b) Replace:** the module keeps the open snackbar, and `show()` on another closes it first, which fires its `close`. An exception to `RD-125` that `RD-152` would name: a snackbar acts on another element.
 - **(c) Queue:** `show()` while another snackbar is open waits until it closes. The same exception, and a queue to keep across removals and `close()` calls on a snackbar that waits. An actionable snackbar that stays would hold the queue.
@@ -236,7 +251,7 @@ Material: one snackbar at a time, one after another, and updated information may
 
 Material: focus returns to the element that had it before, or to the next logical one. A manual popover sends it to `body` in the three engines ([probe](checks/snackbar-platform.txt)). The page's shortcut moves focus into the snackbar, and Tab can too.
 
-- **(a) Recommended: the snackbar returns it.** When focus enters the snackbar from outside, the snackbar keeps the element that the `focusin` event names as `relatedTarget`. When the snackbar closes with focus in it, it focuses that element if it is still in the document, and otherwise leaves focus where the platform puts it. Closing with focus outside moves nothing. `RD-152` would name the exception to `RD-125`: the snackbar acts on an element outside it that an event gave it, as `@ydinjs/drag` does by `drag:DRD-9`.
+- **(a) Recommended, and chosen: the snackbar returns it.** When focus enters the snackbar from outside, the snackbar keeps the element that the `focusin` event names as `relatedTarget`. When the snackbar closes with focus in it, it focuses that element if it is still in the document, and otherwise leaves focus where the platform puts it. Closing with focus outside moves nothing. `RD-152` would name the exception to `RD-125`: the snackbar acts on an element outside it that an event gave it, as `@ydinjs/drag` does by `drag:DRD-9`.
   - _Rows:_ the page's button focused, then the action focused by the page, then `close()`: the button has focus. The same by a real Tab from the button. The button removed before `close()`: focus is on `body`. Focus on a page element at `close()`: it stays there. _Witness:_ the restoring step removed fails the first row.
 - **(b) The platform's:** focus goes to `body`, and the page's `close` handler moves it. The page knows where its shortcut was pressed, and not where a Tab came from.
 
