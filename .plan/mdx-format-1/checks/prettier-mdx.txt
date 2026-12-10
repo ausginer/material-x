@@ -1,0 +1,13 @@
+Prettier 3.8.1, the copy in the tree, on the fixture, with .oxfmtrc.json's options, at 29c31c71b:
+
+export const cssSnippet = `a {
+  color: red;
+}
+
+/_ A comment. _/ b { color: blue; }`; export const nextExport = 0;
+
+# Blank line
+
+The formatter reads the text after the blank line in `cssSnippet` as Markdown.
+
+oxc-project/oxc#23661: a maintainer says that oxfmt delegates MDX files to Prettier. oxc-project/oxc#24608, "oxfmt: Native MDX formatter", is open.

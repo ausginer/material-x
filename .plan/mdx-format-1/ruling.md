@@ -1,5 +1,7 @@
 # How the MDX snippet check finds ESM — the architect's ruling
 
+**Superseded 2026-12-10 by [`repo:RD-158`](../decisions/RD-158.md),** the owner's decision that `.mdx` leaves the formatter and that the MDX snippet check is dropped. Its work list is replaced by [the plan](plan.md). This record stays unchanged below as #683's history.
+
 **Ruled on 2026-12-10 by the architect,** on `repo/mdx-format-1` at `8ae9c6fe9`, on the coordinator's task for #683. After three rounds without acceptance, the owner called a lack-of-progress checkpoint and chose to have the architect rule on the approach. His recommended direction was to find ESM blocks with MDX's own parser, the one that Storybook's loader uses. **The ruling takes that direction.** The properties and witnesses that the remedy owes are in [#678](https://github.com/ausginer/material-x/issues/678) at revision 1, and this record doesn't restate them. It holds the reasons, the reading and the work.
 
 ## The ruling
