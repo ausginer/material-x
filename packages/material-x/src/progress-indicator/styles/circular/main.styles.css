@@ -127,11 +127,12 @@ path {
 
 /*
  * Only the rotation and the arc's growth show activity: the spins stop, and the
- * wave doesn't travel (`repo:RD-84` property 4). A change of the value takes
- * no time through the host sheet's multiplier (`repo:RD-148`), and the script
- * makes a change of the wave take no time.
+ * wave doesn't travel (`repo:RD-84` property 4), where the document sheet's
+ * reduced-motion multiplier is 0 (`repo:RD-153`). A change of the value takes
+ * no time through the multiplier, and the script makes a change of the wave
+ * take no time.
  */
-@media (prefers-reduced-motion: reduce) {
+@container style(--_motion: 0) {
   :host(:state(indeterminate)) g,
   :host(:state(wavy)) .arc {
     animation: none;

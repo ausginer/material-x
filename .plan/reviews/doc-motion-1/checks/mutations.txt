@@ -1,0 +1,487 @@
+# #692's feature proof at 91aa1706c: mutations, each applied by probes/mutate.sh, run by probes/run.sh in the engines named, and reverted.
+# Failing titles are as Vitest truncates them.
+
+## media-queries
+ 3 files changed, 3 insertions(+), 3 deletions(-)
+### chromium (load 8.67)
+ Test Files  1 passed (1)
+      Tests  40 passed (40)
+### firefox (load 7.94)
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  12 failed | 28 passed (40)
+### webkit (load 7.33)
+       × should follow reduce for a new element in the page’s listener
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in a microtask that the p…
+       × should follow reduce for a new element after the change
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in the page’s listener
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in a microtask that the p…
+       × should follow reduce for a new element after the change
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in the page’s listener
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in a microtask that the p…
+       × should follow reduce for a new element after the change
+       × should follow reduce for the element drawn before, connected aga…
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  15 failed | 25 passed (40)
+
+## host-rule
+ 2 files changed, 7 insertions(+), 1 deletion(-)
+### chromium (load 6.37)
+ Test Files  2 passed (2)
+      Tests  124 passed (124)
+### firefox (load 6.01)
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should follow no preference for the element drawn before, connected aga…
+       × should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed (2)
+      Tests  17 failed | 107 passed (124)
+### webkit (load 5.03)
+       × should follow reduce for a new element in the page’s listener
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in a microtask that the p…
+       × should follow reduce for a new element after the change
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in the page’s listener
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in a microtask that the p…
+       × should follow reduce for a new element after the change
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in the page’s listener
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in a microtask that the p…
+       × should follow reduce for a new element after the change
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in the page’s listener
+       × should follow reduce for the element drawn before, connected aga…
+       × should follow reduce for a new element in a microtask that the p…
+       × should follow reduce for a new element after the change
+       × should follow reduce for the element drawn before, connected aga…
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it moves a sortable list item with an arrow key
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+⎯⎯⎯⎯⎯⎯ Failed Tests 62 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  2 failed (2)
+      Tests  62 failed | 62 passed (124)
+
+## host-initial
+ 1 file changed, 6 insertions(+)
+### chromium (load 5.07)
+     × should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s border radius under reduced motion
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator wavy, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator wavy, a value’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it checks a checkbox
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it lifts a sortable list item with a pointer
+       × should start no motion that takes time when it moves a sortable list item with an arrow key
+       × should rest at once where its animations end when it presses a button
+       × should rest at once where its animations end when it checks a checkbox
+       × should rest at once where its animations end when it hovers a FAB
+       × should rest at once where its animations end when it focuses a text field
+       × should rest at once where its animations end when it lifts a sortable list item with a pointer
+       × should rest at once where its animations end when it moves a sortable list item with an arrow key
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at each check of mx-checkbox, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+       × should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+       × should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+⎯⎯⎯⎯⎯⎯ Failed Tests 60 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  60 failed | 24 passed (84)
+### firefox (load 6.18)
+     × should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s border radius under reduced motion
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator wavy, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator wavy, a value’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it checks a checkbox
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it lifts a sortable list item with a pointer
+       × should start no motion that takes time when it moves a sortable list item with an arrow key
+       × should rest at once where its animations end when it presses a button
+       × should rest at once where its animations end when it checks a checkbox
+       × should rest at once where its animations end when it hovers a FAB
+       × should rest at once where its animations end when it focuses a text field
+       × should rest at once where its animations end when it lifts a sortable list item with a pointer
+       × should rest at once where its animations end when it moves a sortable list item with an arrow key
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at each check of mx-checkbox, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+       × should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+       × should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+⎯⎯⎯⎯⎯⎯ Failed Tests 60 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  60 failed | 24 passed (84)
+### webkit (load 4.87)
+     × should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s border radius under reduced motion
+       × should take no time for mx-button filled’s motion, and keep its colour’s
+       × should take no time for mx-button filled, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button outlined’s motion, and keep its colour’s
+       × should take no time for mx-button outlined, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button elevated’s motion, and keep its colour’s
+       × should take no time for mx-button elevated, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button text’s motion, and keep its colour’s
+       × should take no time for mx-button text, pressed’s motion, and keep its colour’s
+       × should take no time for mx-button tonal’s motion, and keep its colour’s
+       × should take no time for mx-button tonal, pressed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, checked’s motion, and keep its colour’s
+       × should take no time for mx-checkbox, indeterminate’s motion, and keep its colour’s
+       × should take no time for mx-radio, checked’s motion, and keep its colour’s
+       × should take no time for mx-radio, unchecked’s motion, and keep its colour’s
+       × should take no time for mx-fab, hovered’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, open’s motion, and keep its colour’s
+       × should take no time for mx-fab extended, closed’s motion, and keep its colour’s
+       × should take no time for mx-list-button-item, pressed’s motion, and keep its colour’s
+       × should take no time for mx-sortable-list item’s motion, and keep its colour’s
+       × should take no time for mx-text-field, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field, focused’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, blurred’s motion, and keep its colour’s
+       × should take no time for mx-text-field outlined, focused’s motion, and keep its colour’s
+       × should take no time for mx-switch’s motion, and keep its colour’s
+       × should take no time for mx-select’s motion, and keep its colour’s
+       × should take no time for mx-menu’s motion, and keep its colour’s
+       × should take no time for mx-navigation-item, selected’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, collapsed’s motion, and keep its colour’s
+       × should take no time for mx-navigation-rail, expanded’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator, a value’s motion, and keep its colour’s
+       × should take no time for mx-linear-progress-indicator wavy, a value’s motion, and keep its colour’s
+       × should take no time for mx-circular-progress-indicator wavy, a value’s motion, and keep its colour’s
+       × should take no time for the motion of --md-button-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-checkbox-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-radio-check-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-fab-unfold-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-list-item-press-duration set to 1s, and 1s for the colour
+       × should take no time for the motion of --md-text-field-focus-duration set to 1s, and 1s for the colour
+       × should start no motion that takes time when it presses a button
+       × should start no motion that takes time when it checks a checkbox
+       × should start no motion that takes time when it hovers a FAB
+       × should start no motion that takes time when it focuses a text field
+       × should start no motion that takes time when it lifts a sortable list item with a pointer
+       × should start no motion that takes time when it moves a sortable list item with an arrow key
+       × should rest at once where its animations end when it presses a button
+       × should rest at once where its animations end when it checks a checkbox
+       × should rest at once where its animations end when it hovers a FAB
+       × should rest at once where its animations end when it focuses a text field
+       × should rest at once where its animations end when it lifts a sortable list item with a pointer
+       × should rest at once where its animations end when it moves a sortable list item with an arrow key
+       × should follow the preference at each press of mx-button, without a reconnect
+       × should follow the preference at each check of mx-checkbox, without a reconnect
+       × should follow the preference at a press of mx-button of an element connected after the change (#401)
+       × should follow the preference at a check of mx-checkbox of an element connected after the change (#401)
+       × should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+       × should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+⎯⎯⎯⎯⎯⎯ Failed Tests 60 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  60 failed | 24 passed (84)
+
+## group-initial
+ 1 file changed, 4 insertions(+)
+### chromium (load 4.21)
+     × should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s border radius under reduced motion
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 81 passed (84)
+
+## no-exception
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+### chromium (load 4.46)
+     × should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  23 failed | 27 passed (50)
+### firefox (load 4.53)
+     × should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  23 failed | 27 passed (50)
+### webkit (load 4.69)
+     × should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+     × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  23 failed | 27 passed (50)
+
+## assign
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+### chromium (load 4.85)
+ Test Files  5 passed (5)
+      Tests  472 passed (472)
+
+## assign, in Firefox and WebKit
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+### firefox (load 5.43)
+ Test Files  5 passed (5)
+      Tests  470 passed | 2 skipped (472)
+### webkit (load 5.60)
+ Test Files  5 passed (5)
+      Tests  470 passed | 2 skipped (472)
+
+# The node rows, tests/reduced-motion.node.test.ts, under source mutations, each made by hand and reverted with `git checkout -- src`. The node project's globalSetup builds the package first, so a mutation of the built output doesn't survive to the rows; the sources carry each mutation through the build.
+
+## the linear indicator's style query names another property
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+### node (load 4.43)
+     × should name, in each indicator’s style query, the property that the document sheet’s rule sets
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ Array(1) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+error: recipe `test` failed on line 73 with exit code 1
+## the FAB's sheet sets the multiplier too, under the preference
+ 1 file changed, 6 insertions(+)
+### node (load 4.21)
+     × should set the multiplier in one rule, the document sheet’s: 0 on the root under reduced motion
+     × should keep a reduced-motion rule only in the document sheet
+     × should name the multiplier in no source sheet but the document sheet and the indicators’ sheets
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+AssertionError: expected [ …(5) ] to deeply equal [ …(4) ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+error: recipe `test` failed on line 73 with exit code 1
+## the FAB's sheet has a reduced-motion rule that doesn't name the multiplier
+ 1 file changed, 6 insertions(+)
+### node (load 4.26)
+     × should keep a reduced-motion rule only in the document sheet
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+error: recipe `test` failed on line 73 with exit code 1
+## the document sheet's rule on :host, not :root
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+### node (load 4.20)
+     × should set the multiplier in one rule, the document sheet’s: 0 on the root under reduced motion
+     × should name, in each multiplier of each sheet, the property that the document sheet’s rule sets
+     × should name, in each indicator’s style query, the property that the document sheet’s rule sets
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected '' to match /^--/u
+AssertionError: expected [ …(17) ] to deeply equal []
+AssertionError: expected [ …(3) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+error: recipe `test` failed on line 73 with exit code 1
