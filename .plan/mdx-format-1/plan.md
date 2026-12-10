@@ -22,3 +22,7 @@ The `.plan/` probes of #683's reviews that import `.scripts/mdx-snippets.ts` are
 ## Not yet done by the architect
 
 The coordinator's task also asked for the following, and they aren't done yet: #678's revision 2, its amendment, and the run of `node .scripts/finding.ts 678 r2`; `handoff.md`'s text on `repo/mdx-format-doc-1` and its pull request; and the draft of the upstream issue. The implementer waits for #678 r2.
+
+**Done 2026-12-10 by the architect,** after `b8cb4b1c4`: #678 revision 2, `handoff.md`'s text in #691, and the [upstream draft](upstream-issue.md), with its [readings](checks/upstream.txt). The implementer starts from #678 r2.
+
+**A gap outside `RD-158`:** oxfmt formats a fenced `mdx` block in a Markdown file as MDX, and `**/*.mdx` doesn't reach it ([reading](checks/upstream.txt), item 3). No tracked Markdown file outside this directory has such a block. So the upstream draft's reproduction is in a `.txt` file, which oxfmt doesn't read.
