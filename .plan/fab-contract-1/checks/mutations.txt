@@ -1,0 +1,91 @@
+# mutate.py, run from the repository's root on 2026-12-10 at aac06e8b0 (main merged at 09f936a2e), Chromium.
+## container-colour-unread: should fail the container colours
+     × should render the tokenized container colour
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized container colour
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized container colour
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized container colour
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized container colour
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized container colour
+     × should render the tokenized extended container, label and icon colours
+      Tests  12 failed | 45 passed (57)
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+## icon-colour-unread: should fail the icon colours
+     × should render the tokenized icon colour
+     × should render the tokenized icon colour
+     × should render the tokenized icon colour
+     × should render the tokenized icon colour
+     × should render the tokenized icon colour
+     × should render the tokenized icon colour
+      Tests  6 failed | 51 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+## hovered-level-unread: should fail the hovered levels
+     × should draw its set's hovered elevation level when hovered
+     × should draw its extended set's hovered elevation level when hovered
+     × should draw its set's hovered elevation level when hovered
+     × should draw its extended set's hovered elevation level when hovered
+     × should draw its set's hovered elevation level when hovered
+     × should draw its extended set's hovered elevation level when hovered
+     × should draw its set's hovered elevation level when hovered
+     × should draw its extended set's hovered elevation level when hovered
+     × should draw its set's hovered elevation level when hovered
+     × should draw its extended set's hovered elevation level when hovered
+     × should draw its set's hovered elevation level when hovered
+     × should draw its extended set's hovered elevation level when hovered
+      Tests  12 failed | 45 passed (57)
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+## shape-unread: should fail the medium and large shapes, at rest and extended
+     × should render the tokenized container shape
+     × should render the tokenized extended container height, shape and icon size
+     × should render the tokenized container shape
+     × should render the tokenized extended container height, shape and icon size
+      Tests  4 failed | 53 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+## icon-size-fixed: should fail the medium and large icon sizes, and the sizes that they give
+     × should render the tokenized container size
+     × should render the tokenized icon size
+     × should render the tokenized extended container height, shape and icon size
+     × should render the tokenized icon-to-label space
+     × should render the tokenized container size
+     × should render the tokenized icon size
+     × should render the tokenized extended container height, shape and icon size
+     × should render the tokenized icon-to-label space
+      Tests  8 failed | 49 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+## label-colour-unread: should fail the extended label colours
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized extended container, label and icon colours
+     × should render the tokenized extended container, label and icon colours
+      Tests  6 failed | 51 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+## label-font-size-unread: should fail the extended typography
+     × should render the tokenized extended label typography
+     × should render the tokenized extended label typography
+     × should render the tokenized extended label typography
+      Tests  3 failed | 54 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+## icon-label-space-unread: should fail the medium and large icon-to-label spaces and extended widths
+     × should render the tokenized icon-to-label space
+     × should derive the extended width from the container height and the label
+     × should render the tokenized icon-to-label space
+     × should derive the extended width from the container height and the label
+      Tests  4 failed | 53 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+## inline-padding-fixed: should fail the medium and large container sizes and extended widths
+     × should render the tokenized container size
+     × should derive the extended width from the container height and the label
+     × should render the tokenized container size
+     × should derive the extended width from the container height and the label
+      Tests  4 failed | 53 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+## primary-is-default-colour: should fail the primary FAB's colours
+     × should render the tokenized container colour
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
