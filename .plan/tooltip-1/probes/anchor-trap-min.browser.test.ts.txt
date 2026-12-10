@@ -1,0 +1,62 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-trap-min.browser.test.ts.txt`:
+// the Firefox Tab trap without the package's code. An element whose host is
+// `display: contents` and whose shadow root holds a `<button>`, with and
+// without `delegatesFocus`, assigned to the slot of a `display: contents` host.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+
+for (const delegates of [true, false]) {
+  customElements.define(
+    `probe-inner-${delegates ? 'delegating' : 'plain'}`,
+    class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open', delegatesFocus: delegates }).innerHTML =
+          '<style>:host { display: contents; }</style><button>Inner</button>';
+      }
+    },
+  );
+}
+customElements.define(
+  'probe-outer',
+  class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' }).innerHTML =
+        '<style>:host { display: contents; }</style><slot></slot>';
+    }
+  },
+);
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.id ? `#${active.id}` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+it('should read Tab order past a delegating display: contents host', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+  for (const inner of ['probe-inner-delegating', 'probe-inner-plain']) {
+    for (const [context, html] of [
+      ['alone', `<${inner}></${inner}>`],
+      ['in display: contents host', `<probe-outer><${inner}></${inner}></probe-outer>`],
+    ] as const) {
+      document.body.innerHTML = `<button id="before">Before</button>${html}<button id="after">After</button>`;
+      await nextFrame();
+      document.querySelector<HTMLElement>('#before')!.focus();
+      const forward: string[] = [];
+      for (let i = 0; i < 2; i++) {
+        await userEvent.keyboard('{Tab}');
+        forward.push(deepActive());
+      }
+      await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+      lines.push(`${inner} ${context}: ${forward.join(' → ')}; Shift+Tab ${deepActive()}`);
+    }
+  }
+  throw new Error(`\n${lines.join('\n')}`);
+});
