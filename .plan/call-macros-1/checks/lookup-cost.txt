@@ -1,0 +1,11 @@
+# lookup-cost.ts, run from packages/material-x on 2026-12-10: f5b0ee879, then this unit's working tree (worktree), 5 builds each.
+f5b0ee879 build 1: transformed 273, parsed 82, resolutions 61, sibling checks 61; through the api: resolutions 0, sibling checks 0; other stats 0; transform 12205 ms concurrent, 25.3 ms serial; wall 5536 ms
+f5b0ee879 build 2: transformed 273, parsed 82, resolutions 61, sibling checks 61; through the api: resolutions 0, sibling checks 0; other stats 0; transform 13691 ms concurrent, 24.1 ms serial; wall 4317 ms
+f5b0ee879 build 3: transformed 273, parsed 82, resolutions 61, sibling checks 61; through the api: resolutions 0, sibling checks 0; other stats 0; transform 13419 ms concurrent, 33.5 ms serial; wall 4400 ms
+f5b0ee879 build 4: transformed 273, parsed 82, resolutions 61, sibling checks 61; through the api: resolutions 0, sibling checks 0; other stats 0; transform 20443 ms concurrent, 58.0 ms serial; wall 6440 ms
+f5b0ee879 build 5: transformed 273, parsed 82, resolutions 61, sibling checks 61; through the api: resolutions 0, sibling checks 0; other stats 0; transform 25650 ms concurrent, 32.0 ms serial; wall 6646 ms
+worktree build 1: transformed 273, parsed 124, resolutions 388, sibling checks 388; through the api: resolutions 1172, sibling checks 1172; other stats 0; transform 27491 ms concurrent, 127.6 ms serial; wall 4611 ms
+worktree build 2: transformed 273, parsed 124, resolutions 388, sibling checks 388; through the api: resolutions 757, sibling checks 757; other stats 0; transform 33668 ms concurrent, 123.7 ms serial; wall 4434 ms
+worktree build 3: transformed 273, parsed 124, resolutions 388, sibling checks 388; through the api: resolutions 757, sibling checks 757; other stats 0; transform 32965 ms concurrent, 139.9 ms serial; wall 4587 ms
+worktree build 4: transformed 273, parsed 124, resolutions 388, sibling checks 388; through the api: resolutions 757, sibling checks 757; other stats 0; transform 59660 ms concurrent, 223.8 ms serial; wall 7048 ms
+worktree build 5: transformed 273, parsed 124, resolutions 388, sibling checks 388; through the api: resolutions 757, sibling checks 757; other stats 0; transform 44856 ms concurrent, 110.1 ms serial; wall 5512 ms

@@ -1,8 +1,8 @@
 # `@ydinjs/macros`
 
-Decorators that the build expands, for Vite 8 and tsdown. A macro is a decorator whose declaration has a sibling module, `*.macro.ts` or `*.macro.js`, that rewrites the class at build time. The output holds no decorator and no import of the macro, so nothing of it runs in the browser. The package is `private` until the owner releases it.
+Decorators and calls that the build expands, for Vite 8 and tsdown. A macro is a decorator or a function whose declaration has a sibling module, `*.macro.ts` or `*.macro.js`, that rewrites its use at build time: a decorator macro rewrites the class, and a call macro replaces the call. The output holds no use and no import of the macro, so nothing of it runs in the browser. The package is `private` until the owner releases it.
 
-The package ships one macro, `@bind`.
+The package ships one macro, `@bind`. A project writes its own call macros.
 
 ## Quick start
 
@@ -72,11 +72,13 @@ Each binding field comes first in the class body, so a field declared after it r
 
 It refuses, with `bind-target` at the decorator, a static method, a getter, a setter, an `accessor`, a field, a computed key, a class and a call, `@bind(…)`. A decorator on a method with no body is a parse error before any macro runs.
 
-**In a trait** of `@ydinjs/vite-traits-plugin`, `@bind` fails the build, however the flattener reads the trait. A trait that it reads from its source has a decorator, which is `trait-member`. A trait from another package's built JavaScript has the binding field, which is `trait-field` for a public method and `trait-member`, for `this` in an initializer, for a private one. In a component whose trait list has a trait with a constructor, `@bind` is `component-field`.
+**In a trait** of `@ydinjs/vite-traits-plugin`, `@bind` fails the build. The flattener reads a trait with its macros expanded, whether it reads the trait's source or another package's built JavaScript, so the trait has the binding field: `trait-field` for a public method, and `trait-member`, for `this` in an initializer, for a private one. In a component whose trait list has a trait with a constructor, `@bind` is `component-field`.
 
 ## Where macros may come from
 
-A decorator's macro is the export of the same name in the sibling module of the file that its import resolves to: `./menu-tools.macro.ts` for `./menu-tools.ts`, `bind.macro.js` for `bind.js`. A named import, an aliased one (`import { bind as b }`) and a namespace import's member (`@m.bind` with `import * as m`) all find it. A decorator whose file has no sibling is not a macro, and stays as written.
+A decorator's or a call's macro is the export of the same name in the sibling module of the file that its import resolves to: `./menu-tools.macro.ts` for `./menu-tools.ts`, `bind.macro.js` for `bind.js`. A named import, an aliased one (`import { bind as b }`) and a namespace import's member (`@m.bind` with `import * as m`, `m.nameOf(…)`) all find it. A decorator or a call whose file has no sibling is not a macro, and stays as written.
+
+**A call of a name that the sibling doesn't export is an ordinary call,** and stays as written with no diagnostic. A sibling can then sit beside a module that also exports runtime functions, and a call of one of them is a call. A decorator of such a name fails the build with `macro-missing`, because a decorator left as written would run the declaration. The plugin reads which names a sibling exports from its text, without running it. A sibling that re-exports with `export * from` is read as exporting every name.
 
 The file is judged by its real path, after symlinks:
 
@@ -87,12 +89,12 @@ The file is judged by its real path, after symlinks:
   macros({ allow: ['@acme/elements'] });
   ```
 
-  `@ydinjs/macros`'s own macros need no listing.
+  `@ydinjs/macros`'s own macros need no listing. A call of a dependency's runtime function, a name that its sibling doesn't export, needs no listing either, and the sibling doesn't run.
 
 - **An alias** of Vite or TypeScript is judged by the file that it resolves to.
-- **A module with no file,** such as a virtual module, has no macro.
+- **A module with no file,** such as a virtual module, has no macro, and neither has a built-in module of the host, such as `node:fs` or `fs`.
 
-The import resolves as an `import` from the module would, with the `import` condition. A decorator's import that resolves to nothing fails the build with `macro-unresolved`, because nothing tells it from a macro.
+The import resolves as an `import` from the module would, with the `import` condition. Every import that a decorator or a call names is looked up, once per module and specifier at each transform. An import that resolves to nothing, and isn't a built-in module, fails the build with `macro-unresolved`, because nothing tells it from a macro.
 
 ## Writing a macro
 
@@ -132,7 +134,7 @@ A macro's `decorator(context)` expands one use of it as a decorator. The context
 - `decorator`, the decorator's node, and `arguments`, its arguments when it is a call;
 - `target`, the decorated member's node, or the class's for a class decorator, and `class`, the class's node;
 - `source`, the module's source as written. Every macro of a module reads the same source and the same tree, which is parsed once. A macro never sees another macro's text;
-- `importOf(decorator)`, the import that one of the class's decorators names, by specifier and imported name.
+- `importOf(node)`, the import that a name reads where it stands, by specifier and imported name: a name, a member of a namespace import, or a decorator's name. It gives `undefined` when the module doesn't import the name, or a scope between the module and the node binds it.
 
 ### The wrap
 
@@ -159,16 +161,60 @@ A rename of a wrapped member, a second rename of one member, a rename of another
 
 ### The edits apply together
 
-After a module's last macro, the plugin removes the macros' decorators and their imports, writes the wraps' fields and renames and the escape hatches' text, and parses the result once. If it doesn't parse, the build fails with `macro-parse` and the name of the first macro whose edits stop it parsing, at that macro's decorator. The source map maps the result back to the source.
+A module's decorator macros run first, in the order in which JavaScript applies decorators, and then its call macros, in the order of the calls in the source. After the last macro, the plugin removes the macros' decorators and their imports, writes the wraps' fields and renames, the escape hatches' text and the calls' replacements, and parses the result once. If it doesn't parse, the build fails with `macro-parse` and the name of the first macro, in that order, whose edits stop it parsing, at its use. The source map maps the result back to the source.
+
+## Writing a call macro
+
+A call macro has the same two halves. The declaration is a function whose type is the type of its use, and the sibling's export of the same name has `call(context)`:
+
+```ts
+// name-of.ts: the declaration.
+export function nameOf(value: unknown): string {
+  throw new Error('nameOf runs only through @ydinjs/macros');
+}
+```
+
+```ts
+// name-of.macro.ts: the macro.
+import type { Macro } from '@ydinjs/macros';
+
+export const nameOf: Macro = {
+  call(context) {
+    const [argument] = context.arguments;
+
+    context.replace(
+      `'${context.source.slice(argument!.start, argument!.end)}'`,
+    );
+  },
+};
+```
+
+`export const label: string = nameOf(value);` expands to `export const label: string = 'value';`, and a library build's declaration is `label: string`, from the source. A macro module can export both `decorator` and `call` under one name, and a macro of iteration 1 stays valid.
+
+**A use is a call whose callee is the import,** as `nameOf(…)`, `n(…)` with `import { nameOf as n }`, or `m.nameOf(…)` with `import * as m`, where no scope between the module and the call binds the name. These are not a call macro's use, and stay as written with their import, so the declaration runs and throws: `new nameOf()`, a tagged template `` nameOf`…` ``, an optional call `nameOf?.()`, and every other read, as `nameOf.call(…)` or `const f = nameOf`. A decorator's own call, `@nameOf(…)`, is a decorator macro's use.
+
+### The context
+
+A macro's `call(context)` expands one call. The context reads:
+
+- `call`, the call's node, and `arguments`, its arguments;
+- `source`, the module's source as written, and `importOf(node)`, as a decorator's context has them.
+
+It makes one edit, `replace(text)`, which replaces the call with the text of one expression, and calls it once. The plugin writes the text as it is when it is a name, `this`, a literal or an expression in parentheses, and in parentheses otherwise, so the value means the same wherever the call stands: `2 * sum(1, 2)` gives `2 * (1 + 2)`, `() => point()` gives `() => ({ x: 0 })`, and `nameOf(value)` gives `'value'`. `uniqueName(name)`, `addImport(specifier, name)` and `error(node, code, message)` are a decorator's context's. A call macro has no wrap and no escape hatch, because it edits no class.
+
+A call macro's import goes when nothing else in the module reads the binding as a value. Every other import stays, an import that only the call's arguments read included, even when the replacement doesn't read it.
+
+**A use inside another macro's use fails the build with `macro-nested`,** at the inner use: `outer(inner())`, or `@decorate(inner())` where `decorate` is a decorator macro. Write the inner value into a constant first. A call macro in the body of a decorated member, or in the arguments of a call or a decorator that isn't a macro, expands.
 
 ### Diagnostic codes
 
 | Code | When |
 | --- | --- |
-| `macro-missing` | the sibling has no export of the decorator's name, or the macro has no `decorator` |
+| `macro-missing` | the sibling has no export of the decorator's name, or the macro has no `decorator` for a decorator or no `call` for a call |
 | `macro-not-allowed` | the macro comes from a package that `allow` doesn't name |
-| `macro-unresolved` | a decorator's import resolves to nothing |
-| `macro-edit` | a misuse of the wrap or of an escape hatch |
+| `macro-unresolved` | an import that a decorator or a call names resolves to nothing |
+| `macro-edit` | a misuse of the wrap or of an escape hatch, or a call macro that doesn't replace its call or replaces it twice |
+| `macro-nested` | a macro's use inside another macro's use |
 | `macro-parse` | the module, or its expansion, doesn't parse |
 | `bind-target` | `@bind` on what it refuses |
 
@@ -192,14 +238,38 @@ class A {
 );
 ```
 
-A decorator whose specifier isn't given is not a macro. A given specifier with no export of the decorator's name is `macro-missing`. `code` is `undefined` when the module has no macro, or when a diagnostic stops the expansion.
+A decorator or a call whose specifier isn't given is not a macro. A given specifier with no export of the decorator's name is `macro-missing`, and a call of such a name is an ordinary call. A call macro is tested the same way:
+
+```ts
+import * as nameOfMacros from './name-of.macro.ts';
+
+const { code } = await expand(
+  "import { nameOf } from './name-of.ts';\nexport const label = nameOf(value);\n",
+  { './name-of.ts': nameOfMacros },
+);
+// export const label = 'value';
+```
+
+`code` is `undefined` when the module has no macro, or when a diagnostic stops the expansion.
 
 `map` is the source map that Rolldown's `RolldownMagicString` generates, and `undefined` when `code` is. It is a native object: `map.toString()` gives its JSON, and `JSON.stringify(map)` gives `{}`.
+
+## Reading another module as the build expands it
+
+`macros()`'s expansion plugin is named `ydinjs-macros`, and its `api` is a `MacrosApi`. A plugin that reads another module's source, as `@ydinjs/vite-traits-plugin` reads a trait, finds that plugin among its build's plugins, in Vite's `configResolved` or in rolldown's `options`, and reads the module through it:
+
+```ts
+const expanded = await api.expand(this, code, id);
+```
+
+It expands the module as the module's own transform would, with the same lookup, `allow` and diagnostics, and gives `{ code, map }`, or `undefined` when the module has no macro. It resolves and watches through the context that it is given, so the macro modules that the expansion uses are watched for the module that the calling plugin transforms. A diagnostic throws through that context, with a message that names the module's id and the line and column in `code`.
 
 ## Limits
 
 - **On the dev server,** an edit to a module that a macro module imports isn't picked up until the server restarts. An edit to the macro module itself is. Each edit of a macro module leaves one more module instance in Node's cache for the life of the process.
 - **A macro module of the own project** has erasable syntax only, as above.
-- **A decorator is a macro only where its name is the module's import.** A decorator whose name a parameter, a variable, a function, a class or a catch parameter of an enclosing scope binds reads that binding, and stays as written.
+- **A decorator or a call is a macro only where its name is the module's import.** One whose name a parameter, a variable, a function, a class or a catch parameter of an enclosing scope binds reads that binding, and stays as written.
+- **A macro module, and a build's configuration file, aren't expanded.** A call macro used in one runs its declaration, which throws.
+- **A re-export of a declaration from a module that has no sibling of its own hides its macro,** for a call as for a decorator: the macro is the sibling's of the file that the import resolves to.
 - **An import of an expanded macro stays** when a shadowed name of the same spelling reads a value somewhere in the module. The import is then harmless, and the bundler drops it when nothing else reads it.
-- **The sibling lookup isn't cached:** each module's decorators are looked up again at each transform.
+- **The sibling lookup isn't cached:** the imports of each module's decorators and calls are looked up again at each transform.

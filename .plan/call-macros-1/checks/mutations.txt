@@ -1,0 +1,173 @@
+# mutate.py, run from the repository's root on 2026-12-10, every mutation.
+## decorator-call-is-use (row 1): tests/call.node.test.ts
+     × should run only a decorator's expansion for the decorator's own call 5ms
+     × should give a decorator macro its own decorator's import 1ms
+     × should be macro-nested at the inner use in a decorator macro's decorator, and name both 1ms
+      Tests  3 failed | 48 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ { code: 'macro-nested', …(2) } ] to deeply equal []
+AssertionError: expected [ { code: 'macro-nested', …(2) } ] to deeply equal []
+AssertionError: expected [ { code: 'macro-nested', …(2) } ] to deeply equal [ { code: 'macro-nested', …(2) } ]
+## shadowed-callee-is-use (row 1): tests/call.node.test.ts
+     × should stay as written when a parameter binds the callee, and the import stays 5ms
+     × should stay as written when a const in a block binds the callee, and the import stays 1ms
+     × should stay as written when a var of the function binds the callee, and the import stays 1ms
+     × should stay as written when a catch parameter binds the callee, and the import stays 1ms
+     × should stay as written when a class's own name binds the callee, and the import stays 1ms
+     × should stay as written when a function expression own name binds the callee, and the import stays 1ms
+     × should stay as written when a const of a switch case binds the callee, and the import stays 1ms
+     × should stay as written when a let of a for binds the callee, and the import stays 1ms
+     × should stay as written when a const of a for-of binds the callee, and the import stays 1ms
+     × should stay as written when a const of a static block binds the callee, and the import stays 1ms
+     × should stay as written when a var of a static block binds the callee, and the import stays 1ms
+     × should stay as written when a const of a namespace binds the callee, and the import stays 1ms
+      Tests  12 failed | 39 passed (51)
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ false, true, true ] to deeply equal [ true, true, true ]
+## unexported-name-is-missing (row 2): tests/plugin.node.test.ts tests/call.node.test.ts
+     × should be an ordinary call when expand()'s macros don't name it 5ms
+     × should leave a call of a name that the macro module doesn't export, and a call of an import with no macro module, with no diagnostic 3ms
+     × should build a call of a name that the macro module doesn't export, without running it, while allow doesn't name the package 8ms
+      Tests  3 failed | 77 passed (80)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected { code: undefined, …(2) } to deeply equal { code: undefined, …(2) }
+AssertionError: promise rejected "Error: [macro-missing] mutated { …(1) }" instead of resolving
+Caused by: Error: [macro-missing] mutated
+Serialized Error: { pos: 91 }
+AssertionError: promise rejected "Error: Build failed with 1 error:
+Caused by: Error: Build failed with 1 error:
+RolldownError: [macro-missing] mutated
+Serialized Error: { errors: [ { stack: 'RolldownError: [macro-missing] mutated
+## run-before-allow (row 2): tests/plugin.node.test.ts
+     × should refuse a call of a name that the macro module exports, with the package, without running it 23ms
+     × should refuse any call of the package when its macro module has export * from 16ms
+      Tests  2 failed | 27 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ Array(1) ] to deeply equal []
+AssertionError: expected [ Array(1) ] to deeply equal []
+## lookup-per-call (row 3): tests/plugin.node.test.ts
+     × should resolve each specifier and check its sibling once per module 7ms
+      Tests  1 failed | 28 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ [ './one.ts', './one.ts', …(3) ], 5 ] to deeply equal [ …(2) ]
+## builtin-is-unresolved (row 3): tests/plugin.node.test.ts
+     × should resolve an external import with the import condition in a tsdown build 15ms
+     × should find no macro for a built-in module, in tsdown 5ms
+      Tests  2 failed | 27 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Error: Build failed with 1 error:
+RolldownError: [macro-unresolved] 'node:module' doesn't resolve, so its import can't be told from a macro's
+Error: Build failed with 2 errors:
+RolldownError: [macro-unresolved] 'node:module' doesn't resolve, so its import can't be told from a macro's
+RolldownError: [macro-unresolved] 'node:util' doesn't resolve, so its import can't be told from a macro's
+## replacement-as-is (row 4): tests/call.node.test.ts
+     × should write an expression in parentheses 3ms
+     × should write an object literal in parentheses 1ms
+     × should give values that run 3ms
+     × should add one import for two uses, after a hashbang and the directive prologue, under a free name 2ms
+      Tests  4 failed | 47 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'export const a = 2 * 1 + 2;\n' to be 'export const a = 2 * (1 + 2);\n' // Object.is equality
+AssertionError: expected 'export const a = () => { x: 0 };\n' to be 'export const a = () => ({ x: 0 });\n' // Object.is equality
+AssertionError: expected [ 'value', 4, undefined, 42 ] to deeply equal [ 'value', 6, { x: +0 }, 42 ]
+AssertionError: expected '#!/usr/bin/env node\n\'use strict\';\…' to be '#!/usr/bin/env node\n\'use strict\';\…' // Object.is equality
+## replacement-in-parentheses (row 4): tests/call.node.test.ts
+     × should expand a call of a named import 6ms
+     × should expand a call of an aliased import 1ms
+     × should expand a call of a member of a namespace import 1ms
+     × should expand where a call can stand 2ms
+     × should stay as written when a parameter binds the callee, and the import stays 2ms
+     × should stay as written when a const in a block binds the callee, and the import stays 1ms
+     × should stay as written when a var of the function binds the callee, and the import stays 1ms
+     × should stay as written when a catch parameter binds the callee, and the import stays 0ms
+     × should stay as written when a class's own name binds the callee, and the import stays 1ms
+     × should stay as written when a function expression own name binds the callee, and the import stays 0ms
+     × should stay as written when a const of a switch case binds the callee, and the import stays 1ms
+     × should stay as written when a let of a for binds the callee, and the import stays 1ms
+     × should stay as written when a const of a for-of binds the callee, and the import stays 0ms
+     × should stay as written when a const of a static block binds the callee, and the import stays 1ms
+     × should stay as written when a var of a static block binds the callee, and the import stays 0ms
+     × should stay as written when a const of a namespace binds the callee, and the import stays 0ms
+     × should write a literal as it is 1ms
+     × should write an expression already in parentheses as it is 0ms
+     × should give a name that no binding of the module has 1ms
+     × should read a named import 1ms
+     × should read a default import 0ms
+     × should read a member of a namespace import 0ms
+     × should read the module's own binding 0ms
+     × should read a name that an arrow function's parameter shadows 0ms
+     × should expand in a decorated member's body, and in the arguments of a call and a decorator that aren't macros 1ms
+     × should run the decorators first, in iteration 1's order, and then the calls in source order 1ms
+     × should remove a call macro's import, and its declaration when it is empty 1ms
+     × should keep the import that the module reads as a value 0ms
+     × should keep a namespace import whose other member the module reads 1ms
+     × should keep an argument's import that the replacement doesn't read 0ms
+      Tests  30 failed | 21 passed (51)
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'export const a = (\'x\');\n' to be 'export const a = \'x\';\n' // Object.is equality
+AssertionError: expected 'export const top = (\'a\');\nexport f…' to be 'export const top = \'a\';\nexport fun…' // Object.is equality
+AssertionError: expected [ true, false, true ] to deeply equal [ true, true, true ]
+AssertionError: expected 'export const a = (\'value\');\n' to be 'export const a = \'value\';\n' // Object.is equality
+AssertionError: expected 'export const a = ((41 + 1));\n' to be 'export const a = (41 + 1);\n' // Object.is equality
+AssertionError: expected 'const value_1 = 1;\nexport const a = …' to be 'const value_1 = 1;\nexport const a = …' // Object.is equality
+TypeError: Cannot read properties of null (reading '1')
+AssertionError: expected 'function plain(value) {\n  return () …' to be 'function plain(value) {\n  return () …' // Object.is equality
+AssertionError: expected 'export const first = (x_3);\nclass A …' to be 'export const first = x_3;\nclass A {\…' // Object.is equality
+AssertionError: expected 'import { sum } from \'./m.ts\';\nimpo…' to be 'import { sum } from \'./m.ts\';\nimpo…' // Object.is equality
+AssertionError: expected 'import { nameOf } from \'./m.ts\';\ne…' to be 'import { nameOf } from \'./m.ts\';\ne…' // Object.is equality
+AssertionError: expected 'import * as m from \'./m.ts\';\nexpor…' to be 'import * as m from \'./m.ts\';\nexpor…' // Object.is equality
+AssertionError: expected 'import { T } from \'./t.ts\';\nexport…' to be 'import { T } from \'./t.ts\';\nexport…' // Object.is equality
+## nested-expands (row 6): tests/call.node.test.ts
+     × should be macro-nested at the inner use in a call macro, and name both 2ms
+     × should be macro-nested at the inner use in a decorator macro's decorator, and name both 4ms
+      Tests  2 failed | 49 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+Error: Cannot split a chunk that has already been edited
+AssertionError: expected [ { code: 'macro-parse', …(2) } ] to deeply equal [ { code: 'macro-nested', …(2) } ]
+## calls-before-decorators (row 7): tests/call.node.test.ts
+     × should run the decorators first, in iteration 1's order, and then the calls in source order 3ms
+      Tests  1 failed | 50 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'export const first = x_1;\nclass A {\…' to be 'export const first = x_3;\nclass A {\…' // Object.is equality
+## argument-import-removed (row 8): tests/call.node.test.ts
+     × should keep an argument's import that the replacement doesn't read 3ms
+      Tests  1 failed | 50 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'export const a = \'T\';\n' to be 'import { T } from \'./t.ts\';\nexport…' // Object.is equality
+## loader-without-expansion (row 10): tests/builds.node.test.ts
+       × should refuse @bind on a public method of a trait that the flattener reads from source, expanded, with trait-field 25ms
+       × should refuse @bind on a private method of a trait that the flattener reads from source, expanded, with trait-member 11ms
+       × should refuse @bind on a public method of a trait that the flattener reads from source, expanded, with trait-field 9ms
+       × should refuse @bind on a private method of a trait that the flattener reads from source, expanded, with trait-member 9ms
+       × should refuse @bind on a public method of a trait that the flattener reads from source, expanded, with trait-field 9ms
+       × should refuse @bind on a private method of a trait that the flattener reads from source, expanded, with trait-member 9ms
+       × should refuse @bind on a public method of a trait that the flattener reads from source, expanded, with trait-field 7ms
+       × should refuse @bind on a private method of a trait that the flattener reads from source, expanded, with trait-member 6ms
+       × should copy the expansion, and link the import that a macro adds, and run 28ms
+       × should fail with a call macro's diagnostic at the trait's file, line and column 20ms
+       × should copy the expansion, and link the import that a macro adds, and run 28ms
+       × should fail with a call macro's diagnostic at the trait's file, line and column 17ms
+       × should copy the expansion, and link the import that a macro adds, and run 24ms
+       × should fail with a call macro's diagnostic at the trait's file, line and column 12ms
+       × should copy the expansion, and link the import that a macro adds, and run 31ms
+       × should fail with a call macro's diagnostic at the trait's file, line and column 11ms
+     × should serve the component a new expansion of a trait's call after the call macro's module changes 5012ms
+      Tests  17 failed | 29 passed (46)
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ false, true ] to deeply equal [ true, false ]
+AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+AssertionError: promise rejected "ReferenceError: component is not defined" instead of resolving
+AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at /workspaces…'
++ RolldownError: [own-refusal] refused
+AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at /workspaces…'
++ RolldownError: [own-refusal] refused
+AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at /workspaces…'
++ RolldownError: [own-refusal] refused
+AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at /workspaces…'
++ RolldownError: [own-refusal] refused
+Error: Test timed out in 5000ms.
+## expansion-in-own-context (row 10): tests/builds.node.test.ts
+     × should serve the component a new expansion of a trait's call after the call macro's module changes 5011ms
+      Tests  1 failed | 45 passed (46)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+Error: Test timed out in 5000ms.

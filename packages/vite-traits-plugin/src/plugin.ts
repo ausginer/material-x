@@ -160,8 +160,121 @@ function lowered(id: string, code: string): string {
   return lowering(id, code)?.toString() ?? code;
 }
 
-/** A loader through the host's resolver, and Node's for `@ydinjs/*` packages. */
-function hostLoader(context: PluginContext): ModuleLoader {
+/**
+ * The `api` of `@ydinjs/macros`'s expansion plugin, which `macros()` names
+ * `ydinjs-macros`. The flattener doesn't depend on the package, so it states
+ * what it reads of the `api` here.
+ */
+type MacrosApi = Readonly<{
+  expand(
+    context: PluginContext,
+    code: string,
+    id: string,
+  ): Promise<
+    Readonly<{ code: string; map: Readonly<{ mappings: string }> }> | undefined
+  >;
+}>;
+
+/** The expansion plugin among a build's plugins, by its name. */
+function macrosApi(plugins: unknown): MacrosApi | undefined {
+  const list: unknown[] = Array.isArray(plugins) ? plugins.flat(Infinity) : [];
+  const found = list.find(
+    (plugin) =>
+      typeof plugin === 'object' &&
+      plugin !== null &&
+      (plugin as { name?: unknown }).name === 'ydinjs-macros',
+  ) as { api?: MacrosApi } | undefined;
+
+  return found?.api;
+}
+
+const BASE64 =
+  'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';
+
+/**
+ * The numbers of one segment of a source map's `mappings`. Each base64 digit
+ * carries five bits of a number, least significant first, and 32 when another
+ * digit follows; a number's lowest bit is its sign.
+ */
+function decodeSegment(segment: string): number[] {
+  const numbers: number[] = [];
+  let value = 0;
+  let scale = 1;
+
+  for (const char of segment) {
+    const digit = BASE64.indexOf(char);
+    value += (digit % 32) * scale;
+
+    if (digit >= 32) {
+      scale *= 32;
+    } else {
+      const magnitude = Math.floor(value / 2);
+
+      numbers.push(value % 2 === 1 ? -magnitude : magnitude);
+      value = 0;
+      scale = 1;
+    }
+  }
+
+  return numbers;
+}
+
+/**
+ * The place, `[line, column]` from 0, in the source of a map's `mappings`,
+ * of a generated place. The segment that starts the place's text carries it,
+ * and a place with no segment stays.
+ */
+function originalPlace(
+  mappings: string,
+  line: number,
+  column: number,
+): [number, number] {
+  const lines = mappings.split(';');
+  let sourceLine = 0;
+  let sourceColumn = 0;
+  let found: [number, number] = [line, column];
+
+  for (let index = 0; index <= line && index < lines.length; index += 1) {
+    let generated = 0;
+
+    for (const segment of lines[index]!.split(',')) {
+      const fields = segment ? decodeSegment(segment) : [];
+      generated += fields[0] ?? 0;
+
+      // The source's line and column are relative across the lines.
+      if (fields.length < 4) {
+        continue;
+      }
+
+      sourceLine += fields[2]!;
+      sourceColumn += fields[3]!;
+
+      if (index === line && generated <= column) {
+        found = [sourceLine, sourceColumn + column - generated];
+      }
+    }
+  }
+
+  return found;
+}
+
+/**
+ * A loader through the host's resolver, and Node's for `@ydinjs/*` packages.
+ * It reads each module with the build's macros expanded, when the build has
+ * `@ydinjs/macros`'s expansion, in `context`, so the component that
+ * `context` transforms watches the macro modules that the expansion uses.
+ */
+function hostLoader(
+  context: PluginContext,
+  macros: MacrosApi | undefined,
+): ModuleLoader &
+  Readonly<{ place(file: string, pos: number): Promise<string> }> {
+  // The expansions that the loader read, by module.
+  const expansions = new Map<
+    string,
+    Readonly<{ code: string; map: Readonly<{ mappings: string }> }>
+  >();
+
   return {
     resolve: async (specifier, importer) => {
       const resolved = await context.resolve(specifier, importer, {
@@ -185,38 +298,51 @@ function hostLoader(context: PluginContext): ModuleLoader {
       }
       return null;
     },
-    load: async (id) => lowered(id, await readFile(id, 'utf8')),
+    load: async (id) => {
+      const code = await readFile(id, 'utf8');
+      const expansion = await macros?.expand(context, code, id);
+
+      if (expansion) {
+        expansions.set(id, expansion);
+      }
+
+      return lowered(id, expansion?.code ?? code);
+    },
+    /**
+     * Offset `pos` of the text that the loader read from module `file`, as
+     * `file:line:column` of the file as written, each from 1, as an editor
+     * opens it. The place is mapped back through the lowering of layer (b),
+     * and then through the macros' expansion.
+     */
+    place: async (file, pos) => {
+      const expansion = expansions.get(file);
+      const code = expansion?.code ?? (await readFile(file, 'utf8'));
+      const magic = lowering(file, code);
+      const lines = (magic?.toString() ?? code).slice(0, pos).split('\n');
+      let line = lines.length - 1;
+      let column = lines.at(-1)!.length;
+
+      if (magic) {
+        // Each segment is `[generated column, source, line, column]`, from 0.
+        // A misuse is outside the edits, so the segment that starts its text
+        // carries it to the file.
+        const segment = magic
+          .generateDecodedMap({ hires: true })
+          .mappings[line]?.findLast(([start]) => start! <= column);
+
+        if (segment) {
+          column = segment[3]! + column - segment[0]!;
+          line = segment[2]!;
+        }
+      }
+
+      if (expansion) {
+        [line, column] = originalPlace(expansion.map.mappings, line, column);
+      }
+
+      return `${file}:${line + 1}:${column + 1}`;
+    },
   };
-}
-
-/**
- * Offset `pos` of the text that the flattener read from module `file`, as
- * `file:line:column` of the file as written, each from 1, as an editor opens
- * it. When the flattener read the module with layer (b) lowered, the place is
- * mapped back through the lowering's edits.
- */
-async function place(file: string, pos: number): Promise<string> {
-  const code = await readFile(file, 'utf8');
-  const magic = lowering(file, code);
-  const lines = (magic?.toString() ?? code).slice(0, pos).split('\n');
-  let line = lines.length - 1;
-  let column = lines.at(-1)!.length;
-
-  if (magic) {
-    // Each segment is `[generated column, source, line, column]`, from 0. A
-    // misuse is outside the edits, so the segment that starts its text
-    // carries it to the file.
-    const segment = magic
-      .generateDecodedMap({ hires: true })
-      .mappings[line]?.findLast(([start]) => start! <= column);
-
-    if (segment) {
-      column = segment[3]! + column - segment[0]!;
-      line = segment[2]!;
-    }
-  }
-
-  return `${file}:${line + 1}:${column + 1}`;
 }
 
 /** Analyzes one composition into what lowering reads. */
@@ -381,6 +507,8 @@ export function lowerForAnalysis(id: string, code: string): string {
  */
 export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
   let kind: BuildKind = 'library';
+  // The expansion of `@ydinjs/macros`, when the build has it.
+  let macros: MacrosApi | undefined;
 
   // Per module id, the names that the classes whose `export` the `load` stage
   // moved are exported as.
@@ -455,7 +583,16 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           .toString(),
       };
     },
+    // Vite's build and dev server give the plugins here, and rolldown, which
+    // tsdown runs, gives them to `options`.
+    options(input) {
+      macros = macrosApi(input.plugins) ?? macros;
+
+      return null;
+    },
     configResolved(config) {
+      macros = macrosApi(config.plugins) ?? macros;
+
       if (config.command === 'serve') {
         kind = 'serve';
       } else {
@@ -495,7 +632,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
       if (!isCandidate(cleanId)) {
         return null;
       }
-      const loader = hostLoader(this);
+      const loader = hostLoader(this, macros);
       if (
         !TRAIT_WORD.test(code) &&
         !code.includes('compose(') &&
@@ -543,7 +680,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           return this.error(
             diagnosticText(
               error.code,
-              `${error.message}, at ${await place(error.id, error.pos!)}`,
+              `${error.message}, at ${await loader.place(error.id, error.pos!)}`,
             ),
           );
         }

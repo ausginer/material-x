@@ -1,0 +1,27 @@
+# Row 12: the root build before this unit (be30a19c9) and after it, compared by contents.
+# Both trees ran `just clean-build`, `just _package-builds` and `just build`; the site is left out.
+# Files that differ, or exist in one tree only:
+DIFF packages/core/emitter.d.ts
+DIFF packages/core/emitter.js
+DIFF packages/core/emitter.js.map
+DIFF packages/macros/bind.macro.d.ts
+DIFF packages/macros/expand-DRXk8fkN.js
+DIFF packages/macros/expand-DRXk8fkN.js.map
+DIFF packages/macros/index.d.ts
+DIFF packages/macros/index.js
+DIFF packages/macros/types-Czu_l3ug.d.ts
+DIFF packages/macros/vite.d.ts
+DIFF packages/macros/vite.js
+DIFF packages/macros/vite.js.map
+DIFF packages/material-x/snackbar/snackbar.d.ts
+DIFF packages/material-x/snackbar/snackbar.js
+DIFF packages/material-x/snackbar/snackbar.js.map
+DIFF packages/material-x/snackbar/snackbar.tpl.html.js
+DIFF packages/material-x/snackbar/snackbar.tpl.html.js.map
+DIFF packages/material-x/snackbar/styles/main.css.js
+DIFF packages/material-x/snackbar/styles/main.css.js.map
+DIFF packages/vite-traits-plugin/index.js
+DIFF packages/vite-traits-plugin/index.js.map
+# packages/core/emitter.* and packages/material-x/snackbar/* exist only in slot b, from earlier branches
+# (modified 2026-12-06 and 2026-12-10 10:43, before this build at 15:07); no source of this unit has them.
+# Files written by both builds: 791; identical outside macros and vite-traits-plugin: all.
