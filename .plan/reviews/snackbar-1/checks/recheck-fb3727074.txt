@@ -1,0 +1,193 @@
+# #673 recheck at fb3727074, slot d, detached head, after aube exec nx run-many -t build. One engine at a time; each run waited until no other vitest ran.
+
+# S16 (spec project, -t S16), unmutated, and the feature proof's mutations endauto and 60ch (probes/mutations.py with ROOT set to slot d)
+## S16 unmutated [firefox] run 1: 10 passed | 49 skipped (59)
+## S16 unmutated [firefox] run 2: 10 passed | 49 skipped (59)
+## S16 unmutated [firefox] run 3: 10 passed | 49 skipped (59)
+## S16 unmutated [chromium] run 1: 10 passed | 49 skipped (59)
+## S16 unmutated [webkit] run 1: 10 passed | 49 skipped (59)
+## endauto: the container's end margin 0, not auto [chromium] Tests  1 failed | 9 passed | 49 skipped (59)
+  - mx-snackbar default layout, rtl (S16) > should be 24px from the start and bottom edges, and as wide as its one short line
+## 60ch: the 60ch limit removed [chromium] Tests  2 failed | 8 passed | 49 skipped (59)
+  - mx-snackbar default layout, ltr (S16) > should keep a long line’s text 60ch wide
+  - mx-snackbar default layout, rtl (S16) > should keep a long line’s text 60ch wide
+## endauto: the container's end margin 0, not auto [firefox] Tests  1 failed | 9 passed | 49 skipped (59)
+  - mx-snackbar default layout, rtl (S16) > should be 24px from the start and bottom edges, and as wide as its one short line
+## 60ch: the 60ch limit removed [firefox] Tests  2 failed | 8 passed | 49 skipped (59)
+  - mx-snackbar default layout, ltr (S16) > should keep a long line’s text 60ch wide
+  - mx-snackbar default layout, rtl (S16) > should keep a long line’s text 60ch wide
+## endauto: the container's end margin 0, not auto [webkit] Tests  1 failed | 9 passed | 49 skipped (59)
+  - mx-snackbar default layout, rtl (S16) > should be 24px from the start and bottom edges, and as wide as its one short line
+## 60ch: the 60ch limit removed [webkit] Tests  2 failed | 8 passed | 49 skipped (59)
+  - mx-snackbar default layout, ltr (S16) > should keep a long line’s text 60ch wide
+  - mx-snackbar default layout, rtl (S16) > should keep a long line’s text 60ch wide
+
+# snackbar.mdx compiled with Storybook's MDX compiler (probes/mdx-snippets.mjs.txt from slot d, every exported snippet), after just fmt twice: the file is unchanged by both passes
+== importSnippet
+import '@ydinjs/material-x/snackbar/snackbar.js';
+== usageSnippet
+<mx-snackbar id="archived">
+  Email archived
+  <mx-button slot="action" color="text" id="undo">Undo</mx-button>
+</mx-snackbar>
+== showSnippet
+const snackbar = document.getElementById('archived');
+function archive() {
+  // Archive the email.
+  snackbar.show();
+}
+document.getElementById('undo').addEventListener('click', () => {
+  // Undo the archiving.
+  snackbar.close();
+});
+snackbar.addEventListener('close', () => {
+  // The snackbar is closed, by the page, Escape or its timeout.
+});
+== closeSnippet
+<mx-snackbar id="saved">
+  Draft saved
+  <mx-icon-button slot="close" color="standard" aria-label="Close">
+    <mx-icon>close</mx-icon>
+  </mx-icon-button>
+</mx-snackbar>
+== closeScript
+const snackbar = document.getElementById('saved');
+snackbar.querySelector('[slot=close]').addEventListener('click', () => {
+  snackbar.close();
+});
+== layoutSnippet
+const snackbar = document.getElementById('archived');
+const compact = matchMedia('(width < 600px)');
+function update() {
+  if (compact.matches) {
+    snackbar.setAttribute('layout', 'stretch');
+  } else {
+    snackbar.removeAttribute('layout');
+  }
+}
+compact.addEventListener('change', update);
+update();
+== placeSnippet
+/* Centres the snackbar. */
+#archived::part(impl) {
+  margin-inline: auto;
+}
+/* Moves it above a navigation bar. */
+#archived::part(impl) {
+  inset-block-end: calc(80px + 24px);
+}
+== shortcutSnippet
+// Alt+G moves focus to the open snackbar's action. Document it for the
+// page's users.
+document.addEventListener('keydown', (event) => {
+  if (event.altKey && event.key === 'g' && snackbar.open) {
+    event.preventDefault();
+    document.getElementById('undo').focus();
+  }
+});
+== timeoutSnippet
+<mx-button id="save">Save</mx-button>
+
+<output id="status"></output>
+<mx-snackbar id="saved" timeout="4000">Draft saved</mx-snackbar>
+== timeoutScript
+document.getElementById('save').addEventListener('click', () => {
+  // Save the draft. The inline message stays after the snackbar closes.
+  document.getElementById('status').textContent = 'Saved';
+  document.getElementById('saved').show();
+});
+== reuseSnippet
+function notify(message) {
+  snackbar.firstChild.textContent = message;
+  snackbar.show();
+}
+== queueSnippet
+const queue = [];
+function notify(next) {
+  if (queue.push(next) === 1) {
+    next.show();
+  }
+}
+for (const snackbar of document.querySelectorAll('mx-snackbar')) {
+  snackbar.addEventListener('close', () => {
+    queue.shift();
+    queue[0]?.show();
+  });
+}
+== dialogSnippet
+<mx-dialog id="edit">
+  <h2 slot="headline">Edit photo</h2>
+  <!-- the dialog's content -->
+  <mx-snackbar id="copied">
+    Link copied
+    <mx-icon-button slot="close" color="standard" aria-label="Close">
+      <mx-icon>close</mx-icon>
+    </mx-icon-button>
+  </mx-snackbar>
+  <mx-button slot="actions" color="text">Done</mx-button>
+</mx-dialog>
+
+# WebKit's tree of the status region: probes/snackbar-status.ts, with SNACKBAR read from the environment when set, and node <packages> webkit
+## webkit, action <mx-button slot=action color=text>
+# webkit 27.2
+  closed               {"role":"status","live":"polite","below":[]}
+  open                 {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">","generic <slot class=\"text has-slotted\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  open, text changed   {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">","generic <slot class=\"text has-slotted\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  open, hidden         {"ignored":true}
+  closed after open    {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+  closed after open, 3 s: popover display none, open false
+  closed after open, 3 s {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+  closed after open, no exit transition {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+  closed after open, then reopened and closed {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+## webkit, action <button slot=action>
+# webkit 27.2
+  closed               {"role":"status","live":"polite","below":[]}
+  open                 {"role":"status","live":"polite","below":["generic <slot class=\"text has-slotted\">","button \"Undo\" <button slot=\"action\">"]}
+  open, text changed   {"role":"status","live":"polite","below":["generic <slot class=\"text has-slotted\">","button \"Undo\" <button slot=\"action\">"]}
+  open, hidden         {"ignored":true}
+  closed after open    {"role":"status","live":"polite","below":[]}
+  closed after open, 3 s: popover display none, open false
+  closed after open, 3 s {"role":"status","live":"polite","below":[]}
+  closed after open, no exit transition {"role":"status","live":"polite","below":[]}
+  closed after open, then reopened and closed {"role":"status","live":"polite","below":[]}
+
+# verify 48535176732 on fb3727074 (pull_request): every job passes except static; records and deploy skipped
+## static, fmt-check
+.plan/reviews/snackbar-1/probes/snackbar-status.ts (3ms)
+.plan/reviews/snackbar-1/probes/webkit-status-control.ts (0ms)
+Format issues found in above 2 files. Run without `--check` to fix.
+error: recipe `fmt-check` failed on line 177 with exit code 1
+## the affected files in each engine's job
+== chromium job 149113094836
+ ✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (83 tests) 14605ms
+ ✓  browser/material-x (chromium)  tests/axe.browser.test.ts (135 tests) 12386ms
+ ✓  browser/material-x (chromium)  tests/snackbar/snackbar.browser.test.ts (42 tests) 4647ms
+ ✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test) 122ms
+ ✓  browser/material-x (chromium)  tests/snackbar/snackbar-motion.browser.test.ts (6 tests | 1 skipped) 1112ms
+ ✓  browser/material-x (chromium)  tests/core/hidden.browser.test.ts (271 tests) 18231ms
+ ✓  spec/material-x (chromium)  tests/snackbar/snackbar.spec.browser.test.ts (59 tests) 18392ms
+ ✓  visual/material-x (chromium)  tests/snackbar/snackbar.visual.browser.test.ts (8 tests) 1411ms
+ ✓  node/material-x  tests/support/visual-contracts.node.test.ts (37 tests) 136ms
+ ✓  node/material-x  tests/reduced-motion.node.test.ts (4 tests) 84ms
+ Test Files  338 passed (338)
+      Tests  11273 passed | 28 skipped (11301)
+== firefox job 149113094811
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (83 tests) 10292ms
+ ↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (135 tests | 135 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/snackbar/snackbar.browser.test.ts (42 tests | 4 skipped) 3772ms
+ ✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test) 133ms
+ ✓  browser/material-x/firefox (firefox)  tests/snackbar/snackbar-motion.browser.test.ts (6 tests | 2 skipped) 745ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/hidden.browser.test.ts (271 tests) 18235ms
+ ✓  spec/material-x/firefox (firefox)  tests/snackbar/snackbar.spec.browser.test.ts (59 tests) 18785ms
+ Test Files  236 passed | 1 skipped (237)
+      Tests  8789 passed | 1 expected fail | 390 skipped (9180)
+== webkit job 149113094592
+ ↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (135 tests | 135 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (83 tests) 13132ms
+ ✓  browser/material-x/webkit (webkit)  tests/snackbar/snackbar.browser.test.ts (42 tests | 4 skipped) 4114ms
+ ✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test) 161ms
+ ✓  browser/material-x/webkit (webkit)  tests/snackbar/snackbar-motion.browser.test.ts (6 tests | 2 skipped) 857ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/hidden.browser.test.ts (271 tests) 18413ms
+ ✓  spec/material-x/webkit (webkit)  tests/snackbar/snackbar.spec.browser.test.ts (59 tests | 1 skipped) 18080ms
+ Test Files  235 passed | 2 skipped (237)
+      Tests  8555 passed | 3 expected fail | 622 skipped (9180)
