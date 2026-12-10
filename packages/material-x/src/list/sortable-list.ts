@@ -24,10 +24,6 @@ const SortableListConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-sortable-list
- *
- * @summary A list whose items the user reorders by pointer or keyboard.
- *
  * It renders and styles like `mx-list`, and takes the same item elements. It
  * needs `@ydinjs/drag`, an optional peer dependency of this package, which the
  * consumer installs.
@@ -84,6 +80,10 @@ const SortableListConstructor: Composed<
  * - **Nested controls.** A control inside an item without a handle that uses
  *   the arrow keys itself, such as a text field or a slider, needs a
  *   `data-drag-ignore` attribute. Otherwise its arrow keys move the item.
+ *
+ * @tag mx-sortable-list
+ *
+ * @summary A list whose items the user reorders by pointer or keyboard.
  *
  * @slot - List item elements.
  *

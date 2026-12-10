@@ -124,11 +124,6 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
 }
 
 /**
- * @tag mx-select
- *
- * @summary Selects let users choose one option from a menu.
- *
- * @description
  * **The value is the consumer's.** Choosing an option changes nothing: it
  * fires `input` and then `change` at the chosen `mx-option`. Read
  * `event.target.value` and set the select's `value`, which selects the first
@@ -159,6 +154,10 @@ function isCharacter({ key, altKey }: KeyboardEvent): boolean {
  *
  * **Focus.** The select takes focus itself. It writes `tabindex="0"` when it
  * connects without one.
+ *
+ * @tag mx-select
+ *
+ * @summary Selects let users choose one option from a menu.
  *
  * @attr {string} value - The value of the selected option. No option is
  *   selected while no option has it.

@@ -35,10 +35,6 @@ const CardConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-card
- *
- * @summary Cards display content and actions about a single subject.
- *
  * The card is a static container. It has no role, adds no tab stop of its own,
  * and handles no activation. A `role`, an `aria-*` attribute or a `tabindex`
  * set on it stands. It doesn't clip its content, and the content inherits the
@@ -62,6 +58,10 @@ const CardConstructor: Composed<
  * inline margin on it replaces the margin that pulls it to the card's edges.
  *
  * A page's `outline` on an outlined card replaces the card's.
+ *
+ * @tag mx-card
+ *
+ * @summary Cards display content and actions about a single subject.
  *
  * @attr {"elevated"|"outlined"} variant - Card variant. Omit to use the filled
  * default.

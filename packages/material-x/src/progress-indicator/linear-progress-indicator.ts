@@ -30,11 +30,6 @@ const LinearProgressIndicatorConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-linear-progress-indicator
- *
- * @summary Linear progress indicators show the progress of a process, or that
- * it is running, as a line along a track.
- *
  * Set `value`, and optionally `max`, for a process whose progress is known: the
  * line runs to `value / max` of the track. Without `value`, the indicator is
  * indeterminate and its lines run along the track. For a short wait whose
@@ -52,6 +47,11 @@ const LinearProgressIndicatorConstructor: Composed<
  * Under `prefers-reduced-motion: reduce`, a change of the value or of the wave
  * takes no time and the wave doesn't travel. The indeterminate lines keep
  * their motion.
+ *
+ * @tag mx-linear-progress-indicator
+ *
+ * @summary Linear progress indicators show the progress of a process, or that
+ * it is running, as a line along a track.
  *
  * @attr {number} value - The progress, from 0 to `max`. Omit it for an
  * indeterminate indicator.

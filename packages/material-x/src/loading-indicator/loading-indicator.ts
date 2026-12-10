@@ -28,11 +28,6 @@ const LoadingIndicatorConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-loading-indicator
- *
- * @summary Loading indicators show that content is loading or a process is
- * running, when the wait is short and its progress isn't known.
- *
  * The shape morphs through seven shapes while it turns. For a wait longer
  * than about five seconds, or one whose progress is known, use a progress
  * indicator instead.
@@ -47,6 +42,11 @@ const LoadingIndicatorConstructor: Composed<
  *
  * Under `prefers-reduced-motion: reduce`, the shape stops morphing and
  * pulsing, and only turns slowly.
+ *
+ * @tag mx-loading-indicator
+ *
+ * @summary Loading indicators show that content is loading or a process is
+ * running, when the wait is short and its progress isn't known.
  *
  * @attr {boolean} contained - Draws the shape on a circular container.
  *
