@@ -1,10 +1,12 @@
 # `mx-tooltip` and `mx-rich-tooltip` — plan
 
-**Status: decided as [`repo:RD-155`](../decisions/RD-155.md), as amended on the owner's answers and on the implementer's stop, with [Q4](#q4--does-the-tooltips-host-keep-display-contents-given-firefoxs-tab-trap) open. Ready for the implementer to resume on this branch; T5's row and the Firefox Tab rows wait for Q4, and T19's button-family row for the description's unit.** Written by the architect on 2026-12-10, on the coordinator's task for #680, a member of epic #420, on `material-x/tooltip-1` from `origin/main` at `f5b0ee879`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-155`](../decisions/RD-155.md), as amended on the owner's answers, on the implementer's stop and on Q4's answer. Ready for the implementer to resume on this branch; T19's button-family row waits for the description's unit.** Written by the architect on 2026-12-10, on the coordinator's task for #680, a member of epic #420, on `material-x/tooltip-1` from `origin/main` at `f5b0ee879`. Where the decision and this plan differ, the decision governs. Size: large.
 
 **Amended 2026-12-10 by the architect,** on the owner's answers to [the owner's questions](#the-owners-questions), Q1 (a), Q2 (b) and Q3 (a), given to the coordinator and relayed from `8afda9f6c`. Each answer is the recommended option. `RD-155` is amended: properties 2, 4, 7, 11 and 12 change, and property 14 is new. T19 to T21 state the chosen options with their witnesses, and the documentation, the witnesses for the report and the stopping boundary follow them.
 
 **Amended a second time 2026-12-10 by the architect,** on the implementer's [stop](tooltip-report.md) at `df7285b0d`: the package's native containers have hosts without a box. `RD-155`'s second amendment rules it: properties 2, 4, 8, 11, 12 and 14 change, and properties 15 and 16 are new. T6, T7, T9, T14 and T19 change, T22 is new, and the witnesses, the stopping boundary and the work follow. Q4 is new and the owner's. The description's repair is a [unit of its own](#the-descriptions-unit), ordered before this unit's pull request.
+
+**Amended a third time 2026-12-10 by the architect,** on the owner's answer (b) to [Q4](#q4--does-the-tooltips-host-keep-display-contents-given-firefoxs-tab-trap), relayed by the coordinator with Mx Architect Explainer's analysis. `RD-155`'s third amendment rules it: the host is `display: inline-grid`, the architect's change to the answer's `inline-flex`, which the decision gives the reason for; the popover is placed at the host by `anchor-name` and shown with no `source`; the native element serves only the focus test. Properties 1, 2, 3, 11, 12, 14 and 15 change, and property 17 is new. T5, T6 and T22 change, the Firefox Tab rows take no engine condition, and the witnesses, the documentation, the work, the stopping boundary and the readings follow. A [draft report](firefox-tab-trap-report.md) of Firefox's Tab trap is for the owner to file.
 
 ## Readings
 
@@ -27,6 +29,12 @@
   - A pointer moved from outside onto the native element fires `pointerover`, `pointerenter`, `pointerout` and `pointerleave` at a host without a box in the three engines.
   - Each setting of `ariaDescribedByElements`, an equal list included, queues one `aria-describedby` attribute record, in the three engines.
   - **Firefox's Tab trap.** In Firefox alone, Tab forward from the native element of `mx-icon-button` or `mx-button` assigned to the slot of a host of `display: contents` returns to that native element; Shift+Tab leaves. With no package code, a host of `display: contents` holding a `<button>`, with or without `delegatesFocus`, does the same. A light-DOM `<span>` of `display: contents` doesn't, nor does a wrapping host of `display: block`, `inline` or `inline-flex`. The slot as `display: inline`, the slot in a `<div>` of `display: contents`, and a popover after the slot keep the trap. A wrapping host of `inline-flex` leaves the anchor's box where it is without a wrapper, in a flex row with a gap and in a line of text, in the three engines.
+- **The architect's probes for Q4's answer,** in Chromium 158, Firefox 159 and WebKit 27.2 ([readings](checks/anchor-host.txt)): [`anchor-host-source`](probes/anchor-host-source.browser.test.ts.txt), [`anchor-host-name`](probes/anchor-host-name.browser.test.ts.txt), [`anchor-host-layout`](probes/anchor-host-layout.browser.test.ts.txt), [`anchor-host-stretch`](probes/anchor-host-stretch.browser.test.ts.txt), [`anchor-trap-slots`](probes/anchor-trap-slots.browser.test.ts.txt), [`anchor-trap-delegates`](probes/anchor-trap-delegates.browser.test.ts.txt) and [`anchor-trap-package`](probes/anchor-trap-package.browser.test.ts.txt). `RD-155`'s third amendment states what they found. In addition:
+  - the host's box is the anchor's for a native `<button>`, `mx-icon-button`, `mx-button`, `mx-fab` and the split button, which have no margins, so the popover is at the same place whether it is anchored to the host or to the native element;
+  - in Chromium's tree, a host of `inline-flex` or `inline-grid` adds no node between the flex row and the anchor, and a host of `inline-block` adds a `generic` node;
+  - in a line of text, an `inline-block` host is taller than a native `<button>` and starts above it in Chromium and Firefox, where `inline-flex` and `inline-grid` hosts are the anchor's box;
+  - in a flex row 60px tall that stretches its items, a host of either display is 60px tall around a 40px `mx-icon-button` at its block start, the unwrapped anchor's place;
+  - in Firefox, Tab past the last of two `mx-button` elements in a modal `<dialog>` stays on it once and then leaves, with or without `mx-dialog`, which is no trap: Tab doesn't return to the first.
 - **Support:** CSS anchor positioning in Chromium 125, Safari 26 and Firefox 147 (web.dev's January 2026 roundup); `popover="hint"` in Chromium 133, in Firefox from 149 or 153 by the sources, and in Safari 27.3's beta notes of 2026-12-07; `interestfor` only in Chromium.
 - **The neighbours:** `repo:RD-152`, `mx-snackbar`, on `material-x/snackbar-1` (#673, not merged), for the popover in a shadow tree, the open state, `close` and the forced-colors edge; `repo:RD-151`, the dialog, for `hidden` and the motion rows; `repo:RD-125`, for what a component takes account of.
 
@@ -35,7 +43,7 @@
 |  | `mx-tooltip` | `mx-rich-tooltip` |
 | --- | --- | --- |
 | Entry | `tooltip/tooltip` in `files.json`, typed in `react.ts` | `tooltip/rich-tooltip` |
-| Category | A wrapper of `display: contents`, with no role. Its shadow root holds the default slot and `<div popover="hint" part="impl" role="tooltip">` | The same, with `popover="auto"` when `persistent` |
+| Category | A wrapper of `display: inline-grid` whose box is its anchor's, with no role. Its shadow root holds the default slot and `<div popover="hint" part="impl" role="tooltip">` | The same, with `popover="auto"` when `persistent` |
 | Attributes | None | `persistent` |
 | Properties | `open`, read-only | `open`, read-only |
 | Methods | `show()`, `close()` | `show()`, `close()` |
@@ -93,8 +101,8 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | T2 | **The rich container.** `container.color`, `container.shape`, `container.elevation`'s shadow; the subhead in `subhead.type` and `.color`; the supporting text in `supporting-text.type` and `.color`; the literals' paddings and spaces, in each of the five configurations; at most 320px wide. | A spec row per configuration, LTR and RTL. |
 | T3 | **The rich tooltip's actions.** A slotted `mx-button color="text"` draws its label in `action.label-text.color` and `.type`, and its hover, focus and pressed state layers in the action's colours and opacities. The first label starts at the supporting text's start edge; two actions are side by side with no space between their boxes. | A spec row per state, LTR and RTL, with one and two actions. |
 | T4 | **Forced colors.** Each container draws a 1px `CanvasText` edge along its shape. | A spec row per element under the existing emulation command, skipped in WebKit as the package's other forced-colors rows are. |
-| T5 | **The wrapper takes no place.** The host's box is `display: contents`: in a flex container with a gap, the anchor is the flex item, and the host adds no gap and no box. The host has no role, and the anchor's role and name are unchanged. | A browser row, and in Chromium's tree the anchor's node directly below the flex container's. It fails with a host of `display: inline-block`. |
-| T6 | **The plain placement.** Shown, the plain tooltip is centred above its anchor, `gap.trigger-tooltip` from it. With the anchor at the window's top edge, it is below, at that distance. With the anchor at the window's start edge, it is in the window. A page's `position-area: bottom` on `::part(impl)` puts it below. The anchor's box is the native element's for an anchor that gives one (`RD-155` property 15). | A spec row per case, LTR and RTL, with an `mx-icon-button` anchor, and the centred case also with a native `<button>`. The top edge's row fails without the fallback; the `mx-icon-button` rows fail with the anchor as `source`. |
+| T5 | **The wrapper's box is the anchor's** (`RD-155` properties 1 and 17). With an `mx-icon-button` and a native `<button>` anchor, in a flex row with a gap, in a line of text, in a grid of fixed columns, and in a flex column that stretches its items, the anchor's box is the one that the same anchor has without the wrapper, and the host's box is the anchor's. The host has no role, and the anchor's role and name are unchanged. | A browser row per container, and in Chromium's tree the anchor's node directly below the flex container's. The grid's and the column's rows fail with a host of `display: inline-flex`, the host's box with `display: contents`, and the line of text's with `display: inline-block`. |
+| T6 | **The plain placement.** Shown, the plain tooltip is centred above its anchor, `gap.trigger-tooltip` from it. With the anchor at the window's top edge, it is below, at that distance. With the anchor at the window's start edge, it is in the window. A page's `position-area: bottom` on `::part(impl)` puts it below. The tooltip is placed at the host's box (`RD-155` property 3), for every anchor. | A spec row per case, LTR and RTL, with an `mx-icon-button` anchor, and the centred case also with a native `<button>`, the split button, and a page's `<span>` of `display: contents` around a `<button>`. The top edge's row fails without the fallback; the rows fail without the popover's `position-anchor`. |
 | T7 | **The rich placement.** Shown, the rich tooltip's block-start inline-start corner is 4px from the anchor's block-end inline-end corner, outside it. At the window's inline-end edge it is at the anchor's inline-start side; at the bottom edge, above it; at the bottom inline-end corner, both. | A spec row per case, LTR and RTL, with an `mx-button` anchor. Each fallback's row fails without that fallback. |
 | T8 | **Hover.** A real pointer moved onto the anchor shows the tooltip after 250 ms (T20). Moved off it, the tooltip is open at 1499 ms and closed at 1500 ms, with one `close`. Moved from the anchor across the gap onto the tooltip, and kept there for 3000 ms, the tooltip stays open. Moved back onto the anchor at 1000 ms, it stays open. | Browser rows with real pointer moves. The gap's row fails when only the anchor's pointer keeps the tooltip. |
 | T9 | **Focus.** A real Tab onto the anchor shows the tooltip at once. A real click on the anchor, which focuses it, doesn't. Tab away from the anchor: open at 1499 ms, closed at 1500 ms. With the anchor focused and the pointer moved off, it stays open. | Browser rows with real key presses, with a native `<button>` and with an `mx-icon-button`. The click row fails without the `:focus-visible` test; the `mx-icon-button` Tab row fails with the test on the anchor in place of its native element. |
@@ -110,11 +118,11 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 | T19 | **The tooltip describes its anchor** (`RD-155` properties 7 and 14, Q1). The anchor's `ariaDescribedByElements` is the slotted `supporting-text` elements of a plain tooltip, and the `subhead` elements then the `supporting-text` elements of a rich tooltip, with no action; the tooltip is closed. Changing the slotted text changes the list. An anchor with the page's `aria-describedby`, and one with the page's `ariaDescribedByElements`, keeps it, before the tooltip connects and when the page sets it after. An anchor moved out of the default slot has no list that the tooltip set; one moved in gets it. In Chromium's tree, the anchor's description is the text, while the tooltip is closed and while it is open. With an `mx-icon-button` and an `mx-button` anchor, the description is on the `button` node that takes focus (`RD-155` property 16). | In every engine, rows on the anchor's property. In Chromium, the tree rows; the button family's row holds once [the description's unit](#the-descriptions-unit) has merged, and fails before it. The page's rows fail with a tooltip that sets the list whatever the anchor has, and the moved anchor's row with one that doesn't clear it. |
 | T20 | **The hover delay** (`RD-155` property 4, Q2). A real pointer kept on the anchor: closed at 249 ms, open at 250 ms. A pointer that leaves the anchor at 200 ms shows nothing at 250 ms or later. A real Tab onto the anchor shows it at 0 ms, and a long press at 500 ms with no further delay. | Browser rows with real input, and T10's rows for the long press. The 249 ms row fails without the delay, and the Tab row with a delay on focus. |
 | T21 | **Without `hint`** (`RD-155` property 12, Q3). With the popover's `popover` value read as `manual`, as in an engine without `hint`, each transient tooltip still shows and hides on T8 to T10's input, `show()` and `close()`; and the tooltip adds nothing that closes another tooltip or listens to Escape outside its host. | A browser row that replaces the value before the tooltip connects, with T18's spy. |
-| T22 | **The native element** (`RD-155` property 15). Each element of the package that is a native container with a host of `display: contents` gives its native element: as a plain tooltip's anchor, the tooltip is centred above the native element's box when shown, and shows on a real Tab onto it. The plain tooltip's entry imports no element's module. | A browser row over each such element, listed as the suites that list elements list them, which fails for an element that gives nothing. The entry's import is read in the size report's composition. |
+| T22 | **The native element** (`RD-155` property 15). Each element of the package that is a native container with a host of `display: contents` gives its native element: as a plain tooltip's anchor, the tooltip shows on a real Tab onto it, and not on a real click. The plain tooltip's entry imports no element's module. | A browser row over each such element, listed as the suites that list elements list them, which fails for an element that gives nothing. The entry's import is read in the size report's composition. |
 
 **Witnesses for the implementer's report, in Chromium:**
 
-- the host `display: inline-block`: T5 fails;
+- the host `display: inline-flex`: T5's grid and column rows fail; `display: inline-block`: T5's line of text row fails;
 - `position-try-fallbacks` removed from the plain sheet: T6's top edge row fails; from the rich sheet: T7's rows fail;
 - only the anchor's pointer keeping the tooltip: T8's gap row fails;
 - the `:focus-visible` test removed: T9's click row fails;
@@ -124,12 +132,13 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - the scale's transition removed: T17 fails;
 - the anchor's list set whatever the anchor has: T19's page rows fail; not cleared when the anchor leaves the default slot: T19's moved anchor row fails;
 - the hover delay removed: T20's 249 ms row fails; applied to focus: T20's Tab row fails;
-- the anchor as `source` in place of its native element: T6's `mx-icon-button` rows and T22 fail;
+- the popover's `position-anchor` removed: T6's rows fail;
+- `source` set to the tooltip's host: T14's Shift+Tab row fails;
 - the `:focus-visible` test on the anchor in place of its native element: T9's `mx-icon-button` Tab row fails;
 - the tooltip's return of focus removed: T14's Escape row fails; applied on a press outside: T14's click row fails;
 - one element's registration removed: T22's row for it fails.
 
-**Engines.** Until Q4 is answered, the rows that Tab forward past a package anchor fail in Firefox on its Tab trap, and the implementer leaves them so and records them in the report; Q4's answer says whether they get an engine condition or pass. The top layer, anchor positioning and its fallbacks, the popover kinds, focus, touch input, the accessibility tree and the exit's `overlay` differ between engines, so the unit asks for a feature proof. The feature proof reads Firefox's and WebKit's trees for T15 and T19 with a probe.
+**Engines.** The rows that Tab forward past a package anchor take no engine condition. **In Firefox,** the host as `display: contents` fails them on Firefox's Tab trap, which no other engine shows; the feature proof reads that witness from CI's Firefox run or runs it there. The top layer, anchor positioning and its fallbacks, the popover kinds, focus, touch input, the accessibility tree and the exit's `overlay` differ between engines, so the unit asks for a feature proof. The feature proof reads Firefox's and WebKit's trees for T15 and T19 with a probe.
 
 ## Visual rows
 
@@ -167,13 +176,14 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 - the rich tooltip's five configurations, with at most two short actions, and no critical information, which belongs in a dialog;
 - `persistent`: shown by a click, and by `show()` when a page introduces a new feature on load; not on an icon button, as Material says;
 - the input that shows and hides a transient tooltip, and its times;
-- the anchors that a tooltip is placed at: an element with a box, and the package's native containers; a page's own element of `display: contents`, and the split button, aren't, by `RD-155` property 12, and Q4's answer may change it;
+- the anchors that a tooltip shows on focus for: an element that takes focus itself, and the package's native containers; a page's own element of `display: contents`, and the split button, show it on hover and a long press only, by `RD-155` property 12. Every anchor is placed at;
+- the tooltip as the page's layout item (`RD-155` property 17): the page writes `flex`, `grid-area`, `align-self`, `order` and margins on the tooltip, not on its anchor, and sizes the tooltip for a percentage size on the anchor; a page's `anchor-name` goes on the anchor, not on the tooltip;
 - released Safari, before 27.3, which reads `hint` as `manual`: two tooltips can be open together there, and Escape and a press outside don't close one; each still hides 1500 ms after the pointer and focus leave.
 
 ## Work
 
 1. `src/tooltip/`: `tooltip.ts`, `rich-tooltip.ts`, the shared module, the templates, `styles/` (`plain/` and `rich/`, each with `tokens.ts` and `main.styles.css`).
-2. The native element's registration (`RD-155` property 15): a module of `src/core/` that holds it and imports no element, and the registration in each native container whose host is `display: contents`. Its name and shape are the implementer's.
+2. The native element's registration (`RD-155` property 15), for the focus test alone: a module of `src/core/` that holds it and imports no element, and the registration in each native container whose host is `display: contents`. Its name and shape are the implementer's, and so is the anchor name of `RD-155` property 3, which starts with the package's prefix.
 3. `files.json`, `package.json`'s exports through the usual build, `react.ts` and `preflight-restore.css`.
 4. The rows above, the visual rows, and the documentation pages.
 5. A report in this directory: the witnesses' failing rows, the size reading, and `verify`'s state on the head.
@@ -181,7 +191,7 @@ The `test-component` and `test-visual-contract` skills govern placement and orac
 
 How the shared module tracks the pointer, focus and touch, and how it reads the anchor from the default slot, are the implementer's. The probe read boundary events at a host without a box, so the anchor's own `pointerenter` and `pointerleave` serve.
 
-**Order.** This unit resumes now. [The description's unit](#the-descriptions-unit) is independent of every row here but T19's button-family row, and merges first: this branch merges `main` after it, before its pull request is proposed. Q4's answer comes before the pull request too.
+**Order.** This unit resumes now. [The description's unit](#the-descriptions-unit) is independent of every row here but T19's button-family row, and merges first: this branch merges `main` after it, before its pull request is proposed.
 
 ## Size
 
@@ -199,11 +209,11 @@ No limit applies before the first release (`repo:RD-24`). The report gives Brotl
 
 The implementer stops and returns to the architect if any of these happen:
 
-- a row needs an engine condition, other than the Chromium tree rows, T10's CDP touch row, T17's Chromium exit row, the forced-colors rows in WebKit, and the Firefox Tab rows that wait for Q4;
-- the popover isn't anchored to the anchor's native element, or to an anchor with a box, by `showPopover({ source })` in an engine, or a fallback doesn't place it;
+- a row needs an engine condition, other than the Chromium tree rows, T10's CDP touch row, T17's Chromium exit row and the forced-colors rows in WebKit;
+- the popover isn't placed at the host's box by its `anchor-name` in an engine, or a fallback doesn't place it;
 - an element of the package that `RD-155` property 15 names can't give its native element without a change to its behaviour, or an element outside it needs one;
 - a `hint` popover closes an open `mx-menu`, or doesn't close another `hint`, in an engine;
-- the wrapper changes the page's layout in an engine;
+- the anchor's box with the wrapper differs from its box without it, in a container of T5's, in an engine;
 - a rich tooltip's actions aren't reached by Tab after the anchor, or focus doesn't return to the anchor on Escape, in an engine;
 - the tooltip needs a listener outside its host and shadow tree, or reads or writes more of its anchor, or of its anchor's native element, than `RD-155` property 14 names;
 - in Chromium's tree, the anchor's description isn't the tooltip's text while the tooltip is closed, for a native `<button>`, or, once the description's unit has merged, on the focusable node of an `mx-icon-button`;
@@ -211,7 +221,7 @@ The implementer stops and returns to the architect if any of these happen:
 
 ## The owner's questions
 
-**Answered 2026-12-10 by the owner,** given to the coordinator and relayed: Q1 (a), Q2 (b) and Q3 (a). No question is open. `RD-155`'s amendment of that day records the answers, and the decision governs where the options below differ from it. Each chosen option's rows are in the table above, as T19 to T21.
+**Answered 2026-12-10 by the owner,** given to the coordinator and relayed: Q1 (a), Q2 (b) and Q3 (a), and later that day Q4 (b). No question is open. `RD-155`'s amendments of that day record the answers, and the decision governs where the options below differ from it. Each chosen option's rows are in the table above: Q1 to Q3's as T19 to T21, and Q4's as T5.
 
 ### Q1 — How is the anchor related to the tooltip's text?
 
@@ -255,6 +265,8 @@ In Firefox 159, Tab forward from the native element of a host of `display: conte
 - (c) **Native containers' hosts get a box,** which reopens `RD-81` property 2 and the owner's invariant of 2026-11-17, for every button, FAB, navigation item and search bar of the package, for one component.
 - **Recommendation: (b).** A forward Tab that doesn't leave the tooltip's commonest anchor is a keyboard failure in a shipping engine, with no fix of Firefox known. (b)'s cost is where a page writes an item's properties for a wrapped anchor, which the probe found changes no box, and it is one declaration and one row in this unit. (a) ships the trap for as long as Firefox keeps it. (c) changes every native container's host to serve one wrapper.
 
+- **Answer: (b),** the owner's, on 2026-12-10, which he confirmed himself. `RD-155`'s third amendment records it. The host is `display: inline-grid` and not `inline-flex`, the architect's change: an `inline-flex` host doesn't stretch its anchor along its inline axis where the page's container stretches its items ([readings](checks/anchor-host.txt), _anchor-host-stretch_). (b)'s last sentence holds otherwise: the popover is placed at the host by `anchor-name`, not through `source`, and property 15 stays for the focus test alone.
+
 ## Not read
 
 - Material's videos of the tooltips, and whether the page's tooltip scales.
@@ -264,5 +276,8 @@ In Firefox 159, Tab forward from the native element of a host of `display: conte
 - Android's long-press timeout, which Compose uses.
 - The production build of the tooltips' sheets.
 - The Firefox bugs about focus navigation and frameless shadow hosts, beyond the search's result titles; CSSWG #12783, which the explainer read as about `anchor-scope`.
-- Firefox's Tab order through an open popover with a package anchor, which its Tab trap hid.
+- What lets the package's own hosts of `display: contents` slot focusable elements without Firefox's Tab trap, where a generic host traps.
+- A page's `anchor-name` equal to the tooltip's, elsewhere in the document, and whether the popover's `position-anchor` can match it across the shadow boundary.
+- A page's `anchor-name` on the tooltip, whose effect `RD-155` property 12 states from the cascade.
+- An `inline-grid` host with more than one element or a text in its default slot.
 - A real long press and a real hover in Firefox and WebKit on a package anchor.

@@ -1,0 +1,90 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-host-stretch.browser.test.ts.txt`:
+// a wrapping host of `display: inline-flex` or `inline-grid` around an anchor,
+// in containers that stretch or size their items: the anchor's box against
+// the unwrapped anchor's, the host's box, and the place of a popover anchored
+// to the host by `anchor-name`; and Tab past the anchor.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/button/button.ts';
+import { nextFrame } from '../browser.ts';
+
+for (const display of ['inline-flex', 'inline-grid']) {
+  customElements.define(
+    `probe-host-${display}`,
+    class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = `<style>
+          :host { display: ${display}; anchor-name: --tip; }
+          [popover] { margin: 0 0 4px; padding: 0; border: 0; inline-size: 20px; block-size: 10px; position-anchor: --tip; position-area: top; }
+        </style><slot></slot><div popover="manual"></div>`;
+      }
+    },
+  );
+}
+
+const ANCHORS: Readonly<Record<string, string>> = {
+  'mx-icon-button': '<mx-icon-button data-anchor aria-label="S">S</mx-icon-button>',
+  'mx-button': '<mx-button data-anchor>Share</mx-button>',
+  'native button': '<button data-anchor>Native</button>',
+};
+
+// Each container holds the anchor, wrapped or not, and a second item.
+const CONTAINERS: Readonly<Record<string, (item: string) => string>> = {
+  'grid, 100px columns': (item) => `<div style="display: grid; grid-template-columns: 100px 100px">${item}<span>Cell</span></div>`,
+  'flex column, stretch': (item) => `<div style="display: flex; flex-direction: column; inline-size: 120px">${item}<span>Cell</span></div>`,
+  'flex row, stretch, 60px tall': (item) => `<div style="display: flex; block-size: 60px">${item}<span>Cell</span></div>`,
+  'flex row, gap, flex: 1 on the item': (item) => `<div style="display: flex; gap: 8px; inline-size: 300px">${item}<span>Cell</span></div>`,
+  'line of text': (item) => `<p style="font: 16px/24px serif">Text ${item} text</p>`,
+};
+
+const visibleOf = (anchor: Element): Element =>
+  anchor.getClientRects().length ? anchor : anchor.shadowRoot!.querySelector('.host')!;
+const round = (rect: DOMRect) => [rect.x, rect.y, rect.width, rect.height].map(Math.round).join(' ');
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.id ? `#${active.id}` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+it('should read the anchor, the host and the popover in each container', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+  for (const [container, build] of Object.entries(CONTAINERS)) {
+    for (const [name, html] of Object.entries(ANCHORS)) {
+      for (const display of ['none', 'inline-flex', 'inline-grid']) {
+        const flex = container.includes('flex: 1') ? ' style="flex: 1"' : '';
+        const anchorHtml = display === 'none' && flex ? html.replace('>', `${flex}>`) : html;
+        const item = display === 'none' ? anchorHtml : `<probe-host-${display}${flex}>${html}</probe-host-${display}>`;
+        document.body.innerHTML = `<button id="before">Before</button><div style="position: absolute; top: 100px; left: 24px">${build(item)}</div><button id="after" style="position: absolute; top: 400px">After</button>`;
+        await nextFrame();
+        const anchor = document.querySelector('[data-anchor]')!;
+        const a = visibleOf(anchor).getBoundingClientRect();
+        let rest = '';
+        if (display !== 'none') {
+          const host = anchor.parentElement!;
+          const popover = host.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+          popover.showPopover();
+          await nextFrame();
+          const p = popover.getBoundingClientRect();
+          rest = `; host ${round(host.getBoundingClientRect())}; popover centre offset from the anchor ${Math.round(p.x + p.width / 2 - (a.x + a.width / 2))}`;
+          popover.hidePopover();
+          document.querySelector<HTMLElement>('#before')!.focus();
+          const forward: string[] = [];
+          for (let i = 0; i < 2; i++) {
+            await userEvent.keyboard('{Tab}');
+            forward.push(deepActive());
+          }
+          rest += `; Tab ${forward.join(' → ')}`;
+        }
+        lines.push(`${container}, ${name}, wrapper ${display}: anchor ${round(a)}${rest}`);
+      }
+    }
+  }
+  throw new Error(`\n${lines.join('\n')}`);
+});
