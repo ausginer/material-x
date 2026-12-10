@@ -1,0 +1,33 @@
+# node ../probes/mdx-snippets.mjs.txt: snackbar.mdx at c522fa789 compiled by Storybook's MDX compiler
+== placeSnippet
+/* Centres the snackbar. */
+#archived::part(impl) {
+  margin-inline: auto;
+}
+
+/_ Moves it above a navigation bar. _/ #archived::part(impl) { inset-block-end: calc(80px + 24px); }
+== shortcutSnippet
+// Alt+G moves focus to the open snackbar's action. Document it for the // page's users. document.addEventListener('keydown', (event) => { if (event.altKey && event.key === 'g' && snackbar.open) { event.preventDefault(); document.getElementById('undo').focus(); } });
+== timeoutSnippet
+<mx-button id="save">Save</mx-button>
+
+<output id="status"></output>
+<mx-snackbar id="saved" timeout="4000">Draft saved</mx-snackbar>
+
+# The page at 43733289d with the two snippets written out on their own lines, formatted by oxfmt -c .oxfmtrc.json; diff of before and after:
+63,75c63
+< /* Moves it above a navigation bar. */
+< #archived::part(impl) {
+<   inset-block-end: calc(80px + 24px);
+< }`;
+< export const shortcutSnippet = `// Alt+G moves focus to the open snackbar's action. Document it for the
+< // page's users.
+< document.addEventListener('keydown', (event) => {
+<   if (event.altKey && event.key === 'g' && snackbar.open) {
+<     event.preventDefault();
+<     document.getElementById('undo').focus();
+<   }
+< });`;
+< export const timeoutSnippet = `<mx-button id="save">Save</mx-button>
+---
+> /_ Moves it above a navigation bar. _/ #archived::part(impl) { inset-block-end: calc(80px + 24px); }`; export const shortcutSnippet = `// Alt+G moves focus to the open snackbar's action. Document it for the // page's users. document.addEventListener('keydown', (event) => { if (event.altKey && event.key === 'g' && snackbar.open) { event.preventDefault(); document.getElementById('undo').focus(); } });`; export const timeoutSnippet = `<mx-button id="save">Save</mx-button>
