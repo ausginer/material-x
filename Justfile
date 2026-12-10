@@ -181,11 +181,13 @@ fmt-check:
 # ---------------------------------------------------------------------------
 
 # Check that the workspace manifests keep their dependencies at exact versions
-# (#648), then lint every package, then the repository-level files no package
-# owns. Each package's lint builds what its imports resolve to first, and the
-# Storybook sources read material-x's custom elements manifest.
+# (#648) and that the formatter keeps every MDX snippet as written (#678), then
+# lint every package, then the repository-level files no package owns. Each
+# package's lint builds what its imports resolve to first, and the Storybook
+# sources read material-x's custom elements manifest.
 lint:
     node .scripts/exact-versions.ts
+    node .scripts/mdx-snippets.ts
     nx run-many -t lint --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,macros,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
     nx run @ydinjs/material-x:build:cem --skipNxCache
     oxlint --ignore-pattern 'packages/**' .
