@@ -1,0 +1,64 @@
+chromium 158.0.8127.18
+  support: popover hint true, interestForElement true, ariaDescribedByElements true, ariaDetailsElements true, anchor-name true, position-area true, position-try-fallbacks true
+  middle, slotted: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, slotted flip: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, host: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, host flip: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, source: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, source flip: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  top edge, slotted: anchor x 300 y 0 w 40 h 40; tip x 260 y 0 w 120 h 24; tip bottom to anchor top -24, tip top to anchor bottom -40, centre offset 0
+  top edge, slotted flip: anchor x 300 y 0 w 40 h 40; tip x 260 y 44 w 120 h 24; tip bottom to anchor top -68, tip top to anchor bottom 4, centre offset 0
+  top edge, host: anchor x 300 y 0 w 40 h 40; tip x 260 y 0 w 120 h 24; tip bottom to anchor top -24, tip top to anchor bottom -40, centre offset 0
+  top edge, host flip: anchor x 300 y 0 w 40 h 40; tip x 260 y 44 w 120 h 24; tip bottom to anchor top -68, tip top to anchor bottom 4, centre offset 0
+  top edge, source: anchor x 300 y 0 w 40 h 40; tip x 260 y 0 w 120 h 24; tip bottom to anchor top -24, tip top to anchor bottom -40, centre offset 0
+  top edge, source flip: anchor x 300 y 0 w 40 h 40; tip x 260 y 44 w 120 h 24; tip bottom to anchor top -68, tip top to anchor bottom 4, centre offset 0
+  start edge, slotted: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, slotted flip: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, host: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, host flip: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, source: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, source flip: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  tab from #before, tooltip shown: button#anchor, button#action, button#after
+  tree, tooltip closed: button "Settings", description "Settings tip", details none
+firefox 159.0
+  support: popover hint true, interestForElement false, ariaDescribedByElements true, ariaDetailsElements true, anchor-name true, position-area true, position-try-fallbacks true
+  middle, slotted: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, slotted flip: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, host: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, host flip: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, source: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, source flip: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  top edge, slotted: anchor x 300 y 0 w 40 h 40; tip x 260 y 0 w 120 h 24; tip bottom to anchor top -24, tip top to anchor bottom -40, centre offset 0
+  top edge, slotted flip: anchor x 300 y 0 w 40 h 40; tip x 260 y 44 w 120 h 24; tip bottom to anchor top -68, tip top to anchor bottom 4, centre offset 0
+  top edge, host: anchor x 300 y 0 w 40 h 40; tip x 260 y 0 w 120 h 24; tip bottom to anchor top -24, tip top to anchor bottom -40, centre offset 0
+  top edge, host flip: anchor x 300 y 0 w 40 h 40; tip x 260 y 44 w 120 h 24; tip bottom to anchor top -68, tip top to anchor bottom 4, centre offset 0
+  top edge, source: anchor x 300 y 0 w 40 h 40; tip x 260 y 0 w 120 h 24; tip bottom to anchor top -24, tip top to anchor bottom -40, centre offset 0
+  top edge, source flip: anchor x 300 y 0 w 40 h 40; tip x 260 y 44 w 120 h 24; tip bottom to anchor top -68, tip top to anchor bottom 4, centre offset 0
+  start edge, slotted: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, slotted flip: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, host: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, host flip: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, source: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, source flip: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  tab from #before, tooltip shown: button#anchor, button#action, button#after
+webkit 27.2
+  support: popover hint true, interestForElement false, ariaDescribedByElements true, ariaDetailsElements true, anchor-name true, position-area true, position-try-fallbacks true
+  middle, slotted: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, slotted flip: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, host: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, host flip: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, source: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  middle, source flip: anchor x 300 y 300 w 40 h 40; tip x 260 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 0
+  top edge, slotted: anchor x 300 y 0 w 40 h 40; tip x 260 y 0 w 120 h 24; tip bottom to anchor top -24, tip top to anchor bottom -40, centre offset 0
+  top edge, slotted flip: anchor x 300 y 0 w 40 h 40; tip x 260 y 44 w 120 h 24; tip bottom to anchor top -68, tip top to anchor bottom 4, centre offset 0
+  top edge, host: anchor x 300 y 0 w 40 h 40; tip x 260 y 0 w 120 h 24; tip bottom to anchor top -24, tip top to anchor bottom -40, centre offset 0
+  top edge, host flip: anchor x 300 y 0 w 40 h 40; tip x 260 y 44 w 120 h 24; tip bottom to anchor top -68, tip top to anchor bottom 4, centre offset 0
+  top edge, source: anchor x 300 y 0 w 40 h 40; tip x 260 y 0 w 120 h 24; tip bottom to anchor top -24, tip top to anchor bottom -40, centre offset 0
+  top edge, source flip: anchor x 300 y 0 w 40 h 40; tip x 260 y 44 w 120 h 24; tip bottom to anchor top -68, tip top to anchor bottom 4, centre offset 0
+  start edge, slotted: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, slotted flip: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, host: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, host flip: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, source: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  start edge, source flip: anchor x 0 y 300 w 40 h 40; tip x 0 y 272 w 120 h 24; tip bottom to anchor top 4, tip top to anchor bottom -68, centre offset 40
+  tab from #before, tooltip shown: button#anchor, button#action, button#after
