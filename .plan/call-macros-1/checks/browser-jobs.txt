@@ -1,0 +1,24 @@
+# The browser jobs' failure on 6b030cde3 (run 48587154008), reproduced in slot b on 2026-12-10 with CI's command,
+# `vitest run --coverage --tags-filter '!measurement' --project '*(chromium)'`, after deleting every Vite cache, branch and main (09f936a2e's merge).
+
+## Vite's dependency discovery, first 90 s, DEBUG=vite:deps
+main: no 'new dependencies found', no reload.
+branch:
+2026-12-10T17:08:26.069Z vite:deps new dependencies found: @vitest/browser
+5:08:26 PM [vite] (client) optimized dependencies changed. reloading
+[vitest] Vite unexpectedly reloaded a test. This may cause tests to fail, lead to flaky behaviour or duplicated test runs.
+
+## The full run, branch (CI's `just test --coverage --tags-filter '!measurement'`)
+Caused by: Error: The iframe "/workspaces/worktrees/b/packages/material-x/tests/press-target.browser.test.ts" did not become ready within 60000ms. The tester likely failed to initialize, check the browser console for errors.
+ Test Files  1 failed | 230 passed (316)
+## The same, main
+ Test Files  1 failed | 314 passed (315)
+(main's 7 failures are site page names: the scratch worktree has no site build)
+
+## The expansion's resolutions of `@vitest` specifiers, 60 s, branch, with a log line in the built plugin's lookup. Vite registers a discovered dependency only for an importer outside node_modules: the first line
+MACRO-RESOLVE @vitest/browser /workspaces/worktrees/b/packages/material-x/tests/support/accessibility-commands.node.ts
+MACRO-RESOLVE @vitest/browser/client /workspaces/worktrees/b/node_modules/@vitest/browser/dist/client/__vitest_browser__/tester-wR_fig-w.js
+MACRO-RESOLVE @vitest/browser/locators /workspaces/worktrees/b/node_modules/@vitest/browser-playwright/dist/locators.js
+
+## Who expanded that module: a log line in the built `api.expand` and in the transform's handler; only the `api` read it
+VIA-API /workspaces/worktrees/b/packages/material-x/tests/support/accessibility-commands.node.ts     at Object.load (file:///workspaces/worktrees/b/packages/vite-traits-plugin/index.js:3370:36) |     at async mayReadDescriptors (file:///workspaces/worktrees/b/packages/vite-traits-plugin/index.js:2977:18) |     at async TransformPluginContext.transform (file:///workspaces/worktrees/b/packages/vite-traits-plugin/index.

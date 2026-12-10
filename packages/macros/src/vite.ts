@@ -3,11 +3,7 @@ import { isBuiltin } from 'node:module';
 import { dirname, extname, isAbsolute, join, resolve } from 'node:path';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
-import type {
-  ExistingRawSourceMap,
-  PluginContext,
-  Plugin as RolldownPlugin,
-} from 'rolldown';
+import type { PluginContext, Plugin as RolldownPlugin } from 'rolldown';
 import { ResolverFactory } from 'rolldown/experimental';
 import { transformSync } from 'rolldown/utils';
 import type { Plugin } from 'vite';
@@ -16,9 +12,12 @@ import {
   exportsOf,
   MacroError,
   mayHaveUse,
+  type DecodedSourceMap,
   type MacroLookup,
 } from './expand.ts';
 import type { Macro, MacroDiagnostic } from './types.ts';
+
+export type { DecodedSourceMap } from './expand.ts';
 
 /** Only JavaScript and TypeScript modules are candidates. */
 const CANDIDATE = /\.[cm]?[jt]sx?$/u;
@@ -51,10 +50,14 @@ export type ExpansionContext = Pick<
   'resolve' | 'addWatchFile' | 'error'
 >;
 
-/** A module's text with its macros expanded, and its source map. */
+/**
+ * A module's text with its macros expanded, and its source map, whose
+ * mappings are decoded: a plain object, in the shape that
+ * `RolldownMagicString`'s `generateDecodedMap` gives.
+ */
 export type ExpandedModule = Readonly<{
   code: string;
-  map: ExistingRawSourceMap;
+  map: DecodedSourceMap;
 }>;
 
 /**
@@ -256,7 +259,7 @@ export function macros(options: MacrosOptions = {}): MacrosPlugin[] {
 
     return result.code === undefined
       ? undefined
-      : { code: result.code, map: result.map! };
+      : { code: result.code, map: result.map!, decodedMap: result.decodedMap! };
   };
 
   const api: MacrosApi = {
@@ -272,7 +275,7 @@ export function macros(options: MacrosOptions = {}): MacrosPlugin[] {
       return (
         result && {
           code: result.code,
-          map: JSON.parse(result.map.toString()) as ExistingRawSourceMap,
+          map: result.decodedMap(),
         }
       );
     },

@@ -91,6 +91,30 @@ export type Expansion = Readonly<{
   diagnostics: readonly MacroDiagnostic[];
 }>;
 
+/**
+ * A source map whose mappings are decoded, as a plain object: each line of
+ * the generated text is a list of segments, `[generated column, source index,
+ * line, column]` or with a name's index after them, each from 0.
+ * `JSON.stringify` writes all of it.
+ */
+export type DecodedSourceMap = Readonly<{
+  version: number;
+  file: string | null;
+  sources: readonly string[];
+  sourcesContent: ReadonlyArray<string | null>;
+  names: readonly string[];
+  mappings: ReadonlyArray<ReadonlyArray<readonly number[]>>;
+}>;
+
+/**
+ * A module's expansion, with its map decoded on demand, for the plugin's
+ * `api`.
+ */
+export type ModuleExpansion = Expansion &
+  Readonly<{ decodedMap?: () => DecodedSourceMap }>;
+
+const MAP_OPTIONS = { hires: true, includeContent: true } as const;
+
 type Target = DecoratorContext['target'];
 
 type Renamable = Parameters<DecoratorContext['rename']>[0];
@@ -1053,7 +1077,7 @@ export async function expandModule(
   source: string,
   filename: string,
   lookup: MacroLookup,
-): Promise<Expansion> {
+): Promise<ModuleExpansion> {
   const none: Expansion = { code: undefined, map: undefined, diagnostics: [] };
   const fail = (error: unknown): Expansion => {
     if (!(error instanceof MacroError)) {
@@ -1455,12 +1479,25 @@ export async function expandModule(
 
   return {
     code,
-    map: magic.generateMap({
-      source: filename,
-      hires: true,
-      includeContent: true,
-    }),
+    map: magic.generateMap({ source: filename, ...MAP_OPTIONS }),
     diagnostics: [],
+    decodedMap: () => {
+      const map = magic.generateDecodedMap({
+        source: filename,
+        ...MAP_OPTIONS,
+      });
+
+      // The native map's fields are getters, which `JSON.stringify` doesn't
+      // write, so they are copied.
+      return {
+        version: map.version,
+        file: map.file,
+        sources: map.sources,
+        sourcesContent: map.sourcesContent.map((content) => content ?? null),
+        names: map.names,
+        mappings: map.mappings,
+      };
+    },
   };
 }
 
@@ -1476,20 +1513,26 @@ export async function expand(
   macros: Readonly<Record<string, Readonly<Record<string, Macro>>>>,
   filename = 'module.ts',
 ): Promise<Expansion> {
-  return await expandModule(source, filename, (specifier) => {
-    const module = Object.hasOwn(macros, specifier)
-      ? macros[specifier]!
-      : undefined;
+  const { code, map, diagnostics } = await expandModule(
+    source,
+    filename,
+    (specifier) => {
+      const module = Object.hasOwn(macros, specifier)
+        ? macros[specifier]!
+        : undefined;
 
-    return Promise.resolve(
-      module && {
-        label: `the macro module of '${specifier}'`,
-        exports: (name) => Promise.resolve(Object.hasOwn(module, name)),
-        macro: (name) =>
-          Promise.resolve(
-            Object.hasOwn(module, name) ? module[name] : undefined,
-          ),
-      },
-    );
-  });
+      return Promise.resolve(
+        module && {
+          label: `the macro module of '${specifier}'`,
+          exports: (name) => Promise.resolve(Object.hasOwn(module, name)),
+          macro: (name) =>
+            Promise.resolve(
+              Object.hasOwn(module, name) ? module[name] : undefined,
+            ),
+        },
+      );
+    },
+  );
+
+  return { code, map, diagnostics };
 }

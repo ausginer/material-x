@@ -138,6 +138,24 @@ MUTATIONS = {
         10,
         ['tests/builds.node.test.ts'],
     ),
+    'place-not-through-expansion': (
+        FLATTENER,
+        replace(
+            '        [line, column] = originalPlace(expansion.map.mappings, line, column);\n',
+            '',
+        ),
+        10,
+        ['tests/builds.node.test.ts'],
+    ),
+    'api-map-native': (
+        EXPAND,
+        replace(
+            '      return {\n        version: map.version,',
+            '      return map;\n\n      return {\n        version: map.version,',
+        ),
+        11,
+        ['tests/plugin.node.test.ts'],
+    ),
 }
 
 

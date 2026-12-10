@@ -262,7 +262,7 @@ const { code } = await expand(
 const expanded = await api.expand(this, code, id);
 ```
 
-It expands the module as the module's own transform would, with the same lookup, `allow` and diagnostics, and gives `{ code, map }`, or `undefined` when the module has no macro. It resolves and watches through the context that it is given, so the macro modules that the expansion uses are watched for the module that the calling plugin transforms. A diagnostic throws through that context, with a message that names the module's id and the line and column in `code`.
+It expands the module as the module's own transform would, with the same lookup, `allow` and diagnostics, and gives `{ code, map }`, or `undefined` when the module has no macro. `map` is a `DecodedSourceMap`: a plain object in the shape that `RolldownMagicString`'s `generateDecodedMap` gives, with `version`, `file`, `sources`, `sourcesContent` and `names`, and `mappings` decoded, a list per line of segments `[generated column, source index, line, column]`, each from 0. `JSON.stringify` writes all of it. The module's own transform gives the host its map encoded, as before. It resolves and watches through the context that it is given, so the macro modules that the expansion uses are watched for the module that the calling plugin transforms. A diagnostic throws through that context, with a message that names the module's id and the line and column in `code`.
 
 ## Limits
 

@@ -1,5 +1,6 @@
 import { stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { decodedMappings, TraceMap } from '@jridgewell/trace-mapping';
 import { parseSync } from 'oxc-parser';
 import { createServer } from 'vite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -606,7 +607,7 @@ describe("the expansion's api", () => {
     return (expansion as unknown as { api: MacrosApi }).api;
   };
 
-  it("should give the text and map of the module's own transform", async () => {
+  it("should give the text of the module's own transform, and its map decoded, as a plain object", async () => {
     const dir = await tree({
       'tools.ts': 'export function mark() {}\n',
       'tools.macro.ts': CALL_MACROS,
@@ -621,7 +622,27 @@ describe("the expansion's api", () => {
       join(dir, 'main.ts'),
     );
 
-    expect(read).toEqual({ code: own!.code, map: JSON.parse(own!.map!) });
+    const encoded = JSON.parse(own!.map!) as Readonly<{
+      file?: string;
+      sources: string[];
+      sourcesContent: string[];
+      names: string[];
+    }>;
+    const expected = {
+      version: 3,
+      file: encoded.file ?? null,
+      sources: encoded.sources,
+      sourcesContent: encoded.sourcesContent,
+      names: encoded.names,
+      mappings: decodedMappings(new TraceMap(own!.map!)),
+    };
+
+    // A native map's fields are getters, which `JSON.stringify` doesn't
+    // write.
+    expect([read!.code, JSON.parse(JSON.stringify(read!.map))]).toEqual([
+      own!.code,
+      expected,
+    ]);
   });
 
   it('should give undefined for a module with no macro', async () => {

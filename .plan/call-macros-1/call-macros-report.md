@@ -56,8 +56,34 @@ Tests are in `packages/macros/tests/`, all Node tests.
 | an argument's import removed with the call | 8 | the argument's import |
 | the flattener's loader without the expansion | 10 | 17, the dev server's among them |
 | the expansion in the plugin's own context | 10 | the dev server's |
+| the flattener's place not mapped back through the expansion's map | 10 | the place of a flattener diagnostic in a module that the loader expanded |
+| the `api`'s map given as `generateDecodedMap`'s native object | 11 | the map's JSON round trip |
 
 The mutation "an argument's import removed" removes the names that the arguments read along with the callee. A first version, which removed the call node instead of its callee, changed no output, so it couldn't fail any row.
+
+## The `api`'s map, on the owner's ruling of 2026-12-10
+
+`RD-157` property 10, as amended at `fb9e66908`, and the plan's [ruling](call-macros-plan.md#the-owners-ruling-on-the-apis-map-2026-12-10):
+
+- **`MacrosApi.expand`'s map is decoded,** a plain object of type `DecodedSourceMap`, which `vite.ts` exports: `generateDecodedMap`'s fields copied, because the native object's are getters that `JSON.stringify` doesn't write (B5), with each missing `sourcesContent` entry as `null`. `expandModule` gives it on demand, so the module's own transform still decodes nothing and gives the host its map encoded. `expand()` gives `code`, `map` and `diagnostics`, as before.
+- **The flattener decodes no VLQ.** `BASE64` and `decodeSegment` are gone. `originalPlace` reads one line's decoded segments, and `place()` maps through both the lowering's map and the expansion's with it. The flattener's statement of the `api`'s shape gives the map's `mappings` decoded.
+- **Row 11** compares `JSON.parse(JSON.stringify(map))` with the expected map, written out field by field from the transform's own map, its mappings decoded by `@jridgewell/trace-mapping`. A first form compared the round trip with the map itself, and the native mutation survived it, because `toEqual` reads only own enumerable properties and the native map has none. Row 13 checks that `vite.d.ts` exports `DecodedSourceMap`.
+- **Readers of the `api`'s map:** the flattener's `place()` and row 11's test, and nothing else. `git grep` finds the `api` called by the architect's probe `plugin-discovery.ts`, which reads no map, and wrapped by `lookup-cost.ts`, which passes the map through. No reader needs the encoded form.
+- **The README**'s _Reading another module as the build expands it_ states the map's shape. `trait-flattener-plugin.md` names no encoding, so it doesn't change.
+
+## `verify`'s browser jobs at `6b030cde3`: the cause, and the open question
+
+`verify` failed at `6b030cde3` (run 48587154008) in chromium, firefox and webkit: a tester iframe never became ready, `select.browser.test.ts`'s in CI, and the run stopped with 85 files not run. **It is this unit's.** The evidence is in [`checks/browser-jobs.txt`](checks/browser-jobs.txt).
+
+- **Reproduced** in slot b with CI's command after deleting Vite's caches. The branch's run stopped the same way, at another file (`press-target.browser.test.ts`), and main's didn't.
+- **The mechanism.** On the branch, Vite's dev optimizer finds `@vitest/browser` as a new dependency a second after the start, reoptimizes, and reloads the page ("Vite unexpectedly reloaded a test"). Main's run finds nothing new and doesn't reload. A tester that the reload interrupts can stay uninitialized, and the run waits 60 s for it.
+- **Why the branch finds it.** The flattener's loader reads `packages/material-x/tests/support/accessibility-commands.node.ts`, which test files import for a type only, through `mayReadDescriptors`. Since this unit, the loader reads every module through `api.expand` (`RD-157` property 9). The module calls `defineBrowserCommand(…)`, an import of `@vitest/browser`, so the expansion looks the specifier up through the component's transform context (property 3). Vite's resolver registers a bare specifier that a module outside `node_modules` resolves as a discovered dependency (`finalizeBareSpecifier`, `registerMissingImport` in `vite/dist/node/chunks/node.js`). A plugin can't ask `this.resolve` not to register it: the resolver's `scan` flag isn't one of its options. Main's loader didn't expand, and iteration 1 resolved only a decorator's imports, so main resolves nothing there.
+
+**Not fixed here: each fix changes what `RD-157` settles,** so it goes back to the architect:
+
+- the loader expands only the modules that it reads for a trait or a part, and not those that it reads for descriptors (property 9 says every module);
+- the expansion's lookup resolves a bare specifier without the host, through rolldown's resolver with the `import` condition, as it already does for an external import (property 3 resolves through the host, and an alias of Vite applies to a bare specifier);
+- the repository's Vitest configuration lists `@vitest/browser` in `optimizeDeps.include`. That clears this run, but any dev server with both plugins still reloads when the loader reads a module that the page doesn't load, and that module calls a dependency's export.
 
 ## Measurement
 

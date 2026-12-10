@@ -142,9 +142,12 @@ describe('the package', () => {
       ['CallContext', 'CallExpression', 'Expression', 'Macro'].filter(
         (name) => !index.includes(name),
       ),
-      ['MacrosApi', 'ExpansionContext', 'ExpandedModule'].filter(
-        (name) => !vite.includes(name),
-      ),
+      [
+        'MacrosApi',
+        'ExpansionContext',
+        'ExpandedModule',
+        'DecodedSourceMap',
+      ].filter((name) => !vite.includes(name)),
     ]).toEqual([[], []]);
   });
 });
