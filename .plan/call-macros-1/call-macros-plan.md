@@ -35,7 +35,7 @@ The names below are the plan's, and the implementer may rename one where the REA
   It has no `wrapInstanceValue`, `rename` or `insertAtBodyStart`.
 
 - **`importOf(node)`, in both contexts,** takes a name, a member of a namespace import, or a decorator. It gives the import that the name reads at that place, `{ specifier, imported }`, or `undefined` when the module doesn't import the name or a scope between the module and the node binds it. For a decorator, it reads the decorator's name, or its callee's when the decorator is a call.
-- **The expansion's `api`** on `macros()`'s expansion plugin, which keeps its name, `ydinjs-macros`: `expand(context, code, id)`, with the calling plugin's context, the module's text and its id. It gives `{ code, map }`, or `undefined` when the module has no macro, and throws the diagnostic that the module's own transform would report. It resolves and watches through the given context.
+- **The expansion's `api`** on `macros()`'s expansion plugin, which keeps its name, `ydinjs-macros`: `expand(context, code, id)`, with the calling plugin's context, the module's text and its id. It gives `{ code, map }`, or `undefined` when the module has no macro, and throws the diagnostic that the module's own transform would report. It resolves and watches through the given context. `map` is a plain object whose mappings are decoded, in the shape that `generateDecodedMap` gives (`RD-157` property 10, as amended on 2026-12-10; [the ruling](#the-owners-ruling-on-the-apis-map-2026-12-10)).
 - **Diagnostic codes,** added to iteration 1's: `macro-nested` (`RD-157` property 6). `macro-missing` also covers a sibling's export without `call` that the module calls, and `macro-edit` a call macro that doesn't replace its call or replaces it twice.
 - **Types.** `@ydinjs/macros` exports `CallContext` and oxc's `CallExpression` and `Expression` types through it, so a macro module still imports nothing at runtime from the package.
 
@@ -103,13 +103,13 @@ Each row is a property and its witness. "Expected text" means an exact compariso
     - on Vite's dev server, after the call macro's module changes, the component that copies the trait's call serves the new expansion;
     - in a build without `macros()`, the flattener's own suite passes unchanged;
     - `@ydinjs/vite-traits-plugin`'s manifest doesn't list `@ydinjs/macros`, and its built files import nothing from it.
-11. **The expansion's `api`** (`RD-157` property 10): a test plugin that reads a module through `api.expand` gets the text and map that the module's own transform gives, `undefined` for a module with no macro, and the module's diagnostic for a misuse.
+11. **The expansion's `api`** (`RD-157` property 10): a test plugin that reads a module through `api.expand` gets the text that the module's own transform gives, and its map with the same mappings decoded, `undefined` for a module with no macro, and the module's diagnostic for a misuse. The map is a plain object: `JSON.parse(JSON.stringify(map))` equals it, and its `mappings` equal the transform's map's, decoded by the test. Until the amendment of 2026-12-10, this row said that the test plugin _"gets the text and map that the module's own transform gives"_.
 12. **Nothing else changes:**
     - the root's `just build` gives the same files for every package other than `@ydinjs/macros` and `@ydinjs/vite-traits-plugin` before this unit and after it, compared by their contents;
     - the root's `just test` and `just typecheck` pass.
 13. **The package** (`RD-137` row 17, again): the published declarations typecheck as a consumer's, with `skipLibCheck` off, `CallContext` and the `api`'s type included. `bind.js` imports nothing, and the published files include `bind.macro.js`.
 
-**Mutations owed:** a decorator's own call counted as a call macro's use (row 1); a shadowed callee counted as a use (row 1); a name that the sibling doesn't export refused as `macro-missing` (row 2); a dependency's sibling run before the allowlist decides (row 2); one lookup per call, not per specifier (row 3); an import of a built-in module refused as `macro-unresolved` (row 3); every replacement written as is (row 4); every replacement written in parentheses (row 4, by its expected text); a nested use expanded, not refused (row 6); the calls run before the decorators (row 7); an argument's import removed with the call (row 8); the flattener's loader without the expansion (row 10); the expansion run in the expansion plugin's own context, not the caller's, so that the component doesn't watch the macro module (row 10, dev server). The report names each mutation and the row that fails.
+**Mutations owed:** a decorator's own call counted as a call macro's use (row 1); a shadowed callee counted as a use (row 1); a name that the sibling doesn't export refused as `macro-missing` (row 2); a dependency's sibling run before the allowlist decides (row 2); one lookup per call, not per specifier (row 3); an import of a built-in module refused as `macro-unresolved` (row 3); every replacement written as is (row 4); every replacement written in parentheses (row 4, by its expected text); a nested use expanded, not refused (row 6); the calls run before the decorators (row 7); an argument's import removed with the call (row 8); the flattener's loader without the expansion (row 10); the expansion run in the expansion plugin's own context, not the caller's, so that the component doesn't watch the macro module (row 10, dev server); the flattener's place not mapped back through the expansion's map (row 10, fourth item); the `api`'s map given as `generateDecodedMap`'s native object (row 11). The report names each mutation and the row that fails.
 
 ## Measurement
 
@@ -128,7 +128,7 @@ The figure is reported, not budgeted (`documentation.md` §7). The stopping cond
   - which called names are macros, and why a name that the sibling doesn't export is an ordinary call, where a decorator's would fail;
   - `macro-nested`, and the other new diagnostics in the codes' table;
   - testing a call macro with `expand()`;
-  - the expansion's `api`, for a plugin that reads another module's source;
+  - the expansion's `api`, for a plugin that reads another module's source, and the shape of its map;
   - the limits: a macro module, and a build's configuration file, aren't expanded, so a call macro used in one runs its declaration, which throws. A re-export of a declaration from a module that has no sibling of its own hides its macro, as for a decorator.
 - **`trait-flattener-plugin.md`:** the loader reads a module with the build's macros expanded, before it lowers layer (b), and a row in its change record. It is a design reference, and the unit changes the plugin that it describes.
 - **JSDoc** on every new export, as `CONTRIBUTING.md` _Comments and JSDoc_ says.
@@ -162,7 +162,8 @@ The architect's probes at `f5b0ee879` are in [`probes/`](probes/), with their ou
 - B1, [`call-lookups.ts`](probes/call-lookups.ts): [output](checks/call-lookups.txt), three runs;
 - B2, [`builtin-import.ts`](probes/builtin-import.ts): [output](checks/builtin-import.txt);
 - B3, [`trait-copy.ts`](probes/trait-copy.ts): [output](checks/trait-copy.txt);
-- B4, [`plugin-discovery.ts`](probes/plugin-discovery.ts): [output](checks/plugin-discovery.txt).
+- B4, [`plugin-discovery.ts`](probes/plugin-discovery.ts): [output](checks/plugin-discovery.txt);
+- B5, [`decoded-map.ts`](probes/decoded-map.ts): [output](checks/decoded-map.txt), at `6b030cde3`, for the [ruling](#the-owners-ruling-on-the-apis-map-2026-12-10).
 
 ## The owner's questions
 
@@ -185,3 +186,18 @@ Iteration 1 went through the [prototype checkpoint](../../.agents/docs/agent-wor
 - **(b) A prototype first:** `CallContext`, the lookups and the example, without the flattener's change, the rows or the mutations. The owner evaluates it, and the architect revises the plan. **Cost:** one more round between the owner, the architect and the implementer.
 
 **Answered on 2026-12-10 by the owner, (a),** relayed by the coordinator, and recorded by the architect the same day. No prototype: the implementer builds the production unit, and the owner tries the example at the feature proof. Nothing else in the plan changes.
+
+## The owner's ruling on the `api`'s map, 2026-12-10
+
+**Ruled by the owner,** who confirmed it to the coordinator, on a finding against #699 at `6b030cde3`, and recorded by the architect the same day as `RD-157` property 10's amendment. **Recipient:** the implementer, on this branch, in #699.
+
+**The finding.** The flattener (`packages/vite-traits-plugin/src/plugin.ts`, `BASE64`, `decodeSegment` and `originalPlace`) decodes the Base64 VLQ of the `api`'s map by hand, and accumulates its relative fields across `;` and `,` by hand. Its one reader is the loader's `place()`, which maps a flattener diagnostic back through the expansion. `macros()`'s `api` makes that map with `generateMap` and gives it as `JSON.parse(result.map.toString())`, and the same `place()` already reads the lowering's map through `generateDecodedMap`.
+
+**What changes:**
+
+1. **`MacrosApi.expand`'s map has its mappings decoded,** in the shape that `generateDecodedMap` gives, and is a plain object, not rolldown's `BindingDecodedMap` (B5). The module's own transform gives the host its map encoded, as before. The `ExpandedModule` type and its JSDoc state the shape.
+2. **The flattener decodes no VLQ.** `BASE64`, `decodeSegment` and the accumulation across lines go, and `place()` maps a place through the expansion's map as it maps it through the lowering's. The flattener's own statement of the `api`'s shape follows.
+3. **The README's section** _Reading another module as the build expands it_ states the map's shape. Its `expand()` section, whose `map` is native, doesn't change: the ruling is about the `api`.
+4. **The implementer confirms that nothing else reads the `api`'s map,** tests included, and says so in the report. When something needs the encoded form, the `api` gives both, and the report names the reader.
+
+**Witnesses:** row 10's fourth item, a flattener diagnostic in a trait that has a macro's use before it, reports the same `file:line:column` as before the change; row 11, as amended; and the two mutations that the list adds. `trait-flattener-plugin.md` already says that a place is mapped through the expansion's source map, so it changes only if its text names the encoding.
