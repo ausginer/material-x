@@ -129,11 +129,6 @@ function useSliderReferences(
 }
 
 /**
- * @tag mx-slider
- *
- * @summary Sliders let users select a value from a range.
- *
- * @description
  * **The value is the user's.** The handle follows the pointer and the keyboard
  * by itself, and `value` reads the current number. Set `value` at any time,
  * also in an `input` handler during a drag. `value`, `min`, `max` and `step`
@@ -154,6 +149,10 @@ function useSliderReferences(
  * sets its validity and the `error` attribute sets its error display. Set
  * `error` rather than `aria-invalid` on the host. A slider always has a value,
  * so `required` has no meaning for it.
+ *
+ * @tag mx-slider
+ *
+ * @summary Sliders let users select a value from a range.
  *
  * @attr {number} value - Initial value. The slider follows it until the user
  *   moves the handle or a script sets the `value` property, and takes it again

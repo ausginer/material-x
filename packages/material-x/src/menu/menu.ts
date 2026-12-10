@@ -50,11 +50,6 @@ function isCharacter(key: string): boolean {
 }
 
 /**
- * @tag mx-menu
- *
- * @summary Menus display a list of choices on a temporary surface.
- *
- * @description
  * **Opening.** The menu is a popover: it writes `popover="auto"` when it
  * connects without a `popover`. A button with `popovertarget`, or with
  * `commandfor` and `command="toggle-popover"`, opens it, and so does
@@ -96,6 +91,10 @@ function isCharacter(key: string): boolean {
  *
  * **Role.** The menu is announced as a `menu`. A `role` written on the menu
  * stands over it.
+ *
+ * @tag mx-menu
+ *
+ * @summary Menus display a list of choices on a temporary surface.
  *
  * @attr {"vibrant"} color - The vibrant colour style. Omit for the standard
  *   one.

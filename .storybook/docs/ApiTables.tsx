@@ -9,6 +9,7 @@ import {
   getSlots,
   textOrDash,
 } from './cem.ts';
+import { InlineMarkdown } from './InlineMarkdown.tsx';
 
 function renderEmptyRow(columns: number, text: string): JSX.Element {
   return (
@@ -59,7 +60,9 @@ export function ApiTables({ tag }: Readonly<{ tag: string }>): JSX.Element {
                   <td>
                     <code>{attributeType(attribute)}</code>
                   </td>
-                  <td>{textOrDash(attribute.description)}</td>
+                  <td>
+                    <InlineMarkdown text={textOrDash(attribute.description)} />
+                  </td>
                 </tr>
               ))}
         </tbody>
@@ -81,7 +84,9 @@ export function ApiTables({ tag }: Readonly<{ tag: string }>): JSX.Element {
                   <td>
                     <code>{slot.name}</code>
                   </td>
-                  <td>{textOrDash(slot.description)}</td>
+                  <td>
+                    <InlineMarkdown text={textOrDash(slot.description)} />
+                  </td>
                 </tr>
               ))}
         </tbody>
@@ -103,7 +108,9 @@ export function ApiTables({ tag }: Readonly<{ tag: string }>): JSX.Element {
                   <td>
                     <code>{part.name}</code>
                   </td>
-                  <td>{textOrDash(part.description)}</td>
+                  <td>
+                    <InlineMarkdown text={textOrDash(part.description)} />
+                  </td>
                 </tr>
               ))}
         </tbody>
@@ -125,7 +132,9 @@ export function ApiTables({ tag }: Readonly<{ tag: string }>): JSX.Element {
                   <td>
                     <code>{property.name}</code>
                   </td>
-                  <td>{textOrDash(property.description)}</td>
+                  <td>
+                    <InlineMarkdown text={textOrDash(property.description)} />
+                  </td>
                 </tr>
               ))}
         </tbody>
@@ -147,7 +156,9 @@ export function ApiTables({ tag }: Readonly<{ tag: string }>): JSX.Element {
                   <td>
                     <code>{event.name}</code>
                   </td>
-                  <td>{textOrDash(event.description)}</td>
+                  <td>
+                    <InlineMarkdown text={textOrDash(event.description)} />
+                  </td>
                 </tr>
               ))}
         </tbody>

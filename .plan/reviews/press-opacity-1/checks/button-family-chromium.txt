@@ -1,0 +1,3 @@
+# tests/button and tests/button-group, every file but the visual ones (25 files), in Chromium, at 6971d873f
+      Tests  1091 passed (1091)
+ Test Files  25 passed (25)

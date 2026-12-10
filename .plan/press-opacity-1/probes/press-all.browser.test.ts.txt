@@ -1,0 +1,97 @@
+import { expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/link-button.ts';
+import '../src/button/link-icon-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/fab/fab.ts';
+import '../src/fab/link-fab.ts';
+import '../src/card/button-card.ts';
+import '../src/card/link-card.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/search/search-bar.ts';
+import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+
+const BC = [null, 'outlined', 'elevated', 'text', 'tonal'];
+const IC = [null, 'outlined', 'elevated', 'tonal', 'standard'];
+type C = [string, Record<string, string>, string];
+const CASES: C[] = [
+  ...BC.map((c): C => ['mx-button', c ? { color: c } : {}, 'Undo']),
+  ...IC.map((c): C => ['mx-icon-button', c ? { color: c } : {}, 'icon']),
+  ...BC.map((c): C => ['mx-link-button', { href: '#x', ...(c ? { color: c } : {}) }, 'Undo']),
+  ...IC.map((c): C => ['mx-link-icon-button', { href: '#x', ...(c ? { color: c } : {}) }, 'icon']),
+  ...BC.filter((c) => c !== 'text').flatMap((c): C[] => [
+    ['mx-switch-button', c ? { color: c } : {}, 'Undo'],
+    ['mx-switch-button', { checked: '', ...(c ? { color: c } : {}) }, 'Undo'],
+  ]),
+  ...IC.flatMap((c): C[] => [
+    ['mx-switch-icon-button', c ? { color: c } : {}, 'icon'],
+    ['mx-switch-icon-button', { checked: '', ...(c ? { color: c } : {}) }, 'icon'],
+  ]),
+  ...[null, 'outlined', 'elevated', 'text', 'tonal'].map((c): C => ['mx-split-button', c ? { color: c } : {}, 'Undo']),
+  ...[{}, { color: 'primary' }, { color: 'secondary' }, { tonal: '' }, { color: 'primary', tonal: '' }].map((a): C => ['mx-fab', a, 'icon']),
+  ['mx-link-fab', { href: '#x' }, 'icon'],
+  ['mx-button-card', {}, 'Card'],
+  ['mx-link-card', { href: '#x' }, 'Card'],
+  ['mx-list-button-item', {}, 'Item'],
+  ['mx-list-link-item', { href: '#x' }, 'Item'],
+  ['mx-navigation-item', {}, 'Nav'],
+  ['mx-search-bar', {}, ''],
+];
+
+function ripples(root: ShadowRoot): HTMLElement[] {
+  const out: HTMLElement[] = [...root.querySelectorAll<HTMLElement>('.ripple')];
+  for (const el of root.querySelectorAll('*')) {
+    if (el.shadowRoot) out.push(...ripples(el.shadowRoot));
+  }
+  return out;
+}
+
+it('reads', async () => {
+  const log: string[] = [];
+  for (const [tag, attrs, text] of CASES) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+    if (text === 'icon') {
+      const i = document.createElement('mx-icon');
+      i.textContent = 'add';
+      el.append(i);
+      el.setAttribute('aria-label', 'G');
+    } else {
+      el.textContent = text;
+    }
+    el.style.margin = '24px';
+    let parent: HTMLElement = document.body;
+    if (tag.startsWith('mx-list-')) { parent = document.createElement('mx-list'); document.body.append(parent); }
+    if (tag === 'mx-navigation-item') { parent = document.createElement('mx-navigation-bar'); document.body.append(parent); }
+    parent.append(el);
+    await nextFrame();
+    const rs = ripples(el.shadowRoot!);
+    const r = rs[0]!;
+    const box = r.parentElement!;
+    const name = `${tag}${Object.entries(attrs).filter(([k]) => k !== 'href').map(([k, v]) => `[${k}=${v}]`).join('')}`;
+    const read = (s: string) =>
+      log.push(`${name} ${s}: before ${getComputedStyle(r, '::before').opacity} after ${getComputedStyle(r, '::after').opacity} ripple-op ${getComputedStyle(r).getPropertyValue('--_ripple-opacity')} sl ${getComputedStyle(r).getPropertyValue('--_state-layer-opacity')}`);
+    await userEvent.hover(document.body, { position: { x: 1, y: 1 } }).catch(() => {});
+    await nextFrame();
+    read('rest');
+    const { left, top, width, height } = box.getBoundingClientRect();
+    await userEvent.hover(box);
+    await nextFrame();
+    read('hover');
+    await commands.pointerPress(left + width / 2, top + height / 2);
+    await nextFrame();
+    read('pressed');
+    await commands.pointerRelease();
+    (parent === document.body ? el : parent).remove();
+  }
+  expect(log.join('\n')).toBe('');
+});

@@ -1,0 +1,13 @@
+# node read-docs.mjs http://localhost:6107/material-x, on a server of .docs under /material-x/, after `just docs-build` built the branch; Chromium, through playwright
+## interactive-card--docs: 3 element(s) under Summary until the next h2
+<p><span>A card that is one link: its whole box is the target.</span></p>
+<p><span>A card that is one button: its whole box is the target.</span></p>
+<p><code>mx-link-card</code> and <code>mx-button-card</code> are cards that are directly actionable: the whole card is one link or one button. They have <code>mx-card</code>'s variants, slot and CSS properties, and add the hovered, focused and pressed states.</p>
+## card--docs: 1 element(s) under Summary until the next h2
+<p><span>Cards display content and actions about a single subject.</span></p>
+## fab-link--docs: 1 element(s) under Summary until the next h2
+<p><span>Link FABs are floating action buttons that navigate: an anchor
+drawn as <code>mx-fab</code>.</span></p>
+## button-regular--docs: the `type` attribute and `--md-button-press-duration`, their description cells
+<span>Native button type. Defaults to <code>"submit"</code> when inside a form.</span>
+<span>Overrides press transition duration. Under <code>prefers-reduced-motion: reduce</code>, the shape and the padding change at once, and the colours keep this duration.</span>

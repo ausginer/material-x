@@ -67,12 +67,6 @@ const SearchViewConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-search-view
- *
- * @summary Search views are focused search: a modal dialog with a search field,
- * the page's header actions and the page's results.
- *
- * @description
  * The page opens the view with `showModal()`, from a `mx-search-bar`'s `click`
  * or any other entry point. Opening focuses the field and makes the page
  * outside the view inert. Escape and `close()` close the view, and so does a
@@ -93,6 +87,11 @@ const SearchViewConstructor: Composed<
  * A docked view sits on an anchor that the page names: `anchor-name` on the
  * bar's part `impl`, and the same name as `position-anchor` on the view's part
  * `impl`. A docked view without an anchor isn't supported.
+ *
+ * @tag mx-search-view
+ *
+ * @summary Search views are focused search: a modal dialog with a search field,
+ * the page's header actions and the page's results.
  *
  * @attr {"docked"} layout - Docks the view on the page's anchor, under a scrim.
  * Omit for a full-screen view. The page chooses it by its window size class.

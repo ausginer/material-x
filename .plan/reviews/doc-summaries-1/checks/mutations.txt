@@ -1,0 +1,17 @@
+# #677's feature proof at 886f976c3, in slot e, each change restored after its reading.
+
+## The 33 changed sources' JSDoc as at f5b0ee879, manifest rebuilt (custom-elements-manifest analyze --config cem.config.ts)
+tests/manifest-exports.node.test.ts: 2 failed | 42 passed (44)
+  × should give each element a summary of one paragraph (#676): mx-badge, mx-connected-button-group, mx-card, mx-link-card,
+    mx-button-card, mx-divider, mx-icon, mx-loading-indicator, mx-linear-progress-indicator, mx-circular-progress-indicator,
+    mx-list-item, mx-list-button-item, mx-list-link-item, mx-sortable-list, mx-top-app-bar
+  × should give the class JSDoc's text beyond the summary as the description (#676)
+
+## src/dialog/dialog.ts alone as at f5b0ee879: its description in an @description tag, after @summary
+mx-dialog's manifest description: 0 characters (1024 at the head)
+tests/manifest-exports.node.test.ts: 44 passed (44)  <- survives (reviewer-1)
+
+## .storybook/docs/ApiTables.tsx and SummaryOrWarning.tsx as at f5b0ee879, Storybook rebuilt
+../probes/read-pages.ts: 140 problems, against 5 at the head, all 5 the pages' own text
+(read-pages-base-components.txt): no page's Summary is a <p> holding a manifest summary, and API cells show backticks;
+0 of 413 matched API cells render a code span as <code>.
