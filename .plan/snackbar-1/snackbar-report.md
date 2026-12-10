@@ -39,8 +39,8 @@
 On the branch's head, with the packages built:
 
 - `just typecheck`: clean. `just fmt`, `lint-fix`, `fmt`, `lint` on every changed file: no error.
-- `tests/snackbar`, `--project browser`: 46 passed, 1 skipped. That is the exit row for an engine without `overlay`, which is skipped in Chromium. `--project spec`: 55 passed. With the suites that list elements, in one run: 590 passed, 1 skipped. `--project node`: 575 passed.
-- The full `browser` and `spec` projects: the readings are in the closing message.
+- `tests/snackbar`, `--project browser`: 46 passed, 1 skipped. That is the exit row for an engine without `overlay`, which is skipped in Chromium. `--project spec`: 55 passed. `--project node`: 575 passed.
+- The full projects, after the rows' last change: `--project browser`, 3591 passed and 14 skipped; `--project spec`, 3305 passed and 1 skipped.
 - **The witnesses**, each a mutation of the source, run on the rows that it names, and the source restored: [`checks/witnesses/mutate.py`](checks/witnesses/mutate.py), output in [`checks/witnesses/output.txt`](checks/witnesses/output.txt). Each of the plan's fifteen fails its row, and so does S2's block padding:
 
   | Mutation | Fails |
