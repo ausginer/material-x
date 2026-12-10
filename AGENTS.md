@@ -27,6 +27,8 @@ Dependencies are installed and binaries run with aube (`aube install`, `aube add
 
 **In a destructive shell command, expand every variable in a path with `${VAR:?}`**: `rm -rf "${S:?}/probe"`, not `rm -rf $S/probe`. An unset or empty variable then stops the command instead of turning the path into `/probe`. Check each variable where the path is assembled, not only the result. `d=$B/$1` followed by `rm -rf "${d:?}"` guards nothing: with `B` and `$1` empty, `d` is `/`. Write `d="${B:?}/${1:?}"`.
 
+**Wait for a background run by its task id or its PID:** the harness's notification, `wait <pid>` in the shell that started the run, or a loop on `kill -0 <pid>`. Never wait on a pattern with `pgrep -f`, `ps | grep` or a similar match on command lines. The waiting shell's own command line contains the pattern, so the pattern matches the waiter and the wait never ends. When only a pattern can find the run, anchor it to the start of the run's command line, such as `pgrep -f '^node .*vitest'`, so that it can't match the waiter's.
+
 **If SSH to github.com fails host key verification,** as after a container rebuild, restore `~/.ssh/known_hosts` from GitHub's authenticated API: `gh api meta --jq '.ssh_keys[] | "github.com " + .' >> ~/.ssh/known_hosts`. Never accept a host key through `ssh-keyscan`, `StrictHostKeyChecking=no` or `accept-new`.
 
 ## Where things are
