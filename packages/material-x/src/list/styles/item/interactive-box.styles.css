@@ -204,3 +204,13 @@
     --_opacity: initial;
   }
 }
+
+/*
+ * The press wave: the pressed state's opacity, hovered or not. A press under
+ * the pointer also hovers the host, and the hovered state's opacity is the
+ * ripple's own, so the wave takes its opacity here. It is more specific than
+ * the ripple's rule. The ripple's fade animates the opacity from this value.
+ */
+:host .ripple::after {
+  opacity: var(--_press-layer-opacity);
+}

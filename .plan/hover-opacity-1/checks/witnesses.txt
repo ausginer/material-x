@@ -1,0 +1,21 @@
+# #687 r1 witnesses, in Vitest's Chromium, on material-x/hover-opacity-1 from origin/main at 341501277
+# Rows: packages/material-x/tests/core/hover-layer.spec.browser.test.ts
+#   59 hover rows: mx-fab with no colour, primary and secondary, tonal or not, each size and extended none/open/closed (54);
+#   mx-link-fab (1); mx-list-button-item and mx-list-link-item, unselected and selected (4).
+#   11 press rows: mx-fab per colour and tonal (6), mx-link-fab (1), the four list item cases (4).
+
+## The repair: 70 passed
+Tests  70 passed (70)
+
+## The source of the FAB, the list and the ripple as at d235efdb1 (the repair stashed; their styles and tokens equal d235efdb1's): property 1's rows fail, property 2's pass
+Tests  59 failed | 11 passed (70)
+     59 × hover
+
+## Mutation: the press wave takes the hovered opacity (`opacity: var(--_ripple-opacity)` in both press rules)
+     11 × press
+
+## Property 3: the FAB's and the list's existing rows
+spec tests/fab tests/list + the new file: Tests  794 passed (794)
+behaviour tests/fab tests/list, private properties, reduced motion, press target: Tests  852 passed | 11 skipped (863)
+node tests/list: Tests  11 passed (11)
+Visual rows run in CI only; no baseline is changed.

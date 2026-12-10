@@ -1,0 +1,24 @@
+# #696's feature proof at 6df84b1d6, slot e, Playwright's engines, one engine at a time.
+# probes/run.sh none chromium tests/core/hover-layer.spec.browser.test.ts tests/fab/ tests/list/ tests/private-properties tests/press-target tests/reduced-motion
+## none
+### chromium (load 16.38)
+ Test Files  20 passed (20)
+      Tests  1661 passed | 11 skipped (1672)
+   failed hover rows: 0
+   failed press rows: 0
+   other failed rows: 0
+
+# CI: verify 48572294677 on 6df84b1d6, conclusion success. No record-baselines label.
+## chromium 149243754325
+ ✓  spec/material-x (chromium)  tests/core/hover-layer.spec.browser.test.ts (70 tests)
+ Test Files  336 passed (336)
+      Tests  11230 passed | 27 skipped (11257)
+## firefox 149243754465
+ ✓  spec/material-x/firefox (firefox)  tests/core/hover-layer.spec.browser.test.ts (70 tests)
+ Test Files  235 passed | 1 skipped (236)
+      Tests  8762 passed | 1 expected fail | 383 skipped (9146)
+## webkit 149243754398
+ ✓  spec/material-x/webkit (webkit)  tests/core/hover-layer.spec.browser.test.ts (70 tests)
+ Test Files  234 passed | 2 skipped (236)
+      Tests  8529 passed | 3 expected fail | 614 skipped (9146)
+## chromium: visual/material-x files, all passing: 23; forced-colors and search among them draw a FAB or a list item.
