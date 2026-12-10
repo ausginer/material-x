@@ -1,0 +1,177 @@
+# .plan/press-opacity-1/probes/press-all.browser.test.ts.txt, copied into tests/ for the run and removed after it, in Vitest's Chromium, at 6971d873f
+# compared with .plan/press-opacity-1/checks/probe-head.txt: the two lines that differ are below; every other line is equal
+137c137
+< mx-fab[color=secondary] hover: before 0.1 after 0.1 ripple-op .1 sl .1
+---
+> mx-fab[color=secondary] hover: before 0 after 0.1 ripple-op .1 sl .1
+139c139
+< mx-fab[tonal=] rest: before 0 after 0.1 ripple-op .1 sl .1
+---
+> mx-fab[tonal=] rest: before 0.1 after 0.1 ripple-op .1 sl .1
+
+# the reading
+mx-button rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-button hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-button pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-button[color=outlined] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-button[color=outlined] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-button[color=outlined] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-button[color=elevated] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-button[color=elevated] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-button[color=elevated] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-button[color=text] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-button[color=text] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-button[color=text] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-button[color=tonal] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-button[color=tonal] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-button[color=tonal] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-icon-button hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button[color=outlined] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-icon-button[color=outlined] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button[color=outlined] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button[color=elevated] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-icon-button[color=elevated] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button[color=elevated] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button[color=tonal] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-icon-button[color=tonal] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button[color=tonal] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button[color=standard] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-icon-button[color=standard] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-icon-button[color=standard] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-button hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button[color=outlined] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-button[color=outlined] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button[color=outlined] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button[color=elevated] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-button[color=elevated] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button[color=elevated] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button[color=text] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-button[color=text] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button[color=text] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button[color=tonal] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-button[color=tonal] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-button[color=tonal] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-icon-button hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button[color=outlined] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-icon-button[color=outlined] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button[color=outlined] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button[color=elevated] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-icon-button[color=elevated] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button[color=elevated] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button[color=tonal] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-icon-button[color=tonal] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button[color=tonal] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button[color=standard] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-icon-button[color=standard] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-link-icon-button[color=standard] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-button hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[checked=] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-button[checked=] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[checked=] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[color=outlined] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-button[color=outlined] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[color=outlined] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[checked=][color=outlined] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-button[checked=][color=outlined] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[checked=][color=outlined] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[color=elevated] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-button[color=elevated] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[color=elevated] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[checked=][color=elevated] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-button[checked=][color=elevated] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[checked=][color=elevated] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[color=tonal] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-button[color=tonal] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[color=tonal] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[checked=][color=tonal] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-button[checked=][color=tonal] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-button[checked=][color=tonal] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button[checked=] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[color=outlined] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button[color=outlined] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[color=outlined] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=][color=outlined] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button[checked=][color=outlined] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=][color=outlined] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[color=elevated] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button[color=elevated] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[color=elevated] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=][color=elevated] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button[checked=][color=elevated] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=][color=elevated] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[color=tonal] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button[color=tonal] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[color=tonal] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=][color=tonal] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button[checked=][color=tonal] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=][color=tonal] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[color=standard] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button[color=standard] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[color=standard] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=][color=standard] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-switch-icon-button[checked=][color=standard] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-switch-icon-button[checked=][color=standard] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-split-button hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button[color=outlined] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-split-button[color=outlined] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button[color=outlined] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button[color=elevated] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-split-button[color=elevated] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button[color=elevated] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button[color=text] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-split-button[color=text] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button[color=text] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button[color=tonal] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-split-button[color=tonal] hover: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-split-button[color=tonal] pressed: before 0.08 after 0.1 ripple-op .08 sl .08
+mx-fab rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-fab hover: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-fab pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-fab[color=primary] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-fab[color=primary] hover: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-fab[color=primary] pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-fab[color=secondary] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-fab[color=secondary] hover: before 0 after 0.1 ripple-op .1 sl .1
+mx-fab[color=secondary] pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-fab[tonal=] rest: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-fab[tonal=] hover: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-fab[tonal=] pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-fab[color=primary][tonal=] rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-fab[color=primary][tonal=] hover: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-fab[color=primary][tonal=] pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-link-fab rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-fab hover: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-link-fab pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-button-card rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-button-card hover: before 0.08 after 0.08 ripple-op .08 sl .08
+mx-button-card pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-link-card rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-link-card hover: before 0.08 after 0.08 ripple-op .08 sl .08
+mx-link-card pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-list-button-item rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-list-button-item hover: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-list-button-item pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-list-link-item rest: before 0 after 0.1 ripple-op .1 sl .1
+mx-list-link-item hover: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-list-link-item pressed: before 0.1 after 0.1 ripple-op .1 sl .1
+mx-navigation-item rest: before 0 after 0.08 ripple-op .08 sl 
+mx-navigation-item hover: before 0.08 after 0.08 ripple-op .08 sl 
+mx-navigation-item pressed: before 0.1 after 0.1 ripple-op .1 sl 
+mx-search-bar rest: before 0 after 1 ripple-op  sl 
+mx-search-bar hover: before 0.08 after 0.08 ripple-op .08 sl .08
+mx-search-bar pressed: before 0.1 after 0.1 ripple-op .1 sl .1
