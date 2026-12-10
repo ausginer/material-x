@@ -147,6 +147,8 @@ describe('resolveTokenContract', () => {
   it.each([
     ['dialog', 'container.elevation', '6'],
     ['full-screen-dialog', 'header.container.height', '56px'],
+    ['plain-tooltip', 'gap.trigger-tooltip', '4px'],
+    ['rich-tooltip', 'container.elevation', '3'],
   ])("should resolve the %s's %s", async (contract, token, value) => {
     const result = await resolveTokenContract({
       contract,

@@ -84,6 +84,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     searchView,
     navigationRail,
     dialog,
+    plainTooltip,
+    richTooltip,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -126,6 +128,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/search/styles/view/tokens.ts'),
     import('../../src/navigation/styles/rail/tokens.ts'),
     import('../../src/dialog/styles/tokens.ts'),
+    import('../../src/tooltip/styles/plain/tokens.ts'),
+    import('../../src/tooltip/styles/rich/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -198,6 +202,8 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'search-view': searchView.searchViewTokens,
     dialog: dialog.dialogTokens,
     'full-screen-dialog': dialog.fullScreenDialogTokens,
+    'plain-tooltip': plainTooltip.plainTooltipTokens,
+    'rich-tooltip': richTooltip.richTooltipTokens,
     'navigation-rail': navigationRail.navigationRailTokens,
     'navigation-rail.collapsed': navigationRail.collapsedRailTokens,
     'navigation-rail.expanded': navigationRail.expandedRailTokens,
