@@ -311,6 +311,19 @@ function inlineOffsets(
     : { start: outer.right - inner.right, end: inner.left - outer.left };
 }
 
+/**
+ * Firefox's layout unit, 1/60px, the coarsest of the three engines. Firefox
+ * places a right-to-left row's chips within a fraction of a unit, so it reads
+ * `7.999969482421875` for an 8px gap; a reading rounded to the unit holds
+ * that, and a gap 1px off still fails.
+ */
+const LAYOUT_UNIT = 1 / 60;
+
+/** Rounds a reading to the nearest layout unit, `-0` to `0`. */
+function toLayoutUnit(value: number): number {
+  return Math.round(value / LAYOUT_UNIT) * LAYOUT_UNIT + 0;
+}
+
 /** The space from the end of `before` to the start of `after`, inline. */
 function spaceBetween(before: Element, after: Element, dir: Direction): number {
   const first = before.getBoundingClientRect();
@@ -1303,12 +1316,17 @@ describe.each(DIRECTIONS)('mx-chip-set gaps, %s (C12)', (dir) => {
     expect({
       rows: rows.size > 1,
       inline: [...rows.values()].flatMap((row) =>
-        row.slice(1).map((box, index) => spaceBetween(row[index]!, box, dir)),
+        row
+          .slice(1)
+          .map((box, index) =>
+            toLayoutUnit(spaceBetween(row[index]!, box, dir)),
+          ),
       ),
-      start: inlineOffsets(set, first![0]!, dir).start,
-      between:
+      start: toLayoutUnit(inlineOffsets(set, first![0]!, dir).start),
+      between: toLayoutUnit(
         second![0]!.getBoundingClientRect().top -
-        first![0]!.getBoundingClientRect().bottom,
+          first![0]!.getBoundingClientRect().bottom,
+      ),
     }).toEqual({
       rows: true,
       inline: [...rows.values()].flatMap((row) =>

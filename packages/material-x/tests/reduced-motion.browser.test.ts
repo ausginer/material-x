@@ -969,9 +969,9 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
       CHIPS,
       ({ name }) =>
         `should take no time for ${name}’s motion, and keep its colour’s`,
-      async (c, context) => {
+      async (c) => {
         await setReducedMotion(true);
-        const reduced = await durationsOf(c, context);
+        const reduced = await durationsOf(c);
         await setReducedMotion(false);
         const plain = await durationsOf(c);
         const [actual, wanted] = compareReadings(reduced, plain);
@@ -1030,13 +1030,12 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
       '<mx-input-chip removelabel="Remove label">A longer label</mx-input-chip>',
     ])(
       'should scale and drift the ripple in no time under reduced motion: %s',
-      async (html, context) => {
+      async (html) => {
         await setReducedMotion(true);
         const chip = mount(html);
         await nextFrame();
 
         await press(chip);
-        skipOnStaleMediaResult(chip, context);
         const pressed = rippleAnimations(chip).map((animation) => [
           animatedProperties(animation),
           durationOf(animation),
