@@ -1,0 +1,13 @@
+import { readFileSync } from 'node:fs';
+import { basename } from 'node:path';
+import format from '/workspaces/worktrees/e/packages/vite-custom-element-assets/src/css/format.ts';
+import transform from '/workspaces/worktrees/e/packages/vite-custom-element-assets/src/css/transform.ts';
+let n = 0, diff = 0;
+for (const f of process.argv.slice(2)) {
+  const src = readFileSync(f, 'utf8');
+  const a = await format(src, basename(f)); const b = await format(src, f);
+  let ta = '', tb = '';
+  try { ta = transform(a, basename(f), { minify: true }).code; tb = transform(b, f, { minify: true }).code; } catch (e) { ta = tb = 'refused'; }
+  n++; if (a !== b || ta !== tb) { diff++; console.log('differs', f); }
+}
+console.log(n, 'sheets,', diff, 'differ');

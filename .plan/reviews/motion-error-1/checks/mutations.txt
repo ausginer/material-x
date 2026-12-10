@@ -1,0 +1,56 @@
+# css.node.test.ts at 7bc080b3f, src/css at e73f5b60a, then six mutations of src/css at the head. Script: ../probes/mutations.sh.txt
+== base
+       × should name the failing module by a path that leads to it alone 3ms
+       × should name the failing module by a path that leads to it alone 1ms
+       × should name the private property by its source name 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |node| tests/css.node.test.ts:30 > compileCSS > in a development build > should name the failing module by a path that leads to it alone
+     31|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+ FAIL  |node| tests/css.node.test.ts:30 > compileCSS > in a production build > should name the failing module by a path that leads to it alone
+     31|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+ FAIL  |node| tests/css.node.test.ts:36 > compileCSS > in a production build > should name the private property by its source name
+     37|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+      Tests  3 failed | 3 passed (6)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== M1-basename
+       × should name the failing module by a path that leads to it alone 3ms
+       × should name the failing module by a path that leads to it alone 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |node| tests/css.node.test.ts:30 > compileCSS > in a development build > should name the failing module by a path that leads to it alone
+ FAIL  |node| tests/css.node.test.ts:30 > compileCSS > in a production build > should name the failing module by a path that leads to it alone
+     31|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+      Tests  2 failed | 4 passed (6)
+ 1 file changed, 1 deletion(-)
+== M2-css-no-map
+       × should name the private property by its source name 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |node| tests/css.node.test.ts:36 > compileCSS > in a production build > should name the private property by its source name
+     37|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+      Tests  1 failed | 5 passed (6)
+ 1 file changed, 1 deletion(-)
+== M3-transform-no-map
+       × should name the private property by its source name 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |node| tests/css.node.test.ts:36 > compileCSS > in a production build > should name the private property by its source name
+     37|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+      Tests  1 failed | 5 passed (6)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== M4-visitor-no-replace
+       × should name the private property by its source name 4ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |node| tests/css.node.test.ts:36 > compileCSS > in a production build > should name the private property by its source name
+     37|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+      Tests  1 failed | 5 passed (6)
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+== M5-map-not-inverted
+       × should name the private property by its source name 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |node| tests/css.node.test.ts:36 > compileCSS > in a production build > should name the private property by its source name
+     37|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+      Tests  1 failed | 5 passed (6)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+== M6-first-only
+      Tests  6 passed (6)
+== head, unmutated
+ Test Files  3 passed (3)
+      Tests  50 passed (50)

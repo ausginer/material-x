@@ -1,0 +1,50 @@
+# material-x build-lib, isProd, with ':host { transition-property: --_level; }' appended to src/core/styles/elevation/elevation.styles.css, the plugin built from the branch head
+tsdown --config tsdown.config.ts
+ℹ tsdown v0.23.7 powered by rolldown v1.3.2
+ℹ config file: /workspaces/worktrees/b/packages/material-x/tsdown.config.ts 
+ℹ entry: src/badge/badge.ts, src/button/button.ts, src/button/icon-button.ts, src/button/link-button.ts, src/button/link-icon-button.ts, src/button/switch-button.ts, src/button/switch-icon-button.ts, src/button/split-button.ts, src/button-group/button-group.ts, src/button-group/connected-button-group.ts, src/card/card.ts, src/card/link-card.ts, src/card/button-card.ts, src/checkbox/checkbox.ts, src/dialog/dialog.ts, src/divider/divider.ts, src/fab/fab.ts, src/fab/link-fab.ts, src/icon/icon.ts, src/loading-indicator/loading-indicator.ts, src/menu/menu.ts, src/menu/menu-item.ts, src/navigation/navigation-bar.ts, src/navigation/navigation-item.ts, src/navigation/navigation-rail.ts, src/progress-indicator/linear-progress-indicator.ts, src/progress-indicator/circular-progress-indicator.ts, src/list/list.ts, src/list/list-item.ts, src/list/list-button-item.ts, src/list/list-link-item.ts, src/list/sortable-list.ts, src/radio/radio.ts, src/search/search-bar.ts, src/search/search-view.ts, src/select/option.ts, src/select/select.ts, src/slider/slider.ts, src/switch/switch.ts, src/text-field/multiline-text-field.ts, src/text-field/text-field.ts, src/top-app-bar/top-app-bar.ts, src/react.ts
+ℹ target: esnext
+ℹ tsconfig: tsconfig.json
+ℹ Build start
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+
+ ERROR  Error: Build failed with 1 error:
+
+[plugin vite-construct-css-tokens]
+Error: /workspaces/worktrees/b/packages/material-x/src/core/styles/elevation/elevation.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: --_level"
+    at fail (file:///workspaces/worktrees/b/packages/vite-custom-element-assets/transform-1nmn8MoV.js?no-cache=c9a446c9-0e19-4317-9c27-96a865a4a071:321:9)
+    at rewriteBlock (file:///workspaces/worktrees/b/packages/vite-custom-element-assets/transform-1nmn8MoV.js?no-cache=c9a446c9-0e19-4317-9c27-96a865a4a071:403:34)
+    at style (file:///workspaces/worktrees/b/packages/vite-custom-element-assets/transform-1nmn8MoV.js?no-cache=c9a446c9-0e19-4317-9c27-96a865a4a071:437:12)
+    at /workspaces/worktrees/b/node_modules/lightningcss/node/index.js:56:14
+    at transform (file:///workspaces/worktrees/b/packages/vite-custom-element-assets/transform-1nmn8MoV.js?no-cache=c9a446c9-0e19-4317-9c27-96a865a4a071:528:33)
+    at compileCSS (file:///workspaces/worktrees/b/packages/vite-custom-element-assets/index.js?no-cache=c9a446c9-0e19-4317-9c27-96a865a4a071:24:34)
+    at async LoadPluginContextImpl.handler (file:///workspaces/worktrees/b/packages/vite-custom-element-assets/index.js?no-cache=c9a446c9-0e19-4317-9c27-96a865a4a071:256:27)
+    at async plugin (file:///workspaces/worktrees/b/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:1748:16)
+    at async plugin.<computed> (file:///workspaces/worktrees/b/node_modules/rolldown/dist/shared/bindingify-input-options-Fc_YrR7y.mjs:2294:12)
+    at aggregateBindingErrorsIntoJsError (file:///workspaces/worktrees/b/node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:110:18)
+    at unwrapBindingResult (file:///workspaces/worktrees/b/node_modules/rolldown/dist/shared/error-C18Vb1Fe.mjs:78:128)
+    at #build (file:///workspaces/worktrees/b/node_modules/rolldown/dist/shared/rolldown-D1DJCGXB.mjs:147:34)
+    at async build (file:///workspaces/worktrees/b/node_modules/rolldown/dist/index.mjs:47:22)
+    at async Promise.all (index 0)
+    at async buildSingle (file:///workspaces/worktrees/b/node_modules/tsdown/dist/build-S0sSJY-K.mjs:826:19)
+    at async Promise.all (index 0)
+    at async buildWithConfigs (file:///workspaces/worktrees/b/node_modules/tsdown/dist/build-S0sSJY-K.mjs:772:18)
+    at async build$1 (file:///workspaces/worktrees/b/node_modules/tsdown/dist/build-S0sSJY-K.mjs:727:9)
+    at async CAC.<anonymous> (file:///workspaces/worktrees/b/node_modules/tsdown/dist/run.mjs:21:2)
+
+error: recipe `build-lib` failed on line 23 with exit code 1
