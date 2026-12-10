@@ -1,0 +1,76 @@
+/*
+ * The rich tooltip is at its anchor's block-end inline-end corner, outside
+ * it, and tries the inline-start side, then above, then both, where there is
+ * no room. The physical area follows the tooltip's direction, which a logical
+ * one, resolved in the window's, wouldn't.
+ *
+ * The subhead, the supporting text and the actions are a column. The first
+ * action's box starts at the container's start edge, so that a text button's
+ * leading space puts its label at the text's start.
+ *
+ * The elevation's layers are computed on the host, where the level is set.
+ */
+:host {
+  --_level: var(--_container-elevation);
+}
+
+.host {
+  margin-block-start: var(--_gap-trigger-tooltip);
+  padding: var(--_container-padding-top) var(--_container-padding-inline)
+    var(--_container-padding-bottom);
+  max-inline-size: var(--_container-max-width);
+  overflow: visible;
+  position-area: bottom right;
+  position-try-fallbacks:
+    flip-inline,
+    flip-block,
+    flip-block flip-inline;
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+
+  &:dir(rtl) {
+    position-area: bottom left;
+  }
+}
+
+:host(:state(has-action)) .host {
+  padding-block-end: var(--_with-action-container-padding-bottom);
+}
+
+.subhead,
+.supporting-text {
+  display: block;
+}
+
+.subhead {
+  color: var(--_subhead-color);
+  font-family: var(--_subhead-type-font-name);
+  font-size: var(--_subhead-type-font-size);
+  font-weight: var(--_subhead-type-font-weight);
+  line-height: var(--_subhead-type-line-height);
+  letter-spacing: var(--_subhead-type-font-tracking);
+}
+
+.subhead.has-slotted {
+  margin-block-end: var(--_subhead-supporting-text-space);
+}
+
+.action {
+  display: none;
+}
+
+.action.has-slotted {
+  display: flex;
+  margin-block-start: var(--_supporting-text-action-space);
+  margin-inline-start: calc(-1 * var(--_container-padding-inline));
+}
+
+/* The shadow colour that the elevation's layers read, which the host doesn't
+ * declare, unset so that no ancestor's value reaches it. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_shadow-color: initial;
+  }
+}

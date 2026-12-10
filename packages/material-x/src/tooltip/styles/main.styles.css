@@ -1,0 +1,55 @@
+/*
+ * What the plain and the rich tooltip share. The host is `display: contents`,
+ * so the anchor, slotted into the default slot, takes its place in the page's
+ * layout. The popover is the container, in the top layer, placed by CSS
+ * anchor positioning on the anchor that opened it.
+ *
+ * The container scales from its centre and fades in when it opens, and back
+ * when it closes, through which it keeps its place in the top layer.
+ */
+:host {
+  display: contents;
+}
+
+.host {
+  box-sizing: border-box;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color);
+  color: var(--_supporting-text-color);
+  font-family: var(--_supporting-text-type-font-name);
+  font-size: var(--_supporting-text-type-font-size);
+  font-weight: var(--_supporting-text-type-font-weight);
+  line-height: var(--_supporting-text-type-line-height);
+  letter-spacing: var(--_supporting-text-type-font-tracking);
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity var(--_effects-duration) var(--_effects-easing),
+    scale var(--_spatial-duration) var(--_spatial-easing),
+    display var(--_spatial-duration) allow-discrete,
+    overlay var(--_spatial-duration) allow-discrete;
+}
+
+.host:popover-open {
+  opacity: 1;
+  scale: 1;
+}
+
+@starting-style {
+  .host:popover-open {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+/* Forced colors replace the container's fill and its elevation, so it keeps
+ * an edge. */
+@media (forced-colors: active) {
+  .host {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
