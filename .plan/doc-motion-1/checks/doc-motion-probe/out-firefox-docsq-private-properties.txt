@@ -1,0 +1,211 @@
+
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+ ❯ |browser/firefox (firefox)| tests/private-properties.browser.test.ts (50 tests | 23 failed) 4427ms
+   ❯ private custom properties (#217) (43)
+     × should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally 121ms
+     × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally 82ms
+     × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally 162ms
+     × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally 96ms
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally 99ms
+     × should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally 106ms
+     × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally 85ms
+     × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally 75ms
+     × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally 101ms
+     × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally 58ms
+     × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally 189ms
+     × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally 89ms
+     × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally 87ms
+     × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally 99ms
+     × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally 76ms
+     × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally 69ms
+     × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally 63ms
+     × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally 108ms
+     × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally 136ms
+     × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally 124ms
+     × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally 107ms
+     × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally 151ms
+     × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally 118ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+ FAIL  |browser/firefox (firefox)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-menu reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +2ms      56ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      72ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      58ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      84ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      54ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      59ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      76ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      69ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      54ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      50ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms     125ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      82ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      79ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      92ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      68ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      58ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      56ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      59ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      49ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      73ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms     100ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      98ms  tests/support/browser-setup.ts:77:19
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms     112ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  23 failed | 27 passed (50)
+   Start at  10:01:56
+   Duration  8.65s (tests 61%, import 33%, worker 5%)
+

@@ -1,0 +1,369 @@
+
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/material-x
+
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab after to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok host "0", inner "0"; next frame ok
+1: ok host "0", inner "0"; next frame ok
+2: ok host "0", inner "0"; next frame ok
+3: ok host "0", inner "0"; next frame ok
+4: ok host "0", inner "0"; next frame ok
+5: ok host "0", inner "0"; next frame ok
+6: ok host "0", inner "0"; next frame ok
+7: ok host "0", inner "0"; next frame ok
+8: ok host "0", inner "0"; next frame ok
+9: ok host "0", inner "0"; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab after to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok host "", inner ""; next frame ok
+1: ok host "", inner ""; next frame ok
+2: ok host "", inner ""; next frame ok
+3: ok host "", inner ""; next frame ok
+4: ok host "", inner ""; next frame ok
+5: ok host "", inner ""; next frame ok
+6: ok host "", inner ""; next frame ok
+7: ok host "", inner ""; next frame ok
+8: ok host "", inner ""; next frame ok
+9: ok host "", inner ""; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab handler to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok host "0", inner "0"; next frame ok
+1: ok host "0", inner "0"; next frame ok
+2: ok host "0", inner "0"; next frame ok
+3: ok host "0", inner "0"; next frame ok
+4: ok host "0", inner "0"; next frame ok
+5: ok host "0", inner "0"; next frame ok
+6: ok host "0", inner "0"; next frame ok
+7: ok host "0", inner "0"; next frame ok
+8: ok host "0", inner "0"; next frame ok
+9: ok host "0", inner "0"; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab handler to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok host "", inner ""; next frame ok
+1: ok host "", inner ""; next frame ok
+2: ok host "", inner ""; next frame ok
+3: ok host "", inner ""; next frame ok
+4: ok host "", inner ""; next frame ok
+5: ok host "", inner ""; next frame ok
+6: ok host "", inner ""; next frame ok
+7: ok host "", inner ""; next frame ok
+8: ok host "", inner ""; next frame ok
+9: ok host "", inner ""; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab microtask to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok host "0", inner "0"; next frame ok
+1: ok host "0", inner "0"; next frame ok
+2: ok host "0", inner "0"; next frame ok
+3: ok host "0", inner "0"; next frame ok
+4: ok host "0", inner "0"; next frame ok
+5: ok host "0", inner "0"; next frame ok
+6: ok host "0", inner "0"; next frame ok
+7: ok host "0", inner "0"; next frame ok
+8: ok host "0", inner "0"; next frame ok
+9: ok host "0", inner "0"; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab microtask to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok host "", inner ""; next frame ok
+1: ok host "", inner ""; next frame ok
+2: ok host "", inner ""; next frame ok
+3: ok host "", inner ""; next frame ok
+4: ok host "", inner ""; next frame ok
+5: ok host "", inner ""; next frame ok
+6: ok host "", inner ""; next frame ok
+7: ok host "", inner ""; next frame ok
+8: ok host "", inner ""; next frame ok
+9: ok host "", inner ""; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab reconnect to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok host "0", inner "0"; next frame ok
+1: ok host "0", inner "0"; next frame ok
+2: ok host "0", inner "0"; next frame ok
+3: ok host "0", inner "0"; next frame ok
+4: ok host "0", inner "0"; next frame ok
+5: ok host "0", inner "0"; next frame ok
+6: ok host "0", inner "0"; next frame ok
+7: ok host "0", inner "0"; next frame ok
+8: ok host "0", inner "0"; next frame ok
+9: ok host "0", inner "0"; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab reconnect to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok host "", inner ""; next frame ok
+1: ok host "", inner ""; next frame ok
+2: ok host "", inner ""; next frame ok
+3: ok host "", inner ""; next frame ok
+4: ok host "", inner ""; next frame ok
+5: ok host "", inner ""; next frame ok
+6: ok host "", inner ""; next frame ok
+7: ok host "", inner ""; next frame ok
+8: ok host "", inner ""; next frame ok
+9: ok host "", inner ""; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab reconnect-after to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok host "0", inner "0"; next frame ok
+1: ok host "0", inner "0"; next frame ok
+2: ok host "0", inner "0"; next frame ok
+3: ok host "0", inner "0"; next frame ok
+4: ok host "0", inner "0"; next frame ok
+5: ok host "0", inner "0"; next frame ok
+6: ok host "0", inner "0"; next frame ok
+7: ok host "0", inner "0"; next frame ok
+8: ok host "0", inner "0"; next frame ok
+9: ok host "0", inner "0"; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING fab reconnect-after to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok host "", inner ""; next frame ok
+1: ok host "", inner ""; next frame ok
+2: ok host "", inner ""; next frame ok
+3: ok host "", inner ""; next frame ok
+4: ok host "", inner ""; next frame ok
+5: ok host "", inner ""; next frame ok
+6: ok host "", inner ""; next frame ok
+7: ok host "", inner ""; next frame ok
+8: ok host "", inner ""; next frame ok
+9: ok host "", inner ""; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading after to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok rotation; next frame ok
+1: ok rotation; next frame ok
+2: ok rotation; next frame ok
+3: ok rotation; next frame ok
+4: ok rotation; next frame ok
+5: ok rotation; next frame ok
+6: ok rotation; next frame ok
+7: ok rotation; next frame ok
+8: ok rotation; next frame ok
+9: ok rotation; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading after to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok rotation, turn, morph, pulse; next frame ok
+1: ok rotation, turn, morph, pulse; next frame ok
+2: ok rotation, turn, morph, pulse; next frame ok
+3: ok rotation, turn, morph, pulse; next frame ok
+4: ok rotation, turn, morph, pulse; next frame ok
+5: ok rotation, turn, morph, pulse; next frame ok
+6: ok rotation, turn, morph, pulse; next frame ok
+7: ok rotation, turn, morph, pulse; next frame ok
+8: ok rotation, turn, morph, pulse; next frame ok
+9: ok rotation, turn, morph, pulse; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading handler to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok rotation; next frame ok
+1: ok rotation; next frame ok
+2: ok rotation; next frame ok
+3: ok rotation; next frame ok
+4: ok rotation; next frame ok
+5: ok rotation; next frame ok
+6: ok rotation; next frame ok
+7: ok rotation; next frame ok
+8: ok rotation; next frame ok
+9: ok rotation; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading handler to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok rotation, turn, morph, pulse; next frame ok
+1: ok rotation, turn, morph, pulse; next frame ok
+2: ok rotation, turn, morph, pulse; next frame ok
+3: ok rotation, turn, morph, pulse; next frame ok
+4: ok rotation, turn, morph, pulse; next frame ok
+5: ok rotation, turn, morph, pulse; next frame ok
+6: ok rotation, turn, morph, pulse; next frame ok
+7: ok rotation, turn, morph, pulse; next frame ok
+8: ok rotation, turn, morph, pulse; next frame ok
+9: ok rotation, turn, morph, pulse; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading microtask to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok rotation; next frame ok
+1: ok rotation; next frame ok
+2: ok rotation; next frame ok
+3: ok rotation; next frame ok
+4: ok rotation; next frame ok
+5: ok rotation; next frame ok
+6: ok rotation; next frame ok
+7: ok rotation; next frame ok
+8: ok rotation; next frame ok
+9: ok rotation; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading microtask to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok rotation, turn, morph, pulse; next frame ok
+1: ok rotation, turn, morph, pulse; next frame ok
+2: ok rotation, turn, morph, pulse; next frame ok
+3: ok rotation, turn, morph, pulse; next frame ok
+4: ok rotation, turn, morph, pulse; next frame ok
+5: ok rotation, turn, morph, pulse; next frame ok
+6: ok rotation, turn, morph, pulse; next frame ok
+7: ok rotation, turn, morph, pulse; next frame ok
+8: ok rotation, turn, morph, pulse; next frame ok
+9: ok rotation, turn, morph, pulse; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading reconnect to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok rotation; next frame ok
+1: ok rotation; next frame ok
+2: ok rotation; next frame ok
+3: ok rotation; next frame ok
+4: ok rotation; next frame ok
+5: ok rotation; next frame ok
+6: ok rotation; next frame ok
+7: ok rotation; next frame ok
+8: ok rotation; next frame ok
+9: ok rotation; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading reconnect to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok rotation, turn, morph, pulse; next frame ok
+1: ok rotation, turn, morph, pulse; next frame ok
+2: ok rotation, turn, morph, pulse; next frame ok
+3: ok rotation, turn, morph, pulse; next frame ok
+4: ok rotation, turn, morph, pulse; next frame ok
+5: ok rotation, turn, morph, pulse; next frame ok
+6: ok rotation, turn, morph, pulse; next frame ok
+7: ok rotation, turn, morph, pulse; next frame ok
+8: ok rotation, turn, morph, pulse; next frame ok
+9: ok rotation, turn, morph, pulse; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading reconnect-after to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok rotation; next frame ok
+1: ok rotation; next frame ok
+2: ok rotation; next frame ok
+3: ok rotation; next frame ok
+4: ok rotation; next frame ok
+5: ok rotation; next frame ok
+6: ok rotation; next frame ok
+7: ok rotation; next frame ok
+8: ok rotation; next frame ok
+9: ok rotation; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING loading reconnect-after to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok rotation, turn, morph, pulse; next frame ok
+1: ok rotation, turn, morph, pulse; next frame ok
+2: ok rotation, turn, morph, pulse; next frame ok
+3: ok rotation, turn, morph, pulse; next frame ok
+4: ok rotation, turn, morph, pulse; next frame ok
+5: ok rotation, turn, morph, pulse; next frame ok
+6: ok rotation, turn, morph, pulse; next frame ok
+7: ok rotation, turn, morph, pulse; next frame ok
+8: ok rotation, turn, morph, pulse; next frame ok
+9: ok rotation, turn, morph, pulse; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular after to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok none; next frame ok
+1: ok none; next frame ok
+2: ok none; next frame ok
+3: ok none; next frame ok
+4: ok none; next frame ok
+5: ok none; next frame ok
+6: ok none; next frame ok
+7: ok none; next frame ok
+8: ok none; next frame ok
+9: ok none; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular after to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok spins; next frame ok
+1: ok spins; next frame ok
+2: ok spins; next frame ok
+3: ok spins; next frame ok
+4: ok spins; next frame ok
+5: ok spins; next frame ok
+6: ok spins; next frame ok
+7: ok spins; next frame ok
+8: ok spins; next frame ok
+9: ok spins; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular handler to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok none; next frame ok
+1: ok none; next frame ok
+2: ok none; next frame ok
+3: ok none; next frame ok
+4: ok none; next frame ok
+5: ok none; next frame ok
+6: ok none; next frame ok
+7: ok none; next frame ok
+8: ok none; next frame ok
+9: ok none; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular handler to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok spins; next frame ok
+1: ok spins; next frame ok
+2: ok spins; next frame ok
+3: ok spins; next frame ok
+4: ok spins; next frame ok
+5: ok spins; next frame ok
+6: ok spins; next frame ok
+7: ok spins; next frame ok
+8: ok spins; next frame ok
+9: ok spins; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular microtask to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok none; next frame ok
+1: ok none; next frame ok
+2: ok none; next frame ok
+3: ok none; next frame ok
+4: ok none; next frame ok
+5: ok none; next frame ok
+6: ok none; next frame ok
+7: ok none; next frame ok
+8: ok none; next frame ok
+9: ok none; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular microtask to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok spins; next frame ok
+1: ok spins; next frame ok
+2: ok spins; next frame ok
+3: ok spins; next frame ok
+4: ok spins; next frame ok
+5: ok spins; next frame ok
+6: ok spins; next frame ok
+7: ok spins; next frame ok
+8: ok spins; next frame ok
+9: ok spins; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular reconnect to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok none; next frame ok
+1: ok none; next frame ok
+2: ok none; next frame ok
+3: ok none; next frame ok
+4: ok none; next frame ok
+5: ok none; next frame ok
+6: ok none; next frame ok
+7: ok none; next frame ok
+8: ok none; next frame ok
+9: ok none; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular reconnect to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok spins; next frame ok
+1: ok spins; next frame ok
+2: ok spins; next frame ok
+3: ok spins; next frame ok
+4: ok spins; next frame ok
+5: ok spins; next frame ok
+6: ok spins; next frame ok
+7: ok spins; next frame ok
+8: ok spins; next frame ok
+9: ok spins; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular reconnect-after to reduce: 0 stale of 10, 0 still stale a frame later
+0: ok none; next frame ok
+1: ok none; next frame ok
+2: ok none; next frame ok
+3: ok none; next frame ok
+4: ok none; next frame ok
+5: ok none; next frame ok
+6: ok none; next frame ok
+7: ok none; next frame ok
+8: ok none; next frame ok
+9: ok none; next frame ok
+stdout | tests/doc-motion-probe.browser.test.ts:207 > reading
+READING circular reconnect-after to no-preference: 0 stale of 10, 0 still stale a frame later
+0: ok spins; next frame ok
+1: ok spins; next frame ok
+2: ok spins; next frame ok
+3: ok spins; next frame ok
+4: ok spins; next frame ok
+5: ok spins; next frame ok
+6: ok spins; next frame ok
+7: ok spins; next frame ok
+8: ok spins; next frame ok
+9: ok spins; next frame ok
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  09:48:17
+   Duration  24.45s (tests 98%, worker 1%)
+

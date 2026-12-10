@@ -1,0 +1,60 @@
+# #655 r7's readings in slot c, from 3a4aceb06 with the reconnection row and the new comment on #401's insertion and deletion.
+# Playwright's WebKit, Firefox and Chromium through Vitest, one engine at a time, the row alone (-t 'connected again under it').
+# The runner waited before each run until no other vitest ran.
+# `none`: useCore.ts as committed. `no-401`: the listener's hostSheet.insertRule(':host{}') and hostSheet.deleteRule(0) removed,
+# its replacement of the change sheet kept; "remaining rule calls: 0" confirms the deletion before each run.
+
+webkit none run 1: 1 passed | 66 skipped (67)
+webkit none run 2: 1 passed | 66 skipped (67)
+webkit none run 3: 1 passed | 66 skipped (67)
+    remaining rule calls: 0
+webkit no-401 run 1: 1 failed | 66 skipped (67)
+    + Received
+    - Expected
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+    remaining rule calls: 0
+webkit no-401 run 2: 1 failed | 66 skipped (67)
+    + Received
+    - Expected
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+    remaining rule calls: 0
+webkit no-401 run 3: 1 failed | 66 skipped (67)
+    + Received
+    - Expected
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+firefox none run 1: 1 passed | 66 skipped (67)
+firefox none run 2: 1 passed | 66 skipped (67)
+firefox none run 3: 1 passed | 66 skipped (67)
+    remaining rule calls: 0
+firefox no-401 run 1: 1 failed | 66 skipped (67)
+    + Received
+    - Expected
+     FAIL  |browser/firefox (firefox)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+    remaining rule calls: 0
+firefox no-401 run 2: 1 failed | 66 skipped (67)
+    + Received
+    - Expected
+     FAIL  |browser/firefox (firefox)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+    remaining rule calls: 0
+firefox no-401 run 3: 1 failed | 66 skipped (67)
+    + Received
+    - Expected
+     FAIL  |browser/firefox (firefox)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+chromium none run 1: 1 passed | 66 skipped (67)
+chromium none run 2: 1 passed | 66 skipped (67)
+chromium none run 3: 1 passed | 66 skipped (67)
+    remaining rule calls: 0
+chromium no-401 run 1: 1 passed | 66 skipped (67)
+    remaining rule calls: 0
+chromium no-401 run 2: 1 passed | 66 skipped (67)
+    remaining rule calls: 0
+chromium no-401 run 3: 1 passed | 66 skipped (67)
+
+== Both files, Chromium, none
+reduced-motion.browser.test.ts and select/select-motion.browser.test.ts: 71 passed (71)

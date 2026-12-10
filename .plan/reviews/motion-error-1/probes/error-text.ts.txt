@@ -1,0 +1,10 @@
+import transform from '/workspaces/worktrees/e/packages/vite-custom-element-assets/src/css/transform.ts';
+const renamed = { '--_level': '--mx-a', '--_shape': '--mx-ab', '--_motion': '--mx-b' };
+for (const css of [
+  ':host { transition-property: --mx-a, --mx-ab; }',
+  ':host { transition: var(--mx-ab); }',
+  ':host { transition: --mx-a 1s, --md-sys-x var(--mx-ab); }',
+]) {
+  try { transform(css, '/x/b/main.css', { minify: true, motionMultiplier: '--mx-b', renamedProperties: renamed }); console.log('compiled', css); }
+  catch (e) { console.log((e as Error).message); }
+}

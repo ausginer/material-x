@@ -1,0 +1,32 @@
+// Loads webkit-bug-page.html in Playwright's WebKit and Chromium, presses
+// step 1, emulates the change of the setting and prints the page's log. Run
+// from the repository's root, where playwright-core is installed, with this
+// file copied to page-check.mjs:
+//   node page-check.mjs <absolute path of webkit-bug-page.html> [runs]
+import { createRequire } from 'node:module';
+
+const require = createRequire(`${process.cwd()}/package.json`);
+const { webkit, chromium } = require('playwright-core');
+const [file, runs = '1'] = process.argv.slice(2);
+
+for (const [name, engine] of [
+  ['webkit', webkit],
+  ['chromium', chromium],
+]) {
+  for (let run = 1; run <= Number(runs); run += 1) {
+    const browser = await engine.launch();
+    const page = await browser.newPage();
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto(`file://${file}`);
+    await page.click('#step-1');
+    await page.waitForFunction(() =>
+      document.getElementById('log').textContent.includes('Step 1 is done'),
+    );
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.waitForFunction(() =>
+      document.getElementById('log').textContent.includes('Control'),
+    );
+    console.log(`== ${name}, run ${run}\n${await page.textContent('#log')}`);
+    await browser.close();
+  }
+}

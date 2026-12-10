@@ -1,0 +1,58 @@
+# Slot d at 7855cfb4e, after nx run-many -t build (exit 0, 10 tasks). Runs waited for no other vitest at start; '(another vitest ran during the run)' marks one seen during it.
+
+== Chromium, unmutated, reduced-motion.browser.test.ts
+chromium none run 1: 67 passed (67) (another vitest ran during the run)
+== The reconnection row alone, unmutated
+chromium none run 1: 1 passed | 66 skipped (67) (another vitest ran during the run)
+chromium none run 2: 1 passed | 66 skipped (67) (another vitest ran during the run)
+chromium none run 3: 1 passed | 66 skipped (67)
+firefox none run 1: 1 passed | 66 skipped (67) (another vitest ran during the run)
+firefox none run 2: 1 passed | 66 skipped (67)
+firefox none run 3: 1 passed | 66 skipped (67)
+webkit none run 1: 1 passed | 66 skipped (67)
+webkit none run 2: 1 passed | 66 skipped (67)
+webkit none run 3: 1 passed | 66 skipped (67)
+== The reconnection row alone, no-401 (insertRule/deleteRule removed, change sheet kept)
+webkit no-401 run 1: 1 failed | 66 skipped (67)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-401 run 2: 1 failed | 66 skipped (67)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-401 run 3: 1 failed | 66 skipped (67)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+firefox no-401 run 1: 1 failed | 66 skipped (67)
+     FAIL  |browser/firefox (firefox)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+firefox no-401 run 2: 1 failed | 66 skipped (67)
+     FAIL  |browser/firefox (firefox)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+firefox no-401 run 3: 1 failed | 66 skipped (67)
+     FAIL  |browser/firefox (firefox)| tests/reduced-motion.browser.test.ts:835 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab removed without reduced motion and connected again under it (#401)
+    AssertionError: expected '' to be '0' // Object.is equality
+chromium no-401 run 1: 1 passed | 66 skipped (67)
+chromium no-401 run 2: 1 passed | 66 skipped (67)
+chromium no-401 run 3: 1 passed | 66 skipped (67)
+== done
+
+== material-x just lint
+oxlint .
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts .
+exit 0
+== material-x just typecheck
+tsrs -p tsconfig.json --noEmit
+exit 0
+== size-limit --json, complete
+complete 45733
+
+== The pull request's merge commit e1cce42b8 (7855cfb4e with origin/main at 30bb82ca9), which verify 48310467032 checks out
+material-x just lint:
+tests/reduced-motion.browser.test.ts:769:22: error typescript(no-unsafe-call): Unsafe call of a(n) `any` typed value.
+tests/reduced-motion.browser.test.ts:769:24: error typescript(no-unsafe-member-access): Unsafe member access .name on an `any` value.
+tests/reduced-motion.browser.test.ts:769:38: error typescript(no-unsafe-call): Unsafe call of a(n) `any` typed value.
+tests/reduced-motion.browser.test.ts:769:40: error typescript(no-unsafe-member-access): Unsafe member access .name on an `any` value.
+material-x just typecheck (last lines):
+tests/reduced-motion.browser.test.ts(768,14): error TS7006: Parameter 'c' implicitly has an 'any' type.
+tests/reduced-motion.browser.test.ts(768,17): error TS7006: Parameter 'context' implicitly has an 'any' type.
+tests/reduced-motion.browser.test.ts(771,46): error TS2554: Expected 1 arguments, but got 2.
