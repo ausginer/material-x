@@ -13,10 +13,13 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './search-bar.tpl.html' with { type: 'html' };
 import styles from './styles/bar/main.css.ts' with { type: 'css' };
-import { useARIAReferences, withoutReferences } from './utils.ts';
 
 export type SearchBarProperties = EmptyObject;
 export type SearchBarEvents = EmptyObject;
