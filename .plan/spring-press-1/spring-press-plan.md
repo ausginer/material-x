@@ -1,6 +1,6 @@
 # The button family's press on the runtime spring — plan
 
-**Status: decided as [`repo:RD-156`](../decisions/RD-156.md), with one question for the owner, [Q1](#the-owners-questions). The work below is ready for an implementer once Q1 is answered.** Written by the architect on 2026-12-10, on the coordinator's task for #522, on `material-x/spring-press-1` from `origin/main` at `f5b0ee879`. This is unit S2 of the [spring motion plan](../spring-motion-1/spring-motion-plan.md), and `RD-156` applies [`repo:RD-107`](../decisions/RD-107.md) points 3 and 4 to the button family. Where `RD-156` and this plan differ, the decision governs. Size: large. It changes material-x's button family, both button groups and the split button, in sheets, token modules and behaviour.
+**Status: decided as [`repo:RD-156`](../decisions/RD-156.md). The owner answered the plan's question, [Q1](#the-owners-questions), on 2026-12-10 with (a). The work below is ready for an implementer, with no question open.** Written by the architect on 2026-12-10, on the coordinator's task for #522, on `material-x/spring-press-1` from `origin/main` at `f5b0ee879`. This is unit S2 of the [spring motion plan](../spring-motion-1/spring-motion-plan.md), and `RD-156` applies [`repo:RD-107`](../decisions/RD-107.md) points 3 and 4 to the button family. Where `RD-156` and this plan differ, the decision governs. Size: large. It changes material-x's button family, both button groups and the split button, in sheets, token modules and behaviour.
 
 ## Input
 
@@ -56,7 +56,7 @@ The rows name no engine. A row controls time by pausing the press value's `Anima
 | S2-3 | `RD-156` 2: a release mid-flight | Pressed, seeked to 100 ms, released: the new animation starts at 1.0111, moving at +4.988 per second within S1's bound, and the corner is continuous across the release. | A release by `set(0)`, by reversed playback, or by a restart at rest fails. |
 | S2-4 | `RD-156` 3: a pointer held off the button | A real press moved off the button keeps the press value going to 1. A release off the button ends it. | A press that ends at `pointerleave` fails. |
 | S2-5 | `RD-156` 3: keys | `Space` held on a focused `mx-button`, `mx-icon-button`, `mx-switch-button` and a split button's part: the press value goes to 1, and to 0 at `keyup` and at a loss of focus while held. On `mx-link-button`, `Space` and `Enter` press nothing. On `mx-button`, `Enter` presses nothing. | No keyboard source fails. A source on `Enter` fails. |
-| S2-6 | `RD-156` 3: a touch | A touch held past the delay starts the press at the delay. A touch released before it shows no change of shape. A touch that the browser cancels ends the press as a release does. These rows follow Q1's answer. | A touch press that starts at `pointerdown` fails, unless Q1 chooses (b). |
+| S2-6 | `RD-156` 3: a touch | A touch held past the delay starts the press at the delay. A touch released before it shows no change of shape. A touch that the browser cancels ends the press as a release does. These rows follow Q1's answer, (a). | A touch press that starts at `pointerdown` fails. |
 | S2-7 | `RD-156` 3: disabled and disconnected | A pointer or `Space` on a disabled button leaves the press value at 0 (#167's rows still pass). A button disabled while pressed, by its own attribute, its group's and a fieldset's, goes back to 0. A button removed while pressed and connected again is at 0, with no running animation. | A press that ignores `disabled` fails. |
 | S2-8 | `RD-156` 3: forced colours | Under forced colours, a pointer press moves the press value and the ripple draws nothing. The row emulates forced colours, as #656's rows do. | A press source that returns under forced colours, as the ripple's does, fails. |
 | S2-9 | `RD-156` 6: a press and a change of selection | An `mx-switch-button` and a connected group's member, pressed and seeked to 100 ms, then their selection changed: the resting value's transition is running, and the corner is the mix of its seeked value and the seeked press value within 0.5px. The geometry has no CSS transition. The same for the split button's trailing part when it opens. | A transition of `border-radius` kept beside the press value fails. |
@@ -96,7 +96,6 @@ Expected growth: `Spring` and its solver, about 1 kB, which no material-x runtim
 
 The implementer stops and returns to the architect when:
 
-- Q1 isn't answered when the touch rows are written;
 - a visual baseline changes. The rows capture settled states, and their end values don't change;
 - a pressed value can't be declared at rest, for a rule whose value depends on `:active` in a way the mix can't state;
 - a resting value's transition doesn't run on `.host`, for a value that the host gives through inheritance, in an engine;
@@ -135,3 +134,5 @@ The implementer stops and returns to the architect when:
 - **(b) At `pointerdown`.** Every tap changes the shape and is released mid-flight. A scroll that starts on a button changes its shape until the browser cancels the pointer, tens of milliseconds later, and then the shape springs back.
 - **(c) As (a), and a press that starts at the release lasts the ripple's minimum of 225 ms before it ends.** Every tap changes the shape. A short tap's release then isn't the user's release.
 - **Recommendation: (a).** It keeps one press for the wave and the shape, and it changes no shape during a scroll. It costs the change of shape on short taps, which (c) adds back if the owner, on a device, finds short taps flat. (b) makes every scroll that starts on a button change its shape.
+
+**Answered on 2026-12-10 by the owner, (a),** relayed by the coordinator, and recorded by the architect the same day. A touch starts the press after the ripple's delay of 150 ms, or at the release if that comes first, as `RD-156` property 3 and row S2-6 state. Nothing else in the plan changes.
