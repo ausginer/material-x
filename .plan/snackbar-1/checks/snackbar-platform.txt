@@ -1,0 +1,23 @@
+chromium 158.0.8127.18
+  ariaNotify: Element true, Document true
+  show: open true, focus on button#page
+  escape on the action: open true
+  hide with focus on the action: focus on button#action at once, on body two frames later
+  delegatesFocus, host focus(): focus on button#page
+  over a modal dialog: clicks on the action 0, focus() puts focus on modal
+  tree: status name "", live polite, children StaticText:"Email archived", button:"Undo"
+  tree: generic name "", live polite, children StaticText:"Email archived"
+firefox 159.0
+  ariaNotify: Element true, Document true
+  show: open true, focus on button#page
+  escape on the action: open true
+  hide with focus on the action: focus on body at once, on body two frames later
+  delegatesFocus, host focus(): focus on button#page
+  over a modal dialog: clicks on the action 0, focus() puts focus on modal
+webkit 27.2
+  ariaNotify: Element false, Document false
+  show: open true, focus on button#page
+  escape on the action: open true
+  hide with focus on the action: focus on button#action at once, on body two frames later
+  delegatesFocus, host focus(): focus on button#page
+  over a modal dialog: clicks on the action 0, focus() puts focus on modal
