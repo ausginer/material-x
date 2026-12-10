@@ -3,6 +3,10 @@
  * `prefers-reduced-motion`, in a microtask that the listener queues, or after
  * the change, follows the new setting when it is connected.
  *
+ * #671 property 2, for `repo:RD-153` property 2: material-x adds its document
+ * sheet once, after the sheets that the page adopted before material-x was
+ * evaluated, and the page's sheets keep applying.
+ *
  * The page's query and listener are created before any material-x module is
  * evaluated, so its listener runs first at each change: the elements are
  * imported with `import()`. Each row first draws an element under the other
@@ -14,6 +18,13 @@
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import { nextFrame, setReducedMotion } from './browser.ts';
+
+// The page adopts a sheet of its own by assignment before any material-x
+// module is evaluated, as a page that styles its root does (#671 property 2).
+const pageSheet = new CSSStyleSheet();
+pageSheet.replaceSync(':root { --page-mark: page; }');
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, pageSheet];
+const pageSheets = [...document.adoptedStyleSheets];
 
 const query = matchMedia('(prefers-reduced-motion: reduce)');
 let onChange: (() => void) | undefined;
@@ -177,6 +188,37 @@ async function readAt(
 
   return reading;
 }
+
+describe('#671 the document sheet beside the page’s adopted sheets', () => {
+  beforeAll(async () => {
+    for (const kind of KINDS) {
+      document.body.append(create(kind.html));
+    }
+    await nextFrame();
+  });
+
+  afterAll(() => {
+    document.body.replaceChildren();
+  });
+
+  it('should keep the page’s adopted sheets in order and add one sheet after them', () => {
+    const sheets = document.adoptedStyleSheets;
+
+    expect(sheets).toHaveLength(pageSheets.length + 1);
+    // `toBe` compares identity: two sheets compare equal under `toEqual`.
+    pageSheets.forEach((sheet, index) => {
+      expect(sheets[index]).toBe(sheet);
+    });
+  });
+
+  it('should keep the value that the page’s sheet sets on the root', () => {
+    expect(
+      getComputedStyle(document.documentElement).getPropertyValue(
+        '--page-mark',
+      ),
+    ).toBe('page');
+  });
+});
 
 describe.skipIf(server.provider !== 'playwright')(
   '#671 an element connected at a change of reduced motion',
