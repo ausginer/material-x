@@ -28,6 +28,9 @@ case "${1:?}" in
   assign)
     # The page's adopted sheets replaced, not kept.
     sed -i 's/^document.adoptedStyleSheets.push(documentStyles as unknown as CSSStyleSheet);/document.adoptedStyleSheets = [documentStyles as unknown as CSSStyleSheet];/' src/core/utils/useCore.ts ;;
+  per-element)
+    # The document sheet adopted once for each element that useCore draws.
+    sed -i '/^document.adoptedStyleSheets.push(/d; s/^  Object.assign(internals(host), aria);/  document.adoptedStyleSheets.push(documentStyles as unknown as CSSStyleSheet);\n  Object.assign(internals(host), aria);/' src/core/utils/useCore.ts ;;
   *) echo "unknown mutation $1" >&2; exit 2 ;;
 esac
 git -C "${P:?}" diff --stat
