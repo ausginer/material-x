@@ -21,7 +21,7 @@ Every edited `.ts`, `.tsx`, `.css` or `.html` file, in this order:
 Two things that catch people out:
 
 - **Rebuild `@ydinjs/core` (`aube exec just build` from `packages/core`) before typechecking `@ydinjs/material-x`** when you have changed a core source file it consumes. Material X resolves `@ydinjs/core` through its built `.d.ts` at the package root rather than through `src`, so type changes are invisible until core is rebuilt.
-- The **root** `Justfile`'s `fmt`, `fmt-check`, `lint` and `lint-fix` take no file arguments. They run every package and then the repository-level files no package owns — everything outside `packages/`. `oxfmt` writes all of them, Markdown included, so every file in the tree has exactly one formatter and none is offered to two.
+- The **root** `Justfile`'s `fmt`, `fmt-check`, `lint` and `lint-fix` take no file arguments. They run every package and then the repository-level files no package owns — everything outside `packages/`. `oxfmt` writes all of them, Markdown included, so every file in the tree except `.mdx` has exactly one formatter and none is offered to two. **An `.mdx` file has no formatter** (`repo:RD-158`): oxfmt rewrites the code of an MDX page's exported snippets, so `.oxfmtrc.json` ignores `**/*.mdx`. Leave `.mdx` files out of any file list that you give `fmt`. oxfmt exits 2 when every file that it is given is ignored.
 
 For a bounded set of repository-level code files, which the root recipes cannot target, the same order uses the tools directly:
 
@@ -40,7 +40,7 @@ Source and tooling changes owe their applicable typechecks and tests. An impleme
 
 Every created or updated Markdown file owes these checks. A unit changing only Markdown does not also require TypeScript builds or tests.
 
-1. Format with `aube exec just fmt <changed files>` from the owning package, or `aube exec oxfmt <changed files>` for a repository-level file.
+1. Format with `aube exec just fmt <changed files>` from the owning package, or `aube exec oxfmt <changed files>` for a repository-level file. Leave an `.mdx` file out of the list, because it has no formatter (`repo:RD-158`).
 2. Validate changed links and anchors. No repository instrument checks Markdown links, so check them manually or with a scratch script, and report how you checked them.
 3. Run `git diff --check`. `.gitattributes` exempts saved transcripts under a record's `checks/`, because trimming them would change captured output.
 
