@@ -5,6 +5,7 @@ import {
   type Visitor,
 } from 'lightningcss';
 import type { SourceMapInput } from 'rolldown';
+import type { PropList } from '../utils.ts';
 import { createMotionVisitor } from './motion.ts';
 import { hasSlottedFallbackVisitor } from './utils.ts';
 
@@ -20,6 +21,12 @@ export type TransformOptions<C extends CustomAtRules = {}> = Readonly<{
    * build renames before `transform` runs. `--_motion` without it.
    */
   motionMultiplier?: string;
+  /**
+   * Each private custom property's source name, mapped to the name that a
+   * production build renames it to before `transform` runs. An error names
+   * each property by its source name.
+   */
+  renamedProperties?: PropList;
 }>;
 
 export default function transform(
@@ -34,7 +41,11 @@ export default function transform(
     sourceMap: options?.sourceMap ?? false,
     visitor: composeVisitors([
       hasSlottedFallbackVisitor,
-      createMotionVisitor(fileName, options?.motionMultiplier),
+      createMotionVisitor(
+        fileName,
+        options?.motionMultiplier,
+        options?.renamedProperties,
+      ),
       ...(options?.visitor ? [options.visitor] : []),
     ]),
   });

@@ -1,0 +1,74 @@
+# tests/css.node.test.ts with src/css at e73f5b60a (origin/main)
+
+ RUN  v5.1.0 /workspaces/worktrees/b/packages/vite-custom-element-assets
+
+ ❯ |node| tests/css.node.test.ts (6 tests | 3 failed) 20ms
+   ❯ compileCSS (6)
+     ❯ in a development build (3)
+       × should name the failing module by a path that leads to it alone 3ms
+     ❯ in a production build (3)
+       × should name the failing module by a path that leads to it alone 1ms
+       × should name the private property by its source name 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| tests/css.node.test.ts:30 > compileCSS > in a development build > should name the failing module by a path that leads to it alone
+AssertionError: expected [Function] to throw error matching /^\S*\/b\/main\.css: /b\ but got 'main.css: a rule that names what it a…'
+
+- Expected:
+/^\S*\/b\/main\.css: /u
+
++ Received:
+"main.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in \"transition-property: --_level\""
+
+ ❯ tests/css.node.test.ts:31:57
+     29|
+     30|     it('should name the failing module by a path that leads to it alon…
+     31|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+       |                                                         ^
+     32|         /^\S*\/b\/main\.css: /u,
+     33|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |node| tests/css.node.test.ts:30 > compileCSS > in a production build > should name the failing module by a path that leads to it alone
+AssertionError: expected [Function] to throw error matching /^\S*\/b\/main\.css: /b\ but got 'main.css: a rule that names what it a…'
+
+- Expected:
+/^\S*\/b\/main\.css: /u
+
++ Received:
+"main.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in \"transition-property: --mx-a\""
+
+ ❯ tests/css.node.test.ts:31:57
+     29|
+     30|     it('should name the failing module by a path that leads to it alon…
+     31|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+       |                                                         ^
+     32|         /^\S*\/b\/main\.css: /u,
+     33|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |node| tests/css.node.test.ts:36 > compileCSS > in a production build > should name the private property by its source name
+AssertionError: expected [Function] to throw error including 'in "transition-property: --_level"' but got 'main.css: a rule that names what it a…'
+
+Expected: "in "transition-property: --_level""
+Received: "main.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: --mx-a""
+
+ ❯ tests/css.node.test.ts:37:57
+     35|
+     36|     it('should name the private property by its source name', async ()…
+     37|       await expect(compileCSS(FAILING, CSS, { isProd })).rejects.toThr…
+       |                                                         ^
+     38|         'in "transition-property: --_level"',
+     39|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  09:41:38
+   Duration  188ms (import 56%, tests 22%, transform 15%, worker 7%)
+
