@@ -42,12 +42,6 @@ const CheckboxConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-checkbox
- *
- * @summary Checkboxes allow users to select one or more items from a set,
- * or turn an option on or off.
- *
- * @description
  * This is a controlled component — it does not manage its own state. The host
  * application is responsible for updating `checked` and `indeterminate`
  * attributes in response to `change`/`input` events.
@@ -69,6 +63,11 @@ const CheckboxConstructor: Composed<
  *
  * **Form participation.** The element is form-associated and submits its
  * `value` (defaults to `"on"`) when `checked`.
+ *
+ * @tag mx-checkbox
+ *
+ * @summary Checkboxes allow users to select one or more items from a set,
+ * or turn an option on or off.
  *
  * @attr {boolean} checked - Whether the checkbox is checked.
  * @attr {boolean} indeterminate - Whether the checkbox is in an indeterminate

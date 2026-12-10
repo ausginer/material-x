@@ -34,13 +34,12 @@ const OptionConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
+ * An option is a child of an `mx-select`, which sets its states. It takes no
+ * focus. Choosing it fires the select's `input` and `change` at it.
+ *
  * @tag mx-option
  *
  * @summary An option of an `mx-select`.
- *
- * @description
- * An option is a child of an `mx-select`, which sets its states. It takes no
- * focus. Choosing it fires the select's `input` and `change` at it.
  *
  * @attr {string} value - The value the option stands for. Defaults to its
  *   label's text, with the white space collapsed, as a native `<option>`'s.

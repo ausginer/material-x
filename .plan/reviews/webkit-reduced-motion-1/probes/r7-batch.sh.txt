@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+set -uo pipefail
+export PROBE="${1:?}"
+R="$PROBE/run.sh"
+RM=tests/reduced-motion.browser.test.ts
+echo "== Chromium, unmutated, reduced-motion.browser.test.ts"
+$R chromium none 1 $RM
+echo "== The reconnection row alone, unmutated"
+for e in chromium firefox webkit; do $R $e none 3 $RM -t 'connected again'; done
+echo "== The reconnection row alone, no-401 (insertRule/deleteRule removed, change sheet kept)"
+for e in webkit firefox chromium; do $R $e no-401 3 $RM -t 'connected again'; done
+echo "== done"

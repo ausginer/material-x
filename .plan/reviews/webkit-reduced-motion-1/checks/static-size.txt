@@ -1,0 +1,12 @@
+# Slot d at 6051d76bf, after nx run-many -t build (exit 0, 10 projects, @ydinjs/site's snapshot included)
+
+== material-x just lint
+oxlint .
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts .
+exit 0
+== material-x just typecheck
+tsrs -p tsconfig.json --noEmit
+exit 0
+
+== material-x size-limit --json, complete (Brotli bytes)
+complete 45733 

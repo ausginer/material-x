@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>
+      A shadow root connected after a change of prefers-reduced-motion keeps the
+      media result from before it
+    </title>
+    <style>
+      body {
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        margin: 2rem;
+        max-width: 48rem;
+      }
+      output {
+        display: block;
+        font-family: ui-monospace, monospace;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>prefers-reduced-motion in a new shadow root</h1>
+    <ol>
+      <li>
+        Turn <b>Reduce motion</b> off in the system's settings, then load this
+        page.
+      </li>
+      <li>Press <b>Step 1</b>.</li>
+      <li>
+        Turn <b>Reduce motion</b> on: on macOS, System Settings › Accessibility
+        › Display; on iOS, Settings › Accessibility › Motion. Come back to the
+        page.
+      </li>
+      <li>
+        At the change, the page connects a new element and reads it. Expected:
+        <code>--m</code> is <code>0</code>, as the shadow root's
+        <code>@media (prefers-reduced-motion: reduce)</code> rule sets it.
+      </li>
+    </ol>
+    <p><button id="step-1" type="button">Step 1</button></p>
+    <output id="log"></output>
+    <script type="module">
+      const REDUCE = '(prefers-reduced-motion: reduce)';
+      const query = matchMedia(REDUCE);
+      const log = document.getElementById('log');
+      const write = (line) => {
+        log.textContent += `${line}\n`;
+      };
+
+      // The rule under test, and a second sheet that step 1 disables.
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(`@media ${REDUCE} { :host { --m: 0; } }`);
+      const other = new CSSStyleSheet();
+      other.replaceSync(':host { display: block; }');
+
+      // A change of a sheet that a shadow root adopts makes WebKit evaluate
+      // that root's media rules again. Without it, the first element of step 1
+      // kept alive and disconnected already shows the fault. It runs at each
+      // change of the setting, before the page's reading. The first mutation
+      // of a sheet whose contents `replaceSync` took from WebKit's cache
+      // copies them, so it runs once here, before step 1.
+      const touch = () => {
+        sheet.insertRule(':host{}');
+        sheet.deleteRule(0);
+      };
+      touch();
+      query.addEventListener('change', touch);
+
+      customElements.define(
+        'x-probe',
+        class extends HTMLElement {
+          constructor() {
+            super();
+            this.attachShadow({ mode: 'open' }).adoptedStyleSheets = [
+              other,
+              sheet,
+            ];
+          }
+        },
+      );
+
+      const nextFrame = () =>
+        new Promise((resolve) => {
+          requestAnimationFrame(resolve);
+        });
+      const read = (element) =>
+        JSON.stringify(getComputedStyle(element).getPropertyValue('--m'));
+      let kept;
+
+      document.getElementById('step-1').addEventListener('click', async () => {
+        if (query.matches) {
+          write('Reduce motion is on. Turn it off and load the page again.');
+          return;
+        }
+
+        // An element drawn without the preference, removed and kept alive.
+        kept = document.createElement('x-probe');
+        document.body.append(kept);
+        await nextFrame();
+        await nextFrame();
+        write(`Step 1: the first element reads --m ${read(kept)}.`);
+        kept.remove();
+
+        // Its root loses `other` from its set of sheets. WebKit keeps the
+        // style resolver that the root shared under the earlier set.
+        other.disabled = true;
+        await nextFrame();
+        write('Step 1 is done. Turn Reduce motion on.');
+      });
+
+      query.addEventListener('change', async () => {
+        if (!query.matches || !kept) {
+          return;
+        }
+
+        other.disabled = false;
+        await nextFrame();
+        const later = document.createElement('x-probe');
+        document.body.append(later);
+        await nextFrame();
+        write(`matchMedia('${REDUCE}').matches: ${query.matches}`);
+        write(`A new element reads --m ${read(later)}; expected "0".`);
+
+        // Control: the same rule in a sheet that no earlier root adopted.
+        const fresh = new CSSStyleSheet();
+        fresh.insertRule(`@media ${REDUCE} { :host { --m: 0; } }`);
+        const control = document.createElement('div');
+        control.attachShadow({ mode: 'open' }).adoptedStyleSheets = [fresh];
+        document.body.append(control);
+        await nextFrame();
+        write(`Control, a fresh sheet: --m ${read(control)}.`);
+      });
+    </script>
+  </body>
+</html>

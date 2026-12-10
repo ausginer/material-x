@@ -103,6 +103,7 @@ export const variantTokens: ReadonlyArray<ReadonlySignal<TokenPackage>> =
                 ? { 'container.color': 'transparent' }
                 : {}),
               'state-layer.color': `${setName}.pressed.state-layer.color`,
+              'press-layer.opacity': `${setName}.pressed.state-layer.opacity`,
               'focus-layer.color': `${setName}.focused.state-layer.color`,
             })
             .extend(

@@ -1,0 +1,292 @@
+== Chromium, unmutated, the affected files
+chromium none run 1: 66 passed (66)
+chromium none run 1: 4 passed (4)
+== The sequence row alone, unmutated, in the three engines
+chromium none run 1: 1 passed | 65 skipped (66)
+chromium none run 2: 1 passed | 65 skipped (66)
+chromium none run 3: 1 passed | 65 skipped (66)
+firefox none run 1: 1 passed | 65 skipped (66)
+firefox none run 2: 1 passed | 65 skipped (66)
+firefox none run 3: 1 passed | 65 skipped (66)
+webkit none run 1: 1 passed | 65 skipped (66)
+webkit none run 2: 1 passed | 65 skipped (66)
+webkit none run 3: 1 passed | 65 skipped (66) (another vitest ran during the run)
+== The sequence row alone, without the repair (useCore.ts as at db64448d8)
+webkit no-repair run 1: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-repair run 2: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-repair run 3: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-repair run 4: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-repair run 5: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-repair run 6: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-repair run 7: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-repair run 8: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-repair run 9: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-repair run 10: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+chromium no-repair run 1: 1 passed | 65 skipped (66)
+chromium no-repair run 2: 1 passed | 65 skipped (66)
+chromium no-repair run 3: 1 passed | 65 skipped (66)
+firefox no-repair run 1: 1 passed | 65 skipped (66)
+firefox no-repair run 2: 1 passed | 65 skipped (66)
+firefox no-repair run 3: 1 passed | 65 skipped (66)
+== The sequence row alone, same-text
+webkit same-text run 1: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit same-text run 2: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit same-text run 3: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit same-text run 4: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit same-text run 5: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit same-text run 6: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit same-text run 7: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit same-text run 8: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit same-text run 9: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit same-text run 10: 1 failed | 65 skipped (66) (another vitest ran during the run)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+chromium same-text run 1: 1 passed | 65 skipped (66)
+firefox same-text run 1: 1 passed | 65 skipped (66)
+== The sequence row alone, no-replacement
+webkit no-replacement run 1: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-replacement run 2: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-replacement run 3: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-replacement run 4: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-replacement run 5: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-replacement run 6: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-replacement run 7: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-replacement run 8: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-replacement run 9: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-replacement run 10: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+chromium no-replacement run 1: 1 passed | 65 skipped (66)
+firefox no-replacement run 1: 1 passed | 65 skipped (66)
+== The sequence row alone, not-adopted
+webkit not-adopted run 1: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit not-adopted run 2: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit not-adopted run 3: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit not-adopted run 4: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit not-adopted run 5: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit not-adopted run 6: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit not-adopted run 7: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit not-adopted run 8: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit not-adopted run 9: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit not-adopted run 10: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+chromium not-adopted run 1: 1 passed | 65 skipped (66)
+firefox not-adopted run 1: 1 passed | 65 skipped (66)
+== The sequence row alone, no-rule
+webkit no-rule run 1: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-rule run 2: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-rule run 3: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-rule run 4: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-rule run 5: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-rule run 6: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-rule run 7: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-rule run 8: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-rule run 9: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-rule run 10: 1 failed | 65 skipped (66)
+     FAIL  |browser/webkit (webkit)| tests/reduced-motion.browser.test.ts:803 > #183 reduced motion > property 3: a change of the preference > should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)
+    AssertionError: expected '' to be '0' // Object.is equality
+chromium no-rule run 1: 1 passed | 65 skipped (66)
+firefox no-rule run 1: 1 passed | 65 skipped (66)
+== no-401: the #401 rows of both files
+webkit no-401 run 1: 2 passed | 2 skipped (4)
+webkit no-401 run 2: 2 passed | 2 skipped (4)
+webkit no-401 run 3: 2 passed | 2 skipped (4)
+webkit no-401 run 1: 2 passed | 64 skipped (66)
+webkit no-401 run 2: 2 passed | 64 skipped (66) (another vitest ran during the run)
+webkit no-401 run 3: 2 passed | 64 skipped (66)
+chromium no-401 run 1: 2 passed | 2 skipped (4)
+chromium no-401 run 2: 2 passed | 2 skipped (4)
+chromium no-401 run 3: 2 passed | 2 skipped (4)
+chromium no-401 run 1: 2 passed | 64 skipped (66)
+chromium no-401 run 2: 2 passed | 64 skipped (66)
+chromium no-401 run 3: 2 passed | 64 skipped (66)
+firefox no-401 run 1: 2 passed | 2 skipped (4)
+firefox no-401 run 2: 2 passed | 2 skipped (4)
+firefox no-401 run 3: 2 passed | 2 skipped (4)
+firefox no-401 run 1: 2 passed | 64 skipped (66)
+firefox no-401 run 2: 2 passed | 64 skipped (66)
+firefox no-401 run 3: 2 passed | 64 skipped (66) (another vitest ran during the run)
+== WebKit, unmutated, reduced-motion.browser.test.ts, 30 runs
+webkit none run 1: 66 passed (66)
+webkit none run 2: 66 passed (66)
+webkit none run 3: 66 passed (66)
+webkit none run 4: 66 passed (66)
+webkit none run 5: 66 passed (66)
+webkit none run 6: 66 passed (66)
+webkit none run 7: 66 passed (66)
+webkit none run 8: 66 passed (66)
+webkit none run 9: 66 passed (66)
+webkit none run 10: 66 passed (66)
+webkit none run 11: 66 passed (66)
+webkit none run 12: 66 passed (66)
+webkit none run 13: 66 passed (66)
+webkit none run 14: 66 passed (66)
+webkit none run 15: 66 passed (66)
+webkit none run 16: 66 passed (66)
+webkit none run 17: 66 passed (66)
+webkit none run 18: 66 passed (66)
+webkit none run 19: 66 passed (66)
+webkit none run 20: 66 passed (66)
+webkit none run 21: 66 passed (66)
+webkit none run 22: 66 passed (66)
+webkit none run 23: 66 passed (66)
+webkit none run 24: 66 passed (66)
+webkit none run 25: 66 passed (66)
+webkit none run 26: 66 passed (66)
+webkit none run 27: 66 passed (66)
+webkit none run 28: 66 passed (66)
+webkit none run 29: 66 passed (66)
+webkit none run 30: 66 passed (66)
+== done
+
+== no-401, the two whole files
+webkit no-401 run 1: 66 passed (66) (another vitest ran during the run)
+webkit no-401 run 1: 4 passed (4)
+firefox no-401 run 1: 66 passed (66)
+firefox no-401 run 1: 4 passed (4)
+chromium no-401 run 1: 66 passed (66)
+chromium no-401 run 1: 4 passed (4)
+
+== reconnect probe, unmutated
+webkit none run 1: 2 passed (2)
+webkit none run 2: 2 passed (2)
+webkit none run 3: 2 passed (2)
+chromium none run 1: 2 passed (2)
+chromium none run 2: 2 passed (2)
+chromium none run 3: 2 passed (2)
+firefox none run 1: 2 passed (2)
+firefox none run 2: 2 passed (2)
+firefox none run 3: 2 passed (2)
+== reconnect probe, no-401
+webkit no-401 run 1: 2 failed (2)
+     FAIL  |browser/webkit (webkit)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-button removed before reduced motion and reconnected after it
+     FAIL  |browser/webkit (webkit)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-fab removed before reduced motion and reconnected after it
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-401 run 2: 2 failed (2)
+     FAIL  |browser/webkit (webkit)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-button removed before reduced motion and reconnected after it
+     FAIL  |browser/webkit (webkit)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-fab removed before reduced motion and reconnected after it
+    AssertionError: expected '' to be '0' // Object.is equality
+webkit no-401 run 3: 2 failed (2)
+     FAIL  |browser/webkit (webkit)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-button removed before reduced motion and reconnected after it
+     FAIL  |browser/webkit (webkit)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-fab removed before reduced motion and reconnected after it
+    AssertionError: expected '' to be '0' // Object.is equality
+chromium no-401 run 1: 2 passed (2)
+chromium no-401 run 2: 2 passed (2)
+chromium no-401 run 3: 2 passed (2)
+firefox no-401 run 1: 2 failed (2)
+     FAIL  |browser/firefox (firefox)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-button removed before reduced motion and reconnected after it
+     FAIL  |browser/firefox (firefox)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-fab removed before reduced motion and reconnected after it
+    AssertionError: expected '' to be '0' // Object.is equality
+firefox no-401 run 2: 2 failed (2)
+     FAIL  |browser/firefox (firefox)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-button removed before reduced motion and reconnected after it
+     FAIL  |browser/firefox (firefox)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-fab removed before reduced motion and reconnected after it
+    AssertionError: expected '' to be '0' // Object.is equality
+firefox no-401 run 3: 2 failed (2)
+     FAIL  |browser/firefox (firefox)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-button removed before reduced motion and reconnected after it
+     FAIL  |browser/firefox (firefox)| tests/zz-401-reconnect-probe.browser.test.ts:18 > #401 reconnect probe > should read 0 on a mx-fab removed before reduced motion and reconnected after it
+    AssertionError: expected '' to be '0' // Object.is equality
+== reconnect probe, no-repair (main's useCore)
+webkit no-repair run 1: 2 passed (2)
+webkit no-repair run 2: 2 passed (2)
+webkit no-repair run 3: 2 passed (2)
+
+== reconnect probe, main's useCore (db64448d8) without #401's insertion and deletion
+firefox run 1:      Tests  2 failed (2)
+firefox run 2:      Tests  2 failed (2)
+webkit run 1:      Tests  2 failed (2)
+webkit run 2:      Tests  2 failed (2)
+chromium run 1:      Tests  2 passed (2)
+chromium run 2:      Tests  2 passed (2)

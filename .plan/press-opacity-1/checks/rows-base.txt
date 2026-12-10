@@ -1,0 +1,15 @@
+tests/button/press-wave.spec.browser.test.ts, in Vitest's Chromium (the spec project), read on 2026-12-10 with src/button at f5b0ee879.
+
+      Tests  10 failed (10)
+     × should draw the pointer press wave at the pressed state layer opacity: mx-button
+     × should draw the pointer press wave at the pressed state layer opacity: mx-button[color=elevated]
+     × should draw the pointer press wave at the pressed state layer opacity: mx-button[color=outlined]
+     × should draw the pointer press wave at the pressed state layer opacity: mx-button[color=text]
+     × should draw the pointer press wave at the pressed state layer opacity: mx-button[color=tonal]
+     × should draw the pointer press wave at the pressed state layer opacity: mx-icon-button
+     × should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=elevated]
+     × should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=outlined]
+     × should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=standard]
+     × should draw the pointer press wave at the pressed state layer opacity: mx-icon-button[color=tonal]
+AssertionError: expected 0.08 to be 0.1 // Object.is equality
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯

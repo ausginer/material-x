@@ -70,12 +70,6 @@ const DialogConstructor: Composed<
 > = compose(ControlledElement);
 
 /**
- * @tag mx-dialog
- *
- * @summary Dialogs ask for a decision or show information that needs a
- * response: a modal dialog over the page, basic or full-screen.
- *
- * @description
  * The page opens the dialog with `showModal()`. Opening makes the page outside
  * the dialog inert, and focuses the first slotted element with `autofocus`,
  * else the first slotted element that takes focus, in the order close, icon,
@@ -94,6 +88,11 @@ const DialogConstructor: Composed<
  *
  * The headline names the dialog. Give it a heading element of the page's
  * level. Without a headline, name the dialog with `aria-label`.
+ *
+ * @tag mx-dialog
+ *
+ * @summary Dialogs ask for a decision or show information that needs a
+ * response: a modal dialog over the page, basic or full-screen.
  *
  * @attr {"full-screen"} layout - Fills the window, with the close button, the
  * headline and the actions in a header. Omit for a basic dialog. The page
