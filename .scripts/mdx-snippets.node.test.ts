@@ -95,6 +95,22 @@ describe('checkMdxSnippets', () => {
     ]);
   });
 
+  it('should pass an export whose value is JSX beside a healthy snippet', async () => {
+    const source =
+      "import { Meta } from '@storybook/addon-docs/blocks';\n\nexport const icon = <span>add</span>;\nexport const cssSnippet = `a {\n  color: red;\n}`;\n\n# Page\n";
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([]);
+  });
+
+  it('should refuse a snippet beside an export whose value is JSX', async () => {
+    const source =
+      'export const icon = <span>add</span>;\nexport const cssSnippet = `a {\n  color: red;\n}\n\n/* A comment. */\nb {\n  color: blue;\n}`;\nexport const nextExport = 0;\n';
+
+    expect(await checkMdxSnippets('page.mdx', source, config)).toEqual([
+      { name: 'cssSnippet', line: 2 },
+    ]);
+  });
+
   it('should pass a snippet without a semicolon or a blank line', async () => {
     const source =
       'export const cssSnippet = `a {\n  color: red;\n}`\n\n# Page\n';

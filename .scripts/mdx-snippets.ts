@@ -7,15 +7,16 @@
  * leaves alone on its next run, so formatting the file as it is can't show the
  * damage.
  *
- * So the check parses each ESM block as MDX does, with acorn, and formats a
- * probe of each top-level statement that holds a template literal, whatever
- * the statement's form: the file with one more `export` on its own line after
- * the statement, and a `;` before it when the statement has none. In a healthy
- * file the formatter keeps the probe as it is. When it reads the statement's
- * tail as Markdown, it joins the added line onto it, or rewrites the literal,
- * and the check refuses the statement. It refuses an ESM block that doesn't
- * parse too, as Storybook's MDX compiler does. The probe is the whole file, so
- * in a file that isn't formatted the check refuses every such statement.
+ * So the check parses each ESM block as MDX does, with acorn and its JSX
+ * extension, and formats a probe of each top-level statement that holds a
+ * template literal, whatever the statement's form: the file with one more
+ * `export` on its own line after the statement, and a `;` before it when the
+ * statement has none. In a healthy file the formatter keeps the probe as it
+ * is. When it reads the statement's tail as Markdown, it joins the added line
+ * onto it, or rewrites the literal, and the check refuses the statement. It
+ * refuses an ESM block that doesn't parse too, as Storybook's MDX compiler
+ * does. The probe is the whole file, so in a file that isn't formatted the
+ * check refuses every such statement.
  *
  * `node .scripts/mdx-snippets.ts [<file>…]` checks the files given, or every
  * `.mdx` file of the repository outside `node_modules` and `.scripts/fixtures`.
@@ -25,10 +26,17 @@
 import { glob, readFile } from 'node:fs/promises';
 import { join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parse, type Node } from 'acorn';
+import { Parser, type Node } from 'acorn';
+import jsx from 'acorn-jsx/index.js';
 import { format, type FormatConfig } from 'oxfmt';
 
 const PROBE_LINE = '\nexport const mdxSnippetProbe = 0;';
+
+/**
+ * The parser of MDX's ESM: acorn with JSX, as `micromark-extension-mdxjs`
+ * extends it for Storybook's MDX compiler.
+ */
+const EsmParser = Parser.extend(jsx());
 
 /**
  * A statement that the check refuses: its declared names, or `null` for a
@@ -96,7 +104,7 @@ function readEsmBlock(
     const text = source.slice(start, end);
 
     try {
-      const { body } = parse(text, {
+      const { body } = EsmParser.parse(text, {
         ecmaVersion: 'latest',
         sourceType: 'module',
       });

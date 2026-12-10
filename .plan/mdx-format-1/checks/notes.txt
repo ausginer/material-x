@@ -5,11 +5,16 @@ check-runs.txt  the check on the tree (passes), on the fixture (refuses
                 damaged snippets, which `oxfmt --check` accepts).
 tests.txt       .scripts/mdx-snippets.node.test.ts in the repo project.
 reviewer-1.txt  the remedy of the feature proof's reviewer-1: the check
-                parses each ESM block with acorn and probes every top-level
+                parses each ESM block and probes every top-level
                 statement that holds a template literal, in any form. The
                 new tests against the old scanner, the mutations that
                 replace those below, the reviewer's cases probe, and the
                 check on the tree and on the fixture.
+reviewer-2.txt  the remedy of the recheck's reviewer-2: the check parses
+                each ESM block with acorn and acorn-jsx, as MDX does, so an
+                export that holds JSX parses. The new tests against the
+                check before, the mutations, the cases probe with JSX cases
+                (probes/cases.ts), and the check on the recheck's JSX file.
 
 Mutations of the first scanner, at de1e960cb, each run against the tests and
 reverted (reviewer-1.txt has the current ones):
