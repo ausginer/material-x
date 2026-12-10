@@ -74,6 +74,10 @@ function openDialog(fixture: HTMLElement): void {
   fixture.querySelector('mx-dialog')!.showModal();
 }
 
+function openSnackbar(fixture: HTMLElement): void {
+  fixture.querySelector('mx-snackbar')!.show();
+}
+
 /** A named menu of two items and a disabled one, with a separator. */
 const MENU =
   '<mx-menu aria-label="Edit"><mx-menu-item>Cut</mx-menu-item><mx-menu-item>Copy</mx-menu-item><mx-divider role="separator"></mx-divider><mx-menu-item disabled>Paste</mx-menu-item></mx-menu>';
@@ -537,6 +541,13 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       state: 'open, full-screen, with a close button',
       html: `<mx-dialog layout="full-screen"><mx-icon-button slot="close" aria-label="Close">${ICON}</mx-icon-button>${DIALOG_CONTENT}</mx-dialog>`,
       change: openDialog,
+    },
+  ],
+  'mx-snackbar': [
+    {
+      state: 'open, with an action and a close button',
+      html: `<mx-snackbar>Photo archived<mx-button slot="action" color="text">Undo</mx-button><mx-icon-button slot="close" aria-label="Close">${ICON}</mx-icon-button></mx-snackbar>`,
+      change: openSnackbar,
     },
   ],
   'mx-search-bar': [

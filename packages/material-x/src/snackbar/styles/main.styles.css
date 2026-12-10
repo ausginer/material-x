@@ -1,0 +1,152 @@
+/*
+ * The host is the snackbar's polite status region, so it stays in the page
+ * while the snackbar is closed. It is a fixed box of no size, which takes no
+ * place in the page's layout. The container is a manual popover in the top
+ * layer: a row of the text, the action and the close button, in which an
+ * action wider than half the container wraps below the text, at the end.
+ *
+ * The elevation's layers are computed on the host, where the level is set.
+ */
+:host {
+  --_level: var(--_container-elevation);
+
+  position: fixed;
+  inline-size: 0;
+  block-size: 0;
+}
+
+.host {
+  /* The colour roles that the slotted buttons read: a text button draws its
+   * label, its state layers and its focus indicator in the action's colour,
+   * and a standard icon button its icon and state layers in the icon's. */
+  --md-sys-color-primary: var(--_action-label-text-color);
+  --md-sys-color-secondary: var(--_action-label-text-color);
+  --md-sys-color-on-surface: var(--_icon-color);
+  --md-sys-color-on-surface-variant: var(--_icon-color);
+
+  box-sizing: border-box;
+  inset-block: auto var(--_window-margin);
+  inset-inline: var(--_window-margin);
+  /* The end margin takes the space that the content leaves, so the container
+   * is at the start in either direction, and a page's `margin-inline: auto`
+   * centres it. */
+  margin: 0;
+  margin-inline-end: auto;
+  border: 0;
+  padding: 0;
+  min-block-size: var(--_with-single-line-container-height);
+  overflow: visible;
+  flex-wrap: wrap;
+  align-items: center;
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color);
+  color: var(--_supporting-text-color);
+  box-shadow:
+    var(--_elevation-umbra), var(--_elevation-penumbra),
+    var(--_elevation-ambient);
+  font-family: var(--_supporting-text-font);
+  font-size: var(--_supporting-text-size);
+  font-weight: var(--_supporting-text-weight);
+  line-height: var(--_supporting-text-line-height);
+  letter-spacing: var(--_supporting-text-tracking);
+  opacity: 0;
+  /* The exit: the closed popover's transitions, through which it keeps its
+   * layout. */
+  transition:
+    opacity var(--_exit-duration) var(--_exit-easing),
+    display var(--_exit-duration) allow-discrete,
+    overlay var(--_exit-duration) allow-discrete;
+}
+
+.host:popover-open {
+  display: flex;
+  opacity: 1;
+  transition: opacity var(--_enter-duration) var(--_enter-easing);
+}
+
+@starting-style {
+  .host:popover-open {
+    opacity: 0;
+  }
+}
+
+/*
+ * The text keeps half the container less the action's trailing space, and
+ * grows into the rest of its line. An action wider than half the container
+ * doesn't fit beside it, and wraps to a line of its own, at the end. The block
+ * padding centres one line in the single-line height, and gives two lines the
+ * two-line height.
+ */
+.text {
+  display: block;
+  flex: 1 1
+    calc(
+      50% - 2 * var(--_supporting-text-padding-inline) -
+        var(--_action-trailing-space)
+    );
+  max-inline-size: var(--_supporting-text-max-width);
+  padding-block: calc(
+    (
+        var(--_with-single-line-container-height) -
+          var(--_supporting-text-line-height)
+      ) /
+      2
+  );
+  padding-inline: var(--_supporting-text-padding-inline);
+}
+
+/* Each button is centred in a line of the single-line height. */
+.action,
+.close {
+  display: none;
+  align-items: center;
+  min-block-size: var(--_with-single-line-container-height);
+}
+
+.action.has-slotted,
+.close.has-slotted {
+  display: flex;
+}
+
+.action {
+  margin-inline: auto var(--_action-trailing-space);
+}
+
+.close {
+  margin-inline: var(--_close-space);
+}
+
+:host(:state(has-close)) .action {
+  margin-inline-end: 0;
+}
+
+/* Material's compact snackbar, a fixed distance from each edge. */
+:host([layout='stretch']) {
+  .host {
+    inset-block-end: var(--_stretch-window-margin);
+    inset-inline: var(--_stretch-window-margin);
+    inline-size: auto;
+  }
+
+  .text {
+    max-inline-size: none;
+  }
+}
+
+/* Forced colors replace the container's fill and its elevation, so the
+ * container keeps an edge. */
+@media (forced-colors: active) {
+  .host {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}
+
+/* The shadow colour that the elevation's layers read, which the host doesn't
+ * always declare, unset so that no ancestor's value reaches it. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_shadow-color: initial;
+  }
+}
