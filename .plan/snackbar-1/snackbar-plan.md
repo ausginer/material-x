@@ -6,6 +6,8 @@
 
 **Amended again 2026-12-10 by the architect,** on the implementer's [report](snackbar-report.md) §For the architect and its deviation on the timer, read in slot h at `43733289d`, on the coordinator's task. `RD-152`'s second amendment states property 8's long action with a close button, and property 10's timer as a page sees it. S6 gets the close button's rows, and S18 a row that shows the snackbar again after `close()`. The witness of a timer that `close()` doesn't stop is withdrawn: no row can fail with it, because a timer that runs on closes a closed snackbar, which does nothing. The witnesses and the documentation follow. The element's JSDoc and `snackbar.mdx` state the long action with a close button as property 8 does. S3's and S4's pressed rows compare the press wave's colour and not its opacity, because `mx-button` and `mx-icon-button` draw a pointer press at the hover opacity; #675, a finding against the buttons, owes the opacity, and this unit doesn't repair it.
 
+**Amended a third time 2026-12-10 by the architect,** on finding `reviewer-2` of #673's [feature proof](../reviews/snackbar-1/feature-proof-claude.md), read in slot h at `38c64abc8`. `RD-152`'s third amendment gives property 3 WebKit's exception for a slotted form-associated element of `display: contents`, such as `mx-button`. The engines paragraph says how the feature proof reads WebKit's closed region. No row changes, and #673 owes no repair.
+
 ## Readings
 
 - **The page** [`components/snackbar`](https://m3.material.io/components/snackbar/specs), in the spec copy at release `2026-12-01_23-50-07`, with the store's values at the same release:
@@ -153,7 +155,7 @@ Every spec row compares rendered values with tproc's as the `test-visual-contrac
 - `show()` ending the earlier timer only on an open snackbar: S18's row of `show()` after `close()` fails;
 - the restoring step removed: S19's first row fails.
 
-**Engines.** The top layer, the popover's Escape, focus and its return, timers, the accessibility tree and the exit's `overlay` differ between engines, so the unit asks for a feature proof. The feature proof reads Firefox's and WebKit's trees for S11 with a probe.
+**Engines.** The top layer, the popover's Escape, focus and its return, timers, the accessibility tree and the exit's `overlay` differ between engines, so the unit asks for a feature proof. The feature proof reads Firefox's and WebKit's trees for S11 with a probe. In WebKit, the closed region keeps a slotted `mx-button` below the host as a `group`, which is `RD-152` property 3's exception for WebKit. So the proof reads WebKit's closed region with a native `<button>` as the action too, and that region has nothing below the host ([probe](checks/webkit-form-associated.txt)).
 
 ## Visual rows
 
