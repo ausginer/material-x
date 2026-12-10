@@ -10,16 +10,15 @@ export type {
 } from './TextFieldCore.ts';
 
 /**
- * @tag mx-multiline-text-field
- *
- * @summary Multiline text fields let users enter and edit multi-line text.
- *
- * @description
  * **Validation.** The element has no native validators. `setCustomValidity()`
  * sets its validity and the `error` attribute sets its error display. Nothing
  * else changes either, a form reset included. Set `error` and `required`
  * rather than `aria-invalid` and `aria-required` on the host. Put the error
  * message in the `support` slot.
+ *
+ * @tag mx-multiline-text-field
+ *
+ * @summary Multiline text fields let users enter and edit multi-line text.
  *
  * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"}
  * inputmode - Virtual keyboard hint.

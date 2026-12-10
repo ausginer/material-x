@@ -32,15 +32,15 @@ const SCROLL_OBSERVER_OPTIONS: IntersectionObserverInit = {
 };
 
 /**
- * @tag mx-top-app-bar
- *
- * @summary Top app bars display a page's headline, navigation and actions.
- *
  * The bar pins itself to the block start of the page while its parent is in
  * view, so it belongs directly in the page's `body`, or in an element as tall
  * as the page. It has no role: set `role="banner"` on the page's own bar. Set
  * `scroll-padding-block-start` on the page's scroller, so that the bar doesn't
  * cover focused and targeted content.
+ *
+ * @tag mx-top-app-bar
+ *
+ * @summary Top app bars display a page's headline, navigation and actions.
  *
  * @slot - The headline, for example a heading.
  * @slot lead - The navigation icon.

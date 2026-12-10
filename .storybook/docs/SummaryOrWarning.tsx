@@ -1,4 +1,5 @@
 import type { JSX } from 'react';
+import { InlineMarkdown } from './InlineMarkdown.tsx';
 
 export function SummaryOrWarning({
   summary,
@@ -8,7 +9,11 @@ export function SummaryOrWarning({
   tag: string;
 }>): JSX.Element {
   if (summary) {
-    return <>{summary}</>;
+    return (
+      <p>
+        <InlineMarkdown text={summary} />
+      </p>
+    );
   }
 
   return (
