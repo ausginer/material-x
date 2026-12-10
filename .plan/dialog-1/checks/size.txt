@@ -1,0 +1,46 @@
+# size-limit --json, Brotli bytes, in packages/material-x after `just size` built e50b7ac58's source
+# 'complete without dialog/dialog': files.json's runtime list without the entry, the same build
+badge/badge	1568
+button/button	5866
+button/icon-button	6162
+button/link-button	5870
+button/link-icon-button	6252
+button/switch-button	6407
+button/switch-icon-button	6829
+button/split-button	9547
+button-group/button-group	4245
+button-group/connected-button-group	5601
+card/card	1603
+card/link-card	4001
+card/button-card	3915
+checkbox/checkbox	5450
+dialog/dialog	3832
+divider/divider	1212
+fab/fab	4940
+fab/link-fab	4992
+icon/icon	964
+loading-indicator/loading-indicator	4453
+menu/menu	4696
+menu/menu-item	2365
+navigation/navigation-bar	1894
+navigation/navigation-item	4430
+navigation/navigation-rail	2782
+progress-indicator/linear-progress-indicator	2961
+progress-indicator/circular-progress-indicator	3510
+list/list	842
+list/list-item	3277
+list/list-button-item	5935
+list/list-link-item	6170
+list/sortable-list	10677
+radio/radio	4882
+search/search-bar	3868
+search/search-view	4235
+select/option	2432
+select/select	9534
+slider/slider	4567
+switch/switch	5563
+text-field/multiline-text-field	5388
+text-field/text-field	9816
+top-app-bar/top-app-bar	1856
+complete	46815
+complete without dialog/dialog	45676

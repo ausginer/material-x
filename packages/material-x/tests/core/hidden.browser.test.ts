@@ -1,5 +1,6 @@
 import { describe, expect, it, onTestFinished } from 'vitest';
 import files from '../../files.json' with { type: 'json' };
+import Dialog from '../../src/dialog/dialog.ts';
 import SearchView from '../../src/search/search-view.ts';
 import { nextFrame } from '../browser.ts';
 
@@ -29,8 +30,9 @@ async function create(
     element.showPopover();
   }
 
-  // A closed view has no box either. `hidden` doesn't close an open one.
-  if (element instanceof SearchView) {
+  // A closed view or dialog has no box either. `hidden` doesn't close an
+  // open one.
+  if (element instanceof SearchView || element instanceof Dialog) {
     element.showModal();
   }
 

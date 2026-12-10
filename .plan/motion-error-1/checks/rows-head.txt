@@ -1,0 +1,10 @@
+# tests/css.node.test.ts with src/css at the branch head
+
+ RUN  v5.1.0 /workspaces/worktrees/b/packages/vite-custom-element-assets
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  09:41:39
+   Duration  136ms (import 59%, transform 19%, tests 17%, worker 4%)
+

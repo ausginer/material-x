@@ -1,0 +1,15 @@
+chromium 158.0.8127.18
+  requestClose: present, open after a prevented cancel: true
+  escape with cancel prevented: open after the first true, after the second true
+  supports overlay: true, @starting-style: true
+  exit at 100 ms: opacity 0.75, box 281,231 238x138, clicks under it: 1
+firefox 159.0
+  requestClose: present, open after a prevented cancel: true
+  escape with cancel prevented: open after the first true, after the second true
+  supports overlay: false, @starting-style: true
+  exit at 100 ms: opacity 0.00, box 0,0 0x0, clicks under it: 1
+webkit 27.2
+  requestClose: present, open after a prevented cancel: true
+  escape with cancel prevented: open after the first true, after the second true
+  supports overlay: false, @starting-style: true
+  exit at 100 ms: opacity 0.00, box 0,0 0x0, clicks under it: 1

@@ -1,4 +1,3 @@
-import { basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { RolldownMagicString, type SourceMapInput } from 'rolldown';
 import { escapeTemplateLiteral, loadPropList } from '../utils.ts';
@@ -39,7 +38,6 @@ export async function compileCSS(
       })
     : code;
 
-  const fileName = basename(cssPath);
   // The host sheet's rule sets the multiplier under its name in this build.
   const motionMultiplier = propList
     ? propList[MOTION_MULTIPLIER]
@@ -50,12 +48,14 @@ export async function compileCSS(
   }
 
   const { code: processedCode } = transform(
-    await format(css, fileName),
-    fileName,
+    await format(css, cssPath),
+    // The whole path: an error names the module, and many share a file name.
+    cssPath,
     {
       minify: options?.isProd,
       sourceMap: options?.isProd,
       motionMultiplier,
+      renamedProperties: propList,
     },
   );
 

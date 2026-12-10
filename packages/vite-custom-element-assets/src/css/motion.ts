@@ -48,6 +48,7 @@ import type {
   TokenOrValue,
   Visitor,
 } from 'lightningcss';
+import type { PropList } from '../utils.ts';
 
 /** The multiplier's source name. The host sheet's rule sets it. */
 export const MOTION_MULTIPLIER = '--_motion';
@@ -63,6 +64,8 @@ const KEEPS_TIME = new Set([
   'visibility',
   'content-visibility',
 ]);
+
+const CUSTOM_PROPERTY_REGEXP = /--[\w-]+/gu;
 
 const EASING_KEYWORDS = new Set([
   'linear',
@@ -530,11 +533,14 @@ function dropNulls<T>(value: T): T {
 
 /**
  * Creates the visitor for one sheet. `fileName` names the file in an error,
- * and `multiplier` is the multiplier's name in this build.
+ * and `multiplier` is the multiplier's name in this build. `renamedProperties`
+ * maps each private custom property's source name to the name that a
+ * production build gives it, so that an error names the source name.
  */
 export function createMotionVisitor(
   fileName: string,
   multiplier: string = MOTION_MULTIPLIER,
+  renamedProperties?: PropList,
 ): Visitor<CustomAtRules> {
   const keyframes = new Map<string, boolean>();
 
@@ -583,7 +589,22 @@ export function createMotionVisitor(
               : [])
           ).join(', ');
 
-    throw new Error(`${fileName}: ${reason}, in "${property}: ${value}"`);
+    let text = `${property}: ${value}`;
+
+    if (renamedProperties) {
+      const sourceNames = new Map(
+        Object.entries(renamedProperties).map(([name, renamed]) => [
+          renamed,
+          name,
+        ]),
+      );
+      text = text.replace(
+        CUSTOM_PROPERTY_REGEXP,
+        (name) => sourceNames.get(name) ?? name,
+      );
+    }
+
+    throw new Error(`${fileName}: ${reason}, in "${text}"`);
   };
 
   const longhand = (

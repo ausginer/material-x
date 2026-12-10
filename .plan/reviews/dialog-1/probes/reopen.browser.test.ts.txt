@@ -1,0 +1,42 @@
+// #664's recheck probe: a scrolled full-screen dialog is closed, its slotted
+// content is replaced by content shorter than the window, and it opens again.
+// Reads whether the header's state follows the content's position.
+import { expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import { createDialog, open, part } from './dialog.fixtures.ts';
+
+const nextFrame = () => new Promise((r) => requestAnimationFrame(() => r(null)));
+const block = (size: string) =>
+  Object.assign(document.createElement('div'), { style: `block-size: ${size}` });
+
+it('reopening over content that no longer scrolls', async () => {
+  const tall = block('3000px');
+  const d = await createDialog({
+    layout: 'full-screen',
+    headline: 'New event',
+    content: tall,
+    actions: ['Save'],
+  });
+  await open(d);
+  const content = part(d.host, '.content');
+  const scrolledOnce = new Promise((r) => content.addEventListener('scroll', r, { once: true }));
+  content.scrollTop = 200;
+  await scrolledOnce;
+  const before = [content.scrollTop, d.host.matches(':state(scrolled)')];
+  d.host.close();
+  tall.replaceWith(block('10px'));
+  let scrollEvents = 0;
+  content.addEventListener('scroll', () => scrollEvents++);
+  d.host.showModal();
+  await nextFrame();
+  await nextFrame();
+  await new Promise((r) => setTimeout(r, 100));
+  console.log(
+    `PROBE ${server.browser} reopen-shorter ${JSON.stringify({
+      before,
+      after: [content.scrollTop, d.host.matches(':state(scrolled)')],
+      scrollEvents,
+    })}`,
+  );
+  expect(true).toBe(true);
+});

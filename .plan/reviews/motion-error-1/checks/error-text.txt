@@ -1,0 +1,4 @@
+# node ../probes/error-text.ts.txt at 7bc080b3f
+/x/b/main.css: a rule that names what it animates and sets no transition duration takes another rule's duration, in "transition-property: --_level, --_shape"
+/x/b/main.css: a segment that is one var() can't tell its property from its duration, in "transition: var(--_shape)"
+compiled :host { transition: --mx-a 1s, --md-sys-x var(--mx-ab); }

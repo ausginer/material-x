@@ -1,0 +1,50 @@
+# node .plan/reviews/dialog-1/probes/dialog-names.ts <packages> <engine>, slot e at c7d31535c after aube exec nx run-many -t build, 2026-12-09
+# WebKit's DOM.getAccessibilityPropertiesForNode returns no description field. Firefox maps alertdialog to role dialog with xml-roles alertdialog.
+
+# chromium 158.0.8127.18
+  basic, h2 headline: dialog                   {"role":"dialog","name":"Discard draft?"}
+  basic, h2 headline: headline                 {"role":"heading","name":"Discard draft?"}
+  basic, h2 headline, host aria-label: dialog  {"role":"dialog","name":"Other"}
+  basic, h2 headline, host aria-label: headline {"role":"heading","name":"Discard draft?"}
+  basic, plain span headline: dialog           {"role":"dialog","name":"Discard draft?"}
+  basic, plain span headline: headline         {"ignored":true}
+  alert, h2 headline: dialog                   {"role":"alertdialog","name":"Discard draft?","description":"Your changes will be lost."}
+  alert, h2 headline: headline                 {"role":"heading","name":"Discard draft?"}
+  basic, icon, h2 headline: dialog             {"role":"dialog","name":"Discard draft?"}
+  basic, icon, h2 headline: headline           {"role":"heading","name":"Discard draft?"}
+  full-screen, close, h2 headline: dialog      {"role":"dialog","name":"New event"}
+  full-screen, close, h2 headline: headline    {"role":"heading","name":"New event"}
+  basic, no headline, no aria-label: dialog    {"role":"dialog","name":""}
+  basic, aria-label removed after opening: dialog {"role":"dialog","name":"Discard draft?"}
+  basic, aria-label removed after opening: headline {"role":"heading","name":"Discard draft?"}
+  basic, headline text changed after opening: dialog {"role":"dialog","name":"Delete file?"}
+  basic, headline text changed after opening: headline {"role":"heading","name":"Delete file?"}
+# webkit 27.2
+  basic, h2 headline: dialog                   {"role":"dialog","name":"Discard draft?"}
+  basic, h2 headline: headline                 {"role":"heading","name":"Discard draft?"}
+  basic, h2 headline, host aria-label: dialog  {"role":"dialog","name":"Other"}
+  basic, h2 headline, host aria-label: headline {"role":"heading","name":"Discard draft?"}
+  basic, plain span headline: dialog           {"role":"dialog","name":"Discard draft?"}
+  basic, plain span headline: headline         {"ignored":true}
+  alert, h2 headline: dialog                   {"role":"alertdialog","name":"Discard draft?"}
+  alert, h2 headline: headline                 {"role":"heading","name":"Discard draft?"}
+  basic, icon, h2 headline: dialog             {"role":"dialog","name":"Discard draft?"}
+  basic, icon, h2 headline: headline           {"role":"heading","name":"Discard draft?"}
+  full-screen, close, h2 headline: dialog      {"role":"dialog","name":"New event"}
+  full-screen, close, h2 headline: headline    {"role":"heading","name":"New event"}
+  basic, no headline, no aria-label: dialog    {"role":"dialog","name":""}
+  basic, aria-label removed after opening: dialog {"role":"dialog","name":"Discard draft?"}
+  basic, aria-label removed after opening: headline {"role":"heading","name":"Discard draft?"}
+  basic, headline text changed after opening: dialog {"role":"dialog","name":"Delete file?"}
+  basic, headline text changed after opening: headline {"role":"heading","name":"Delete file?"}
+
+# firefox 159.0
+  basic, h2 headline                           [{"role":"dialog","xmlRoles":null,"name":"Discard draft?","description":""},{"role":"heading","xmlRoles":null,"name":"Discard draft?","description":""}]
+  basic, h2 headline, host aria-label          [{"role":"dialog","xmlRoles":null,"name":"Other","description":""},{"role":"heading","xmlRoles":null,"name":"Discard draft?","description":""}]
+  basic, plain span headline                   [{"role":"dialog","xmlRoles":null,"name":"Discard draft?","description":""}]
+  alert, h2 headline                           [{"role":"dialog","xmlRoles":"alertdialog","name":"Discard draft?","description":"Your changes will be lost."},{"role":"heading","xmlRoles":null,"name":"Discard draft?","description":""}]
+  basic, icon, h2 headline                     [{"role":"dialog","xmlRoles":null,"name":"Discard draft?","description":""},{"role":"heading","xmlRoles":null,"name":"Discard draft?","description":""}]
+  full-screen, close, h2 headline              [{"role":"dialog","xmlRoles":null,"name":"New event","description":""},{"role":"heading","xmlRoles":null,"name":"New event","description":""}]
+  basic, no headline, no aria-label            [{"role":"dialog","xmlRoles":null,"name":null,"description":""}]
+  basic, aria-label removed after opening      [{"role":"dialog","xmlRoles":null,"name":"Discard draft?","description":""},{"role":"heading","xmlRoles":null,"name":"Discard draft?","description":""}]
+  basic, headline text changed after opening   [{"role":"dialog","xmlRoles":null,"name":"Delete file?","description":""},{"role":"heading","xmlRoles":null,"name":"Delete file?","description":""}]

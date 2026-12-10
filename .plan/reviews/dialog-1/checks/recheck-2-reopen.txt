@@ -1,0 +1,14 @@
+# #664's second recheck at 9dad55800, slot e. tests/dialog/dialog.spec.browser.test.ts, one engine at a time; "read-removed" is .plan/dialog-1/checks/witnesses/reopen-mutate.py read-removed, the source restored after.
+== head chromium (file)
+      Tests  49 passed (49)
+== head firefox D8
+      Tests  3 passed | 46 skipped (49)
+== head webkit D8
+      Tests  3 passed | 46 skipped (49)
+== read-removed chromium D8
+      Tests  3 passed | 46 skipped (49)
+== read-removed firefox D8
+      Tests  1 failed | 2 passed | 46 skipped (49)
+ FAIL  |spec/firefox (firefox)| tests/dialog/dialog.spec.browser.test.ts:670 > mx-dialog full-screen header on scroll (D8) > should drop the on-scroll colour and elevation on opening again over content that no longer scrolls
+== read-removed webkit D8
+      Tests  3 passed | 46 skipped (49)
