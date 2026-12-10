@@ -1,0 +1,47 @@
+# #673's feature-proof remediation in slot c, from 38c64abc8. Playwright's Firefox, WebKit and Chromium through Vitest, one engine at a time.
+# S16's rows (-t S16, spec project). 'endauto': the container's margin-inline-end auto replaced by 0 in main.styles.css, the review's mutation.
+
+firefox none run 1: 10 passed | 49 skipped (59)
+firefox none run 2: 10 passed | 49 skipped (59)
+firefox none run 3: 10 passed | 49 skipped (59)
+    mutation: 1 file changed, 1 insertion(+), 1 deletion(-)
+firefox endauto run 1: 1 failed | 9 passed | 49 skipped (59)
+    |spec/firefox (firefox)| tests/snackbar/snackbar.spec.browser.test.ts:682 > mx-snackbar default layout, rtl (S16) > should be 24px from the start and bottom edges, and as wide as its one short line
+webkit none run 1: 10 passed | 49 skipped (59)
+webkit none run 2: 10 passed | 49 skipped (59)
+webkit none run 3: 10 passed | 49 skipped (59)
+    mutation: 1 file changed, 1 insertion(+), 1 deletion(-)
+webkit endauto run 1: 1 failed | 9 passed | 49 skipped (59)
+    |spec/webkit (webkit)| tests/snackbar/snackbar.spec.browser.test.ts:682 > mx-snackbar default layout, rtl (S16) > should be 24px from the start and bottom edges, and as wide as its one short line
+chromium none run 1: 10 passed | 49 skipped (59)
+chromium none run 2: 10 passed | 49 skipped (59)
+chromium none run 3: 10 passed | 49 skipped (59)
+    mutation: 1 file changed, 1 insertion(+), 1 deletion(-)
+chromium endauto run 1: 1 failed | 9 passed | 49 skipped (59)
+    |spec (chromium)| tests/snackbar/snackbar.spec.browser.test.ts:682 > mx-snackbar default layout, rtl (S16) > should be 24px from the start and bottom edges, and as wide as its one short line
+
+# snackbar.mdx compiled with Storybook's MDX compiler (the review's probes/mdx-snippets.mjs.txt, run from slot c), after just fmt:
+
+== placeSnippet
+/* Centres the snackbar. */
+#archived::part(impl) {
+  margin-inline: auto;
+}
+/* Moves it above a navigation bar. */
+#archived::part(impl) {
+  inset-block-end: calc(80px + 24px);
+}
+== shortcutSnippet
+// Alt+G moves focus to the open snackbar's action. Document it for the
+// page's users.
+document.addEventListener('keydown', (event) => {
+  if (event.altKey && event.key === 'g' && snackbar.open) {
+    event.preventDefault();
+    document.getElementById('undo').focus();
+  }
+});
+== timeoutSnippet
+<mx-button id="save">Save</mx-button>
+
+<output id="status"></output>
+<mx-snackbar id="saved" timeout="4000">Draft saved</mx-snackbar>

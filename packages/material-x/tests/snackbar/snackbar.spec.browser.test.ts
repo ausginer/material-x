@@ -687,8 +687,8 @@ describe.each(['ltr', 'rtl'] as const)(
         ...fromEdges(container),
         container.getBoundingClientRect().width,
       ]).toEqual([
-        LITERALS.margins.value.medium,
-        LITERALS.margins.value.medium,
+        drawn(LITERALS.margins.value.medium),
+        drawn(LITERALS.margins.value.medium),
         drawn(
           textBox(host).width +
             LITERALS.textStart.value +

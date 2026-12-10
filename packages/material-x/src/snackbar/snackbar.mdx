@@ -59,8 +59,19 @@ export const placeSnippet = `/* Centres the snackbar. */
 #archived::part(impl) {
   margin-inline: auto;
 }
-
-/_ Moves it above a navigation bar. _/ #archived::part(impl) { inset-block-end: calc(80px + 24px); }`; export const shortcutSnippet = `// Alt+G moves focus to the open snackbar's action. Document it for the // page's users. document.addEventListener('keydown', (event) => { if (event.altKey && event.key === 'g' && snackbar.open) { event.preventDefault(); document.getElementById('undo').focus(); } });`; export const timeoutSnippet = `<mx-button id="save">Save</mx-button>
+/* Moves it above a navigation bar. */
+#archived::part(impl) {
+  inset-block-end: calc(80px + 24px);
+}`;
+export const shortcutSnippet = `// Alt+G moves focus to the open snackbar's action. Document it for the
+// page's users.
+document.addEventListener('keydown', (event) => {
+  if (event.altKey && event.key === 'g' && snackbar.open) {
+    event.preventDefault();
+    document.getElementById('undo').focus();
+  }
+});`;
+export const timeoutSnippet = `<mx-button id="save">Save</mx-button>
 
 <output id="status"></output>
 <mx-snackbar id="saved" timeout="4000">Draft saved</mx-snackbar>`;

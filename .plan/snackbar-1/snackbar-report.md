@@ -44,6 +44,13 @@ The architect ruled on both points at `6a3abf9be`, which amends `RD-152` propert
 - **S18's row of `show()` after `close()`**: `close()` at 1000 ms and `show()` at 2000 ms, then open at 5999 ms and closed at 6000 ms, with one `close` since the `show()`.
 - **The S3 and S4 comment** names #675.
 
+## Remediation of the feature proof at `38c64abc8`
+
+Of [`feature-proof-claude.md`](../reviews/snackbar-1/feature-proof-claude.md), `reviewer-3` and `reviewer-1`. Readings: [`checks/feature-proof-remediation.txt`](checks/feature-proof-remediation.txt).
+
+- **`reviewer-3`.** S16's short-line row compares the start and bottom edges' distances within 0.05px, through the file's `drawn`, as it already compared the width. Firefox lays the RTL container out 23.99997px from the start edge. S16's rows pass in 3 runs of 3 in Firefox, WebKit and Chromium. With the container's end margin `0` in place of `auto`, the RTL row fails in each engine.
+- **`reviewer-1`.** `placeSnippet` has no blank line. oxfmt reads the text after a blank line inside an `export`'s template literal as Markdown, up to the next blank line, so it turned `/* … */` into `/_ … _/` and joined that text and `shortcutSnippet` into one line. Without the blank line, oxfmt reads both snippets as code: `just fmt` leaves the file as written, twice. Storybook's MDX compiler gives both snippets line by line, the CSS with two `/* … */` comments. `timeoutSnippet` keeps its blank line, which is followed by HTML, and compiles as written.
+
 ## Verification, in Chromium
 
 On the branch's head, with the packages built:
