@@ -1,0 +1,15 @@
+# node ../../.plan/call-macros-1/probes/plugin-discovery.ts, from packages/macros at f5b0ee879, Node v26.13.1
+## Vite, the consumer before the provider
+vite configResolved: found, api.expand('a') = A
+rolldown options: found, api.expand('a') = A
+rolldown buildStart: found, api.expand('a') = A
+## tsdown, the consumer before the provider
+rolldown options: found, api.expand('a') = A
+rolldown buildStart: found, api.expand('a') = A
+## Vite, the consumer after the provider
+vite configResolved: found, api.expand('a') = A
+rolldown options: found, api.expand('a') = A
+rolldown buildStart: found, api.expand('a') = A
+## tsdown, the consumer after the provider
+rolldown options: found, api.expand('a') = A
+rolldown buildStart: found, api.expand('a') = A

@@ -1,0 +1,184 @@
+# Plan: `@ydinjs/macros`, iteration 2: call macros (`RD-157`)
+
+**Decided 2026-12-10 by the architect,** on the coordinator's task for #567, from `origin/main` at `f5b0ee879`. [`RD-157`](../decisions/RD-157.md) records the decision, its probes and its reasons, and this plan states what iteration 2 delivers. The owner's intent is that the macro mechanism is finished before the repository's code moves to it, so this unit delivers the mechanism and ships no call macro of its own. Test macros witness it, and the example shows it.
+
+**Recipient:** the implementer, after the owner's answer to [Q2](#q2--does-a-prototype-come-before-the-production-unit), which decides whether a prototype comes first. Q1 doesn't hold the unit. **Branch:** `macros/call-macros-1`, from `origin/main` at `f5b0ee879`. The plan and its implementation share this branch and one pull request. **Governing records:**
+
+- [`RD-157`](../decisions/RD-157.md), which this plan implements: properties 1 to 11;
+- [`RD-137`](../decisions/RD-137.md), whose properties 1, 2, 9, 11, 14 and 15 apply unchanged, and whose properties 3, 7 and 10 `RD-157` supersedes in part;
+- [`RD-33`](../decisions/RD-33.md) properties 4, 6 and 11, which apply to an expanded trait unchanged;
+- iteration 1's [plan](../macros-1/macros-plan.md), whose rows stay owed, and the package's `README.md`;
+- [`trait-flattener-plugin.md`](../../.agents/docs/trait-flattener-plugin.md), for the flattener's loader.
+
+## What the unit changes
+
+1. **`@ydinjs/macros` finds and expands a call macro's use** (`RD-157` properties 1 to 8 and 11), with the context of [the macro API](#the-macro-api-what-iteration-2-adds), in `expand()` and in the plugin.
+2. **The lookups** cover every called import, with one resolution and one sibling check per distinct specifier and module, and an import of a built-in module has no macro (property 3).
+3. **The expansion plugin exposes its expansion as its `api`** (property 10).
+4. **`@ydinjs/vite-traits-plugin`'s loader reads every module with its macros expanded,** through that `api`, when the build has `macros()` (property 9). It doesn't depend on `@ydinjs/macros`, so it declares the shape of the `api` that it reads.
+5. **The example** adds a call macro of its own project, which the page uses, and `example/expand.ts` prints a call's expansion. The owner can run it with `aube exec just example` as before.
+
+No shared configuration changes: every build of the repository already lists `macros()` and the flattener (#596). No source of the repository uses a call macro.
+
+## The macro API: what iteration 2 adds
+
+The names below are the plan's, and the implementer may rename one where the README reads better for it.
+
+- **A macro** is `{ decorator?(context); call?(context) }`. A macro of iteration 1 stays valid.
+- **`CallContext`** has:
+  - `call`, the `CallExpression`, and `arguments`, its arguments;
+  - `source`, the module's source as written, which every macro of the module reads;
+  - `importOf(node)`, as below;
+  - `replace(text)`, which replaces the call with the text of one expression. The plugin writes the text as is when it is a name, `this`, a literal or an expression in parentheses, and in parentheses otherwise. A call macro calls it once;
+  - `uniqueName(name)`, `addImport(specifier, name)` and `error(node, code, message)`, as in a decorator's context.
+
+  It has no `wrapInstanceValue`, `rename` or `insertAtBodyStart`.
+
+- **`importOf(node)`, in both contexts,** takes a name, a member of a namespace import, or a decorator. It gives the import that the name reads at that place, `{ specifier, imported }`, or `undefined` when the module doesn't import the name or a scope between the module and the node binds it. For a decorator, it reads the decorator's name, or its callee's when the decorator is a call.
+- **The expansion's `api`** on `macros()`'s expansion plugin, which keeps its name, `ydinjs-macros`: `expand(context, code, id)`, with the calling plugin's context, the module's text and its id. It gives `{ code, map }`, or `undefined` when the module has no macro, and throws the diagnostic that the module's own transform would report. It resolves and watches through the given context.
+- **Diagnostic codes,** added to iteration 1's: `macro-nested` (`RD-157` property 6). `macro-missing` also covers a sibling's export without `call` that the module calls, and `macro-edit` a call macro that doesn't replace its call or replaces it twice.
+- **Types.** `@ydinjs/macros` exports `CallContext` and oxc's `CallExpression` and `Expression` types through it, so a macro module still imports nothing at runtime from the package.
+
+## Rows
+
+Each row is a property and its witness. "Expected text" means an exact comparison with the whole output of `expand()` or of the transform. "Runs" means that the expanded module is evaluated in Node and observed. The test macros are the tests' own. The names below, such as `sum` or `nameOf`, show what each one does, and the implementer may choose others.
+
+1. **A call macro's use** (`RD-157` property 1):
+   - expected text: `f(x)` with `import { f }`, `g(x)` with `import { f as g }`, and `ns.f(x)` with `import * as ns`, each expanded;
+   - expanded where a call can stand: at a module's top level, in a function, an arrow function's body, a default parameter, a method's body, a field's initializer and a static block;
+   - not a use, left as written with its import: `new f()`, `` f`text` ``, `f?.()`, `f.call(null)` and `const g = f`;
+   - `@f(x)`, where `f`'s macro has both `decorator` and `call`, runs only `decorator`;
+   - a call whose callee a scope shadows stays as written, for each scope that iteration 1's shadowing rows cover, with the call in place of the decorator.
+2. **A called binding has a macro when its sibling exports its name** (`RD-157` property 2):
+   - a sibling's export with `call` expands its call, and one without `call` is `macro-missing` at the call;
+   - a name that the sibling doesn't export, and an import with no sibling, are ordinary calls: the transform reports nothing, and returns nothing when the module has no other use;
+   - over row 4 of iteration 1's fixture trees, a dependency that isn't allowed:
+     - a call of a name that its sibling doesn't export builds, and the sibling isn't run. The fixture's sibling records that it ran, as a side effect of its module;
+     - a call of a name that its sibling exports is `macro-not-allowed`, with the package's name, and the sibling isn't run;
+     - with a sibling that has `export * from`, any call of the package's binding is `macro-not-allowed`;
+   - with the dependency allowed, a call of a name that the sibling, through `export * from`, doesn't export builds as an ordinary call;
+   - `expand()` follows the same rule: a specifier that its `macros` names, without the called name, is an ordinary call.
+3. **The lookups** (`RD-157` property 3):
+   - a module whose text has no decorator and no `import` isn't parsed, which the witness counts with the parser's calls, as iteration 1's row 1 does;
+   - a module with three calls of two bindings of one specifier, one call of another specifier, and a decorator of a third, resolves three specifiers and checks three siblings, counted in the transform;
+   - a call of `readFile` from `node:fs/promises`, of `join` from `path`, and a decorator from `node:util` report nothing, in the transform under Vite and under tsdown. A tsdown build of a module with the two calls, with `platform: 'node'`, succeeds;
+   - a call of an import that resolves to nothing is `macro-unresolved` at the call.
+4. **A call macro replaces its call, once** (`RD-157` property 4):
+   - expected text and runs:
+     - `nameOf(value)` gives `'value'`, as is;
+     - `2 * sum(1, 2)` gives `2 * (1 + 2)`, which is 6;
+     - `() => point()` gives `() => ({ x: 0 })`, which returns the object;
+     - `answer()` that writes `(41 + 1)` is written as is;
+     - `answer();` as a statement and `export default answer();` parse and run;
+   - a call macro that doesn't call `replace` is `macro-edit` at the call, and so is one that calls it twice;
+   - a call macro's `addImport` gives one import declaration for two uses, after a hashbang and the directive prologue, and the local name is free in the module. Its `uniqueName` gives a name that no binding of the module has;
+   - a call macro's `error(node, …)` is at the node's position in the original source;
+   - the source map maps a token after a replaced call, on its line and on the next, back to its original line and column.
+5. **`importOf`** (`RD-157` property 5), read by a test macro that writes what it gets:
+   - an argument that a named import binds gives its specifier and name, one that a default import binds gives `default`, and `ns.T` with `import * as ns` gives `T`;
+   - a module's own binding gives `undefined`, and so does an imported name that a parameter of an arrow function in the call shadows;
+   - a decorator macro's `importOf` of its own decorator gives what iteration 1 gave.
+6. **A use inside another's is `macro-nested`** (`RD-157` property 6, Q1 (a)):
+   - `outer(inner())`, both macros, is `macro-nested` at `inner`, and names both;
+   - `@decorate(inner())`, where `decorate` is a decorator macro, is `macro-nested` at `inner`;
+   - `inner()` in the body of a `@bind` method expands, and so does `inner()` in the arguments of a call and of a decorator that aren't macros.
+7. **Order** (`RD-157` property 7):
+   - in a module with two decorator macros and two call macros, each of which calls `uniqueName('x')`, the decorators' names come first, in iteration 1's order, and then the calls', in source order. The expected text shows them;
+   - the module is parsed once before the macros and once after them, which the witness counts;
+   - of a decorator macro and two call macros, the second call macro that writes text that doesn't parse is `macro-parse` with its name;
+   - iteration 1's rows pass with their expected texts unchanged.
+8. **Imports** (`RD-157` property 8):
+   - a call macro's import goes when nothing else reads it, and its declaration goes when it is empty;
+   - it stays when `const g = f` reads it, and a namespace import stays when the module reads another of its members;
+   - an argument's import stays when the replacement doesn't read it: `nameOf(T)` with `import { T } from './t.ts'` keeps the import.
+9. **Builds** (`RD-157` property 11), of a module with a call macro of the own project and a decorator macro:
+   - Vite's application build and its dev server serve the expansion, and after the call macro's module changes, the dev server serves the new expansion of the module that calls it;
+   - a library build with tsdown: the JavaScript calls no declaration, imports nothing from the macro's declaration module, and runs. Its declarations equal those of the source: `export const label: string = nameOf(value);` gives `label: string`;
+   - the strip of a tsdown build strips a module that only a call macro expanded, and no module that the plugin didn't expand, counted as iteration 1's row 18 counts.
+10. **The flattener reads every module with its macros expanded** (`RD-157` property 9), in a build with both plugins, in either order, with Vite and with tsdown unless an item names one:
+    - a trait's method that calls a call macro, composed into a component: the component's output holds the expansion and runs. A call macro whose expansion uses `addImport` gets its import linked into the component, and runs;
+    - `@bind` in a trait of the source is `trait-field` on a public method and `trait-member` on a private one, as in a trait that a library build expanded. This replaces iteration 1's row 12, second item;
+    - a call macro's diagnostic in a trait that the flattener reads fails the build with the macro's code, at the trait's file, line and column as written;
+    - a flattener diagnostic in a trait that has a macro's use before it is at the trait's file, line and column as written;
+    - on Vite's dev server, after the call macro's module changes, the component that copies the trait's call serves the new expansion;
+    - in a build without `macros()`, the flattener's own suite passes unchanged;
+    - `@ydinjs/vite-traits-plugin`'s manifest doesn't list `@ydinjs/macros`, and its built files import nothing from it.
+11. **The expansion's `api`** (`RD-157` property 10): a test plugin that reads a module through `api.expand` gets the text and map that the module's own transform gives, `undefined` for a module with no macro, and the module's diagnostic for a misuse.
+12. **Nothing else changes:**
+    - the root's `just build` gives the same files for every package other than `@ydinjs/macros` and `@ydinjs/vite-traits-plugin` before this unit and after it, compared by their contents;
+    - the root's `just test` and `just typecheck` pass.
+13. **The package** (`RD-137` row 17, again): the published declarations typecheck as a consumer's, with `skipLibCheck` off, `CallContext` and the `api`'s type included. `bind.js` imports nothing, and the published files include `bind.macro.js`.
+
+**Mutations owed:** a decorator's own call counted as a call macro's use (row 1); a shadowed callee counted as a use (row 1); a name that the sibling doesn't export refused as `macro-missing` (row 2); a dependency's sibling run before the allowlist decides (row 2); one lookup per call, not per specifier (row 3); an import of a built-in module refused as `macro-unresolved` (row 3); every replacement written as is (row 4); every replacement written in parentheses (row 4, by its expected text); a nested use expanded, not refused (row 6); the calls run before the decorators (row 7); an argument's import removed with the call (row 8); the flattener's loader without the expansion (row 10); the expansion run in the expansion plugin's own context, not the caller's, so that the component doesn't watch the macro module (row 10, dev server). The report names each mutation and the row that fails.
+
+## Measurement
+
+**What the lookups cost in a build.** `RD-157` B1 estimates about 0.4 ms per module on this machine, for the parse, the walk, the resolutions and the sibling checks, where the plugin resolves through the host instead. The report gives, for material-x's library build, at `f5b0ee879`'s plugin and at this unit's:
+
+- the number of modules that the expansion parses, and the number of resolutions and sibling checks;
+- the summed time of the expansion's transform, the mean of five builds;
+- the build's wall time, the mean of the same five builds.
+
+The figure is reported, not budgeted (`documentation.md` §7). The stopping condition below is a tripwire for an estimate that is wrong by an order of magnitude.
+
+## Documentation
+
+- **The package's `README.md`:**
+  - _Writing a call macro_: the declaration, the sibling's `call`, `replace` and its parentheses, the context, and what isn't a use;
+  - which called names are macros, and why a name that the sibling doesn't export is an ordinary call, where a decorator's would fail;
+  - `macro-nested`, and the other new diagnostics in the codes' table;
+  - testing a call macro with `expand()`;
+  - the expansion's `api`, for a plugin that reads another module's source;
+  - the limits: a macro module, and a build's configuration file, aren't expanded, so a call macro used in one runs its declaration, which throws. A re-export of a declaration from a module that has no sibling of its own hides its macro, as for a decorator.
+- **`trait-flattener-plugin.md`:** the loader reads a module with the build's macros expanded, before it lowers layer (b), and a row in its change record. It is a design reference, and the unit changes the plugin that it describes.
+- **JSDoc** on every new export, as `CONTRIBUTING.md` _Comments and JSDoc_ says.
+- No `CONTRIBUTING.md` change.
+
+## Size
+
+No size limit applies. Neither package ships code that a browser loads: a macro's declaration is removed by the build, and `bind.js` imports nothing (row 13).
+
+## Stopping conditions
+
+Stop, report, and wait for the architect when:
+
+- **the flattener can't reach the expansion on Vite's dev server.** B4 probed Vite's build and tsdown, and not the dev server. The architect then decides between another way to find it and an option of the flattener;
+- **row 12 finds a changed file,** or one of iteration 1's expected texts changes (row 7). `RD-157` changes neither;
+- **the expansion's summed transform time over material-x's library build is more than 4 ms per module that it transforms,** ten times B1's estimate. A cache's decision then needs the figure;
+- **an expanded trait needs a rule of `RD-33` to change** before a row can pass. Changing it belongs to the unit that brings `@bind` to traits (`RD-137` property 7);
+- **the owner answers Q1 with (b).** The architect then amends rows 4 and 6 and the macro API, and the implementer goes on with the other rows meanwhile.
+
+## Not in iteration 2
+
+- reading another module through the context, and what `RD-157` lists for iteration 3: whether a macro reads a module as written or expanded, how a read module is watched, whether reading a dependency's module needs the allowlist, and whether the imports that only a replaced call read go;
+- any call macro that ships, and the move of `definePart()`, `converters()`, `@withParts` and the trait decorators (`RD-137` property 5's iteration 4);
+- composing nested uses, an edit outside the call, a tagged template or `new` as a use (`RD-157`, _Left to later units_);
+- accepting a binding field in a trait (`RD-137` property 7);
+- a cache of lookups (`RD-137`'s rejected items, `RD-157` property 3).
+
+## Evidence
+
+The architect's probes at `f5b0ee879` are in [`probes/`](probes/), with their outputs in [`checks/`](checks/). Each probe's header says how to run it. `RD-157` reads them as B1 to B4:
+
+- B1, [`call-lookups.ts`](probes/call-lookups.ts): [output](checks/call-lookups.txt), three runs;
+- B2, [`builtin-import.ts`](probes/builtin-import.ts): [output](checks/builtin-import.txt);
+- B3, [`trait-copy.ts`](probes/trait-copy.ts): [output](checks/trait-copy.txt);
+- B4, [`plugin-discovery.ts`](probes/plugin-discovery.ts): [output](checks/plugin-discovery.txt).
+
+## The owner's questions
+
+### Q1 — When one macro's use is inside another's, does the build refuse it or compose the two?
+
+As in `outer(inner())`, or `@decorate(inner())` where `decorate` is a decorator macro. Every macro reads the module's source as written, which one parse gives (`RD-137` ER1). So an outer macro that copies its argument's text copies `inner()` unexpanded, and `inner`'s import goes. No macro that iterations 3 and 4 plan has a nested use. `RD-157` property 6 states (a).
+
+- **(a) Recommended: refuse it, with `macro-nested`.** A later unit can compose the two without changing anything that a build gives now, once a macro needs it. **Cost:** a user who wants a nested use writes the inner value into a constant first.
+- **(b) Compose them in this unit.** The inner use expands first, and `replace` takes a function that gets `text(node)`, a node's text with the inner expansions in it, which the plugin calls when it applies the edits, as it does for a wrap. **Cost:** a second form of `replace` and its rows, and a rule for an outer macro that reads `source` directly, which silently loses the inner expansion.
+
+The rest of the plan doesn't wait for this answer.
+
+### Q2 — Does a prototype come before the production unit?
+
+Iteration 1 went through the [prototype checkpoint](../../.agents/docs/agent-workflow.md#architecture-prototypes), because the mechanism was new. This iteration adds one kind of use and one context to a mechanism that the owner accepted: the lookup, the allowlist, the single parse, the edits applied together and the two plugins stay. The flattener's change follows from B3, and its probes ran.
+
+- **(a) Recommended: no prototype.** The implementer builds the production unit, and the owner tries the example at the feature proof, where a change of the API is still cheap, because nothing in the repository uses a call macro. **Cost:** the owner first judges the API from this plan.
+- **(b) A prototype first:** `CallContext`, the lookups and the example, without the flattener's change, the rows or the mutations. The owner evaluates it, and the architect revises the plan. **Cost:** one more round between the owner, the architect and the implementer.
