@@ -85,6 +85,17 @@ const INHERITED: Readonly<
   ),
 };
 
+/**
+ * The private custom properties that every element reads from the document on
+ * purpose, with the reason.
+ */
+const FROM_DOCUMENT: ReadonlyArray<readonly [names: RegExp, reason: string]> = [
+  [
+    exactly('--_motion'),
+    'the reduced-motion multiplier is set on the document’s root, and every element inherits it (repo:RD-153)',
+  ],
+];
+
 // Every element that the package defines, with no list to edit: the define
 // calls of the package's runtime entrypoints are recorded.
 const names: string[] = [];
@@ -138,7 +149,7 @@ function readUndeclared(element: Element): readonly string[] {
     visit(sheet.cssRules, true);
   }
 
-  const inherited = INHERITED[element.localName] ?? [];
+  const inherited = [...FROM_DOCUMENT, ...(INHERITED[element.localName] ?? [])];
 
   return [...read]
     .filter(

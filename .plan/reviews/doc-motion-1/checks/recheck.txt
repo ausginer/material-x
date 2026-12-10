@@ -1,0 +1,97 @@
+# #692 recheck at bc8ee24ca, slot e, Playwright's engines, one engine at a time.
+# probes/run.sh <mutation|none> <engines> tests/reduced-motion-document.browser.test.ts
+
+## none
+### chromium (load 5.00)
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+## assign
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+### chromium (load 4.84)
+     × should keep the page’s adopted sheets in order and add one sheet after them
+     × should keep the value that the page’s sheet sets on the root
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 40 passed (42)
+### firefox (load 5.16)
+     × should keep the page’s adopted sheets in order and add one sheet after them
+     × should keep the value that the page’s sheet sets on the root
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 40 passed (42)
+### webkit (load 6.28)
+     × should keep the page’s adopted sheets in order and add one sheet after them
+     × should keep the value that the page’s sheet sets on the root
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 40 passed (42)
+## per-element
+ 2 files changed, 4 insertions(+), 1 deletion(-)
+### chromium (load 5.61)
+     × should keep the page’s adopted sheets in order and add one sheet after them
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+### firefox (load 5.06)
+     × should keep the page’s adopted sheets in order and add one sheet after them
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+### webkit (load 4.74)
+     × should keep the page’s adopted sheets in order and add one sheet after them
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+
+# WebKit, unmutated, 10 runs by probes/run.sh:
+# runs with 42 of 42 passed: 10
+# WebKit, unmutated, 20 more runs by MX_TEST_ENGINES=webkit aube exec just test <file>:
+run 1:      Tests  42 passed (42)
+run 2:      Tests  42 passed (42)
+run 3:      Tests  42 passed (42)
+run 4:      Tests  42 passed (42)
+run 5:      Tests  42 passed (42)
+run 6:      Tests  42 passed (42)
+run 7:      Tests  42 passed (42)
+run 8:      Tests  42 passed (42)
+run 9:      Tests  42 passed (42)
+run 10:      Tests  42 passed (42)
+run 11:      Tests  42 passed (42)
+run 12:      Tests  42 passed (42)
+run 13:      Tests  42 passed (42)
+run 14:      Tests  42 passed (42)
+run 15:      Tests  42 passed (42)
+run 16:      Tests  42 passed (42)
+run 17:      Tests  42 passed (42)
+run 18:      Tests  42 passed (42)
+run 19:      Tests  42 passed (42)
+run 20:      Tests  42 passed (42)
+
+# CI: verify 48571600370 on bc8ee24ca, conclusion success.
+## chromium 149241376661
+ ✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (84 tests)
+ ✓  browser/material-x (chromium)  tests/private-properties.browser.test.ts (50 tests)
+ ✓  browser/material-x (chromium)  tests/reduced-motion-document.browser.test.ts (42 tests)
+ ✓  browser/material-x (chromium)  tests/select/select-motion.browser.test.ts (4 tests)
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test)
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test)
+ Test Files  336 passed (336)
+      Tests  11203 passed | 27 skipped (11230)
+## firefox 149241376562
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (84 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/private-properties.browser.test.ts (50 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion-document.browser.test.ts (42 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/select/select-motion.browser.test.ts (4 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test)
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test)
+ Test Files  235 passed | 1 skipped (236)
+      Tests  8734 passed | 1 expected fail | 383 skipped (9118)
+## webkit 149241376749
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (84 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/private-properties.browser.test.ts (50 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion-document.browser.test.ts (42 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/select/select-motion.browser.test.ts (4 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test)
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test)
+ Test Files  234 passed | 2 skipped (236)
+      Tests  8501 passed | 3 expected fail | 614 skipped (9118)

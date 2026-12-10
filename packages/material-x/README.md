@@ -111,6 +111,14 @@ A universal reset is such a rule. Tailwind's preflight, for example, sets `margi
 
 With a reset that isn't in a layer, import the file after it, without `layer()`. A rule of your own that names a component's element, such as `mx-card { … }`, still applies with the restore.
 
+## Reduced motion and the document's sheets
+
+Under `prefers-reduced-motion: reduce`, the components' motion takes no time. Loading material-x adds one sheet to `document.adoptedStyleSheets`, with `push`, for that. A page that assigns `document.adoptedStyleSheets` keeps the sheets that it reads from it, material-x's included:
+
+```js
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, pageSheet];
+```
+
 ## Shapes
 
 Material's 35 shapes, from Compose's `MaterialShapes`, are CSS files: `@ydinjs/material-x/shape/<name>.css` defines `--md-shape-<name>` as a `polygon()`. Import the files of the shapes that the page uses, into the document rather than into a shadow root's stylesheet, and clip any element with them:

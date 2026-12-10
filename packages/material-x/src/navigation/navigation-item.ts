@@ -24,6 +24,10 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './navigation-item.tpl.html' with { type: 'html' };
@@ -86,7 +90,8 @@ export default class NavigationItem extends NavigationItemConstructor {
     const indicator = root.querySelector<HTMLElement>('.indicator')!;
     const innards = internals(this);
 
-    useARIA(this, anchor);
+    useARIA(this, anchor, withoutReferences);
+    useARIAReferences(this, [anchor], [anchor]);
     useLinkable(this, anchor);
     useFocusForwarding(this, anchor);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, indicator);

@@ -41,8 +41,11 @@
     pulse var(--_tick) var(--_pulse-easing) infinite;
 }
 
-/* Only the rotation shows activity. The shape rests as the first one. */
-@media (prefers-reduced-motion: reduce) {
+/*
+ * Only the rotation shows activity, and the shape rests as the first one,
+ * where the document sheet's reduced-motion multiplier is 0 (`repo:RD-153`).
+ */
+@container style(--_motion: 0) {
   :host::before {
     animation: rotation var(--_rotation-duration) linear infinite;
   }

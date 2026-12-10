@@ -38,7 +38,8 @@ export async function compileCSS(
       })
     : code;
 
-  // The host sheet's rule sets the multiplier under its name in this build.
+  // The document sheet's rule sets the multiplier under its name in this build,
+  // and the indicators' style queries read it under that name.
   const motionMultiplier = propList
     ? propList[MOTION_MULTIPLIER]
     : MOTION_MULTIPLIER;
