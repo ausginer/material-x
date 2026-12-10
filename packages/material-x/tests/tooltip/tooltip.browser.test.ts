@@ -340,6 +340,34 @@ describe('mx-tooltip open state (T13)', () => {
   });
 });
 
+describe.each([
+  ['mx-tooltip', createTooltip],
+  ['mx-rich-tooltip', async () => await createRichTooltip()],
+] as const)('%s hidden (T16)', (_, create) => {
+  it('should stay open while hidden, draw neither the tooltip nor the anchor, and show again without it', async () => {
+    const host = await create();
+    host.show();
+    await nextFrame();
+    host.hidden = true;
+    await nextFrame();
+    const hidden = [
+      host.open,
+      popoverOf(host).checkVisibility(),
+      anchorOf(host).getClientRects().length > 0 ||
+        boxOf(anchorOf(host)).width > 0,
+    ];
+    host.hidden = false;
+    await nextFrame();
+
+    expect([...hidden, popoverOf(host).checkVisibility()]).toEqual([
+      true,
+      false,
+      false,
+      true,
+    ]);
+  });
+});
+
 describe('mx-tooltip listeners (T18, T21)', () => {
   /** Spies on the document's and the window's `addEventListener`. */
   function spyOnGlobalListeners(): () => readonly string[] {

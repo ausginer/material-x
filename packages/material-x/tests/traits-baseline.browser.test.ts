@@ -68,6 +68,7 @@ const { NavigationRailLike } =
   await import('../src/navigation/navigation-rail-like.ts');
 const { SearchViewLike } = await import('../src/search/search-view.ts');
 const { DialogLike } = await import('../src/dialog/dialog.ts');
+const { RichTooltipLike } = await import('../src/tooltip/rich-tooltip.ts');
 const { FocusForwarding } =
   await import('../src/core/traits/focus-forwarding.ts');
 
@@ -98,6 +99,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   NavigationRailLike,
   SearchViewLike,
   DialogLike,
+  RichTooltipLike,
   FocusForwarding,
 };
 
