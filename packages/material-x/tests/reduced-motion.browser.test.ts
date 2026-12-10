@@ -765,10 +765,10 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
       cards,
       ({ name }) =>
         `should animate nothing on ${name}’s host, with and without reduced motion`,
-      async (c, context) => {
+      async (c) => {
         const host = c.name.slice(0, c.name.indexOf(' '));
         await setReducedMotion(true);
-        const reduced = await durationsOf(c, context);
+        const reduced = await durationsOf(c);
         await setReducedMotion(false);
         const plain = await durationsOf(c);
 
