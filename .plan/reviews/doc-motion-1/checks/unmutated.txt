@@ -1,0 +1,40 @@
+# #692's feature proof at 91aa1706c, in slot e, on 2026-12-10: the affected files unmutated.
+# Playwright's engines; each file or engine alone, as probes/run.sh runs them (`MX_TEST_ENGINES=<engine> aube exec just test <files>` in packages/material-x).
+# A first run of all the files together in Chromium, at a load of 60 to 69 on 12 cores from another slot's tests, timed out in hooks: browser-setup's beforeAll in two spec files, and its hover in one witness row. No assertion failed. The runs below were made one file at a time as the load fell.
+
+## tests/reduced-motion-document.browser.test.ts (chromium) load 63.89
+ Test Files  1 passed (1)
+      Tests  40 passed (40)
+## tests/reduced-motion.browser.test.ts (chromium) load 55.22
+ Test Files  1 passed (1)
+      Tests  84 passed (84)
+## tests/reduced-motion.node.test.ts (chromium) load 44.68
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+## tests/private-properties.browser.test.ts (chromium) load 35.57
+ Test Files  1 passed (1)
+      Tests  50 passed (50)
+## tests/select/select-motion.browser.test.ts (chromium) load 31.30
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+## tests/loading-indicator/loading-indicator.browser.test.ts (chromium) load 27.01
+ Test Files  1 passed (1)
+      Tests  47 passed (47)
+## tests/progress-indicator/circular-progress-indicator.browser.test.ts (chromium) load 25.09
+ Test Files  1 passed (1)
+      Tests  51 passed (51)
+## tests/progress-indicator/linear-progress-indicator.browser.test.ts (chromium) load 20.62
+ Test Files  1 passed (1)
+      Tests  45 passed (45)
+## tests/core/hidden.browser.test.ts (chromium) load 19.46
+ Test Files  1 passed (1)
+      Tests  265 passed (265)
+
+# The changed browser files in Firefox and WebKit
+## none
+### firefox (load 10.24)
+ Test Files  4 passed (4)
+      Tests  178 passed (178)
+### webkit (load 9.61)
+ Test Files  4 passed (4)
+      Tests  178 passed (178)

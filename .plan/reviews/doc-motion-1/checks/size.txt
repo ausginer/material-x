@@ -1,0 +1,7 @@
+# Brotli bytes from size-limit (`aube exec size-limit --json` in packages/material-x), after `aube install` and `aube exec just build`, in slot e on 2026-12-10.
+# before: c9c9cb236, the merge of main after #660. after: 91aa1706c, whose material-x sources are a1ba997a7's (only README.md differs). after was built and measured twice, with the same result.
+row            before  after  change
+complete        46827  46795     -32
+button/button    5926   5838     -88
+rows: 43; rows that grow: 0
+# The report's table: complete 46872 -> 46769 (-103), button/button 5926 -> 5838 (-88).
