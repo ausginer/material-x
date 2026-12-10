@@ -31,7 +31,10 @@ const CASES: ReadonlyArray<readonly [string, string]> = [
     'S.show(); await new Promise((r) => setTimeout(r, 300)); S.firstChild.textContent = "Photo deleted";',
   ],
   ['open, hidden', 'S.show(); S.hidden = true;'],
-  ['closed after open', 'S.show(); await new Promise((r) => setTimeout(r, 300)); S.close();'],
+  [
+    'closed after open',
+    'S.show(); await new Promise((r) => setTimeout(r, 300)); S.close();',
+  ],
   [
     'closed after open, 3 s',
     'S.show(); await new Promise((r) => setTimeout(r, 300)); S.close(); await new Promise((r) => setTimeout(r, 3000)); console.log("popover display " + getComputedStyle(S.shadowRoot.querySelector(".host")).display + ", open " + S.open);',
@@ -104,7 +107,9 @@ if (ENGINE === 'chromium' || ENGINE === 'webkit') {
         fetchRelatives: false,
       });
       const below = async (id: string, depth: number): Promise<unknown[]> => {
-        const { nodes: kids } = await s.send('Accessibility.getChildAXNodes', { id });
+        const { nodes: kids } = await s.send('Accessibility.getChildAXNodes', {
+          id,
+        });
         const out: unknown[] = [];
         for (const k of kids) {
           const role = k.role?.value;
@@ -119,29 +124,41 @@ if (ENGINE === 'chromium' || ENGINE === 'webkit') {
         ? { ignored: true }
         : {
             role: a.role?.value,
-            live: a.properties?.find((q: any) => q.name === 'live')?.value?.value,
+            live: a.properties?.find((q: any) => q.name === 'live')?.value
+              ?.value,
             below: await below(a.nodeId, 0),
           };
     } else {
-      const { nodeId } = await s.send('DOM.requestNode', { objectId: result.objectId });
+      const { nodeId } = await s.send('DOM.requestNode', {
+        objectId: result.objectId,
+      });
       const props = async (id: number) =>
-        (await s.send('DOM.getAccessibilityPropertiesForNode', { nodeId: id })).properties;
+        (await s.send('DOM.getAccessibilityPropertiesForNode', { nodeId: id }))
+          .properties;
       const name = async (id: number) => {
-        const { object } = await s.send('DOM.resolveNode', { nodeId: id }).catch(() => ({ object: null }));
+        const { object } = await s
+          .send('DOM.resolveNode', { nodeId: id })
+          .catch(() => ({ object: null }));
         if (!object) return '?';
         const { result: r } = await s.send('Runtime.callFunctionOn', {
           objectId: object.objectId,
-          functionDeclaration: 'function () { return this.nodeType === 1 ? this.outerHTML.slice(0, this.outerHTML.indexOf(">") + 1) : this.nodeName; }',
+          functionDeclaration:
+            'function () { return this.nodeType === 1 ? this.outerHTML.slice(0, this.outerHTML.indexOf(">") + 1) : this.nodeName; }',
           returnByValue: true,
         });
         return r.value;
       };
-      const below = async (ids: number[] | undefined, depth: number): Promise<unknown[]> => {
+      const below = async (
+        ids: number[] | undefined,
+        depth: number,
+      ): Promise<unknown[]> => {
         const out: unknown[] = [];
         for (const id of ids ?? []) {
           const q = await props(id);
           if (q.exists && !q.ignored)
-            out.push(`${q.role || '?'}${q.label ? ` "${q.label}"` : ''} ${await name(id)}`);
+            out.push(
+              `${q.role || '?'}${q.label ? ` "${q.label}"` : ''} ${await name(id)}`,
+            );
           if (depth < 6) out.push(...(await below(q.childNodeIds, depth + 1)));
         }
         return out;
@@ -150,7 +167,11 @@ if (ENGINE === 'chromium' || ENGINE === 'webkit') {
       reading =
         a.ignored || !a.exists
           ? { ignored: true }
-          : { role: a.role, live: a.liveRegionStatus, below: await below(a.childNodeIds, 0) };
+          : {
+              role: a.role,
+              live: a.liveRegionStatus,
+              below: await below(a.childNodeIds, 0),
+            };
     }
     print(label, reading);
     await p.close();
@@ -164,7 +185,14 @@ if (ENGINE === 'chromium' || ENGINE === 'webkit') {
   );
   const proc = spawn(
     firefox.executablePath(),
-    ['--marionette', '-headless', '-no-remote', '-remote-allow-system-access', '-profile', profile],
+    [
+      '--marionette',
+      '-headless',
+      '-no-remote',
+      '-remote-allow-system-access',
+      '-profile',
+      profile,
+    ],
     {
       stdio: ['ignore', 'pipe', 'pipe'],
       env: { ...process.env, MOZ_REMOTE_ALLOW_SYSTEM_ACCESS: '1' },
@@ -187,7 +215,9 @@ if (ENGINE === 'chromium' || ENGINE === 'webkit') {
       if (colon < 0) return;
       const len = Number(buf.subarray(0, colon).toString());
       if (buf.length < colon + 1 + len) return;
-      const msg = JSON.parse(buf.subarray(colon + 1, colon + 1 + len).toString());
+      const msg = JSON.parse(
+        buf.subarray(colon + 1, colon + 1 + len).toString(),
+      );
       buf = buf.subarray(colon + 1 + len);
       if (Array.isArray(msg)) pending.get(msg[1])?.([msg[2], msg[3]]);
     }
@@ -199,7 +229,11 @@ if (ENGINE === 'chromium' || ENGINE === 'webkit') {
       pending.set(id, ([err, res]) =>
         err
           ? reject(new Error(JSON.stringify(err)))
-          : resolve(res && typeof res === 'object' && 'value' in res ? res.value : res),
+          : resolve(
+              res && typeof res === 'object' && 'value' in res
+                ? res.value
+                : res,
+            ),
       );
       const s = JSON.stringify([0, id, name, params]);
       sock.write(`${Buffer.byteLength(s)}:${s}`);

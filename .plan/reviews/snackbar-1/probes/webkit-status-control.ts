@@ -16,11 +16,20 @@ const VARIANTS: ReadonlyArray<readonly [string, string]> = [
   ['background', 'background-color: #333;'],
   ['opacity', 'opacity: 0; transition: opacity 150ms;'],
   ['shadow and radius', 'box-shadow: 0 2px 4px black; border-radius: 4px;'],
-  ['display transition', 'transition: display 150ms allow-discrete, overlay 150ms allow-discrete;'],
-  ['slots with boxes', '} slot { display: block; } slot[name] { display: flex; '],
+  [
+    'display transition',
+    'transition: display 150ms allow-discrete, overlay 150ms allow-discrete;',
+  ],
+  [
+    'slots with boxes',
+    '} slot { display: block; } slot[name] { display: flex; ',
+  ],
   ['action delegates focus', ''],
 ];
-const CASES = VARIANTS.flatMap(([v]) => [`${v}: open`, `${v}: closed after open`]);
+const CASES = VARIANTS.flatMap(([v]) => [
+  `${v}: open`,
+  `${v}: closed after open`,
+]);
 const dir = await mkdtemp(join(tmpdir(), 'webkit-status-control-'));
 const file = join(dir, 'index.html');
 await writeFile(
@@ -63,20 +72,31 @@ for (const [n, label] of CASES.entries()) {
   const s: any = (p as any)._connection.toImpl(p).delegate._session;
   await s.send('DOM.getDocument');
   const props = async (id: number) =>
-    (await s.send('DOM.getAccessibilityPropertiesForNode', { nodeId: id })).properties;
-  const below = async (ids: number[] | undefined, depth: number): Promise<unknown[]> => {
+    (await s.send('DOM.getAccessibilityPropertiesForNode', { nodeId: id }))
+      .properties;
+  const below = async (
+    ids: number[] | undefined,
+    depth: number,
+  ): Promise<unknown[]> => {
     const out: unknown[] = [];
     for (const id of ids ?? []) {
       const q = await props(id);
-      if (q.exists && !q.ignored) out.push(`${q.role}${q.label ? ` "${q.label}"` : ''}`);
+      if (q.exists && !q.ignored)
+        out.push(`${q.role}${q.label ? ` "${q.label}"` : ''}`);
       if (depth < 6) out.push(...(await below(q.childNodeIds, depth + 1)));
     }
     return out;
   };
-  const { result } = await s.send('Runtime.evaluate', { expression: "document.querySelector('x-status')" });
-  const { nodeId } = await s.send('DOM.requestNode', { objectId: result.objectId });
+  const { result } = await s.send('Runtime.evaluate', {
+    expression: "document.querySelector('x-status')",
+  });
+  const { nodeId } = await s.send('DOM.requestNode', {
+    objectId: result.objectId,
+  });
   const a = await props(nodeId);
-  console.log(`  ${label.padEnd(20)} ${JSON.stringify({ role: a.role, live: a.liveRegionStatus, below: await below(a.childNodeIds, 0) })}`);
+  console.log(
+    `  ${label.padEnd(20)} ${JSON.stringify({ role: a.role, live: a.liveRegionStatus, below: await below(a.childNodeIds, 0) })}`,
+  );
   await p.close();
 }
 await browser.close();
