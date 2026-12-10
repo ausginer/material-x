@@ -64,7 +64,9 @@ describe('mx-tooltip as a layout item (T5)', () => {
       'display: flex; gap: 12px; align-items: center',
       '<button>A</button>',
     ],
-    ['a line of text', 'display: block', 'Some text '],
+    // A line taller than the anchor, where a host with a line box of its own
+    // would be taller than the anchor and start above it.
+    ['a line of text', 'display: block; line-height: 48px', 'Some text '],
     [
       'a grid of fixed columns',
       'display: grid; grid-template-columns: 100px 100px',
@@ -196,10 +198,16 @@ describe('mx-tooltip on focus (T9, T20)', () => {
     ['an mx-icon-button', ICON_BUTTON],
   ])('should not show on a real click that focuses %s', async (_, anchor) => {
     const host = await createTooltip(anchor);
+    const openings: string[] = [];
+    popoverOf(host).addEventListener('beforetoggle', ({ newState }) => {
+      openings.push(newState);
+    });
     await click(anchorOf(host));
     await hoverAway();
 
-    expect(host.open).toBe(false);
+    // The click's own light dismiss would close a tooltip that its focus had
+    // shown, so the row reads that none opened.
+    expect([host.open, openings]).toEqual([false, []]);
   });
 
   it('should hide 1500 ms after Tab moves focus away', async () => {

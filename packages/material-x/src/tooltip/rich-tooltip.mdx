@@ -1,0 +1,155 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './rich-tooltip.stories';
+
+export const TAG = 'mx-rich-tooltip';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/tooltip/rich-tooltip.js';`;
+export const usageSnippet = `<mx-rich-tooltip persistent>
+  <mx-button>Share</mx-button>
+  <span slot="subhead">Shared albums</span>
+  <span slot="supporting-text">Anyone with the link can add photos.</span>
+  <mx-button slot="action" color="text">Learn more</mx-button>
+</mx-rich-tooltip>`;
+export const newFeatureSnippet = `const tooltip = document.querySelector('mx-rich-tooltip[persistent]');
+tooltip.show();
+tooltip.querySelector('[slot=action]').addEventListener('click', () => {
+  tooltip.close();
+});`;
+export const placeSnippet = `.above::part(impl) {
+  position-area: top right;
+  margin-block: 0 4px;
+}`;
+
+<Meta of={Stories} />
+
+# Rich tooltip
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+`mx-rich-tooltip` is Material's rich tooltip: a subhead, a text and up to two actions, at the corner of the element it wraps, its anchor. It shows on hover, focus and a long press, as the plain tooltip, `mx-tooltip`, does, or, with `persistent`, on a click on its anchor.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+The anchor is the first element in the default slot, one element. The subhead, the text and the actions are in their named slots:
+
+<Source code={usageSnippet} language="html" />
+
+## Examples
+
+### Transient
+
+<Canvas of={Stories.Transient} />
+
+### A text only
+
+<Canvas of={Stories.TextOnly} />
+
+### Persistent
+
+<Canvas of={Stories.Persistent} />
+
+### A new feature
+
+<Canvas of={Stories.NewFeature} />
+
+## Playground
+
+<LinkTo kind="Rich tooltip" story="Playground">
+  Playground
+</LinkTo>
+
+## When to use it
+
+- Use a rich tooltip for a longer text, such as a definition or an explanation, about an element or a feature.
+- Material's configurations are a subhead or none, with a text, and with no action, one or two. Keep the subhead to one line, and the actions to two short text buttons, `mx-button color="text"`.
+- Don't put critical information in a rich tooltip, which a person may never open. Put it in a dialog.
+
+## Transient and persistent
+
+- **Transient**, the default: as the plain tooltip, it shows 250 ms after a mouse or a pen enters the anchor, at once on focus from the keyboard, and after a touch holds the anchor for 500 ms, which then doesn't click it. It hides 1500 ms after the pointer, focus and the touch have left the anchor and the tooltip. Escape and a press outside close it, and opening another tooltip closes it.
+- **`persistent`:** a click on the anchor shows it, and a second click closes it. Hover, focus and a touch don't. It stays open until a press outside it, Escape or `close()`. A change of `persistent` takes effect the next time it opens.
+- Don't make a tooltip on an icon button persistent: its click is the button's action.
+- A page that introduces a new feature opens a persistent tooltip with `show()` when it loads, and closes it from its action:
+
+<Source code={newFeatureSnippet} language="js" />
+
+- `open` reads whether the tooltip is open, and the host fires `close` each time it closes.
+- **Released Safari before 27.3** reads a transient tooltip's popover as `manual`: there, two tooltips can be open together, and Escape and a press outside don't close a transient one.
+
+## Focus
+
+- Opening doesn't move focus. The actions take focus after the anchor, and focus in them keeps a transient tooltip open.
+- Escape and `close()` with focus on an action put focus on the anchor. A press outside leaves focus where it put it.
+
+## Anchors and layout
+
+The rich tooltip takes the same anchors as the plain tooltip: one that takes focus itself, such as a `<button>`, and the package's buttons, FABs, navigation items and search bars show it on focus. A page's own element of `display: contents`, and `mx-split-button`, show it on hover, a long press or a click only.
+
+The tooltip's box is its anchor's, and the tooltip is the item of the page's flex or grid container: write an item's properties, such as `flex`, `grid-area`, `align-self`, `order` and its margins, on the tooltip, size the tooltip for a percentage size on the anchor, and put a page's `anchor-name` on the anchor.
+
+## Placement
+
+The tooltip is at its anchor's bottom inline-end corner, outside it, 4px below it. Where there is no room, it tries the inline-start side, then above, then both. A page moves it through its `impl` part:
+
+<Source code={placeSnippet} language="css" />
+
+## Accessibility
+
+- **Role:** the tooltip's popover has the role `tooltip`, and its actions keep their own roles.
+- **Description:** the tooltip sets its anchor's `ariaDescribedByElements` to the slotted subhead, then the text, so a screen reader reads them with the anchor, while the tooltip is closed too. The actions aren't in it: they are reached by Tab. An anchor with a description of the page's, an `aria-describedby` attribute or `ariaDescribedByElements`, keeps it, and the tooltip adds nothing.
+- **Keyboard:** Tab onto the anchor shows a transient tooltip, Tab reaches its actions, and Escape closes it.
+
+## Anatomy
+
+- Default slot: the anchor.
+- `subhead` slot: the subhead.
+- `supporting-text` slot: the text.
+- `action` slot: the actions.
+- `impl` part: the container.
+
+## Theming
+
+Uses Material 3 rich tooltip tokens, and works with the global Storybook light/dark theme toggle. The slotted text buttons draw the set's action colours.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/tooltips/overview](https://m3.material.io/components/tooltips/overview)
+- Deltas:
+  - At most 320px wide, Material's Compose value, as no token gives a width.
+  - It waits 250 ms before it shows on hover, and a long press waits 500 ms.
+  - It scales from 0.8 and fades in, as Material's Compose tooltip does.
+  - Its places don't move in 8dp steps: CSS takes a side, and shifts it into the window.
+  - Not built: a caret.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}
