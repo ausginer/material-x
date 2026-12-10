@@ -1,0 +1,55 @@
+
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+ ❯ |browser/firefox (firefox)| tests/reduced-motion.browser.test.ts (82 tests | 1 failed) 12297ms
+   ❯ repo:RD-149 property 1: an ancestor’s multiplier (1)
+     × should keep the time of mx-button’s border radius under a div that sets the multiplier to 0 216ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/firefox (firefox)| tests/reduced-motion.browser.test.ts:774 > repo:RD-149 property 1: an ancestor’s multiplier > should keep the time of mx-button’s border radius under a div that sets the multiplier to 0
+AssertionError: expected [ 'mx-button>0:button border-radius' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "mx-button>0:button border-radius",[39m
+[31m+ ][39m
+
+ ❯ tests/reduced-motion.browser.test.ts:785:58
+    783|
+    784|     expect(radius).not.toEqual([]);
+    785|     expect(radius.filter((key) => !(reading[key]! > 0))).toEqual([]);
+       |                                                          ^
+    786|   });
+    787| });
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +2ms     118ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 81 passed (82)
+   Start at  10:00:03
+   Duration  16.17s (tests 83%, import 12%, worker 3%, setup 1%)
+
