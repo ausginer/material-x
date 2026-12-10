@@ -2,7 +2,7 @@
 
 **Decided 2026-12-10 by the architect,** on the coordinator's task for #567, from `origin/main` at `f5b0ee879`. [`RD-157`](../decisions/RD-157.md) records the decision, its probes and its reasons, and this plan states what iteration 2 delivers. The owner's intent is that the macro mechanism is finished before the repository's code moves to it, so this unit delivers the mechanism and ships no call macro of its own. Test macros witness it, and the example shows it.
 
-**Recipient:** the implementer, after the owner's answer to [Q2](#q2--does-a-prototype-come-before-the-production-unit), which decides whether a prototype comes first. Q1 doesn't hold the unit. **Branch:** `macros/call-macros-1`, from `origin/main` at `f5b0ee879`. The plan and its implementation share this branch and one pull request. **Governing records:**
+**Recipient:** the implementer, with no question open: the owner answered [Q1 and Q2](#the-owners-questions) on 2026-12-10, both (a), so no prototype comes first. **Branch:** `macros/call-macros-1`, from `origin/main` at `f5b0ee879`. The plan and its implementation share this branch and one pull request. **Governing records:**
 
 - [`RD-157`](../decisions/RD-157.md), which this plan implements: properties 1 to 11;
 - [`RD-137`](../decisions/RD-137.md), whose properties 1, 2, 9, 11, 14 and 15 apply unchanged, and whose properties 3, 7 and 10 `RD-157` supersedes in part;
@@ -146,7 +146,6 @@ Stop, report, and wait for the architect when:
 - **row 12 finds a changed file,** or one of iteration 1's expected texts changes (row 7). `RD-157` changes neither;
 - **the expansion's summed transform time over material-x's library build is more than 4 ms per module that it transforms,** ten times B1's estimate. A cache's decision then needs the figure;
 - **an expanded trait needs a rule of `RD-33` to change** before a row can pass. Changing it belongs to the unit that brings `@bind` to traits (`RD-137` property 7);
-- **the owner answers Q1 with (b).** The architect then amends rows 4 and 6 and the macro API, and the implementer goes on with the other rows meanwhile.
 
 ## Not in iteration 2
 
@@ -176,9 +175,13 @@ As in `outer(inner())`, or `@decorate(inner())` where `decorate` is a decorator 
 
 The rest of the plan doesn't wait for this answer.
 
+**Answered on 2026-12-10 by the owner, (a),** relayed by the coordinator, and recorded by the architect the same day. The build refuses a nested use with `macro-nested`, as `RD-157` property 6 and row 6 state. **The owner's note,** which decides nothing about a later iteration: nested macros may never be needed at all, since the uses can be written one after another. Nothing else in the plan changes.
+
 ### Q2 — Does a prototype come before the production unit?
 
 Iteration 1 went through the [prototype checkpoint](../../.agents/docs/agent-workflow.md#architecture-prototypes), because the mechanism was new. This iteration adds one kind of use and one context to a mechanism that the owner accepted: the lookup, the allowlist, the single parse, the edits applied together and the two plugins stay. The flattener's change follows from B3, and its probes ran.
 
 - **(a) Recommended: no prototype.** The implementer builds the production unit, and the owner tries the example at the feature proof, where a change of the API is still cheap, because nothing in the repository uses a call macro. **Cost:** the owner first judges the API from this plan.
 - **(b) A prototype first:** `CallContext`, the lookups and the example, without the flattener's change, the rows or the mutations. The owner evaluates it, and the architect revises the plan. **Cost:** one more round between the owner, the architect and the implementer.
+
+**Answered on 2026-12-10 by the owner, (a),** relayed by the coordinator, and recorded by the architect the same day. No prototype: the implementer builds the production unit, and the owner tries the example at the feature proof. Nothing else in the plan changes.
