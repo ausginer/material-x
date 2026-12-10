@@ -1,0 +1,23 @@
+
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+
+ Test Files  1 passed (1)
+      Tests  82 passed (82)
+   Start at  09:56:56
+   Duration  18.01s (tests 87%, import 10%, worker 2%, setup 1%)
+

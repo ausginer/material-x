@@ -1,0 +1,651 @@
+
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+ ❯ |browser (chromium)| tests/private-properties.browser.test.ts (50 tests | 23 failed) 3235ms
+   ❯ private custom properties (#217) (43)
+     × should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally 128ms
+     × should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally 57ms
+     × should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally 55ms
+     × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally 74ms
+     × should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally 58ms
+     × should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally 78ms
+     × should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally 64ms
+     × should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally 58ms
+     × should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally 53ms
+     × should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally 81ms
+     × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally 54ms
+     × should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally 51ms
+     × should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally 68ms
+     × should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally 55ms
+     × should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally 67ms
+     × should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally 65ms
+     × should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally 93ms
+     × should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally 54ms
+     × should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally 48ms
+     × should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally 77ms
+     × should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally 62ms
+     × should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally 68ms
+     × should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally 64ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-menu every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-menu reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      64ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-rail every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-navigation-rail reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      49ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-link-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      46ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-link-fab reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      70ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-icon-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      51ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-switch-icon-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      73ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      60ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-split-button every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-split-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      52ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-navigation-item every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-navigation-item reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      49ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-link-icon-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      48ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-fab reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      51ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-switch-button reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      48ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-checkbox every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-checkbox reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      50ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-radio every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-radio reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      49ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-circular-progress-indicator every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-circular-progress-indicator reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      58ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-linear-progress-indicator every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-linear-progress-indicator reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      58ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-item every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-list-item reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      59ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-button-item every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-list-button-item reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      49ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-list-link-item every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-list-link-item reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      45ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-select every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-select reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      71ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-switch every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-switch reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      54ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-text-field every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-text-field reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      63ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/23]⎯
+
+ FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:157 > private custom properties (#217) > should declare on the host of mx-multiline-text-field every private custom property that its stylesheets read, unconditionally
+AssertionError: mx-multiline-text-field reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_motion' ] to deeply equal []
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [][39m
+[31m+ [[39m
+[31m+   "--_motion",[39m
+[31m+ ][39m
+
+ ❯ tests/private-properties.browser.test.ts:164:9
+    162|         readUndeclared(element),
+    163|         `${name} reads these private custom properties and doesn't dec…
+    164|       ).toEqual([]);
+       |         ^
+    165|     },
+    166|   );
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +0ms      57ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/23]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  23 failed | 27 passed (50)
+   Start at  09:59:55
+   Duration  6.23s (tests 55%, import 40%, worker 5%)
+
