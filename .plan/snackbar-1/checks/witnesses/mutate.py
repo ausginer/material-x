@@ -39,6 +39,8 @@ M=[
  ('the 60ch limit removed', [(C, "  max-inline-size: var(--_supporting-text-max-width);\n", "")], 'spec', SPEC, 'S16'),
  ('layout="stretch" drawn as the default layout', [(C, C_STRETCH := None, None)], 'spec', SPEC, 'S17'),
  ('the timer\'s restart at show() removed', [(E, "    this.#popover.showPopover();\n    clearTimeout(this.#timer);\n", "    this.#popover.showPopover();\n")], 'browser', B, 'S18'),
+ ('the rule measuring the action alone with a close button: the text\'s flex basis less the close button\'s box and spaces', [(C, "/* Material's compact snackbar", ":host(:state(has-close)) .text {\n  flex-basis: calc(50% - 2 * var(--_supporting-text-padding-inline) - var(--_action-trailing-space) - 48px);\n}\n\n/* Material's compact snackbar")], 'spec', SPEC, 'S6'),
+ ('show() ending the earlier timer only on an open snackbar', [(E, "    this.#popover.showPopover();\n    clearTimeout(this.#timer);\n", "    const wasOpen = this.open;\n    this.#popover.showPopover();\n    if (wasOpen) {\n      clearTimeout(this.#timer);\n    }\n")], 'browser', B, 'S18'),
  ('the restoring step removed', [(E, "      returnTo.focus();\n", "      void returnTo;\n")], 'browser', B, 'S19'),
 ]
 for name, edits, project, test, pat in M:

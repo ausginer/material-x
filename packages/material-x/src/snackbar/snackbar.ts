@@ -53,7 +53,9 @@ const SnackbarConstructor: Composed<
  * message when the snackbar opens and when the page changes it while it is
  * open. Its content gives its configuration: one or two lines of text, with
  * an action, a close button, or both. An action wider than half the snackbar
- * goes on its own line below the text.
+ * goes on its own line below the text. With a close button, the action and
+ * the close button go on that line together, the close button after the
+ * action, when the two are wider than half the snackbar.
  *
  * `show()` opens the snackbar, and doesn't move focus. `close()`, Escape on an
  * element in the snackbar and the end of `timeout` close it, and it fires

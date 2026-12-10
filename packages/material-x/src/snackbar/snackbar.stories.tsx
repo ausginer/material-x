@@ -102,6 +102,18 @@ export const LongAction = (): JSX.Element => (
 );
 
 /**
+ * With a close button, the action and the close button go below the text
+ * together when the two are wider than half the snackbar.
+ */
+export const LongActionAndClose = (): JSX.Element => (
+  <Show label="Archive" layout="stretch">
+    Your photo has been archived to the album that your team shares
+    <Action>Open the archived album</Action>
+    <Close />
+  </Show>
+);
+
+/**
  * A snackbar that closes itself, without an action, while the page also shows
  * the message inline, by the control that triggered it.
  */

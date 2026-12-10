@@ -72,8 +72,9 @@
 
 /*
  * The text keeps half the container less the action's trailing space, and
- * grows into the rest of its line. An action wider than half the container
- * doesn't fit beside it, and wraps to a line of its own, at the end. The block
+ * grows into the rest of its line. The action and the close button are one
+ * flex item, so when their boxes together are wider than half the container,
+ * they wrap to a line of their own together, at the end. The block
  * padding centres one line in the single-line height, and gives two lines the
  * two-line height.
  */
@@ -95,6 +96,11 @@
   padding-inline: var(--_supporting-text-padding-inline);
 }
 
+.actions {
+  display: flex;
+  margin-inline-start: auto;
+}
+
 /* Each button is centred in a line of the single-line height. */
 .action,
 .close {
@@ -109,7 +115,7 @@
 }
 
 .action {
-  margin-inline: auto var(--_action-trailing-space);
+  margin-inline-end: var(--_action-trailing-space);
 }
 
 .close {

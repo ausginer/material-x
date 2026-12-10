@@ -1,5 +1,5 @@
-# size-limit --json, Brotli bytes, in packages/material-x after `just size` built the branch's source (#669)
-# 'complete without snackbar/snackbar': files.json's runtime list without the entry, the same build
+# size-limit --json, Brotli bytes, in packages/material-x after `just size` built the remediation's source (#673, on 6a3abf9be)
+# 'complete without snackbar/snackbar': files.json's runtime list without the entry, read at 43733289d; no source outside src/snackbar changed since
 badge/badge	1573
 button/button	5853
 button/icon-button	6137
@@ -38,10 +38,10 @@ search/search-view	4252
 select/option	2433
 select/select	9552
 slider/slider	4567
-snackbar/snackbar	2738
+snackbar/snackbar	2742
 switch/switch	5556
 text-field/multiline-text-field	5390
 text-field/text-field	9795
 top-app-bar/top-app-bar	1855
-complete	47391
+complete	47419
 complete without snackbar/snackbar	46897

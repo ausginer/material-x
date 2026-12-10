@@ -438,6 +438,26 @@ describe('mx-snackbar timeout (S18)', () => {
     expect(closes.count).toBe(1);
   });
 
+  it('should time a show() after close() from that call: open at 5999 ms, closed at 6000 ms', async () => {
+    const snackbar = await createSnackbar({ timeout: 4000 });
+    fakeTimers();
+    snackbar.host.show();
+    vi.advanceTimersByTime(1000);
+    snackbar.host.close();
+    vi.advanceTimersByTime(1000);
+    const closes = countCloses(snackbar);
+    snackbar.host.show();
+    vi.advanceTimersByTime(3999);
+    const before = snackbar.host.open;
+    vi.advanceTimersByTime(1);
+
+    expect([before, snackbar.host.open, closes.count]).toEqual([
+      true,
+      false,
+      1,
+    ]);
+  });
+
   it('should return focus when the timer ends with focus on its action', async () => {
     const snackbar = await createSnackbar({ timeout: 4000 });
     fakeTimers();

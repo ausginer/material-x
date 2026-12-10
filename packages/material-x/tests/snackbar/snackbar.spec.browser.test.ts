@@ -343,7 +343,8 @@ const STATES = ['hover', 'focus', 'pressed'] as const;
  * What a row reads of a state layer: its colour and opacity, and only its
  * colour while pressed. A button under the pointer draws its press wave at
  * the hover layer's opacity, which isn't the snackbar's to change: mx-button
- * and mx-icon-button set the hover opacity on `:hover`, and a press hovers.
+ * and mx-icon-button set the hover opacity on `:hover`, and a press hovers
+ * (#675).
  */
 function drawnLayer(
   color: readonly number[],
@@ -568,6 +569,59 @@ describe.each(['ltr', 'rtl'] as const)(
         true,
         true,
         drawn(LITERALS.actionEnd.value),
+        drawn(LITERALS.textStart.value),
+      ]);
+    });
+
+    it('should put an action and a close button narrower together than half the container beside the text', async () => {
+      const { host, container, action, close } = await open412({
+        dir,
+        close: true,
+      });
+      const box = boxOf(action!);
+      const closeBox = boxOf(close!);
+
+      expect([
+        container.getBoundingClientRect().width,
+        box.width + closeBox.width < 206,
+        middle(box),
+        middle(closeBox),
+      ]).toEqual([
+        412,
+        true,
+        drawn(middle(textBox(host))),
+        drawn(middle(textBox(host))),
+      ]);
+    });
+
+    it('should put an action narrower than half the container, but wider with the close button, below the text with the close button after it', async () => {
+      const { host, container, action, close } = await open412({
+        dir,
+        close: true,
+        action: 'Open the archived album',
+      });
+      const box = boxOf(action!);
+      const text = part(host, '.text').getBoundingClientRect();
+      const icon = span(
+        close!.querySelector('mx-icon')!.getBoundingClientRect(),
+        container,
+      );
+
+      expect([
+        box.width < 206,
+        box.width + boxOf(close!).width > 206,
+        box.top >= text.bottom,
+        middle(boxOf(close!)),
+        container.getBoundingClientRect().width - icon[1],
+        icon[0] - span(box, container)[1],
+        span(textBox(host), container)[0],
+      ]).toEqual([
+        true,
+        true,
+        true,
+        drawn(middle(box)),
+        drawn(LITERALS.closeIcon.value.end),
+        drawn(LITERALS.closeIcon.value.afterAction),
         drawn(LITERALS.textStart.value),
       ]);
     });
