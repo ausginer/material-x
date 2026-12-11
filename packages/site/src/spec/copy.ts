@@ -42,6 +42,13 @@ export type SpecPage = Readonly<{
   tabs: readonly Tab[];
   /** The page's file, an absolute path. */
   file: string;
+  /** The count of the page's token tables. */
+  tokenTables: number;
+  /**
+   * A component page's group on the copy's _Components_ page, such as
+   * _Navigation_, or `null`.
+   */
+  componentGroup: string | null;
 }>;
 
 export type SpecCopy = Readonly<{
@@ -77,6 +84,32 @@ function groupOf(address: string): Group {
   return group as Group;
 }
 
+/** The header row of each token table of a page's text. */
+const TOKEN_TABLE = /^\| Token \| Value \|$/gmu;
+
+/**
+ * Each component page's group on the copy's _Components_ page: the `###`
+ * heading above its link.
+ */
+function readComponentGroups(text: string): ReadonlyMap<string, string> {
+  const groups = new Map<string, string>();
+  let heading: string | null = null;
+
+  for (const line of text.split('\n')) {
+    heading = /^### (?<name>.+)$/u.exec(line)?.groups?.['name'] ?? heading;
+    const address =
+      /^\*\*\[[^\]]*\]\((?<address>components\/[^)#]+)\.md[^)]*\)\*\*$/u.exec(
+        line,
+      )?.groups?.['address'];
+
+    if (heading && address) {
+      groups.set(address, heading);
+    }
+  }
+
+  return groups;
+}
+
 async function readCopy(): Promise<SpecCopy> {
   const root = resolve(process.cwd(), COPY_DIR);
   const [manifest, notice] = await Promise.all([
@@ -84,21 +117,31 @@ async function readCopy(): Promise<SpecCopy> {
     readFile(resolve(root, 'NOTICE'), 'utf8'),
   ]);
   const { store, pages } = JSON.parse(manifest) as Manifest;
+  // A page that the copy leaves out has no file, and no checksum.
+  const held = pages.filter(({ sha256 }) => sha256 !== undefined);
+  const texts = await Promise.all(
+    held.map(({ address }) =>
+      readFile(resolve(root, 'pages', `${address}.md`), 'utf8'),
+    ),
+  );
+  const componentsIndex = held.findIndex(
+    ({ address }) => address === 'components',
+  );
+  const componentGroups = readComponentGroups(texts[componentsIndex] ?? '');
 
   return {
     storeRelease: store.release,
     notice,
-    // A page that the copy leaves out has no file, and no checksum.
-    pages: pages
-      .filter(({ sha256 }) => sha256 !== undefined)
-      .map(({ address, title, release, tabs }) => ({
-        address,
-        title,
-        group: groupOf(address),
-        release,
-        tabs,
-        file: resolve(root, 'pages', `${address}.md`),
-      })),
+    pages: held.map(({ address, title, release, tabs }, index) => ({
+      address,
+      title,
+      group: groupOf(address),
+      release,
+      tabs,
+      file: resolve(root, 'pages', `${address}.md`),
+      tokenTables: texts[index]!.match(TOKEN_TABLE)?.length ?? 0,
+      componentGroup: componentGroups.get(address) ?? null,
+    })),
   };
 }
 

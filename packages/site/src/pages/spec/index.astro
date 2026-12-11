@@ -1,10 +1,60 @@
 ---
+/**
+ * `/spec/`, the section's own page (`repo:RD-162` property 4): the copy's
+ * purpose and notice, the _For agents_ card, and the three groups as lists of
+ * links. It has no tree column, because its content is the tree.
+ */
 import Page from '../../layouts/Page.astro';
+import { url } from '../../site.ts';
+import AgentsCard from '../../spec/AgentsCard.astro';
+import {
+  GROUP_TITLES,
+  GROUPS,
+  pagePath,
+  readSpecCopy,
+} from '../../spec/copy.ts';
+import '../../styles/spec.styles.css';
+
+const { notice, pages } = await readSpecCopy();
+const paragraphs = notice.trim().split(/\n\s*\n/u);
+const groups = GROUPS.map((group) => ({
+  group,
+  title: GROUP_TITLES[group],
+  pages: pages.filter((page) => page.group === group),
+}));
 ---
 
-<Page title="Spec" section="spec">
-  <p>
-    The specification pages are coming: Material 3's guidance, rendered and as
-    Markdown, for people and agents.
-  </p>
+<Page title="Spec" section="spec" mainClass="spec-index">
+  <div class="spec-index-intro">
+    <p class="spec-purpose">
+      Material Design 3's guidance pages, as a copy: each one rendered here and
+      as Markdown at a stable address, for people and agents. The official page
+      wins wherever the copy differs.
+    </p>
+    <details class="spec-notice">
+      <summary>The copy's notice</summary>
+      {paragraphs.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
+    </details>
+  </div>
+  <AgentsCard />
+  {groups.map(({ group, title, pages: items }) => (
+    <section class="spec-group" aria-labelledby={`group-${group}`}>
+      <h2 id={`group-${group}`}>
+        {title} <span class="tree-count">{items.length}</span>
+      </h2>
+      <ul>
+        {items.map(({ address, title: pageTitle }) => (
+          <li>
+            <a href={url(pagePath(address))}>{pageTitle}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </Page>
+
+<script>
+  import '../../spec/spec-entry.ts';
+</script>

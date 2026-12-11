@@ -32,29 +32,39 @@ describe('G2: no client runtime', () => {
     ]);
   });
 
-  it('should have no island and no script but the inline scheme script and one site entry', async () => {
+  it('should have no island and no script but the inline scheme script, the site entry, and on a spec page the spec entry', async () => {
     const entries = new Set<string>();
+    const specEntries = new Set<string>();
+    const paths = await listPages();
+    const pages = await Promise.all(paths.map(readBuiltFile));
+    const ENTRY = /^ type="module" src="\/material-x\/_astro\/[^"]+\.js"$/u;
 
-    const pages = await Promise.all((await listPages()).map(readBuiltFile));
-
-    for (const html of pages) {
+    pages.forEach((html, index) => {
       const scripts = [
         ...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gu),
       ];
+      // The spec's pages and `/spec/` also load the spec's own entry
+      // (`repo:RD-162` property 8).
+      const isSpec = paths[index]!.startsWith('spec/');
 
       expect(html).not.toContain('astro-island');
       expect(scripts.map(([, attributes]) => attributes)).toEqual([
         '',
-        expect.stringMatching(
-          /^ type="module" src="\/material-x\/_astro\/[^"]+\.js"$/u,
-        ),
+        expect.stringMatching(ENTRY),
+        ...(isSpec ? [expect.stringMatching(ENTRY)] : []),
       ]);
       expect(scripts[0]?.[2]).toContain(applyStoredScheme.name);
       expect(scripts[0]?.[2]).toContain(JSON.stringify(SCHEME_KEY));
       entries.add(scripts[1]![1]!);
-    }
 
-    // Every page has the same entry, the site's own.
-    expect(entries.size).toBe(1);
+      if (isSpec) {
+        // The entry's content hash, which names the same module on each.
+        specEntries.add(/\.([\w-]+)\.js"$/u.exec(scripts[2]![1]!)![1]!);
+      }
+    });
+
+    // Every page has the same site entry, and every spec page the same
+    // spec entry.
+    expect([entries.size, specEntries.size]).toEqual([1, 1]);
   });
 });

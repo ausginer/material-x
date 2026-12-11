@@ -215,11 +215,14 @@ function drawCopy(address: string): HastPluginDefinition {
         },
       },
     ],
-    // The hook reads the tree as the visitors found it: Sätteri applies
-    // their changes, such as a tab heading's wrapper, after it.
+    // The hook reads the tree with the visitors' changes, so a tab's
+    // section starts at its heading's wrapper.
     after(root, ctx) {
       const end = root.children.findIndex(
-        (child) => child.type === 'element' && /^h[2-6]$/u.test(child.tagName),
+        (child) =>
+          child.type === 'element' &&
+          (/^h[2-6]$/u.test(child.tagName) ||
+            String(child.properties.className).includes('tab-heading')),
       );
       const head = root.children.slice(
         0,
