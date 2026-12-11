@@ -31,17 +31,17 @@ For each size (default, medium, large):
 | extended height, shape and icon size | as above, extended | the extended size package's |
 | extended typography | the label's computed family, weight, size, line height and tracking, with the host set to other values | the extended size package's `label-text` |
 | icon-to-label space | the label's left minus the icon's right | `icon-label-space` |
-| extended width | the `.host`'s `DOMRect` width | the formula _container height + icon-to-label space + the label's width_ |
+| extended width | the space from the `.host`'s inline start to the icon's, from the label's inline end to the `.host`'s, and the `.host`'s width, from `DOMRect`s | the extended size set's `leading-space` and `trailing-space`, and _leading space + icon size + icon-to-label space + the label's width + trailing space_ |
 
 **Where the hovered level comes from.** No FAB package selects an elevation. The default colour's package names `md.comp.fab.tertiary.container.elevation` and `….hovered.container.elevation` by hand, and every other colour, tonal and extended FAB inherits them. So each row compares with its own set's Material token, resolved by `resolveMaterialTokens`, as the skill says for a named value. Every one of the twelve sets gives 8, so they all pass. The size sets have no elevation token, so the hovered rows are per colour.
 
-**The extended width.** The tertiary extended package gives `container.width` as a reference to `container.height`, so the width row is the formula over the rendered inputs. The reference changes nothing that renders today: every size package gives the same width and height, and they apply to the extended FAB too, so removing the reference leaves every row passing. The mutation of the width rows fixes the inline padding instead.
+**The extended width.** The row compares with Material's formula: _leading space + icon size + icon-to-label space + the label's rendered width + trailing space_, and compares the two spaces with the set's tokens. No FAB package selects `leading-space` or `trailing-space`, so the row resolves `md.comp.extended-fab.<size>.leading-space` and `.trailing-space` with `resolveMaterialTokens`, and reads `icon.size` and `icon-label-space` from the extended size's registered package. Small and medium pass. **Large is an expected failure in every engine,** titled and commented with #706: the FAB draws its inline padding as _(container width − icon size) / 2_, 30px for large, where Material's spaces are 28px. The repair of #706 makes it a plain row. The ruling is [`feature-proof-ruling-claude.md`](../reviews/fab-contract-1/feature-proof-ruling-claude.md).
 
 The file's earlier tracking row is in the typography row, and its per-colour line-height row is kept in the colour rows.
 
 ## Mutations
 
-[`probes/mutate.py`](probes/mutate.py), run at `aac06e8b0`; output: [`checks/mutations.txt`](checks/mutations.txt). Every mutation fails its rows:
+[`probes/mutate.py`](probes/mutate.py), run at `aac06e8b0`; output: [`checks/mutations.txt`](checks/mutations.txt). The width rows of the ruling, and the four mutations that read them, ran again on 2026-12-11 in Chromium, Firefox and WebKit; output: [`checks/width-rows.txt`](checks/width-rows.txt). Every mutation fails its rows:
 
 | Mutation | Fails |
 | --- | --- |
@@ -52,8 +52,10 @@ The file's earlier tracking row is in the typography row, and its per-colour lin
 | the icon size fixed at 24px | 8: medium's and large's sizes, icons and spaces |
 | the label colour unread | 6 extended colours |
 | the label's font size unread | 3 typography rows |
-| the icon-to-label space fixed at 8px | 4: medium's and large's spaces and widths |
-| the inline padding fixed to a 56px width | 4: medium's and large's sizes and widths |
+| the icon-to-label space fixed at 8px | 3: medium's and large's spaces, and medium's width |
+| the inline padding fixed to a 56px width | 3: medium's and large's sizes, and medium's width |
+| the large extended FAB's inline padding at Material's 28px (the review's) | large's width row, which passes and is reported as failed |
+| the large width row declared plain | itself: the spaces read 30px where Material's are 28px |
 | `fab.color.primary` registered as the default colour | the primary container colour; its icon colour is white either way |
 
 ## Verification
@@ -62,5 +64,7 @@ In slot b, Chromium only, on 2026-12-10, at `aac06e8b0`:
 
 - `tests/fab`, `tests/core/elevation.spec.browser.test.ts`, `tests/core/hover-layer.spec.browser.test.ts` and `tests/support/visual-contracts.node.test.ts`: 262 passed in 8 files. The FAB spec has 57 rows.
 - The changed files passed `fmt`, `lint-fix`, `fmt`, `lint` and the package's `typecheck`.
+
+On 2026-12-11, after the ruling, in slot c: the FAB spec in Chromium, Firefox and WebKit, 56 passed and 1 expected failure in each, and the changed files passed `fmt`, `lint-fix`, `fmt`, `lint` and the package's `typecheck`.
 
 **Limits.** The rows read each dimension on its own: a size in the default colour, and a colour in the default size. They don't read the layers' colour, which is `RF-77`'s.

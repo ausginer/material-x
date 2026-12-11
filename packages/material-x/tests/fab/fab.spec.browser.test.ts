@@ -338,25 +338,51 @@ describe.each(FAB_SIZE_CASES)(
       ).toBeCloseTo(pixels(values['icon-label-space']!), 3);
     });
 
-    // The extended package's container width is its container height, so the
-    // padding beside the icon is the one above it:
-    // extended width = container height + icon-to-label space + label width.
-    it('should derive the extended width from the container height and the label', async () => {
-      const values = await contract(testCase.extendedContract, [
-        'container.height',
-        'icon-label-space',
-      ]);
-      const fab = await createFAB({
-        size: testCase.attribute,
-        extended: true,
-      });
+    // Material's extended width is the leading space, the icon, the
+    // icon-to-label space, the label and the trailing space. No package selects
+    // the two spaces, so they are the size set's Material values.
+    // The large FAB draws 30px where Material's trailing space is 28px (#706).
+    const itFailsOnLarge = testCase.name === 'large' ? it.fails : it;
 
-      expect(boxOf(fab).getBoundingClientRect().width).toBeCloseTo(
-        pixels(values['container.height']!) +
-          pixels(values['icon-label-space']!) +
-          labelOf(fab).getBoundingClientRect().width,
-        3,
-      );
-    });
+    itFailsOnLarge(
+      `should space the extended icon and label by Material's leading and trailing space${testCase.name === 'large' ? ' (#706)' : ''}`,
+      async () => {
+        const leadingToken = `${testCase.extendedSet}.leading-space`;
+        const trailingToken = `${testCase.extendedSet}.trailing-space`;
+        const { values: spaces } = await commands.resolveMaterialTokens({
+          tokens: [leadingToken, trailingToken],
+        });
+        const values = await contract(testCase.extendedContract, [
+          'icon.size',
+          'icon-label-space',
+        ]);
+        const fab = await createFAB({
+          size: testCase.attribute,
+          extended: true,
+        });
+        const box = boxOf(fab).getBoundingClientRect();
+        const icon = iconOf(fab).getBoundingClientRect();
+        const label = labelOf(fab).getBoundingClientRect();
+        const leading = pixels(spaces[leadingToken]!);
+        const trailing = pixels(spaces[trailingToken]!);
+
+        expect([
+          icon.left - box.left,
+          box.right - label.right,
+          box.width,
+        ]).toEqual([
+          expect.closeTo(leading, 3),
+          expect.closeTo(trailing, 3),
+          expect.closeTo(
+            leading +
+              pixels(values['icon.size']!) +
+              pixels(values['icon-label-space']!) +
+              label.width +
+              trailing,
+            3,
+          ),
+        ]);
+      },
+    );
   },
 );

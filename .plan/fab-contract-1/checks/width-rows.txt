@@ -1,0 +1,86 @@
+# mutate.py, run from the repository's root on 2026-12-11 at 32bf273b3 with the width rows of #702's ruling, one engine at a time.
+## unmutated [chromium]
+      Tests  56 passed | 1 expected fail (57)
+## large-width-row-plain [chromium]: should fail the large extended width row, on the spaces alone
+     × should space the extended icon and label by Material's leading and trailing space (#706) 133ms
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 30, 30, 214.640625 ] to deeply equal [ NumberCloseTo 28 (3 digits), …(2) ]
+## material-padding-large [chromium]: should fail the large extended width row, which then passes and is reported as failed
+     × should space the extended icon and label by Material's leading and trailing space (#706) 68ms
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## inline-padding-fixed [chromium]: should fail the medium and large container sizes and the medium extended width
+     × should render the tokenized container size 132ms
+     × should space the extended icon and label by Material's leading and trailing space 75ms
+     × should render the tokenized container size 86ms
+      Tests  3 failed | 53 passed | 1 expected fail (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 56, 80 ] to deeply equal [ 80, 80 ]
+AssertionError: expected [ 14, 14, 162.09375 ] to deeply equal [ NumberCloseTo 26 (3 digits), …(2) ]
+AssertionError: expected [ 56, 96 ] to deeply equal [ 96, 96 ]
+## icon-label-space-unread [chromium]: should fail the medium and large icon-to-label spaces and the medium extended width
+     × should render the tokenized icon-to-label space 165ms
+     × should space the extended icon and label by Material's leading and trailing space 76ms
+     × should render the tokenized icon-to-label space 69ms
+      Tests  3 failed | 53 passed | 1 expected fail (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 8 to be close to 12, received difference is 4, but expected 0.0005
+AssertionError: expected [ 26, 26, 182.09375 ] to deeply equal [ NumberCloseTo 26 (3 digits), …(2) ]
+AssertionError: expected 8 to be close to 16, received difference is 8, but expected 0.0005
+## unmutated [firefox]
+      Tests  56 passed | 1 expected fail (57)
+## large-width-row-plain [firefox]: should fail the large extended width row, on the spaces alone
+     × should space the extended icon and label by Material's leading and trailing space (#706) 153ms
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 30, 30, 214.63333129882812 ] to deeply equal [ NumberCloseTo 28 (3 digits), …(2) ]
+## material-padding-large [firefox]: should fail the large extended width row, which then passes and is reported as failed
+     × should space the extended icon and label by Material's leading and trailing space (#706) 68ms
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## inline-padding-fixed [firefox]: should fail the medium and large container sizes and the medium extended width
+     × should render the tokenized container size 219ms
+     × should space the extended icon and label by Material's leading and trailing space 94ms
+     × should render the tokenized container size 163ms
+      Tests  3 failed | 53 passed | 1 expected fail (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 56, 80 ] to deeply equal [ 80, 80 ]
+AssertionError: expected [ 14, 14, 162.0833282470703 ] to deeply equal [ NumberCloseTo 26 (3 digits), …(2) ]
+AssertionError: expected [ 56, 96 ] to deeply equal [ 96, 96 ]
+## icon-label-space-unread [firefox]: should fail the medium and large icon-to-label spaces and the medium extended width
+     × should render the tokenized icon-to-label space 174ms
+     × should space the extended icon and label by Material's leading and trailing space 254ms
+     × should render the tokenized icon-to-label space 84ms
+      Tests  3 failed | 53 passed | 1 expected fail (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 8 to be close to 12, received difference is 4, but expected 0.0005
+AssertionError: expected [ 26, 26, 182.0833282470703 ] to deeply equal [ NumberCloseTo 26 (3 digits), …(2) ]
+## unmutated [webkit]
+      Tests  56 passed | 1 expected fail (57)
+## large-width-row-plain [webkit]: should fail the large extended width row, on the spaces alone
+     × should space the extended icon and label by Material's leading and trailing space (#706) 139ms
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 30, 30, 214.640625 ] to deeply equal [ NumberCloseTo 28 (3 digits), …(2) ]
+## material-padding-large [webkit]: should fail the large extended width row, which then passes and is reported as failed
+     × should space the extended icon and label by Material's leading and trailing space (#706) 65ms
+      Tests  1 failed | 56 passed (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## inline-padding-fixed [webkit]: should fail the medium and large container sizes and the medium extended width
+     × should render the tokenized container size 141ms
+     × should space the extended icon and label by Material's leading and trailing space 70ms
+     × should render the tokenized container size 65ms
+      Tests  3 failed | 53 passed | 1 expected fail (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 56, 80 ] to deeply equal [ 80, 80 ]
+AssertionError: expected [ 14, 14, 162.09375 ] to deeply equal [ NumberCloseTo 26 (3 digits), …(2) ]
+AssertionError: expected [ 56, 96 ] to deeply equal [ 96, 96 ]
+## icon-label-space-unread [webkit]: should fail the medium and large icon-to-label spaces and the medium extended width
+     × should render the tokenized icon-to-label space 197ms
+     × should space the extended icon and label by Material's leading and trailing space 93ms
+     × should render the tokenized icon-to-label space 68ms
+      Tests  3 failed | 53 passed | 1 expected fail (57)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 8 to be close to 12, received difference is 4, but expected 0.0005
+AssertionError: expected [ 26, 26, 182.09375 ] to deeply equal [ NumberCloseTo 26 (3 digits), …(2) ]

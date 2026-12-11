@@ -1,8 +1,11 @@
 # The implementer's mutations of #137's FAB visual contract. Each mutation
-# edits one file, runs the FAB's spec in Chromium, and writes the file back.
+# edits one file, runs the FAB's spec in the engines of MX_TEST_ENGINES,
+# Chromium by default, and writes the file back.
 #
 # Run from the repository's root: python3 .plan/fab-contract-1/probes/mutate.py
 # [name…]
+import os
+import re
 import subprocess
 import sys
 
@@ -76,19 +79,35 @@ MUTATIONS = {
             '    gap: var(--md-fab-icon-label-space, var(--_icon-label-space));',
             '    gap: 8px;',
         ),
-        'the medium and large icon-to-label spaces and extended widths',
+        'the medium and large icon-to-label spaces and the medium extended '
+        'width',
     ),
-    # The extended package's `container.width` reference changes nothing
-    # that renders: every size package gives the same width and height, and
-    # the size packages apply to the extended FAB too. So the width rows
-    # read the padding that the width gives.
+    # The inline padding read from a 56px width: the medium and large FABs'
+    # spaces are then no longer Material's leading and trailing space.
     'inline-padding-fixed': (
         DEFAULT_CSS,
         replace(
             '          var(--md-fab-container-width, var(--_container-width)) -',
             '          56px -',
         ),
-        'the medium and large container sizes and extended widths',
+        'the medium and large container sizes and the medium extended width',
+    ),
+    # The large row declared a plain row, to read why it fails: the spaces
+    # are 30px where Material's are 28px (#706).
+    'large-width-row-plain': (
+        f'{MX}/{SPEC}',
+        replace("testCase.name === 'large' ? it.fails : it", 'it'),
+        'the large extended width row, on the spaces alone',
+    ),
+    # The review's mutation: the large extended FAB's inline padding at
+    # Material's leading and trailing space, as #706 repairs it.
+    'material-padding-large': (
+        EXTENDED_CSS,
+        lambda text: text
+        + "\n:host([size='large'][extended='open']) .host {\n"
+        + '  padding-inline: 28px;\n}\n',
+        'the large extended width row, which then passes and is reported '
+        'as failed',
     ),
     'primary-is-default-colour': (
         REGISTRY,
@@ -118,9 +137,13 @@ for name in sys.argv[1:] or MUTATIONS:
         lines = [
             line.rstrip()
             for line in (result.stdout + result.stderr).splitlines()
-            if line.lstrip().startswith('×') or 'Tests ' in line
+            if line.lstrip().startswith('×')
+            or 'Tests ' in line
+            or 'AssertionError' in line
+            or re.match(r'^\s*[-+] {2,}\S', line)
         ]
-        print(f'## {name}: should fail {expected}')
+        engines = os.environ.get('MX_TEST_ENGINES', 'chromium')
+        print(f'## {name} [{engines}]: should fail {expected}')
         print('\n'.join(lines) or '(no output)')
     finally:
         with open(file, 'w') as handle:
