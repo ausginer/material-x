@@ -33,15 +33,15 @@ Structure, variants, sizing model, connected corner morphing, and the standard p
 - **Between-space (gap):** `2px` at every size ✅ (spec: 2dp at every size).
 - **Outer corners full, inner corners square:** child buttons render asymmetric radii — e.g. first button `20px 8px 8px 20px`, last `8px 20px 20px 8px` (S) — matching the "outer fully round, inner square" model ✅.
 - **Selection morph:** a selected button (`::slotted(:state(checked))`) is a full pill at every size, in a round or a square group, whatever its position. Its inner corners take `md.comp.button-group.connected.<size>.selected.inner-corner.corner-size` (50%, drawn as half the button's height), and its outer corners take the group's `container.shape` (full) instead of the button's own toggle shape ✅.
-- **Press morph:** a pressed button (`::slotted(:active)`) takes `pressed.inner-corner.corner-size` on its inner corners (4dp for XS to M, 12dp for L, 16dp for XL), and its outer corners are unchanged. A selected button that is pressed takes the pressed inner corners until it is released (`repo:RF-56`).
+- **Press morph:** a pressed button takes `pressed.inner-corner.corner-size` on its inner corners (4dp for XS to M, 12dp for L, 16dp for XL), and its outer corners are unchanged. The group declares the pressed inner corner on each member at rest, and the member mixes it in by its press, which a spring moves (`repo:RD-156`). A selected button that is pressed takes the pressed inner corners until it is released (`repo:RF-56`).
 - Neither morph affects adjacent buttons ✅ (matches "connected groups only affect the shape of the button being selected/activated"). `--md-button-group-inner-corner-size` overrides the resting inner corners only.
 
 ### Standard group — press interaction (verified in source)
 
 Spec: "pressing a button changes its width, shape, and padding, which adjusts the width of buttons directly next to it." Implementation matches:
 
-- On `pointerdown`, `button-group.ts` sets `--_interaction-direction-leading/` `trailing = -1` on the **neighbours** (shrinking their padding), while the pressed button's own `::slotted(:active)` rule sets `+1` (growing its padding), scaled by `--_interaction-width-multiplier` (`0.15` = the spec's 15%). ✅
-- The pressed **shape** morph is handled by the button itself (`:active` corner morph, verified in the button review). ✅
+- A pressed member's `.host` grows its inline padding by `--_interaction-width-multiplier` (`0.15` = the spec's 15%) on each side that has a neighbour, and each neighbour's `.host` shrinks the padding that faces it by the same. The member's press and its neighbours' move on springs that start in the same task, with the group's `pressed.item.width.motion.spring` tokens, so the group keeps its width through the press (`repo:RD-156` property 5). Before #522, the group set the padding on the member's host, whose `display` is `contents`, so the interaction drew nothing. ✅
+- The pressed **shape** morph is handled by the button itself, on the same press (verified in the button review). ✅
 
 ### Standard between-space — token values (compiled CSS)
 

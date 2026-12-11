@@ -1,0 +1,96 @@
+# probes/group-live.browser.test.ts, copied to tests/button-group/ and removed after, at 43614f76a
+# box: the group's own width. rest and deviation: the members' extent, first .host's left to last .host's right
+
+== none in chromium
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.015625,"starts":[null,null],"ready":[2179.3760000000475,2179.3760000000475],"frames":33}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.03125,"starts":[null,null,null],"ready":[2862.6820000063162,2862.6820000063162,2862.6820000063162],"frames":33}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.015625,"starts":[null,null],"ready":[3545.987999998033,3545.987999998033],"frames":33}
+      Tests  3 passed (3)
+== none in firefox
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":0,"starts":[null,null],"ready":[2010.98,2010.98],"frames":33}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":0,"starts":[null,null,null],"ready":[2676.86,2676.86,2676.86],"frames":33}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":0,"starts":[null,null],"ready":[3344.18,3344.18],"frames":33}
+      Tests  3 passed (3)
+== none in webkit
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.015625,"starts":[1863,1863],"ready":[1863,1863],"frames":31}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.03125,"starts":[null,null,null],"ready":[2549,2549,2549],"frames":34}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.015625,"starts":[null,null],"ready":[3216,3216],"frames":33}
+      Tests  3 passed (3)
+== squeeze-next-frame in chromium
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.03125,"starts":[null,null],"ready":[1800.7010000001173,1800.7010000001173],"frames":33}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.0625,"starts":[null,null,null],"ready":[2484.007000006386,2484.007000006386,2484.007000006386],"frames":33}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.03125,"starts":[null,null],"ready":[3167.312999998103,3167.312999998103],"frames":33}
+      Tests  3 passed (3)
+== squeeze-next-frame in firefox
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":0.0500030517578125,"starts":[null,null],"ready":[1651.94,1651.94],"frames":32}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":0.100006103515625,"starts":[null],"ready":[2317.76,2317.76,2317.76],"frames":33}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":0.0500030517578125,"starts":[null],"ready":[3001.28,3001.28],"frames":33}
+      Tests  3 passed (3)
+== squeeze-next-frame in webkit
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.546875,"starts":[null],"ready":[1631,1631],"frames":33}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":1.375,"starts":[null],"ready":[2386,2386,2386],"frames":30}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":0.546875,"starts":[null],"ready":[3046,3046],"frames":34}
+   × should keep the group’s width on the clock for a press of member 0 held 100 ms 832ms
+   × should keep the group’s width on the clock for a press of member 1 held 100 ms 655ms
+   × should keep the group’s width on the clock for a press of member 2 held 100 ms 659ms
+AssertionError: expected 0.546875 to be less than 0.5
+AssertionError: expected 1.375 to be less than 0.5
+      Tests  3 failed (3)
+== squeeze-late in chromium
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":1.703125,"starts":[null],"ready":[1584.9939999898197],"frames":33}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":3.4375,"starts":[null],"ready":[2351.6299999901094],"frames":33}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":1.703125,"starts":[null],"ready":[3051.601999992272],"frames":33}
+   × should keep the group’s width on the clock for a press of member 0 held 100 ms 854ms
+   × should keep the group’s width on the clock for a press of member 1 held 100 ms 692ms
+   × should keep the group’s width on the clock for a press of member 2 held 100 ms 691ms
+AssertionError: expected 1.703125 to be less than 0.5
+AssertionError: expected 3.4375 to be less than 0.5
+      Tests  3 failed (3)
+== squeeze-late in firefox
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":1.7166748046875,"starts":[null],"ready":[1516.82],"frames":33}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":3.3333282470703125,"starts":[null],"ready":[2516.82],"frames":33}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":1.6666717529296875,"starts":[null],"ready":[3333.4],"frames":32}
+   × should keep the group’s width on the clock for a press of member 0 held 100 ms 1019ms
+   × should keep the group’s width on the clock for a press of member 1 held 100 ms 836ms
+   × should keep the group’s width on the clock for a press of member 2 held 100 ms 760ms
+AssertionError: expected 1.7166748046875 to be less than 0.5
+      Tests  3 failed (3)
+== squeeze-late in webkit
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":2.171875,"starts":[null],"ready":[1427],"frames":33}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":4.28125,"starts":[null],"ready":[2183],"frames":32}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":2.171875,"starts":[null],"ready":[2828],"frames":31}
+   × should keep the group’s width on the clock for a press of member 0 held 100 ms 823ms
+   × should keep the group’s width on the clock for a press of member 1 held 100 ms 665ms
+   × should keep the group’s width on the clock for a press of member 2 held 100 ms 652ms
+AssertionError: expected 2.171875 to be less than 0.5
+AssertionError: expected 4.28125 to be less than 0.5
+      Tests  3 failed (3)
+== squeeze-half in chromium
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":1.296875,"starts":[null,null],"ready":[2046.143999992637,2046.143999992637],"frames":33}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":2.59375,"starts":[null,null,null],"ready":[2812.7799999929266,2812.7799999929266,2812.7799999929266],"frames":33}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":1.296875,"starts":[null,null],"ready":[3496.0859999991953,3496.0859999991953],"frames":33}
+   × should keep the group’s width on the clock for a press of member 0 held 100 ms 851ms
+   × should keep the group’s width on the clock for a press of member 1 held 100 ms 691ms
+   × should keep the group’s width on the clock for a press of member 2 held 100 ms 673ms
+AssertionError: expected 1.296875 to be less than 0.5
+AssertionError: expected 2.59375 to be less than 0.5
+      Tests  3 failed (3)
+== squeeze-half in firefox
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":1.3166656494140625,"starts":[null,null],"ready":[1677,1677],"frames":33}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":2.5666656494140625,"starts":[null,null,null],"ready":[2577.28,2577.28,2577.28],"frames":32}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.68333435058594,"deviation":1.2833251953125,"starts":[null,null],"ready":[3310.94,3310.94],"frames":32}
+   × should keep the group’s width on the clock for a press of member 0 held 100 ms 900ms
+   × should keep the group’s width on the clock for a press of member 1 held 100 ms 799ms
+   × should keep the group’s width on the clock for a press of member 2 held 100 ms 725ms
+AssertionError: expected 1.3166656494140625 to be less than 0.5
+      Tests  3 failed (3)
+== squeeze-half in webkit
+{"index":0,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":1.296875,"starts":[null,null],"ready":[1694,1694],"frames":34}
+{"index":1,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":2.59375,"starts":[null,null,null],"ready":[2483,2483,2483],"frames":31}
+{"index":2,"box":1232,"boxAfter":1232,"rest":208.703125,"deviation":1.28125,"starts":[null,null],"ready":[3176,3176],"frames":33}
+   × should keep the group’s width on the clock for a press of member 0 held 100 ms 868ms
+   × should keep the group’s width on the clock for a press of member 1 held 100 ms 668ms
+   × should keep the group’s width on the clock for a press of member 2 held 100 ms 698ms
+AssertionError: expected 1.296875 to be less than 0.5
+AssertionError: expected 2.59375 to be less than 0.5
+      Tests  3 failed (3)

@@ -1,0 +1,25 @@
+$ node .scripts/mdx-snippets.ts   # every .mdx at de1e960cb
+exit 0
+
+files it globs: 36 (git ls-files '*.mdx' outside .scripts/fixtures: 36)
+
+$ node .scripts/mdx-snippets.ts .scripts/fixtures/mdx-snippets/blank-line.mdx
+.scripts/fixtures/mdx-snippets/blank-line.mdx: the formatter rewrites export cssSnippet or joins the line after it, as it does after a blank line in an export's template literal
+exit 1
+
+$ node .scripts/mdx-snippets.ts <shape.mdx at f5b0ee879>
+shape.mdx@f5b0ee879: the formatter rewrites export morphSnippet or joins the line after it, as it does after a blank line in an export's template literal
+shape.mdx@f5b0ee879: the formatter rewrites export overrideSnippet or joins the line after it, as it does after a blank line in an export's template literal
+exit 1
+
+$ oxfmt -c .oxfmtrc.json --check <shape.mdx at f5b0ee879>
+Checking formatting...
+
+All matched files use the correct format.
+exit 0
+
+$ oxfmt -c .oxfmtrc.json --check packages/material-x/src/shape/shape.mdx   # at de1e960cb
+Checking formatting...
+
+All matched files use the correct format.
+exit 0

@@ -44,35 +44,33 @@
     var(--_trailing-button-trailing-space) + var(--_menu-icon-offset)
   );
   --_icon-size: var(--_trailing-button-icon-size);
-
-  transition: border-radius var(--_menu-button-press-duration)
-    var(--_menu-button-press-easing);
 }
 
 /*
  * A pressed part keeps the outer corners it has at rest, in place of the
- * button's pressed shape. A disabled part has no pressed shape, and the
- * `:where()` leaves the specificity that the open rule below depends on.
+ * button's pressed shape (`repo:RD-156` property 4).
  */
-.lead:active:where(:not(:state(disabled))),
-.tail:active:where(:not(:state(disabled))) {
-  --_container-shape: var(--_shape-full);
+.lead,
+.tail {
+  --_container-shape-pressed: var(--_shape-full);
 }
 
-.lead:state(square):active:where(:not(:state(disabled))),
-.tail:state(square):active:where(:not(:state(disabled))) {
-  --_container-shape: var(--_container-shape-square);
+.lead:state(square),
+.tail:state(square) {
+  --_container-shape-pressed: var(--_container-shape-square);
 }
 
 /*
- * An open split button's trailing part is a pill, in any state, and its
- * chevron is turned. The pill's rule has the pressed square rule's
- * specificity and comes after it.
+ * An open split button's trailing part is a pill, at rest and pressed, and
+ * its chevron is turned. The pill's rule has the square rule's specificity
+ * and comes after it.
  */
 :host(:state(open)) {
   .tail {
     --_container-shape: var(--_shape-full);
+    --_container-shape-pressed: var(--_shape-full);
     --_inner-corner: var(--_shape-full);
+    --_inner-corner-pressed: var(--_shape-full);
   }
 
   .arrow {

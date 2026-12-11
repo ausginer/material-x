@@ -57,11 +57,12 @@ const PARTS = ':is(mx-button, mx-icon-button)';
  * part with the keyboard's focus, take the hovered package: Material gives no
  * focused inner corner and draws it as the hovered one. A part's host matches
  * `:focus` and never `:focus-visible`, so the keyboard's focus is the part's
- * `focus-visible` state. Only a pressed part of an enabled split button takes
- * the pressed package.
+ * `focus-visible` state. The pressed inner corner applies to each part at rest
+ * under its pressed name, and the part's press mixes it in (`repo:RD-156`
+ * property 4).
  *
- * Each state's selector is one pseudo-class more specific than its size's
- * resting one, and pressed, rendered after hovered and focused, wins over them.
+ * The hovered selector is one pseudo-class more specific than its size's
+ * resting one.
  */
 function createPartRenderer(size: Sizes): DeclarationBlockRenderer {
   const host = selector(
@@ -82,12 +83,6 @@ function createPartRenderer(size: Sizes): DeclarationBlockRenderer {
             `${host} ${PARTS}:state(focus-visible)`,
           ],
         };
-      case 'pressed':
-        return {
-          path,
-          declarations,
-          selectors: [`${host} ${PARTS}:active${notDisabled}`],
-        };
       default:
         return null;
     }
@@ -103,6 +98,9 @@ const createPackage = (
       .set(`${SET_BASE_NAME}.${size}`)
       .group(groupButtonTokens)
       .select(sizeAllowedTokensSelector)
+      .append('default', {
+        'inner-corner.corner-size.pressed': `${SET_BASE_NAME}.${size}.inner-corner.pressed.corner-size`,
+      })
       .extend(createButtonExtensions())
       .adjustTokens(fixFullShape)
       .renderDeclarations(createPartRenderer(size)),

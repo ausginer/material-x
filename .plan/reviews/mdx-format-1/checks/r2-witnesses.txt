@@ -1,0 +1,28 @@
+# #683's feature proof against #678 r2 (RD-158), at 781a6a6ab in slot e, on 2026-12-10.
+
+## Property 1
+$ sha256sum .plan/mdx-format-1/probes/blank-line.mdx packages/material-x/src/shape/shape.mdx
+bc4ca4f7d5e9bab62559e023704f38612dea894cb1947763392a01bb5eafe133  .plan/mdx-format-1/probes/blank-line.mdx
+bc113f7e4bde5e5e006da74bc31ea7e30fc94dfdc4a699e30b438912b7f848be  packages/material-x/src/shape/shape.mdx
+$ aube exec just fmt-check   # root: exit 0; lines naming an .mdx file: 0
+
+All matched files use the correct format.
+Finished in 183ms on 1838 files using 12 threads.
+$ aube exec just fmt   # root: exit 0, then sha256sum -c: both OK; git status --short: empty
+$ cd packages/material-x && aube exec just fmt src/shape/shape.mdx
+oxfmt -c ../../.oxfmtrc.json src/shape/shape.mdx
+Expected at least one target file. All matched files may have been excluded by ignore rules.
+error: recipe `fmt` failed on line 89 with exit code 2   # shape.mdx sha256: OK
+$ aube exec -- oxfmt --list-different .plan/mdx-format-1/probes/blank-line.mdx   # unmutated
+Expected at least one target file. All matched files may have been excluded by ignore rules.   # exit 2
+# Mutation: "**/*.mdx" removed from .oxfmtrc.json's ignorePatterns, then the same command:
+.plan/mdx-format-1/probes/blank-line.mdx   # exit 1
+# Under the mutation, oxfmt --list-different src in packages/material-x lists 0 .mdx files.
+
+## Property 2
+$ ls .scripts/mdx-snippets.ts .scripts/mdx-snippets.node.test.ts .scripts/fixtures/mdx-snippets   # each: No such file or directory
+$ git grep -n 'mdx-snippets\|acorn-jsx\|"acorn"' outside the records and the lockfile   # no match
+# The root Justfile's lint recipe is main's, byte for byte. The root package.json is main's.
+$ aube exec just lint   # root: exit 0
+oxlint --ignore-pattern 'packages/**' .
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --ignore-pattern 'packages/**' .

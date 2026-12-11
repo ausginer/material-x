@@ -220,23 +220,25 @@ const CASES: readonly Case[] = [
     const html = `<mx-button${color ? ` color="${color}"` : ''}>Label</mx-button>`;
 
     return [
+      // The corner's resting value has the transition, and the press moves
+      // the corner on a spring (`repo:RD-156` property 6).
       {
         name: `mx-button ${color ?? 'filled'}`,
         mount: () => mount(html),
-        expects: 'border-radius',
+        expects: '--_rest-outer-corner',
       },
       {
         name: `mx-button ${color ?? 'filled'}, pressed`,
         mount: () => mount(html),
         act: press,
-        expects: 'border-radius',
+        expects: '--_rest-outer-corner',
       },
     ];
   }),
   {
     name: 'mx-split-button, closed',
     mount: () => mount('<mx-split-button>Label</mx-split-button>'),
-    expects: 'border-radius',
+    expects: '--_rest-outer-corner',
   },
   {
     name: 'mx-split-button, open',
@@ -410,11 +412,6 @@ const CASES: readonly Case[] = [
 const PUBLIC_DURATIONS: ReadonlyArray<
   readonly [property: string, html: string, motion: string]
 > = [
-  [
-    '--md-button-press-duration',
-    '<mx-button>Label</mx-button>',
-    'border-radius',
-  ],
   [
     '--md-checkbox-check-duration',
     '<mx-checkbox checked></mx-checkbox>',
@@ -698,7 +695,7 @@ function eachRow<T>(
 describe.skipIf(server.provider !== 'playwright')(
   'repo:RD-153 property 1: the multiplier in nested shadow trees',
   () => {
-    it('should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s border radius under reduced motion', async () => {
+    it('should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s resting corner under reduced motion', async () => {
       await setReducedMotion(true);
       const split = mount('<mx-split-button>Label</mx-split-button>');
       await nextFrame();
@@ -707,7 +704,9 @@ describe.skipIf(server.provider !== 'playwright')(
       )!;
       const inner = split.shadowRoot!.querySelector('mx-button')!;
       const reading = readDurations(inner);
-      const radius = keysOf(reading, 'border-radius');
+      // The corner's resting value has the transition, and the press moves
+      // the corner on a spring (`repo:RD-156` property 6).
+      const radius = keysOf(reading, '--_rest-outer-corner');
 
       expect(
         [split, group, inner].map((host) =>

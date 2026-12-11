@@ -1,0 +1,10 @@
+# 43614f76a with origin/main at 1e2b8aba5 merged without a commit in slot e, the conflict in
+# tests/reduced-motion.browser.test.ts resolved to main's side of the hunk, then aborted
+# MX_TEST_ENGINES=chromium aube exec just test tests/reduced-motion.browser.test.ts tests/reduced-motion-document.browser.test.ts tests/button/press.browser.test.ts
+     × should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s border radius under reduced motion 460ms
+AssertionError: expected [] to not deeply equal []
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 149 passed (150)
+
+# The same row with keysOf(reading, '--_rest-outer-corner') in place of 'border-radius', -t 'nested shadow trees'
+      Tests  1 passed | 87 skipped (88)

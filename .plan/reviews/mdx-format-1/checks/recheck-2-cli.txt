@@ -1,0 +1,69 @@
+# at 503a3f96f, oxfmt 0.78.0, acorn 8.19.0, acorn-jsx 5.3.2; each file written to a scratch directory, named here by its basename
+$ cat jsx-export.mdx
+import { Meta } from '@storybook/addon-docs/blocks';
+
+export const icon = <span>add</span>;
+export const cssSnippet = `a {
+  color: red;
+}`;
+
+# Page
+
+$ oxfmt -c .oxfmtrc.json --check jsx-export.mdx
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 94ms on 2 files using 12 threads.
+exit 0
+
+$ node .scripts/mdx-snippets.ts jsx-export.mdx
+exit 0
+
+$ cat comment-blank-line.mdx
+export const a = 1;
+/* One.
+
+Two. \*/
+
+export const cssSnippet = `a {
+  color: red;
+}`;
+
+# Page
+
+Text.
+
+$ oxfmt -c .oxfmtrc.json --check comment-blank-line.mdx
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 88ms on 2 files using 12 threads.
+exit 0
+
+$ node .scripts/mdx-snippets.ts comment-blank-line.mdx
+comment-blank-line.mdx:1: the ESM block doesn't parse, or the formatter changes a template literal of the statement or joins the line after it
+exit 1
+
+$ cat hard-break-export.mdx
+export const cssSnippet = `a {
+  color: red;
+}`;
+
+# Page
+
+Components that\
+export a slot are listed below.
+
+$ oxfmt -c .oxfmtrc.json --check hard-break-export.mdx
+Checking formatting...
+
+All matched files use the correct format.
+Finished in 143ms on 2 files using 12 threads.
+exit 0
+
+$ node .scripts/mdx-snippets.ts hard-break-export.mdx
+hard-break-export.mdx:8: the ESM block doesn't parse, or the formatter changes a template literal of the statement or joins the line after it
+exit 1
+
+$ node .scripts/mdx-snippets.ts   # the tree
+exit 0

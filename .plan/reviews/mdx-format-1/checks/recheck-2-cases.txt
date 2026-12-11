@@ -1,0 +1,40 @@
+# node .plan/reviews/mdx-format-1/probes/recheck-2-cases.ts, at 503a3f96f; name@line, null: a block that doesn't parse
+## JSX whose children span a blank line
+formatter passes until stable: 1; literals changed: none
+  committed file: "export const icon = (\n  <span>\n\n    add\n\n  </span>\n);\nexport const cssSnippet = `a {\n  color: red;\n}`;\n\n<Meta of={Stories} />\n\n# Page\n\nText.\n"
+committed file compiles: yes
+check on the source: [cssSnippet@7]; on the committed file: []
+## a block comment that spans a blank line, between two exports
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {   color: red; }`"
+  committed file: "export const a = 1;\n/* One.\n\nTwo. \\*/ export const cssSnippet = `a {   color: red; }`;\n\n<Meta of={Stories} />\n\n# Page\n\nText.\n"
+committed file compiles: yes
+check on the source: [null@1, cssSnippet@5]; on the committed file: [null@1]
+## a paragraph whose second line starts with "export "
+formatter passes until stable: 1; literals changed: none
+  committed file: "export const cssSnippet = `a {\n  color: red;\n}`;\n\n<Meta of={Stories} />\n\n# Page\n\nText.\n\nComponents that export a slot are listed below.\n"
+committed file compiles: yes
+check on the source: [cssSnippet@1, null@12]; on the committed file: []
+## a paragraph whose second line starts with "import "
+formatter passes until stable: 1; literals changed: none
+  committed file: "export const cssSnippet = `a {\n  color: red;\n}`;\n\n<Meta of={Stories} />\n\n# Page\n\nText.\n\nThe styles need an import of the tokens first.\n"
+committed file compiles: yes
+check on the source: [cssSnippet@1, null@12]; on the committed file: []
+## a paragraph whose line starts with "export " in a file with no snippet
+formatter passes until stable: 1; literals changed: none
+  committed file: "import { Meta } from '@storybook/addon-docs/blocks';\n\n<Meta of={Stories} />\n\n# Page\n\nText.\n\nComponents that export a slot are listed below.\n"
+committed file compiles: yes
+check on the source: [null@10]; on the committed file: []
+## a block comment that spans a blank line, as the formatter commits it
+formatter passes until stable: 0; literals changed: none
+committed file compiles: yes
+check on the source: [null@1]; on the committed file: [null@1]
+## a block comment that spans a blank line, in a block with no template literal, the file formatted
+formatter passes until stable: 1; literals changed: none
+  committed file: "export const a = 1;\n/* One.\n\nTwo. \\*/\n\nexport const cssSnippet = `a {\n  color: red;\n}`;\n\n<Meta of={Stories} />\n\n# Page\n\nText.\n"
+committed file compiles: yes
+check on the source: [null@1, cssSnippet@6]; on the committed file: [null@1]
+## a paragraph whose line after a hard break starts with "export "
+formatter passes until stable: 0; literals changed: none
+committed file compiles: yes
+check on the source: [null@12]; on the committed file: [null@12]

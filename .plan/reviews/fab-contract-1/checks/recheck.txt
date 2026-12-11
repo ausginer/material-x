@@ -1,0 +1,38 @@
+# python3 .plan/reviews/fab-contract-1/probes/recheck-mutations.py chromium,firefox,webkit, in slot d at ad6d33ef5 on 2026-12-11, one engine at a time with nothing else running
+## unmutated: no mutation [chromium] Tests  56 passed | 1 expected fail (57)
+## unmutated: no mutation [firefox] Tests  56 passed | 1 expected fail (57)
+## unmutated: no mutation [webkit] Tests  56 passed | 1 expected fail (57)
+## material-padding-large: the large extended FAB's inline padding at Material's 28px [chromium] Tests  1 failed | 56 passed (57)
+  - mx-fab large size contract > should space the extended icon and label by Material's leading and trailing space (#706)
+     Error: Expect test to fail
+## material-padding-large: the large extended FAB's inline padding at Material's 28px [firefox] Tests  1 failed | 56 passed (57)
+  - mx-fab large size contract > should space the extended icon and label by Material's leading and trailing space (#706)
+     Error: Expect test to fail
+## material-padding-large: the large extended FAB's inline padding at Material's 28px [webkit] Tests  1 failed | 56 passed (57)
+  - mx-fab large size contract > should space the extended icon and label by Material's leading and trailing space (#706)
+     Error: Expect test to fail
+## small-trailing-space: the small extended FAB's trailing space at 20px, its leading space kept [chromium] Tests  1 failed | 55 passed | 1 expected fail (57)
+  - mx-fab default size contract > should space the extended icon and label by Material's leading and trailing space
+     AssertionError: expected [ 16, 20, 137.390625 ] to deeply equal [ NumberCloseTo 16 (3 digits), …(2) ]
+## small-trailing-space: the small extended FAB's trailing space at 20px, its leading space kept [firefox] Tests  1 failed | 55 passed | 1 expected fail (57)
+  - mx-fab default size contract > should space the extended icon and label by Material's leading and trailing space
+     AssertionError: expected [ 16, 20, 137.39999389648438 ] to deeply equal [ NumberCloseTo 16 (3 digits), …(2) ]
+## small-trailing-space: the small extended FAB's trailing space at 20px, its leading space kept [webkit] Tests  1 failed | 55 passed | 1 expected fail (57)
+  - mx-fab default size contract > should space the extended icon and label by Material's leading and trailing space
+     AssertionError: expected [ 16, 20, 137.390625 ] to deeply equal [ NumberCloseTo 16 (3 digits), …(2) ]
+## medium-leading-space: the medium extended FAB's leading space at 22px, its trailing space kept [chromium] Tests  1 failed | 55 passed | 1 expected fail (57)
+  - mx-fab medium size contract > should space the extended icon and label by Material's leading and trailing space
+     AssertionError: expected [ 22, 26, 182.09375 ] to deeply equal [ NumberCloseTo 26 (3 digits), …(2) ]
+## medium-leading-space: the medium extended FAB's leading space at 22px, its trailing space kept [firefox] Tests  1 failed | 55 passed | 1 expected fail (57)
+  - mx-fab medium size contract > should space the extended icon and label by Material's leading and trailing space
+     AssertionError: expected [ 22, 26, 182.0833282470703 ] to deeply equal [ NumberCloseTo 26 (3 digits), …(2) ]
+## medium-leading-space: the medium extended FAB's leading space at 22px, its trailing space kept [webkit] Tests  1 failed | 55 passed | 1 expected fail (57)
+  - mx-fab medium size contract > should space the extended icon and label by Material's leading and trailing space
+     AssertionError: expected [ 22, 26, 182.09375 ] to deeply equal [ NumberCloseTo 26 (3 digits), …(2) ]
+
+# git merge-tree --write-tree --name-only origin/main ad6d33ef5, origin/main at dd0da909a
+packages/material-x/tests/support/visual-contracts.node.ts
+
+Auto-merging packages/material-x/tests/support/visual-contracts.node.ts
+CONFLICT (content): Merge conflict in packages/material-x/tests/support/visual-contracts.node.ts
+# GitHub: PR #702 mergeable CONFLICTING; check runs on ad6d33ef5: 0
