@@ -1,0 +1,39 @@
+# node ../../.plan/call-macros-1/probes/trait-copy.ts, from packages/macros at f5b0ee879, Node v26.13.1
+## macros first
+component.ts after the macros' transform: calls stamp: false, imports stamp: false
+component.ts after every transform: calls stamp: false, imports stamp: true
+the bundle's result: "[component]"
+component.ts after every transform:
+import { impl as __mxflat_impl } from "@ydinjs/core/traits/composition.js";
+import { $greeter as __mxflat_lnk_1d21eb98 } from "./greeter.ts";
+import { stamp as __mxflat_lnk_6650d4ab } from "./stamp.ts";
+import { Base } from "./base.ts";
+class Component extends Base {
+	greet(name) {
+		return __mxflat_lnk_6650d4ab(name);
+	}
+	static {
+		__mxflat_impl(this, __mxflat_lnk_1d21eb98);
+	}
+}
+export const result = new Component().greet("component");
+
+## flattener first
+component.ts after the macros' transform: calls stamp: false, imports stamp: false
+component.ts after every transform: calls stamp: false, imports stamp: true
+the bundle's result: "[component]"
+component.ts after every transform:
+import { impl as __mxflat_impl } from "@ydinjs/core/traits/composition.js";
+import { $greeter as __mxflat_lnk_1d21eb98 } from "./greeter.ts";
+import { stamp as __mxflat_lnk_6650d4ab } from "./stamp.ts";
+import { Base } from "./base.ts";
+class Component extends Base {
+	greet(name) {
+		return __mxflat_lnk_6650d4ab(name);
+	}
+	static {
+		__mxflat_impl(this, __mxflat_lnk_1d21eb98);
+	}
+}
+export const result = new Component().greet("component");
+

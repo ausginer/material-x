@@ -16,6 +16,11 @@ import '../src/card/button-card.ts';
 import '../src/card/card.ts';
 import '../src/card/link-card.ts';
 import '../src/checkbox/checkbox.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/chip/filter-chip.ts';
+import '../src/chip/input-chip.ts';
+import '../src/chip/suggestion-chip.ts';
 import '../src/dialog/dialog.ts';
 import '../src/snackbar/snackbar.ts';
 import '../src/fab/fab.ts';
@@ -220,23 +225,25 @@ const CASES: readonly Case[] = [
     const html = `<mx-button${color ? ` color="${color}"` : ''}>Label</mx-button>`;
 
     return [
+      // The corner's resting value has the transition, and the press moves
+      // the corner on a spring (`repo:RD-156` property 6).
       {
         name: `mx-button ${color ?? 'filled'}`,
         mount: () => mount(html),
-        expects: 'border-radius',
+        expects: '--_rest-outer-corner',
       },
       {
         name: `mx-button ${color ?? 'filled'}, pressed`,
         mount: () => mount(html),
         act: press,
-        expects: 'border-radius',
+        expects: '--_rest-outer-corner',
       },
     ];
   }),
   {
     name: 'mx-split-button, closed',
     mount: () => mount('<mx-split-button>Label</mx-split-button>'),
-    expects: 'border-radius',
+    expects: '--_rest-outer-corner',
   },
   {
     name: 'mx-split-button, open',
@@ -406,15 +413,44 @@ const CASES: readonly Case[] = [
   ),
 ];
 
+/**
+ * The chips, each hovered (`repo:RD-154` property 16): an elevated chip changes
+ * its level, and an input chip, which is flat, its state layer.
+ */
+const CHIPS: readonly Case[] = [
+  ...['assist', 'filter', 'suggestion'].map((variant): Case => ({
+    name: `mx-${variant}-chip elevated, hovered`,
+    mount: () =>
+      mount(`<mx-${variant}-chip elevated>Label</mx-${variant}-chip>`),
+    act: hover,
+    expects: '',
+  })),
+  {
+    name: 'mx-input-chip, hovered',
+    mount: () =>
+      mount(
+        '<mx-input-chip removelabel="Remove label">A longer label</mx-input-chip>',
+      ),
+    act: hover,
+    expects: '',
+  },
+  {
+    name: 'mx-chip-set, with an elevated chip hovered',
+    mount: () =>
+      mount(
+        '<mx-chip-set aria-label="Chips"><mx-assist-chip elevated>Label</mx-assist-chip></mx-chip-set>',
+      ),
+    act: async (set) => {
+      await hover(set.firstElementChild as HTMLElement);
+    },
+    expects: '',
+  },
+];
+
 /** A public duration of 1s, set on the element that reads it. */
 const PUBLIC_DURATIONS: ReadonlyArray<
   readonly [property: string, html: string, motion: string]
 > = [
-  [
-    '--md-button-press-duration',
-    '<mx-button>Label</mx-button>',
-    'border-radius',
-  ],
   [
     '--md-checkbox-check-duration',
     '<mx-checkbox checked></mx-checkbox>',
@@ -698,7 +734,7 @@ function eachRow<T>(
 describe.skipIf(server.provider !== 'playwright')(
   'repo:RD-153 property 1: the multiplier in nested shadow trees',
   () => {
-    it('should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s border radius under reduced motion', async () => {
+    it('should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s resting corner under reduced motion', async () => {
       await setReducedMotion(true);
       const split = mount('<mx-split-button>Label</mx-split-button>');
       await nextFrame();
@@ -707,7 +743,9 @@ describe.skipIf(server.provider !== 'playwright')(
       )!;
       const inner = split.shadowRoot!.querySelector('mx-button')!;
       const reading = readDurations(inner);
-      const radius = keysOf(reading, 'border-radius');
+      // The corner's resting value has the transition, and the press moves
+      // the corner on a spring (`repo:RD-156` property 6).
+      const radius = keysOf(reading, '--_rest-outer-corner');
 
       expect(
         [split, group, inner].map((host) =>
@@ -963,6 +1001,23 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
     });
   });
 
+  describe('repo:RD-154 property 16: the chips', () => {
+    eachRow(
+      CHIPS,
+      ({ name }) =>
+        `should take no time for ${name}’s motion, and keep its colour’s`,
+      async (c) => {
+        await setReducedMotion(true);
+        const reduced = await durationsOf(c);
+        await setReducedMotion(false);
+        const plain = await durationsOf(c);
+        const [actual, wanted] = compareReadings(reduced, plain);
+
+        expect(actual).toEqual(wanted);
+      },
+    );
+  });
+
   describe('repo:RD-148 property 8: the ripple', () => {
     const rippleOf = (button: HTMLElement): HTMLElement =>
       button.shadowRoot!.querySelector<HTMLElement>('.ripple')!;
@@ -1004,6 +1059,32 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
         )
         .toEqual([150]);
     });
+
+    it.for([
+      '<mx-assist-chip>Label</mx-assist-chip>',
+      '<mx-filter-chip>Label</mx-filter-chip>',
+      '<mx-suggestion-chip>Label</mx-suggestion-chip>',
+      '<mx-input-chip removelabel="Remove label">A longer label</mx-input-chip>',
+    ])(
+      'should scale and drift the ripple in no time under reduced motion: %s',
+      async (html) => {
+        await setReducedMotion(true);
+        const chip = mount(html);
+        await nextFrame();
+
+        await press(chip);
+        const pressed = rippleAnimations(chip).map((animation) => [
+          animatedProperties(animation),
+          durationOf(animation),
+        ]);
+        await commands.pointerRelease();
+
+        expect(pressed).toEqual([
+          [['height', 'scale', 'width'], 0],
+          [['translate'], 0],
+        ]);
+      },
+    );
 
     it.for([true, false])(
       'should start the exit fade in the release’s own dispatch after a press longer than its minimum time, reduced motion %s',

@@ -123,6 +123,27 @@ export async function loadCtx(r: Resolver, id: string): Promise<ModuleCtx> {
 }
 
 /**
+ * Whether module `id` declares the top-level class `name`: from the text that
+ * the analysis read for its code, or else read as written, since a module
+ * that declares no such class is read only for what it declares.
+ */
+export async function declaresClass(
+  r: Resolver,
+  id: string,
+  name: string,
+): Promise<boolean> {
+  const ctx = r.ctxCache.get(id);
+  if (ctx) {
+    return ctx.classes.has(name);
+  }
+  r.dependencies.add(id);
+
+  return collectTopClasses(
+    parseModule(id, await r.loader.loadDeclared(id)),
+  ).has(name);
+}
+
+/**
  * The specifier the consumer imports module `originId` through: empty for the
  * consumer itself, a package specifier as it is, and otherwise a path from
  * the consumer.
@@ -163,7 +184,7 @@ async function rebase(
     try {
       // The nearest manifest is found by walking up, one read at a time.
       // oxlint-disable-next-line no-await-in-loop
-      const manifest = await r.loader.load(join(dir, 'package.json'));
+      const manifest = await r.loader.loadDeclared(join(dir, 'package.json'));
       ({ name } = JSON.parse(manifest) as { name?: string });
     } catch {
       name = undefined;

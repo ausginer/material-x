@@ -749,6 +749,32 @@ class A {
 `);
   });
 
+  it('should import it again under a free name in a class of a function whose parameter binds its name', async () => {
+    await expect(
+      expanded(
+        `import { trace } from './trace.ts';
+import { t } from 't';
+export const read = trace;
+export function make(trace) {
+  return class A {
+    @t m() {}
+  };
+}
+`,
+        { t: { t: traced() } },
+      ),
+    ).resolves.toBe(`import { trace as trace_1 } from "./trace.ts";
+import { trace } from './trace.ts';
+export const read = trace;
+export function make(trace) {
+  return class A {
+    m = trace_1(this.m);
+    m() {}
+  };
+}
+`);
+  });
+
   it('should follow a hashbang and the directive prologue', async () => {
     const code = await expanded(
       `#!/usr/bin/env node

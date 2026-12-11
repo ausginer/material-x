@@ -1,13 +1,23 @@
 import { readFile, realpath, stat } from 'node:fs/promises';
+import { isBuiltin } from 'node:module';
 import { dirname, extname, isAbsolute, join, resolve } from 'node:path';
 import process from 'node:process';
 import { pathToFileURL } from 'node:url';
-import type { Plugin as RolldownPlugin } from 'rolldown';
+import type { PluginContext, Plugin as RolldownPlugin } from 'rolldown';
 import { ResolverFactory } from 'rolldown/experimental';
 import { transformSync } from 'rolldown/utils';
 import type { Plugin } from 'vite';
-import { expandModule, MacroError, mayHaveDecorator } from './expand.ts';
-import type { Macro, MacroImport } from './types.ts';
+import {
+  expandModule,
+  exportsOf,
+  MacroError,
+  mayHaveUse,
+  type DecodedSourceMap,
+  type MacroLookup,
+} from './expand.ts';
+import type { Macro, MacroDiagnostic } from './types.ts';
+
+export type { DecodedSourceMap } from './expand.ts';
 
 /** Only JavaScript and TypeScript modules are candidates. */
 const CANDIDATE = /\.[cm]?[jt]sx?$/u;
@@ -30,6 +40,50 @@ export type MacrosOptions = Readonly<{
 
 /** A plugin that both Vite 8 and tsdown take. */
 export type MacrosPlugin = Plugin & RolldownPlugin;
+
+/**
+ * What the expansion reads of a plugin's context: its resolver, its list of
+ * watched files and its errors. A hook's `this` in Vite 8 and in tsdown is one.
+ */
+export type ExpansionContext = Pick<
+  PluginContext,
+  'resolve' | 'addWatchFile' | 'error'
+>;
+
+/**
+ * A module's text with its macros expanded, and its source map, whose
+ * mappings are decoded: a plain object, in the shape that
+ * `RolldownMagicString`'s `generateDecodedMap` gives.
+ */
+export type ExpandedModule = Readonly<{
+  code: string;
+  map: DecodedSourceMap;
+}>;
+
+/**
+ * The `api` of the expansion plugin, which `macros()` names `ydinjs-macros`.
+ * A plugin that reads another module's source, as
+ * `@ydinjs/vite-traits-plugin` reads a trait, finds this plugin among its
+ * build's plugins by that name, and reads the module through it as this build
+ * expands it.
+ */
+export type MacrosApi = Readonly<{
+  /**
+   * Expands the macros of module `id`, whose text is `code`, as the module's
+   * own transform would, with the same lookup, allow list and diagnostics. It
+   * resolves and watches files through `context`, so a macro module that the
+   * expansion uses is watched for the module that `context` transforms.
+   *
+   * Gives `undefined` when the module has no macro. A diagnostic throws
+   * through `context.error`, with a message that names `id` and the line and
+   * column in `code`, each from 1.
+   */
+  expand(
+    context: ExpansionContext,
+    code: string,
+    id: string,
+  ): Promise<ExpandedModule | undefined>;
+}>;
 
 /** The name of the package that holds `file`: its nearest `package.json`. */
 async function packageName(file: string): Promise<string | undefined> {
@@ -90,110 +144,167 @@ export function macros(options: MacrosOptions = {}): MacrosPlugin[] {
     return resolver.sync(dirname(importer), specifier).path;
   };
 
+  const lookupFrom =
+    (context: ExpansionContext, file: string): MacroLookup =>
+    async (specifier) => {
+      const resolved = await context.resolve(specifier, file, {
+        skipSelf: true,
+      });
+      let target: string | undefined;
+
+      if (resolved && !resolved.external) {
+        target = fileOf(resolved.id);
+
+        // A module with no file, as a virtual module, has no macro.
+        if (!isAbsolute(target)) {
+          return undefined;
+        }
+      } else if (isBuiltin(specifier)) {
+        // A built-in module of the host, as `node:fs`, has no file either.
+        return undefined;
+      } else {
+        target = resolveAsImport(specifier, file);
+      }
+
+      if (!target) {
+        throw new MacroError(
+          'macro-unresolved',
+          `'${specifier}' doesn't resolve, so its import can't be told from a macro's`,
+        );
+      }
+
+      const sibling = siblingOf(target);
+      let modified: number;
+
+      try {
+        modified = (await stat(sibling)).mtimeMs;
+      } catch {
+        return undefined;
+      }
+
+      // A change of the macro module can change what the importer expands.
+      context.addWatchFile(sibling);
+
+      let names: Promise<ReturnType<typeof exportsOf>> | undefined;
+      let module: Promise<Record<string, Macro | undefined>> | undefined;
+
+      const run = async () => {
+        const real = await realpath(target);
+
+        if (real.split('/').includes('node_modules')) {
+          const name = await packageName(real);
+
+          if (name !== OWN_PACKAGE && (!name || !allow.has(name))) {
+            throw new MacroError(
+              'macro-not-allowed',
+              `macros of '${name ?? real}' aren't allowed: list the package in the plugin's \`allow\``,
+            );
+          }
+        }
+
+        // Node caches a module by URL, so an edited macro module is
+        // imported again under a new query.
+        return (await import(
+          `${pathToFileURL(await realpath(sibling)).href}?t=${modified}`
+        )) as Record<string, Macro | undefined>;
+      };
+
+      return {
+        label: `'${sibling}'`,
+        // Read from the text, so a dependency's macro module that the allow
+        // list doesn't name never runs for a name that it doesn't export.
+        exports: async (name) => {
+          names ??= readFile(sibling, 'utf8').then((code) =>
+            exportsOf(sibling, code),
+          );
+          const { names: exported, star } = await names;
+
+          return star || exported.has(name);
+        },
+        macro: async (name) => {
+          module ??= run();
+
+          return (await module)[name];
+        },
+      };
+    };
+
+  /**
+   * Expands module `id` through `context`. `undefined` when it has no macro,
+   * and a diagnostic goes to `report`.
+   */
+  const expandWith = async (
+    context: ExpansionContext,
+    code: string,
+    id: string,
+    report: (diagnostic: MacroDiagnostic, file: string) => never,
+  ) => {
+    const file = fileOf(id);
+
+    if (
+      !CANDIDATE.test(file) ||
+      DECLARATION.test(file) ||
+      file.includes('/node_modules/.vite/') ||
+      !mayHaveUse(code)
+    ) {
+      return undefined;
+    }
+
+    const result = await expandModule(code, file, lookupFrom(context, file));
+    const [diagnostic] = result.diagnostics;
+
+    if (diagnostic) {
+      return report(diagnostic, file);
+    }
+
+    return result.code === undefined
+      ? undefined
+      : { code: result.code, map: result.map!, decodedMap: result.decodedMap! };
+  };
+
+  const api: MacrosApi = {
+    async expand(context, code, id) {
+      const result = await expandWith(context, code, id, (diagnostic, file) => {
+        const lines = code.slice(0, diagnostic.pos).split('\n');
+
+        return context.error(
+          `[${diagnostic.code}] ${diagnostic.message}, at ${file}:${lines.length}:${lines.at(-1)!.length + 1}`,
+        );
+      });
+
+      return (
+        result && {
+          code: result.code,
+          map: result.decodedMap(),
+        }
+      );
+    },
+  };
+
   const expansion = {
     name: 'ydinjs-macros',
     enforce: 'pre',
+    api,
     transform: {
       order: 'pre',
       async handler(code, id) {
-        const file = fileOf(id);
-
         expanded.delete(id);
 
-        if (
-          !CANDIDATE.test(file) ||
-          DECLARATION.test(file) ||
-          file.includes('/node_modules/.vite/') ||
-          !mayHaveDecorator(code)
-        ) {
-          return null;
-        }
-
-        const lookup = async ({
-          specifier,
-          imported,
-        }: MacroImport): Promise<Macro | undefined> => {
-          const resolved = await this.resolve(specifier, file, {
-            skipSelf: true,
-          });
-          let target: string | undefined;
-
-          if (resolved && !resolved.external) {
-            target = fileOf(resolved.id);
-
-            // A module with no file, as a virtual module, has no macro.
-            if (!isAbsolute(target)) {
-              return undefined;
-            }
-          } else {
-            target = resolveAsImport(specifier, file);
-          }
-
-          if (!target) {
-            throw new MacroError(
-              'macro-unresolved',
-              `'${specifier}' doesn't resolve, so its decorator can't be told from a macro`,
-            );
-          }
-
-          const sibling = siblingOf(target);
-          let modified: number;
-
-          try {
-            modified = (await stat(sibling)).mtimeMs;
-          } catch {
-            return undefined;
-          }
-
-          const real = await realpath(target);
-
-          if (real.split('/').includes('node_modules')) {
-            const name = await packageName(real);
-
-            if (name !== OWN_PACKAGE && (!name || !allow.has(name))) {
-              throw new MacroError(
-                'macro-not-allowed',
-                `macros of '${name ?? real}' aren't allowed: list the package in the plugin's \`allow\``,
-              );
-            }
-          }
-
-          this.addWatchFile(sibling);
-          // Node caches a module by URL, so an edited macro module is
-          // imported again under a new query.
-          const module = (await import(
-            `${pathToFileURL(await realpath(sibling)).href}?t=${modified}`
-          )) as Record<string, Macro | undefined>;
-          const macro = module[imported];
-
-          if (!macro) {
-            throw new MacroError(
-              'macro-missing',
-              `'${sibling}' has no export '${imported}'`,
-            );
-          }
-
-          return macro;
-        };
-
-        const result = await expandModule(code, file, lookup);
-        const [diagnostic] = result.diagnostics;
-
-        if (diagnostic) {
-          return this.error({
+        const result = await expandWith(this, code, id, (diagnostic, file) =>
+          this.error({
             message: `[${diagnostic.code}] ${diagnostic.message}`,
             id: file,
             pos: diagnostic.pos,
-          });
-        }
+          }),
+        );
 
-        if (result.code === undefined) {
+        if (!result) {
           return null;
         }
 
         expanded.add(id);
 
-        return { code: result.code, map: result.map!.toString() };
+        return { code: result.code, map: result.map.toString() };
       },
     },
   } satisfies Plugin;

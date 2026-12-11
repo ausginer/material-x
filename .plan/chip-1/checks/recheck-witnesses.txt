@@ -1,0 +1,114 @@
+# recheck-1's witnesses (the plan's third amendment), and the remedies' witnesses again, on the merge of origin/main into material-x/chip-1 (95d1fb0c9) with the two new rows, 2026-12-11.
+# Each mutation of packages/material-x/src is applied, tests/chip/chip.browser.test.ts and chip-set.browser.test.ts run in one engine, and the failing rows are printed.
+# C1: the input chip's host click listener in the bubble phase (its { capture: true } removed). M1 to M3, R6 and R7 as in remedy-witnesses.txt.
+
+== none (chromium)
+ Test Files  2 passed (2)
+      Tests  130 passed (130)
+== C1 (chromium)
+     × should fire one click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on a remove-only host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 128 passed (130)
+== M1 (chromium)
+     × should fire click at the host and the document at click() on the host
+     × should fire one click at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 128 passed (130)
+== M2 (chromium)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 126 passed (130)
+== M3 (chromium)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 128 passed (130)
+== R6 (chromium)
+     × should leave focus on the page element after the removal of a chip that a press fired remove from without focus
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 129 passed (130)
+== R7 (chromium)
+     × should draw its final width and colours in the next frame, from selected false
+     × should draw its final width and colours in the next frame, from selected true
+     × should run no animation after a change from selected false
+     × should run no animation after a change from selected true
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 126 passed (130)
+
+== none (firefox)
+ Test Files  2 passed (2)
+      Tests  123 passed | 7 skipped (130)
+== C1 (firefox)
+     × should fire one click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on a remove-only host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+== M1 (firefox)
+     × should fire click at the host and the document at click() on the host
+     × should fire one click at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+== M2 (firefox)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 119 passed | 7 skipped (130)
+== M3 (firefox)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+== R6 (firefox)
+     × should leave focus on the page element after the removal of a chip that a press fired remove from without focus
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 122 passed | 7 skipped (130)
+== R7 (firefox)
+     × should draw its final width and colours in the next frame, from selected false
+     × should draw its final width and colours in the next frame, from selected true
+     × should run no animation after a change from selected false
+     × should run no animation after a change from selected true
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 119 passed | 7 skipped (130)
+
+== none (webkit)
+ Test Files  2 passed (2)
+      Tests  123 passed | 7 skipped (130)
+== C1 (webkit)
+     × should fire one click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on a remove-only host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+== M1 (webkit)
+     × should fire click at the host and the document at click() on the host
+     × should fire one click at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+== M2 (webkit)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 119 passed | 7 skipped (130)
+== M3 (webkit)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+== R6 (webkit)
+     × should leave focus on the page element after the removal of a chip that a press fired remove from without focus
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 122 passed | 7 skipped (130)
+== R7 (webkit)
+     × should draw its final width and colours in the next frame, from selected false
+     × should draw its final width and colours in the next frame, from selected true
+     × should run no animation after a change from selected false
+     × should run no animation after a change from selected true
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 119 passed | 7 skipped (130)

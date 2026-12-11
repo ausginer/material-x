@@ -1,0 +1,311 @@
+# #712 feature proof readings, slot e at 919f189e2, one engine at a time
+
+## Unmutated, Chromium
+aube exec just test tests/fab: Test Files 5 passed (5), Tests 139 passed (139)
+aube exec just test tests/private-properties.browser.test.ts tests/reduced-motion.browser.test.ts tests/reduced-motion-document.browser.test.ts tests/navigation tests/forced-colors/forced-colors.spec.browser.test.ts tests/core/elevation.spec.browser.test.ts tests/settle-animations.browser.test.ts tests/traits-baseline.browser.test.ts: Test Files 15 passed (15), Tests 700 passed (700)
+
+## RTL probe (probes/rtl-probe.browser.test.ts.txt), copied into tests/fab for the run
+chromium: Tests 4 passed (4)
+firefox: Tests 4 passed (4)
+webkit: Tests 4 passed (4)
+
+## Mutations (probes/mutations.py)
+### chromium unmutated: no mutation
+    Test Files  2 passed (2)
+    Tests  74 passed (74)
+    exit 0
+### chromium no-open-padding: the open box's padding-inline removed
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 217ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 70ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 74ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 80ms
+    × should space the open icon and label by its size's leading and trailing space 128ms
+    × should space the open icon and label by its size's leading and trailing space 81ms
+    Test Files  2 failed (2)
+    Tests  6 failed | 68 passed (74)
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:356 > mx-fab large extended box > should space the open icon and label by its size's leading and trailing space
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:356 > mx-link-fab large extended box > should space the open icon and label by its size's leading and trailing space
+    AssertionError: expected [ 30, 30, 214.640625 ] to deeply equal [ NumberCloseTo 28 (3 digits), …(2) ]
+    exit 1
+### chromium padding-on-closed: the spaces' padding-inline moved from the open rule to the extended rule
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 304ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 148ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 75ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 83ms
+    × should keep its size's FAB square when closed 145ms
+    × should keep its size's FAB square when closed 73ms
+    Test Files  2 failed (2)
+    Tests  6 failed | 68 passed (74)
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:388 > mx-fab large extended box > should keep its size's FAB square when closed
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:388 > mx-link-fab large extended box > should keep its size's FAB square when closed
+    AssertionError: expected [ 92, 96 ] to deeply equal [ 96, 96 ]
+    exit 1
+### chromium no-padding-transition: transition-property back to grid-template-columns, gap
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 334ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 73ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 79ms
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 81ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 71ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 70ms
+    Test Files  1 failed | 1 passed (2)
+    Tests  6 failed | 68 passed (74)
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-link-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    AssertionError: expected [ 'grid-template-columns, gap', …(2) ] to deeply equal [ …(3) ]
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    exit 1
+### chromium shorthand-transition: transition-property names the padding-inline shorthand
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 344ms
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 71ms
+    Test Files  1 failed (1)
+    Tests  2 failed | 6 passed (8)
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-link-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+    exit 1
+### chromium no-token-selection: fabAllowedTokensSelector without leading-space and trailing-space
+    × should space the open icon and label by its size's leading and trailing space 176ms
+    × should space the open icon and label by its size's leading and trailing space 60ms
+    × should space the open icon and label by its size's leading and trailing space 59ms
+    × should space the open icon and label by its size's leading and trailing space 56ms
+    × should space the open icon and label by its size's leading and trailing space 56ms
+    × should space the open icon and label by its size's leading and trailing space 64ms
+    Test Files  1 failed (1)
+    Tests  6 failed | 60 passed (66)
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:356 > mx-fab default extended box > should space the open icon and label by its size's leading and trailing space
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:356 > mx-fab medium extended box > should space the open icon and label by its size's leading and trailing space
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:356 > mx-fab large extended box > should space the open icon and label by its size's leading and trailing space
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:356 > mx-link-fab default extended box > should space the open icon and label by its size's leading and trailing space
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:356 > mx-link-fab medium extended box > should space the open icon and label by its size's leading and trailing space
+    FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:356 > mx-link-fab large extended box > should space the open icon and label by its size's leading and trailing space
+    exit 1
+### chromium swapped-spaces: padding-inline: trailing then leading
+    Test Files  1 passed (1)
+    Tests  66 passed (66)
+    exit 0
+### chromium no-unset: the two spaces removed from the sheet's unset layer
+    × should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally 181ms
+    × should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally 122ms
+    Test Files  1 failed (1)
+    Tests  2 failed | 49 passed (51)
+    FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:168 > private custom properties (#217) > should declare on the host of mx-link-fab every private custom property that its stylesheets read, unconditionally
+    AssertionError: mx-link-fab reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_leading-space', …(1) ] to deeply equal []
+    FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:168 > private custom properties (#217) > should declare on the host of mx-fab every private custom property that its stylesheets read, unconditionally
+    AssertionError: mx-fab reads these private custom properties and doesn't declare them on :host outside a condition, so it takes an ancestor's values: expected [ '--_leading-space', …(1) ] to deeply equal []
+    exit 1
+### firefox unmutated: no mutation
+    Test Files  2 passed (2)
+    Tests  74 passed (74)
+    exit 0
+### firefox no-open-padding: the open box's padding-inline removed
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 192ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 154ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 185ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 174ms
+    × should space the open icon and label by its size's leading and trailing space 118ms
+    × should space the open icon and label by its size's leading and trailing space 73ms
+    Test Files  2 failed (2)
+    Tests  6 failed | 68 passed (74)
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:356 > mx-fab large extended box > should space the open icon and label by its size's leading and trailing space
+    FAIL  |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:356 > mx-link-fab large extended box > should space the open icon and label by its size's leading and trailing space
+    AssertionError: expected [ 30, 30, 214.63333129882812 ] to deeply equal [ NumberCloseTo 28 (3 digits), …(2) ]
+    exit 1
+### firefox padding-on-closed: the spaces' padding-inline moved from the open rule to the extended rule
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 180ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 149ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 184ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 138ms
+    × should keep its size's FAB square when closed 159ms
+    × should keep its size's FAB square when closed 83ms
+    Test Files  2 failed (2)
+    Tests  6 failed | 68 passed (74)
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:388 > mx-fab large extended box > should keep its size's FAB square when closed
+    FAIL  |spec/firefox (firefox)| tests/fab/fab.spec.browser.test.ts:388 > mx-link-fab large extended box > should keep its size's FAB square when closed
+    AssertionError: expected [ 92, 96 ] to deeply equal [ 96, 96 ]
+    exit 1
+### firefox no-padding-transition: transition-property back to grid-template-columns, gap
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 262ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 130ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 156ms
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 120ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 164ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 143ms
+    Test Files  1 failed | 1 passed (2)
+    Tests  6 failed | 68 passed (74)
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-link-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    AssertionError: expected [ 'grid-template-columns, gap', …(2) ] to deeply equal [ …(3) ]
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    exit 1
+### firefox shorthand-transition: transition-property names the padding-inline shorthand
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 253ms
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 92ms
+    Test Files  1 failed (1)
+    Tests  2 failed | 6 passed (8)
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    FAIL  |browser/firefox (firefox)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-link-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+    exit 1
+### webkit unmutated: no mutation
+    Test Files  2 passed (2)
+    Tests  74 passed (74)
+    exit 0
+### webkit no-open-padding: the open box's padding-inline removed
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 160ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 97ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 87ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 95ms
+    × should space the open icon and label by its size's leading and trailing space 153ms
+    × should space the open icon and label by its size's leading and trailing space 70ms
+    Test Files  2 failed (2)
+    Tests  6 failed | 68 passed (74)
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:356 > mx-fab large extended box > should space the open icon and label by its size's leading and trailing space
+    FAIL  |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:356 > mx-link-fab large extended box > should space the open icon and label by its size's leading and trailing space
+    AssertionError: expected [ 30, 30, 214.640625 ] to deeply equal [ NumberCloseTo 28 (3 digits), …(2) ]
+    exit 1
+### webkit padding-on-closed: the spaces' padding-inline moved from the open rule to the extended rule
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 190ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 76ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 71ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 80ms
+    × should keep its size's FAB square when closed 117ms
+    × should keep its size's FAB square when closed 92ms
+    Test Files  2 failed (2)
+    Tests  6 failed | 68 passed (74)
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:388 > mx-fab large extended box > should keep its size's FAB square when closed
+    FAIL  |spec/webkit (webkit)| tests/fab/fab.spec.browser.test.ts:388 > mx-link-fab large extended box > should keep its size's FAB square when closed
+    AssertionError: expected [ 92, 96 ] to deeply equal [ 96, 96 ]
+    exit 1
+### webkit no-padding-transition: transition-property back to grid-template-columns, gap
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 242ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 73ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 77ms
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 78ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 71ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 63ms
+    Test Files  1 failed | 1 passed (2)
+    Tests  6 failed | 68 passed (74)
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    AssertionError: expected [ 'grid-template-columns, gap', …(2) ] to deeply equal [ …(3) ]
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-link-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    AssertionError: expected [ 'grid-template-columns, gap', …(2) ] to deeply equal [ …(3) ]
+    exit 1
+### webkit shorthand-transition: transition-property names the padding-inline shorthand
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 234ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 74ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 79ms
+    × should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing 81ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens 77ms
+    × should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes 76ms
+    Test Files  1 failed (1)
+    Tests  6 failed | 2 passed (8)
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:95 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it opens
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:113 > extended mx-link-fab transitions > should transition the columns, the gap and the inline padding of its anchor and the opacity of its label when it closes
+    AssertionError: expected [ 'host:column-gap', …(3) ] to deeply equal [ 'host:column-gap', …(5) ]
+    FAIL  |browser/webkit (webkit)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-link-fab transitions > should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+    AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+    exit 1
+
+## verify 48784354754 on 919f189e2: success. Affected files and totals per engine job
+### chromium
+ ✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (84 tests) 14880ms
+ ✓  browser/material-x (chromium)  tests/private-properties.browser.test.ts (51 tests) 2749ms
+ ✓  browser/material-x (chromium)  tests/reduced-motion-document.browser.test.ts (42 tests) 4999ms
+ ✓  browser/material-x (chromium)  tests/fab/fab-extended-transition.browser.test.ts (8 tests) 554ms
+ ✓  browser/material-x (chromium)  tests/fab/link-fab.browser.test.ts (25 tests) 1894ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 96ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 96ms
+ ✓  browser/material-x (chromium)  tests/fab/fab-disabled-press.browser.test.ts (7 tests) 1073ms
+ ✓  spec/material-x (chromium)  tests/fab/fab.spec.browser.test.ts (66 tests) 5618ms
+ ✓  spec/material-x (chromium)  tests/fab/link-fab.spec.browser.test.ts (33 tests) 5974ms
+ ✓  visual/material-x (chromium)  tests/forced-colors/forced-colors.visual.browser.test.ts (27 tests) 4437ms
+ ✓  visual/material-x (chromium)  tests/navigation/navigation-rail.visual.browser.test.ts (4 tests) 719ms
+ ✓  node/material-x  tests/reduced-motion.node.test.ts (5 tests) 71ms
+ Test Files  345 passed (345)
+      Tests  11693 passed | 28 skipped (11721)
+### firefox
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (84 tests) 11562ms
+ ✓  browser/material-x/firefox (firefox)  tests/private-properties.browser.test.ts (51 tests) 5104ms
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion-document.browser.test.ts (42 tests) 5683ms
+ ✓  browser/material-x/firefox (firefox)  tests/fab/fab-extended-transition.browser.test.ts (8 tests) 556ms
+ ✓  browser/material-x/firefox (firefox)  tests/fab/link-fab.browser.test.ts (25 tests | 3 skipped) 1568ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 109ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 98ms
+ ✓  browser/material-x/firefox (firefox)  tests/fab/fab-disabled-press.browser.test.ts (7 tests) 864ms
+ ✓  spec/material-x/firefox (firefox)  tests/fab/fab.spec.browser.test.ts (66 tests) 5680ms
+ ✓  spec/material-x/firefox (firefox)  tests/fab/link-fab.spec.browser.test.ts (33 tests) 5694ms
+ Test Files  242 passed | 1 skipped (243)
+      Tests  9197 passed | 1 expected fail | 397 skipped (9595)
+### webkit
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (84 tests) 16640ms
+ ✓  browser/material-x/webkit (webkit)  tests/private-properties.browser.test.ts (51 tests) 2752ms
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion-document.browser.test.ts (42 tests) 6601ms
+ ✓  browser/material-x/webkit (webkit)  tests/fab/fab-extended-transition.browser.test.ts (8 tests) 655ms
+ ✓  browser/material-x/webkit (webkit)  tests/fab/link-fab.browser.test.ts (25 tests | 3 skipped) 1810ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 135ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 116ms
+ ✓  browser/material-x/webkit (webkit)  tests/fab/fab-disabled-press.browser.test.ts (7 tests) 936ms
+ ✓  spec/material-x/webkit (webkit)  tests/fab/fab.spec.browser.test.ts (66 tests) 5694ms
+ ✓  spec/material-x/webkit (webkit)  tests/fab/link-fab.spec.browser.test.ts (33 tests) 5537ms
+ Test Files  241 passed | 2 skipped (243)
+      Tests  8963 passed | 3 expected fail | 629 skipped (9595)

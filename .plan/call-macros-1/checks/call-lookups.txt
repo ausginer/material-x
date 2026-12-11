@@ -1,0 +1,43 @@
+# node ../../.plan/call-macros-1/probes/call-lookups.ts, from packages/macros at f5b0ee879, Node v26.13.1, three runs
+## run 1
+modules: 409
+modules that call an imported binding: 272
+modules whose decorator names an import: 54
+calls of an imported binding: 1591
+lookups for calls (distinct specifiers per module): 805
+lookups for decorators (distinct specifiers per module): 81
+call specifiers that don't resolve: 51
+  of them: node:child_process, node:crypto, node:fs, node:fs/promises, node:http, node:module, node:os, node:path, node:url, node:util
+siblings found for calls: none
+mean of 10 rounds, all modules:
+  parse and collect: 114.01 ms
+  resolve the call lookups: 7.20 ms
+  stat their siblings: 51.94 ms
+## run 2
+modules: 409
+modules that call an imported binding: 272
+modules whose decorator names an import: 54
+calls of an imported binding: 1591
+lookups for calls (distinct specifiers per module): 805
+lookups for decorators (distinct specifiers per module): 81
+call specifiers that don't resolve: 51
+  of them: node:child_process, node:crypto, node:fs, node:fs/promises, node:http, node:module, node:os, node:path, node:url, node:util
+siblings found for calls: none
+mean of 10 rounds, all modules:
+  parse and collect: 103.26 ms
+  resolve the call lookups: 5.67 ms
+  stat their siblings: 47.70 ms
+## run 3
+modules: 409
+modules that call an imported binding: 272
+modules whose decorator names an import: 54
+calls of an imported binding: 1591
+lookups for calls (distinct specifiers per module): 805
+lookups for decorators (distinct specifiers per module): 81
+call specifiers that don't resolve: 51
+  of them: node:child_process, node:crypto, node:fs, node:fs/promises, node:http, node:module, node:os, node:path, node:url, node:util
+siblings found for calls: none
+mean of 10 rounds, all modules:
+  parse and collect: 103.10 ms
+  resolve the call lookups: 5.60 ms
+  stat their siblings: 50.27 ms

@@ -127,8 +127,8 @@ describe('parts of material-x', () => {
     },
   );
 
-  it("should mark the parts in the 21 templates that #560 gave their markup, and in the two tabs' (#531)", () => {
-    expect(marked.filter(([, names]) => names.length > 0)).toHaveLength(23);
+  it("should mark the parts in the 21 templates that #560 gave their markup, in the chips' 3 (#681) and in the two tabs' (#531)", () => {
+    expect(marked.filter(([, names]) => names.length > 0)).toHaveLength(26);
   });
 
   it.each(templates.filter((file) => !own.has(resolve(SRC, file))))(

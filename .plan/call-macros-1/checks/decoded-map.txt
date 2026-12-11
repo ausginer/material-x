@@ -1,0 +1,6 @@
+# The probe's text, run by node from packages/macros of main at 37463959d, whose lockfile is 6b030cde3's, with `rolldown` resolved to that install: rolldown 1.3.2, Node v26.13.1
+class: BindingDecodedMap
+mappings is an array: true
+mappings: [[[0,0,0,0],[1,0,0,1],[2,0,0,2],[3,0,0,3],[4,0,0,4],[5,0,0,5],[6,0,0,6],[7,0,0,7],[8,0,0,8],[9,0,0,9],[10,0,0,10],[17,0,0,13]],[[0,0,1,0],[1,0,1,1],[2,0,1,2],[3,0,1,3],[4,0,1,4],[5,0,1,5],[6,0,1,6],[7,0,1,7],[8,0,1,8],[9,0,1,9],[10,0,1,10],[11,0,1,11]]]
+JSON.stringify: {}
+structuredClone keeps mappings: false

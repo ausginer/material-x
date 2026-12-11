@@ -568,6 +568,15 @@ export function extensionOf(id: string): string {
 export interface ModuleLoader {
   /** Resolves `specifier` from `importer` to an absolute module id. */
   resolve(specifier: string, importer: string): Promise<string | null>;
-  /** Loads a module's source text, as the analysis reads it. */
+  /**
+   * Loads a module's source text for its code, as the analysis reads it: a
+   * trait, a class or composition, a `converters` trait or a part.
+   */
   load(id: string): Promise<string>;
+  /**
+   * Loads a module's source text as written, for what it declares: its
+   * types, and which of its exports are part descriptors. The host may never
+   * load such a module, as the target of a type-only import.
+   */
+  loadDeclared(id: string): Promise<string>;
 }

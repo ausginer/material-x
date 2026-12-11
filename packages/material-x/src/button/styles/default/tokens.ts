@@ -8,6 +8,7 @@ import {
   buttonAllowedTokensSelector,
   createButtonExtensions,
   createScopedDeclarationRenderer,
+  pressAtRest,
   disabledTokenSelector,
   fixFullShape,
   groupButtonTokens,
@@ -29,8 +30,10 @@ const specialTokens = {
   'press-layer.opacity': `${GENERAL_SET_NAME}.pressed.state-layer.opacity`,
   'focus-layer.opacity': `${GENERAL_SET_NAME}.focused.state-layer.opacity`,
   'focus-layer.color': `${GENERAL_SET_NAME}.focused.state-layer.color`,
-  'press.easing': motionEffects['expressive.fast-spatial'],
-  'press.duration': motionEffects['expressive.fast-spatial.duration'],
+  'shape.easing': motionEffects['expressive.fast-spatial'],
+  'shape.duration': motionEffects['expressive.fast-spatial.duration'],
+  'color.easing': motionEffects['expressive.fast-effects'],
+  'color.duration': motionEffects['expressive.fast-effects.duration'],
   'ripple.color': CSSVariable.ref('state-layer.color'),
   'ripple.opacity': CSSVariable.ref('state-layer.opacity'),
   'shadow.color': CSSVariable.ref('container.shadow-color'),
@@ -69,6 +72,7 @@ export const defaultTokens: ReadonlySignal<TokenPackage> = computed(() =>
     processor
       .select(mainTokenSelector, notDisabledTokenSelector)
       .append('default', specialTokens)
+      .append('default', pressAtRest(GENERAL_SET_NAME))
       .extend(createButtonExtensions()),
   ),
 );

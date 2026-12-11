@@ -59,6 +59,8 @@ export function loader(
     },
     load: async (id) =>
       lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
+    loadDeclared: async (id) =>
+      lowerForAnalysis(id, files[id] ?? (await readFile(id, 'utf8'))),
   };
 }
 

@@ -1,5 +1,4 @@
 import { computed, type ReadonlySignal } from '@preact/signals-core';
-import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { t } from '@ydinjs/tproc/index.js';
 import { pseudoClass } from '@ydinjs/tproc/selector.js';
 import type { TokenPackage } from '@ydinjs/tproc/TokenPackage.js';
@@ -9,14 +8,13 @@ import {
   BUTTON_GROUP_SIZES,
   createButtonGroupDeclarationRenderer,
   groupButtonGroupTokens,
+  MEMBER_PATH,
   standardAllowedTokensSelector,
 } from '../utils.ts';
 
 const SET_BASE_NAME = 'md.comp.button-group.standard';
 
 const specialTokens = {
-  'interaction.easing': motionEffects['expressive.fast-spatial'],
-  'interaction.duration': motionEffects['expressive.fast-spatial.duration'],
   // Token table uses a LENGTH type, but the spec defines 15%.
   'interaction.width.multiplier': '0.15',
 };
@@ -46,6 +44,12 @@ const createPackage = (
   if (isSmall) {
     processor = processor.append('default', specialTokens);
   }
+
+  // The group's width spring is its members' press spring.
+  processor = processor.append(MEMBER_PATH, {
+    'press.stiffness': `${SET_BASE_NAME}.${size}.pressed.item.width.motion.spring.stiffness`,
+    'press.damping': `${SET_BASE_NAME}.${size}.pressed.item.width.motion.spring.dampening`,
+  });
 
   return processor.build();
 };

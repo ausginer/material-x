@@ -1,0 +1,57 @@
+/*
+ * A selected filter chip draws the checkmark in the leading icon's place, at
+ * its size and colour, and draws no `icon` slot (`RD-154` 6).
+ */
+.check {
+  display: none;
+  flex: none;
+  inline-size: var(--_icon-size);
+  block-size: var(--_icon-size);
+  fill: currentColor;
+  color: var(--_icon-color);
+}
+
+:host(:state(selected)) {
+  .check {
+    display: block;
+  }
+
+  .icon {
+    display: none;
+  }
+}
+
+:host(:state(selected):state(disabled)) .check {
+  color: color-mix(
+    in srgb,
+    var(--_icon-color),
+    transparent calc(100% - var(--_icon-opacity, 1) * 100%)
+  );
+}
+
+@media (forced-colors: active) {
+  :host(:state(selected)) .host {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    border-color: Highlight;
+    color: HighlightText;
+
+    & .check {
+      color: HighlightText;
+    }
+
+    &:focus-visible {
+      outline-color: CanvasText;
+    }
+  }
+
+  :host(:state(selected):state(disabled)) .host {
+    background-color: GrayText;
+    border-color: GrayText;
+    color: Canvas;
+
+    & .check {
+      color: Canvas;
+    }
+  }
+}

@@ -1,11 +1,9 @@
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
-  internals,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
-import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { Spring } from '@ydinjs/core/utils/spring.js';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
   type ButtonGroupCoreTraits,
@@ -21,12 +19,13 @@ export type ButtonGroupProperties = ButtonGroupCoreProps;
 export type ButtonGroupEvents = ButtonGroupCoreEvents;
 export type ButtonGroupCSSProperties = ButtonGroupCoreCSSProperties;
 
-/**
- * The states of a pressed member's neighbours, which narrow: the
- * member before it, and the member after it.
- */
-const BEFORE_PRESSED = 'group-before-pressed';
-const AFTER_PRESSED = 'group-after-pressed';
+/** A member's springs of its neighbours' presses, and their targets. */
+type Squeeze = {
+  readonly before: Spring;
+  readonly after: Spring;
+  isBefore: boolean;
+  isAfter: boolean;
+};
 
 const ButtonGroupConstructor: Composed<
   ControlledElementConstructor,
@@ -63,57 +62,94 @@ export default class ButtonGroup extends ButtonGroupConstructor {
       [standardStyles],
     );
 
-    // The pressed member's neighbours, each with its state.
-    let marked: ReadonlyArray<readonly [ControlledElement, string]> = [];
+    // Each member's press, and the presses that its neighbours give it, as
+    // its `--_squeeze-before` and `--_squeeze-after` springs move them
+    // (`repo:RD-156` property 5).
+    const pressed = new Set<ControlledElement>();
+    const squeezes = new Map<ControlledElement, Squeeze>();
 
-    const mark = (next: typeof marked) => {
-      for (const [neighbour, state] of marked) {
-        toggleState(internals(neighbour), state, false);
+    const squeeze = (member: ControlledElement): Squeeze => {
+      let entry = squeezes.get(member);
+
+      if (!entry) {
+        entry = {
+          before: new Spring(
+            member,
+            '--_squeeze-before',
+            '--_press-stiffness',
+            '--_press-damping',
+          ),
+          after: new Spring(
+            member,
+            '--_squeeze-after',
+            '--_press-stiffness',
+            '--_press-damping',
+          ),
+          isBefore: false,
+          isAfter: false,
+        };
+        squeezes.set(member, entry);
       }
 
-      marked = next;
+      return entry;
+    };
 
-      for (const [neighbour, state] of marked) {
-        toggleState(internals(neighbour), state, true);
+    // Moves each member's squeezes to the presses of its neighbours. A
+    // member that left the group comes to rest at once.
+    const settle = (members: readonly ControlledElement[]) => {
+      for (const [member, entry] of squeezes) {
+        if (!members.includes(member)) {
+          entry.before.set(0);
+          entry.after.set(0);
+          squeezes.delete(member);
+        }
       }
+
+      for (const member of pressed) {
+        if (!members.includes(member)) {
+          pressed.delete(member);
+        }
+      }
+
+      members.forEach((member, index) => {
+        const before = members[index - 1];
+        const after = members[index + 1];
+        const isBefore = before !== undefined && pressed.has(before);
+        const isAfter = after !== undefined && pressed.has(after);
+
+        if (!isBefore && !isAfter && !squeezes.has(member)) {
+          return;
+        }
+
+        const entry = squeeze(member);
+
+        if (entry.isBefore !== isBefore) {
+          entry.isBefore = isBefore;
+          entry.before.to(isBefore ? 1 : 0);
+        }
+
+        if (entry.isAfter !== isAfter) {
+          entry.isAfter = isAfter;
+          entry.after.to(isAfter ? 1 : 0);
+        }
+      });
     };
 
     const getMembers = useButtonGroupMembers(
       this,
       root.querySelector('slot')!,
-      // A neighbour that leaves the group loses its state.
-      (members) => {
-        mark(marked.filter(([neighbour]) => members.includes(neighbour)));
+      (members) => settle(members),
+      undefined,
+      (member, isPressed) => {
+        if (isPressed) {
+          pressed.add(member);
+        } else {
+          pressed.delete(member);
+        }
+
+        settle(getMembers());
       },
     );
-
-    const release = () => mark([]);
-
-    useEvents(this, {
-      pointerdown: (event) => {
-        const members = getMembers();
-        const path = event.composedPath();
-        const index = members.findIndex((member) => path.includes(member));
-
-        if (index >= 0) {
-          const next: Array<readonly [ControlledElement, string]> = [];
-          const before = members[index - 1];
-          const after = members[index + 1];
-
-          if (before) {
-            next.push([before, BEFORE_PRESSED]);
-          }
-
-          if (after) {
-            next.push([after, AFTER_PRESSED]);
-          }
-
-          mark(next);
-        }
-      },
-      pointerup: release,
-      pointercancel: release,
-    });
   }
 }
 

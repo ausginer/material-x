@@ -1,0 +1,106 @@
+== S2-1: the pressed value of the size packages left out
+ 1 file changed, 1 deletion(-)
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+      Tests  9 failed | 31 passed | 26 skipped (66)
+== S2-2/S2-9: a transition of border-radius kept beside the press value
+ 1 file changed, 1 insertion(+)
+       × should be on the spring, and mix the corners by it, at 50 ms
+       × should be on the spring, and mix the corners by it, at 139 ms
+       × should be on the spring, and mix the corners by it, at 250 ms
+       × should be on the spring, and mix the corners by it, at 50 ms
+       × should be on the spring, and mix the corners by it, at 139 ms
+       × should be on the spring, and mix the corners by it, at 250 ms
+     × should mix the split button’s trailing part’s opening with the press
+      Tests  7 failed | 4 passed | 55 skipped (66)
+== S2-2b: a linear press value
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should be on the spring, and mix the corners by it, at 50 ms
+       × should be on the spring, and mix the corners by it, at 139 ms
+       × should be on the spring, and mix the corners by it, at 250 ms
+       × should peak at 1.0948 at 139 ms
+       × should be on the spring, and mix the corners by it, at 50 ms
+       × should be on the spring, and mix the corners by it, at 139 ms
+       × should be on the spring, and mix the corners by it, at 250 ms
+       × should peak at 1.0948 at 139 ms
+      Tests  8 failed | 58 skipped (66)
+== S2-3: a release by set(0)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner
+      Tests  1 failed | 65 skipped (66)
+== S2-4: a press that ends at pointerleave
+ 1 file changed, 2 insertions(+)
+     × should keep pressing while the pointer is off the button, and end at its release there
+      Tests  1 failed | 23 skipped (24)
+== S2-5a: no keyboard source
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should press while Space is held, and end at its release
+       × should end the press when the button loses focus while Space is held
+       × should press while Space is held, and end at its release
+       × should end the press when the button loses focus while Space is held
+       × should press while Space is held, and end at its release
+       × should end the press when the button loses focus while Space is held
+       × should press while Space is held, and end at its release
+       × should end the press when the button loses focus while Space is held
+      Tests  8 failed | 3 passed | 13 skipped (24)
+== S2-5b: a source on Enter, on every target
+ 1 file changed, 6 insertions(+)
+     × should not press mx-link-button by [Enter>]
+     × should not press mx-button by Enter
+      Tests  2 failed | 9 passed | 13 skipped (24)
+== S2-6: a touch press that starts at pointerdown
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should press at the ripple’s delay of a held touch, and end at its release
+     × should not press for a touch that the browser cancels during the delay
+      Tests  2 failed | 2 passed | 20 skipped (24)
+== S2-7: a press that ignores disabled
+ 2 files changed, 2 insertions(+), 5 deletions(-)
+     × should not press a disabled button by a pointer or Space
+     × should end the press when its own attribute disables the button
+     × should end the press when its group’s disables the button
+     × should end the press when a fieldset’s disables the button
+      Tests  4 failed | 1 passed | 19 skipped (24)
+== S2-8: a press source that returns under forced colours
+ 1 file changed, 1 insertion(+)
+     × should press, and the ripple draws only without forced colours, with forced colours true
+      Tests  1 failed | 1 passed | 22 skipped (24)
+== S2-10a: the group's multiplier not reaching .host, as before #522
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces
+     × should settle a press on member 1 at the multiplied spaces
+     × should settle a press on member 2 at the multiplied spaces
+     × should settle a press by Space at the multiplied spaces
+     × should take the factor from --md-button-group-interaction-width-multiplier
+      Tests  5 failed | 6 passed | 55 skipped (66)
+== S2-10b: neighbours that narrow without a spring
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should keep the group’s width at 50 ms of a press
+     × should keep the group’s width at 139 ms of a press
+     × should keep the group’s width at 250 ms of a press
+     × should keep the group’s width at 0 ms of a release at 100 ms
+     × should keep the group’s width at 50 ms of a release at 100 ms
+     × should keep the group’s width at 139 ms of a release at 100 ms
+      Tests  6 failed | 5 passed | 55 skipped (66)
+== S2-11: a member that reads the button's token in a standard group
+ 1 file changed, 1 insertion(+)
+     × should take a standard group’s stiffness for its member’s press
+      Tests  1 failed | 1 passed | 64 skipped (66)
+== S2-13: the colours on the spatial row
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should give the colours of .host and the slotted icon the fast effects spring
+      Tests  1 failed | 65 skipped (66)
+== S2-14: a name written outside a whole string literal
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should register under each name the name that the built sheets use for it
+      Tests  1 failed | 1 skipped (2)
+== S2-12: Spring ignoring the preference (core, rebuilt)
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should set the press at once, with no running animation
+      Tests  1 failed | 23 skipped (24)
