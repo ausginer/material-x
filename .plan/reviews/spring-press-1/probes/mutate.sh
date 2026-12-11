@@ -69,6 +69,9 @@ case "${1:?}" in
   reduce-ignored)
     # P8: Spring ignoring the preference, in core, which run.sh rebuilds.
     sed -i 's/^    if (matchMedia(REDUCED_MOTION).matches) {$/    if (false) {/' "${R:?}/packages/core/src/utils/spring.ts" ;;
+  group-initial)
+    # RD-153 property 1: the multiplier stopped at the connected button group's host.
+    printf '\n:host {\n  --_motion: initial;\n}\n' >> src/button-group/styles/connected/main.styles.css ;;
   *) echo "unknown mutation $1" >&2; exit 2 ;;
 esac
 git -C "${R:?}" diff --stat -- packages
