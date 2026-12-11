@@ -1,0 +1,46 @@
+// The architect's probe for #711: focus() on an interactive list item whose
+// `actions` holds a focusable element. Copy to
+// packages/material-x/tests/zz-probe-item-focus.browser.test.ts and run with
+// tests/list/list-item-actions.browser.test.ts, unmutated and with the
+// `actions` slot moved before the native element in list-button-item.tpl.html
+// and list-link-item.tpl.html:
+//   aube exec vitest run -c vitest.config.ts --project browser --silent=false \
+//     tests/zz-probe-item-focus.browser.test.ts \
+//     tests/list/list-item-actions.browser.test.ts -t 'focus\(\) with|Tab'
+// For Firefox and WebKit, set MX_TEST_ENGINES=<engine> and use the project
+// browser/<engine>.
+import { describe, expect, it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/list-link-item.ts';
+import '../src/button/icon-button.ts';
+import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+
+describe.each(['mx-list-button-item', 'mx-list-link-item'])('%s', (tag) => {
+  it('focus() with a focusable action reaches the native element', async () => {
+    const list = document.createElement('mx-list');
+    const item = document.createElement(tag);
+    if (tag === 'mx-list-link-item') item.setAttribute('href', '#t');
+    const action = document.createElement('mx-icon-button');
+    action.slot = 'actions';
+    action.setAttribute('aria-label', 'More');
+    action.innerHTML = '<mx-icon aria-hidden="true">more_vert</mx-icon>';
+    item.append('Label', action);
+    list.append(item);
+    document.body.append(list);
+    await nextFrame();
+    const firstRoot = item.shadowRoot!.firstElementChild!;
+    item.focus();
+    const result = {
+      engine: server.browser,
+      firstRoot: `${firstRoot.localName}.${firstRoot.className}`,
+      documentActive: document.activeElement === item ? 'item' : document.activeElement?.localName,
+      shadowActive: item.shadowRoot!.activeElement?.className ?? null,
+    };
+    console.log(JSON.stringify(result));
+    expect(result.shadowActive).toBe('host');
+    list.remove();
+  });
+});
