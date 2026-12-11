@@ -1,0 +1,117 @@
+# The reviewer's readings for #699's feature proof, in slot d at 313fcbe19, Node v26.13.1, on 2026-12-11.
+
+# The test suites, after each package's build
+macros:  Test Files  5 passed (5)
+macros:       Tests  203 passed (203)
+vite-traits-plugin:  Test Files  13 passed (13)
+vite-traits-plugin:       Tests  314 passed (314)
+
+# python3 .plan/call-macros-1/probes/mutate.py, every mutation, from the repository's root
+## decorator-call-is-use (row 1): tests/call.node.test.ts
+      Tests  3 failed | 48 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+## shadowed-callee-is-use (row 1): tests/call.node.test.ts
+      Tests  12 failed | 39 passed (51)
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+## unexported-name-is-missing (row 2): tests/plugin.node.test.ts tests/call.node.test.ts
+      Tests  3 failed | 77 passed (80)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+## run-before-allow (row 2): tests/plugin.node.test.ts
+      Tests  2 failed | 27 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## lookup-per-call (row 3): tests/plugin.node.test.ts
+      Tests  1 failed | 28 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## builtin-is-unresolved (row 3): tests/plugin.node.test.ts
+      Tests  2 failed | 27 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## replacement-as-is (row 4): tests/call.node.test.ts
+      Tests  4 failed | 47 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+## replacement-in-parentheses (row 4): tests/call.node.test.ts
+      Tests  30 failed | 21 passed (51)
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+## nested-expands (row 6): tests/call.node.test.ts
+      Tests  2 failed | 49 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## calls-before-decorators (row 7): tests/call.node.test.ts
+      Tests  1 failed | 50 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## argument-import-removed (row 8): tests/call.node.test.ts
+      Tests  1 failed | 50 passed (51)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## loader-without-expansion (row 10): tests/builds.node.test.ts
+      Tests  17 failed | 39 passed (56)
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+## expansion-in-own-context (row 10): tests/builds.node.test.ts
+      Tests  1 failed | 55 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## place-not-through-expansion (row 10): tests/builds.node.test.ts
+      Tests  1 failed | 55 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## descriptor-read-expanded (row 10): tests/builds.node.test.ts
+      Tests  5 failed | 51 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+## alias-read-expanded (row 10): tests/builds.node.test.ts
+      Tests  5 failed | 51 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+## api-map-native (row 11): tests/plugin.node.test.ts
+      Tests  1 failed | 28 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+# node ../../.plan/reviews/call-macros-1/probes/replacement.ts, from packages/macros
+## a literal before a member access
+  < import { answer } from './m.ts';
+  < const result = answer().toFixed(1);
+  expected result: 42.0
+  diagnostics: [{"code":"macro-parse","message":"'answer' from './m.ts' wrote text that does not parse: Invalid characters after number","pos":48}]
+## a statement after a line with no semicolon
+  < import { check } from './m.ts';
+  < const f = (v) => 'called with ' + v
+  < let result = f
+  < check('x')
+  < result = typeof result
+  expected result: function
+  > const f = (v) => 'called with ' + v
+  > let result = f
+  > ('x' || 'failed')
+  > result = typeof result
+  result: string
+## addImport's existing import, where a parameter shadows it
+  < import { helper } from './h.ts';
+  < import { helperCall } from './m.ts';
+  < const read = helper;
+  < function g(helper) {
+  <   return helperCall();
+  < }
+  < const result = g(() => 'parameter');
+  expected result: imported
+  > import { helper } from './h.ts';
+  > const read = helper;
+  > function g(helper) {
+  >   return (helper());
+  > }
+  > const result = g(() => 'parameter');
+  result: parameter
+
+# Row 12 again: in slot d, at c52e80822 (the branch's merge of main) and at 313fcbe19, each with 'just clean-build', 'just _package-builds' and 'just build',
+# then the sha256 of every ignored file under packages/ newer than the build's start, node_modules and the site left out.
+c52e80822: 796 files; 313fcbe19: 797 files
+Files in one tree only:
+< packages/macros/expand-DqzeA5Mu.js
+< packages/macros/expand-DqzeA5Mu.js.map
+> packages/macros/expand-1ROjBo05.d.ts
+> packages/macros/expand-D39xE0_I.js
+> packages/macros/expand-D39xE0_I.js.map
+< packages/macros/types-DnVpllWW.d.ts
+> packages/macros/types-Czu_l3ug.d.ts
+Files in both trees whose contents differ:
+  packages/macros/bind.macro.d.ts
+  packages/macros/index.d.ts
+  packages/macros/index.js
+  packages/macros/vite.d.ts
+  packages/macros/vite.js
+  packages/macros/vite.js.map
+  packages/vite-traits-plugin/index.js
+  packages/vite-traits-plugin/index.js.map
+Files in both trees, outside packages/macros and packages/vite-traits-plugin, with equal contents: 776; with different contents: 0
