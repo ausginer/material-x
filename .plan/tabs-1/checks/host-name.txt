@@ -1,0 +1,90 @@
+# The architect, slot h, 2026-12-11, on 0f1f69614 (#713's head), Chromium. The probe: probes/host-name.browser.test.ts.txt.
+# Each case: Chromium's tree under the fixture, read through CDP with ignored nodes left out, then axe-core's violations on the fixture.
+
+### tabsIconOnly
+generic
+  generic "Sections"
+    tablist "Sections"
+      generic "Flights"
+        tab "Flights"
+          generic
+          generic
+      generic
+        tab "B"
+          generic
+          generic
+axe: ["aria-required-children at mx-tabs > .bar"]
+### tabsLabelText
+generic
+  generic "Sections"
+    tablist "Sections"
+      generic
+        tab "A"
+          generic
+          generic
+      generic
+        tab "B"
+          generic
+          generic
+axe: []
+### tabsDescribed
+generic
+  generic "Sections"
+    tablist "Sections"
+      generic
+        tab "A"
+          generic
+          generic
+      generic
+        tab "B"
+          generic
+          generic
+axe: ["aria-required-children at mx-tabs > .bar"]
+### linkTabsIconOnly
+generic
+  navigation "Sections"
+    generic "Flights"
+      link "Flights"
+        generic
+        generic
+    generic
+      link "B"
+        generic
+        generic
+axe: []
+### iconButton
+generic
+  generic "Close"
+    button "Close"
+      generic
+axe: []
+### button
+generic
+  generic "Save"
+    button "Save"
+      generic
+axe: []
+### listButtonItem
+generic
+  list
+    listitem "Item A"
+      button "Item A"
+        generic
+        generic
+    listitem
+      button "B"
+        generic
+        generic
+axe: []
+### navItem
+generic
+  navigation "Main"
+    generic "Home"
+      link "Home"
+        generic
+        generic
+    generic
+      link "B"
+        generic
+        generic
+axe: []

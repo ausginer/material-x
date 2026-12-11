@@ -223,3 +223,31 @@ The implementer stops and returns to the architect if any of these happen:
 - The page's videos, and the dark passes and Home of the board. Home's code card is the same part as Get started's.
 - Other libraries' tabs. `RD-160`'s rejection of panels that the page links rests on `CONTRIBUTING.md`, not on them.
 - Firefox's and WebKit's accessibility trees, which P-1 reads only through the reflection getters and axe.
+
+## The host's name in the tree
+
+**Ruled 2026-12-11 by the architect, on `material-x/tabs-1` at `0f1f69614` (#713's head),** on the coordinator's task, from the [report](tabs-report.md#for-the-architect)'s proposal of a finding: keep a host's name out of the tree once it has reached the native element. **No finding is registered, and `RD-160` isn't amended. One line of `axe.browser.test.ts` changes on #713 before its review.**
+
+**What was read,** in Chromium, with a probe on #713's head ([probe](probes/host-name.browser.test.ts.txt), [reading](checks/host-name.txt)). Each host has the attribute in the second column:
+
+| Element, and its container | Host attribute | The host's node | The native element's node | axe |
+| --- | --- | --- | --- | --- |
+| `mx-tabs` | `aria-label` | `generic`, named | `tablist`, named | nothing |
+| `mx-tab` in `mx-tabs`, icon only | `aria-label` | `generic`, named | `tab`, named | `aria-required-children` on the bar |
+| `mx-tab` in `mx-tabs` | `aria-description` | `generic` | `tab` | `aria-required-children` on the bar |
+| `mx-tab` in `mx-tabs` | none | `generic`, unnamed | `tab` | nothing |
+| `mx-link-tabs` | `aria-label` | `navigation`, named: the host is the landmark | none | nothing |
+| `mx-link-tab` in `mx-link-tabs`, icon only | `aria-label` | `generic`, named | `link`, named | nothing |
+| `mx-button`, `mx-icon-button` | `aria-label` | `generic`, named | `button`, named | nothing |
+| `mx-navigation-item` in `mx-navigation-bar` | `aria-label` | `generic`, named | `link`, named | nothing |
+| `mx-list-button-item` in `mx-list` | `aria-label` | `listitem`, named | `button`, named | nothing |
+
+**The named host node isn't new, and `repo:RF-94` (#148) owns it.** `RF-94`'s `FV-F2` is this node: `useARIA` copies the host's `aria-*` to the native element and leaves them on the host, and every element that calls it has a second node with the name. Its note of 2026-11-23 read the same rows for the buttons, the FAB, the text fields and the list items. Its required property is that a host's `aria-*` reaches the accessibility tree on the control only. `mx-tab` and `mx-link-tab` call `useARIA` as the other native containers do, and `mx-tabs` calls it for its bar, so the three elements join the elements that `RF-94`'s repair covers, as `mx-slider` did by `RD-55`'s answer. `RF-94`'s contract doesn't change, so #148 isn't amended. `mx-link-tabs` has no second node, because its host has the role and nothing is copied.
+
+**The axe violation is specific to `mx-tab`.** It is the only native container whose host is a child of a role that requires owned elements: the tab list requires tabs. axe reports the bar when the host has `aria-label` or `aria-description`, the two attributes read, and doesn't when the host has none. A menu item, an option and a list item have their role on the host, and a navigation item's container is a landmark, which requires no children. In every row, Chromium's tree has each tab, named, inside the tab list.
+
+**`RD-160` property 5 holds.** The label names the tab list on `mx-tabs`, the landmark on `mx-link-tabs`, and the tab on an icon-only tab, which is what the property requires. The second node comes from the copy that the property names as the other native containers', and is `RF-94`'s defect, not `RD-160`'s.
+
+**The axe line is accepted for #713, with `RF-94` as its owner.** `axe.browser.test.ts` lists a violation with the address of the record entry that owns it, and that line is removed by the repair. The violation goes away when `RF-94` is repaired and not when `RD-160` changes. So on #713, the line for the row _icon only, named by aria-label_ has `owner: 'repo:RF-94'` in place of `'repo:RD-160 property 5'`, and its comment stays. With that change, the line doesn't block #713's acceptance.
+
+**The unnamed `generic` of a tab's host** has no name, no attribute and no axe report, and the navigation item's host has the same node. It is outside the proposal, and no action is taken here.
