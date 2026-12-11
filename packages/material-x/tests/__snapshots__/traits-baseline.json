@@ -1,5 +1,136 @@
 [
   {
+    "tag": "mx-assist-chip",
+    "className": "AssistChip",
+    "observedAttributes": [
+      "elevated",
+      "disabled"
+    ],
+    "reflection": [
+      {
+        "name": "elevated",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "ChipLike": true,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "AssistChip"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "AssistChip",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "elevated",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:ChipLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-badge",
     "className": "Badge",
     "observedAttributes": [
@@ -49,6 +180,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -226,6 +359,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -372,6 +507,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -542,6 +679,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -669,6 +808,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -863,6 +1004,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -1005,6 +1148,68 @@
     ]
   },
   {
+    "tag": "mx-chip-set",
+    "className": "ChipSet",
+    "observedAttributes": [],
+    "reflection": [],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "ChipSet"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "ChipSet",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-circular-progress-indicator",
     "className": "CircularProgressIndicator",
     "observedAttributes": [
@@ -1088,6 +1293,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -1258,6 +1465,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -1419,6 +1628,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": true,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -1563,6 +1774,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -1728,6 +1941,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -1810,6 +2025,164 @@
     ]
   },
   {
+    "tag": "mx-filter-chip",
+    "className": "FilterChip",
+    "observedAttributes": [
+      "elevated",
+      "disabled",
+      "selected"
+    ],
+    "reflection": [
+      {
+        "name": "elevated",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "selected",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": true,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "ChipLike": true,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "FilterChip"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "FilterChip",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "elevated",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "selected",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:ChipLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Selectable",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-icon",
     "className": "Icon",
     "observedAttributes": [],
@@ -1840,6 +2213,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -2004,6 +2379,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -2101,6 +2478,159 @@
     ]
   },
   {
+    "tag": "mx-input-chip",
+    "className": "InputChip",
+    "observedAttributes": [
+      "removelabel",
+      "removeonly",
+      "disabled"
+    ],
+    "reflection": [
+      {
+        "name": "removelabel",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "removeonly",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": true,
+      "SnackbarLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "InputChip"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "InputChip",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "removelabel",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "removeonly",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:InputChipLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-linear-progress-indicator",
     "className": "LinearProgressIndicator",
     "observedAttributes": [
@@ -2184,6 +2714,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -2371,6 +2903,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -2542,6 +3076,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -2744,6 +3280,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -2995,6 +3533,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -3133,6 +3673,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -3229,6 +3771,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -3312,6 +3856,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -3442,6 +3988,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -3559,6 +4107,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -3651,6 +4201,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -3743,6 +4295,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -3971,6 +4525,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -4179,6 +4735,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -4315,6 +4873,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -4432,6 +4992,8 @@
       "NavigationRailLike": true,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -4551,6 +5113,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -4738,6 +5302,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -4900,6 +5466,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -5006,6 +5574,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": true,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -5230,6 +5800,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -5591,6 +6163,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -5809,6 +6383,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": true,
       "FocusForwarding": false
     },
@@ -5902,6 +6478,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -6066,6 +6644,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -6140,6 +6720,137 @@
           },
           {
             "key": "symbol:SplitButtonLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-suggestion-chip",
+    "className": "SuggestionChip",
+    "observedAttributes": [
+      "elevated",
+      "disabled"
+    ],
+    "reflection": [
+      {
+        "name": "elevated",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      },
+      {
+        "name": "disabled",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": true,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "ChipLike": true,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "SuggestionChip"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "SuggestionChip",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "disabled",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "elevated",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:ChipLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Disableable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
             "kind": "value",
             "enumerable": false
           }
@@ -6282,6 +6993,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -6582,6 +7295,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -6919,6 +7634,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": true
     },
@@ -7266,6 +7983,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },
@@ -7455,6 +8174,8 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
       "SnackbarLike": false,
       "FocusForwarding": false
     },

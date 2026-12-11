@@ -1,0 +1,973 @@
+/**
+ * The chips' behaviour outside a set (`repo:RD-154`): the filter chip's
+ * `aria-pressed`, disabled chips, the press targets, activation, the input
+ * chip's removal, its buttons' tab stops and arrows, a change of `selected`,
+ * reduced motion and the remove-only input chip. The set's rows are in
+ * `chip-set.browser.test.ts`.
+ */
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../../src/chip/assist-chip.ts';
+import '../../src/chip/chip-set.ts';
+import '../../src/chip/filter-chip.ts';
+import type FilterChip from '../../src/chip/filter-chip.ts';
+import '../../src/chip/input-chip.ts';
+import type InputChip from '../../src/chip/input-chip.ts';
+import '../../src/chip/suggestion-chip.ts';
+import {
+  nextFrame,
+  setReducedMotion,
+  settleAnimations,
+  slotChanged,
+} from '../browser.ts';
+import { TAB } from '../focus-indicator.ts';
+import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
+
+const BUTTON_CHIPS = [
+  'mx-assist-chip',
+  'mx-suggestion-chip',
+  'mx-filter-chip',
+] as const;
+
+const CHIPS = [...BUTTON_CHIPS, 'mx-input-chip'] as const;
+
+type ChipTag = (typeof CHIPS)[number];
+
+/** The events of a chip that a page listens for. */
+const EVENT_TYPES = ['click', 'input', 'change', 'remove'] as const;
+
+let listeners = new AbortController();
+
+afterEach(async () => {
+  listeners.abort();
+  listeners = new AbortController();
+  await commands.pointerRelease().catch(() => {});
+});
+
+/** Connects `html` in a `<div id="fixture">` and returns the div. */
+function mount(html: string): HTMLElement {
+  const fixture = document.createElement('div');
+  fixture.id = 'fixture';
+  fixture.innerHTML = html;
+  document.body.append(fixture);
+
+  return fixture;
+}
+
+/** A chip of `tag` with `label`, connected alone. */
+async function createChip<T extends HTMLElement = HTMLElement>(
+  tag: ChipTag,
+  attributes = '',
+  label = 'Ping Qiang',
+): Promise<T> {
+  const removeLabel =
+    tag === 'mx-input-chip' && !attributes.includes('removelabel')
+      ? ` removelabel="Remove ${label}"`
+      : '';
+  const chip = mount(`<${tag}${removeLabel} ${attributes}>${label}</${tag}>`)
+    .firstElementChild as T;
+  await slotChanged();
+  await nextFrame();
+
+  return chip;
+}
+
+/** The chip's button: the assist, filter and suggestion chip's only one, the input chip's primary one. */
+function buttonOf(chip: Element): HTMLButtonElement {
+  return chip.shadowRoot!.querySelector<HTMLButtonElement>('[part="impl"]')!;
+}
+
+function removeButtonOf(chip: Element): HTMLButtonElement {
+  return chip.shadowRoot!.querySelector<HTMLButtonElement>('[part="remove"]')!;
+}
+
+/** The focused element, inside shadow trees. */
+function focused(): Element | null {
+  let active = document.activeElement;
+
+  while (active?.shadowRoot?.activeElement) {
+    active = active.shadowRoot.activeElement;
+  }
+
+  return active;
+}
+
+/** The types of the chip's events that reach `target`, in order. */
+function recordEvents(target: EventTarget): string[] {
+  const log: string[] = [];
+
+  for (const type of EVENT_TYPES) {
+    target.addEventListener(
+      type,
+      () => {
+        log.push(type);
+      },
+      { signal: listeners.signal },
+    );
+  }
+
+  return log;
+}
+
+/** A press and release of the pointer at a viewport point. */
+async function pressAt(x: number, y: number): Promise<void> {
+  await commands.pointerPress(x, y);
+  await commands.pointerRelease();
+  await nextFrame();
+}
+
+/** The centre of an element's box in the viewport. */
+function centreOf(element: Element): readonly [number, number] {
+  const { left, top, width, height } = element.getBoundingClientRect();
+
+  return [left + width / 2, top + height / 2];
+}
+
+/** The box that draws the chip: its button, or the input chip's host. */
+function boxOf(chip: HTMLElement): DOMRect {
+  return (
+    chip.localName === 'mx-input-chip' ? chip : buttonOf(chip)
+  ).getBoundingClientRect();
+}
+
+describe('mx-filter-chip aria-pressed', () => {
+  it('should set aria-pressed to false without selected', async () => {
+    const chip = await createChip('mx-filter-chip');
+
+    expect(buttonOf(chip).getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('should set aria-pressed to true with selected', async () => {
+    const chip = await createChip('mx-filter-chip', 'selected');
+
+    expect(buttonOf(chip).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('should follow a change of selected with aria-pressed', async () => {
+    const chip = await createChip<FilterChip>('mx-filter-chip');
+    const values: Array<string | null> = [];
+
+    chip.selected = true;
+    values.push(buttonOf(chip).getAttribute('aria-pressed'));
+    chip.selected = false;
+    values.push(buttonOf(chip).getAttribute('aria-pressed'));
+
+    expect(values).toEqual(['true', 'false']);
+  });
+});
+
+describe.each(CHIPS)('%s disabled', (tag) => {
+  it('should disable its native buttons', async () => {
+    const chip = await createChip(tag, 'disabled');
+    const buttons = [...chip.shadowRoot!.querySelectorAll('button')];
+
+    expect(buttons.map((button) => button.disabled)).toEqual(
+      buttons.map(() => true),
+    );
+  });
+
+  it('should fire nothing at a real click', async () => {
+    const chip = await createChip(tag, 'disabled');
+    const log = recordEvents(chip);
+
+    await pressAt(...centreOf(buttonOf(chip)));
+
+    expect(log).toEqual([]);
+  });
+
+  it('should fire nothing at Enter after focus()', async () => {
+    const chip = await createChip(tag, 'disabled');
+    const log = recordEvents(chip);
+
+    chip.focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(log).toEqual([]);
+  });
+});
+
+describe('mx-input-chip disabled remove button', () => {
+  it('should fire no remove at a real click on the remove button', async () => {
+    const chip = await createChip('mx-input-chip', 'disabled');
+    const log = recordEvents(chip);
+
+    await pressAt(...centreOf(removeButtonOf(chip)));
+
+    expect(log).toEqual([]);
+  });
+
+  it('should fire no remove at Backspace after focus()', async () => {
+    const chip = await createChip('mx-input-chip', 'disabled');
+    const log = recordEvents(chip);
+
+    removeButtonOf(chip).focus();
+    await userEvent.keyboard('{Backspace}');
+
+    expect(log).toEqual([]);
+  });
+});
+
+describe.each(CHIPS)('%s press target', (tag) => {
+  // An input chip's remove button takes presses in its own target at the
+  // end, so the press goes 20px from the start.
+  const xOf = (rect: DOMRect) =>
+    tag === 'mx-input-chip' ? rect.left + 20 : rect.left + rect.width / 2;
+
+  it('should activate the chip at a press 7px above its box', async () => {
+    const chip = await createChip(tag);
+    const rect = boxOf(chip);
+    const log = recordEvents(chip);
+
+    await pressAt(xOf(rect), rect.top - 7);
+
+    expect(log[0]).toBe('click');
+  });
+
+  it('should activate the chip at a press 7px below its box', async () => {
+    const chip = await createChip(tag);
+    const rect = boxOf(chip);
+    const log = recordEvents(chip);
+
+    await pressAt(xOf(rect), rect.bottom + 7);
+
+    expect(log[0]).toBe('click');
+  });
+});
+
+describe('mx-input-chip press targets', () => {
+  it('should fire remove and no click at a press 20px from the remove icon toward the label', async () => {
+    const chip = await createChip('mx-input-chip');
+    const [x, y] = centreOf(removeButtonOf(chip));
+    const log = recordEvents(chip);
+
+    await pressAt(x - 20, y);
+
+    expect(log).toEqual(['remove']);
+  });
+
+  it('should be 88px wide with a one-letter label', async () => {
+    const chip = await createChip('mx-input-chip', '', 'A');
+
+    expect(chip.getBoundingClientRect().width).toBe(88);
+  });
+});
+
+describe.each(CHIPS)('%s activation', (tag) => {
+  const expected =
+    tag === 'mx-filter-chip' ? ['click', 'input', 'change'] : ['click'];
+
+  it(`should fire ${expected.join(', ')} at a real click`, async () => {
+    const chip = await createChip(tag);
+    const log = recordEvents(chip);
+
+    await userEvent.click(buttonOf(chip));
+
+    expect(log).toEqual(expected);
+  });
+
+  it(`should fire ${expected.join(', ')} at a real Enter`, async () => {
+    const chip = await createChip(tag);
+    const log = recordEvents(chip);
+
+    chip.focus();
+    await userEvent.keyboard('{Enter}');
+
+    expect(log).toEqual(expected);
+  });
+
+  it(`should fire ${expected.join(', ')} at a real Space`, async () => {
+    const chip = await createChip(tag);
+    const log = recordEvents(chip);
+
+    chip.focus();
+    await userEvent.keyboard(' ');
+
+    expect(log).toEqual(expected);
+  });
+
+  it('should fire click at the host itself', async () => {
+    const chip = await createChip(tag);
+    const targets: Array<EventTarget | null> = [];
+    chip.addEventListener(
+      'click',
+      (event) => {
+        targets.push(event.target);
+      },
+      { signal: listeners.signal },
+    );
+
+    await userEvent.click(buttonOf(chip));
+
+    expect(targets).toEqual([chip]);
+  });
+
+  it(`should fire ${expected.join(', ')} at the host and the document at click() on the host`, async () => {
+    const chip = await createChip(tag);
+    const log = recordEvents(chip);
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ host: log, page: pageLog }).toEqual({
+      host: expected,
+      page: expected,
+    });
+  });
+});
+
+describe('mx-input-chip click() with listeners added before the definition', () => {
+  /**
+   * An input chip with `attributes` whose host has the page's listeners from
+   * before its upgrade. It is made in a document without the definition, and
+   * upgraded when it is connected here, as a page defines the element after
+   * rendering it.
+   */
+  async function createUpgraded(attributes: string) {
+    const inert = document.implementation.createHTMLDocument();
+    inert.body.innerHTML = `<mx-input-chip removelabel="Remove Ping" ${attributes}>Ping</mx-input-chip>`;
+    const chip = inert.body.firstElementChild as InputChip;
+    const log = recordEvents(chip);
+    const isUpgradedEarly =
+      chip instanceof customElements.get('mx-input-chip')!;
+    mount('').append(document.adoptNode(chip));
+    await slotChanged();
+    await nextFrame();
+
+    return { chip, log, isUpgradedEarly };
+  }
+
+  it('should fire one click at the host and the document at click() on the host', async () => {
+    const { chip, log, isUpgradedEarly } = await createUpgraded('');
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ isUpgradedEarly, host: log, page: pageLog }).toEqual({
+      isUpgradedEarly: false,
+      host: ['click'],
+      page: ['click'],
+    });
+  });
+
+  it('should fire nothing at the host and the document at click() on a remove-only host', async () => {
+    const { chip, log, isUpgradedEarly } = await createUpgraded('removeonly');
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ isUpgradedEarly, host: log, page: pageLog }).toEqual({
+      isUpgradedEarly: false,
+      host: [],
+      page: [],
+    });
+  });
+});
+
+describe('mx-input-chip disabled host', () => {
+  it('should fire nothing at the host and the document at click() on the host', async () => {
+    const chip = await createChip('mx-input-chip', 'disabled');
+    const log = recordEvents(chip);
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ host: log, page: pageLog }).toEqual({ host: [], page: [] });
+  });
+});
+
+describe('mx-filter-chip activation', () => {
+  it.each([
+    ['a real click', false],
+    ['a real click', true],
+    ['Enter', false],
+    ['Space', true],
+  ] as const)(
+    'should keep selected at %s with selected %s',
+    async (input, selected) => {
+      const chip = await createChip<FilterChip>(
+        'mx-filter-chip',
+        selected ? 'selected' : '',
+      );
+
+      if (input === 'a real click') {
+        await userEvent.click(buttonOf(chip));
+      } else {
+        chip.focus();
+        await userEvent.keyboard(input === 'Enter' ? '{Enter}' : ' ');
+      }
+
+      expect(chip.selected).toBe(selected);
+    },
+  );
+
+  it('should fire neither input nor change when a listener prevents the click', async () => {
+    const chip = await createChip<FilterChip>('mx-filter-chip');
+    const log = recordEvents(chip);
+    chip.addEventListener(
+      'click',
+      (event) => {
+        event.preventDefault();
+      },
+      { signal: listeners.signal },
+    );
+
+    await userEvent.click(buttonOf(chip));
+
+    expect(log).toEqual(['click']);
+  });
+});
+
+describe('mx-input-chip removal', () => {
+  /** The `remove` events that reach the host, with their flags. */
+  function recordRemoves(chip: HTMLElement): Array<Readonly<object>> {
+    const removes: Array<Readonly<object>> = [];
+    chip.addEventListener(
+      'remove',
+      (event) => {
+        removes.push({
+          target: event.target,
+          bubbles: event.bubbles,
+          cancelable: event.cancelable,
+        });
+      },
+      { signal: listeners.signal },
+    );
+
+    return removes;
+  }
+
+  it('should fire one remove at the host, which bubbles and is not cancelable, at a real click on the remove button', async () => {
+    const chip = await createChip('mx-input-chip');
+    const removes = recordRemoves(chip);
+
+    await userEvent.click(removeButtonOf(chip));
+
+    expect(removes).toEqual([
+      { target: chip, bubbles: true, cancelable: false },
+    ]);
+  });
+
+  it('should fire no click at the host at a real click on the remove button', async () => {
+    const chip = await createChip('mx-input-chip');
+    const log = recordEvents(chip);
+
+    await userEvent.click(removeButtonOf(chip));
+
+    expect(log).toEqual(['remove']);
+  });
+
+  it.each([
+    ['Enter', '{Enter}'],
+    ['Space', ' '],
+  ])(
+    'should fire one remove and no click at %s on the focused remove button',
+    async (_, keys) => {
+      const chip = await createChip('mx-input-chip');
+      const log = recordEvents(chip);
+
+      removeButtonOf(chip).focus();
+      await userEvent.keyboard(keys);
+
+      expect(log).toEqual(['remove']);
+    },
+  );
+
+  describe.each([
+    ['primary', buttonOf],
+    ['remove', removeButtonOf],
+  ] as const)('on the focused %s button', (_, find) => {
+    it.each(['Backspace', 'Delete'])(
+      'should fire one remove at %s',
+      async (key) => {
+        const chip = await createChip('mx-input-chip');
+        const log = recordEvents(chip);
+
+        find(chip).focus();
+        await userEvent.keyboard(`{${key}}`);
+
+        expect(log).toEqual(['remove']);
+      },
+    );
+
+    it.each(['Backspace', 'Delete'])(
+      "should prevent %s's default",
+      async (key) => {
+        const chip = await createChip('mx-input-chip');
+        const prevented: boolean[] = [];
+        document.addEventListener(
+          'keydown',
+          (event) => {
+            prevented.push(event.defaultPrevented);
+          },
+          { signal: listeners.signal },
+        );
+
+        find(chip).focus();
+        await userEvent.keyboard(`{${key}}`);
+
+        expect(prevented).toEqual([true]);
+      },
+    );
+  });
+
+  it('should leave the chip in the document after remove', async () => {
+    const chip = await createChip('mx-input-chip');
+
+    await userEvent.click(removeButtonOf(chip));
+
+    expect(chip.isConnected).toBe(true);
+  });
+
+  it('should give the remove button removelabel as its name', async () => {
+    const chip = await createChip(
+      'mx-input-chip',
+      'removelabel="Remove Ping Qiang"',
+    );
+
+    expect(removeButtonOf(chip).getAttribute('aria-label')).toBe(
+      'Remove Ping Qiang',
+    );
+  });
+});
+
+describe('chips outside a set', () => {
+  it('should make each button a tab stop, and the input chip two', async () => {
+    const fixture = mount(`
+      <button id="before">Before</button>
+      <mx-filter-chip>Filter</mx-filter-chip>
+      <mx-input-chip removelabel="Remove Input">Input</mx-input-chip>
+      <mx-assist-chip>Assist</mx-assist-chip>
+      <button id="after">After</button>
+    `);
+    await slotChanged();
+    await nextFrame();
+    const [filter, input, assist] = ['filter', 'input', 'assist'].map((name) =>
+      fixture.querySelector(`mx-${name}-chip`)!,
+    );
+    const stops: Array<Element | null> = [];
+
+    fixture.querySelector<HTMLElement>('#before')!.focus();
+
+    for (let index = 0; index < 5; index++) {
+      // oxlint-disable-next-line no-await-in-loop -- each Tab follows the last
+      await userEvent.keyboard(TAB);
+      stops.push(focused());
+    }
+
+    expect(stops).toEqual([
+      buttonOf(filter!),
+      buttonOf(input!),
+      removeButtonOf(input!),
+      buttonOf(assist!),
+      fixture.querySelector('#after'),
+    ]);
+  });
+
+  it.each([
+    ['ltr', 'ArrowRight', 'ArrowLeft'],
+    ['rtl', 'ArrowLeft', 'ArrowRight'],
+  ])(
+    "should move between the input chip's buttons with the arrows in %s",
+    async (dir, forward, backward) => {
+      const chip = await createChip('mx-input-chip', `dir="${dir}"`);
+      const stops: Array<Element | null> = [];
+
+      chip.focus();
+      await userEvent.keyboard(`{${forward}}`);
+      stops.push(focused());
+      await userEvent.keyboard(`{${backward}}`);
+      stops.push(focused());
+
+      expect(stops).toEqual([removeButtonOf(chip), buttonOf(chip)]);
+    },
+  );
+});
+
+describe('mx-filter-chip change of selected', () => {
+  /** The button's width and colours. */
+  function lookOf(chip: HTMLElement) {
+    const { width } = buttonOf(chip).getBoundingClientRect();
+    const { backgroundColor, color, borderColor } = getComputedStyle(
+      buttonOf(chip),
+    );
+
+    return { width, backgroundColor, color, borderColor };
+  }
+
+  it.each([false, true])(
+    'should draw its final width and colours in the next frame, from selected %s',
+    async (selected) => {
+      const chip = await createChip<FilterChip>(
+        'mx-filter-chip',
+        selected ? 'selected' : '',
+      );
+
+      // Firefox starts no transition from a style it hasn't resolved yet.
+      lookOf(chip);
+      chip.selected = !selected;
+      await nextFrame();
+      const next = lookOf(chip);
+      await settleAnimations(chip);
+
+      expect(next).toEqual(lookOf(chip));
+    },
+  );
+
+  it.each([false, true])(
+    'should run no animation after a change from selected %s',
+    async (selected) => {
+      const chip = await createChip<FilterChip>(
+        'mx-filter-chip',
+        selected ? 'selected' : '',
+      );
+
+      lookOf(chip);
+      chip.selected = !selected;
+      await nextFrame();
+
+      expect([
+        ...chip.getAnimations({ subtree: true }),
+        ...chip.shadowRoot!.getAnimations(),
+      ]).toEqual([]);
+    },
+  );
+});
+
+/**
+ * The properties of each running animation in the chip's trees that takes
+ * time, other than opacity's and the colours', which keep their time under
+ * reduced motion (`repo:RD-148` property 3).
+ */
+function timedMotion(chip: HTMLElement): string[] {
+  return [
+    ...chip.getAnimations({ subtree: true }),
+    ...chip.shadowRoot!.getAnimations(),
+  ].flatMap((animation) => {
+    const duration = Number(
+      animation.effect?.getComputedTiming().duration ?? 0,
+    );
+    const properties: readonly string[] =
+      animation instanceof CSSTransition
+        ? [animation.transitionProperty]
+        : (animation.effect as KeyframeEffect)
+            .getKeyframes()
+            .flatMap((keyframe) =>
+              Object.keys(keyframe)
+                .map(String)
+                .filter(
+                  (key) =>
+                    ![
+                      'offset',
+                      'easing',
+                      'composite',
+                      'computedOffset',
+                    ].includes(key),
+                ),
+            );
+
+    return duration > 0
+      ? properties.filter(
+          (property) =>
+            property !== 'opacity' &&
+            property !== 'color' &&
+            !property.endsWith('-color') &&
+            !property.endsWith('Color'),
+        )
+      : [];
+  });
+}
+
+describe.skipIf(server.provider !== 'playwright')(
+  'elevated chips under reduced motion',
+  () => {
+    afterEach(async () => {
+      await setReducedMotion(false);
+    });
+
+    it.each(BUTTON_CHIPS)(
+      "should draw %s's hovered level at once",
+      async (tag) => {
+        await setReducedMotion(true);
+        const chip = await createChip(tag, 'elevated');
+        const button = buttonOf(chip);
+
+        await userEvent.hover(button);
+        const level = getComputedStyle(button).getPropertyValue('--_level');
+        const motion = timedMotion(chip);
+        await settleAnimations(chip);
+
+        expect({ level, motion }).toEqual({
+          level: getComputedStyle(button).getPropertyValue('--_level'),
+          motion: [],
+        });
+      },
+    );
+
+    it.each(BUTTON_CHIPS)(
+      'should run no motion that takes time while %s is pressed',
+      async (tag) => {
+        await setReducedMotion(true);
+        const chip = await createChip(tag, 'elevated');
+
+        await commands.pointerPress(...centreOf(buttonOf(chip)));
+        await nextFrame();
+
+        expect(timedMotion(chip)).toEqual([]);
+      },
+    );
+
+    it('should run the ripple in time while a chip is pressed without the preference', async () => {
+      const chip = await createChip('mx-assist-chip', 'elevated');
+
+      await commands.pointerPress(...centreOf(buttonOf(chip)));
+      await nextFrame();
+
+      expect(timedMotion(chip)).not.toEqual([]);
+    });
+  },
+);
+
+describe('mx-input-chip removeonly', () => {
+  async function createRemoveOnly(label = 'Ping Qiang'): Promise<InputChip> {
+    return await createChip<InputChip>('mx-input-chip', 'removeonly', label);
+  }
+
+  /** The elements that Tab reaches from a page button before `html`. */
+  async function tabStops(html: string, count: number) {
+    const fixture = mount(
+      `<button id="before">Before</button>${html}<button id="after">After</button>`,
+    );
+    await slotChanged();
+    await nextFrame();
+    const stops: Array<Element | null> = [];
+
+    fixture.querySelector<HTMLElement>('#before')!.focus();
+
+    for (let index = 0; index < count; index++) {
+      // oxlint-disable-next-line no-await-in-loop -- each Tab follows the last
+      await userEvent.keyboard(TAB);
+      stops.push(focused());
+    }
+
+    return { fixture, stops };
+  }
+
+  it('should reach the remove button by Tab, and the next page button by the next Tab', async () => {
+    const { fixture, stops } = await tabStops(
+      '<mx-input-chip removeonly removelabel="Remove Ping">Ping</mx-input-chip>',
+      2,
+    );
+    const chip = fixture.querySelector('mx-input-chip')!;
+
+    expect(stops).toEqual([
+      removeButtonOf(chip),
+      fixture.querySelector('#after'),
+    ]);
+  });
+
+  it('should give back both buttons by Tab without removeonly', async () => {
+    const fixture = mount(
+      '<button id="before">Before</button><mx-input-chip removeonly removelabel="Remove Ping">Ping</mx-input-chip>',
+    );
+    const chip = fixture.querySelector<InputChip>('mx-input-chip')!;
+    await slotChanged();
+    chip.removeonly = false;
+    await nextFrame();
+    const stops: Array<Element | null> = [];
+
+    fixture.querySelector<HTMLElement>('#before')!.focus();
+    await userEvent.keyboard(TAB);
+    stops.push(focused());
+    await userEvent.keyboard(TAB);
+    stops.push(focused());
+
+    expect(stops).toEqual([buttonOf(chip), removeButtonOf(chip)]);
+  });
+
+  it('should stop the arrows on the chip once in a set', async () => {
+    const fixture = mount(`
+      <mx-chip-set aria-label="Chips">
+        <mx-filter-chip>Filter</mx-filter-chip>
+        <mx-input-chip removeonly removelabel="Remove Ping">Ping</mx-input-chip>
+        <mx-suggestion-chip>Suggestion</mx-suggestion-chip>
+      </mx-chip-set>
+    `);
+    await slotChanged();
+    await nextFrame();
+    const [filter, input, suggestion] = fixture.querySelector('mx-chip-set')!
+      .children as unknown as readonly HTMLElement[];
+    const stops: Array<Element | null> = [];
+
+    filter!.focus();
+
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'ArrowLeft']) {
+      // oxlint-disable-next-line no-await-in-loop -- each key follows the last
+      await userEvent.keyboard(`{${key}}`);
+      stops.push(focused());
+    }
+
+    expect(stops).toEqual([
+      removeButtonOf(input!),
+      buttonOf(suggestion!),
+      removeButtonOf(input!),
+      buttonOf(filter!),
+    ]);
+  });
+
+  it('should focus the remove button at focus()', async () => {
+    const chip = await createRemoveOnly();
+
+    chip.focus();
+
+    expect(focused()).toBe(removeButtonOf(chip));
+  });
+
+  it('should fire no click at a real press on the label', async () => {
+    const chip = await createRemoveOnly();
+    const { left, top, height } = buttonOf(chip).getBoundingClientRect();
+    const log = recordEvents(chip);
+
+    await pressAt(left + 16, top + height / 2);
+
+    expect(log.filter((type) => type === 'click')).toEqual([]);
+  });
+
+  it('should fire nothing at the host and the document at click() on the host', async () => {
+    const chip = await createRemoveOnly();
+    const log = recordEvents(chip);
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ host: log, page: pageLog }).toEqual({ host: [], page: [] });
+  });
+
+  it('should fire one remove at a real click on the remove icon', async () => {
+    const chip = await createRemoveOnly();
+    const log = recordEvents(chip);
+
+    await pressAt(...centreOf(removeButtonOf(chip)));
+
+    expect(log).toEqual(['remove']);
+  });
+
+  it.each([
+    ['Enter', '{Enter}'],
+    ['Space', ' '],
+    ['Backspace', '{Backspace}'],
+    ['Delete', '{Delete}'],
+  ])('should fire one remove at %s on the remove button', async (_, keys) => {
+    const chip = await createRemoveOnly();
+    const log = recordEvents(chip);
+
+    chip.focus();
+    await userEvent.keyboard(keys);
+
+    expect(log).toEqual(['remove']);
+  });
+
+  it('should be narrower than 88px with a one-letter label', async () => {
+    const chip = await createRemoveOnly('A');
+
+    expect(chip.getBoundingClientRect().width).toBeLessThan(88);
+  });
+});
+
+// Only Chromium exposes its accessibility tree to the test.
+describe.runIf(server.browser === 'chromium')(
+  'chips in the accessibility tree',
+  () => {
+    function collect(
+      node: AccessibilityNode,
+      role: string,
+    ): AccessibilityNode[] {
+      return [
+        ...(node.role === role ? [node] : []),
+        ...node.children.flatMap((child) => collect(child, role)),
+      ];
+    }
+
+    /** The roles of every node below `node`, text nodes included. */
+    function rolesBelow(node: AccessibilityNode): string[] {
+      return node.children.flatMap((child) => [
+        child.role,
+        ...rolesBelow(child),
+      ]);
+    }
+
+    async function readTree(html: string): Promise<AccessibilityNode> {
+      mount(html);
+      await slotChanged();
+      await nextFrame();
+
+      return await commands.readAccessibilityTree('#fixture', true);
+    }
+
+    it.each([
+      ['', 'false'],
+      [' selected', 'true'],
+    ])(
+      'should expose a filter chip%s as a button pressed %s, named by its label',
+      async (attribute, pressed) => {
+        const tree = await readTree(
+          `<mx-filter-chip${attribute}>Filter</mx-filter-chip>`,
+        );
+
+        expect(
+          collect(tree, 'button').map(({ name, properties }) => ({
+            name,
+            pressed: properties['pressed'],
+          })),
+        ).toEqual([{ name: 'Filter', pressed }]);
+      },
+    );
+
+    // The button holds the same nodes with and without the checkmark.
+    it('should expose no node for the checkmark of a selected filter chip', async () => {
+      const unselected = rolesBelow(
+        collect(
+          await readTree('<mx-filter-chip>Filter</mx-filter-chip>'),
+          'button',
+        )[0]!,
+      );
+      document.body.replaceChildren();
+      const selected = rolesBelow(
+        collect(
+          await readTree('<mx-filter-chip selected>Filter</mx-filter-chip>'),
+          'button',
+        )[0]!,
+      );
+
+      expect(selected).toEqual(unselected);
+    });
+
+    it('should expose an input chip as two buttons, named by the label and by removelabel', async () => {
+      const tree = await readTree(
+        '<mx-input-chip removelabel="Remove Ping Qiang">Ping Qiang</mx-input-chip>',
+      );
+
+      expect(collect(tree, 'button').map(({ name }) => name)).toEqual([
+        'Ping Qiang',
+        'Remove Ping Qiang',
+      ]);
+    });
+
+    it('should expose a remove-only input chip as one button, named by removelabel', async () => {
+      const tree = await readTree(
+        '<mx-input-chip removeonly removelabel="Remove Ping Qiang">Ping Qiang</mx-input-chip>',
+      );
+
+      expect(collect(tree, 'button').map(({ name }) => name)).toEqual([
+        'Remove Ping Qiang',
+      ]);
+    });
+
+    it("should expose no text of a remove-only input chip's label", async () => {
+      const tree = await readTree(
+        '<mx-input-chip removeonly removelabel="Remove">Ping Qiang</mx-input-chip>',
+      );
+
+      expect(JSON.stringify(tree)).not.toContain('Ping Qiang');
+    });
+  },
+);

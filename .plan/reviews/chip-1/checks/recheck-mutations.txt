@@ -1,0 +1,167 @@
+# Recheck of #690 at 317bffc73, slot e: the affected files unmutated in Chromium, then recheck-mutations.sh in Chromium, Firefox and WebKit
+# The chips' browser files: tests/chip/chip.browser.test.ts and tests/chip/chip-set.browser.test.ts
+
+## unmutated (chromium): tests/chip axe reduced-motion traits-baseline private-properties preflight-restore core/hidden core/parts support/visual-contracts.node
+ Test Files  13 passed (13)
+      Tests  1122 passed (1122)
+## none (chromium): 
+ Test Files  2 passed (2)
+      Tests  128 passed (128)
+## M1 (chromium):  1 file changed, 4 deletions(-)
+     × should fire click at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 127 passed (128)
+## M2 (chromium):  1 file changed, 6 deletions(-)
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 125 passed (128)
+## M3 (chromium):  1 file changed, 2 insertions(+), 2 deletions(-)
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 127 passed (128)
+## M4 (chromium):  1 file changed, 2 deletions(-)
+     × should fire click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 124 passed (128)
+## C1 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+ Test Files  2 passed (2)
+      Tests  128 passed (128)
+## R6 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+     × should leave focus on the page element after the removal of a chip that a press fired remove from without focus
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 127 passed (128)
+## R7 (chromium):  1 file changed, 1 insertion(+)
+     × should draw its final width and colours in the next frame, from selected false
+     × should draw its final width and colours in the next frame, from selected true
+     × should run no animation after a change from selected false
+     × should run no animation after a change from selected true
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 124 passed (128)
+## W4 (chromium):  1 file changed, 1 deletion(-)
+     × should fire remove and no click at a press 20px from the remove icon toward the label
+     × should fire no click at the host at a real click on the remove button
+     × should fire one remove and no click at Enter on the focused remove button
+     × should fire one remove and no click at Space on the focused remove button
+     × should fire one remove at a real click on the remove icon
+     × should fire one remove at Enter on the remove button
+     × should fire one remove at Space on the remove button
+ Test Files  1 failed | 1 passed (2)
+      Tests  7 failed | 121 passed (128)
+## W14 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+     × should reach the remove button by Tab, and the next page button by the next Tab
+     × should fire no click at a real press on the label
+     × should expose a remove-only input chip as one button, named by removelabel
+     × should expose no text of a remove-only input chip's label
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 124 passed (128)
+## none (firefox): 
+ Test Files  2 passed (2)
+      Tests  121 passed | 7 skipped (128)
+## M1 (firefox):  1 file changed, 4 deletions(-)
+     × should fire click at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 120 passed | 7 skipped (128)
+## M2 (firefox):  1 file changed, 6 deletions(-)
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 118 passed | 7 skipped (128)
+## M3 (firefox):  1 file changed, 2 insertions(+), 2 deletions(-)
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 120 passed | 7 skipped (128)
+## M4 (firefox):  1 file changed, 2 deletions(-)
+     × should fire click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 117 passed | 7 skipped (128)
+## C1 (firefox):  1 file changed, 1 insertion(+), 1 deletion(-)
+ Test Files  2 passed (2)
+      Tests  121 passed | 7 skipped (128)
+## R6 (firefox):  1 file changed, 1 insertion(+), 1 deletion(-)
+     × should leave focus on the page element after the removal of a chip that a press fired remove from without focus
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 120 passed | 7 skipped (128)
+## R7 (firefox):  1 file changed, 1 insertion(+)
+     × should draw its final width and colours in the next frame, from selected false
+     × should draw its final width and colours in the next frame, from selected true
+     × should run no animation after a change from selected false
+     × should run no animation after a change from selected true
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 117 passed | 7 skipped (128)
+## W4 (firefox):  1 file changed, 1 deletion(-)
+     × should fire remove and no click at a press 20px from the remove icon toward the label
+     × should fire no click at the host at a real click on the remove button
+     × should fire one remove and no click at Enter on the focused remove button
+     × should fire one remove and no click at Space on the focused remove button
+     × should fire one remove at a real click on the remove icon
+     × should fire one remove at Enter on the remove button
+     × should fire one remove at Space on the remove button
+ Test Files  1 failed | 1 passed (2)
+      Tests  7 failed | 114 passed | 7 skipped (128)
+## W14 (firefox):  1 file changed, 1 insertion(+), 1 deletion(-)
+     × should reach the remove button by Tab, and the next page button by the next Tab
+     × should fire no click at a real press on the label
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 119 passed | 7 skipped (128)
+## none (webkit): 
+ Test Files  2 passed (2)
+      Tests  121 passed | 7 skipped (128)
+## M1 (webkit):  1 file changed, 4 deletions(-)
+     × should fire click at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 120 passed | 7 skipped (128)
+## M2 (webkit):  1 file changed, 6 deletions(-)
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 118 passed | 7 skipped (128)
+## M3 (webkit):  1 file changed, 2 insertions(+), 2 deletions(-)
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 120 passed | 7 skipped (128)
+## M4 (webkit):  1 file changed, 2 deletions(-)
+     × should fire click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 117 passed | 7 skipped (128)
+## C1 (webkit):  1 file changed, 1 insertion(+), 1 deletion(-)
+ Test Files  2 passed (2)
+      Tests  121 passed | 7 skipped (128)
+## R6 (webkit):  1 file changed, 1 insertion(+), 1 deletion(-)
+     × should leave focus on the page element after the removal of a chip that a press fired remove from without focus
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 120 passed | 7 skipped (128)
+## R7 (webkit):  1 file changed, 1 insertion(+)
+     × should draw its final width and colours in the next frame, from selected false
+     × should draw its final width and colours in the next frame, from selected true
+     × should run no animation after a change from selected false
+     × should run no animation after a change from selected true
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 117 passed | 7 skipped (128)
+## W4 (webkit):  1 file changed, 1 deletion(-)
+     × should fire remove and no click at a press 20px from the remove icon toward the label
+     × should fire no click at the host at a real click on the remove button
+     × should fire one remove and no click at Enter on the focused remove button
+     × should fire one remove and no click at Space on the focused remove button
+     × should fire one remove at a real click on the remove icon
+     × should fire one remove at Enter on the remove button
+     × should fire one remove at Space on the remove button
+ Test Files  1 failed | 1 passed (2)
+      Tests  7 failed | 114 passed | 7 skipped (128)
+## W14 (webkit):  1 file changed, 1 insertion(+), 1 deletion(-)
+     × should reach the remove button by Tab, and the next page button by the next Tab
+     × should fire no click at a real press on the label
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 119 passed | 7 skipped (128)

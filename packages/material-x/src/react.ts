@@ -82,6 +82,28 @@ import type {
   CheckboxEvents,
   CheckboxProperties,
 } from './checkbox/checkbox.ts';
+import type {
+  AssistChipEvents,
+  AssistChipProperties,
+} from './chip/assist-chip.ts';
+import type AssistChip from './chip/assist-chip.ts';
+import type { ChipSetEvents, ChipSetProperties } from './chip/chip-set.ts';
+import type ChipSet from './chip/chip-set.ts';
+import type {
+  FilterChipEvents,
+  FilterChipProperties,
+} from './chip/filter-chip.ts';
+import type FilterChip from './chip/filter-chip.ts';
+import type {
+  InputChipEvents,
+  InputChipProperties,
+} from './chip/input-chip.ts';
+import type InputChip from './chip/input-chip.ts';
+import type {
+  SuggestionChipEvents,
+  SuggestionChipProperties,
+} from './chip/suggestion-chip.ts';
+import type SuggestionChip from './chip/suggestion-chip.ts';
 import type Dialog from './dialog/dialog.ts';
 import type { DialogEvents, DialogProperties } from './dialog/dialog.ts';
 import type Divider from './divider/divider.ts';
@@ -298,6 +320,24 @@ type ConnectedButtonGroupJSX = JSXWrapper<
   ConnectedButtonGroupEvents
 >;
 
+type AssistChipJSX = JSXWrapper<
+  AssistChip,
+  AssistChipProperties,
+  AssistChipEvents
+>;
+type ChipSetJSX = JSXWrapper<ChipSet, ChipSetProperties, ChipSetEvents>;
+type FilterChipJSX = JSXWrapper<
+  FilterChip,
+  FilterChipProperties,
+  FilterChipEvents
+>;
+type InputChipJSX = JSXWrapper<InputChip, InputChipProperties, InputChipEvents>;
+type SuggestionChipJSX = JSXWrapper<
+  SuggestionChip,
+  SuggestionChipProperties,
+  SuggestionChipEvents
+>;
+
 type FABJSX = JSXWrapper<FAB, FABProperties, FABEvents>;
 type LinkFABJSX = JSXWrapper<LinkFAB, LinkFABProperties, LinkFABEvents>;
 
@@ -424,6 +464,11 @@ declare module 'react' {
       'mx-link-card': LinkCardJSX;
       'mx-button-card': ButtonCardJSX;
       'mx-checkbox': CheckboxJSX;
+      'mx-assist-chip': AssistChipJSX;
+      'mx-chip-set': ChipSetJSX;
+      'mx-filter-chip': FilterChipJSX;
+      'mx-input-chip': InputChipJSX;
+      'mx-suggestion-chip': SuggestionChipJSX;
       'mx-dialog': DialogJSX;
       'mx-divider': DividerJSX;
       'mx-fab': FABJSX;

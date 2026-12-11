@@ -1,0 +1,164 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './filter-chip.stories';
+
+export const TAG = 'mx-filter-chip';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/chip/filter-chip.js';
+import '@ydinjs/material-x/chip/chip-set.js';`;
+export const usageSnippet = `<p id="type-label">Filter results by type</p>
+<mx-chip-set aria-labelledby="type-label">
+  <mx-filter-chip selected>Images</mx-filter-chip>
+  <mx-filter-chip>Videos</mx-filter-chip>
+</mx-chip-set>`;
+export const toggleSnippet = `set.addEventListener('change', (event) => {
+  event.target.selected = !event.target.selected;
+});`;
+export const singleSelectSnippet = `set.addEventListener('change', (event) => {
+  const chip = event.target;
+  const isSelected = !chip.selected;
+  for (const other of set.querySelectorAll('mx-filter-chip')) {
+    other.selected = other === chip && isSelected;
+  }
+});`;
+
+<Meta of={Stories} />
+
+# Filter Chip
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use to filter a collection, such as search results or a list, by tags or descriptive words.
+- Use as an alternative to segmented buttons or checkboxes when the person views a list or search results.
+- Write the label as a noun for the category that the filter **includes**. Avoid negative labels, such as **Exclude images**.
+
+## When not to use
+
+- An action. Use `mx-assist-chip`, or `mx-button` for a final or main action: chips aren't buttons.
+- A choice that a form submits. Use `mx-checkbox` or `mx-radio`: the filter chip isn't form-associated.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The chip is controlled: activation fires `click`, then `input` and `change`, and doesn't change `selected`. The page sets it in its `change` handler:
+
+<Source code={toggleSnippet} language="js" />
+
+## Variants
+
+### Multi-select
+
+Each chip turns its own filter on and off. This is the set's default.
+
+<Canvas of={Stories.MultiSelect} />
+
+### Single-select
+
+The set has no single-select mode: a page that wants one chip selected at a time unselects the others in its `change` handler.
+
+<Source code={singleSelectSnippet} language="js" />
+
+<Canvas of={Stories.SingleSelect} />
+
+Keep every filter set of a page the same kind, single-select or multi-select, as Material asks.
+
+### With icon
+
+A selected chip draws a checkmark in its leading icon's place, and doesn't draw its `icon` slot.
+
+<Canvas of={Stories.WithIcon} />
+
+### Elevated
+
+Use `elevated` only on an image or a dynamic background, where a flat chip's outline doesn't separate it from what is under it.
+
+<Canvas of={Stories.Elevated} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+## States
+
+Use the live example below to inspect interaction states:
+
+- click, or press `Space` or `Enter`, to activate the chip. Activation fires `click`, `input` and `change`, and the story's `change` handler toggles `selected`.
+- hover with a pointer to inspect the state layer over selected and unselected chips
+- move focus with `Tab` and the arrow keys to inspect the focus indicator
+
+<LinkTo kind="Chip/Filter" story="Playground">
+  Playground
+</LinkTo>
+
+## Accessibility
+
+- **Semantics:** the chip is a native `<button>` that is a toggle button. Its `aria-pressed` follows `selected`.
+- **Controlled:** activation fires `click`, then `input`, then `change`, and changes no state. A `click` whose default a listener prevents fires neither `input` nor `change`.
+- **Name:** the label in the default slot names the chip. The checkmark isn't read: the pressed state says that the chip is selected.
+- **Icon:** a leading icon is decoration. Give it `aria-hidden="true"`, so that it isn't read with the label.
+- **In a set:** the set is one tab stop, and the arrow keys move between its chips without selecting them. `Space` and `Enter` activate the focused chip. `mx-chip-set`'s page describes the keyboard.
+- **Showing that chips act:** Material asks for a second sign that chips are interactive, for people with low vision or cognitive disabilities: a label before the set, such as **Select type**, page context such as **Filter results**, or a leading icon.
+- **Press target:** the chip takes presses in a target 48 px high, centred on its box, and 48 px wide when the chip is narrower, without changing its layout: 8 px above and below it. The set's 8 px between chips and 16 px between rows keep each target out of a neighbour's box. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end padding edge, it lengthens the scrollable area by as much as it reaches past the box, up to 8 px: a container whose block-end padding is at least 8 px doesn't scroll for it.
+- **Disabled:** `disabled` disables the button: it leaves the tab order, fires no `click`, `input` or `change`, and a set's arrow keys skip it.
+
+## Content guidelines
+
+- Use nouns that describe what the filter includes.
+- Keep labels short, about 20 characters or fewer. A label wider than the chip's space ends with an ellipsis.
+
+## Anatomy
+
+- `default` slot: the label.
+- `icon` slot: a leading icon, 18 px, which a selected chip doesn't draw.
+- The checkmark: drawn by the chip while it is selected, at the leading icon's size and colour.
+- `impl` CSS part: the native toggle button, which is the chip's box and its focus target.
+
+A change of `selected` changes the chip's colours, its checkmark and its width at once, with no animation.
+
+## Theming
+
+- The chip draws Material's filter chip tokens, flat or elevated, selected or not.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/chips/overview](https://m3.material.io/components/chips/overview)
+- Material 3 guidelines: [https://m3.material.io/components/chips/guidelines](https://m3.material.io/components/chips/guidelines)
+- Deltas:
+  - The chip is a toggle button, with `aria-pressed`. Material's web column names a `gridcell` in a grid, which a set that wraps by its width can't give.
+  - This is a controlled component: the page manages `selected`.
+  - The chip's corners are 8 px in every state, as the page's figures draw them.
+  - No trailing icon, and no dragged state.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

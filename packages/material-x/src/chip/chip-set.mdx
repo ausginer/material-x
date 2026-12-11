@@ -1,0 +1,131 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './chip-set.stories';
+
+export const TAG = 'mx-chip-set';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/chip/chip-set.js';
+import '@ydinjs/material-x/chip/filter-chip.js';`;
+export const usageSnippet = `<p id="type-label">Filter results by type</p>
+<mx-chip-set aria-labelledby="type-label">
+  <mx-filter-chip selected>Images</mx-filter-chip>
+  <mx-filter-chip>Videos</mx-filter-chip>
+  <mx-filter-chip>Documents</mx-filter-chip>
+</mx-chip-set>`;
+export const scrollSnippet = `mx-chip-set.scrolling {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  padding-block: 8px;
+}`;
+
+<Meta of={Stories} />
+
+# Chip Set
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use to hold every group of chips: Material shows chips in a set, never one chip by itself.
+- Use one set for each group of related chips, such as the filters of one list or the recipients of one field.
+
+## When not to use
+
+- A group of buttons. Use `mx-button-group` or `mx-connected-button-group`.
+- Choosing one value for a form. Use radios or `mx-select`: the set has no `value`.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+The page names the set with `aria-label` or `aria-labelledby`. A visible label before the set, as above, also tells the person that the chips can be pressed or selected, which Material asks for.
+
+<Canvas of={Stories.Playground} />
+
+## Layout
+
+The set lays its chips out in rows that wrap, 8 px apart inline and 16 px apart between rows.
+
+<Canvas of={Stories.Wrapping} />
+
+A page that wants one row that scrolls sets it on the host with its own CSS. Give the set 8 px of block padding, so that the chips' press targets don't make it scroll vertically:
+
+<Source code={scrollSnippet} language="css" />
+
+<Canvas of={Stories.Scrolling} />
+
+## Keyboard
+
+The set is a toolbar with one tab stop.
+
+- `Tab` enters the set at the chip that had focus last in it, or at the first chip that can take focus. `Tab` and `Shift+Tab` leave it.
+- `ArrowRight` and `ArrowLeft` move focus to the next and the previous action, mirrored in right-to-left text, and wrap at both ends. `ArrowUp` and `ArrowDown` do nothing.
+- An input chip has two actions, its primary button and its remove button. Moving forward into it lands on the primary button, and moving backward into it lands on the remove button. A remove-only input chip has one action.
+- `Home` and `End` move to the first and the last chip.
+- A disabled chip, and a chip with `hidden`, are skipped.
+- `Space` and `Enter` activate the focused chip. Moving focus selects nothing and fires no `input` or `change`.
+
+<LinkTo kind="Chip/Set" story="Playground">
+  Playground
+</LinkTo>
+
+## Selection and removal
+
+The page owns both. The set changes no chip's `selected`: a page that wants one filter chip selected at a time unselects the others in its `change` handler, as `mx-filter-chip`'s page shows. The set doesn't remove a chip either: an input chip fires `remove`, and the page removes the element.
+
+When the page removes an input chip that has focus, in its `remove` handler or later, the set moves focus to the chip that takes its place, or to the previous chip when the removed one was last, on that chip's first action. When focus has left the chip before the removal, the set moves nothing. When no chip remains, the page moves focus. The page announces the removal, as `mx-input-chip`'s page shows.
+
+## Accessibility
+
+- **Role:** the host has the role `toolbar`, and the page names it.
+- **Name:** `aria-label` or `aria-labelledby` on the host.
+- **Children:** the chips are the set's children, and their buttons are below the toolbar in the accessibility tree. Another element in the set is slotted content, which the arrow keys don't reach.
+- **Press targets:** each chip takes presses in a target 48 px high, 8 px above and below it. The 16 px between rows keeps the targets of two rows apart. A container that clips its overflow cuts the targets, and an element painted over a target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where a target reaches past a scroll container's block-end or inline-end padding edge, it lengthens the scrollable area by as much as it reaches past the chip, up to 8 px at the block end, and 7 px at the inline end past an input chip's remove button. A container whose padding is at least that much doesn't scroll for it.
+
+## Anatomy
+
+- `default` slot: the chips, `mx-assist-chip`, `mx-filter-chip`, `mx-input-chip` and `mx-suggestion-chip`.
+- The host is the set's box, a flex container that wraps.
+
+## Theming
+
+- The set draws nothing of its own. The 8 px and 16 px gaps are the host's `gap`, which a page rule can change.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/chips/overview](https://m3.material.io/components/chips/overview)
+- Material 3 accessibility: [https://m3.material.io/components/chips/accessibility](https://m3.material.io/components/chips/accessibility)
+- Deltas:
+  - The set is a toolbar. Material's web column names a grid with `gridcell` chips, which a set that wraps by its width can't give.
+  - No single-select mode: the page keeps a set single-select in its `change` handler.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

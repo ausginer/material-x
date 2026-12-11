@@ -1,0 +1,16 @@
+## W6 (firefox):  1 file changed, 1 deletion(-)
+      Tests  1 failed | 86 passed | 6 skipped (93)
+ FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:248 > mx-input-chip press targets > should be 88px wide with a one-letter label
+ Test Files  1 failed (1)
+## W11 (firefox):  1 file changed, 1 deletion(-)
+      Tests  3 failed | 247 passed (250)
+ FAIL  |spec/firefox (firefox)| tests/chip/chip.spec.browser.test.ts:1210 > chips in forced colors (C8) > mx-assist-chip elevated > should draw a 1px CanvasText edge along the chip's shape
+ FAIL  |spec/firefox (firefox)| tests/chip/chip.spec.browser.test.ts:1210 > chips in forced colors (C8) > mx-filter-chip elevated > should draw a 1px CanvasText edge along the chip's shape
+ FAIL  |spec/firefox (firefox)| tests/chip/chip.spec.browser.test.ts:1210 > chips in forced colors (C8) > mx-suggestion-chip elevated > should draw a 1px CanvasText edge along the chip's shape
+ Test Files  1 failed (1)
+## R7 (firefox):  1 file changed, 1 insertion(+)
+      Tests  87 passed | 6 skipped (93)
+ Test Files  1 passed (1)
+## R8 (firefox):  1 file changed, 1 deletion(-)
+      Tests  114 passed | 7 skipped (121)
+ Test Files  2 passed (2)

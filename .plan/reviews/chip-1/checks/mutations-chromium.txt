@@ -1,0 +1,169 @@
+## none (chromium): 
+      Tests  371 passed (371)
+ Test Files  3 passed (3)
+## W1 (chromium):  1 file changed, 2 deletions(-)
+      Tests  5 failed | 88 passed (93)
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:134 > mx-filter-chip aria-pressed > should set aria-pressed to false without selected
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:140 > mx-filter-chip aria-pressed > should set aria-pressed to true with selected
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:146 > mx-filter-chip aria-pressed > should follow a change of selected with aria-pressed
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:824 > chips in the accessibility tree > should expose a filter chip as a button pressed false, named by its label
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:824 > chips in the accessibility tree > should expose a filter chip selected as a button pressed true, named by its label
+ Test Files  1 failed (1)
+## W2 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  8 failed | 242 passed (250)
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:984 > selected filter chip, ltr (C6) > mx-filter-chip elevated > should draw the checkmark at the padding with an icon, and the label 8px after it, with an icon
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:984 > selected filter chip, ltr (C6) > mx-filter-chip elevated > should draw the checkmark at the padding with an icon, and the label 8px after it, without an icon
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:984 > selected filter chip, ltr (C6) > mx-filter-chip flat > should draw the checkmark at the padding with an icon, and the label 8px after it, with an icon
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:984 > selected filter chip, ltr (C6) > mx-filter-chip flat > should draw the checkmark at the padding with an icon, and the label 8px after it, without an icon
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:984 > selected filter chip, rtl (C6) > mx-filter-chip elevated > should draw the checkmark at the padding with an icon, and the label 8px after it, with an icon
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:984 > selected filter chip, rtl (C6) > mx-filter-chip elevated > should draw the checkmark at the padding with an icon, and the label 8px after it, without an icon
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:984 > selected filter chip, rtl (C6) > mx-filter-chip flat > should draw the checkmark at the padding with an icon, and the label 8px after it, with an icon
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:984 > selected filter chip, rtl (C6) > mx-filter-chip flat > should draw the checkmark at the padding with an icon, and the label 8px after it, without an icon
+ Test Files  1 failed (1)
+## W3 (chromium):  1 file changed, 1 insertion(+)
+      Tests  7 failed | 114 passed (121)
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:304 > mx-chip-set selection > should fire input and change at Enter and change no selected
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:304 > mx-chip-set selection > should fire input and change at Space and change no selected
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:318 > mx-chip-set selection > should keep one chip selected with a page handler that unselects the others
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:312 > mx-filter-chip activation > should keep selected at Enter with selected false
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:312 > mx-filter-chip activation > should keep selected at Space with selected true
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:312 > mx-filter-chip activation > should keep selected at a real click with selected false
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:312 > mx-filter-chip activation > should keep selected at a real click with selected true
+ Test Files  2 failed (2)
+## W4 (chromium):  1 file changed, 1 deletion(-)
+      Tests  7 failed | 114 passed (121)
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:238 > mx-input-chip press targets > should fire remove and no click at a press 20px from the remove icon toward the label
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:377 > mx-input-chip removal > should fire no click at the host at a real click on the remove button
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:390 > mx-input-chip removal > should fire one remove and no click at Enter on the focused remove button
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:390 > mx-input-chip removal > should fire one remove and no click at Space on the focused remove button
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:759 > mx-input-chip removeonly > should fire one remove at a real click on the remove icon
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:773 > mx-input-chip removeonly > should fire one remove at Enter on the remove button
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:773 > mx-input-chip removeonly > should fire one remove at Space on the remove button
+ Test Files  1 failed | 1 passed (2)
+## W5 (chromium):  1 file changed, 1 deletion(-)
+      Tests  4 failed | 89 passed (93)
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:420 > mx-input-chip removal > on the focused primary button > should prevent Backspace's default
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:420 > mx-input-chip removal > on the focused primary button > should prevent Delete's default
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:420 > mx-input-chip removal > on the focused remove button > should prevent Backspace's default
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:420 > mx-input-chip removal > on the focused remove button > should prevent Delete's default
+ Test Files  1 failed (1)
+## W6 (chromium):  1 file changed, 1 deletion(-)
+      Tests  1 failed | 92 passed (93)
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:248 > mx-input-chip press targets > should be 88px wide with a one-letter label
+ Test Files  1 failed (1)
+## W7 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  12 failed | 109 passed (121)
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:144 > mx-chip-set keyboard > should be one tab stop between the page buttons
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:156 > mx-chip-set keyboard > should move forward through the chips' actions and wrap in ltr with ArrowRight
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:156 > mx-chip-set keyboard > should move forward through the chips' actions and wrap in rtl with ArrowLeft
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:177 > mx-chip-set keyboard > should move backward through the chips' actions and wrap in ltr with ArrowLeft, landing on the input chip's remove button
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:177 > mx-chip-set keyboard > should move backward through the chips' actions and wrap in rtl with ArrowRight, landing on the input chip's remove button
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:194 > mx-chip-set keyboard > should move to the last and the first chip with End and Home
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:221 > mx-chip-set keyboard > should enter at the chip that had focus last by Shift+Tab: the input chip's remove button
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:221 > mx-chip-set keyboard > should enter at the chip that had focus last by Shift+Tab: the suggestion chip
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:235 > mx-chip-set keyboard > should leave the set by Shift+Tab from the input chip's remove button that ArrowRight reached
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:245 > mx-chip-set keyboard > should skip a chip with hidden
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:431 > mx-chip-set focus after a removal > should leave focus on the page element after a real Tab out of the set before a removal in a timeout
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:711 > mx-input-chip removeonly > should stop the arrows on the chip once in a set
+ Test Files  2 failed (2)
+## W8 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  7 failed | 114 passed (121)
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:156 > mx-chip-set keyboard > should move forward through the chips' actions and wrap in ltr with ArrowRight
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:156 > mx-chip-set keyboard > should move forward through the chips' actions and wrap in rtl with ArrowLeft
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:177 > mx-chip-set keyboard > should move backward through the chips' actions and wrap in ltr with ArrowLeft, landing on the input chip's remove button
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:177 > mx-chip-set keyboard > should move backward through the chips' actions and wrap in rtl with ArrowRight, landing on the input chip's remove button
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:221 > mx-chip-set keyboard > should enter at the chip that had focus last by Shift+Tab: the input chip's remove button
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:497 > chips outside a set > should move between the input chip's buttons with the arrows in ltr
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:497 > chips outside a set > should move between the input chip's buttons with the arrows in rtl
+ Test Files  2 failed (2)
+## W9 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  4 failed | 24 passed (28)
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:383 > mx-chip-set focus after a removal > should focus the next chip's first action after a removal in the handler
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:395 > mx-chip-set focus after a removal > should focus the next chip's first action after Delete on the remove button
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:407 > mx-chip-set focus after a removal > should focus the previous chip's first action after the removal of the last chip
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:419 > mx-chip-set focus after a removal > should focus the next chip's first action after a removal in a 50 ms timeout
+ Test Files  1 failed (1)
+## W10 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 27 passed (28)
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:431 > mx-chip-set focus after a removal > should leave focus on the page element after a real Tab out of the set before a removal in a timeout
+ Test Files  1 failed (1)
+## W11 (chromium):  1 file changed, 1 deletion(-)
+      Tests  3 failed | 247 passed (250)
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:1210 > chips in forced colors (C8) > mx-assist-chip elevated > should draw a 1px CanvasText edge along the chip's shape
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:1210 > chips in forced colors (C8) > mx-filter-chip elevated > should draw a 1px CanvasText edge along the chip's shape
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:1210 > chips in forced colors (C8) > mx-suggestion-chip elevated > should draw a 1px CanvasText edge along the chip's shape
+ Test Files  1 failed (1)
+## W12 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 248 passed (250)
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:1299 > mx-chip-set gaps, ltr (C12) > should place chips 8px apart inline and rows 16px apart
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:1299 > mx-chip-set gaps, rtl (C12) > should place chips 8px apart inline and rows 16px apart
+ Test Files  1 failed (1)
+## W13 (chromium):  2 files changed, 4 insertions(+)
+      Tests  9 failed | 241 passed (250)
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:454 > mx-assist-chip elevated container (C1) > should draw the container shape on each corner when pressed
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:454 > mx-assist-chip flat container (C1) > should draw the container shape on each corner when pressed
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:454 > mx-filter-chip elevated container (C1) > should draw the container shape on each corner when pressed
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:454 > mx-filter-chip flat container (C1) > should draw the container shape on each corner when pressed
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:454 > mx-input-chip flat container (C1) > should draw the container shape on each corner when pressed
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:454 > mx-suggestion-chip elevated container (C1) > should draw the container shape on each corner when pressed
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:454 > mx-suggestion-chip flat container (C1) > should draw the container shape on each corner when pressed
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:496 > mx-filter-chip elevated selected corners (C1) > should draw the container shape on each corner when selected and pressed
+ FAIL  |spec (chromium)| tests/chip/chip.spec.browser.test.ts:496 > mx-filter-chip flat selected corners (C1) > should draw the container shape on each corner when selected and pressed
+ Test Files  1 failed (1)
+## W14 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  4 failed | 89 passed (93)
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:679 > mx-input-chip removeonly > should reach the remove button by Tab, and the next page button by the next Tab
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:749 > mx-input-chip removeonly > should fire no click at a real press on the label
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:869 > chips in the accessibility tree > should expose a remove-only input chip as one button, named by removelabel
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:879 > chips in the accessibility tree > should expose no text of a remove-only input chip's label
+ Test Files  1 failed (1)
+## R1 (chromium):  1 file changed, 1 insertion(+), 3 deletions(-)
+      Tests  93 passed (93)
+ Test Files  1 passed (1)
+## R2 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  2 failed | 26 passed (28)
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:177 > mx-chip-set keyboard > should move backward through the chips' actions and wrap in ltr with ArrowLeft, landing on the input chip's remove button
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:177 > mx-chip-set keyboard > should move backward through the chips' actions and wrap in rtl with ArrowRight, landing on the input chip's remove button
+ Test Files  1 failed (1)
+## R3 (chromium):  1 file changed, 2 deletions(-)
+      Tests  2 failed | 119 passed (121)
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:221 > mx-chip-set keyboard > should enter at the chip that had focus last by Shift+Tab: the input chip's remove button
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:235 > mx-chip-set keyboard > should leave the set by Shift+Tab from the input chip's remove button that ArrowRight reached
+ Test Files  1 failed | 1 passed (2)
+## R4 (chromium):  1 file changed, 1 deletion(-)
+      Tests  1 failed | 92 passed (93)
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:749 > mx-input-chip removeonly > should fire no click at a real press on the label
+ Test Files  1 failed (1)
+## R5 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  6 failed | 87 passed (93)
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:216 > mx-assist-chip press target > should activate the chip at a press 7px above its box
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:216 > mx-filter-chip press target > should activate the chip at a press 7px above its box
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:216 > mx-suggestion-chip press target > should activate the chip at a press 7px above its box
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:226 > mx-assist-chip press target > should activate the chip at a press 7px below its box
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:226 > mx-filter-chip press target > should activate the chip at a press 7px below its box
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:226 > mx-suggestion-chip press target > should activate the chip at a press 7px below its box
+ Test Files  1 failed (1)
+## R6 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  28 passed (28)
+ Test Files  1 passed (1)
+## R7 (chromium):  1 file changed, 1 insertion(+)
+      Tests  4 failed | 89 passed (93)
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:525 > mx-filter-chip change of selected > should draw its final width and colours in the next frame, from selected false
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:525 > mx-filter-chip change of selected > should draw its final width and colours in the next frame, from selected true
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:542 > mx-filter-chip change of selected > should run no animation after a change from selected false
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:542 > mx-filter-chip change of selected > should run no animation after a change from selected true
+ Test Files  1 failed (1)
+## R8 (chromium):  1 file changed, 1 deletion(-)
+      Tests  121 passed (121)
+ Test Files  2 passed (2)
+## R9 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  3 failed | 118 passed (121)
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:156 > mx-chip-set keyboard > should move forward through the chips' actions and wrap in rtl with ArrowLeft
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:177 > mx-chip-set keyboard > should move backward through the chips' actions and wrap in rtl with ArrowRight, landing on the input chip's remove button
+ FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:497 > chips outside a set > should move between the input chip's buttons with the arrows in rtl
+ Test Files  2 failed (2)
+## R10 (chromium):  1 file changed, 1 insertion(+), 2 deletions(-)
+      Tests  2 failed | 26 passed (28)
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:156 > mx-chip-set keyboard > should move forward through the chips' actions and wrap in rtl with ArrowLeft
+ FAIL  |browser (chromium)| tests/chip/chip-set.browser.test.ts:177 > mx-chip-set keyboard > should move backward through the chips' actions and wrap in rtl with ArrowRight, landing on the input chip's remove button
+ Test Files  1 failed (1)

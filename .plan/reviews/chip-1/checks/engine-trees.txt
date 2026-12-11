@@ -1,0 +1,51 @@
+# engine chromium
+#f1 button — expected C6: toggle button, not pressed, named "Images"
+  {"ignored":false,"role":"button","name":"Images","pressed":"false"}
+#f2 button — expected C6: toggle button, pressed, named "Videos"
+  {"ignored":false,"role":"button","name":"Videos","pressed":"true"}
+#f2 svg.check — expected C6: no node
+  {"ignored":true,"role":"none"}
+#set (host) — expected C12: toolbar named "Recipients"
+  {"ignored":false,"role":"toolbar","name":"Recipients"}
+#i1 button.primary — expected C11: button named "Ping Qiang"
+  {"ignored":false,"role":"button","name":"Ping Qiang"}
+#i1 button.remove — expected C11: button named "Remove Ping Qiang"
+  {"ignored":false,"role":"button","name":"Remove Ping Qiang"}
+#r1 button.primary — expected C20: no node (inert)
+  {"ignored":true,"role":"none"}
+#r1 button.remove — expected C20: button named "Remove Travel"
+  {"ignored":false,"role":"button","name":"Remove Travel"}
+# engine firefox
+#f1 button — expected C6: toggle button, not pressed, named "Images"
+  {"description":"","accessibilityId":"2a3f7479-4181-46bb-94d9-4a79f20a8975","label":"Images","role":"button","parent":"555a415d-ac55-4d1d-81b3-d351c8fa539b","children":["15853e60-8990-43e3-9a01-22054b07418f","37da9d9a-5782-4026-9f49-9564f0ae8891","5b839f51-0902-4d4d-8bee-484b844f6772"],"pressed":"false","required":"false"}
+#f2 button — expected C6: toggle button, pressed, named "Videos"
+  {"description":"","accessibilityId":"a1780e3a-dd23-481b-85e9-917d42cb85aa","label":"Videos","role":"button","parent":"555a415d-ac55-4d1d-81b3-d351c8fa539b","children":["07cf702e-ee01-46ca-ae08-c2ba7c2925ec","33aedf6d-820e-4c38-89d2-04100a2fe13b","2928bbdf-e5f4-45af-af1a-b9dc195992ee"],"pressed":"true","required":"false"}
+#f2 svg.check — expected C6: no node
+  null
+#set (host) — expected C12: toolbar named "Recipients"
+  {"description":"","accessibilityId":"555a415d-ac55-4d1d-81b3-d351c8fa539b","label":"Recipients","role":"toolbar","parent":"6007718a-c938-4d68-abae-54d0e1a902f5","children":["2a3f7479-4181-46bb-94d9-4a79f20a8975","a1780e3a-dd23-481b-85e9-917d42cb85aa","46f7d475-1278-4c46-84c9-8b91c2aa97fa","a19d3f9d-43eb-4c30-bc1c-085fb0757c29"],"required":"false"}
+#i1 button.primary — expected C11: button named "Ping Qiang"
+  {"description":"","accessibilityId":"29ea4bcd-f661-4133-bbe7-d61ac2719e22","label":"Ping Qiang","role":"button","parent":"46f7d475-1278-4c46-84c9-8b91c2aa97fa","children":["8967e20d-4527-4356-be1f-67fa70ba159a","341bd36a-072c-4393-bbdd-c7ed462b446b","218a179a-692d-4f38-90ad-bcb6d247db9e"],"pressed":"undefined","required":"false"}
+#i1 button.remove — expected C11: button named "Remove Ping Qiang"
+  {"description":"","accessibilityId":"529e0c8b-d207-4c73-adba-403e7240e952","label":"Remove Ping Qiang","role":"button","parent":"46f7d475-1278-4c46-84c9-8b91c2aa97fa","children":["2d985f9e-0c86-4c41-9623-af39b8903c71"],"pressed":"undefined","required":"false"}
+#r1 button.primary — expected C20: no node (inert)
+  null
+#r1 button.remove — expected C20: button named "Remove Travel"
+  {"description":"","accessibilityId":"67e3b7d4-0899-4697-aa0d-2784d84dfaef","label":"Remove Travel","role":"button","parent":"a19d3f9d-43eb-4c30-bc1c-085fb0757c29","children":["f705dba5-a8b8-4be1-8acf-3932c3fe4e37"],"pressed":"undefined","required":"false"}
+# engine webkit
+#f1 button — expected C6: toggle button, not pressed, named "Images"
+  {"exists":true,"role":"button","label":"Images","pressed":false}
+#f2 button — expected C6: toggle button, pressed, named "Videos"
+  {"exists":true,"role":"button","label":"Videos","pressed":true}
+#f2 svg.check — expected C6: no node
+  {"exists":true,"ignored":true,"hidden":true,"role":"generic","label":""}
+#set (host) — expected C12: toolbar named "Recipients"
+  {"exists":true,"role":"toolbar","label":"Recipients"}
+#i1 button.primary — expected C11: button named "Ping Qiang"
+  {"exists":true,"role":"button","label":"Ping Qiang"}
+#i1 button.remove — expected C11: button named "Remove Ping Qiang"
+  {"exists":true,"role":"button","label":"Remove Ping Qiang"}
+#r1 button.primary — expected C20: no node (inert)
+  {"exists":true,"ignored":true,"role":"button","label":"Travel"}
+#r1 button.remove — expected C20: button named "Remove Travel"
+  {"exists":true,"role":"button","label":"Remove Travel"}

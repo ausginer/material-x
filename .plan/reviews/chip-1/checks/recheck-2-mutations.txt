@@ -1,0 +1,103 @@
+# Recheck 2 of #690 at 2dc0770fd: recheck-mutations.sh none C1 M1 M2 M3 M4, in Chromium, Firefox and WebKit
+## none (chromium): 
+ Test Files  2 passed (2)
+      Tests  130 passed (130)
+## C1 (chromium):  1 file changed, 1 insertion(+), 1 deletion(-)
+     × should fire one click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on a remove-only host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 128 passed (130)
+## M1 (chromium):  1 file changed, 4 deletions(-)
+     × should fire click at the host and the document at click() on the host
+     × should fire one click at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 128 passed (130)
+## M2 (chromium):  1 file changed, 6 deletions(-)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 126 passed (130)
+## M3 (chromium):  1 file changed, 2 insertions(+), 2 deletions(-)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 128 passed (130)
+## M4 (chromium):  1 file changed, 2 deletions(-)
+     × should fire click at the host and the document at click() on the host
+     × should fire one click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 124 passed (130)
+## none (firefox): 
+ Test Files  2 passed (2)
+      Tests  123 passed | 7 skipped (130)
+## C1 (firefox):  1 file changed, 1 insertion(+), 1 deletion(-)
+     × should fire one click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on a remove-only host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+## M1 (firefox):  1 file changed, 4 deletions(-)
+     × should fire click at the host and the document at click() on the host
+     × should fire one click at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+## M2 (firefox):  1 file changed, 6 deletions(-)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 119 passed | 7 skipped (130)
+## M3 (firefox):  1 file changed, 2 insertions(+), 2 deletions(-)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+## M4 (firefox):  1 file changed, 2 deletions(-)
+     × should fire click at the host and the document at click() on the host
+     × should fire one click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 117 passed | 7 skipped (130)
+## none (webkit): 
+ Test Files  2 passed (2)
+      Tests  123 passed | 7 skipped (130)
+## C1 (webkit):  1 file changed, 1 insertion(+), 1 deletion(-)
+     × should fire one click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on a remove-only host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+## M1 (webkit):  1 file changed, 4 deletions(-)
+     × should fire click at the host and the document at click() on the host
+     × should fire one click at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+## M2 (webkit):  1 file changed, 6 deletions(-)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 119 passed | 7 skipped (130)
+## M3 (webkit):  1 file changed, 2 insertions(+), 2 deletions(-)
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 121 passed | 7 skipped (130)
+## M4 (webkit):  1 file changed, 2 deletions(-)
+     × should fire click at the host and the document at click() on the host
+     × should fire one click at the host and the document at click() on the host
+     × should fire nothing at the host and the document at click() on a remove-only host
+     × should fire nothing at the host and the document at click() on the host
+     × should fire no click at a real press on the label
+     × should fire nothing at the host and the document at click() on the host
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 117 passed | 7 skipped (130)

@@ -1,0 +1,211 @@
+/*
+ * The input chip: the host is the chip's box and draws its container, with
+ * the primary button and the remove button beside each other inside it
+ * (`RD-154` 2). The primary button isn't positioned, so its ripple, its press
+ * target and its focus indicator take the host's box. The remove button is,
+ * so its press target is a 48×48px area centred on its icon, above the
+ * primary button's.
+ *
+ * The space between the leading content and the label, and between the label
+ * and the remove icon, is 8px (the measurements tables' "Padding between
+ * elements", and figure `specs-12`). An input chip that has a primary action
+ * is at least 88px wide, so that the primary button keeps a part of the chip
+ * outside the remove icon's target (Material's guidelines, "Trailing icon").
+ */
+:host {
+  display: inline-flex;
+  position: relative;
+  align-items: center;
+  box-sizing: border-box;
+  block-size: var(--_container-height);
+  max-inline-size: 100%;
+  border: var(--_outline-width) solid var(--_outline-color);
+  border-radius: var(--_container-shape);
+  color: var(--_label-text-color);
+  font-family: var(--_label-text-type-font-name);
+  font-size: var(--_label-text-type-font-size);
+  font-weight: var(--_label-text-type-font-weight);
+  letter-spacing: var(--_label-text-type-font-tracking);
+  line-height: var(--_label-text-type-line-height);
+  white-space: nowrap;
+  vertical-align: middle;
+  cursor: default;
+  user-select: none;
+}
+
+:host(:not(:state(removeonly))) {
+  min-inline-size: 88px;
+}
+
+:host:has(.icon:has-slotted) {
+  --_leading-space: var(--_icon-leading-space);
+}
+
+:host:has(.avatar:has-slotted) {
+  --_leading-space: var(--_avatar-leading-space);
+}
+
+.primary,
+.remove {
+  all: unset;
+  cursor: default;
+}
+
+.primary {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 8px;
+  min-inline-size: 0;
+  block-size: 100%;
+  padding-inline: calc(var(--_leading-space) - var(--_outline-width)) 8px;
+}
+
+.label {
+  display: block;
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.icon,
+.avatar {
+  display: contents;
+}
+
+.icon::slotted(*) {
+  flex: none;
+  inline-size: var(--_icon-size);
+  block-size: var(--_icon-size);
+  font-size: var(--_icon-size);
+  color: var(--_icon-color);
+  pointer-events: none;
+}
+
+.avatar::slotted(*) {
+  flex: none;
+  inline-size: var(--_avatar-size);
+  block-size: var(--_avatar-size);
+  border-radius: var(--_avatar-shape);
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.remove {
+  display: grid;
+  position: relative;
+  flex: none;
+  place-items: center;
+  inline-size: var(--_remove-icon-size);
+  block-size: var(--_remove-icon-size);
+  margin-inline-end: calc(
+    var(--_remove-icon-trailing-space) - var(--_outline-width)
+  );
+  border-radius: 50%;
+  color: var(--_remove-icon-color);
+}
+
+.close {
+  inline-size: 100%;
+  block-size: 100%;
+  fill: currentColor;
+}
+
+.ripple {
+  border-radius: calc(var(--_container-shape) - var(--_outline-width));
+}
+
+.primary:focus-visible::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--_outline-width));
+  border-radius: var(--_container-shape);
+  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
+  outline-offset: var(--_focus-indicator-outline-offset);
+  pointer-events: none;
+}
+
+.remove:focus-visible {
+  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
+  outline-offset: var(--_focus-indicator-outline-offset);
+}
+
+.primary:focus-visible > .ripple::before {
+  background-color: var(--_focus-layer-color);
+  opacity: var(--_focus-layer-opacity, 0);
+}
+
+/*
+ * A remove-only chip is one focusable element: its remove button's focus
+ * indicator goes along the chip's shape (`RD-154` 15).
+ */
+:host(:state(removeonly)) .remove:focus-visible {
+  outline: none;
+}
+
+:host(:state(removeonly):state(focus-visible)) {
+  outline: var(--_focus-indicator-thickness) solid var(--_focus-indicator-color);
+  outline-offset: var(--_focus-indicator-outline-offset);
+}
+
+:host(:state(disabled)) {
+  border-color: color-mix(
+    in srgb,
+    var(--_outline-color),
+    transparent calc(100% - var(--_outline-opacity, 1) * 100%)
+  );
+  color: color-mix(
+    in srgb,
+    var(--_label-text-color),
+    transparent calc(100% - var(--_label-text-opacity, 1) * 100%)
+  );
+
+  .icon::slotted(*) {
+    color: color-mix(
+      in srgb,
+      var(--_icon-color),
+      transparent calc(100% - var(--_icon-opacity, 1) * 100%)
+    );
+  }
+
+  .avatar::slotted(*) {
+    opacity: var(--_avatar-opacity, 1);
+  }
+
+  .remove {
+    color: color-mix(
+      in srgb,
+      var(--_remove-icon-color),
+      transparent calc(100% - var(--_remove-icon-opacity, 1) * 100%)
+    );
+  }
+}
+
+@media (forced-colors: active) {
+  :host(:state(disabled)) {
+    color: GrayText;
+    border-color: GrayText;
+
+    .icon::slotted(*),
+    .remove {
+      color: GrayText;
+    }
+  }
+}
+
+/* The private properties that this sheet reads and that the host doesn't
+ * always declare, unset so that no ancestor's value reaches them. Every other
+ * declaration of the element stands above the layer (#217). */
+@layer {
+  :host {
+    --_avatar-opacity: initial;
+    --_focus-layer-color: initial;
+    --_focus-layer-opacity: initial;
+    --_icon-opacity: initial;
+    --_label-text-opacity: initial;
+    --_outline-opacity: initial;
+    --_remove-icon-opacity: initial;
+    --_state-layer-color: initial;
+    --_state-layer-opacity: initial;
+  }
+}
