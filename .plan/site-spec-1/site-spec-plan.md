@@ -1,6 +1,6 @@
 # The site's unit S2: `/spec/`, a rendered page and a Markdown file for each page of the spec copy
 
-**Status: decided as [`repo:RD-162`](../decisions/RD-162.md), with two questions for the owner, S2-Q1 and S2-Q2. Not ready for an implementer until he answers them.** Written by the architect on 2026-12-11, on the coordinator's task for #190, on `repo/site-spec-1` from `origin/main` at `dd0da909a`. S2 is `repo:RD-139` property 1's second unit. It settles what `repo:RD-51` left under _Not decided_: the pages' structure, the Markdown, `llms.txt` and `manifest.json`. The implementer continues on this branch.
+**Status: decided as [`repo:RD-162`](../decisions/RD-162.md), with no question open. The owner answered S2-Q1 (a) and S2-Q2 (a) on 2026-12-11. Ready for an implementer.** Written by the architect on 2026-12-11, on the coordinator's task for #190, on `repo/site-spec-1` from `origin/main` at `dd0da909a`. S2 is `repo:RD-139` property 1's second unit. It settles what `repo:RD-51` left under _Not decided_: the pages' structure, the Markdown, `llms.txt` and `manifest.json`. The implementer continues on this branch.
 
 ## The answer in short
 
@@ -8,7 +8,7 @@
 - **Astro's own Markdown renders it, with three transforms of the site's** (C3): the copy's raw HTML shown as text, its `X.md` links pointed at the rendered pages, and its images replaced. Its 1,176 links already match Astro's heading ids.
 - **The page is the round-3 board `spec`,** with four differences that `RD-162` names: breadcrumbs at the article's head, full token names, a token's copy button drawn by the site, and no Material X status until S3.
 - **S2 waits for no material-x unit.** W7, the link icon button, has merged, and the toolbar (J2) hasn't landed, so a site container holds the toolbar's buttons.
-- **The owner decides** whether the pages show Google's images (S2-Q1) and whether there is an `llms-full.txt` (S2-Q2).
+- **The owner decided** that the pages show each image's alt text, size and a link, and no image (S2-Q1 (a)), and that the site has no `llms-full.txt` (S2-Q2 (a)).
 
 ## Inputs
 
@@ -35,7 +35,7 @@ All are in [`s2-probe.txt`](checks/s2-probe.txt). The probe is [`probes/astro-pr
 ## What S2 builds
 
 1. **The routes of `RD-162` property 1,** generated from the copy: an Astro content collection over `m3-spec/pages`, a dynamic page and a `.md` endpoint over it, `llms.txt` and `manifest.json` as endpoints. Where the copy is read from is one setting of the site, so that the rows can build a fixture copy.
-2. **The rendering of property 3,** in `.ts` modules that Astro's Markdown configuration calls (`RD-138` property 5): raw HTML as text except `<br>`, comments dropped, `X.md` links rewritten to rendered pages, images as property 6 says once S2-Q1 is answered, a tab's official link beside its section's heading, the copy's head as the article's opening, and each token row's copy button.
+2. **The rendering of property 3,** in `.ts` modules that Astro's Markdown configuration calls (`RD-138` property 5): raw HTML as text except `<br>`, comments dropped, `X.md` links rewritten to rendered pages, images as property 6 says, a tab's official link beside its section's heading, the copy's head as the article's opening, and each token row's copy button.
 3. **The spec layout,** which composes `Page.astro` and adds the columns of properties 4 and 7: breadcrumbs, toolbar, stamps, tree, side column. `Page.astro` gains what the layout needs from it, such as named slots outside the indexed `<main>` body. S1's other pages don't change.
 4. **The page's scripts,** each a `.ts` module with `@preact/signals-core` where values depend on each other (`RD-134` property 2): the _Rendered_ or _Markdown_ choice, _Copy as Markdown_, the tokens' copy buttons, and the tree's filter.
 5. **`/spec/`,** which replaces the stub, as property 4's last item says.
@@ -57,7 +57,7 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 | SP3 | **The copy's text is data.** A fixture page whose text has `<script>`, `<img src=x onerror=…>`, `<a href="javascript:…">` and `<style>` shows each as text, and the page has no such element from it. Its `<br>` is a line break, and its `m3-spec:tokens` comment isn't in the HTML |
 | SP4 | **Links.** Each link of each rendered page that leads to another page of the copy leads to a rendered page that exists, and to an element with its fragment's id there. Each relative link of each `.md` resolves to a `.md` that exists. Each official link is the copy's address |
 | SP5 | **Attribution.** Each rendered page shows the copy's head: the statement that the official page wins, the official pages as links, the attribution with the licence's link, and the left-out parts in a closed disclosure. Each tab's section heading has a link to that tab's official address. The page's `<h1>` is the copy's title, and the article has no second one |
-| SP6 | **Images** (S2-Q1, as answered). With (a): no rendered page has an `<img>` whose address is Google's storage, each image's alt text, size and link to its address are in its place, and loading `components/navigation-rail` and `components/buttons` requests nothing from Google's storage. The repository's image tool isn't named on a rendered page |
+| SP6 | **Images** (S2-Q1 (a)). No rendered page has an `<img>` whose address is Google's storage, each image's alt text, size and link to its address are in its place, and loading `components/navigation-rail` and `components/buttons` requests nothing from Google's storage. The repository's image tool isn't named on a rendered page |
 | SP7 | **A token's copy button.** On `components/navigation-rail`, pressing the button of `md.comp.nav-rail.collapsed.container.color` puts that full name on the clipboard, and the status says it was copied. Each button is a `<button>` named for its token, reachable by Tab, with a focus ring. The page has no material-x element per token row: the count of material-x elements on `styles/typography` doesn't depend on its rows |
 | SP8 | **Rendered or Markdown.** On load, _Rendered_ is chosen and the article is shown, and the page hasn't requested its `.md`. Choosing _Markdown_ shows text equal to the `.md` file, and the article isn't displayed or in the accessibility tree. Choosing _Rendered_ brings it back. _Copy as Markdown_ puts the file's text on the clipboard, on its first use and after _Markdown_ was chosen |
 | SP9 | **Download and Original.** The download is a link before its element upgrades, as `RD-143` property 1 says, with `href` at the page's `.md` and `download` at `<slug>.md`, and following it saves the file's bytes. _Original_ leads to the official address of the page's first tab |
@@ -69,7 +69,7 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 | SP15 | **`manifest.json`.** It parses, lists each page once in the index's order with the fields of `RD-162` property 10, and each `sha256` is the SHA-256 of the served `.md`. Each address in it resolves in the build |
 | SP16 | **No jump, no flash, no runtime.** On `components/navigation-rail` and `/spec/`, `RD-139` property 4 holds for the toolbar's elements, the filter field and the card, as S1's G5 and `RD-143`'s rows measure the chrome, at 599px and 1280px. The pages carry no Astro runtime and no script but the site's entries (S1's G2) |
 
-**Witnesses,** each a mutation that removes a row's mechanism and fails its row: the `.md` written from the entry's `body` (SP2); the raw-HTML transform removed (SP3); the link rewrite removed (SP4); the tab links removed, and the head's disclosure open (SP5); Astro's default image rendering (SP6, with (a)); the button's handler removed, and an `mx-icon-button` per row (SP7); the `.md` fetched on load (SP8); `download` removed (SP9); the current page's `aria-current` removed, and the filter matching from a title's start only (SP10); the 1600px query removed (SP11); the store's stamp on every page (SP12); `data-pagefind-body` on the layout's wrapper of the columns (SP13); relative addresses in `llms.txt` (SP14); the checksum of the copy's content file in place of the `.md`'s (SP15); the toolbar's site container without its held boxes (SP16).
+**Witnesses,** each a mutation that removes a row's mechanism and fails its row: the `.md` written from the entry's `body` (SP2); the raw-HTML transform removed (SP3); the link rewrite removed (SP4); the tab links removed, and the head's disclosure open (SP5); Astro's default image rendering (SP6); the button's handler removed, and an `mx-icon-button` per row (SP7); the `.md` fetched on load (SP8); `download` removed (SP9); the current page's `aria-current` removed, and the filter matching from a title's start only (SP10); the 1600px query removed (SP11); the store's stamp on every page (SP12); `data-pagefind-body` on the layout's wrapper of the columns (SP13); relative addresses in `llms.txt` (SP14); the checksum of the copy's content file in place of the `.md`'s (SP15); the toolbar's site container without its held boxes (SP16).
 
 **Engines.** The rows involve the clipboard after a fetch, `<details>`, media queries, scroll containers and focus, which engines implement differently, so S2 asks for a feature proof, and its rows run in the three engines' jobs. SP7 and SP8 read the clipboard through each engine's own permission for tests.
 
@@ -85,12 +85,11 @@ The report gives, and sets no ceiling (`documentation.md` §7): the HTML of `sty
 
 ## Order of work
 
-1. The owner answers S2-Q1 and S2-Q2, and the architect records the answers in `RD-162`.
-2. The routes, the Markdown and the manifest, with SP1, SP2, SP14 and SP15.
-3. The rendering, with SP3 to SP6.
-4. The layout, the tree and the toolbar, with SP7 to SP12 and SP16.
-5. Search, with SP13, and `/spec/`.
-6. CI, and the report: the readings that differ from this plan's, the measurement, and `verify` on the head.
+1. The routes, the Markdown and the manifest, with SP1, SP2, SP14 and SP15.
+2. The rendering, with SP3 to SP6.
+3. The layout, the tree and the toolbar, with SP7 to SP12 and SP16.
+4. Search, with SP13, and `/spec/`.
+5. CI, and the report: the readings that differ from this plan's, the measurement, and `verify` on the head.
 
 ## Stop for the architect if
 
@@ -101,6 +100,8 @@ The report gives, and sets no ceiling (`documentation.md` §7): the HTML of `sty
 - the build needs the network, or the copy's files need a change.
 
 ## The owner's questions
+
+**The owner answered (a) to each question on 2026-12-11,** relayed by the coordinator: S2-Q1 (a), alt text, size and a link in each image's place, and S2-Q2 (a), no `llms-full.txt`. `RD-162` properties 6 and 9 record them. The questions stay below as they were asked.
 
 ### S2-Q1 — Do the spec pages show Material's images?
 
