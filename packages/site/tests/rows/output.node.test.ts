@@ -17,7 +17,12 @@ async function listPages(): Promise<string[]> {
 
 describe('G2: no client runtime', () => {
   it('should build each stub page and 404.html', async () => {
-    await expect(listPages()).resolves.toEqual([
+    // A spec page's routes are SP1's (`repo:RD-162` property 1).
+    const pages = (await listPages()).filter(
+      (page) => !/^spec\/.+\/index\.html$/u.test(page),
+    );
+
+    expect(pages).toEqual([
       '404.html',
       'components/index.html',
       'get-started/index.html',

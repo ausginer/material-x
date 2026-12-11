@@ -1,0 +1,38 @@
+---
+/**
+ * `/spec/<address>/`: each page of the spec copy, rendered at build time
+ * (`repo:RD-162` property 3).
+ */
+import type { GetStaticPaths } from 'astro';
+import { getEntry, render } from 'astro:content';
+import Page from '../../layouts/Page.astro';
+import { url } from '../../site.ts';
+import { markdownPath, readSpecCopy, type SpecPage } from '../../spec/copy.ts';
+
+export const getStaticPaths: GetStaticPaths = async () =>
+  (await readSpecCopy()).pages.map((page) => ({
+    params: { address: page.address },
+    props: { page },
+  }));
+
+type Props = { page: SpecPage };
+
+const { page } = Astro.props;
+const entry = await getEntry('spec', page.address);
+
+if (!entry) {
+  throw new Error(`The spec copy has no entry for ${page.address}`);
+}
+
+const { Content } = await render(entry);
+---
+
+<Page title={page.title} section="spec">
+  <link
+    slot="head"
+    rel="alternate"
+    type="text/markdown"
+    href={url(markdownPath(page.address))}
+  />
+  <Content />
+</Page>

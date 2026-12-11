@@ -1,0 +1,28 @@
+# Fixture
+
+This is a copy. The official page wins wherever this copy differs. Official pages:
+
+- Overview: <https://m3.material.io/components/fixture/overview>
+- Specs: <https://m3.material.io/components/fixture/specs>
+
+Material Design 3 content by Google LLC, from the official pages above, under CC BY 4.0 (<https://creativecommons.org/licenses/by/4.0/>). Modified. Page release 2000-01-01_00-00-00, pulled on 2000-01-01.
+
+Left out of this copy:
+
+- "Baseline" and its parts, Specs tab — <https://m3.material.io/components/fixture/specs#baseline>
+
+## Overview
+
+Text <script>window.fixtureScript = true</script> and <img src=x onerror="window.fixtureOnerror = true"> and <a href="javascript:window.fixtureLink = true">a link</a> and <style>body { display: none }</style> and a<br>break.
+
+## Specs
+
+<!-- m3-spec:tokens {"type":"TOKEN_TABLE"} -->
+Token values from tproc's store at release 2000-01-01_00-00-00, in the rendered context.
+
+| Token | Value |
+| --- | --- |
+| `md.comp.fixture.container.color` | `#FFFFFF` |
+<!-- /m3-spec:tokens -->
+
+Back to the [group](../components.md).
