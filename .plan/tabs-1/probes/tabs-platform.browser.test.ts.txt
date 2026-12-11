@@ -1,0 +1,165 @@
+// P-1 of the tabs plan: ARIA references across shadow roots, and the equal
+// division of tab buttons under `display: contents` hosts, with plain custom
+// elements that stand for `mx-tabs`, `mx-tab` and `mx-tab-panel`. Copy to
+// packages/material-x/tests/tabs-platform.browser.test.ts and run there in
+// each engine: MX_TEST_ENGINES=<engine> aube exec vitest run
+// tests/tabs-platform.browser.test.ts. The last test fails on purpose, because
+// the reporter drops console output, and its message is the reading.
+import { afterEach, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+
+const rows: string[] = [];
+const read = (name: string, value: unknown) =>
+  rows.push(`READ ${server.browser} | ${name} | ${JSON.stringify(value)}`);
+
+class ProbeTabs extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML = `<style>
+      :host { display: block; inline-size: 800px; }
+      [role='tablist'] { display: flex; }
+    </style><div role="tablist" aria-label="Package manager"><slot></slot></div><slot name="panel"></slot>`;
+  }
+}
+
+class ProbeTab extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML =
+      `<style>
+      :host { display: contents; }
+      button { flex: 1 1 0; min-inline-size: 0; overflow: hidden; }
+    </style><button type="button" role="tab" aria-selected="false"><slot></slot></button>`;
+  }
+
+  get button(): HTMLButtonElement {
+    return this.shadowRoot!.querySelector('button')!;
+  }
+}
+
+class ProbePanel extends HTMLElement {
+  readonly internals = this.attachInternals();
+
+  constructor() {
+    super();
+    this.internals.role = 'tabpanel';
+    this.attachShadow({ mode: 'open' }).innerHTML = '<slot></slot>';
+  }
+}
+
+customElements.define('probe-tabs', ProbeTabs);
+customElements.define('probe-tab', ProbeTab);
+customElements.define('probe-panel', ProbePanel);
+
+async function fixture(
+  labels: readonly string[],
+): Promise<
+  Readonly<{ tabs: ProbeTabs; tab: ProbeTab[]; panel: ProbePanel[] }>
+> {
+  const tabs = document.createElement('probe-tabs') as ProbeTabs;
+  tabs.innerHTML = [
+    ...labels.map((label) => `<probe-tab>${label}</probe-tab>`),
+    ...labels.map(
+      (label) => `<probe-panel slot="panel"><p>${label} panel</p></probe-panel>`,
+    ),
+  ].join('');
+  document.body.append(tabs);
+  const tab = [...tabs.querySelectorAll('probe-tab')] as ProbeTab[];
+  const panel = [...tabs.querySelectorAll('probe-panel')] as ProbePanel[];
+  tab[0]!.button.setAttribute('aria-selected', 'true');
+
+  tab.forEach((each, index) => {
+    each.button.ariaControlsElements = [panel[index]!];
+    panel[index]!.internals.ariaLabelledByElements = [each];
+  });
+  await nextFrame();
+  await nextFrame();
+
+  return { tabs, tab, panel };
+}
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+it('1. tab in a tablist across shadow roots: axe', async () => {
+  const { tabs } = await fixture(['npm', 'pnpm']);
+  const { default: axe } = await import('axe-core');
+  const { violations, passes } = await axe.run(tabs, {
+    rules: { 'color-contrast': { enabled: false } },
+  });
+  read(
+    '1 axe violations',
+    violations.map(({ id, nodes }) => `${id} x${nodes.length}`),
+  );
+  read(
+    '1 axe passes (aria rules)',
+    passes.map(({ id }) => id).filter((id) => id.startsWith('aria-required')),
+  );
+});
+
+it('1-3. Chromium tree', async () => {
+  if (server.browser !== 'chromium') {
+    read('1-3 tree', 'Chromium only');
+
+    return;
+  }
+
+  await fixture(['npm', 'pnpm']);
+  const tree = await commands.readAccessibilityTree('probe-tabs');
+  const strip = (node: typeof tree): unknown => ({
+    role: node.role,
+    name: node.name,
+    ...(Object.keys(node.properties).length > 0
+      ? { properties: Object.keys(node.properties).toSorted() }
+      : {}),
+    ...(node.children.length > 0
+      ? { children: node.children.map(strip) }
+      : {}),
+  });
+  read('1-3 tree', strip(tree));
+});
+
+it('2-3. reflection getters', async () => {
+  const { tab, panel } = await fixture(['npm', 'pnpm']);
+  read(
+    '2 ariaControlsElements returns the panel',
+    tab.map(
+      (each, index) => each.button.ariaControlsElements?.[0] === panel[index],
+    ),
+  );
+  read(
+    '3 internals.ariaLabelledByElements returns the tab',
+    panel.map(
+      (each, index) => each.internals.ariaLabelledByElements?.[0] === tab[index],
+    ),
+  );
+});
+
+for (const [name, labels] of [
+  ['short', ['A', 'B', 'C', 'D']],
+  [
+    'long',
+    [
+      'A',
+      'A label much longer than a quarter of the bar can hold in one line',
+      'C',
+      'Another long label that overflows its share',
+    ],
+  ],
+] as const) {
+  it(`4. flex: 1 1 0 under display: contents, ${name} labels`, async () => {
+    const { tab } = await fixture(labels);
+    read(
+      `4 button widths, ${name}`,
+      tab.map(
+        (each) => Math.round(each.button.getBoundingClientRect().width * 100) / 100,
+      ),
+    );
+  });
+}
+
+it('reading', () => {
+  expect.fail(`\n${rows.join('\n')}\nEND`);
+});
