@@ -22,9 +22,8 @@ type FABOptions = Readonly<{
 /**
  * An `mx-fab`, or the `tag` given, with a slotted icon one `em` square, so the
  * icon's box is the icon size that the FAB gives it, and with a label when it
- * is extended. It
- * unfolds and changes its level at once, so a row reads the final geometry and
- * the hovered level without waiting on a transition.
+ * is extended. It unfolds and changes its level at once, so a row reads the
+ * final geometry and the hovered level without waiting on a transition.
  */
 async function createFAB({
   tag = 'mx-fab',

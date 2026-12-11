@@ -77,8 +77,6 @@ export type FABSizeCase = Readonly<{
   attribute: 'medium' | 'large' | null;
   contract: string;
   extendedContract: string;
-  /** The extended size's Material set, whose spaces no package selects. */
-  extendedSet: string;
 }>;
 
 export const FAB_SIZE_CASES: readonly FABSizeCase[] = [
@@ -87,20 +85,17 @@ export const FAB_SIZE_CASES: readonly FABSizeCase[] = [
     attribute: null,
     contract: 'fab.size.default',
     extendedContract: 'fab.extended.small',
-    extendedSet: 'md.comp.extended-fab.small',
   },
   {
     name: 'medium',
     attribute: 'medium',
     contract: 'fab.size.medium',
     extendedContract: 'fab.extended.medium',
-    extendedSet: 'md.comp.extended-fab.medium',
   },
   {
     name: 'large',
     attribute: 'large',
     contract: 'fab.size.large',
     extendedContract: 'fab.extended.large',
-    extendedSet: 'md.comp.extended-fab.large',
   },
 ];
