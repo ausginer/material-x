@@ -748,6 +748,115 @@ describe.each(Object.entries(BUNDLERS))(
   },
 );
 
+/**
+ * A module that two fixtures import only types from. It calls a binding of a
+ * dependency under `node_modules` that nothing else imports, so the expansion
+ * would look the call up through the host's resolver.
+ */
+const DECLARED: Tree = {
+  'node_modules/only-declared/package.json': JSON.stringify({
+    name: 'only-declared',
+    type: 'module',
+    exports: './index.js',
+  }),
+  'node_modules/only-declared/index.js':
+    'export function helper() {\n  return 1;\n}\n',
+  'declared.ts': `import { helper } from 'only-declared';
+import type { Greeter } from './greeter.ts';
+
+export type Shape = Readonly<{ value: string }>;
+export type Greeters = [typeof Greeter];
+export const value: number = helper();
+`,
+  // Its transform checks whether it reads a part, which reads the module of
+  // each relative import.
+  'shape-reader.ts': `import type { Shape } from './declared.ts';
+
+const shape: Shape = { value: 'shape' };
+export const result: readonly string[] = [shape.value];
+`,
+  'alias-consumer.ts': `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from './base.ts';
+import type { Greeters } from './declared.ts';
+
+const B: Composed<typeof Base, Greeters> = compose(Base);
+class C extends B {}
+export const result: readonly string[] = [new C().greet('alias')];
+`,
+};
+
+/** A plugin that records each importer that asks the host for `specifier`. */
+function resolutionSpy(specifier: string): Readonly<{
+  plugin: PluginOption;
+  importers: Array<string | undefined>;
+}> {
+  const importers: Array<string | undefined> = [];
+
+  return {
+    plugin: {
+      name: 'resolution-spy',
+      enforce: 'pre',
+      resolveId(source, importer) {
+        if (source === specifier) {
+          importers.push(importer);
+        }
+
+        return null;
+      },
+    },
+    importers,
+  };
+}
+
+describe.each(Object.entries(BUNDLERS))(
+  'the flattener reads a module that it reads only for what it declares as written, with %s',
+  (_, bundle) => {
+    describe.each(Object.entries(ORDERS))('%s', (__, plugins) => {
+      it.each([
+        ['a part check reads for its types', 'shape-reader.ts', ['shape']],
+        ['a tuple alias names', 'alias-consumer.ts', ['hello alias']],
+      ])(
+        'should ask the host to resolve nothing for a module that %s',
+        async (___, entry, result) => {
+          const dir = await tree({ ...TRAITS, ...DECLARED });
+          const spy = resolutionSpy('only-declared');
+
+          await expect(
+            bundle(dir, entry, [spy.plugin, ...plugins()]).then(
+              (values) => [values, spy.importers] as const,
+            ),
+          ).resolves.toEqual([result, []]);
+        },
+      );
+    });
+  },
+);
+
+describe("the flattener on Vite's dev server, for a module that it reads only for what it declares", () => {
+  it.each(['shape-reader.ts', 'alias-consumer.ts'])(
+    'should leave the optimizer no new dependency after %s is served',
+    async (entry) => {
+      const dir = await tree({ ...TRAITS, ...DECLARED });
+      const server = await createServer({
+        root: dir,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [macros(), viteTraitsPlugin()],
+        server: { middlewareMode: true },
+      });
+
+      try {
+        await server.transformRequest(`/${entry}`);
+        const optimizer = server.environments.client.depsOptimizer!;
+
+        expect(Object.keys(optimizer.metadata.discovered)).toEqual([]);
+      } finally {
+        await server.close();
+      }
+    },
+  );
+});
+
 describe("the flattener's diagnostic in a module whose macros it expanded", () => {
   it('should be at the place in the file as written', async () => {
     const files: Tree = {

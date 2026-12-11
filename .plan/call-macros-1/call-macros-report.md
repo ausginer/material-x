@@ -58,6 +58,8 @@ Tests are in `packages/macros/tests/`, all Node tests.
 | the expansion in the plugin's own context | 10 | the dev server's |
 | the flattener's place not mapped back through the expansion's map | 10 | the place of a flattener diagnostic in a module that the loader expanded |
 | the `api`'s map given as `generateDecodedMap`'s native object | 11 | the map's JSON round trip |
+| the descriptor check's read expanded | 10, a module read for what it declares | 5: the part check's fixture in each bundler and order, and on the dev server |
+| a tuple alias's read expanded | 10, a module read for what it declares | 5: the tuple alias's fixture in each bundler and order, and on the dev server |
 
 The mutation "an argument's import removed" removes the names that the arguments read along with the callee. A first version, which removed the call node instead of its callee, changed no output, so it couldn't fail any row.
 
@@ -85,6 +87,17 @@ The mutation "an argument's import removed" removes the names that the arguments
 - the expansion's lookup resolves a bare specifier without the host, through rolldown's resolver with the `import` condition, as it already does for an external import (property 3 resolves through the host, and an alias of Vite applies to a bare specifier);
 - the repository's Vitest configuration lists `@vitest/browser` in `optimizeDeps.include`. That clears this run, but any dev server with both plugins still reloads when the loader reads a module that the page doesn't load, and that module calls a dependency's export.
 
+## A module read for what it declares, on the ruling of 2026-12-11
+
+`RD-157` property 9, as amended at `0fa67bfb8`, and the plan's [section on the failure](call-macros-plan.md#the-browser-jobs-failure-2026-12-11). Evidence: [`checks/declared-reads.txt`](checks/declared-reads.txt).
+
+- **The loader has two reads.** `ModuleLoader.load` reads a module for its code, expanded, and `loadDeclared` reads one as written, with layer (b) lowered as before. The flattener's `place()` maps through an expansion only for a module that `load` expanded.
+- **Read as written:** the descriptor index (`descriptorsOf`, which `mayReadDescriptors` and `checkDescriptorReads` share); `declarationsOf`, for a TypeScript module that the analysis didn't read for its code and for a `.d.ts`; the `package.json` that `declarationFile` and `rebase` read, which the plan's list didn't name; and the module of a tuple alias, which `addTrait` reads through `declaresClass` to look for the trait's class. When the class is there, `addTrait` reads the module through `loadCtx`, expanded, and copies its members. `declaresClass` uses the analysis's text when the module was already read for its code.
+- **Read for its code, expanded, unchanged:** `loadCtx` (a trait, a class or composition of a chain, a `converters` trait) and `resolvePart` (a part).
+- **Diagnostics.** No flattener diagnostic carries a place in a text read as written: the ones with another module's id are a part's, from `resolvePart`'s expanded read. A macro never runs on a read as written.
+- **Row 10's new item** is in `packages/macros/tests/builds.node.test.ts`: `declared.ts` imports `helper` from `only-declared` under the tree's `node_modules`, and `shape-reader.ts` and `alias-consumer.ts` import only types from it. In Vite's build and tsdown's, in both orders, a plugin before the others records no request to resolve `only-declared`. On Vite's dev server, after either module is served, the client's optimizer has discovered nothing.
+- **CI's chromium job's command,** with every Vite cache removed and `DEBUG=vite:deps`: every optimization logs _"using post-scan optimizer result, the scanner found every used dependency"_, and no line names a new dependency, a re-optimization or a reload. 312 of 316 files passed. Four Node rows failed for reasons outside the unit, and their files pass when run again: mutator's row read the `DEBUG` line as Vitest's output; reduced-motion's row read `packages/material-x/tooltip/`, an ignored build left in the slot by the tooltip branch; and two rows timed out at 5 s.
+
 ## Measurement
 
 [`probes/lookup-cost.ts`](probes/lookup-cost.ts) builds material-x's library with tsdown and its own configuration, with a copy of `packages/macros/src` at a revision in place of the built plugin. Output: [`checks/lookup-cost.txt`](checks/lookup-cost.txt). Means of five builds:
@@ -104,7 +117,7 @@ The mutation "an argument's import removed" removes the names that the arguments
 ## Documentation
 
 - `packages/macros/README.md`: _Writing a call macro_, which called names are macros, `macro-nested` and the codes' table, testing a call macro with `expand()`, _Reading another module as the build expands it_, and the limits.
-- `.agents/docs/trait-flattener-plugin.md`: the loader expands, and a change-record row.
+- `.agents/docs/trait-flattener-plugin.md`: the loader expands, and a change-record row. On 2026-12-11: which reads are expanded and which are read as written, and a second row.
 - JSDoc on `CallContext`, `MacrosApi`, `ExpansionContext`, `ExpandedModule` and the example's macro.
 
 ## Verification

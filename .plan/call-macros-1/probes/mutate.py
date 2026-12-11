@@ -1,6 +1,6 @@
 # The implementer's mutations for `repo:RD-157`'s rows, as the plan lists them.
 # Each mutation edits one source file, runs the test files of its row, and
-# writes the file's text back. A mutation of the flattener rebuilds it before
+# writes the file's text back. A mutation of the flattener's source rebuilds it before
 # the run and after the restore, because the macros tests import its build.
 #
 # Run from the repository's root: python3 .plan/call-macros-1/probes/mutate.py
@@ -11,7 +11,10 @@ import sys
 MACROS = 'packages/macros'
 EXPAND = f'{MACROS}/src/expand.ts'
 VITE = f'{MACROS}/src/vite.ts'
-FLATTENER = 'packages/vite-traits-plugin/src/plugin.ts'
+FLATTENER_SRC = 'packages/vite-traits-plugin/src'
+FLATTENER = f'{FLATTENER_SRC}/plugin.ts'
+PARTS = f'{FLATTENER_SRC}/parts/parts.ts'
+ANNOTATION = f'{FLATTENER_SRC}/composition/annotation.ts'
 
 
 def replace(old, new):
@@ -147,6 +150,28 @@ MUTATIONS = {
         10,
         ['tests/builds.node.test.ts'],
     ),
+    # A module read only for what it declares, expanded (`RD-157` B6): each
+    # fails the rows of its own fixture.
+    'descriptor-read-expanded': (
+        PARTS,
+        replace(
+            '    entry = loader.loadDeclared(id).then(',
+            '    entry = loader.load(id).then(',
+        ),
+        10,
+        ['tests/builds.node.test.ts'],
+    ),
+    'alias-read-expanded': (
+        ANNOTATION,
+        replace(
+            '  if (await declaresClass(x.r, scope.moduleId, name)) {\n'
+            '    ctx = await loadCtx(x.r, scope.moduleId);',
+            '  ctx = await loadCtx(x.r, scope.moduleId);\n'
+            '  if (ctx.classes.has(name)) {',
+        ),
+        10,
+        ['tests/builds.node.test.ts'],
+    ),
     'api-map-native': (
         EXPAND,
         replace(
@@ -177,7 +202,7 @@ for name in sys.argv[1:] or MUTATIONS:
     with open(file, 'w') as handle:
         handle.write(edit(original))
     try:
-        if file == FLATTENER:
+        if file.startswith(FLATTENER_SRC):
             build_flattener()
         result = sh(f"aube exec just test {' '.join(tests)}", MACROS)
         lines = [
@@ -190,5 +215,5 @@ for name in sys.argv[1:] or MUTATIONS:
     finally:
         with open(file, 'w') as handle:
             handle.write(original)
-        if file == FLATTENER:
+        if file.startswith(FLATTENER_SRC):
             build_flattener()

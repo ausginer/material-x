@@ -217,9 +217,13 @@ function originalPlace(
 
 /**
  * A loader through the host's resolver, and Node's for `@ydinjs/*` packages.
- * It reads each module with the build's macros expanded, when the build has
- * `@ydinjs/macros`'s expansion, in `context`, so the component that
- * `context` transforms watches the macro modules that the expansion uses.
+ * It reads a module for its code with the build's macros expanded, when the
+ * build has `@ydinjs/macros`'s expansion, in `context`, so the component that
+ * `context` transforms watches the macro modules that the expansion uses. It
+ * reads a module for what it declares as written: the expansion resolves a
+ * macro's import through the host, and on Vite's dev server a resolution
+ * from a module that the host never loads registers a dependency that the
+ * optimizer didn't find, which reloads the page.
  */
 function hostLoader(
   context: PluginContext,
@@ -262,11 +266,13 @@ function hostLoader(
 
       return lowered(id, expansion?.code ?? code);
     },
+    loadDeclared: async (id) => lowered(id, await readFile(id, 'utf8')),
     /**
      * Offset `pos` of the text that the loader read from module `file`, as
      * `file:line:column` of the file as written, each from 1, as an editor
      * opens it. The place is mapped back through the lowering of layer (b),
-     * and then through the macros' expansion.
+     * and then through the macros' expansion when the loader read the module
+     * for its code. A misuse is reported only from such a read.
      */
     place: async (file, pos) => {
       const expansion = expansions.get(file);
