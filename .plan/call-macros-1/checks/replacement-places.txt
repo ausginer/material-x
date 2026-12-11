@@ -1,0 +1,135 @@
+# The architect's probe, run by node from packages/macros at 0113e0b9b, whose replacement rule (asExpression in src/expand.ts) is 313fcbe19's. Node v26.13.1, 2026-12-11.
+
+## a statement after a line with no semicolon
+  < import { check } from './m.ts';
+  < const f = (v) => 'called with ' + v
+  < let result = f
+  < check('x')
+  < result = typeof result
+  the call's value: function
+  > const f = (v) => 'called with ' + v
+  > let result = f
+  > ('x' || 'failed')
+  > result = typeof result
+  at the head: string
+  = const f = (v) => 'called with ' + v
+  = let result = f
+  = ;('x' || 'failed')
+  = result = typeof result
+  amended: function
+## the start of a statement after an object literal with no semicolon
+  < import { check } from './m.ts';
+  < let result = {}
+  < check('').length > 0 && (result = 'replaced')
+  < result = typeof result
+  the call's value: string
+  > let result = {}
+  > ('' || 'failed').length > 0 && (result = 'replaced')
+  > result = typeof result
+  at the head: throws TypeError: {} is not a function
+  = let result = {}
+  = ;('' || 'failed').length > 0 && (result = 'replaced')
+  = result = typeof result
+  amended: string
+## the start of a statement after a line that ends with a semicolon
+  < import { check } from './m.ts';
+  < const f = (v) => 'called with ' + v;
+  < let result = f;
+  < check('x');
+  < result = typeof result;
+  the call's value: function
+  > const f = (v) => 'called with ' + v;
+  > let result = f;
+  > ('x' || 'failed');
+  > result = typeof result;
+  at the head: function
+## the body of an if after a line with no semicolon
+  < import { check } from './m.ts';
+  < const f = (v) => 'called with ' + v
+  < let result = f
+  < if (true) check('x')
+  < result = typeof result
+  the call's value: function
+  > const f = (v) => 'called with ' + v
+  > let result = f
+  > if (true) ('x' || 'failed')
+  > result = typeof result
+  at the head: function
+## the first statement of a block
+  < import { check } from './m.ts';
+  < let result = 'kept'
+  < {
+  <   check('x')
+  < }
+  the call's value: kept
+  > let result = 'kept'
+  > {
+  >   ('x' || 'failed')
+  > }
+  at the head: kept
+## an integer literal before a member access
+  < import { answer } from './m.ts';
+  < const result = answer().toFixed(1);
+  the call's value: 42.0
+  at the head: [{"code":"macro-parse","message":"'answer' from './m.ts' wrote text that does not parse: Invalid characters after number","pos":48}]
+  = const result = (42).toFixed(1);
+  amended: 42.0
+## an integer literal before a member access after a space
+  < import { answer } from './m.ts';
+  < const result = answer() .toFixed(1);
+  the call's value: 42.0
+  > const result = 42 .toFixed(1);
+  at the head: 42.0
+## an integer literal before an optional member access
+  < import { answer } from './m.ts';
+  < const result = answer()?.toFixed(1);
+  the call's value: 42.0
+  > const result = 42?.toFixed(1);
+  at the head: 42.0
+## an integer literal right before a name
+  < import { answer } from './m.ts';
+  < const result = answer()in { 42: 1 };
+  the call's value: true
+  at the head: [{"code":"macro-parse","message":"'answer' from './m.ts' wrote text that does not parse: Invalid characters after number","pos":48}]
+  = const result = (42)in { 42: 1 };
+  amended: true
+## a name right before a name
+  < import { key } from './m.ts';
+  < const name = 'a';
+  < const result = key()in { a: 1 };
+  the call's value: true
+  at the head: [{"code":"macro-parse","message":"'key' from './m.ts' wrote text that does not parse: Expected a semicolon or an implicit semicolon after a statement, but found none","pos":63}]
+  = const name = 'a';
+  = const result = (name)in { a: 1 };
+  amended: true
+## a string literal that would begin the directive prologue
+  < client()
+  < import { client } from './m.ts';
+  < const result = 'no directive';
+  the call's value: no directive
+  > 'use client'
+  > const result = 'no directive';
+  at the head: no directive, with the directive ["use client"]
+  = ('use client')
+  = const result = 'no directive';
+  amended: no directive
+## 'use strict' that would begin a function's prologue, with a default parameter
+  < import { strict } from './m.ts';
+  < function g(a = 1) {
+  <   strict()
+  <   return a;
+  < }
+  < const result = g();
+  the call's value: 1
+  > function g(a = 1) {
+  >   'use strict'
+  >   return a;
+  > }
+  > const result = g();
+  at the head: throws SyntaxError: Illegal 'use strict' directive in function with non-simple parameter list
+  = function g(a = 1) {
+  =   ('use strict')
+  =   return a;
+  = }
+  = const result = g();
+  amended: 1
