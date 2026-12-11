@@ -98,6 +98,16 @@ The mutation "an argument's import removed" removes the names that the arguments
 - **Row 10's new item** is in `packages/macros/tests/builds.node.test.ts`: `declared.ts` imports `helper` from `only-declared` under the tree's `node_modules`, and `shape-reader.ts` and `alias-consumer.ts` import only types from it. In Vite's build and tsdown's, in both orders, a plugin before the others records no request to resolve `only-declared`. On Vite's dev server, after either module is served, the client's optimizer has discovered nothing.
 - **CI's chromium job's command,** with every Vite cache removed and `DEBUG=vite:deps`: every optimization logs _"using post-scan optimizer result, the scanner found every used dependency"_, and no line names a new dependency, a re-optimization or a reload. 312 of 316 files passed. Four Node rows failed for reasons outside the unit, and their files pass when run again: mutator's row read the `DEBUG` line as Vitest's output; reduced-motion's row read `packages/material-x/tooltip/`, an ignored build left in the slot by the tooltip branch; and two rows timed out at 5 s.
 
+## The feature proof's `reviewer-2` and `reviewer-3`, 2026-12-11
+
+On the [feature proof](../reviews/call-macros-1/feature-proof-claude.md), not accepted at `313fcbe19`. Evidence: [`checks/add-import-scope.txt`](checks/add-import-scope.txt).
+
+- **`reviewer-2`, `addImport` under a scope that binds the import's name.** `addImport` gives an existing import's local name only where no scope between the module and the use binds that name, read by `isShadowed` on the steps to the use, as a macro's own import is read. Elsewhere it adds the import again, under a name that no identifier of the module has, so no scope binds it. The use is the call for a call macro and the decorator for a decorator macro. The README's _"which is free in the module"_ holds, now at the use too.
+- **Rows:** in `call.node`, a call macro under a parameter and under a block's constant that bind `helper` gets `helper_1` from a second import, and one where nothing binds it gets `helper`; in `expand.node`, a decorator macro on a class declared in a function whose parameter is `trace` gets `trace_1`. The three binding rows fail against `313fcbe19`'s `expand.ts`, where the replacement reads the parameter, the constant and the parameter. The mutation `add-import-ignores-scope` fails the same three.
+- **Limit:** a decorator macro's text that a wrap puts inside a method body is read at the decorator, so a parameter of that method isn't seen. No macro of the package writes the import's name there.
+- **The rows' expected texts parenthesize the call,** as property 4 does today. `reviewer-1`'s ruling may change those texts as it changes the other rows'; the repair doesn't depend on it.
+- **`reviewer-3`, the implementer's half.** `RD-137`'s paragraph on `RD-157` and `RD-157`'s amendment of 2026-12-10 say **Implemented** by #699. `RD-137`'s text that the flattener _"reads every module"_ is the architect's.
+
 ## Measurement
 
 [`probes/lookup-cost.ts`](probes/lookup-cost.ts) builds material-x's library with tsdown and its own configuration, with a copy of `packages/macros/src` at a revision in place of the built plugin. Output: [`checks/lookup-cost.txt`](checks/lookup-cost.txt). Means of five builds:

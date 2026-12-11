@@ -347,6 +347,48 @@ export const b = (help_1(2));
 `);
   });
 
+  describe('addImport where a scope binds the import’s local name', () => {
+    const helperCall = replacing(
+      (context) => `${context.addImport('./h.ts', 'helper')}()`,
+    );
+
+    it.each([
+      [
+        'a parameter',
+        'export function g(helper) {\n  return helperCall();\n}\n',
+        'export function g(helper) {\n  return (helper_1());\n}\n',
+      ],
+      [
+        'a block’s constant',
+        'export function g() {\n  {\n    const helper = 1;\n    return helperCall();\n  }\n}\n',
+        'export function g() {\n  {\n    const helper = 1;\n    return (helper_1());\n  }\n}\n',
+      ],
+    ])(
+      'should import it again under a free name, under %s',
+      async (_, body, expected) => {
+        await expect(
+          expanded(
+            `import { helper } from './h.ts';\nimport { helperCall } from './m.ts';\nexport const read = helper;\n${body}`,
+            { './m.ts': { helperCall } },
+          ),
+        ).resolves.toBe(
+          `import { helper as helper_1 } from "./h.ts";\nimport { helper } from './h.ts';\nexport const read = helper;\n${expected}`,
+        );
+      },
+    );
+
+    it('should give the existing import’s name where no scope binds it', async () => {
+      await expect(
+        expanded(
+          "import { helper } from './h.ts';\nimport { helperCall } from './m.ts';\nexport const read = helper;\nexport const h = () => helperCall();\n",
+          { './m.ts': { helperCall } },
+        ),
+      ).resolves.toBe(
+        "import { helper } from './h.ts';\nexport const read = helper;\nexport const h = () => (helper());\n",
+      );
+    });
+  });
+
   it('should give a name that no binding of the module has', async () => {
     const fresh = replacing((context) => context.uniqueName('value'));
 

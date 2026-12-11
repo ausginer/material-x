@@ -1270,14 +1270,27 @@ export async function expandModule(
     }
   };
 
-  const addImport = (specifier: string, name: string): string => {
+  // An existing import's local name is given where no scope between the
+  // module and the use binds it. Otherwise the import is added again, under a
+  // name that no identifier of the module has, which no scope can bind.
+  const addImport = (
+    at: Node | Decorator,
+    specifier: string,
+    name: string,
+  ): string => {
+    let steps: Step[] | undefined;
+
     for (const [local, found] of imports) {
       if (
         !found.namespace &&
         found.specifier === specifier &&
         found.imported === name
       ) {
-        return local;
+        steps ??= stepsTo(program, at)!;
+
+        if (!isShadowed(steps, local)) {
+          return local;
+        }
       }
     }
 
@@ -1382,7 +1395,7 @@ export async function expandModule(
         record.renames.push({ member, name });
       },
       uniqueName,
-      addImport,
+      addImport: (specifier, name) => addImport(decorator, specifier, name),
       error,
     };
 
@@ -1422,7 +1435,7 @@ export async function expandModule(
         text = replacement;
       },
       uniqueName,
-      addImport,
+      addImport: (specifier, name) => addImport(call, specifier, name),
       error,
     };
 

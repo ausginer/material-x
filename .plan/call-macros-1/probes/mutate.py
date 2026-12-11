@@ -150,6 +150,17 @@ MUTATIONS = {
         10,
         ['tests/builds.node.test.ts'],
     ),
+    # `addImport` giving an existing import's name where a scope at the use
+    # binds it (the feature proof's `reviewer-2`).
+    'add-import-ignores-scope': (
+        EXPAND,
+        replace(
+            '        if (!isShadowed(steps, local)) {',
+            '        if (steps) {',
+        ),
+        'reviewer-2',
+        ['tests/call.node.test.ts', 'tests/expand.node.test.ts'],
+    ),
     # A module read only for what it declares, expanded (`RD-157` B6): each
     # fails the rows of its own fixture.
     'descriptor-read-expanded': (
