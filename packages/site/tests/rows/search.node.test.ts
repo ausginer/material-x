@@ -209,7 +209,9 @@ describe('G9: results from content only', () => {
     }
   });
 
-  for (const word of ['sponsored', 'Storybook']) {
+  // "Storybook" is in the top app bar and the footer. The footer's notice has
+  // no word of its own since the spec copy's attribution says each (#190).
+  for (const word of ['Storybook']) {
     it(`should find nothing for "${word}", which is only in the chrome`, async () => {
       const page = await open();
 

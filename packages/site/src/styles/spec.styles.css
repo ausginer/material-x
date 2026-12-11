@@ -1,0 +1,138 @@
+/*
+ * A spec page's article: the copy's Markdown as the site renders it
+ * (`repo:RD-162` properties 3 and 6).
+ */
+
+.spec-article {
+  /* The copy's head: the statement, the official pages and the attribution. */
+  .copy-head {
+    margin-block-end: 32px;
+    padding: 16px 24px;
+    border-radius: 16px;
+    background-color: var(--md-sys-color-surface-container-low);
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+    letter-spacing: var(--md-sys-typescale-body-medium-tracking);
+    overflow-wrap: anywhere;
+  }
+
+  .left-out summary {
+    cursor: default;
+  }
+
+  /* A tab's section heading, with the tab's official page beside it. */
+  .tab-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    column-gap: 16px;
+    margin-block-start: 48px;
+
+    h2 {
+      margin-block: 0;
+    }
+  }
+
+  a {
+    color: var(--md-sys-color-primary);
+  }
+
+  a:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /*
+   * An image is no wider than the article and keeps its ratio. Material draws
+   * its diagrams for a light page, so each lies on a light surface in either
+   * theme.
+   */
+  .spec-image img {
+    display: block;
+    max-inline-size: 100%;
+    block-size: auto;
+    border-radius: 12px;
+    background-color: #fff;
+    color-scheme: light;
+  }
+
+  .table-scroll {
+    max-inline-size: 100%;
+    overflow-x: auto;
+  }
+
+  table {
+    border-collapse: collapse;
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+  }
+
+  th,
+  td {
+    padding: 8px 12px;
+    border-block-end: 1px solid var(--md-sys-color-outline-variant);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--md-sys-color-on-surface-variant);
+    font-weight: var(--md-sys-typescale-title-small-weight);
+  }
+
+  td:first-child {
+    white-space: nowrap;
+  }
+
+  /* A token's copy button, with the state layer and focus ring of the
+   * design's States board (`repo:RD-110` property 5). */
+  .copy-token {
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    inline-size: 32px;
+    block-size: 32px;
+    margin-inline-start: 4px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    color: var(--md-sys-color-on-surface-variant);
+    vertical-align: middle;
+    cursor: default;
+
+    &::before {
+      content: 'content_copy';
+      font-family: 'Material Symbols Outlined';
+      font-size: 18px;
+      line-height: 1;
+      font-feature-settings: 'liga';
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      background-color: currentcolor;
+      opacity: 0;
+    }
+
+    &:hover::after {
+      opacity: 0.08;
+    }
+
+    &:active::after {
+      opacity: 0.1;
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--md-sys-color-secondary);
+      outline-offset: 2px;
+    }
+  }
+}

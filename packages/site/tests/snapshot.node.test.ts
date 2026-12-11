@@ -486,19 +486,33 @@ describe('PL-7: the serialization', () => {
     }
   });
 
-  it('should serialize the site to the same bytes a second time', async () => {
-    const again = await serializePages(SITE_ASTRO, SITE_BASE);
+  // The site's 85 pages, 79 of them the spec copy's, take longer to serialize
+  // than a row's default 30 s.
+  it(
+    'should serialize the site to the same bytes a second time',
+    {
+      timeout: 120_000,
+    },
+    async () => {
+      const again = await serializePages(SITE_ASTRO, SITE_BASE);
 
-    expect(again).toEqual(site);
-  });
+      expect(again).toEqual(site);
+    },
+  );
 
-  it('should serialize the site to the same bytes with the network available', async () => {
-    const networked = await serializePages(SITE_ASTRO, SITE_BASE, {
-      isNetworkAllowed: true,
-    });
+  it(
+    'should serialize the site to the same bytes with the network available',
+    {
+      timeout: 120_000,
+    },
+    async () => {
+      const networked = await serializePages(SITE_ASTRO, SITE_BASE, {
+        isNetworkAllowed: true,
+      });
 
-    expect(networked).toEqual(site);
-  });
+      expect(networked).toEqual(site);
+    },
+  );
 
   it('should leave each page of the fixture, without what it adds, as Astro wrote it', async () => {
     const [pass, passAstro] = await Promise.all([
