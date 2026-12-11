@@ -629,14 +629,14 @@ describe('SP13: search', () => {
 
     try {
       // A string, because Vitest rewrites an `import()` in a function.
-      return (await page.evaluate(`(async () => {
+      return await page.evaluate<string | undefined>(`(async () => {
         const pagefind = await import('/material-x/pagefind/pagefind.js');
         await pagefind.options({ baseUrl: '/material-x/' });
         const { results } = await pagefind.search(${JSON.stringify(word)});
         const data = await Promise.all(results.map((result) => result.data()));
 
         return data.find(({ url }) => url.endsWith('/navigation-rail/'))?.content;
-      })()`)) as string | undefined;
+      })()`);
     } finally {
       await page.context().close();
     }
