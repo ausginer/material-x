@@ -552,6 +552,48 @@ function expectedPaddings(
   });
 }
 
+/**
+ * The springs of the group's members that the dispatch of the next `type`
+ * event starts, as `[member, property]`. A listener on the window in the
+ * capture phase lists the springs before the event reaches the button, and
+ * one in the bubble phase lists them after every listener of the target has
+ * run. Both run in the event's task, before any frame or timer, so a spring
+ * started in a later task isn't among them, whenever the row reads.
+ */
+function springsStartedBy(
+  group: Element,
+  type: 'pointerdown' | 'pointerup',
+): Promise<Array<readonly [number, string]>> {
+  const names = ['--_press', '--_squeeze-before', '--_squeeze-after'];
+  const list = () =>
+    [...group.children].flatMap((member, index) =>
+      names.flatMap((name) =>
+        springsOf(member, name).map(
+          (animation) => [animation, index, name] as const,
+        ),
+      ),
+    );
+
+  return new Promise((resolve) => {
+    let before: ReadonlySet<Animation> = new Set();
+    const capture = () => {
+      before = new Set(list().map(([animation]) => animation));
+    };
+    const bubble = () => {
+      removeEventListener(type, capture, true);
+      removeEventListener(type, bubble);
+      resolve(
+        list()
+          .filter(([animation]) => !before.has(animation))
+          .map(([, index, name]) => [index, name] as const),
+      );
+    };
+
+    addEventListener(type, capture, true);
+    addEventListener(type, bubble);
+  });
+}
+
 describe('repo:RD-156 property 5: a standard group’s width', () => {
   const SPACES = [
     'md.comp.button.small.leading-space',
@@ -638,6 +680,28 @@ describe('repo:RD-156 property 5: a standard group’s width', () => {
       expect(Math.abs(extentOf(group) - rest)).toBeLessThan(PIXEL);
     },
   );
+
+  it('should start the neighbours’ springs in the task of the member’s, for a press and for its release', async () => {
+    const group = await standardGroup();
+    const target = implementationOf(group.children[1]!);
+    const pressed = springsStartedBy(group, 'pointerdown');
+    await pointerPress(target);
+    const onPress = await pressed;
+    await settleAnimations(group);
+    const released = springsStartedBy(group, 'pointerup');
+    await commands.pointerRelease();
+    const onRelease = await released;
+    const expected = [
+      [0, '--_squeeze-after'],
+      [1, '--_press'],
+      [2, '--_squeeze-before'],
+    ];
+
+    expect({ onPress, onRelease }).toEqual({
+      onPress: expected,
+      onRelease: expected,
+    });
+  });
 
   it.each([0, 50, 139])(
     'should keep the members’ extent at %i ms of a release at 100 ms',
