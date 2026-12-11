@@ -1,0 +1,27 @@
+# Recheck of #690 at 317bffc73: probes/upgrade-click.ts, copied to tests/chip/ and removed after
+# none: the head. C1: the input chip's host listener in the bubble phase ({ capture: false })
+
+## none (chromium)
+["click"]
+      Tests  1 passed (1)
+## none (firefox)
+["click"]
+      Tests  1 passed (1)
+## none (webkit)
+["click"]
+      Tests  1 passed (1)
+## C1 (chromium)
+["click","click"]
+   × should give a listener added before the upgrade one click at click() on the host 1298ms
+AssertionError: expected [ 'click', 'click' ] to deeply equal [ 'click' ]
+      Tests  1 failed (1)
+## C1 (firefox)
+["click","click"]
+   × should give a listener added before the upgrade one click at click() on the host 1236ms
+AssertionError: expected [ 'click', 'click' ] to deeply equal [ 'click' ]
+      Tests  1 failed (1)
+## C1 (webkit)
+["click","click"]
+   × should give a listener added before the upgrade one click at click() on the host 1265ms
+AssertionError: expected [ 'click', 'click' ] to deeply equal [ 'click' ]
+      Tests  1 failed (1)
