@@ -87,6 +87,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     fabDefault,
     fabSize,
     fabTonal,
+    snackbar,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
     import('../../src/button/styles/default/tokens.ts'),
@@ -132,6 +133,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/fab/styles/default/tokens.ts'),
     import('../../src/fab/styles/size/tokens.ts'),
     import('../../src/fab/styles/tonal/tokens.ts'),
+    import('../../src/snackbar/styles/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
@@ -221,6 +223,7 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'search-view': searchView.searchViewTokens,
     dialog: dialog.dialogTokens,
     'full-screen-dialog': dialog.fullScreenDialogTokens,
+    snackbar: snackbar.snackbarTokens,
     'navigation-rail': navigationRail.navigationRailTokens,
     'navigation-rail.collapsed': navigationRail.collapsedRailTokens,
     'navigation-rail.expanded': navigationRail.expandedRailTokens,

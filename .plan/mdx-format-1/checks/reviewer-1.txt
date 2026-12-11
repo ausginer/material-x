@@ -1,0 +1,91 @@
+Remedy of reviewer-1 (#683's feature proof at e45fb08ea), oxfmt 0.78.0, acorn 8.19.0.
+
+## The new tests against the old scanner (de1e960cb), its names adapted to { name, line }
+     × should refuse a snippet without a semicolon that is the last export
+     × should refuse a tagged snippet
+     × should refuse a snippet on the line after its name
+     × should refuse a snippet past a substitution that holds a template literal
+     × should refuse an ESM block that does not parse
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  5 failed | 7 passed (12)
+
+## The tests at the remedy
+      Tests  12 passed (12)
+
+## Mutations, each run against the tests and reverted
+## never refuse a probe
+     × should refuse a snippet whose blank line a CSS comment and rule follow
+     × should refuse a snippet that the formatter has already joined to the next export
+     × should read a snippet past an escaped backtick
+     × should refuse a snippet without a semicolon that is the last export
+     × should refuse a tagged snippet
+     × should refuse a snippet on the line after its name
+     × should refuse a snippet past a substitution that holds a template literal
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed | 5 passed (12)
+## always refuse a probe
+     × should pass multi-line snippets without a blank line
+     × should pass a snippet without a semicolon or a blank line
+     × should pass a tagged snippet and a nested substitution without a blank line
+     × should not read an export in a fenced code block
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  4 failed | 8 passed (12)
+## the probe adds no ; to a statement without one
+     × should pass a snippet without a semicolon or a blank line
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed (12)
+## a block isn't read past its first blank line
+     × should refuse a snippet whose blank line a CSS comment and rule follow
+     × should refuse a snippet that the formatter has already joined to the next export
+     × should read a snippet past an escaped backtick
+     × should refuse a snippet without a semicolon that is the last export
+     × should refuse a tagged snippet
+     × should refuse a snippet on the line after its name
+     × should refuse a snippet past a substitution that holds a template literal
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed | 5 passed (12)
+## only a statement whose first initializer is a template literal is read
+     × should refuse a tagged snippet
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed (12)
+## fenced code blocks aren't skipped
+     × should not read an export in a fenced code block
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed (12)
+## the probe line isn't added
+     × should refuse a snippet that the formatter has already joined to the next export
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed (12)
+
+## The reviewer's probes/cases.ts, its check output as name@line (null: a block that doesn't parse)
+## fixture: blank line, comment and rule, next export
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## the same, with no semicolon
+check on the source: [cssSnippet@1]; on the committed file: [null@1]
+## the same, with no semicolon, the last export
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## the same, the last export, then a blank line
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## universal selector after the blank line
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## shell comment line after the blank line
+check on the source: [shSnippet@1]; on the committed file: [shSnippet@1]
+## tagged literal String.raw
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## literal on the line after =
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## substitution holding a template literal
+check on the source: [jsSnippet@1]; on the committed file: [jsSnippet@1]
+## HTML after the blank line, next export
+check on the source: [htmlSnippet@1]; on the committed file: [htmlSnippet@1]
+## interactive-card.mdx as it is
+check on the source: []; on the committed file: []
+## interactive-card.mdx without inertSnippet and layoutSnippet
+check on the source: [importSnippet@20, usageSnippet@22]; on the committed file: [usageSnippet@22]
+
+## node .scripts/mdx-snippets.ts   # the tree
+exit 0
+
+## node .scripts/mdx-snippets.ts .scripts/fixtures/mdx-snippets/blank-line.mdx
+.scripts/fixtures/mdx-snippets/blank-line.mdx:1: the formatter rewrites a template literal of export cssSnippet or joins the line after it, as it does after a blank line in an export's template literal
+exit 1

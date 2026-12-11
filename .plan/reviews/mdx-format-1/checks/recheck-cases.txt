@@ -1,0 +1,76 @@
+# node .plan/reviews/mdx-format-1/probes/cases.ts, rechecked at 92697decb, oxfmt 0.78.0, acorn 8.19.0
+## fixture: blank line, comment and rule, next export
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## the same, with no semicolon
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: no: Could not parse import/exports with acorn
+check on the source: [cssSnippet@1]; on the committed file: [null@1]
+## the same, with no semicolon, the last export
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## the same, the last export, then a blank line
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## universal selector after the blank line
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n- { margin: 0; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## shell comment line after the blank line
+formatter passes until stable: 1; literals changed: shSnippet
+  shSnippet committed: "`npm i x\n\n# then\n\nnpx y`"
+committed file compiles: yes
+check on the source: [shSnippet@1]; on the committed file: [shSnippet@1]
+## tagged literal String.raw
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## literal on the line after =
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## substitution holding a template literal
+formatter passes until stable: 1; literals changed: jsSnippet
+  jsSnippet committed: "`el.title = ${`x`};\n\n/_ A comment. _/ el.hidden = false;`"
+committed file compiles: yes
+check on the source: [jsSnippet@1]; on the committed file: [jsSnippet@1]
+## HTML after the blank line, next export
+formatter passes until stable: 1; literals changed: none
+committed file compiles: yes
+check on the source: [htmlSnippet@1]; on the committed file: [htmlSnippet@1]
+## recheck: a snippet in an arrow function
+formatter passes until stable: 1; literals changed: none
+committed file compiles: yes
+check on the source: [make@1]; on the committed file: [make@1]
+## recheck: a snippet in an object
+formatter passes until stable: 1; literals changed: none
+committed file compiles: yes
+check on the source: [snippets@1]; on the committed file: [snippets@1]
+## recheck: a snippet after a fenced code block that holds an export
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@7]; on the committed file: [cssSnippet@7]
+## recheck: an export whose value is JSX, and a healthy snippet
+formatter passes until stable: 0; literals changed: none
+committed file compiles: yes
+check on the source: [null@1]; on the committed file: [null@1]
+## interactive-card.mdx as it is
+formatter passes until stable: 0; literals changed: none
+committed file compiles: yes
+check on the source: []; on the committed file: []
+## interactive-card.mdx without inertSnippet and layoutSnippet
+formatter passes until stable: 1; literals changed: usageSnippet
+  usageSnippet committed: "`<mx-link-card variant=\"outlined\" href=\"/components/buttons\">\n  <h3>Buttons</h3>\n  <p>Seven kinds of button, and their sizes.</p>\n</mx-link-card>\n\n<mx-button-card variant=\"outlined\">\n  <h3>Light theme</h3>\n  <p>Use the light color scheme.</p>\n</mx-button-card>\n`"
+committed file compiles: yes
+check on the source: [importSnippet@20, usageSnippet@22]; on the committed file: [usageSnippet@22]

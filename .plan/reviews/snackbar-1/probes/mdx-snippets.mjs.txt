@@ -1,0 +1,12 @@
+// Compiles snackbar.mdx with Storybook's own MDX compiler and prints the
+// values of the exported snippets that the page renders.
+import { readFileSync } from 'node:fs';
+const W = '/workspaces/worktrees/e';
+const { compile } = await import(`${W}/node_modules/@storybook/addon-docs/dist/_node-chunks/chunk-JBIA2IBX.js`);
+const file = `${W}/packages/material-x/src/snackbar/snackbar.mdx`;
+const code = String(await compile(readFileSync(file, 'utf8'), { filepath: file }));
+for (const name of ['placeSnippet', 'shortcutSnippet', 'timeoutSnippet']) {
+  const m = code.match(new RegExp(`export const ${name} = (\`(?:[^\`\\\\]|\\\\.)*\`)`));
+  console.log(`== ${name}`);
+  console.log(m ? eval(m[1]) : 'not found');
+}

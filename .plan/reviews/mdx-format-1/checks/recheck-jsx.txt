@@ -1,0 +1,19 @@
+# a formatted .mdx file whose ESM block exports JSX, at 92697decb
+$ cat jsx-export.mdx
+import { Meta } from '@storybook/addon-docs/blocks';
+
+export const icon = <span>add</span>;
+export const cssSnippet = `a {
+  color: red;
+}`;
+
+# Page
+
+$ oxfmt -c .oxfmtrc.json --check jsx-export.mdx
+All matched files use the correct format.
+
+$ node .scripts/mdx-snippets.ts jsx-export.mdx
+jsx-export.mdx:3: the ESM block doesn't parse, or the formatter changes a template literal of the statement or joins the line after it
+exit 1
+
+Storybook's MDX loader compiles the same export: checks/recheck-cases.txt, case 'recheck: an export whose value is JSX, and a healthy snippet'.

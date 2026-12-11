@@ -1,0 +1,30 @@
+# node ../probes/snackbar-status.ts <packages> <engine>, at 43733289d's build, each engine's own tree
+# chromium 158.0.8127.18
+  closed               {"role":"status","live":"polite","below":[]}
+  open                 {"role":"status","live":"polite","below":["group","StaticText \"Photo archived\"","InlineTextBox \"Photo archived\"","button \"Undo\"","StaticText \"Undo\"","InlineTextBox \"Undo\"","StaticText \"Undo\"","InlineTextBox \"Undo\"","button \"Undo\"","StaticText \"Undo\"","InlineTextBox \"Undo\"","StaticText \"Undo\"","InlineTextBox \"Undo\""]}
+  open, text changed   {"role":"status","live":"polite","below":["group","StaticText \"Photo deleted\"","InlineTextBox \"Photo deleted\"","button \"Undo\"","StaticText \"Undo\"","InlineTextBox \"Undo\"","StaticText \"Undo\"","InlineTextBox \"Undo\"","button \"Undo\"","StaticText \"Undo\"","InlineTextBox \"Undo\"","StaticText \"Undo\"","InlineTextBox \"Undo\""]}
+  open, hidden         {"ignored":true}
+  closed after open    {"role":"status","live":"polite","below":[]}
+  closed after open, 3 s: popover display none, open false
+  closed after open, 3 s {"role":"status","live":"polite","below":[]}
+  closed after open, no exit transition {"role":"status","live":"polite","below":[]}
+  closed after open, then reopened and closed {"role":"status","live":"polite","below":[]}
+# firefox 159.0
+  closed               [{"role":"statusbar","xmlRoles":"status","live":"polite","below":[]}]
+  open                 [{"role":"statusbar","xmlRoles":"status","live":"polite","below":["grouping","text leaf \"Photo archived\"","pushbutton \"Undo\"","text leaf \"Undo\""]}]
+  open, text changed   [{"role":"statusbar","xmlRoles":"status","live":"polite","below":["grouping","text leaf \"Photo deleted\"","pushbutton \"Undo\"","text leaf \"Undo\""]}]
+  open, hidden         {"status":"none"}
+  closed after open    [{"role":"statusbar","xmlRoles":"status","live":"polite","below":[]}]
+  closed after open, 3 s [{"role":"statusbar","xmlRoles":"status","live":"polite","below":[]}]
+  closed after open, no exit transition [{"role":"statusbar","xmlRoles":"status","live":"polite","below":[]}]
+  closed after open, then reopened and closed [{"role":"statusbar","xmlRoles":"status","live":"polite","below":[]}]
+# webkit 27.2
+  closed               {"role":"status","live":"polite","below":[]}
+  open                 {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">","generic <slot class=\"text has-slotted\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  open, text changed   {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">","generic <slot class=\"text has-slotted\">","button \"Undo\" <button class=\"host\" part=\"impl\" type=\"button\">"]}
+  open, hidden         {"ignored":true}
+  closed after open    {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+  closed after open, 3 s: popover display none, open false
+  closed after open, 3 s {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+  closed after open, no exit transition {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">"]}
+  closed after open, then reopened and closed {"role":"status","live":"polite","below":["group <mx-button slot=\"action\" color=\"text\">"]}

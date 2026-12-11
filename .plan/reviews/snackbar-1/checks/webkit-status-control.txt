@@ -1,0 +1,16 @@
+# node ../probes/webkit-status-control.ts: the same reading of a plain element without material-x
+# webkit 27.2, control
+  plain: open          {"role":"status","live":"polite","below":["button \"Undo\""]}
+  plain: closed after open {"role":"status","live":"polite","below":[]}
+  background: open     {"role":"status","live":"polite","below":["button \"Undo\""]}
+  background: closed after open {"role":"status","live":"polite","below":[]}
+  opacity: open        {"role":"status","live":"polite","below":["button \"Undo\""]}
+  opacity: closed after open {"role":"status","live":"polite","below":[]}
+  shadow and radius: open {"role":"status","live":"polite","below":["button \"Undo\""]}
+  shadow and radius: closed after open {"role":"status","live":"polite","below":[]}
+  display transition: open {"role":"status","live":"polite","below":["button \"Undo\""]}
+  display transition: closed after open {"role":"status","live":"polite","below":[]}
+  slots with boxes: open {"role":"status","live":"polite","below":["generic","button \"Undo\""]}
+  slots with boxes: closed after open {"role":"status","live":"polite","below":[]}
+  action delegates focus: open {"role":"status","live":"polite","below":["generic","button \"Undo\""]}
+  action delegates focus: closed after open {"role":"status","live":"polite","below":[]}

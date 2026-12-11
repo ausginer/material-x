@@ -1,0 +1,61 @@
+Title: oxfmt: an MDX export's multi-line template literal is rewritten after a blank line
+
+### Version
+
+oxfmt 0.78.0, Linux x64.
+
+### Input
+
+`repro.mdx`, formatted in an empty directory with no configuration file:
+
+```mdx
+export const cssSnippet = `a {
+  color: red;
+}
+
+/* A comment. */
+b {
+  color: blue;
+}`;
+export const nextExport = 0;
+
+# Blank line
+
+The formatter reads the text after the blank line in `cssSnippet` as Markdown.
+```
+
+### Output
+
+```mdx
+export const cssSnippet = `a {
+  color: red;
+}
+
+/_ A comment. _/
+b {
+color: blue;
+}`;
+export const nextExport = 0;
+
+# Blank line
+
+The formatter reads the text after the blank line in `cssSnippet` as Markdown.
+```
+
+With `"proseWrap": "never"`, the text after the blank line and the next export are also joined into one line:
+
+```mdx
+/_ A comment. _/ b { color: blue; }`; export const nextExport = 0;
+```
+
+### Expected
+
+The file is unchanged. The text after the blank line is part of the template literal, and so part of the ESM block. MDX compiles the input as one ESM block, and so does Storybook's MDX loader.
+
+### Notes
+
+- The text after the blank line is formatted as Markdown: `/* … */` becomes the emphasis `/_ … _/`, which isn't a comment in CSS or JavaScript, and the indentation is lost. The output is still valid MDX, so nothing downstream reports it, and the rendered snippet is wrong.
+- `{/* prettier-ignore */}`, `<!-- prettier-ignore -->` and `// prettier-ignore` before the export don't stop it.
+- Prettier 3.8.1 gives the same output. This matches prettier/prettier#17906, which prettier/prettier#19696 fixes on Prettier's `mdx` branch. That fix isn't in a Prettier release yet, as of 3.10.2.
+- Could oxfmt take that fix when Prettier releases it, or keep the ESM block whole in the native MDX formatter (#24608)?
+- Our workaround is `"ignorePatterns": ["**/*.mdx"]`.

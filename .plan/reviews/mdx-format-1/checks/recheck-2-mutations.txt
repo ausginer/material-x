@@ -1,0 +1,16 @@
+# .scripts/mdx-snippets.node.test.ts at 503a3f96f, acorn 8.19.0, acorn-jsx 5.3.2; each mutation reverted after its run
+# aube exec vitest run --project repo .scripts/mdx-snippets.node.test.ts
+## unmutated
+      Tests  14 passed (14)
+## plain acorn, without the JSX extension
+     × should pass an export whose value is JSX beside a healthy snippet
+     × should refuse a snippet beside an export whose value is JSX
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 12 passed (14)
+## only the first statement of a block is read
+     × should refuse a snippet that the formatter has already joined to the next export
+     × should refuse a snippet beside an export whose value is JSX
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 12 passed (14)
+## recheck: a block whose error is raised one character before its end continues
+      Tests  14 passed (14)

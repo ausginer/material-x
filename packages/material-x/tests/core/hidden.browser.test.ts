@@ -2,6 +2,7 @@ import { describe, expect, it, onTestFinished } from 'vitest';
 import files from '../../files.json' with { type: 'json' };
 import Dialog from '../../src/dialog/dialog.ts';
 import SearchView from '../../src/search/search-view.ts';
+import Snackbar from '../../src/snackbar/snackbar.ts';
 import { nextFrame } from '../browser.ts';
 
 const modules = import.meta.glob<unknown>('../../src/**/*.ts');
@@ -34,6 +35,12 @@ async function create(
   // open one.
   if (element instanceof SearchView || element instanceof Dialog) {
     element.showModal();
+  }
+
+  // A closed snackbar's container has no box. `hidden` doesn't close an
+  // open one.
+  if (element instanceof Snackbar) {
+    element.show();
   }
 
   await nextFrame();

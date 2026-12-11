@@ -1,0 +1,12 @@
+# #683's lockfile at 781a6a6ab against main (origin/main at the time; main hasn't changed package-lock.json or package.json since the merge base f5b0ee879).
+# The root package.json and every workspace package.json are main's. git diff origin/main...781a6a6ab -- package-lock.json: 63 lines, all below:
+#  - node_modules/acorn 8.17.0, hoisted on main, is gone; acorn 8.17.0 is nested under acorn-jsx, espree, mlly and unplugin.
+#  - acorn-jsx's nested acorn carries "peer": true.
+#  - packages/site/node_modules/magic-string 1.4.5 gains "dev": true. astro, which needs it, is a devDependency of packages/site.
+# name@version multiset, main against head: only acorn@8.17.0 differs (main 1 entry, head 4). No version or package is added or removed.
+# Origin: 92697decb and 503a3f96f added acorn 8.19.0 at the root and nested 8.17.0 under its dependents; 781a6a6ab removed the root entries only:
+ package-lock.json | 15 ---------------
+ package.json      |  2 --
+ 2 files changed, 17 deletions(-)
+# aube install --lockfile-only --prefer-offline, with these manifests, on main's lockfile and on the head's: each 'Lockfile is up to date, resolution step is skipped', neither rewritten.
+# After aube install at the head: node_modules/acorn is 8.17.0, as on main's layout.
