@@ -5,11 +5,9 @@ import {
   useAttributes,
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
 import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
-import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
@@ -30,6 +28,7 @@ import {
 } from '@ydinjs/core/traits/validatable.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
 import pressTargetStyles from '../core/styles/press-target/press-target.css.ts' with { type: 'css' };
+import { useARIAReferences } from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { SliderLike, SliderLikeProps } from './slider-like.ts';
 import sliderTemplate from './slider.tpl.html' with { type: 'html' };
@@ -72,7 +71,7 @@ type PressPhase = 'idle' | 'pressed' | 'held' | 'cancelled';
 /**
  * The host's `aria-*` that the control doesn't take as they are: the native
  * range reports its own value and bounds, and ids don't resolve in the shadow
- * tree, so {@link useSliderReferences} passes the referenced elements.
+ * tree, so {@link useARIAReferences} passes the referenced elements.
  */
 const UNMIRRORED_ARIA: readonly string[] = [
   'aria-valuenow',
@@ -81,52 +80,6 @@ const UNMIRRORED_ARIA: readonly string[] = [
   'aria-labelledby',
   'aria-describedby',
 ];
-
-/**
- * Names and describes `input` by elements. The name's sources, in order, are
- * the host's `aria-labelledby`, the label slot, the host's `aria-label`, which
- * `useARIA` mirrors, and the `<label>`s of the host. `label` is the label
- * slot's container, which names `input`, and `slot` the slot.
- *
- * @remarks Call after `useARIA`, which removes the attributes that hold the
- * references.
- */
-function useSliderReferences(
-  host: ControlledElement,
-  input: HTMLInputElement,
-  label: HTMLElement,
-  slot: HTMLSlotElement,
-): void {
-  const innards = internals(host);
-
-  const resolve = () => {
-    let labelledBy: readonly Element[] | null = host.ariaLabelledByElements;
-
-    if (!labelledBy?.length) {
-      if (slot.assignedElements().length > 0) {
-        labelledBy = [label];
-      } else if (host.ariaLabel?.trim()) {
-        labelledBy = null;
-      } else {
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        labelledBy = [...innards.labels] as HTMLLabelElement[];
-      }
-    }
-
-    // Null removes the attribute, and an empty list would leave it empty.
-    input.ariaLabelledByElements = labelledBy?.length ? labelledBy : null;
-
-    const describedBy = host.ariaDescribedByElements;
-    input.ariaDescribedByElements = describedBy?.length ? describedBy : null;
-  };
-
-  useConnected(host, resolve);
-  useMutationObserver(host, resolve, {
-    attributeFilter: ['aria-label', 'aria-labelledby', 'aria-describedby'],
-  });
-  useSlot(host, slot, resolve);
-  useEvents(host, { focus: resolve }, input);
-}
 
 /**
  * **The value is the user's.** The handle follows the pointer and the keyboard
@@ -349,12 +302,28 @@ export default class Slider extends SliderConstructor {
 
       return name === 'aria-valuetext' ? (value ?? this.valuetext) : value;
     });
+
+    // The name's sources, in order, are the host's `aria-labelledby`, the
+    // label slot, the host's `aria-label`, which `useARIA` mirrors, and the
+    // host's `<label>`s. The label slot's container names the input.
     const label = root.querySelector<HTMLElement>('.label')!;
-    useSliderReferences(this, input, label, label.querySelector('slot')!);
+    const labelSlot = label.querySelector('slot')!;
+    const resolveReferences = useARIAReferences(this, [input], [input], () => {
+      if (labelSlot.assignedElements().length > 0) {
+        return [label];
+      }
+
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      return this.ariaLabel?.trim()
+        ? null
+        : ([...innards.labels] as HTMLLabelElement[]);
+    });
+    useSlot(this, labelSlot, resolveReferences);
 
     useEvents(
       this,
       {
+        focus: resolveReferences,
         input: (event) => {
           if (press === 'pressed') {
             press = 'held';

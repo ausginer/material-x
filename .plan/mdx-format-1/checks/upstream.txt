@@ -1,0 +1,51 @@
+Read 2026-12-10 by the architect, on repo/mdx-format-1 at b8cb4b1c4.
+
+1. oxfmt on #678's fixture, .scripts/fixtures/mdx-snippets/blank-line.mdx, in an empty directory:
+== oxfmt Version: 0.78.0, no configuration file
+export const cssSnippet = `a {
+  color: red;
+}
+
+/_ A comment. _/
+b {
+color: blue;
+}`;
+export const nextExport = 0;
+
+# Blank line
+
+The formatter reads the text after the blank line in `cssSnippet` as Markdown.
+== .oxfmtrc.json {"proseWrap":"never"}
+export const cssSnippet = `a {
+  color: red;
+}
+
+/_ A comment. _/ b { color: blue; }`; export const nextExport = 0;
+
+# Blank line
+
+The formatter reads the text after the blank line in `cssSnippet` as Markdown.
+
+2. GitHub, read with gh:
+- oxc-project/oxc#23661 (closed): a maintainer's comment says that oxfmt delegates MDX files to Prettier.
+- oxc-project/oxc#24608 (open), "oxfmt: Native MDX formatter".
+- prettier/prettier#17906, "MDX: Exported + multiline string literal incorrectly formatted": closed as completed 2026-07-24, with a comment naming #19696.
+- prettier/prettier#19696, "Fix esm blocks being truncated at blank lines in mdx": merged 2026-07-24 as 4b8a0aa7d into the base branch mdx, not main.
+- GitHub's compare of 4b8a0aa7d with main and with the tag 3.10.2, the latest release (2026-12-03): diverged, so neither contains it. main...mdx: 64 ahead, 66 behind.
+- Prettier's CHANGELOG.md on main names no fix of ESM blocks at blank lines.
+
+
+3. oxfmt 0.78.0 with the root .oxfmtrc.json's options at b8cb4b1c4 and ignorePatterns ["**/*.mdx"], on fence.md, a Markdown file whose fenced mdx block holds the fixture, from stdin:
+# Probe
+
+```mdx
+export const cssSnippet = `a {
+  color: red;
+}
+
+/_ A comment. _/ b { color: blue; }`; export const nextExport = 0;
+
+# Blank line
+
+The formatter reads the text after the blank line in `cssSnippet` as Markdown.
+```

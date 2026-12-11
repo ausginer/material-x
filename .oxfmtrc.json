@@ -11,7 +11,8 @@
     ".plan/sortable-with-animations.json",
     "packages/drag/.plan/measurements/2026-11-06-compare.json",
     "packages/drag/.plan/measurements/2026-11-06-instrument-proof.json",
-    ".plan/trait-decorators-1/probes/types/p14-read-only.ts"
+    ".plan/trait-decorators-1/probes/types/p14-read-only.ts",
+    "**/*.mdx"
   ],
   "singleQuote": true,
   "printWidth": 80,

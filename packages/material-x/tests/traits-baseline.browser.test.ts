@@ -70,6 +70,7 @@ const { SearchViewLike } = await import('../src/search/search-view.ts');
 const { DialogLike } = await import('../src/dialog/dialog.ts');
 const { ChipLike } = await import('../src/chip/ChipCore.ts');
 const { InputChipLike } = await import('../src/chip/input-chip.ts');
+const { SnackbarLike } = await import('../src/snackbar/snackbar.ts');
 const { FocusForwarding } =
   await import('../src/core/traits/focus-forwarding.ts');
 
@@ -102,6 +103,7 @@ const TRAITS: Readonly<Record<string, unknown>> = {
   DialogLike,
   ChipLike,
   InputChipLike,
+  SnackbarLike,
   FocusForwarding,
 };
 

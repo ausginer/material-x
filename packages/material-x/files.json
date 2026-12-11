@@ -43,6 +43,7 @@
     "select/option",
     "select/select",
     "slider/slider",
+    "snackbar/snackbar",
     "switch/switch",
     "text-field/multiline-text-field",
     "text-field/text-field",

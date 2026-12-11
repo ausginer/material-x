@@ -96,7 +96,11 @@ All components are designed as controlled: they reflect state through attributes
 - For `mx-button-group` / `mx-connected-button-group`, provide an accessible group label (`aria-label` or `aria-labelledby`) in your app.
 - For `mx-text-field`, always provide a visible or explicit accessible label.
 
-Form-participating components (`mx-button`, `mx-icon-button`, `mx-split-button`, `mx-switch-button`, `mx-switch-icon-button`, `mx-text-field`, `mx-multiline-text-field`) use `formAssociated = true` and integrate natively with `<form>` — no wrappers needed.
+Form-associated components take part in their `<form>` as native controls do, with no wrappers:
+
+- `mx-checkbox`, `mx-radio`, `mx-switch`, `mx-switch-button`, `mx-switch-icon-button`, `mx-select`, `mx-slider`, `mx-text-field` and `mx-multiline-text-field` submit a value under their `name`.
+- `mx-button` and `mx-icon-button` submit or reset the form, by their `type`.
+- `mx-fab` and `mx-split-button` submit nothing: they only follow a disabled `<fieldset>` around them, as every form-associated component does.
 
 ## Page styles and resets
 
@@ -110,6 +114,14 @@ A universal reset is such a rule. Tailwind's preflight, for example, sets `margi
 ```
 
 With a reset that isn't in a layer, import the file after it, without `layer()`. A rule of your own that names a component's element, such as `mx-card { … }`, still applies with the restore.
+
+## Reduced motion and the document's sheets
+
+Under `prefers-reduced-motion: reduce`, the components' motion takes no time. Loading material-x adds one sheet to `document.adoptedStyleSheets`, with `push`, for that. A page that assigns `document.adoptedStyleSheets` keeps the sheets that it reads from it, material-x's included:
+
+```js
+document.adoptedStyleSheets = [...document.adoptedStyleSheets, pageSheet];
+```
 
 ## Shapes
 

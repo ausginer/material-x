@@ -15,8 +15,12 @@ export const morphSnippet = `.avatar {
   clip-path: var(--md-shape-cookie-9-sided);
   transition: clip-path 300ms;
 }
-
-.avatar:hover { clip-path: var(--md-shape-pixel-circle); }`; export const overrideSnippet = `:root { --md-shape-heart: var(--md-shape-circle); }`;
+.avatar:hover {
+  clip-path: var(--md-shape-pixel-circle);
+}`;
+export const overrideSnippet = `:root {
+  --md-shape-heart: var(--md-shape-circle);
+}`;
 
 <Meta of={Stories} />
 

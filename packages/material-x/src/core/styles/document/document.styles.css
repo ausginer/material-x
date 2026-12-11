@@ -1,0 +1,18 @@
+/*
+ * The reduced-motion multiplier (`repo:RD-153`). The build writes it, with the
+ * fallback 1, into each duration and delay that animates motion, so under the
+ * preference motion takes no time while colour and opacity keep theirs. The
+ * three indicators query it for what their animations drop.
+ *
+ * `useCore` adds this sheet to the document once. The engine evaluates a
+ * document sheet's media rule for the document at a change of the preference,
+ * before any listener of the change runs, so an element connected in such a
+ * listener, or connected again after the change, inherits the new value. A
+ * `:host` rule in a shadow root's sheet can read a result from before the
+ * change. This is the package's one rule that sets the multiplier.
+ */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --_motion: 0;
+  }
+}

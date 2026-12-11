@@ -236,6 +236,11 @@ import type {
   SliderEvents,
   SliderProperties,
 } from './slider/slider.ts';
+import type Snackbar from './snackbar/snackbar.ts';
+import type {
+  SnackbarEvents,
+  SnackbarProperties,
+} from './snackbar/snackbar.ts';
 import type Switch from './switch/switch.ts';
 import type {
   SwitchCSSProperties,
@@ -381,6 +386,8 @@ type OptionJSX = JSXWrapper<Option, OptionProperties, OptionEvents>;
 
 type SliderJSX = JSXWrapper<Slider, SliderProperties, SliderEvents>;
 
+type SnackbarJSX = JSXWrapper<Snackbar, SnackbarProperties, SnackbarEvents>;
+
 type SwitchJSX = JSXWrapper<Switch, SwitchProperties, SwitchEvents>;
 
 type ListJSX = JSXWrapper<List, ListProperties, ListEvents>;
@@ -477,6 +484,7 @@ declare module 'react' {
       'mx-select': SelectJSX;
       'mx-option': OptionJSX;
       'mx-slider': SliderJSX;
+      'mx-snackbar': SnackbarJSX;
       'mx-switch': SwitchJSX;
       'mx-icon': IconJSX;
       'mx-loading-indicator': LoadingIndicatorJSX;

@@ -1,0 +1,47 @@
+# size-limit --json, Brotli bytes, in packages/material-x after `just size` built the remediation's source (#673, on 6a3abf9be)
+# 'complete without snackbar/snackbar': files.json's runtime list without the entry, read at 43733289d; no source outside src/snackbar changed since
+badge/badge	1573
+button/button	5853
+button/icon-button	6137
+button/link-button	5859
+button/link-icon-button	6249
+button/switch-button	6400
+button/switch-icon-button	6827
+button/split-button	9566
+button-group/button-group	4227
+button-group/connected-button-group	5638
+card/card	1591
+card/link-card	3999
+card/button-card	3894
+checkbox/checkbox	5441
+dialog/dialog	3848
+divider/divider	1212
+fab/fab	4933
+fab/link-fab	4971
+icon/icon	964
+loading-indicator/loading-indicator	4419
+menu/menu	4691
+menu/menu-item	2358
+navigation/navigation-bar	1901
+navigation/navigation-item	4457
+navigation/navigation-rail	2809
+progress-indicator/linear-progress-indicator	2978
+progress-indicator/circular-progress-indicator	3503
+list/list	840
+list/list-item	3265
+list/list-button-item	5927
+list/list-link-item	6164
+list/sortable-list	10673
+radio/radio	4882
+search/search-bar	3871
+search/search-view	4252
+select/option	2433
+select/select	9552
+slider/slider	4567
+snackbar/snackbar	2742
+switch/switch	5556
+text-field/multiline-text-field	5390
+text-field/text-field	9795
+top-app-bar/top-app-bar	1855
+complete	47419
+complete without snackbar/snackbar	46897

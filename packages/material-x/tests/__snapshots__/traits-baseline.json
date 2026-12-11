@@ -68,6 +68,7 @@
       "DialogLike": false,
       "ChipLike": true,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -181,6 +182,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -359,6 +361,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -506,6 +509,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -677,6 +681,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -805,6 +810,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1000,6 +1006,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1173,6 +1180,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1287,6 +1295,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1458,6 +1467,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1620,6 +1630,7 @@
       "DialogLike": true,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1765,6 +1776,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1931,6 +1943,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2097,6 +2110,7 @@
       "DialogLike": false,
       "ChipLike": true,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2201,6 +2215,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2366,6 +2381,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2547,6 +2563,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": true,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2699,6 +2716,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2887,6 +2905,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -3059,6 +3078,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -3262,6 +3282,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -3514,6 +3535,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -3653,6 +3675,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3750,6 +3773,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3834,6 +3858,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3965,6 +3990,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4083,6 +4109,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4176,6 +4203,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4269,6 +4297,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4498,6 +4527,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4707,6 +4737,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4844,6 +4875,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -4962,6 +4994,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5082,6 +5115,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5270,6 +5304,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5433,6 +5468,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -5540,6 +5576,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -5765,6 +5802,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6127,6 +6165,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6278,6 +6317,137 @@
     ]
   },
   {
+    "tag": "mx-snackbar",
+    "className": "Snackbar",
+    "observedAttributes": [
+      "layout",
+      "timeout"
+    ],
+    "reflection": [
+      {
+        "name": "layout",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "timeout",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": null,
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": null,
+          "\"x\"": null,
+          "\"1\"": 1
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": true,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Snackbar"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Snackbar",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "layout",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "show",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:SnackbarLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "timeout",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-sortable-list",
     "className": "SortableList",
     "observedAttributes": [],
@@ -6310,6 +6480,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6475,6 +6646,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6624,6 +6796,7 @@
       "DialogLike": false,
       "ChipLike": true,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -6822,6 +6995,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -7123,6 +7297,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -7461,6 +7636,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -7809,6 +7985,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -7999,6 +8176,7 @@
       "DialogLike": false,
       "ChipLike": false,
       "InputChipLike": false,
+      "SnackbarLike": false,
       "FocusForwarding": false
     },
     "statics": [

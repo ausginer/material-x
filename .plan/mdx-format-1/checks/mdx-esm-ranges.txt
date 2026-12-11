@@ -1,0 +1,51 @@
+# .plan/mdx-format-1/probes/mdx-esm-ranges.ts, run by the architect in slot h at 8ae9c6fe9, Node v26.13.1, @storybook/addon-docs 10.6.7, oxfmt not used.
+# 'Error loading: case.mdx' is the loader's own console.error before it passes the error to its callback.
+
+# reviewer-2: an export whose value is JSX
+  compiles: yes
+  mdxjsEsm 0-86, source slice equals value: true
+    ExportNamedDeclaration 0-37: "export const icon = <span>add</span>;"
+    ExportNamedDeclaration 38-86: "export const cssSnippet = `a {\n  color: red;\n}`;"
+# JSX whose children span a blank line
+  compiles: yes
+  mdxjsEsm 0-101, source slice equals value: true
+    ExportNamedDeclaration 0-52: "export const icon = (\n  <span>\n\n    add\n  </span>\n);"
+    ExportNamedDeclaration 53-101: "export const cssSnippet = `a {\n  color: red;\n}`;"
+# reviewer-3: a block comment that spans a blank line, as committed
+  compiles: yes
+  mdxjsEsm 0-37, source slice equals value: true
+    ExportNamedDeclaration 0-19: "export const a = 1;"
+  mdxjsEsm 39-87, source slice equals value: true
+    ExportNamedDeclaration 39-87: "export const cssSnippet = `a {\n  color: red;\n}`;"
+# reviewer-4: a paragraph line after a hard break starts with "export "
+  compiles: yes
+  mdxjsEsm 0-48, source slice equals value: true
+    ExportNamedDeclaration 0-48: "export const cssSnippet = `a {\n  color: red;\n}`;"
+# a soft-wrapped paragraph line starts with "import "
+  compiles: yes
+  mdxjsEsm 0-48, source slice equals value: true
+    ExportNamedDeclaration 0-48: "export const cssSnippet = `a {\n  color: red;\n}`;"
+# a fenced code block that holds an export, then a snippet
+  compiles: yes
+  mdxjsEsm 70-118, source slice equals value: true
+    ExportNamedDeclaration 70-118: "export const cssSnippet = `a {\n  color: red;\n}`;"
+# an export in a block quote and in a list item
+  compiles: yes
+  mdxjsEsm 0-48, source slice equals value: true
+    ExportNamedDeclaration 0-48: "export const cssSnippet = `a {\n  color: red;\n}`;"
+# #678: a blank line in the literal, then a comment and a rule
+  compiles: yes
+  mdxjsEsm 0-110, source slice equals value: true
+    ExportNamedDeclaration 0-87: "export const cssSnippet = `a {\n  color: red;\n}\n\n/* A comm..."
+    ExportNamedDeclaration 88-110: "export const next = 1;"
+Error loading: case.mdx
+# reviewer-1: as the formatter commits #678's case with no ;, then an export
+  compiles: no: Could not parse import/exports with acorn
+# two statements in one block, the second a String.raw snippet
+  compiles: yes
+  mdxjsEsm 0-55, source slice equals value: true
+    ExportNamedDeclaration 0-19: "export const a = 1;"
+    ExportNamedDeclaration 20-55: "export const raw = String.raw`a\\b`;"
+# the tree, round 1: 36 files, 0 refused, 140 ESM blocks, 140 with exact offsets, 208 ms
+# the tree, round 2: 36 files, 0 refused, 140 ESM blocks, 140 with exact offsets, 219 ms
+# the tree, round 3: 36 files, 0 refused, 140 ESM blocks, 140 with exact offsets, 242 ms

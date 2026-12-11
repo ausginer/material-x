@@ -1,0 +1,11 @@
+$ node .scripts/mdx-snippets.ts   # the tree, at this branch
+exit 0
+
+$ node .scripts/mdx-snippets.ts .scripts/fixtures/mdx-snippets/blank-line.mdx
+.scripts/fixtures/mdx-snippets/blank-line.mdx: the formatter rewrites export cssSnippet or joins the line after it, as it does after a blank line in an export's template literal
+exit 1
+
+$ node .scripts/mdx-snippets.ts <shape.mdx at f5b0ee879>
+shape.mdx@f5b0ee879: the formatter rewrites export morphSnippet or joins the line after it, as it does after a blank line in an export's template literal
+shape.mdx@f5b0ee879: the formatter rewrites export overrideSnippet or joins the line after it, as it does after a blank line in an export's template literal
+exit 1

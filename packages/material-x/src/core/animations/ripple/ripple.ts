@@ -50,7 +50,7 @@ const EXIT_OPACITY_DURATION_MS = 150;
 const TOUCH_DELAY_MS = 150;
 const FORCED_COLORS = matchMedia('(forced-colors: active)');
 /**
- * Read at each press: the ripple animates in script, so the host sheet's
+ * Read at each press: the ripple animates in script, so the document sheet's
  * multiplier can't reach it (`repo:RD-148` property 8).
  */
 const REDUCED_MOTION = matchMedia('(prefers-reduced-motion: reduce)');

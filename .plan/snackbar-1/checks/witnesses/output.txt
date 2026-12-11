@@ -1,0 +1,69 @@
+## the container's --md-sys-color-primary removed [chromium] Tests  8 failed | 4 passed | 47 skipped (59)
+  - mx-snackbar action, ltr (S3) > should draw a slotted text button’s label in the action’s colour and type
+  - mx-snackbar action, ltr (S3) > should draw the action’s focus state layer
+  - mx-snackbar action, ltr (S3) > should draw the action’s hover state layer
+  - mx-snackbar action, ltr (S3) > should draw the action’s pressed state layer
+  - mx-snackbar action, rtl (S3) > should draw a slotted text button’s label in the action’s colour and type
+  - mx-snackbar action, rtl (S3) > should draw the action’s focus state layer
+  - mx-snackbar action, rtl (S3) > should draw the action’s hover state layer
+  - mx-snackbar action, rtl (S3) > should draw the action’s pressed state layer
+## the container's --md-sys-color-on-surface-variant removed [chromium] Tests  8 failed | 4 passed | 47 skipped (59)
+  - mx-snackbar close button, ltr (S4) > should draw a slotted icon button’s icon in the icon’s colour and size
+  - mx-snackbar close button, ltr (S4) > should draw the close button’s focus state layer
+  - mx-snackbar close button, ltr (S4) > should draw the close button’s hover state layer
+  - mx-snackbar close button, ltr (S4) > should draw the close button’s pressed state layer
+  - mx-snackbar close button, rtl (S4) > should draw a slotted icon button’s icon in the icon’s colour and size
+  - mx-snackbar close button, rtl (S4) > should draw the close button’s focus state layer
+  - mx-snackbar close button, rtl (S4) > should draw the close button’s hover state layer
+  - mx-snackbar close button, rtl (S4) > should draw the close button’s pressed state layer
+## the container's --md-sys-color-secondary removed [chromium] Tests  2 failed | 57 skipped (59)
+  - mx-snackbar focus indicator (S5) > should draw the action button’s focus indicator in the action’s colour after a real Tab
+  - mx-snackbar focus indicator (S5) > should draw the close button’s focus indicator in the action’s colour after a real Tab
+## the text's block padding removed [chromium] Tests  2 failed | 6 passed | 51 skipped (59)
+  - mx-snackbar supporting text, ltr (S2) > should be as tall as its token with two lines, the text 16px from the start edge and centred
+  - mx-snackbar supporting text, rtl (S2) > should be as tall as its token with two lines, the text 16px from the start edge and centred
+## the long action's rule removed [chromium] Tests  4 failed | 4 passed | 51 skipped (59)
+  - mx-snackbar long action, ltr (S6) > should put an action narrower than half the container, but wider with the close button, below the text with the close button after it
+  - mx-snackbar long action, ltr (S6) > should put an action wider than half the container on its own line below the text, at the end
+  - mx-snackbar long action, rtl (S6) > should put an action narrower than half the container, but wider with the close button, below the text with the close button after it
+  - mx-snackbar long action, rtl (S6) > should put an action wider than half the container on its own line below the text, at the end
+## the host a block, not a fixed box of no size [chromium] Tests  2 failed | 40 skipped (42)
+  - mx-snackbar host (S8) > should add no gap in a flex container
+  - mx-snackbar host (S8) > should have a box of no size
+## popover="auto" in place of manual [chromium] Tests  1 failed | 4 passed | 37 skipped (42)
+  - mx-snackbar opening (S9) > should let a real click reach a page button, and stay open
+## the snackbar's Escape removed [chromium] Tests  2 failed | 6 passed | 34 skipped (42)
+  - mx-snackbar closing (S10) > should close on Escape on its action inside an open modal dialog, and leave the dialog open
+  - mx-snackbar closing (S10) > should close on Escape with focus on its action, fire close once, and prevent the key
+## its preventDefault() removed [chromium] Tests  2 failed | 6 passed | 34 skipped (42)
+  - mx-snackbar closing (S10) > should close on Escape on its action inside an open modal dialog, and leave the dialog open
+  - mx-snackbar closing (S10) > should close on Escape with focus on its action, fire close once, and prevent the key
+## the role status moved from the internals to the popover [chromium] Tests  3 failed | 2 passed | 37 skipped (42)
+  - mx-snackbar accessibility tree (S11) > should expose the host as a polite status node with nothing below it while closed
+  - mx-snackbar status region (S11) > should give the container no role and no live region of its own
+  - mx-snackbar status region (S11) > should give the host the role status through its internals
+## a click listener on the action slot that closes the snackbar [chromium] Tests  1 failed | 1 passed | 40 skipped (42)
+  - mx-snackbar the page acts (S13) > should stay open after a real click on its action button
+## overlay removed from the exit's transitions [chromium] Tests  1 failed | 5 skipped (6)
+  - mx-snackbar exit (S15) > should draw the container at its place, in the top layer, between opacity 0 and 1, partway through its exit
+## the 60ch limit removed [chromium] Tests  2 failed | 8 passed | 49 skipped (59)
+  - mx-snackbar default layout, ltr (S16) > should keep a long line’s text 60ch wide
+  - mx-snackbar default layout, rtl (S16) > should keep a long line’s text 60ch wide
+## layout="stretch" drawn as the default layout [chromium] Tests  4 failed | 55 skipped (59)
+  - mx-snackbar stretch layout, ltr (S17) > should be 380px wide in a 412px window, 16px from each edge, with one short line
+  - mx-snackbar stretch layout, ltr (S17) > should be 380px wide in a 412px window, 16px from each edge, with two lines
+  - mx-snackbar stretch layout, rtl (S17) > should be 380px wide in a 412px window, 16px from each edge, with one short line
+  - mx-snackbar stretch layout, rtl (S17) > should be 380px wide in a 412px window, 16px from each edge, with two lines
+## the timer's restart at show() removed [chromium] Tests  2 failed | 5 passed | 35 skipped (42)
+  - mx-snackbar timeout (S18) > should start the timer again on show() of an open snackbar
+  - mx-snackbar timeout (S18) > should time a show() after close() from that call: open at 5999 ms, closed at 6000 ms
+## the rule measuring the action alone with a close button: the text's flex basis less the close button's box and spaces [chromium] Tests  2 failed | 6 passed | 51 skipped (59)
+  - mx-snackbar long action, ltr (S6) > should put an action narrower than half the container, but wider with the close button, below the text with the close button after it
+  - mx-snackbar long action, rtl (S6) > should put an action narrower than half the container, but wider with the close button, below the text with the close button after it
+## show() ending the earlier timer only on an open snackbar [chromium] Tests  1 failed | 6 passed | 35 skipped (42)
+  - mx-snackbar timeout (S18) > should time a show() after close() from that call: open at 5999 ms, closed at 6000 ms
+## the restoring step removed [chromium] Tests  4 failed | 2 passed | 36 skipped (42)
+  - mx-snackbar return of focus (S19) > should focus the page’s button after a real Escape on its action
+  - mx-snackbar return of focus (S19) > should focus the page’s button after focus moved from the action to the close button
+  - mx-snackbar return of focus (S19) > should focus the page’s button on close() after a real Tab to its action
+  - mx-snackbar return of focus (S19) > should focus the page’s button on close() after the page focused its action

@@ -23,9 +23,9 @@ export async function nextFrame(): Promise<void> {
 
 /**
  * Emulates `prefers-reduced-motion` and resolves once the page has delivered
- * the change: the query's `change` event has run, so `useCore`'s listener,
- * whose query was created first, has run before it. With the setting already
- * in force, it resolves at once.
+ * the change: the `change` event of a query created in the call has run, so
+ * every listener of a query created earlier has run before it. With the
+ * setting already in force, it resolves at once.
  */
 export async function setReducedMotion(reduced: boolean): Promise<void> {
   const query = matchMedia('(prefers-reduced-motion: reduce)');

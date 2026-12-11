@@ -1,0 +1,30 @@
+# Brotli bytes of material-x's `complete` and `button/button`, read by the implementer on 2026-12-10, for #692's reviewer-1.
+# before: c9c9cb236, the merge of main after #660. after: abcd310ae, whose material-x sources are a1ba997a7's.
+
+# 1. A fresh worktree with its own `aube install`, measured with the root's `just size-reading FILE`,
+#    which builds every measured package, @ydinjs/drag included, before it reads.
+row            before  after  change
+complete        46827  46795     -32
+button/button    5926   5838     -88
+rows: 43 (material-x); rows that grow: 0
+
+# 2. Slot b, the slot that the report was measured in: `aube install`, then `just build` and
+#    `size-limit --json` in packages/material-x. Clean builds of core and material-x gave the same figures,
+#    and two builds of after gave the same figure.
+row            before  after  change
+complete        46872  46769    -103
+button/button    5926   5838     -88
+
+# 3. Slot b at after, with @ydinjs/drag built again (`just build` in packages/drag), then `size-limit --json`.
+row            after
+complete       46795
+button/button   5838
+
+# Why 1 and 2 differ: slot b's material-x build was byte-identical to the fresh worktree's at after, and
+# its @ydinjs/drag build was not. Slot b's drag output was built on 2026-12-09 at 11:40, before drag's
+# sources last changed (b09ec0236, 2026-12-09 12:23): free-drag.js, lift.js, sortable.js and
+# kernel/{gesture,session}.js differ, kernel/{callbacks,drag}.js are stale and
+# kernel/disposable-drag-stack.js is missing. `complete` bundles drag through the sortable list, and
+# neither material-x's `just build` nor its `just size` builds drag. button/button reads the same in
+# every reading, so the stale drag build doesn't reach it.
+# CI's `measurements` comment on #692, at 91aa1706c, gives complete 46795 against 46827.
