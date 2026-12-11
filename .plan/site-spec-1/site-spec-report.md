@@ -60,15 +60,15 @@ Each mutation was built with the content cache removed, and it failed its row in
 
 ## Measurement
 
-| | Before S2, `d82806953` | After |
+|  | Before S2, `d82806953` | After |
 | --- | --- | --- |
 | The site's output | 29 files, 1,836,266 B | 293 files, 32,285,836 B |
 | Pagefind's index | 20 files, 640,942 B | 119 files, 1,694,385 B |
 | The build, cold and warm | 4.1 s and 3.5 s, serializing 6 pages in 1.9 s | 33.3 s and 33.2 s, serializing 85 pages in 30.5 s |
 
-| Page | HTML | gzip -9 |
-| --- | --- | --- |
-| `spec/styles/typography/` | 492,946 B | 46,883 B |
+| Page                               | HTML      | gzip -9  |
+| ---------------------------------- | --------- | -------- |
+| `spec/styles/typography/`          | 492,946 B | 46,883 B |
 | `spec/components/navigation-rail/` | 356,042 B | 34,598 B |
 
 The spec entry, `_astro/spec-entry.*.js`, is 30,362 B, or 7,985 B with gzip -9. The spec pages share its chunk: each page's own script is a 33 B module that imports it.
