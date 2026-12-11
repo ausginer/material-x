@@ -1,6 +1,6 @@
 # `mx-tooltip` and `mx-rich-tooltip` — plan
 
-**Status: decided as [`repo:RD-155`](../decisions/RD-155.md), as amended on the owner's answers, on the implementer's three stops and on Q4's answer. Ready for the implementer to resume on this branch, for T6's and T7's rows and the documentation of the fifth amendment.** Written by the architect on 2026-12-10, on the coordinator's task for #680, a member of epic #420, on `material-x/tooltip-1` from `origin/main` at `f5b0ee879`. Where the decision and this plan differ, the decision governs. Size: large.
+**Status: decided as [`repo:RD-155`](../decisions/RD-155.md), as amended on the owner's answers, on the implementer's three stops and on Q4's answer. Implemented by #704, the fifth amendment at `8f7dfce4c`. The visual rows V1 to V8 wait for their baselines in #705, and the feature proof follows.** Written by the architect on 2026-12-10, on the coordinator's task for #680, a member of epic #420, on `material-x/tooltip-1` from `origin/main` at `f5b0ee879`. Where the decision and this plan differ, the decision governs. Size: large.
 
 **Amended 2026-12-10 by the architect,** on the owner's answers to [the owner's questions](#the-owners-questions), Q1 (a), Q2 (b) and Q3 (a), given to the coordinator and relayed from `8afda9f6c`. Each answer is the recommended option. `RD-155` is amended: properties 2, 4, 7, 11 and 12 change, and property 14 is new. T19 to T21 state the chosen options with their witnesses, and the documentation, the witnesses for the report and the stopping boundary follow them.
 
