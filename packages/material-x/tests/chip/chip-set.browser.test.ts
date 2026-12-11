@@ -454,6 +454,27 @@ describe('mx-chip-set focus after a removal', () => {
     expect(document.activeElement).toBe(document.body);
   });
 
+  it('should leave focus on the page element after the removal of a chip that a press fired remove from without focus', async () => {
+    const set = await createSet(INPUT_CHIPS);
+    const [, b] = [...set.children];
+    removeOnRemove(set);
+    // The page keeps focus where it is at a press in the set.
+    set.addEventListener(
+      'mousedown',
+      (event) => {
+        event.preventDefault();
+      },
+      { signal: listeners.signal },
+    );
+
+    pageButton('before').focus();
+    await userEvent.click(removeButtonOf(b!));
+    await slotChanged();
+    await nextFrame();
+
+    expect([b!.isConnected, focused()]).toEqual([false, pageButton('before')]);
+  });
+
   it('should leave focus on the chip after a remove that the page does not answer', async () => {
     const set = await createSet(INPUT_CHIPS);
     const [, b] = [...set.children];

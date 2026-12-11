@@ -300,6 +300,31 @@ describe.each(CHIPS)('%s activation', (tag) => {
 
     expect(targets).toEqual([chip]);
   });
+
+  it(`should fire ${expected.join(', ')} at the host and the document at click() on the host`, async () => {
+    const chip = await createChip(tag);
+    const log = recordEvents(chip);
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ host: log, page: pageLog }).toEqual({
+      host: expected,
+      page: expected,
+    });
+  });
+});
+
+describe('mx-input-chip disabled host', () => {
+  it('should fire nothing at the host and the document at click() on the host', async () => {
+    const chip = await createChip('mx-input-chip', 'disabled');
+    const log = recordEvents(chip);
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ host: log, page: pageLog }).toEqual({ host: [], page: [] });
+  });
 });
 
 describe('mx-filter-chip activation', () => {
@@ -529,6 +554,8 @@ describe('mx-filter-chip change of selected', () => {
         selected ? 'selected' : '',
       );
 
+      // Firefox starts no transition from a style it hasn't resolved yet.
+      lookOf(chip);
       chip.selected = !selected;
       await nextFrame();
       const next = lookOf(chip);
@@ -546,6 +573,7 @@ describe('mx-filter-chip change of selected', () => {
         selected ? 'selected' : '',
       );
 
+      lookOf(chip);
       chip.selected = !selected;
       await nextFrame();
 
@@ -754,6 +782,16 @@ describe('mx-input-chip removeonly', () => {
     await pressAt(left + 16, top + height / 2);
 
     expect(log.filter((type) => type === 'click')).toEqual([]);
+  });
+
+  it('should fire nothing at the host and the document at click() on the host', async () => {
+    const chip = await createRemoveOnly();
+    const log = recordEvents(chip);
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ host: log, page: pageLog }).toEqual({ host: [], page: [] });
   });
 
   it('should fire one remove at a real click on the remove icon', async () => {

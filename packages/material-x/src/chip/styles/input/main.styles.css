@@ -111,11 +111,6 @@
   fill: currentColor;
 }
 
-/* The remove icon's target is 48×48px, as Material's measurements ask. */
-.remove > .press-target {
-  inset-inline: min(0px, (100% - 48px) / 2);
-}
-
 .ripple {
   border-radius: calc(var(--_container-shape) - var(--_outline-width));
 }

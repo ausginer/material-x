@@ -88,8 +88,9 @@ const InputChipConstructor: Composed<
  * @csspart impl - The primary button.
  * @csspart remove - The remove button.
  *
- * @event click - Fired when the primary button is activated. The remove
- *   button fires no `click` at the host.
+ * @event click - Fired when the primary button is activated, and in its
+ *   place for a `click` aimed at the host, such as `click()`. The remove
+ *   button fires no `click` at the host, and a remove-only chip fires none.
  * @event remove - Fired when the person asks to remove the chip. It bubbles
  *   and isn't cancelable. The chip doesn't remove itself.
  */
@@ -227,13 +228,24 @@ export default class InputChip extends InputChipConstructor {
     };
 
     useEvents(this, {
-      // A press on a remove-only chip's inert primary button lands on the
-      // host, and does nothing.
-      click(event) {
-        if (event.composedPath()[0] === event.currentTarget) {
+      // A `click` aimed at the host, such as the page's `click()` or a press
+      // outside both buttons, is the primary button's activation. With
+      // `removeonly`, it is also a press on the inert primary button, which
+      // does nothing.
+      click: [
+        (event) => {
+          if (event.composedPath()[0] !== this) {
+            return;
+          }
+
           event.stopImmediatePropagation();
-        }
-      },
+
+          if (!this.removeonly) {
+            primary.click();
+          }
+        },
+        { capture: true },
+      ],
       keydown(event) {
         onKeyDown(event);
         updateFocusVisible();
