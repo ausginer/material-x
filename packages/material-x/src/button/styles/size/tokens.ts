@@ -19,6 +19,7 @@ import {
   groupButtonTokens,
   notDisabledTokenSelector,
   omitSelectedShape,
+  pressAtRest,
 } from '../utils.ts';
 
 const SIZES = ['xsmall', 'small', 'medium', 'large', 'xlarge'] as const;
@@ -37,6 +38,7 @@ const createPackage = (
       .set(`md.comp.button.${size}`)
       .group(groupButtonTokens)
       .select(buttonAllowedTokensSelector)
+      .append('default', pressAtRest(`md.comp.button.${size}`))
       .adjustTokens(fixFullShape)
       .renderDeclarations(
         createScopedDeclarationRenderer(

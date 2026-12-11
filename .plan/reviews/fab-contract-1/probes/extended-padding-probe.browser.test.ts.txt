@@ -1,0 +1,48 @@
+// #702 feature proof probe: the extended FAB's inline padding beside the icon
+// and after the label, in each size, against Material's leading-space and
+// trailing-space (md.comp.extended-fab.<size>.leading-space, trailing-space).
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/fab/fab.ts';
+import { nextFrame } from '../browser.ts';
+
+for (const size of ['small', 'medium', 'large'] as const) {
+  it(`reads the extended ${size} FAB's inline padding`, async () => {
+    const fab = document.createElement('mx-fab');
+    const icon = document.createElement('span');
+    icon.slot = 'icon';
+    icon.style.cssText = 'display: inline-block; inline-size: 1em; block-size: 1em;';
+    fab.append(icon, 'Compose');
+    if (size !== 'small') fab.setAttribute('size', size);
+    fab.setAttribute('extended', 'open');
+    fab.style.setProperty('--md-fab-unfold-duration', '0s');
+    document.body.append(fab);
+    await nextFrame();
+    const box = fab.shadowRoot!.querySelector<HTMLElement>('.host')!;
+    const label = fab.shadowRoot!.querySelector<HTMLElement>('.label')!;
+    const b = box.getBoundingClientRect();
+    const i = icon.getBoundingClientRect();
+    const l = label.getBoundingClientRect();
+    const set = `md.comp.extended-fab.${size}`;
+    const { values } = await commands.resolveMaterialTokens({
+      tokens: [`${set}.leading-space`, `${set}.trailing-space`],
+    });
+    const reading = {
+      size,
+      width: b.width,
+      leading: i.left - b.left,
+      trailing: b.right - l.right,
+      paddingInline: getComputedStyle(box).paddingInlineStart + ' ' + getComputedStyle(box).paddingInlineEnd,
+      material: [values[`${set}.leading-space`], values[`${set}.trailing-space`]],
+    };
+    fab.remove();
+    // Fails with the reading when the padding isn't Material's.
+    expect({ size, leading: reading.leading, trailing: reading.trailing, paddingInline: reading.paddingInline, width: reading.width }).toEqual({
+      size,
+      leading: parseFloat(String(reading.material[0])),
+      trailing: parseFloat(String(reading.material[1])),
+      paddingInline: `${String(reading.material[0])} ${String(reading.material[1])}`,
+      width: reading.width,
+    });
+  });
+}

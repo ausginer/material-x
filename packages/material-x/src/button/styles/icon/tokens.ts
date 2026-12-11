@@ -30,6 +30,7 @@ import {
   createScopedDeclarationRenderer,
   fixFullShape,
   groupButtonTokens,
+  pressAtRest,
   notDisabledTokenSelector,
   omitSelectedShape,
 } from '../utils.ts';
@@ -105,6 +106,9 @@ export const variantTokens: ReadonlyArray<ReadonlySignal<TokenPackage>> =
               'state-layer.color': `${setName}.pressed.state-layer.color`,
               'press-layer.opacity': `${setName}.pressed.state-layer.opacity`,
               'focus-layer.color': `${setName}.focused.state-layer.color`,
+              ...((SIZES as readonly string[]).includes(variant)
+                ? pressAtRest(setName)
+                : {}),
             })
             .extend(
               createButtonExtensions(

@@ -1,0 +1,11 @@
+import store from '@ydinjs/tproc/store/index.js';
+for (const name of ['md.comp.fab', 'md.comp.fab.small', 'md.comp.fab.medium', 'md.comp.fab.large', 'md.comp.extended-fab.small', 'md.comp.extended-fab.medium', 'md.comp.extended-fab.large', 'md.comp.fab.primary', 'md.comp.fab.tertiary', 'md.comp.fab.primary-container', 'md.comp.extended-fab.primary', 'md.comp.extended-fab.tertiary']) {
+  const set = store.getSet(name);
+  console.log('==', name, set ? '' : 'MISSING');
+  for (const t of set?.tokens ?? []) {
+    if (/hovered|focused|pressed|disabled|state-layer|focus/.test(t.tokenName)) continue;
+    const sel = store.select(t);
+    const v = sel?.entry?.resolvedValue ?? sel?.value;
+    console.log('  ', t.tokenName.slice(name.length + 1), store.isTokenDeprecated(t) ? '(deprecated)' : '', JSON.stringify(v).slice(0, 90));
+  }
+}

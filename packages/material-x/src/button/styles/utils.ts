@@ -10,6 +10,7 @@ import {
   createAllowedTokensSelector,
   type GroupResult,
   type GroupSelector,
+  type TokenSet,
 } from '@ydinjs/tproc/utils.js';
 import * as CSSVariable from '@ydinjs/tproc/variable.js';
 import {
@@ -134,8 +135,10 @@ export const buttonAllowedTokensSelector: GroupSelector =
     'outline.color',
     'outline.width',
     'outlined.outline.width',
-    'press.duration',
-    'press.easing',
+    'color.duration',
+    'color.easing',
+    'shape.duration',
+    'shape.easing',
     'ripple.color',
     'ripple.opacity',
     'shadow.color',
@@ -202,6 +205,42 @@ export type ButtonScope = Readonly<{
 }>;
 
 /**
+ * The pressed geometry of a button and its spring, named at rest, from a set
+ * whose pressed state has them. `.host` mixes the geometry at rest and
+ * pressed by the press, which the spring moves (`repo:RD-156` properties 2
+ * and 4).
+ *
+ * @param setName - A button or icon button set, such as
+ *   `md.comp.button.medium`.
+ * @returns The tokens to append to the set's resting state.
+ */
+export function pressAtRest(setName: string): TokenSet {
+  return {
+    'container.shape.pressed': `${setName}.pressed.container.shape`,
+    'press.stiffness': `${setName}.pressed.container.corner-size.motion.spring.stiffness`,
+    'press.damping': `${setName}.pressed.container.corner-size.motion.spring.damping`,
+  };
+}
+
+/** The tokens of a pressed state that apply at rest, as `pressAtRest`'s. */
+const PRESSED_GEOMETRY = ['container.shape', 'inner-corner.corner-size'];
+
+/**
+ * Whether a state's block is pressed geometry alone, which the package
+ * declares at rest under its pressed names, so that the block isn't rendered.
+ * The token contract keeps the pressed state.
+ */
+export function isPressedGeometry(
+  path: string,
+  declarations: TokenSet,
+): boolean {
+  return (
+    path.split('.').at(-1) === 'pressed' &&
+    Object.keys(declarations).every((name) => PRESSED_GEOMETRY.includes(name))
+  );
+}
+
+/**
  * Builds a `DeclarationBlockRenderer` that maps token paths to `:host` CSS
  * selectors, expanding across three independent dimensions:
  *
@@ -233,6 +272,10 @@ export function createScopedDeclarationRenderer(
   scope?: ButtonScope,
 ): DeclarationBlockRenderer {
   return (path, declarations) => {
+    if (isPressedGeometry(path, declarations)) {
+      return null;
+    }
+
     // path format: "state" or "selection.state"  e.g. "pressed" / "selected.hovered"
     let state: string;
     let selection: string | undefined;

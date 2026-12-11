@@ -1,0 +1,352 @@
+# Recheck of #698 at 83ba53616, slot e: the affected files unmutated in Chromium, then probes/recheck.sh chromium firefox webkit
+
+## unmutated (chromium): tests/button tests/button-group reduced-motion private-properties core/animations core/press-target, and the node rows
+ Test Files  35 passed (35)
+      Tests  1443 passed (1443)
+== none in chromium: tests/button/press.spec.browser.test.ts tests/reduced-motion.browser.test.ts
+ Test Files  2 passed (2)
+      Tests  150 passed (150)
+== squeeze-half in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should settle a press on member 0 at the multiplied spaces 179ms
+     × should settle a press on member 1 at the multiplied spaces 125ms
+     × should settle a press on member 2 at the multiplied spaces 116ms
+     × should settle a press by Space at the multiplied spaces 136ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 132ms
+     × should keep the members’ extent at 50 ms of a press 115ms
+     × should keep the members’ extent at 139 ms of a press 119ms
+     × should keep the members’ extent at 250 ms of a press 115ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 133ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 136ms
+AssertionError: padding 2: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 3: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 13.6 to be close to 11.2, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: expected 1.21875 to be less than 0.5
+AssertionError: expected 2.59375 to be less than 0.5
+AssertionError: expected 2.34375 to be less than 0.5
+AssertionError: expected 2.40625 to be less than 0.5
+AssertionError: expected 1.3125 to be less than 0.5
+ Test Files  1 failed (1)
+      Tests  10 failed | 56 passed (66)
+== squeeze-set in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should keep the members’ extent at 50 ms of a press 213ms
+     × should keep the members’ extent at 139 ms of a press 128ms
+     × should keep the members’ extent at 250 ms of a press 119ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 153ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 148ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 148ms
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  6 failed | 60 passed (66)
+== squeeze-late in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 202ms
+     × should settle a press on member 1 at the multiplied spaces 124ms
+     × should settle a press on member 2 at the multiplied spaces 127ms
+     × should settle a press by Space at the multiplied spaces 134ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 117ms
+     × should keep the members’ extent at 50 ms of a press 119ms
+     × should keep the members’ extent at 139 ms of a press 129ms
+     × should keep the members’ extent at 250 ms of a press 119ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 134ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 138ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 145ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 3: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  11 failed | 55 passed (66)
+== squeeze-next-frame in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ Test Files  1 passed (1)
+      Tests  66 passed (66)
+== release-set in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner 210ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 142ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 134ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 133ms
+AssertionError: expected 1.01047 to be less than 0.001
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of 3 but got 2
+ Test Files  1 failed (1)
+      Tests  4 failed | 62 passed (66)
+== multiplier-off in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/main.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 168ms
+     × should settle a press on member 1 at the multiplied spaces 117ms
+     × should settle a press on member 2 at the multiplied spaces 114ms
+     × should settle a press by Space at the multiplied spaces 123ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 119ms
+AssertionError: padding 1: expected 16 to be close to 18.4, received difference is 2.3999999999999986, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 3: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 61 passed (66)
+== button-spring-in-group in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/tokens.ts | 5 -----
+ 1 file changed, 5 deletions(-)
+     × should take a standard group’s spring tokens for its member’s press, over the button’s own 255ms
+AssertionError: expected [ 200, 0.9, 411 ] to deeply equal [ 800, 0.6, 348 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 65 passed (66)
+== group-initial in chromium: tests/reduced-motion.browser.test.ts
+ packages/material-x/src/button-group/styles/connected/main.styles.css | 4 ++++
+ 1 file changed, 4 insertions(+)
+     × should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s resting corner under reduced motion 211ms
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s 157ms
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s 150ms
+AssertionError: expected [ '0', '', '' ] to deeply equal [ '0', '0', '0' ]
+AssertionError: expected { …(21) } to deeply equal { …(21) }
+ Test Files  1 failed (1)
+      Tests  3 failed | 81 passed (84)
+== none in firefox: tests/button/press.spec.browser.test.ts tests/reduced-motion.browser.test.ts
+ Test Files  2 passed (2)
+      Tests  150 passed (150)
+== squeeze-half in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should settle a press on member 0 at the multiplied spaces 182ms
+     × should settle a press on member 1 at the multiplied spaces 188ms
+     × should settle a press on member 2 at the multiplied spaces 264ms
+     × should settle a press by Space at the multiplied spaces 258ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 255ms
+     × should keep the members’ extent at 50 ms of a press 241ms
+     × should keep the members’ extent at 139 ms of a press 156ms
+     × should keep the members’ extent at 250 ms of a press 174ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 347ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 191ms
+AssertionError: padding 2: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 13.6 to be close to 11.2, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: expected 1.26666259765625 to be less than 0.5
+AssertionError: expected 2.4333343505859375 to be less than 0.5
+ Test Files  1 failed (1)
+      Tests  10 failed | 56 passed (66)
+== squeeze-set in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should keep the members’ extent at 50 ms of a press 193ms
+     × should keep the members’ extent at 139 ms of a press 262ms
+     × should keep the members’ extent at 250 ms of a press 145ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 139ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 146ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 155ms
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  6 failed | 60 passed (66)
+== squeeze-late in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 208ms
+     × should settle a press on member 1 at the multiplied spaces 257ms
+     × should settle a press on member 2 at the multiplied spaces 393ms
+     × should settle a press by Space at the multiplied spaces 283ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 192ms
+     × should keep the members’ extent at 50 ms of a press 168ms
+     × should keep the members’ extent at 139 ms of a press 285ms
+     × should keep the members’ extent at 250 ms of a press 162ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 301ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 170ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 309ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  11 failed | 55 passed (66)
+== squeeze-next-frame in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 197ms
+     × should settle a press on member 1 at the multiplied spaces 196ms
+     × should settle a press on member 2 at the multiplied spaces 166ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 101ms
+     × should keep the members’ extent at 50 ms of a press 314ms
+     × should keep the members’ extent at 139 ms of a press 143ms
+     × should keep the members’ extent at 250 ms of a press 134ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 174ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 139ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  9 failed | 57 passed (66)
+== release-set in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner 268ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 135ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 169ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 159ms
+AssertionError: expected 1.01047 to be less than 0.001
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of 3 but got 2
+ Test Files  1 failed (1)
+      Tests  4 failed | 62 passed (66)
+== multiplier-off in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/main.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 214ms
+     × should settle a press on member 1 at the multiplied spaces 316ms
+     × should settle a press on member 2 at the multiplied spaces 276ms
+     × should settle a press by Space at the multiplied spaces 261ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 257ms
+AssertionError: padding 1: expected 16 to be close to 18.4, received difference is 2.3999999999999986, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 61 passed (66)
+== button-spring-in-group in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/tokens.ts | 5 -----
+ 1 file changed, 5 deletions(-)
+     × should take a standard group’s spring tokens for its member’s press, over the button’s own 249ms
+AssertionError: expected [ 200, 0.9, 411 ] to deeply equal [ 800, 0.6, 348 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 65 passed (66)
+== group-initial in firefox: tests/reduced-motion.browser.test.ts
+ packages/material-x/src/button-group/styles/connected/main.styles.css | 4 ++++
+ 1 file changed, 4 insertions(+)
+     × should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s resting corner under reduced motion 244ms
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s 123ms
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s 204ms
+AssertionError: expected [ '0', '', '' ] to deeply equal [ '0', '0', '0' ]
+AssertionError: expected { …(21) } to deeply equal { …(21) }
+ Test Files  1 failed (1)
+      Tests  3 failed | 81 passed (84)
+== none in webkit: tests/button/press.spec.browser.test.ts tests/reduced-motion.browser.test.ts
+ Test Files  2 passed (2)
+      Tests  150 passed (150)
+== squeeze-half in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should settle a press on member 0 at the multiplied spaces 197ms
+     × should settle a press on member 1 at the multiplied spaces 104ms
+     × should settle a press on member 2 at the multiplied spaces 113ms
+     × should settle a press by Space at the multiplied spaces 94ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 101ms
+     × should keep the members’ extent at 50 ms of a press 119ms
+     × should keep the members’ extent at 139 ms of a press 111ms
+     × should keep the members’ extent at 250 ms of a press 107ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 118ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 119ms
+AssertionError: padding 2: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 13.6 to be close to 11.2, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: expected 1.21875 to be less than 0.5
+AssertionError: expected 2.40625 to be less than 0.5
+ Test Files  1 failed (1)
+      Tests  10 failed | 56 passed (66)
+== squeeze-set in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should keep the members’ extent at 50 ms of a press 248ms
+     × should keep the members’ extent at 139 ms of a press 116ms
+     × should keep the members’ extent at 250 ms of a press 115ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 117ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 107ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 110ms
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  6 failed | 60 passed (66)
+== squeeze-late in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 193ms
+     × should settle a press on member 1 at the multiplied spaces 121ms
+     × should settle a press on member 2 at the multiplied spaces 90ms
+     × should settle a press by Space at the multiplied spaces 119ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 108ms
+     × should keep the members’ extent at 50 ms of a press 111ms
+     × should keep the members’ extent at 139 ms of a press 125ms
+     × should keep the members’ extent at 250 ms of a press 92ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 107ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 110ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 106ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  11 failed | 55 passed (66)
+== squeeze-next-frame in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 224ms
+     × should settle a press on member 1 at the multiplied spaces 106ms
+     × should settle a press on member 2 at the multiplied spaces 92ms
+     × should settle a press by Space at the multiplied spaces 93ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 117ms
+     × should keep the members’ extent at 50 ms of a press 130ms
+     × should keep the members’ extent at 139 ms of a press 109ms
+     × should keep the members’ extent at 250 ms of a press 110ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 105ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 105ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 125ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  11 failed | 55 passed (66)
+== release-set in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner 166ms
+     × should keep the members’ extent at 0 ms of a release at 100 ms 128ms
+     × should keep the members’ extent at 50 ms of a release at 100 ms 119ms
+     × should keep the members’ extent at 139 ms of a release at 100 ms 106ms
+AssertionError: expected 1.010467 to be less than 0.001
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of 3 but got 2
+ Test Files  1 failed (1)
+      Tests  4 failed | 62 passed (66)
+== multiplier-off in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/main.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 159ms
+     × should settle a press on member 1 at the multiplied spaces 100ms
+     × should settle a press on member 2 at the multiplied spaces 94ms
+     × should settle a press by Space at the multiplied spaces 93ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 102ms
+AssertionError: padding 1: expected 16 to be close to 18.4, received difference is 2.3999999999999986, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 61 passed (66)
+== button-spring-in-group in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/tokens.ts | 5 -----
+ 1 file changed, 5 deletions(-)
+     × should take a standard group’s spring tokens for its member’s press, over the button’s own 191ms
+AssertionError: expected [ 200, 0.9, 411 ] to deeply equal [ 800, 0.6, 348 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 65 passed (66)
+== group-initial in webkit: tests/reduced-motion.browser.test.ts
+ packages/material-x/src/button-group/styles/connected/main.styles.css | 4 ++++
+ 1 file changed, 4 insertions(+)
+     × should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s resting corner under reduced motion 277ms
+       × should take no time for mx-split-button, closed’s motion, and keep its colour’s 110ms
+       × should take no time for mx-split-button, open’s motion, and keep its colour’s 93ms
+AssertionError: expected [ '0', '', '' ] to deeply equal [ '0', '0', '0' ]
+AssertionError: expected { …(21) } to deeply equal { …(21) }
+ Test Files  1 failed (1)
+      Tests  3 failed | 81 passed (84)
