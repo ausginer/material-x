@@ -1,11 +1,11 @@
 # The site's unit S2: `/spec/`, a rendered page and a Markdown file for each page of the spec copy
 
-**Status: decided as [`repo:RD-162`](../decisions/RD-162.md), with no question open. The owner answered S2-Q1 (a) and S2-Q2 (a) on 2026-12-11, and later that day changed S2-Q1 to (b), which amends `RD-162` property 6. Ready for an implementer.** Written by the architect on 2026-12-11, on the coordinator's task for #190, on `repo/site-spec-1` from `origin/main` at `dd0da909a`. S2 is `repo:RD-139` property 1's second unit. It settles what `repo:RD-51` left under _Not decided_: the pages' structure, the Markdown, `llms.txt` and `manifest.json`. The implementer continues on this branch.
+**Status: decided as [`repo:RD-162`](../decisions/RD-162.md), with no question open. The owner answered S2-Q1 (a) and S2-Q2 (a) on 2026-12-11, and later that day changed S2-Q1 to (b), which amends `RD-162` property 6. The implementer stopped at step 2 on Astro's Markdown processor, and `RD-162` property 3 now names it, Sätteri ([report](site-spec-report.md)). Ready for the implementer's step 2.** Written by the architect on 2026-12-11, on the coordinator's task for #190, on `repo/site-spec-1` from `origin/main` at `dd0da909a`. S2 is `repo:RD-139` property 1's second unit. It settles what `repo:RD-51` left under _Not decided_: the pages' structure, the Markdown, `llms.txt` and `manifest.json`. The implementer continues on this branch.
 
 ## The answer in short
 
 - **The copy is the section.** Each of `m3-spec/`'s 79 pages has a rendered page at `/spec/<address>/` and its file, byte for byte, at `/spec/<address>.md`. `/llms.txt` lists the files for tools, and `/spec/manifest.json` lists the pages with their checksums. A refresh of the copy changes the section with no code.
-- **Astro's own Markdown renders it, with three transforms of the site's** (C3): the copy's raw HTML shown as text, its `X.md` links pointed at the rendered pages, and its images given their size, lazy loading and no referrer. Its 1,176 links already match Astro's heading ids.
+- **Astro's own Markdown processor, Sätteri, renders it, with three transforms of the site's as Sätteri plugins** (C3, C6): the copy's raw HTML shown as text, its `X.md` links pointed at the rendered pages, and its images given their size, lazy loading and no referrer. Its 1,176 links already match Astro's heading ids.
 - **The page is the round-3 board `spec`,** with four differences that `RD-162` names: breadcrumbs at the article's head, full token names, a token's copy button drawn by the site, and no Material X status until S3.
 - **S2 waits for no material-x unit.** W7, the link icon button, has merged, and the toolbar (J2) hasn't landed, so a site container holds the toolbar's buttons.
 - **The owner decided** that the pages load Material's images from Google's storage, each at the copy's address (S2-Q1 (b)), with the images in the site as his fallback, a later decision, and that the site has no `llms-full.txt` (S2-Q2 (a)).
@@ -26,17 +26,18 @@
 
 ## Readings
 
-All are in [`s2-probe.txt`](checks/s2-probe.txt). The probe is [`probes/astro-probe/`](probes/astro-probe/), an Astro project that reads the copy from where it is, and [`probes/linkcheck.py`](probes/linkcheck.py), which checks the copy's links against its output. `RD-162` restates them as C1 to C5.
+All are in [`s2-probe.txt`](checks/s2-probe.txt). The probe is [`probes/astro-probe/`](probes/astro-probe/), an Astro project that reads the copy from where it is, and [`probes/linkcheck.py`](probes/linkcheck.py), which checks the copy's links against its output. `RD-162` restates them as C1 to C6.
 
 - **The copy** (C1): 79 pages, 1,176 links between them, 2,327 images at Google's storage, 4,228 token rows, and no raw HTML but `<br>` and the copy's comments.
 - **Astro** (C2, C3): the `glob` loader reads `m3-spec/pages` from outside the package, and `.md` endpoints build under `trailingSlash: 'always'`. An entry's `body` drops the file's last newline, so a byte-identical file is read from disk. GFM tables render, and headings get GitHub's slugs, which every link's fragment matches. Links stay `X.md`, images are `<img>` at Google's address, and raw HTML becomes markup.
 - **Images** (C5, the transcript's section 6): each is a line of its own at `firebasestorage.googleapis.com`, 2,323 PNGs and 4 GIFs. The copy gives the size of 2,080 and not of 247, such as `components/navigation-rail`'s _Specs_ images. Its 452 videos are text with a link.
+- **Sätteri** (C6, [`satteri-probe.txt`](checks/satteri-probe.txt), from [`probes/satteri-probe.ts`](probes/satteri-probe.ts), after the implementer's [report](site-spec-report.md)): Astro 7.4.13 renders Markdown with Sätteri, and remark plugins need `@astrojs/markdown-remark`, which it no longer installs. `satteri({ mdastPlugins, hastPlugins })` from `@astrojs/markdown-satteri` takes the transforms, as the probe shows on `components/navigation-rail` and the raw-HTML fixture. Astro adds heading ids after the site's hast plugins.
 - **Weight** (C4): a stub page is 181,694 bytes, 13,049 gzipped, and a serialized `mx-icon-button` is 19,465 bytes of it. The probe's article for `styles/typography`, with no chrome, is 117,313 bytes.
 
 ## What S2 builds
 
 1. **The routes of `RD-162` property 1,** generated from the copy: an Astro content collection over `m3-spec/pages`, a dynamic page and a `.md` endpoint over it, `llms.txt` and `manifest.json` as endpoints. Where the copy is read from is one setting of the site, so that the rows can build a fixture copy.
-2. **The rendering of property 3,** in `.ts` modules that Astro's Markdown configuration calls (`RD-138` property 5): raw HTML as text except `<br>`, comments dropped, `X.md` links rewritten to rendered pages, images as property 6 says, a tab's official link beside its section's heading, the copy's head as the article's opening, and each token row's copy button.
+2. **The rendering of property 3,** as Sätteri's mdast and hast plugins in `.ts` modules (`RD-138` property 5), which `markdown.processor: satteri({ mdastPlugins, hastPlugins })` in the site's Astro configuration runs. The site declares `@astrojs/markdown-satteri` and `satteri` in its `devDependencies` at the versions that `astro` resolves, 0.4.10 and 0.11.7 when read, and the lockfile gains no package. The tab's link goes beside its heading and not inside it, so that the heading keeps its slug. The rendering does: raw HTML as text except `<br>`, comments dropped, `X.md` links rewritten to rendered pages, images as property 6 says, a tab's official link beside its section's heading, the copy's head as the article's opening, and each token row's copy button.
 3. **The spec layout,** which composes `Page.astro` and adds the columns of properties 4 and 7: breadcrumbs, toolbar, stamps, tree, side column. `Page.astro` gains what the layout needs from it, such as named slots outside the indexed `<main>` body. S1's other pages don't change.
 4. **The page's scripts,** each a `.ts` module with `@preact/signals-core` where values depend on each other (`RD-134` property 2): the _Rendered_ or _Markdown_ choice, _Copy as Markdown_, the tokens' copy buttons, and the tree's filter.
 5. **`/spec/`,** which replaces the stub, as property 4's last item says.
@@ -94,7 +95,7 @@ The report gives, and sets no ceiling (`documentation.md` §7): the HTML of `sty
 
 ## Stop for the architect if
 
-- Astro's Markdown can't take the site's transforms through its own options, so that they need a new dependency;
+- a transform can't be written as a Sätteri plugin, so that it needs a package that the lockfile doesn't hold, or Astro's Markdown can't take the plugins through `markdown.processor`;
 - copying after the `.md` loads fails in an engine at `repo:RD-20`'s floor;
 - a link of the real copy doesn't resolve with Astro's slugs (SP4);
 - a material-x element of the toolbar or the filter can't do what its row needs, such as a single choice in `mx-connected-button-group`;
