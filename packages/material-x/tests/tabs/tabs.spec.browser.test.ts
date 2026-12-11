@@ -7,6 +7,7 @@ import {
   paintedColor,
   pixels,
   resolveComputed,
+  settleAnimations,
   srgb,
 } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
@@ -490,7 +491,11 @@ describe.each(['primary', 'secondary'] as const)(
       ]);
     }
 
-    /** The label's colour and the state layer's painted colour. */
+    /**
+     * The label's colour and the state layer's painted colour. The state
+     * layer's opacity and colour change through a 15ms transition, which can
+     * outlast a frame, so each row reads them after its transitions end.
+     */
     function observe(item: HTMLElement): readonly unknown[] {
       const ripple = item.shadowRoot!.querySelector('.ripple')!;
       return [
@@ -510,7 +515,7 @@ describe.each(['primary', 'secondary'] as const)(
         });
 
         await userEvent.hover(implOf(items[0]!));
-        await nextFrame();
+        await settleAnimations(items[0]!);
         const ripple = items[0]!.shadowRoot!.querySelector('.ripple')!;
 
         expect([
@@ -538,7 +543,7 @@ describe.each(['primary', 'secondary'] as const)(
           await userEvent.keyboard('{ArrowLeft}');
         }
 
-        await nextFrame();
+        await settleAnimations(items[0]!);
 
         expect(observe(items[0]!)).toEqual([
           resolveComputed('color', String(label)),
@@ -557,7 +562,7 @@ describe.each(['primary', 'secondary'] as const)(
           items[0]!,
         ).getBoundingClientRect();
         await commands.pointerPress(left + width / 2, top + height / 2);
-        await nextFrame();
+        await settleAnimations(items[0]!);
         const observed = observe(items[0]!);
         await commands.pointerRelease();
 

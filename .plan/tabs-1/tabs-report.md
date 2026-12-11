@@ -33,7 +33,7 @@ P-1 passed in Chromium, Firefox and WebKit, in its own commit. The probe is [`pr
   - `parent-child.browser.test.ts` and `parent-child-sequences.browser.test.ts`: T17;
   - `traits-baseline.browser.test.ts`, with `TabsLike` and its snapshot;
   - `core/hidden.browser.test.ts`, which creates a panel in an `mx-tabs` with its selected tab, as it opens the dialog;
-  - `core/parts.node.test.ts`, whose count of templates with parts is 23 with the two tabs;
+  - `core/parts.node.test.ts`, whose count of templates with parts is 26: 21, the chips' 3 and the two tabs';
   - `private-properties`, `preflight-restore`, `package-entries` and `manifest-exports`, which read `files.json`.
   - `reduced-motion.browser.test.ts`: a tab that the page selects after another, whose indicator's `@indicator-motion` the sweep reads with and without the preference;
   - `link-form-parity.ts`, whose `readBothForms` takes a `wrap` that puts each form in its container: `link-tabs.spec.browser.test.ts` compares `mx-link-tab`'s drawing with `mx-tab`'s, selected or not, at rest, hovered and focused, in each variant and layout;
@@ -102,5 +102,14 @@ On the working tree, with the packages built:
 ## Not done
 
 - **Visual baselines.** V1 to V8 have none: the pull request needs `record-baselines`, which the owner or the coordinator adds.
-- **Firefox and WebKit** ran only P-1 here. CI runs the rows in them.
+- **Firefox and WebKit** ran only P-1 at first. The section below records their run of the tabs suites.
 - **The Storybook page** wasn't built. The page and the stories typecheck.
+
+## Firefox and WebKit, and the merge of `origin/main`
+
+On the coordinator's task of 2026-12-11, on `ee2260f30`. `verify`'s run 48787616200 failed T9's rows in `tabs.spec.browser.test.ts` in Firefox and WebKit, and passed them in Chromium: the pressed state, primary and secondary, active and inactive; the focused state with Tab, inactive; and in Firefox the hovered state, secondary, inactive.
+
+- **The cause is in the rows.** They read the state layer one frame after the hover, the focus or the press. The ripple's `::before` changes its `opacity` and `background-color` through a 15ms transition, which can outlast that frame in Firefox and WebKit. Run locally on `ee2260f30` in Firefox, eight rows failed with the state layer's colour right and its opacity part of the way to the token's: 0.04 and 0.01 where the pressed opacity is 0.1.
+- **The fix:** each T9 row calls `settleAnimations` on the tab before it reads, as the interactive card's state rows do. The implementation, the tokens and the duration don't change.
+- **The merge:** `origin/main` at `f59553231` is merged. `core/parts.node.test.ts` conflicted, and its count is now 26 with the chips' 3 templates. The traits snapshot merged without a conflict, but each side's elements lacked the other side's traits. The regenerated snapshot adds only `"TabsLike": false` to the chips' elements, and `"ChipLike": false` and `"InputChipLike": false` to the five tab elements.
+- **Verification:** the tabs suites, `tests/tabs/` without the visual file, pass in Chromium (138), Firefox (131 passed, 7 skipped) and WebKit (129 passed, 9 skipped). The suites that the merge touched pass in Chromium: `traits-baseline`, `core/parts`, `support/visual-contracts`, `axe`, `reduced-motion`, `parent-child` and `parent-child-sequences`. `just typecheck`, the format and lint loop on the changed files, and `oxfmt --check` at the root pass. V1 to V8 still wait for the baselines of #714.
