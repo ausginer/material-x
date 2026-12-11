@@ -623,14 +623,46 @@ describe('SP13: search', () => {
     ]);
   });
 
-  // "manifest" is only in the tree, and "agents" only in the side column's
-  // card. The toolbar's and the stamps' words are all in the copy's text
-  // too, and Pagefind finds the card's "proposal" by its stem in the copy.
-  for (const word of ['manifest', 'agents']) {
-    it(`should find no spec page for "${word}"`, async () => {
-      await expect(search(word)).resolves.toEqual([]);
-    });
+  /** The text that Pagefind holds for navigation-rail, which `word` finds. */
+  async function readIndexedText(word: string) {
+    const page = await openSpec('', 1280);
+
+    try {
+      // A string, because Vitest rewrites an `import()` in a function.
+      return (await page.evaluate(`(async () => {
+        const pagefind = await import('/material-x/pagefind/pagefind.js');
+        await pagefind.options({ baseUrl: '/material-x/' });
+        const { results } = await pagefind.search(${JSON.stringify(word)});
+        const data = await Promise.all(results.map((result) => result.data()));
+
+        return data.find(({ url }) => url.endsWith('/navigation-rail/'))?.content;
+      })()`)) as string | undefined;
+    } finally {
+      await page.context().close();
+    }
   }
+
+  // Each word of the tree, the toolbar, the stamps and the side column is
+  // also in the copy's text, so the row reads the page's indexed text for
+  // their phrases. Pagefind leaves out a `<nav>`, which the tree and the
+  // breadcrumbs are, and the card says that Pagefind ignores it.
+  it('should index none of the tree’s, the toolbar’s, the stamps’ or the side column’s text', async () => {
+    const text = await readIndexedText('modality');
+
+    expect(text).toContain('Use navigation rails in medium');
+    expect(
+      [
+        'Spec page release',
+        'Token store release',
+        'Copy as Markdown',
+        'Rendered',
+        'Token tables',
+        'Filter pages',
+        'For agents',
+        'manifest.json',
+      ].filter((phrase) => text!.includes(phrase)),
+    ).toEqual([]);
+  });
 });
 
 describe('SP16: no jump, no flash, no runtime', () => {
