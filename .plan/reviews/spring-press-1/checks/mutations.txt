@@ -1,0 +1,892 @@
+# Mutations of #698's feature proof, at 43614f76a in slot e
+# probes/all.sh chromium firefox webkit; each block is probes/run.sh's output
+
+== pressed-left-out in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/styles/size/tokens.ts | 1 -
+ 1 file changed, 1 deletion(-)
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 208ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 146ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 116ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 121ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 117ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 116ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 121ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 116ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 117ms
+AssertionError: [0]: expected 8 to be close to 12, received difference is 4, but expected 0.05
+AssertionError: [0]: expected 8 to be close to 16, received difference is 8, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  9 failed | 57 passed (66)
+== radius-transition in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/styles/default/main.styles.css | 1 +
+ 1 file changed, 1 insertion(+)
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 326ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 125ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 136ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 130ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 134ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 117ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 133ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 117ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 118ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 132ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 115ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 118ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 118ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 117ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 132ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 134ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 134ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 133ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 120ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 129ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 118ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 134ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 115ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 118ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 117ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 131ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 119ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 132ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 117ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 132ms
+       × should be on the spring, and mix the corners by it, at 50 ms 119ms
+       × should be on the spring, and mix the corners by it, at 139 ms 120ms
+       × should be on the spring, and mix the corners by it, at 250 ms 131ms
+       × should be on the spring, and mix the corners by it, at 50 ms 119ms
+       × should be on the spring, and mix the corners by it, at 139 ms 136ms
+       × should be on the spring, and mix the corners by it, at 250 ms 134ms
+     × should mix the split button’s trailing part’s opening with the press 137ms
+AssertionError: [0]: expected 16 to be close to 8, received difference is 8, but expected 0.05
+AssertionError: [0]: expected 20 to be close to 8, received difference is 12, but expected 0.05
+AssertionError: [0]: expected 28 to be close to 12, received difference is 16, but expected 0.05
+AssertionError: [0]: expected 48 to be close to 16, received difference is 32, but expected 0.05
+AssertionError: [0]: expected 68 to be close to 16, received difference is 52, but expected 0.05
+AssertionError: expected 6.325752 to be less than 0.5
+AssertionError: expected 13.134 to be less than 0.5
+AssertionError: expected 11.946264 to be less than 0.5
+AssertionError: 6.36639, 20, 20, 6.36639 mix 20 or 11.907032682: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  37 failed | 29 passed (66)
+== linear in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should be on the spring, and mix the corners by it, at 50 ms 234ms
+       × should be on the spring, and mix the corners by it, at 139 ms 119ms
+       × should be on the spring, and mix the corners by it, at 250 ms 119ms
+       × should peak at 1.0948 at 139 ms 137ms
+       × should be on the spring, and mix the corners by it, at 50 ms 127ms
+       × should be on the spring, and mix the corners by it, at 139 ms 115ms
+       × should be on the spring, and mix the corners by it, at 250 ms 120ms
+       × should peak at 1.0948 at 139 ms 116ms
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner 114ms
+     × should take a standard group’s stiffness for its member’s press 255ms
+AssertionError: expected 0.3836894995164597 to be less than 0.001
+AssertionError: expected 0.6953542571593814 to be less than 0.001
+AssertionError: expected 0.27628432521261104 to be less than 0.001
+AssertionError: expected 0.6953750000000001 to be less than 0.001
+AssertionError: expected 0.7237440000000002 to be less than 0.001
+AssertionError: expected 348 not to be 348 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  10 failed | 56 passed (66)
+== release-set in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner 227ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 219ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 194ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 203ms
+AssertionError: expected 1.01047 to be less than 0.001
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of 3 but got 2
+ Test Files  1 failed (1)
+      Tests  4 failed | 62 passed (66)
+== multiplier-off in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/main.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 215ms
+     × should settle a press on member 1 at the multiplied spaces 137ms
+     × should settle a press on member 2 at the multiplied spaces 117ms
+     × should settle a press by Space at the multiplied spaces 126ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 124ms
+AssertionError: padding 1: expected 16 to be close to 18.4, received difference is 2.3999999999999986, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 3: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 61 passed (66)
+== squeeze-set in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should keep the group’s width at 50 ms of a press 208ms
+     × should keep the group’s width at 139 ms of a press 131ms
+     × should keep the group’s width at 250 ms of a press 135ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 132ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 144ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 154ms
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  6 failed | 60 passed (66)
+== squeeze-next-frame in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ Test Files  1 passed (1)
+      Tests  66 passed (66)
+== squeeze-late in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 189ms
+     × should settle a press on member 1 at the multiplied spaces 114ms
+     × should settle a press on member 2 at the multiplied spaces 134ms
+     × should settle a press by Space at the multiplied spaces 126ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 126ms
+     × should keep the group’s width at 50 ms of a press 137ms
+     × should keep the group’s width at 139 ms of a press 134ms
+     × should keep the group’s width at 250 ms of a press 132ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 161ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 156ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 151ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 3: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  11 failed | 55 passed (66)
+== button-spring-in-group in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/tokens.ts | 5 -----
+ 1 file changed, 5 deletions(-)
+ Test Files  1 passed (1)
+      Tests  66 passed (66)
+== colours-spatial in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/styles/default/main.styles.css | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+     × should give the colours of .host and the slotted icon the fast effects spring 141ms
+AssertionError: expected [ [ '0.348s', …(1) ], …(2) ] to deeply equal [ [ '0.138s', …(1) ], …(2) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 65 passed (66)
+== pointerleave in chromium: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 ++
+ 1 file changed, 2 insertions(+)
+     × should keep pressing while the pointer is off the button, and end at its release there 366ms
+AssertionError: expected +0 to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== no-key in chromium: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should press while Space is held, and end at its release 215ms
+       × should end the press when the button loses focus while Space is held 118ms
+       × should press while Space is held, and end at its release 105ms
+       × should end the press when the button loses focus while Space is held 128ms
+       × should press while Space is held, and end at its release 115ms
+       × should end the press when the button loses focus while Space is held 133ms
+       × should press while Space is held, and end at its release 104ms
+       × should end the press when the button loses focus while Space is held 129ms
+AssertionError: expected null to be 1 // Object.is equality
+AssertionError: expected null to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  8 failed | 16 passed (24)
+== enter in chromium: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+     × should not press mx-link-button by [Space>] 191ms
+     × should not press mx-link-button by [Enter>] 127ms
+     × should not press mx-button by Enter 120ms
+AssertionError: expected [ Animation{} ] to deeply equal []
+AssertionError: expected [ Animation{} ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  3 failed | 21 passed (24)
+== touch-at-down in chromium: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should press at the ripple’s delay of a held touch, and end at its release 152ms
+     × should not press for a touch that the browser cancels during the delay 86ms
+AssertionError: expected 1 to be null
+AssertionError: expected [ Animation{} ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 22 passed (24)
+== forced-return in chromium: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 1 +
+ 1 file changed, 1 insertion(+)
+     × should press, and the ripple draws only without forced colours, with forced colours true 175ms
+AssertionError: expected null to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== disconnect-kept in chromium: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should be at rest, with no running animation, when it connects again after a removal while pressed 196ms
+AssertionError: expected [ Animation{} ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== reduce-ignored in chromium: tests/button/press.browser.test.ts
+ packages/core/src/utils/spring.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should set the press at once, with no running animation 214ms
+AssertionError: expected '0' to be '1' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== ignore-disabled in chromium: tests/button/press.browser.test.ts tests/button/button-disabled-press.browser.test.ts
+ packages/material-x/src/button/ButtonCore.ts | 1 -
+ packages/material-x/src/button/press.ts      | 4 ++--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+     × should not press a disabled button by a pointer or Space 162ms
+     × should end the press when its own attribute disables the button 140ms
+     × should end the press when its group’s disables the button 133ms
+     × should end the press when a fieldset’s disables the button 135ms
+     × should keep the radius of each .host while pressed 204ms
+     × should keep the radius of each .host while pressed 151ms
+     × should keep the radius of each .host while pressed 149ms
+     × should keep the radius of each .host while pressed 163ms
+     × should keep the radius of each .host while pressed 152ms
+     × should keep the radius of each .host while pressed 163ms
+     × should keep the radius of each .host while pressed 163ms
+     × should keep the radius of each .host while pressed 167ms
+     × should keep the radius of each .host while pressed 151ms
+     × should keep the radius of each .host while pressed 154ms
+     × should keep the radius of each .host while pressed 150ms
+     × should keep the radius of each .host while pressed 150ms
+     × should keep the radius of each .host while pressed 180ms
+     × should keep the radius of each .host while pressed 166ms
+     × should keep the radius of each .host while pressed 153ms
+     × should keep the radius of each .host while pressed 154ms
+     × should keep the radius of each .host while pressed 150ms
+     × should keep the radius of each .host while pressed 151ms
+     × should keep the radius of each .host while pressed 152ms
+     × should keep the radius of each .host while pressed 151ms
+     × should keep the radius of each .host while pressed 150ms
+     × should keep the radius of each .host while pressed 151ms
+     × should keep the radius of each .host while pressed 181ms
+     × should keep the radius of each .host while pressed 170ms
+AssertionError: expected [ '8px 8px 8px 8px' ] to deeply equal [ '20px 20px 20px 20px' ]
+AssertionError: expected [ '20px 12px 12px 20px', …(1) ] to deeply equal [ '20px 4px 4px 20px', …(1) ]
+AssertionError: expected [ '20px 4px 4px 20px', …(1) ] to deeply equal [ '20px 4px 4px 20px', …(1) ]
+AssertionError: expected [ '8px 4px 4px 8px', …(2) ] to deeply equal [ '20px 8px 8px 20px', …(2) ]
+AssertionError: expected [ '20px 8px 8px 20px', …(2) ] to deeply equal [ '20px 8px 8px 20px', …(2) ]
+AssertionError: expected [ '8px 4px 4px 8px', …(2) ] to deeply equal [ '20px 12px 12px 20px', …(2) ]
+AssertionError: expected [ '20px 12px 12px 20px', …(2) ] to deeply equal [ '20px 12px 12px 20px', …(2) ]
+AssertionError: expected [ Animation{} ] to deeply equal []
+AssertionError: expected 1 to be +0 // Object.is equality
+ Test Files  2 failed (2)
+      Tests  28 failed | 188 passed (216)
+== squeeze-next-frame in chromium: tests/button-group/button-group.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ Test Files  1 passed (1)
+      Tests  39 passed (39)
+== untyped-lengths in chromium: tests/button/press.spec.browser.test.ts tests/reduced-motion.browser.test.ts
+ packages/material-x/src/button/press.runtime.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should mix an mx-switch-button’s selection’s transition with the press 210ms
+     × should mix a connected group member’s selection’s transition with the press 146ms
+     × should mix the split button’s trailing part’s opening with the press 132ms
+AssertionError: --_rest-outer-corner's transition: expected undefined to be defined
+AssertionError: --_rest-inner-corner's transition: expected undefined to be defined
+AssertionError: --_rest-inner-corner's transition: expected undefined to be defined
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 146 passed (149)
+== none in firefox: tests/button/press.spec.browser.test.ts tests/button/press.browser.test.ts tests/button-group/button-group.browser.test.ts tests/button/button-disabled-press.browser.test.ts tests/reduced-motion.browser.test.ts
+ Test Files  5 passed (5)
+      Tests  404 passed (404)
+== pressed-left-out in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/styles/size/tokens.ts | 1 -
+ 1 file changed, 1 deletion(-)
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 238ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 296ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 458ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 119ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 417ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 314ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 120ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 456ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 340ms
+AssertionError: [0]: expected 8 to be close to 12, received difference is 4, but expected 0.05
+AssertionError: [0]: expected 8 to be close to 16, received difference is 8, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  9 failed | 57 passed (66)
+== radius-transition in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/styles/default/main.styles.css | 1 +
+ 1 file changed, 1 insertion(+)
+     × should mix the split button’s trailing part’s opening with the press 217ms
+AssertionError: 6.74927, 20, 20, 6.7502 mix 20 or 11.907290244: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 65 passed (66)
+== linear in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should be on the spring, and mix the corners by it, at 50 ms 240ms
+       × should be on the spring, and mix the corners by it, at 139 ms 178ms
+       × should be on the spring, and mix the corners by it, at 250 ms 144ms
+       × should peak at 1.0948 at 139 ms 135ms
+       × should be on the spring, and mix the corners by it, at 50 ms 144ms
+       × should be on the spring, and mix the corners by it, at 139 ms 144ms
+       × should be on the spring, and mix the corners by it, at 250 ms 135ms
+       × should peak at 1.0948 at 139 ms 153ms
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner 239ms
+     × should take a standard group’s stiffness for its member’s press 149ms
+AssertionError: expected 0.3836894995164597 to be less than 0.001
+AssertionError: expected 0.6953750000000001 to be less than 0.001
+AssertionError: expected 0.7237440000000002 to be less than 0.001
+AssertionError: expected 348 not to be 348 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  10 failed | 56 passed (66)
+== release-set in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner 207ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 127ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 160ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 160ms
+AssertionError: expected 1.01047 to be less than 0.001
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of 3 but got 2
+ Test Files  1 failed (1)
+      Tests  4 failed | 62 passed (66)
+== multiplier-off in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/main.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 212ms
+     × should settle a press on member 1 at the multiplied spaces 270ms
+     × should settle a press on member 2 at the multiplied spaces 183ms
+     × should settle a press by Space at the multiplied spaces 298ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 235ms
+AssertionError: padding 1: expected 16 to be close to 18.4, received difference is 2.3999999999999986, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 61 passed (66)
+== squeeze-set in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should keep the group’s width at 50 ms of a press 241ms
+     × should keep the group’s width at 139 ms of a press 282ms
+     × should keep the group’s width at 250 ms of a press 156ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 374ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 321ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 154ms
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  6 failed | 60 passed (66)
+== squeeze-next-frame in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 179ms
+     × should settle a press on member 1 at the multiplied spaces 182ms
+     × should settle a press on member 2 at the multiplied spaces 243ms
+     × should settle a press by Space at the multiplied spaces 145ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 145ms
+     × should keep the group’s width at 50 ms of a press 139ms
+     × should keep the group’s width at 139 ms of a press 132ms
+     × should keep the group’s width at 250 ms of a press 135ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 170ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 324ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 130ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  11 failed | 55 passed (66)
+== squeeze-late in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 236ms
+     × should settle a press on member 1 at the multiplied spaces 158ms
+     × should settle a press on member 2 at the multiplied spaces 149ms
+     × should settle a press by Space at the multiplied spaces 236ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 180ms
+     × should keep the group’s width at 50 ms of a press 152ms
+     × should keep the group’s width at 139 ms of a press 177ms
+     × should keep the group’s width at 250 ms of a press 179ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 133ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 132ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 140ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  11 failed | 55 passed (66)
+== button-spring-in-group in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/tokens.ts | 5 -----
+ 1 file changed, 5 deletions(-)
+ Test Files  1 passed (1)
+      Tests  66 passed (66)
+== colours-spatial in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/styles/default/main.styles.css | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+     × should give the colours of .host and the slotted icon the fast effects spring 143ms
+AssertionError: expected [ [ '0.348s', …(1) ], …(2) ] to deeply equal [ [ '0.138s', …(1) ], …(2) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 65 passed (66)
+== pointerleave in firefox: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 ++
+ 1 file changed, 2 insertions(+)
+     × should keep pressing while the pointer is off the button, and end at its release there 325ms
+AssertionError: expected +0 to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== no-key in firefox: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should press while Space is held, and end at its release 175ms
+       × should end the press when the button loses focus while Space is held 195ms
+       × should press while Space is held, and end at its release 99ms
+       × should end the press when the button loses focus while Space is held 246ms
+       × should press while Space is held, and end at its release 126ms
+       × should end the press when the button loses focus while Space is held 141ms
+       × should press while Space is held, and end at its release 121ms
+       × should end the press when the button loses focus while Space is held 125ms
+AssertionError: expected null to be 1 // Object.is equality
+AssertionError: expected null to be +0 // Object.is equality
+AssertionError: expected null to be 1 // Object.is equality
+AssertionError: expected null to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  8 failed | 16 passed (24)
+== enter in firefox: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+     × should not press mx-link-button by [Space>] 226ms
+     × should not press mx-link-button by [Enter>] 211ms
+     × should not press mx-button by Enter 172ms
+AssertionError: expected [ Animation{} ] to deeply equal []
+AssertionError: expected [ Animation{} ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  3 failed | 21 passed (24)
+== touch-at-down in firefox: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should press at the ripple’s delay of a held touch, and end at its release 188ms
+     × should not press for a touch that the browser cancels during the delay 95ms
+AssertionError: expected 1 to be null
+AssertionError: expected [ Animation{} ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 22 passed (24)
+== forced-return in firefox: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 1 +
+ 1 file changed, 1 insertion(+)
+     × should press, and the ripple draws only without forced colours, with forced colours true 176ms
+AssertionError: expected null to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== disconnect-kept in firefox: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should be at rest, with no running animation, when it connects again after a removal while pressed 357ms
+AssertionError: expected [ Animation{} ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== reduce-ignored in firefox: tests/button/press.browser.test.ts
+ packages/core/src/utils/spring.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should set the press at once, with no running animation 216ms
+AssertionError: expected '0' to be '1' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== ignore-disabled in firefox: tests/button/press.browser.test.ts tests/button/button-disabled-press.browser.test.ts
+ packages/material-x/src/button/ButtonCore.ts | 1 -
+ packages/material-x/src/button/press.ts      | 4 ++--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+     × should not press a disabled button by a pointer or Space 358ms
+     × should end the press when its own attribute disables the button 200ms
+     × should end the press when its group’s disables the button 162ms
+     × should end the press when a fieldset’s disables the button 207ms
+     × should keep the radius of each .host while pressed 184ms
+     × should keep the radius of each .host while pressed 131ms
+     × should keep the radius of each .host while pressed 125ms
+     × should keep the radius of each .host while pressed 126ms
+     × should keep the radius of each .host while pressed 143ms
+     × should keep the radius of each .host while pressed 147ms
+     × should keep the radius of each .host while pressed 184ms
+     × should keep the radius of each .host while pressed 203ms
+     × should keep the radius of each .host while pressed 139ms
+     × should keep the radius of each .host while pressed 122ms
+     × should keep the radius of each .host while pressed 143ms
+     × should keep the radius of each .host while pressed 140ms
+     × should keep the radius of each .host while pressed 151ms
+     × should keep the radius of each .host while pressed 122ms
+     × should keep the radius of each .host while pressed 196ms
+     × should keep the radius of each .host while pressed 122ms
+     × should keep the radius of each .host while pressed 124ms
+     × should keep the radius of each .host while pressed 192ms
+     × should keep the radius of each .host while pressed 125ms
+     × should keep the radius of each .host while pressed 141ms
+     × should keep the radius of each .host while pressed 124ms
+     × should keep the radius of each .host while pressed 189ms
+     × should keep the radius of each .host while pressed 141ms
+     × should keep the radius of each .host while pressed 144ms
+AssertionError: expected [ '8px 8px 8px 8px' ] to deeply equal [ '20px 20px 20px 20px' ]
+AssertionError: expected [ '8px 8px 8px 8px' ] to deeply equal [ '20px 20px 20px 20px' ]
+AssertionError: expected [ '20px 12px 12px 20px', …(1) ] to deeply equal [ '20px 4px 4px 20px', …(1) ]
+AssertionError: expected [ '20px 4px 4px 20px', …(1) ] to deeply equal [ '20px 4px 4px 20px', …(1) ]
+AssertionError: expected [ '8px 4px 4px 8px', …(2) ] to deeply equal [ '20px 8px 8px 20px', …(2) ]
+AssertionError: expected [ '20px 8px 8px 20px', …(2) ] to deeply equal [ '20px 8px 8px 20px', …(2) ]
+AssertionError: expected [ '8px 4px 4px 8px', …(2) ] to deeply equal [ '20px 12px 12px 20px', …(2) ]
+AssertionError: expected [ '20px 12px 12px 20px', …(2) ] to deeply equal [ '20px 12px 12px 20px', …(2) ]
+AssertionError: expected [ Animation{} ] to deeply equal []
+AssertionError: expected 1 to be +0 // Object.is equality
+ Test Files  2 failed (2)
+      Tests  28 failed | 188 passed (216)
+== squeeze-next-frame in firefox: tests/button-group/button-group.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should narrow the neighbours of the pressed button 175ms
+AssertionError: expected [ '0', '0', '1' ] to deeply equal [ '1', '1', '1' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 38 passed (39)
+== untyped-lengths in firefox: tests/button/press.spec.browser.test.ts tests/reduced-motion.browser.test.ts
+ packages/material-x/src/button/press.runtime.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should mix an mx-switch-button’s selection’s transition with the press 258ms
+     × should mix a connected group member’s selection’s transition with the press 309ms
+     × should mix the split button’s trailing part’s opening with the press 260ms
+AssertionError: --_rest-outer-corner's transition: expected undefined to be defined
+AssertionError: --_rest-inner-corner's transition: expected undefined to be defined
+AssertionError: --_rest-inner-corner's transition: expected undefined to be defined
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 146 passed (149)
+== none in webkit: tests/button/press.spec.browser.test.ts tests/button/press.browser.test.ts tests/button-group/button-group.browser.test.ts tests/button/button-disabled-press.browser.test.ts tests/reduced-motion.browser.test.ts
+ Test Files  5 passed (5)
+      Tests  404 passed (404)
+== pressed-left-out in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/styles/size/tokens.ts | 1 -
+ 1 file changed, 1 deletion(-)
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 164ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 94ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 99ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 97ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 98ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 97ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 83ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 101ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 96ms
+AssertionError: [0]: expected 8 to be close to 12, received difference is 4, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  9 failed | 57 passed (66)
+== radius-transition in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/styles/default/main.styles.css | 1 +
+ 1 file changed, 1 insertion(+)
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 231ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 103ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 96ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 94ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 96ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 95ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 120ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 89ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 98ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 93ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 102ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 95ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 97ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 94ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 95ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 98ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 97ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 96ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 96ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 97ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 118ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 101ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 106ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 116ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 112ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall 97ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at small 114ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at medium 112ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at large 95ms
+       × should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge 91ms
+       × should be on the spring, and mix the corners by it, at 50 ms 128ms
+       × should be on the spring, and mix the corners by it, at 139 ms 104ms
+       × should be on the spring, and mix the corners by it, at 250 ms 97ms
+       × should be on the spring, and mix the corners by it, at 50 ms 125ms
+       × should be on the spring, and mix the corners by it, at 139 ms 85ms
+       × should be on the spring, and mix the corners by it, at 250 ms 96ms
+AssertionError: [0]: expected 16 to be close to 8, received difference is 8, but expected 0.05
+AssertionError: expected 6.325752 to be less than 0.5
+ Test Files  1 failed (1)
+      Tests  36 failed | 30 passed (66)
+== linear in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should be on the spring, and mix the corners by it, at 50 ms 161ms
+       × should be on the spring, and mix the corners by it, at 139 ms 85ms
+       × should be on the spring, and mix the corners by it, at 250 ms 95ms
+       × should peak at 1.0948 at 139 ms 101ms
+       × should be on the spring, and mix the corners by it, at 50 ms 107ms
+       × should be on the spring, and mix the corners by it, at 139 ms 105ms
+       × should be on the spring, and mix the corners by it, at 250 ms 89ms
+       × should peak at 1.0948 at 139 ms 96ms
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner 95ms
+     × should take a standard group’s stiffness for its member’s press 148ms
+AssertionError: expected 0.3836894995164597 to be less than 0.001
+AssertionError: expected 0.6953542571593814 to be less than 0.001
+AssertionError: expected 0.6953750000000001 to be less than 0.001
+AssertionError: expected 0.7237440000000002 to be less than 0.001
+AssertionError: expected 348 not to be 348 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  10 failed | 56 passed (66)
+== release-set in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should continue from 1.0111 at +4.988 per second, with a continuous corner 182ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 101ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 107ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 94ms
+AssertionError: expected 1.010467 to be less than 0.001
+AssertionError: expected [ Animation{}, Animation{} ] to have a length of 3 but got 2
+ Test Files  1 failed (1)
+      Tests  4 failed | 62 passed (66)
+== multiplier-off in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/main.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 178ms
+     × should settle a press on member 1 at the multiplied spaces 88ms
+     × should settle a press on member 2 at the multiplied spaces 92ms
+     × should settle a press by Space at the multiplied spaces 100ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 95ms
+AssertionError: padding 1: expected 16 to be close to 18.4, received difference is 2.3999999999999986, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 61 passed (66)
+== squeeze-set in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should keep the group’s width at 50 ms of a press 213ms
+     × should keep the group’s width at 139 ms of a press 128ms
+     × should keep the group’s width at 250 ms of a press 107ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 106ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 90ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 103ms
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  6 failed | 60 passed (66)
+== squeeze-next-frame in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 215ms
+     × should settle a press on member 1 at the multiplied spaces 112ms
+     × should settle a press on member 2 at the multiplied spaces 100ms
+     × should settle a press by Space at the multiplied spaces 92ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 94ms
+     × should keep the group’s width at 50 ms of a press 106ms
+     × should keep the group’s width at 139 ms of a press 116ms
+     × should keep the group’s width at 250 ms of a press 105ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 116ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 134ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 95ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  11 failed | 55 passed (66)
+== squeeze-late in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should settle a press on member 0 at the multiplied spaces 186ms
+     × should settle a press on member 1 at the multiplied spaces 97ms
+     × should settle a press on member 2 at the multiplied spaces 93ms
+     × should settle a press by Space at the multiplied spaces 98ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 95ms
+     × should keep the group’s width at 50 ms of a press 116ms
+     × should keep the group’s width at 139 ms of a press 117ms
+     × should keep the group’s width at 250 ms of a press 105ms
+     × should keep the group’s width at 0 ms of a release at 100 ms 104ms
+     × should keep the group’s width at 50 ms of a release at 100 ms 91ms
+     × should keep the group’s width at 139 ms of a release at 100 ms 119ms
+AssertionError: padding 2: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 13.6, received difference is 2.4000000000000004, but expected 0.05
+AssertionError: padding 1: expected 16 to be close to 11.2, received difference is 4.800000000000001, but expected 0.05
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+AssertionError: expected [ Animation{} ] to have a length of 3 but got 1
+ Test Files  1 failed (1)
+      Tests  11 failed | 55 passed (66)
+== button-spring-in-group in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/styles/standard/tokens.ts | 5 -----
+ 1 file changed, 5 deletions(-)
+ Test Files  1 passed (1)
+      Tests  66 passed (66)
+== colours-spatial in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button/styles/default/main.styles.css | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+     × should give the colours of .host and the slotted icon the fast effects spring 154ms
+AssertionError: expected [ [ '0.348s', …(1) ], …(2) ] to deeply equal [ [ '0.138s', …(1) ], …(2) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 65 passed (66)
+== pointerleave in webkit: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 ++
+ 1 file changed, 2 insertions(+)
+     × should keep pressing while the pointer is off the button, and end at its release there 312ms
+AssertionError: expected +0 to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== no-key in webkit: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+       × should press while Space is held, and end at its release 229ms
+       × should end the press when the button loses focus while Space is held 97ms
+       × should press while Space is held, and end at its release 106ms
+       × should end the press when the button loses focus while Space is held 115ms
+       × should press while Space is held, and end at its release 80ms
+       × should end the press when the button loses focus while Space is held 104ms
+       × should press while Space is held, and end at its release 83ms
+       × should end the press when the button loses focus while Space is held 95ms
+AssertionError: expected null to be 1 // Object.is equality
+AssertionError: expected null to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  8 failed | 16 passed (24)
+== enter in webkit: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+     × should not press mx-link-button by [Space>] 165ms
+     × should not press mx-link-button by [Enter>] 105ms
+     × should not press mx-button by Enter 93ms
+AssertionError: expected [ Animation{} ] to deeply equal []
+AssertionError: expected [ Animation{} ] to deeply equal []
+AssertionError: expected [ Animation{} ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  3 failed | 21 passed (24)
+== touch-at-down in webkit: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should press at the ripple’s delay of a held touch, and end at its release 153ms
+     × should not press for a touch that the browser cancels during the delay 104ms
+AssertionError: expected 1 to be null
+AssertionError: expected [ Animation{} ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 22 passed (24)
+== forced-return in webkit: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 1 +
+ 1 file changed, 1 insertion(+)
+     × should press, and the ripple draws only without forced colours, with forced colours true 156ms
+AssertionError: expected null to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== disconnect-kept in webkit: tests/button/press.browser.test.ts
+ packages/material-x/src/button/press.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should be at rest, with no running animation, when it connects again after a removal while pressed 175ms
+AssertionError: expected [ Animation{} ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== reduce-ignored in webkit: tests/button/press.browser.test.ts
+ packages/core/src/utils/spring.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should set the press at once, with no running animation 173ms
+AssertionError: expected '0' to be '1' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 passed (24)
+== ignore-disabled in webkit: tests/button/press.browser.test.ts tests/button/button-disabled-press.browser.test.ts
+ packages/material-x/src/button/ButtonCore.ts | 1 -
+ packages/material-x/src/button/press.ts      | 4 ++--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
+     × should not press a disabled button by a pointer or Space 160ms
+     × should end the press when its own attribute disables the button 110ms
+     × should end the press when its group’s disables the button 139ms
+     × should end the press when a fieldset’s disables the button 131ms
+     × should keep the radius of each .host while pressed 234ms
+     × should keep the radius of each .host while pressed 118ms
+     × should keep the radius of each .host while pressed 119ms
+     × should keep the radius of each .host while pressed 122ms
+     × should keep the radius of each .host while pressed 117ms
+     × should keep the radius of each .host while pressed 119ms
+     × should keep the radius of each .host while pressed 119ms
+     × should keep the radius of each .host while pressed 122ms
+     × should keep the radius of each .host while pressed 124ms
+     × should keep the radius of each .host while pressed 119ms
+     × should keep the radius of each .host while pressed 118ms
+     × should keep the radius of each .host while pressed 137ms
+     × should keep the radius of each .host while pressed 117ms
+     × should keep the radius of each .host while pressed 122ms
+     × should keep the radius of each .host while pressed 121ms
+     × should keep the radius of each .host while pressed 142ms
+     × should keep the radius of each .host while pressed 120ms
+     × should keep the radius of each .host while pressed 123ms
+     × should keep the radius of each .host while pressed 119ms
+     × should keep the radius of each .host while pressed 118ms
+     × should keep the radius of each .host while pressed 139ms
+     × should keep the radius of each .host while pressed 143ms
+     × should keep the radius of each .host while pressed 138ms
+     × should keep the radius of each .host while pressed 138ms
+AssertionError: expected [ '8px 8px 8px 8px' ] to deeply equal [ '20px 20px 20px 20px' ]
+AssertionError: expected [ '20px 12px 12px 20px', …(1) ] to deeply equal [ '20px 4px 4px 20px', …(1) ]
+AssertionError: expected [ '20px 4px 4px 20px', …(1) ] to deeply equal [ '20px 4px 4px 20px', …(1) ]
+AssertionError: expected [ '8px 4px 4px 8px', …(2) ] to deeply equal [ '20px 8px 8px 20px', …(2) ]
+AssertionError: expected [ '20px 8px 8px 20px', …(2) ] to deeply equal [ '20px 8px 8px 20px', …(2) ]
+AssertionError: expected [ '8px 4px 4px 8px', …(2) ] to deeply equal [ '20px 12px 12px 20px', …(2) ]
+AssertionError: expected [ '20px 12px 12px 20px', …(2) ] to deeply equal [ '20px 12px 12px 20px', …(2) ]
+AssertionError: expected [ Animation{} ] to deeply equal []
+AssertionError: expected 1 to be +0 // Object.is equality
+ Test Files  2 failed (2)
+      Tests  28 failed | 188 passed (216)
+== squeeze-next-frame in webkit: tests/button-group/button-group.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should narrow the neighbours of the pressed button 202ms
+AssertionError: expected [ '0', '0', '1' ] to deeply equal [ '1', '1', '1' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 38 passed (39)
+== untyped-lengths in webkit: tests/button/press.spec.browser.test.ts tests/reduced-motion.browser.test.ts
+ packages/material-x/src/button/press.runtime.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+     × should mix an mx-switch-button’s selection’s transition with the press 182ms
+     × should mix a connected group member’s selection’s transition with the press 111ms
+     × should mix the split button’s trailing part’s opening with the press 111ms
+AssertionError: --_rest-outer-corner's transition: expected undefined to be defined
+AssertionError: --_rest-inner-corner's transition: expected undefined to be defined
+AssertionError: --_rest-inner-corner's transition: expected undefined to be defined
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 146 passed (149)
+
+# squeeze-half, added after the run above (probes/run.sh, press.spec)
+== squeeze-half in chromium: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should settle a press on member 0 at the multiplied spaces 184ms
+     × should settle a press on member 1 at the multiplied spaces 118ms
+     × should settle a press on member 2 at the multiplied spaces 114ms
+     × should settle a press by Space at the multiplied spaces 122ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 114ms
+AssertionError: padding 2: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 3: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 13.6 to be close to 11.2, received difference is 2.4000000000000004, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 61 passed (66)
+== squeeze-half in firefox: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should settle a press on member 0 at the multiplied spaces 426ms
+     × should settle a press on member 1 at the multiplied spaces 341ms
+     × should settle a press on member 2 at the multiplied spaces 284ms
+     × should settle a press by Space at the multiplied spaces 297ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 417ms
+AssertionError: padding 2: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 13.6 to be close to 11.2, received difference is 2.4000000000000004, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 61 passed (66)
+== squeeze-half in webkit: tests/button/press.spec.browser.test.ts
+ packages/material-x/src/button-group/button-group.ts | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+     × should settle a press on member 0 at the multiplied spaces 182ms
+     × should settle a press on member 1 at the multiplied spaces 112ms
+     × should settle a press on member 2 at the multiplied spaces 98ms
+     × should settle a press by Space at the multiplied spaces 103ms
+     × should take the factor from --md-button-group-interaction-width-multiplier 97ms
+AssertionError: padding 2: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 14.8 to be close to 13.6, received difference is 1.200000000000001, but expected 0.05
+AssertionError: padding 1: expected 13.6 to be close to 11.2, received difference is 2.4000000000000004, but expected 0.05
+ Test Files  1 failed (1)
+      Tests  5 failed | 61 passed (66)
