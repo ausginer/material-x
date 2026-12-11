@@ -95,12 +95,13 @@ Each row is a property and its witness. "Expected text" means an exact compariso
    - Vite's application build and its dev server serve the expansion, and after the call macro's module changes, the dev server serves the new expansion of the module that calls it;
    - a library build with tsdown: the JavaScript calls no declaration, imports nothing from the macro's declaration module, and runs. Its declarations equal those of the source: `export const label: string = nameOf(value);` gives `label: string`;
    - the strip of a tsdown build strips a module that only a call macro expanded, and no module that the plugin didn't expand, counted as iteration 1's row 18 counts.
-10. **The flattener reads every module with its macros expanded** (`RD-157` property 9), in a build with both plugins, in either order, with Vite and with tsdown unless an item names one:
+10. **The flattener reads a module that it reads for its code with its macros expanded** (`RD-157` property 9), in a build with both plugins, in either order, with Vite and with tsdown unless an item names one:
     - a trait's method that calls a call macro, composed into a component: the component's output holds the expansion and runs. A call macro whose expansion uses `addImport` gets its import linked into the component, and runs;
     - `@bind` in a trait of the source is `trait-field` on a public method and `trait-member` on a private one, as in a trait that a library build expanded. This replaces iteration 1's row 12, second item;
     - a call macro's diagnostic in a trait that the flattener reads fails the build with the macro's code, at the trait's file, line and column as written;
     - a flattener diagnostic in a trait that has a macro's use before it is at the trait's file, line and column as written;
     - on Vite's dev server, after the call macro's module changes, the component that copies the trait's call serves the new expansion;
+    - a module that the flattener reads only for what it declares isn't expanded, and the host resolves nothing for it. Two fixtures each import only types from a module that calls a binding of a dependency under `node_modules` that nothing else imports: a module whose transform checks whether it reads a part, and a composition whose trait list is a tuple alias of that module. The host's resolver is never asked for the dependency's specifier, and on Vite's dev server, after the module that imports it is served, the optimizer has registered no new dependency. Added on 2026-12-11 (`RD-157` B6);
     - in a build without `macros()`, the flattener's own suite passes unchanged;
     - `@ydinjs/vite-traits-plugin`'s manifest doesn't list `@ydinjs/macros`, and its built files import nothing from it.
 11. **The expansion's `api`** (`RD-157` property 10): a test plugin that reads a module through `api.expand` gets the text that the module's own transform gives, and its map with the same mappings decoded, `undefined` for a module with no macro, and the module's diagnostic for a misuse. The map is a plain object: `JSON.parse(JSON.stringify(map))` equals it, and its `mappings` equal the transform's map's, decoded by the test. Until the amendment of 2026-12-10, this row said that the test plugin _"gets the text and map that the module's own transform gives"_.
@@ -109,7 +110,7 @@ Each row is a property and its witness. "Expected text" means an exact compariso
     - the root's `just test` and `just typecheck` pass.
 13. **The package** (`RD-137` row 17, again): the published declarations typecheck as a consumer's, with `skipLibCheck` off, `CallContext` and the `api`'s type included. `bind.js` imports nothing, and the published files include `bind.macro.js`.
 
-**Mutations owed:** a decorator's own call counted as a call macro's use (row 1); a shadowed callee counted as a use (row 1); a name that the sibling doesn't export refused as `macro-missing` (row 2); a dependency's sibling run before the allowlist decides (row 2); one lookup per call, not per specifier (row 3); an import of a built-in module refused as `macro-unresolved` (row 3); every replacement written as is (row 4); every replacement written in parentheses (row 4, by its expected text); a nested use expanded, not refused (row 6); the calls run before the decorators (row 7); an argument's import removed with the call (row 8); the flattener's loader without the expansion (row 10); the expansion run in the expansion plugin's own context, not the caller's, so that the component doesn't watch the macro module (row 10, dev server); the flattener's place not mapped back through the expansion's map (row 10, fourth item); the `api`'s map given as `generateDecodedMap`'s native object (row 11). The report names each mutation and the row that fails.
+**Mutations owed:** a decorator's own call counted as a call macro's use (row 1); a shadowed callee counted as a use (row 1); a name that the sibling doesn't export refused as `macro-missing` (row 2); a dependency's sibling run before the allowlist decides (row 2); one lookup per call, not per specifier (row 3); an import of a built-in module refused as `macro-unresolved` (row 3); every replacement written as is (row 4); every replacement written in parentheses (row 4, by its expected text); a nested use expanded, not refused (row 6); the calls run before the decorators (row 7); an argument's import removed with the call (row 8); the flattener's loader without the expansion (row 10); the expansion run in the expansion plugin's own context, not the caller's, so that the component doesn't watch the macro module (row 10, dev server); the flattener's place not mapped back through the expansion's map (row 10, fourth item); the `api`'s map given as `generateDecodedMap`'s native object (row 11); the descriptor check's read expanded, and a tuple alias's read expanded, each alone (row 10, item on a module read for what it declares). The report names each mutation and the row that fails.
 
 ## Measurement
 
@@ -130,7 +131,7 @@ The figure is reported, not budgeted (`documentation.md` §7). The stopping cond
   - testing a call macro with `expand()`;
   - the expansion's `api`, for a plugin that reads another module's source, and the shape of its map;
   - the limits: a macro module, and a build's configuration file, aren't expanded, so a call macro used in one runs its declaration, which throws. A re-export of a declaration from a module that has no sibling of its own hides its macro, as for a decorator.
-- **`trait-flattener-plugin.md`:** the loader reads a module with the build's macros expanded, before it lowers layer (b), and a row in its change record. It is a design reference, and the unit changes the plugin that it describes.
+- **`trait-flattener-plugin.md`:** the loader reads a module that it reads for its code with the build's macros expanded, before it lowers layer (b), and a module that it reads only for what it declares as written, and a row in its change record. It is a design reference, and the unit changes the plugin that it describes.
 - **JSDoc** on every new export, as `CONTRIBUTING.md` _Comments and JSDoc_ says.
 - No `CONTRIBUTING.md` change.
 
@@ -164,6 +165,7 @@ The architect's probes at `f5b0ee879` are in [`probes/`](probes/), with their ou
 - B3, [`trait-copy.ts`](probes/trait-copy.ts): [output](checks/trait-copy.txt);
 - B4, [`plugin-discovery.ts`](probes/plugin-discovery.ts): [output](checks/plugin-discovery.txt);
 - B5, [`decoded-map.ts`](probes/decoded-map.ts): [output](checks/decoded-map.txt), at `6b030cde3`, for the [ruling](#the-owners-ruling-on-the-apis-map-2026-12-10).
+- B6, the implementer's reproduction of the browser jobs' failure: [`browser-jobs.txt`](checks/browser-jobs.txt), at `6b030cde3`, which the architect verified at `1de269224` for the [amendment](#the-browser-jobs-failure-2026-12-11).
 
 ## The owner's questions
 
@@ -201,3 +203,20 @@ Iteration 1 went through the [prototype checkpoint](../../.agents/docs/agent-wor
 4. **The implementer confirms that nothing else reads the `api`'s map,** tests included, and says so in the report. When something needs the encoded form, the `api` gives both, and the report names the reader.
 
 **Witnesses:** row 10's fourth item, a flattener diagnostic in a trait that has a macro's use before it, reports the same `file:line:column` as before the change; row 11, as amended; and the two mutations that the list adds. `trait-flattener-plugin.md` already says that a place is mapped through the expansion's source map, so it changes only if its text names the encoding.
+
+## The browser jobs' failure, 2026-12-11
+
+**Ruled by the architect** on the coordinator's task, on #699 at `1de269224`, and recorded the same day as `RD-157` property 9's amendment. **Recipient:** the implementer, on this branch, in #699. The owner's answers stand, and no public surface changes.
+
+**The failure** (`RD-157` B6). The browser jobs fail because Vite's dev server finds `@vitest/browser` after its first optimization of the dependencies, and reloads the page, so a test's iframe never becomes ready. The flattener's check of whether a module reads a part (`mayReadDescriptors`, through `descriptorsOf`) reads the module behind each relative specifier in a module's text, a type-only import's included. Its loader expanded each one, and the expansion looks up a called import through the host's `resolve`. `tests/support/accessibility-commands.node.ts`, which two browser tests import only for a type, calls `defineBrowserCommand` from `@vitest/browser`. Vite registers a bare specifier that it resolves under `node_modules` for an importer outside it as a dependency to optimize, and its scan before the first optimization never saw this one.
+
+**The implementer's options, and the ruling.** (a), expanding only a module that the flattener reads for a trait or a part, is chosen, as property 9 now states it: by what the read is for. (b), resolving a bare specifier through rolldown's resolver, and (c), listing the dependency in `optimizeDeps.include`, are rejected in `RD-157`, with a third option: the check skipping a type-only import.
+
+**What changes:**
+
+1. **The loader reads a module for what it declares as written.** Those reads are the descriptor index (`descriptorsOf`, which `mayReadDescriptors` and `checkDescriptorReads` share), the declarations that `declarationsOf` reads, and the module of a trait list's tuple alias, which `resolveAlias` reads through `declarationsOf` and `addTrait` reads through `loadCtx` only to look for the trait's class in it. When the class is there, the module is a trait whose members the flattener copies, and that read is expanded. Every other read of a module's code stays expanded: a trait, a class or composition, a `converters` trait and a part. The implementer confirms the list against the code and names any read that it adds in the report. A module that the flattener also reads for its code may give its types from the expanded text, since that read already resolved its imports.
+2. **The diagnostics of a module read as written** are at its place as written, with no mapping through an expansion. A macro's diagnostic is never reported from such a read.
+3. **`trait-flattener-plugin.md`** states which reads are expanded, with a row in its change record, as the documentation section now says.
+4. **CI's browser jobs pass** on the unit's head, and the report quotes the `vite:deps` lines of a run with every cache removed, as B6's reproduction does, with no dependency found after the first optimization.
+
+**Witnesses:** row 10's new item, its two mutations, and CI's browser jobs. Row 10's other items stand.
