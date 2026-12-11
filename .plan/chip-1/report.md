@@ -41,6 +41,22 @@ The spec witnesses other than the corners ran before the elevated packages were 
 
 `checks/size.txt`, Brotli, after the fixes: assist 4609 B, suggestion 4620 B, filter 5137 B, input 5528 B, set 4070 B. `complete` is 48882 B, and 46865 B without the chips, so the chips add 2017 B to it. No limit of the plan's _Size_ is crossed.
 
+## Remedies of the feature proof
+
+On `material-x/chip-1` at `7da46f2f7`, after #695's baselines were merged in (`b71f3539c`), for the findings of [the feature proof](../reviews/chip-1/feature-proof-claude.md) and `RD-154`'s second amendment. The witnesses ran in Chromium, Firefox and WebKit ([`checks/remedy-witnesses.txt`](checks/remedy-witnesses.txt)), and each fails the same rows in the three engines.
+
+- **reviewer-1.** A `click` aimed at an input chip's host, a page's `click()` included, is now the primary button's activation: the chip's capture listener stops it at the host and calls the primary button's `click()`. A disabled chip's primary button fires nothing. With `removeonly` the listener only stops it, so a press on the label still does nothing. C10 gains a `click()` row for each chip, which reads the host and the document, and a row for the disabled input chip. C20 gains the remove-only chip's `click()` row. The plan's three new witnesses: M1, every host `click` stopped as at `b76d780e8`, fails C10's input chip `click()` row; M2, the `click` let through unchanged, fails the disabled row, C20's `click()` row and C20's label-press row; M3, a remove-only chip's host `click` replaced by the remove button's activation, fails C20's `click()` row.
+- **reviewer-2.** C19's two rows read the button's width and colours once before `selected` changes, because Firefox starts no transition from a style it hasn't resolved. R7, the 200ms `background-color` transition, now fails C19's four rows in each engine.
+- **reviewer-3.** C16 gains a row in which the page prevents `mousedown`'s default in the set, a real click on a chip's remove button fires `remove` while a page button has focus, and the page removes the chip: focus stays on the page button. R6, the set's record without `:focus-within`, fails it in each engine.
+- **reviewer-4.** The input chip's `.remove > .press-target` rule is removed. The shared press-target sheet gives the same inset. C9's rows pass, and so do V1 to V11 against #695's images in Chromium, so no visual row changes.
+- **reviewer-5.** This section names the head, and the pull request's description now agrees with the branch.
+
+**Rows.** In Chromium, after the remedies: `tests/chip/` (spec, visual and the two browser files), reduced motion, hidden, traits baseline, private properties and preflight restore, 8 files, 826 passed. The two browser files: 121 passed and 7 skipped in Firefox and in WebKit.
+
+**Size** ([`checks/size-remedy.txt`](checks/size-remedy.txt)): the input chip is 5562 B, 3 B less than at `b71f3539c`, and `complete` 49024 B, 21 B more. The other chips are unchanged.
+
+**`verify`** runs on the head that adds this section, and was pending when it was written. Its state is on the pull request.
+
 ## Interpretations for review
 
 - The assist and suggestion chips take `md.comp.chips.filter.padding.*`, the only 16px padding tokens.

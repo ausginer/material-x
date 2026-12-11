@@ -1,0 +1,8 @@
+# size-limit --json, Brotli bytes, in packages/material-x: the chip entries and complete at b71f3539c and at 7da46f2f7
+entry	b71f3539c	7da46f2f7
+chip/assist-chip	4647	4647
+chip/chip-set	4113	4113
+chip/filter-chip	5179	5179
+chip/input-chip	5565	5562
+chip/suggestion-chip	4672	4672
+complete	49003	49024
