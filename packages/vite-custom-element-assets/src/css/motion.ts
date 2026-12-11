@@ -2,7 +2,7 @@
  * Writes the reduced-motion multiplier into each duration and delay that
  * animates motion (`repo:RD-148` properties 2 to 4).
  *
- * The host sheet sets the multiplier to `0` under
+ * The document sheet sets the multiplier to `0` on the document's root under
  * `prefers-reduced-motion: reduce`, and nothing sets it otherwise, so its
  * fallback, 1, leaves every duration as written:
  *
@@ -50,7 +50,7 @@ import type {
 } from 'lightningcss';
 import type { PropList } from '../utils.ts';
 
-/** The multiplier's source name. The host sheet's rule sets it. */
+/** The multiplier's source name. The document sheet's rule sets it. */
 export const MOTION_MULTIPLIER = '--_motion';
 
 /** The properties whose time is kept: colour, opacity and presence. */

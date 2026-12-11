@@ -1,0 +1,41 @@
+# #696's mutations at 6df84b1d6, slot e, by probes/mutate.sh and probes/run.sh, on tests/core/hover-layer.spec.browser.test.ts.
+## base
+ 4 files changed, 2 insertions(+), 24 deletions(-)
+### chromium (load 9.09)
+ Test Files  1 failed (1)
+      Tests  59 failed | 11 passed (70)
+   failed hover rows: 59
+   failed press rows: 0
+   other failed rows: 0
+### firefox (load 7.10)
+ Test Files  1 failed (1)
+      Tests  59 failed | 11 passed (70)
+   failed hover rows: 59
+   failed press rows: 0
+   other failed rows: 0
+### webkit (load 6.18)
+ Test Files  1 failed (1)
+      Tests  59 failed | 11 passed (70)
+   failed hover rows: 59
+   failed press rows: 0
+   other failed rows: 0
+## press-hovered
+ 2 files changed, 2 insertions(+), 2 deletions(-)
+### chromium (load 4.17)
+ Test Files  1 failed (1)
+      Tests  11 failed | 59 passed (70)
+   failed hover rows: 0
+   failed press rows: 11
+   other failed rows: 0
+### firefox (load 4.69)
+ Test Files  1 failed (1)
+      Tests  11 failed | 59 passed (70)
+   failed hover rows: 0
+   failed press rows: 11
+   other failed rows: 0
+### webkit (load 4.40)
+ Test Files  1 failed (1)
+      Tests  11 failed | 59 passed (70)
+   failed hover rows: 0
+   failed press rows: 11
+   other failed rows: 0

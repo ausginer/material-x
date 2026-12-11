@@ -1,0 +1,35 @@
+oxfmt Version: 0.78.0
+probe-base.json: .oxfmtrc.json at 29c31c71b without ".scripts/fixtures/mdx-snippets"
+probe-mdx.json:  probe-base.json with "**/*.mdx" added to ignorePatterns
+
+$ aube exec -- oxfmt -c probe-base.json --list-different .scripts/fixtures/mdx-snippets/blank-line.mdx
+.scripts/fixtures/mdx-snippets/blank-line.mdx
+exit 1
+
+$ aube exec -- oxfmt -c probe-mdx.json --list-different .scripts/fixtures/mdx-snippets/blank-line.mdx
+Expected at least one target file. All matched files may have been excluded by ignore rules.
+exit 2
+
+$ aube exec -- oxfmt -c probe-mdx.json --list-different . !packages/**
+probe-base.json
+probe-mdx.json
+exit 1
+
+$ aube exec -- oxfmt -c probe-mdx.json .scripts/fixtures/mdx-snippets/blank-line.mdx
+Expected at least one target file. All matched files may have been excluded by ignore rules.
+exit 2
+
+$ cmp .scripts/fixtures/mdx-snippets/blank-line.mdx /tmp/tmp.iRL0Uzui3V/orig.mdx
+exit 0
+
+$ aube exec -- oxfmt -c ../../probe-mdx.json --list-different src/shape/shape.mdx
+Expected at least one target file. All matched files may have been excluded by ignore rules.
+exit 2
+
+$ aube exec -- oxfmt -c ../../probe-mdx.json --list-different .
+exit 0
+
+$ (count of .mdx files the material-x run reads, with the existing config and with probe-mdx.json)
+base: on 597 files
+mdx:  on 561 files
+tracked .mdx under packages/material-x: 36

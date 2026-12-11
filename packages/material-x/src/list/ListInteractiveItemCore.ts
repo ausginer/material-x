@@ -15,6 +15,10 @@ import type {
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
+import {
   type ListItemCoreTraits,
   useListItemCore,
   type ListItemCoreCSSProperties,
@@ -68,7 +72,8 @@ export function useInteractiveListItemBehavior(
   current: 'page' | 'true',
 ): void {
   useDisableable(host, target);
-  useARIA(host, target);
+  useARIA(host, target, withoutReferences);
+  useARIAReferences(host, [target], [target]);
   useRipple(host, ripple, target, target);
   useAttributes(host, {
     selected: via(Bool, (_, newValue) => {

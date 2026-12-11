@@ -1,0 +1,26 @@
+# unmutated
+      Tests  4 passed (4)
+# mutation: never refuse
+     × should refuse a snippet whose blank line a CSS comment and rule follow
+     × should refuse a snippet that the formatter has already joined to the next export
+     × should read a snippet past an escaped backtick
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/mdx-snippets.node.test.ts:16 > checkMdxSnippets > should refuse a snippet whose blank line a CSS comment and rule follow
+ FAIL  |repo| .scripts/mdx-snippets.node.test.ts:26 > checkMdxSnippets > should refuse a snippet that the formatter has already joined to the next export
+ FAIL  |repo| .scripts/mdx-snippets.node.test.ts:36 > checkMdxSnippets > should read a snippet past an escaped backtick
+      Tests  3 failed | 1 passed (4)
+# mutation: always refuse
+     × should pass multi-line snippets without a blank line
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/mdx-snippets.node.test.ts:45 > checkMdxSnippets > should pass multi-line snippets without a blank line
+      Tests  1 failed | 3 passed (4)
+# mutation: no escapes
+     × should read a snippet past an escaped backtick
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/mdx-snippets.node.test.ts:36 > checkMdxSnippets > should read a snippet past an escaped backtick
+      Tests  1 failed | 3 passed (4)
+# mutation: no probe line
+     × should refuse a snippet that the formatter has already joined to the next export
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |repo| .scripts/mdx-snippets.node.test.ts:26 > checkMdxSnippets > should refuse a snippet that the formatter has already joined to the next export
+      Tests  1 failed | 3 passed (4)

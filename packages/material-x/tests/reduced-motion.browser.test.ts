@@ -17,6 +17,7 @@ import '../src/card/card.ts';
 import '../src/card/link-card.ts';
 import '../src/checkbox/checkbox.ts';
 import '../src/dialog/dialog.ts';
+import '../src/snackbar/snackbar.ts';
 import '../src/fab/fab.ts';
 import '../src/list/list-button-item.ts';
 import '../src/list/list-item.ts';
@@ -172,6 +173,12 @@ function centerOf(element: HTMLElement): readonly [number, number] {
 
 async function press(element: HTMLElement): Promise<void> {
   await commands.pointerPress(...centerOf(element));
+}
+
+/** Opens a snackbar, which starts its fade. */
+async function openSnackbar(element: HTMLElement): Promise<void> {
+  (element as HTMLElementTagNameMap['mx-snackbar']).show();
+  await nextFrame();
 }
 
 /** Opens a dialog, which starts its fade. */
@@ -361,6 +368,13 @@ const CASES: readonly Case[] = [
     act: openDialog,
     expects: 'opacity',
   })),
+  {
+    // The container fades, and keeps its time (`repo:RD-152`).
+    name: 'mx-snackbar, opening',
+    mount: () => mount('<mx-snackbar>Text</mx-snackbar>'),
+    act: openSnackbar,
+    expects: 'opacity',
+  },
   {
     // The bar changes its colour only.
     name: 'mx-top-app-bar',
@@ -660,22 +674,35 @@ function eachRow<T>(
   }
 }
 
-// The row emulates no preference, so it runs in every engine, Safari's too.
-describe('repo:RD-149 property 1: an ancestor’s multiplier', () => {
-  it('should keep the time of mx-button’s resting corner under a div that sets the multiplier to 0', async () => {
-    const reading = await durationsOf({
-      name: 'mx-button in a div',
-      mount: () =>
-        mount('<div style="--_motion: 0"><mx-button>Label</mx-button></div>')
-          .firstElementChild as HTMLElement,
-      expects: '--_rest-outer-corner',
-    });
-    const radius = keysOf(reading, '--_rest-outer-corner');
+// The document's value passes each host on its way down: the split button's
+// mx-button is in the shadow tree of an mx-connected-button-group, which is
+// in the split button's.
+describe.skipIf(server.provider !== 'playwright')(
+  'repo:RD-153 property 1: the multiplier in nested shadow trees',
+  () => {
+    it('should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s resting corner under reduced motion', async () => {
+      await setReducedMotion(true);
+      const split = mount('<mx-split-button>Label</mx-split-button>');
+      await nextFrame();
+      const group = split.shadowRoot!.querySelector(
+        'mx-connected-button-group',
+      )!;
+      const inner = split.shadowRoot!.querySelector('mx-button')!;
+      const reading = readDurations(inner);
+      // The corner's resting value has the transition, and the press moves
+      // the corner on a spring (`repo:RD-156` property 6).
+      const radius = keysOf(reading, '--_rest-outer-corner');
 
-    expect(radius).not.toEqual([]);
-    expect(radius.filter((key) => !(reading[key]! > 0))).toEqual([]);
-  });
-});
+      expect(
+        [split, group, inner].map((host) =>
+          getComputedStyle(host).getPropertyValue('--_motion'),
+        ),
+      ).toEqual(['0', '0', '0']);
+      expect(radius).not.toEqual([]);
+      expect(radius.filter((key) => reading[key] !== 0)).toEqual([]);
+    });
+  },
+);
 
 describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
   describe('property 1: the computed durations', () => {
@@ -869,12 +896,11 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
       },
     );
 
-    // #655's sequence: WebKit shares a style resolver between shadow roots
-    // with the same sheets. An earlier FAB that is alive and disconnected
-    // first takes #401's repair at two changes, so no resolver from before is
-    // left. A second FAB's root then makes a resolver without the preference
-    // and loses one of its sheets, so at the change #401's repair reaches no
-    // root with the set of sheets that the resolver is shared under.
+    // #655's sequence: an earlier FAB that is alive and disconnected lives
+    // through two changes, and a second FAB is drawn without the preference
+    // and loses one of its sheets, so at the change no live root has the set
+    // of sheets that the later FAB's root gets. The later FAB still inherits
+    // the document's value (`repo:RD-153` property 1).
     it('should take no time for an mx-fab connected under reduced motion after an earlier one changed its set of sheets (#655)', async () => {
       const kept = mount('<mx-fab>Label</mx-fab>');
       await nextFrame();
@@ -904,9 +930,8 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
       expect(getComputedStyle(later).getPropertyValue('--_motion')).toBe('0');
     });
 
-    // A root that is alive and disconnected at the change keeps the change
-    // sheet from before it when it is connected again, so only #401's
-    // insertion and deletion on the host sheet reach it.
+    // A root that is alive and disconnected at the change, and connected again
+    // after it, inherits the document's value (`repo:RD-153` property 1).
     it('should take no time for an mx-fab removed without reduced motion and connected again under it (#401)', async () => {
       const element = mount('<mx-fab>Label</mx-fab>');
       await nextFrame();

@@ -1,0 +1,263 @@
+Mutations of #688's head 21d8e835b, run in slot e, one engine at a time,
+with tests/core/utils/useARIAReferences.browser.test.ts unless named.
+Command: MX_TEST_ENGINES=<engine> aube exec just test <file> --reporter=json
+Each mutation was reverted with git checkout before the next.
+
+M1: every call site back to useARIA's copy, no helper (as on main).
+  ButtonCore, InteractiveCardCore, FABCore, ListInteractiveItemCore:
+    useARIA(host, target, withoutReferences); useARIAReferences(host, [target], [target]);
+    -> useARIA(host, target);
+  navigation-item: the same with anchor. search-bar: useARIA(this, target);
+    and resolveReferences = () => {}.
+ chromium:
+  passed 30, failed 117, skipped 0
+    4 failed: mx-button relations aria-labelledby
+    4 failed: mx-button relations aria-describedby
+    4 failed: mx-icon-button relations aria-labelledby
+    4 failed: mx-icon-button relations aria-describedby
+    4 failed: mx-link-button relations aria-labelledby
+    4 failed: mx-link-button relations aria-describedby
+    4 failed: mx-link-icon-button relations aria-labelledby
+    4 failed: mx-link-icon-button relations aria-describedby
+    4 failed: mx-switch-button relations aria-labelledby
+    4 failed: mx-switch-button relations aria-describedby
+    4 failed: mx-switch-icon-button relations aria-labelledby
+    4 failed: mx-switch-icon-button relations aria-describedby
+    4 failed: mx-button-card relations aria-labelledby
+    4 failed: mx-button-card relations aria-describedby
+    4 failed: mx-link-card relations aria-labelledby
+    4 failed: mx-link-card relations aria-describedby
+    4 failed: mx-fab relations aria-labelledby
+    4 failed: mx-fab relations aria-describedby
+    4 failed: mx-link-fab relations aria-labelledby
+    4 failed: mx-link-fab relations aria-describedby
+    4 failed: mx-list-button-item relations aria-labelledby
+    4 failed: mx-list-button-item relations aria-describedby
+    4 failed: mx-list-link-item relations aria-labelledby
+    4 failed: mx-list-link-item relations aria-describedby
+    4 failed: mx-navigation-item relations aria-labelledby
+    4 failed: mx-navigation-item relations aria-describedby
+    4 failed: mx-search-bar relations aria-labelledby
+    4 failed: mx-search-bar relations aria-describedby
+    5 failed: native container relations
+ firefox:
+  passed 28, failed 112, skipped 7
+    4 failed: mx-button relations aria-labelledby
+    4 failed: mx-button relations aria-describedby
+    4 failed: mx-icon-button relations aria-labelledby
+    4 failed: mx-icon-button relations aria-describedby
+    4 failed: mx-link-button relations aria-labelledby
+    4 failed: mx-link-button relations aria-describedby
+    4 failed: mx-link-icon-button relations aria-labelledby
+    4 failed: mx-link-icon-button relations aria-describedby
+    4 failed: mx-switch-button relations aria-labelledby
+    4 failed: mx-switch-button relations aria-describedby
+    4 failed: mx-switch-icon-button relations aria-labelledby
+    4 failed: mx-switch-icon-button relations aria-describedby
+    4 failed: mx-button-card relations aria-labelledby
+    4 failed: mx-button-card relations aria-describedby
+    4 failed: mx-link-card relations aria-labelledby
+    4 failed: mx-link-card relations aria-describedby
+    4 failed: mx-fab relations aria-labelledby
+    4 failed: mx-fab relations aria-describedby
+    4 failed: mx-link-fab relations aria-labelledby
+    4 failed: mx-link-fab relations aria-describedby
+    4 failed: mx-list-button-item relations aria-labelledby
+    4 failed: mx-list-button-item relations aria-describedby
+    4 failed: mx-list-link-item relations aria-labelledby
+    4 failed: mx-list-link-item relations aria-describedby
+    4 failed: mx-navigation-item relations aria-labelledby
+    4 failed: mx-navigation-item relations aria-describedby
+    4 failed: mx-search-bar relations aria-labelledby
+    4 failed: mx-search-bar relations aria-describedby
+ webkit:
+  passed 28, failed 112, skipped 7
+    4 failed: mx-button relations aria-labelledby
+    4 failed: mx-button relations aria-describedby
+    4 failed: mx-icon-button relations aria-labelledby
+    4 failed: mx-icon-button relations aria-describedby
+    4 failed: mx-link-button relations aria-labelledby
+    4 failed: mx-link-button relations aria-describedby
+    4 failed: mx-link-icon-button relations aria-labelledby
+    4 failed: mx-link-icon-button relations aria-describedby
+    4 failed: mx-switch-button relations aria-labelledby
+    4 failed: mx-switch-button relations aria-describedby
+    4 failed: mx-switch-icon-button relations aria-labelledby
+    4 failed: mx-switch-icon-button relations aria-describedby
+    4 failed: mx-button-card relations aria-labelledby
+    4 failed: mx-button-card relations aria-describedby
+    4 failed: mx-link-card relations aria-labelledby
+    4 failed: mx-link-card relations aria-describedby
+    4 failed: mx-fab relations aria-labelledby
+    4 failed: mx-fab relations aria-describedby
+    4 failed: mx-link-fab relations aria-labelledby
+    4 failed: mx-link-fab relations aria-describedby
+    4 failed: mx-list-button-item relations aria-labelledby
+    4 failed: mx-list-button-item relations aria-describedby
+    4 failed: mx-list-link-item relations aria-labelledby
+    4 failed: mx-list-link-item relations aria-describedby
+    4 failed: mx-navigation-item relations aria-labelledby
+    4 failed: mx-navigation-item relations aria-describedby
+    4 failed: mx-search-bar relations aria-labelledby
+    4 failed: mx-search-bar relations aria-describedby
+
+M2: ButtonCore calls useARIAReferences before useARIA.
+ chromium:
+  passed 94, failed 53, skipped 0
+    4 failed: mx-button relations aria-labelledby
+    4 failed: mx-button relations aria-describedby
+    4 failed: mx-icon-button relations aria-labelledby
+    4 failed: mx-icon-button relations aria-describedby
+    4 failed: mx-link-button relations aria-labelledby
+    4 failed: mx-link-button relations aria-describedby
+    4 failed: mx-link-icon-button relations aria-labelledby
+    4 failed: mx-link-icon-button relations aria-describedby
+    4 failed: mx-switch-button relations aria-labelledby
+    4 failed: mx-switch-button relations aria-describedby
+    4 failed: mx-switch-icon-button relations aria-labelledby
+    4 failed: mx-switch-icon-button relations aria-describedby
+    5 failed: native container relations
+ firefox:
+  passed 92, failed 48, skipped 7
+    4 failed: mx-button relations aria-labelledby
+    4 failed: mx-button relations aria-describedby
+    4 failed: mx-icon-button relations aria-labelledby
+    4 failed: mx-icon-button relations aria-describedby
+    4 failed: mx-link-button relations aria-labelledby
+    4 failed: mx-link-button relations aria-describedby
+    4 failed: mx-link-icon-button relations aria-labelledby
+    4 failed: mx-link-icon-button relations aria-describedby
+    4 failed: mx-switch-button relations aria-labelledby
+    4 failed: mx-switch-button relations aria-describedby
+    4 failed: mx-switch-icon-button relations aria-labelledby
+    4 failed: mx-switch-icon-button relations aria-describedby
+ webkit:
+  passed 92, failed 48, skipped 7
+    4 failed: mx-button relations aria-labelledby
+    4 failed: mx-button relations aria-describedby
+    4 failed: mx-icon-button relations aria-labelledby
+    4 failed: mx-icon-button relations aria-describedby
+    4 failed: mx-link-button relations aria-labelledby
+    4 failed: mx-link-button relations aria-describedby
+    4 failed: mx-link-icon-button relations aria-labelledby
+    4 failed: mx-link-icon-button relations aria-describedby
+    4 failed: mx-switch-button relations aria-labelledby
+    4 failed: mx-switch-button relations aria-describedby
+    4 failed: mx-switch-icon-button relations aria-labelledby
+    4 failed: mx-switch-icon-button relations aria-describedby
+
+M3: the helper's useConnected(host, resolve) removed.
+ chromium:
+  passed 119, failed 28, skipped 0
+    1 failed: mx-button relations aria-labelledby
+    1 failed: mx-button relations aria-describedby
+    1 failed: mx-icon-button relations aria-labelledby
+    1 failed: mx-icon-button relations aria-describedby
+    1 failed: mx-link-button relations aria-labelledby
+    1 failed: mx-link-button relations aria-describedby
+    1 failed: mx-link-icon-button relations aria-labelledby
+    1 failed: mx-link-icon-button relations aria-describedby
+    1 failed: mx-switch-button relations aria-labelledby
+    1 failed: mx-switch-button relations aria-describedby
+    1 failed: mx-switch-icon-button relations aria-labelledby
+    1 failed: mx-switch-icon-button relations aria-describedby
+    1 failed: mx-button-card relations aria-labelledby
+    1 failed: mx-button-card relations aria-describedby
+    1 failed: mx-link-card relations aria-labelledby
+    1 failed: mx-link-card relations aria-describedby
+    1 failed: mx-fab relations aria-labelledby
+    1 failed: mx-fab relations aria-describedby
+    1 failed: mx-link-fab relations aria-labelledby
+    1 failed: mx-link-fab relations aria-describedby
+    1 failed: mx-list-button-item relations aria-labelledby
+    1 failed: mx-list-button-item relations aria-describedby
+    1 failed: mx-list-link-item relations aria-labelledby
+    1 failed: mx-list-link-item relations aria-describedby
+    1 failed: mx-navigation-item relations aria-labelledby
+    1 failed: mx-navigation-item relations aria-describedby
+    1 failed: mx-search-bar relations aria-labelledby
+    1 failed: mx-search-bar relations aria-describedby
+ firefox:
+  passed 112, failed 28, skipped 7
+    1 failed: mx-button relations aria-labelledby
+    1 failed: mx-button relations aria-describedby
+    1 failed: mx-icon-button relations aria-labelledby
+    1 failed: mx-icon-button relations aria-describedby
+    1 failed: mx-link-button relations aria-labelledby
+    1 failed: mx-link-button relations aria-describedby
+    1 failed: mx-link-icon-button relations aria-labelledby
+    1 failed: mx-link-icon-button relations aria-describedby
+    1 failed: mx-switch-button relations aria-labelledby
+    1 failed: mx-switch-button relations aria-describedby
+    1 failed: mx-switch-icon-button relations aria-labelledby
+    1 failed: mx-switch-icon-button relations aria-describedby
+    1 failed: mx-button-card relations aria-labelledby
+    1 failed: mx-button-card relations aria-describedby
+    1 failed: mx-link-card relations aria-labelledby
+    1 failed: mx-link-card relations aria-describedby
+    1 failed: mx-fab relations aria-labelledby
+    1 failed: mx-fab relations aria-describedby
+    1 failed: mx-link-fab relations aria-labelledby
+    1 failed: mx-link-fab relations aria-describedby
+    1 failed: mx-list-button-item relations aria-labelledby
+    1 failed: mx-list-button-item relations aria-describedby
+    1 failed: mx-list-link-item relations aria-labelledby
+    1 failed: mx-list-link-item relations aria-describedby
+    1 failed: mx-navigation-item relations aria-labelledby
+    1 failed: mx-navigation-item relations aria-describedby
+    1 failed: mx-search-bar relations aria-labelledby
+    1 failed: mx-search-bar relations aria-describedby
+ webkit:
+  passed 112, failed 28, skipped 7
+    1 failed: mx-button relations aria-labelledby
+    1 failed: mx-button relations aria-describedby
+    1 failed: mx-icon-button relations aria-labelledby
+    1 failed: mx-icon-button relations aria-describedby
+    1 failed: mx-link-button relations aria-labelledby
+    1 failed: mx-link-button relations aria-describedby
+    1 failed: mx-link-icon-button relations aria-labelledby
+    1 failed: mx-link-icon-button relations aria-describedby
+    1 failed: mx-switch-button relations aria-labelledby
+    1 failed: mx-switch-button relations aria-describedby
+    1 failed: mx-switch-icon-button relations aria-labelledby
+    1 failed: mx-switch-icon-button relations aria-describedby
+    1 failed: mx-button-card relations aria-labelledby
+    1 failed: mx-button-card relations aria-describedby
+    1 failed: mx-link-card relations aria-labelledby
+    1 failed: mx-link-card relations aria-describedby
+    1 failed: mx-fab relations aria-labelledby
+    1 failed: mx-fab relations aria-describedby
+    1 failed: mx-link-fab relations aria-labelledby
+    1 failed: mx-link-fab relations aria-describedby
+    1 failed: mx-list-button-item relations aria-labelledby
+    1 failed: mx-list-button-item relations aria-describedby
+    1 failed: mx-list-link-item relations aria-labelledby
+    1 failed: mx-list-link-item relations aria-describedby
+    1 failed: mx-navigation-item relations aria-labelledby
+    1 failed: mx-navigation-item relations aria-describedby
+    1 failed: mx-search-bar relations aria-labelledby
+    1 failed: mx-search-bar relations aria-describedby
+
+M4: withoutReferences copies every attribute: (name, value) => value.
+ chromium:
+  passed 147, failed 0, skipped 0
+ firefox:
+  passed 140, failed 0, skipped 7
+ webkit:
+  passed 140, failed 0, skipped 7
+
+M5: the helper's attributeFilter without 'aria-label'.
+  File: tests/slider/slider.browser.test.ts
+ chromium:
+  passed 290, failed 3, skipped 0
+    3 failed: mx-slider name should
+      mx-slider name should follow aria-label at run time without focus
+      mx-slider name should refer to a label beside the aria-label ""
+      mx-slider name should refer to a label beside the aria-label " "
+
+M6: mx-slider's 'focus: resolveReferences' removed from its useEvents on the input.
+  File: tests/slider/slider.browser.test.ts
+ chromium:
+  passed 292, failed 1, skipped 0
+    1 failed: mx-slider name should
+      mx-slider name should read a label that appears later when it takes focus

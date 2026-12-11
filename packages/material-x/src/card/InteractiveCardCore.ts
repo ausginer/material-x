@@ -11,6 +11,10 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { CardLike, CardLikeProps } from './card-like.ts';
 import type { CardCSSProperties } from './card.ts';
@@ -54,7 +58,8 @@ export function useInteractiveCardBehavior(
   target: HTMLAnchorElement | HTMLButtonElement,
   ripple: HTMLElement,
 ): void {
-  useARIA(host, target);
+  useARIA(host, target, withoutReferences);
+  useARIAReferences(host, [target], [target]);
   useFocusForwarding(host, target);
   useRipple(host, ripple, target);
 

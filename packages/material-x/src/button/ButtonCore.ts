@@ -24,6 +24,10 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import { usePress } from './press.ts';
@@ -204,7 +208,8 @@ export function useButtonBehavior(
   onGroupValue?: GroupValueCallback,
   setTabStop?: (isTabStop: boolean) => void,
 ): void {
-  useARIA(host, target);
+  useARIA(host, target, withoutReferences);
+  useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
 

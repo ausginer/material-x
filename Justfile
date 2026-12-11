@@ -166,7 +166,9 @@ typecheck-declarations:
 
 # Format every package, then the repository-level files no package owns.
 # One authority over the whole tree: `oxfmt` writes every file type it
-# supports, Markdown included, so no file is offered to a second formatter.
+# supports, Markdown included, except `.mdx`, so every other file has exactly
+# one formatter and none is offered to two. `.mdx` has none until oxfmt keeps
+# an MDX snippet's code (`repo:RD-158`).
 fmt:
     nx run-many -t fmt --projects=box-quad,core,tproc,drag,vite-custom-element-assets,vite-traits-plugin,macros,size-limit-preset-rolldown,mutator,material-x,site --skipNxCache
     oxfmt . '!packages/**'

@@ -11,6 +11,10 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import {
+  useARIAReferences,
+  withoutReferences,
+} from '../core/utils/useARIAReferences.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { FABLike } from './fab-like.ts';
 import colorStyles from './styles/color/main.css.ts' with { type: 'css' };
@@ -70,7 +74,8 @@ export function useFABBehavior(
   target: HTMLElement,
   ripple: HTMLElement,
 ): void {
-  useARIA(host, target);
+  useARIA(host, target, withoutReferences);
+  useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
 

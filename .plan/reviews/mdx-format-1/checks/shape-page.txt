@@ -1,0 +1,14 @@
+# node .plan/reviews/mdx-format-1/probes/shape-page.ts .docs, on the Storybook built at de1e960cb (nx run @ydinjs/material-x:docs:build), in Chromium
+---
+.avatar {
+  clip-path: var(--md-shape-cookie-9-sided);
+  transition: clip-path 300ms;
+}
+.avatar:hover {
+  clip-path: var(--md-shape-pixel-circle);
+}
+---
+:root {
+  --md-shape-heart: var(--md-shape-circle);
+}
+exit 0

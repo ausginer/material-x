@@ -1,0 +1,14 @@
+press-opacity.browser.test.ts, at 43733289d, in Vitest's Chromium (the `browser` project), read on 2026-12-10.
+Each button is pressed under the pointer by a held real press; `:active` is the host's.
+
+mx-button[color=text] rest: ::before 0, ::after 0.1, --_ripple-opacity .1, :hover false, :active false
+mx-button[color=text] hovered: ::before 0.08, ::after 0.08, --_ripple-opacity .08, :hover true, :active false
+mx-button[color=text] pressed: ::before 0.08, ::after 0.08, --_ripple-opacity .08, :hover true, :active true
+mx-button rest: ::before 0, ::after 0.08, --_ripple-opacity .08, :hover true, :active false
+mx-button hovered: ::before 0.08, ::after 0.08, --_ripple-opacity .08, :hover true, :active false
+mx-button pressed: ::before 0.08, ::after 0.08, --_ripple-opacity .08, :hover true, :active true
+mx-icon-button rest: ::before 0, ::after 0.08, --_ripple-opacity .08, :hover true, :active false
+mx-icon-button hovered: ::before 0.08, ::after 0.08, --_ripple-opacity .08, :hover true, :active false
+mx-icon-button pressed: ::before 0.08, ::after 0.08, --_ripple-opacity .08, :hover true, :active true
+
+The second and third buttons are appended under the pointer that the first left, so they are hovered at rest.
