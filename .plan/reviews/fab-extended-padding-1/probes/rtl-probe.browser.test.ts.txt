@@ -1,0 +1,56 @@
+// Review probe for #712 (not a row): the open large extended FAB in a
+// right-to-left context, its inline padding's transition and its geometry.
+import { describe, expect, it } from 'vitest';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import { nextFrame } from '../browser.ts';
+
+function create(tag: string, extended: string, duration?: string) {
+  const element = document.createElement(tag);
+  element.dir = 'rtl';
+  element.setAttribute('size', 'large');
+  if (duration) element.style.setProperty('--md-fab-unfold-duration', duration);
+  element.innerHTML =
+    '<span slot="icon" style="display:block;inline-size:1em;block-size:1em"></span>Get started';
+  element.setAttribute('extended', extended);
+  document.body.append(element);
+  return element;
+}
+
+const host = (e: HTMLElement) => e.shadowRoot!.querySelector<HTMLElement>('.host')!;
+
+function running(e: HTMLElement) {
+  getComputedStyle(host(e)).transitionProperty;
+  return e
+    .shadowRoot!.getAnimations()
+    .filter((a): a is CSSTransition => a instanceof CSSTransition && a.playState === 'running')
+    .map((a) => `${(a.effect as KeyframeEffect).target!.className}:${a.transitionProperty}`)
+    .sort();
+}
+
+describe.each(['mx-fab', 'mx-link-fab'])('%s rtl probe', (tag) => {
+  it('transitions the inline padding when it opens', async () => {
+    const e = create(tag, 'closed');
+    await nextFrame();
+    getComputedStyle(host(e)).transitionProperty;
+    e.setAttribute('extended', 'open');
+    const r = running(e);
+    console.log(`PROBE ${tag} rtl opening: ${r.join(' ')}`);
+    expect(r).toEqual(expect.arrayContaining(['host:padding-left', 'host:padding-right']));
+    e.remove();
+  });
+
+  it('draws the leading space at the inline start, open', async () => {
+    const e = create(tag, 'open', '0s');
+    await nextFrame();
+    const box = host(e).getBoundingClientRect();
+    const icon = e.querySelector('span')!.getBoundingClientRect();
+    const label = e.shadowRoot!.querySelector('.label')!.getBoundingClientRect();
+    const cs = getComputedStyle(host(e));
+    const reading = [box.right - icon.right, label.left - box.left, cs.paddingLeft, cs.paddingRight];
+    console.log(`PROBE ${tag} rtl open: ${JSON.stringify(reading)}`);
+    expect(reading.slice(0, 2)).toEqual([28, 28]);
+    e.remove();
+  });
+});

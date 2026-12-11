@@ -42,7 +42,8 @@ async function declarationFile(
     let manifest: { exports?: Readonly<Record<string, ExportTarget>> } | null;
     try {
       // oxlint-disable-next-line no-await-in-loop
-      manifest = JSON.parse(await loader.load(join(dir, 'package.json'))) as {
+      const text = await loader.loadDeclared(join(dir, 'package.json'));
+      manifest = JSON.parse(text) as {
         exports?: Readonly<Record<string, ExportTarget>>;
       };
     } catch {
@@ -70,7 +71,8 @@ async function declarationFile(
 
 /**
  * The declarations of module `id`, or `null` when a JavaScript module has no
- * readable `.d.ts`.
+ * readable `.d.ts`. `code` is a text that the analysis already read for its
+ * code; otherwise the module is read as written.
  */
 export async function declarationsOf(
   loader: ModuleLoader,
@@ -78,13 +80,13 @@ export async function declarationsOf(
   code?: string,
 ): Promise<DeclarationScope | null> {
   if (TYPESCRIPT.has(extensionOf(id))) {
-    const program = parseModule(id, code ?? (await loader.load(id)));
+    const program = parseModule(id, code ?? (await loader.loadDeclared(id)));
     return { moduleId: id, program, imports: collectImports(program) };
   }
   const file = await declarationFile(loader, id);
   let text: string;
   try {
-    text = await loader.load(file);
+    text = await loader.loadDeclared(file);
   } catch {
     return null;
   }

@@ -1,0 +1,119 @@
+# RD-157 property 4's places (B7), slot c, 2026-12-11, on 169d1acc9 with the change. Node 26.
+
+## Row 4's new items against 313fcbe19's packages/macros/src/expand.ts (vitest -t places, call.node)
+     × should put ; before a statement that starts with ( after a line with no semicolon 13ms
+     × should put ; before a statement that starts with ( after an object literal with no semicolon 5ms
+     × should put in parentheses an integer before ., which the next character would join 5ms
+     × should put in parentheses an integer right before a name, which the next character would join 3ms
+     × should put in parentheses a name right before a name, which the next character would join 3ms
+     × should put in parentheses a function's first statement that is 'use strict', which would be a directive 3ms
+     × should put in parentheses a module's first statement that is 'use client', and the module has no directive 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  7 failed | 7 passed | 53 skipped (67)
+
+## At the change: packages/macros just test
+      Tests  220 passed (220)   (207 before the change, all unchanged, and 13 new)
+
+## probes/mutate.py, at the change: the five added mutations, and the two older ones of row 4
+## places-no-semicolon (row 4): tests/call.node.test.ts
+     × should put ; before a statement that starts with ( after a line with no semicolon 9ms
+     × should put ; before a statement that starts with ( after an object literal with no semicolon 3ms
+      Tests  2 failed | 65 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+AssertionError: promise rejected "TypeError: {} is not a function" instead of resolving
+## places-semicolon-always (row 4): tests/call.node.test.ts
+     × should write the general rule’s text after a line that ends with ; 9ms
+      Tests  1 failed | 66 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+## places-no-join-parentheses (row 4): tests/call.node.test.ts
+     × should put in parentheses an integer before ., which the next character would join 11ms
+     × should put in parentheses an integer right before a name, which the next character would join 4ms
+     × should put in parentheses a name right before a name, which the next character would join 3ms
+      Tests  3 failed | 64 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "AssertionError: expected [ { code: 'macro… { …(4) }" instead of resolving
+## places-no-directive-parentheses (row 4): tests/call.node.test.ts
+     × should put in parentheses a function's first statement that is 'use strict', which would be a directive 6ms
+     × should put in parentheses a module's first statement that is 'use client', and the module has no directive 8ms
+      Tests  2 failed | 65 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: promise rejected "SyntaxError: Illegal 'use strict' directi…" instead of resolving
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+## places-every-statement-start-string (row 4): tests/call.node.test.ts
+     × should write the general rule’s text a string literal that isn't the whole statement 8ms
+      Tests  1 failed | 66 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+## replacement-as-is (row 4): tests/call.node.test.ts
+     × should write an expression in parentheses 4ms
+     × should write an object literal in parentheses 1ms
+     × should give values that run 4ms
+     × should add one import for two uses, after a hashbang and the directive prologue, under a free name 1ms
+       × should import it again under a free name, under a parameter 1ms
+       × should import it again under a free name, under a block’s constant 1ms
+       × should give the existing import’s name where no scope binds it 1ms
+     × should put ; before a statement that starts with ( after an object literal with no semicolon 1ms
+      Tests  8 failed | 59 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'export const a = 2 * 1 + 2;\n' to be 'export const a = 2 * (1 + 2);\n' // Object.is equality
+AssertionError: expected 'export const a = () => { x: 0 };\n' to be 'export const a = () => ({ x: 0 });\n' // Object.is equality
+AssertionError: expected [ 'value', 4, undefined, 42 ] to deeply equal [ 'value', 6, { x: +0 }, 42 ]
+AssertionError: expected '#!/usr/bin/env node\n\'use strict\';\…' to be '#!/usr/bin/env node\n\'use strict\';\…' // Object.is equality
+AssertionError: expected 'import { helper as helper_1 } from ".…' to be 'import { helper as helper_1 } from ".…' // Object.is equality
+AssertionError: expected 'import { helper as helper_1 } from ".…' to be 'import { helper as helper_1 } from ".…' // Object.is equality
+AssertionError: expected 'import { helper } from \'./h.ts\';\ne…' to be 'import { helper } from \'./h.ts\';\ne…' // Object.is equality
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+## replacement-in-parentheses (row 4): tests/call.node.test.ts
+     × should expand a call of a named import 15ms
+     × should expand a call of an aliased import 3ms
+     × should expand a call of a member of a namespace import 3ms
+     × should expand where a call can stand 5ms
+     × should stay as written when a parameter binds the callee, and the import stays 5ms
+     × should stay as written when a const in a block binds the callee, and the import stays 2ms
+     × should stay as written when a var of the function binds the callee, and the import stays 2ms
+     × should stay as written when a catch parameter binds the callee, and the import stays 2ms
+     × should stay as written when a class's own name binds the callee, and the import stays 2ms
+     × should stay as written when a function expression own name binds the callee, and the import stays 1ms
+     × should stay as written when a const of a switch case binds the callee, and the import stays 1ms
+     × should stay as written when a let of a for binds the callee, and the import stays 1ms
+     × should stay as written when a const of a for-of binds the callee, and the import stays 2ms
+     × should stay as written when a const of a static block binds the callee, and the import stays 1ms
+     × should stay as written when a var of a static block binds the callee, and the import stays 1ms
+     × should stay as written when a const of a namespace binds the callee, and the import stays 1ms
+     × should write a literal as it is 1ms
+     × should write an expression already in parentheses as it is 1ms
+     × should give a name that no binding of the module has 2ms
+     × should write the general rule’s text an integer before a space and . 2ms
+     × should write the general rule’s text an integer before ?. 3ms
+     × should write the general rule’s text a string literal that isn't the whole statement 4ms
+     × should read a named import 2ms
+     × should read a default import 1ms
+     × should read a member of a namespace import 1ms
+     × should read the module's own binding 1ms
+     × should read a name that an arrow function's parameter shadows 1ms
+     × should expand in a decorated member's body, and in the arguments of a call and a decorator that aren't macros 3ms
+     × should run the decorators first, in iteration 1's order, and then the calls in source order 2ms
+     × should remove a call macro's import, and its declaration when it is empty 2ms
+     × should keep the import that the module reads as a value 1ms
+     × should keep a namespace import whose other member the module reads 1ms
+     × should keep an argument's import that the replacement doesn't read 1ms
+      Tests  33 failed | 34 passed (67)
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 'export const a = (\'x\');\n' to be 'export const a = \'x\';\n' // Object.is equality
+AssertionError: expected 'export const top = (\'a\');\nexport f…' to be 'export const top = \'a\';\nexport fun…' // Object.is equality
+AssertionError: expected [ true, false, true ] to deeply equal [ true, true, true ]
+AssertionError: expected 'export const a = (\'value\');\n' to be 'export const a = \'value\';\n' // Object.is equality
+AssertionError: expected 'export const a = ((41 + 1));\n' to be 'export const a = (41 + 1);\n' // Object.is equality
+AssertionError: expected 'const value_1 = 1;\nexport const a = …' to be 'const value_1 = 1;\nexport const a = …' // Object.is equality
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+TypeError: Cannot read properties of null (reading '1')
+AssertionError: expected 'function plain(value) {\n  return () …' to be 'function plain(value) {\n  return () …' // Object.is equality
+AssertionError: expected 'export const first = (x_3);\nclass A …' to be 'export const first = x_3;\nclass A {\…' // Object.is equality
+AssertionError: expected 'import { sum } from \'./m.ts\';\nimpo…' to be 'import { sum } from \'./m.ts\';\nimpo…' // Object.is equality
+AssertionError: expected 'import { nameOf } from \'./m.ts\';\ne…' to be 'import { nameOf } from \'./m.ts\';\ne…' // Object.is equality
+AssertionError: expected 'import * as m from \'./m.ts\';\nexpor…' to be 'import * as m from \'./m.ts\';\nexpor…' // Object.is equality
+AssertionError: expected 'import { T } from \'./t.ts\';\nexport…' to be 'import { T } from \'./t.ts\';\nexport…' // Object.is equality

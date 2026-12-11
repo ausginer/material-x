@@ -119,4 +119,35 @@ describe('the package', () => {
 
     expect(unnamed).toEqual([]);
   });
+
+  it("should export CallContext and the expansion's api types from the published declarations", async () => {
+    /** The names that a published declaration file exports. */
+    const exported = async (file: string) => {
+      const { module } = parseSync(
+        file,
+        await readFile(join(PACKAGE, file), 'utf8'),
+      );
+
+      return module.staticExports.flatMap(({ entries }) =>
+        entries.flatMap(({ exportName }) =>
+          exportName.name ? [exportName.name] : [],
+        ),
+      );
+    };
+
+    const index = await exported('index.d.ts');
+    const vite = await exported('vite.d.ts');
+
+    expect([
+      ['CallContext', 'CallExpression', 'Expression', 'Macro'].filter(
+        (name) => !index.includes(name),
+      ),
+      [
+        'MacrosApi',
+        'ExpansionContext',
+        'ExpandedModule',
+        'DecodedSourceMap',
+      ].filter((name) => !vite.includes(name)),
+    ]).toEqual([[], []]);
+  });
 });

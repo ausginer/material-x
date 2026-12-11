@@ -1,0 +1,145 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './assist-chip.stories';
+
+export const TAG = 'mx-assist-chip';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/chip/assist-chip.js';
+import '@ydinjs/material-x/chip/chip-set.js';`;
+export const usageSnippet = `<mx-chip-set aria-label="Trip actions">
+  <mx-assist-chip>
+    <mx-icon slot="icon" aria-hidden="true">event</mx-icon>
+    Add to calendar
+  </mx-assist-chip>
+  <mx-assist-chip>Get directions</mx-assist-chip>
+</mx-chip-set>`;
+export const menuSnippet = `chip.addEventListener('click', () => {
+  menu.showPopover({ source: chip });
+});`;
+
+<Meta of={Stories} />
+
+# Assist Chip
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use for a contextual action that helps the person with the current task, such as **Add to calendar** under an event's details.
+- Start the label with a verb, as a button's: **Get**, **Add**, **Share**.
+- Show assist chips in a set, after the primary content they act on, such as below a card.
+
+## When not to use
+
+- An action that ends a task or moves the person to its next step. Use `mx-button`: chips aren't buttons, and a final or main action is a button.
+- A suggestion that the product generates, such as a reply. Use `mx-suggestion-chip`.
+- Turning a filter on and off. Use `mx-filter-chip`.
+- Something that the person entered. Use `mx-input-chip`.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+Chips appear in a set, `mx-chip-set`, which the page names with `aria-label` or `aria-labelledby`. A single chip by itself isn't Material's pattern.
+
+## Variants
+
+### Flat
+
+<Canvas of={Stories.Flat} />
+
+### Elevated
+
+Use `elevated` only on an image or a dynamic background, where a flat chip's outline doesn't separate it from what is under it.
+
+<Canvas of={Stories.Elevated} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+## Opening a menu
+
+The chip has nothing of its own for a popover. A `click` listener opens one, such as `mx-menu`, with the chip as its source:
+
+<Source code={menuSnippet} language="js" />
+
+<Canvas of={Stories.WithMenu} />
+
+## States
+
+Use the live example below to inspect interaction states:
+
+- click, or press `Space` or `Enter`, to activate the chip, which fires one `click`
+- hover with a pointer to inspect the state layer, and the elevation of an elevated chip
+- move focus with `Tab` and the arrow keys to inspect the focus indicator
+
+<LinkTo kind="Chip/Assist" story="Playground">
+  Playground
+</LinkTo>
+
+## Accessibility
+
+- **Semantics:** the chip is a native `<button>`. Activation is the button's: a press, `Enter` and `Space` fire one `click`, and the page answers it.
+- **Name:** the label in the default slot names the chip.
+- **Icon:** a leading icon is decoration. Give it `aria-hidden="true"`, so that it isn't read with the label.
+- **In a set:** the set is one tab stop, and the arrow keys move between its chips. `mx-chip-set`'s page describes the keyboard.
+- **Showing that chips act:** Material asks for a second sign that chips are interactive, for people with low vision or cognitive disabilities: a label before the set, page context such as **Filter results**, a label that names an action, or a leading icon.
+- **Press target:** the chip takes presses in a target 48 px high, centred on its box, and 48 px wide when the chip is narrower, without changing its layout: 8 px above and below it. The set's 8 px between chips and 16 px between rows keep each target out of a neighbour's box. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end padding edge, it lengthens the scrollable area by as much as it reaches past the box, up to 8 px: a container whose block-end padding is at least 8 px doesn't scroll for it.
+- **Disabled:** `disabled` disables the button: it leaves the tab order, fires no `click`, and a set's arrow keys skip it.
+
+## Content guidelines
+
+- Begin the label with a short verb.
+- Change the label when the state changes, such as **Save** to **Saved**.
+- Keep labels short, about 20 characters or fewer. A label wider than the chip's space ends with an ellipsis.
+
+## Anatomy
+
+- `default` slot: the label.
+- `icon` slot: a leading icon, 18 px.
+- `impl` CSS part: the native button, which is the chip's box and its focus target.
+
+## Theming
+
+- The chip draws Material's assist chip tokens, flat or elevated.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/chips/overview](https://m3.material.io/components/chips/overview)
+- Material 3 guidelines: [https://m3.material.io/components/chips/guidelines](https://m3.material.io/components/chips/guidelines)
+- Deltas:
+  - The chip's corners are 8 px in every state, as the page's figures draw them.
+  - No link form yet.
+  - No progress state and no dragged state.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

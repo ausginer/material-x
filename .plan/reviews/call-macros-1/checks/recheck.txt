@@ -1,0 +1,190 @@
+# The reviewer's recheck readings for #699, in slot d at 07c3bd26e, Node v26.13.1, on 2026-12-11.
+
+# The test suites, after each package's build
+macros:  Test Files  5 passed (5)
+macros:       Tests  220 passed (220)
+vite-traits-plugin: 7 runs of just test: 5 gave 314 passed; 2 gave 313 passed and 1 failed. The first, right after the build, wasn't read for its row; the second was:
+  tests/declarations.node.test.ts:240 > ... should typecheck a component that composes both traits and declares its own #x: Error: Test timed out in 5000ms (5499ms)
+  that row alone, 4 runs each: at 07c3bd26e 3238, 3093, 4214, 2939 ms; at c52e80822 (the branch's merge of main) 2595, 4204, 2435, 2729 ms
+
+# node ../../.plan/reviews/call-macros-1/probes/replacement.ts, from packages/macros (the feature proof's probe, its runner reading an aliased import)
+## a literal before a member access
+  < import { answer } from './m.ts';
+  < const result = answer().toFixed(1);
+  expected result: 42.0
+  > const result = (42).toFixed(1);
+  result: 42.0
+## a statement after a line with no semicolon
+  < import { check } from './m.ts';
+  < const f = (v) => 'called with ' + v
+  < let result = f
+  < check('x')
+  < result = typeof result
+  expected result: function
+  > const f = (v) => 'called with ' + v
+  > let result = f
+  > ;('x' || 'failed')
+  > result = typeof result
+  result: function
+## addImport's existing import, where a parameter shadows it
+  < import { helper } from './h.ts';
+  < import { helperCall } from './m.ts';
+  < const read = helper;
+  < function g(helper) {
+  <   return helperCall();
+  < }
+  < const result = g(() => 'parameter');
+  expected result: imported
+  > import { helper as helper_1 } from "./h.ts";
+  > import { helper } from './h.ts';
+  > const read = helper;
+  > function g(helper) {
+  >   return (helper_1());
+  > }
+  > const result = g(() => 'parameter');
+  result: imported
+
+# node ../../.plan/reviews/call-macros-1/probes/recheck-places.ts, from packages/macros
+## after a directive with no semicolon
+  expected result: undefined
+  > import { answer, key, name, nameOf } from './m.ts';
+  > function g() {
+  >   'use strict'
+  >   ;(1 || 'failed')
+  >   return typeof this
+  > }
+  > const result = g()
+  result: undefined
+## after a line that ends with a comment
+  expected result: function
+  > import { answer, key, name, nameOf } from './m.ts';
+  > const f = (v) => 'called with ' + v
+  > let result = f // the function
+  > ;('x' || 'failed')
+  > result = typeof result
+  result: function
+## as an if's body, after a line with no semicolon
+  expected result: function
+  > import { answer, key, name, nameOf } from './m.ts';
+  > const f = (v) => 'called with ' + v
+  > let result = f
+  > if (true) ('x' || 'failed')
+  > result = typeof result
+  result: function
+## as a case's statement, after one with no semicolon
+  expected result: function
+  > import { answer, key, name, nameOf } from './m.ts';
+  > const f = (v) => 'called with ' + v
+  > let result
+  > switch (1) {
+  >   case 1:
+  >     result = f
+  >     ;('x' || 'failed')
+  > }
+  > result = typeof result
+  result: function
+## as a labelled statement
+  expected result: function
+  > import { answer, key, name, nameOf } from './m.ts';
+  > const f = (v) => 'called with ' + v
+  > let result = f
+  > L: ('x' || 'failed')
+  > result = typeof result
+  result: function
+## a string as a statement after a default parameter
+  expected result: 1
+  > import { answer, key, name, check } from './m.ts';
+  > function g(a = 1) {
+  >   ('x')
+  >   return a
+  > }
+  > const result = g()
+  result: 1
+## a name right before 'in', and a string with a space before it
+  expected result: true,true
+  > import { answer, check, nameOf } from './m.ts';
+  > const map = { a: 1 }
+  > const result = ['a' in map, (map)instanceof Object].join()
+  result: true,true
+## a number before a member access through a space and through ?.
+  expected result: 42.0,42.00
+  > import { key, name, check, nameOf } from './m.ts';
+  > const result = [42 .toFixed(1), 42?.toFixed(2)].join()
+  result: 42.0,42.00
+## a number before a template
+  expected result: TypeError
+  > import { key, name, check, nameOf } from './m.ts';
+  > const tag = (s) => s.raw[0]
+  > const result = typeof 42`x`
+  result: throws TypeError: 42 is not a function
+
+# python3 .plan/call-macros-1/probes/mutate.py, every mutation, from the repository's root
+## decorator-call-is-use (row 1): tests/call.node.test.ts
+      Tests  3 failed | 64 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+## shadowed-callee-is-use (row 1): tests/call.node.test.ts
+      Tests  12 failed | 55 passed (67)
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+## unexported-name-is-missing (row 2): tests/plugin.node.test.ts tests/call.node.test.ts
+      Tests  3 failed | 93 passed (96)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+## run-before-allow (row 2): tests/plugin.node.test.ts
+      Tests  2 failed | 27 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## lookup-per-call (row 3): tests/plugin.node.test.ts
+      Tests  1 failed | 28 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## builtin-is-unresolved (row 3): tests/plugin.node.test.ts
+      Tests  2 failed | 27 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## replacement-as-is (row 4): tests/call.node.test.ts
+      Tests  8 failed | 59 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+## replacement-in-parentheses (row 4): tests/call.node.test.ts
+      Tests  33 failed | 34 passed (67)
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+## nested-expands (row 6): tests/call.node.test.ts
+      Tests  2 failed | 65 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## calls-before-decorators (row 7): tests/call.node.test.ts
+      Tests  1 failed | 66 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## argument-import-removed (row 8): tests/call.node.test.ts
+      Tests  1 failed | 66 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## loader-without-expansion (row 10): tests/builds.node.test.ts
+      Tests  17 failed | 39 passed (56)
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+## expansion-in-own-context (row 10): tests/builds.node.test.ts
+      Tests  1 failed | 55 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## place-not-through-expansion (row 10): tests/builds.node.test.ts
+      Tests  1 failed | 55 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## places-no-semicolon (row 4): tests/call.node.test.ts
+      Tests  2 failed | 65 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## places-semicolon-always (row 4): tests/call.node.test.ts
+      Tests  1 failed | 66 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## places-no-join-parentheses (row 4): tests/call.node.test.ts
+      Tests  3 failed | 64 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+## places-no-directive-parentheses (row 4): tests/call.node.test.ts
+      Tests  2 failed | 65 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+## places-every-statement-start-string (row 4): tests/call.node.test.ts
+      Tests  1 failed | 66 passed (67)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+## add-import-ignores-scope (row reviewer-2): tests/call.node.test.ts tests/expand.node.test.ts
+      Tests  3 failed | 128 passed (131)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+## descriptor-read-expanded (row 10): tests/builds.node.test.ts
+      Tests  5 failed | 51 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+## alias-read-expanded (row 10): tests/builds.node.test.ts
+      Tests  5 failed | 51 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+## api-map-native (row 11): tests/plugin.node.test.ts
+      Tests  1 failed | 28 passed (29)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯

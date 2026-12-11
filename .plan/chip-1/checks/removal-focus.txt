@@ -1,0 +1,71 @@
+# chromium 158.0.8127.18
+## removed in the keydown handler
+  focused: b>x
+  keydown: remove
+  focusout target b related null isConnected true; active body
+  after remove(); active body
+  slotchange; active body
+  final: active body
+## removed in a 50 ms timeout
+  focused: b>x
+  timeout: remove; active b>x
+  focusout target b related null isConnected true; active body
+  after remove(); active body
+  slotchange; active body
+  final: active body
+## removed in a timeout after a real Tab out of the set
+  focused: b>x
+  focusout target b related c isConnected true; active body
+  focusin c
+  focusout target c related after isConnected true; active body
+  document focusin after
+  timeout: remove; active after
+  after remove(); active after
+  slotchange; active after
+  final: active after
+# firefox 159.0
+## removed in the keydown handler
+  focused: b>x
+  keydown: remove
+  after remove(); active body
+  slotchange; active body
+  final: active body
+## removed in a 50 ms timeout
+  focused: b>x
+  timeout: remove; active b>x
+  after remove(); active body
+  slotchange; active body
+  final: active body
+## removed in a timeout after a real Tab out of the set
+  focused: b>x
+  focusout target b related c isConnected true; active body
+  focusin c
+  focusout target c related after isConnected true; active body
+  document focusin after
+  timeout: remove; active after
+  after remove(); active after
+  slotchange; active after
+  final: active after
+# webkit 27.2
+## removed in the keydown handler
+  focused: b>x
+  keydown: remove
+  after remove(); active body
+  slotchange; active body
+  final: active body
+## removed in a 50 ms timeout
+  focused: b>x
+  timeout: remove; active b>x
+  after remove(); active body
+  slotchange; active body
+  final: active body
+## removed in a timeout after a real Tab out of the set
+  focused: b>x
+  focusout target b related c isConnected true; active body
+  focusin c
+  focusout target c related after isConnected true; active body
+  document focusin after
+  timeout: remove; active after
+  after remove(); active after
+  slotchange; active after
+  final: active after

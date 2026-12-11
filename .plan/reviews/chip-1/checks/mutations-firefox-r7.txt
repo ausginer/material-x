@@ -1,0 +1,6 @@
+## R7 (firefox):  1 file changed, 1 insertion(+)
+      Tests  87 passed | 6 skipped (93)
+ Test Files  1 passed (1)
+## R7 (firefox):  1 file changed, 1 insertion(+)
+      Tests  87 passed | 6 skipped (93)
+ Test Files  1 passed (1)

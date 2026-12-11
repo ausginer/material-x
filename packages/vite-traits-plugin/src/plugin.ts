@@ -160,8 +160,79 @@ function lowered(id: string, code: string): string {
   return lowering(id, code)?.toString() ?? code;
 }
 
-/** A loader through the host's resolver, and Node's for `@ydinjs/*` packages. */
-function hostLoader(context: PluginContext): ModuleLoader {
+/**
+ * A module's text with its macros expanded, and its source map with its
+ * mappings decoded, as the `api` gives them.
+ */
+type Expansion = Readonly<{
+  code: string;
+  map: Readonly<{ mappings: DecodedMappings }>;
+}>;
+
+/**
+ * The `api` of `@ydinjs/macros`'s expansion plugin, which `macros()` names
+ * `ydinjs-macros`. The flattener doesn't depend on the package, so it states
+ * what it reads of the `api` here.
+ */
+type MacrosApi = Readonly<{
+  expand(
+    context: PluginContext,
+    code: string,
+    id: string,
+  ): Promise<Expansion | undefined>;
+}>;
+
+/** The expansion plugin among a build's plugins, by its name. */
+function macrosApi(plugins: unknown): MacrosApi | undefined {
+  const list: unknown[] = Array.isArray(plugins) ? plugins.flat(Infinity) : [];
+  const found = list.find(
+    (plugin) =>
+      typeof plugin === 'object' &&
+      plugin !== null &&
+      (plugin as { name?: unknown }).name === 'ydinjs-macros',
+  ) as { api?: MacrosApi } | undefined;
+
+  return found?.api;
+}
+
+/** A decoded source map's mappings: per line, `[column, source, line, column]`. */
+type DecodedMappings = ReadonlyArray<ReadonlyArray<readonly number[]>>;
+
+/**
+ * The place, `[line, column]` from 0, in the source of decoded `mappings`, of
+ * a generated place. A misuse is outside the edits, so the segment that starts
+ * its text carries it; a place with no segment stays.
+ */
+function originalPlace(
+  mappings: DecodedMappings,
+  line: number,
+  column: number,
+): [number, number] {
+  const segment = mappings[line]?.findLast(([start]) => start! <= column);
+
+  return segment && segment.length >= 4
+    ? [segment[2]!, segment[3]! + column - segment[0]!]
+    : [line, column];
+}
+
+/**
+ * A loader through the host's resolver, and Node's for `@ydinjs/*` packages.
+ * It reads a module for its code with the build's macros expanded, when the
+ * build has `@ydinjs/macros`'s expansion, in `context`, so the component that
+ * `context` transforms watches the macro modules that the expansion uses. It
+ * reads a module for what it declares as written: the expansion resolves a
+ * macro's import through the host, and on Vite's dev server a resolution
+ * from a module that the host never loads registers a dependency that the
+ * optimizer didn't find, which reloads the page.
+ */
+function hostLoader(
+  context: PluginContext,
+  macros: MacrosApi | undefined,
+): ModuleLoader &
+  Readonly<{ place(file: string, pos: number): Promise<string> }> {
+  // The expansions that the loader read, by module.
+  const expansions = new Map<string, Expansion>();
+
   return {
     resolve: async (specifier, importer) => {
       const resolved = await context.resolve(specifier, importer, {
@@ -185,38 +256,47 @@ function hostLoader(context: PluginContext): ModuleLoader {
       }
       return null;
     },
-    load: async (id) => lowered(id, await readFile(id, 'utf8')),
+    load: async (id) => {
+      const code = await readFile(id, 'utf8');
+      const expansion = await macros?.expand(context, code, id);
+
+      if (expansion) {
+        expansions.set(id, expansion);
+      }
+
+      return lowered(id, expansion?.code ?? code);
+    },
+    loadDeclared: async (id) => lowered(id, await readFile(id, 'utf8')),
+    /**
+     * Offset `pos` of the text that the loader read from module `file`, as
+     * `file:line:column` of the file as written, each from 1, as an editor
+     * opens it. The place is mapped back through the lowering of layer (b),
+     * and then through the macros' expansion when the loader read the module
+     * for its code. A misuse is reported only from such a read.
+     */
+    place: async (file, pos) => {
+      const expansion = expansions.get(file);
+      const code = expansion?.code ?? (await readFile(file, 'utf8'));
+      const magic = lowering(file, code);
+      const lines = (magic?.toString() ?? code).slice(0, pos).split('\n');
+      let line = lines.length - 1;
+      let column = lines.at(-1)!.length;
+
+      if (magic) {
+        [line, column] = originalPlace(
+          magic.generateDecodedMap({ hires: true }).mappings,
+          line,
+          column,
+        );
+      }
+
+      if (expansion) {
+        [line, column] = originalPlace(expansion.map.mappings, line, column);
+      }
+
+      return `${file}:${line + 1}:${column + 1}`;
+    },
   };
-}
-
-/**
- * Offset `pos` of the text that the flattener read from module `file`, as
- * `file:line:column` of the file as written, each from 1, as an editor opens
- * it. When the flattener read the module with layer (b) lowered, the place is
- * mapped back through the lowering's edits.
- */
-async function place(file: string, pos: number): Promise<string> {
-  const code = await readFile(file, 'utf8');
-  const magic = lowering(file, code);
-  const lines = (magic?.toString() ?? code).slice(0, pos).split('\n');
-  let line = lines.length - 1;
-  let column = lines.at(-1)!.length;
-
-  if (magic) {
-    // Each segment is `[generated column, source, line, column]`, from 0. A
-    // misuse is outside the edits, so the segment that starts its text
-    // carries it to the file.
-    const segment = magic
-      .generateDecodedMap({ hires: true })
-      .mappings[line]?.findLast(([start]) => start! <= column);
-
-    if (segment) {
-      column = segment[3]! + column - segment[0]!;
-      line = segment[2]!;
-    }
-  }
-
-  return `${file}:${line + 1}:${column + 1}`;
 }
 
 /** Analyzes one composition into what lowering reads. */
@@ -381,6 +461,8 @@ export function lowerForAnalysis(id: string, code: string): string {
  */
 export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
   let kind: BuildKind = 'library';
+  // The expansion of `@ydinjs/macros`, when the build has it.
+  let macros: MacrosApi | undefined;
 
   // Per module id, the names that the classes whose `export` the `load` stage
   // moved are exported as.
@@ -455,7 +537,16 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           .toString(),
       };
     },
+    // Vite's build and dev server give the plugins here, and rolldown, which
+    // tsdown runs, gives them to `options`.
+    options(input) {
+      macros = macrosApi(input.plugins) ?? macros;
+
+      return null;
+    },
     configResolved(config) {
+      macros = macrosApi(config.plugins) ?? macros;
+
       if (config.command === 'serve') {
         kind = 'serve';
       } else {
@@ -495,7 +586,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
       if (!isCandidate(cleanId)) {
         return null;
       }
-      const loader = hostLoader(this);
+      const loader = hostLoader(this, macros);
       if (
         !TRAIT_WORD.test(code) &&
         !code.includes('compose(') &&
@@ -543,7 +634,7 @@ export function viteTraitsPlugin(): Array<Plugin & RolldownPlugin> {
           return this.error(
             diagnosticText(
               error.code,
-              `${error.message}, at ${await place(error.id, error.pos!)}`,
+              `${error.message}, at ${await loader.place(error.id, error.pos!)}`,
             ),
           );
         }

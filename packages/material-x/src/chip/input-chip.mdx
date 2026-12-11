@@ -1,0 +1,161 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './input-chip.stories';
+
+export const TAG = 'mx-input-chip';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/chip/input-chip.js';
+import '@ydinjs/material-x/chip/chip-set.js';`;
+export const usageSnippet = `<p id="recipients-label">To</p>
+<mx-chip-set aria-labelledby="recipients-label">
+  <mx-input-chip removelabel="Remove Ping Qiang">
+    <img slot="avatar" src="ping.jpg" alt="" />
+    Ping Qiang
+  </mx-input-chip>
+</mx-chip-set>
+<p id="recipients-status" role="status" class="visually-hidden"></p>`;
+export const removeSnippet = `set.addEventListener('remove', (event) => {
+  const chip = event.target;
+  const message = \`Removed \${chip.textContent.trim()}\`;
+  chip.remove();
+  if (document.ariaNotify) {
+    document.ariaNotify(message);
+  } else {
+    document.querySelector('#recipients-status').textContent = message;
+  }
+});`;
+export const removeOnlySnippet = `<mx-chip-set aria-label="Tags">
+  <mx-input-chip removeonly removelabel="Remove Travel">Travel</mx-input-chip>
+  <mx-input-chip removeonly removelabel="Remove Food">Food</mx-input-chip>
+</mx-chip-set>`;
+
+<Meta of={Stories} />
+
+# Input Chip
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## When to use
+
+- Use for discrete pieces of information that the person entered, such as the recipients of a message or the tags of an entry.
+- Use when the person can remove an entry: the chip always has a remove button.
+
+## When not to use
+
+- An action. Use `mx-assist-chip`, or `mx-button` for a final or main action: chips aren't buttons.
+- A suggestion that the product generates. Use `mx-suggestion-chip`.
+- Turning a filter on and off. Use `mx-filter-chip`.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Removing a chip
+
+The page removes the chip. A press on the remove button, `Enter` or `Space` on it, and `Backspace` or `Delete` on either of the chip's buttons fire `remove` at the chip. The event bubbles and isn't cancelable, and the chip changes nothing: remove the element in the handler, or later, or keep it.
+
+- **`removelabel`** is the remove button's accessible name, and it is required. Write it in the page's language, with the chip's content, such as _Remove Ping Qiang_. The chip writes no text of its own.
+- **Focus:** when the page removes a chip that has focus in a set, the set moves focus to the chip that takes its place, or to the previous chip when the removed one was last. When focus has left the chip before the removal, the set moves nothing. When no chip remains, the page moves focus.
+- **The announcement is the page's.** The chip and the set announce nothing. Announce the removal with `document.ariaNotify()` where the engine has it, and with a polite live region of the page where it doesn't, such as the `role="status"` element above:
+
+<Source code={removeSnippet} language="js" />
+
+<Canvas of={Stories.Recipients} />
+
+## Variants
+
+### Remove-only
+
+Use `removeonly` when removal is the chip's only action, such as a tag in a form. The primary button is inert: it doesn't take focus or presses, and its content isn't read. The remove button is the chip's one focus stop, with its focus indicator along the chip's shape, so the whole chip reads as one element. `removelabel` then holds the label's text, such as _Remove Travel_.
+
+<Source code={removeOnlySnippet} language="html" />
+
+<Canvas of={Stories.RemoveOnly} />
+
+### With icon
+
+<Canvas of={Stories.WithIcon} />
+
+### Disabled
+
+<Canvas of={Stories.Disabled} />
+
+## States
+
+Use the live example below to inspect interaction states:
+
+- click the label, or press `Space` or `Enter` on the primary button, to fire `click`
+- click the remove icon, or press `Backspace` or `Delete`, to fire `remove`
+- hover with a pointer to inspect the state layer
+- move focus with `Tab` and the arrow keys to inspect each button's focus indicator
+
+<LinkTo kind="Chip/Input" story="Playground">
+  Playground
+</LinkTo>
+
+## Accessibility
+
+- **Semantics:** the chip has two native `<button>`s: the primary button, named by the label, whose `click` is the page's, such as editing the entry, and the remove button, named by `removelabel`. The remove button fires no `click` at the host, so a `click` listener on the chip runs only for the primary action.
+- **Keyboard:** `ArrowRight` and `ArrowLeft` move between the two buttons, mirrored in right-to-left text. Outside a set, each button is a tab stop. In a set, the chip's two buttons are two of the set's actions, and the set is one tab stop. `mx-chip-set`'s page describes the keyboard.
+- **Images and icons:** an avatar is decoration, so give it `alt=""`. Give a leading icon `aria-hidden="true"`.
+- **Press target:** each button takes presses in a target 48 px high, centred on the chip's box, without changing its layout: 8 px above and below the chip. The remove button's target is 48 by 48 px, centred on its 18 px icon, above the primary button's, so it reaches 7 px past the chip's inline end. A chip with a primary action is at least 88 px wide, so that the primary button keeps a part of the chip outside the remove button's target. A remove-only chip has no such minimum. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there. A control nearer to another control than the target's reach gives up the band between them to the one painted later, even inside its own box. Where the target reaches past a scroll container's block-end or inline-end padding edge, it lengthens the scrollable area by as much as it reaches past the box, up to 8 px at the block end and 7 px at the inline end: a container whose padding is at least that much doesn't scroll for it.
+- **Disabled:** `disabled` disables both buttons: the chip leaves the tab order, and fires no `click` and no `remove`.
+
+## Content guidelines
+
+- Use the entry's own text as the label, such as a person's name or an address.
+- Name the remove button with the action and the chip's content.
+
+## Anatomy
+
+- `avatar` slot: a circular image, 24 px, such as a person's picture.
+- `icon` slot: a leading icon, 18 px.
+- `default` slot: the label.
+- `impl` CSS part: the primary button.
+- `remove` CSS part: the remove button, which draws a close icon of the package's own.
+
+The chip's host is its box and draws its container, around both buttons.
+
+## Theming
+
+- The chip draws Material's input chip tokens. An input chip is flat, and has no `elevated`.
+- Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/chips/overview](https://m3.material.io/components/chips/overview)
+- Material 3 guidelines: [https://m3.material.io/components/chips/guidelines](https://m3.material.io/components/chips/guidelines)
+- Deltas:
+  - The page removes the chip, and the page announces the removal.
+  - The chip's corners are 8 px in every state, as the page's figures draw them.
+  - No selected state, no editing, no dragged state, and no chips inside a text field.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

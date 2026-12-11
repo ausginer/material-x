@@ -3,6 +3,8 @@ import type Card from '../src/card/card.ts';
 import '../src/card/card.ts';
 import type Checkbox from '../src/checkbox/checkbox.ts';
 import '../src/checkbox/checkbox.ts';
+import type InputChip from '../src/chip/input-chip.ts';
+import '../src/chip/input-chip.ts';
 import { restoredReset } from './browser.ts';
 
 /** A universal reset as Tailwind's preflight writes it. */
@@ -32,6 +34,14 @@ function createCard(): Card {
   return card;
 }
 
+function createInputChip(): InputChip {
+  const chip = document.createElement('mx-input-chip');
+  chip.textContent = 'Ping Qiang';
+  document.body.append(chip);
+  onTestFinished(() => chip.remove());
+  return chip;
+}
+
 /** The border width of the checkbox's container, its `::after`. */
 function containerBorder(checkbox: Checkbox): string {
   return getComputedStyle(checkbox, '::after').borderTopWidth;
@@ -55,6 +65,19 @@ describe('preflight-restore.css', () => {
     expect({
       reset,
       restored: containerBorder(createCheckbox()),
+    }).toStrictEqual({ reset: '0px', restored: own });
+  });
+
+  it("should give back the input chip's outline, which its host draws, that the reset sets to 0", () => {
+    const outline = (chip: InputChip) => getComputedStyle(chip).borderTopWidth;
+    const own = outline(createInputChip());
+    addPageStyle(`@layer base { ${RESET} }`);
+    const reset = outline(createInputChip());
+    addPageStyle(restoredReset(RESET));
+
+    expect({
+      reset,
+      restored: outline(createInputChip()),
     }).toStrictEqual({ reset: '0px', restored: own });
   });
 

@@ -71,6 +71,8 @@ export const fabAllowedTokensSelector: GroupSelector =
     'label-text',
     'direction',
     'icon-label-space',
+    'leading-space',
+    'trailing-space',
     'gap',
     'elevation.default',
     'elevation.hovered',

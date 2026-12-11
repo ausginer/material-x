@@ -1,0 +1,66 @@
+# The row 'should start the neighbours’ springs in the task of the member’s, for a press and for its release' of packages/material-x/tests/button/press.spec.browser.test.ts, on origin/main at 95685845e with the row added.
+# MX_TEST_ENGINES=chromium,firefox,webkit vitest run --project spec --project spec/firefox --project spec/webkit <file> -t 'task of the member', unmutated and under #709 r0's two mutations of src/button-group/button-group.ts, restored after each run.
+## unmutated
+      Tests  3 passed | 198 skipped (201)
+## squeeze-next-frame
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+AssertionError: expected { Object (onPress, onRelease) } to deeply equal { …(2) }
+    "onPress": [
+      [
+    "onRelease": [
+      [
+    700|     expect({ onPress, onRelease }).toEqual({
+    701|       onPress: expected,
+    702|       onRelease: expected,
+ FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+AssertionError: expected { Object (onPress, onRelease) } to deeply equal { …(2) }
+    "onPress": [
+      [
+    "onRelease": [
+      [
+    700|     expect({ onPress, onRelease }).toEqual({
+    701|       onPress: expected,
+    702|       onRelease: expected,
+ FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+AssertionError: expected { Object (onPress, onRelease) } to deeply equal { …(2) }
+    "onPress": [
+      [
+    "onRelease": [
+      [
+    700|     expect({ onPress, onRelease }).toEqual({
+    701|       onPress: expected,
+    702|       onRelease: expected,
+      Tests  3 failed | 198 skipped (201)
+## squeeze-late
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+AssertionError: expected { Object (onPress, onRelease) } to deeply equal { …(2) }
+    "onPress": [
+      [
+    "onRelease": [
+      [
+    700|     expect({ onPress, onRelease }).toEqual({
+    701|       onPress: expected,
+    702|       onRelease: expected,
+ FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+AssertionError: expected { Object (onPress, onRelease) } to deeply equal { …(2) }
+    "onPress": [
+      [
+    "onRelease": [
+      [
+    700|     expect({ onPress, onRelease }).toEqual({
+    701|       onPress: expected,
+    702|       onRelease: expected,
+ FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+AssertionError: expected { Object (onPress, onRelease) } to deeply equal { …(2) }
+    "onPress": [
+      [
+    "onRelease": [
+      [
+    700|     expect({ onPress, onRelease }).toEqual({
+    701|       onPress: expected,
+    702|       onRelease: expected,
+      Tests  3 failed | 198 skipped (201)

@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
 import { nextFrame, pixels, resolveComputed } from '../browser.ts';
 import { expectedLayers, renderedLayers } from '../support/elevation-layers.ts';
 import {
@@ -11,25 +12,27 @@ import {
 } from './fab.spec.fixtures.ts';
 
 type FABOptions = Readonly<{
+  tag?: 'mx-fab' | 'mx-link-fab';
   color?: string | null;
   tonal?: boolean;
   size?: string | null;
-  extended?: boolean;
+  extended?: 'open' | 'closed' | null;
 }>;
 
 /**
- * An `mx-fab` with a slotted icon one `em` square, so the icon's box is the
- * icon size that the FAB gives it, and with a label when it is extended. It
- * unfolds and changes its level at once, so a row reads the final geometry and
- * the hovered level without waiting on a transition.
+ * An `mx-fab`, or the `tag` given, with a slotted icon one `em` square, so the
+ * icon's box is the icon size that the FAB gives it, and with a label when it
+ * is extended. It unfolds and changes its level at once, so a row reads the
+ * final geometry and the hovered level without waiting on a transition.
  */
 async function createFAB({
+  tag = 'mx-fab',
   color = null,
   tonal = false,
   size = null,
-  extended = false,
+  extended = null,
 }: FABOptions = {}): Promise<HTMLElement> {
-  const fab = document.createElement('mx-fab');
+  const fab = document.createElement(tag);
   const icon = document.createElement('span');
   icon.slot = 'icon';
   icon.style.cssText =
@@ -47,7 +50,7 @@ async function createFAB({
   fab.toggleAttribute('tonal', tonal);
 
   if (extended) {
-    fab.setAttribute('extended', 'open');
+    fab.setAttribute('extended', extended);
     fab.append('Compose');
   }
 
@@ -164,7 +167,7 @@ describe.each(FAB_COLOR_CASES)(
         'label-text.color',
         'icon.color',
       ]);
-      const fab = await createFAB({ ...options, extended: true });
+      const fab = await createFAB({ ...options, extended: 'open' });
 
       expect([
         getComputedStyle(boxOf(fab)).backgroundColor,
@@ -184,7 +187,9 @@ describe.each(FAB_COLOR_CASES)(
       const level = await materialToken(
         `${testCase.extendedSet}.hovered.container.elevation`,
       );
-      const box = await hover(await createFAB({ ...options, extended: true }));
+      const box = await hover(
+        await createFAB({ ...options, extended: 'open' }),
+      );
 
       await expect
         .poll(() => renderedLayers(box))
@@ -197,7 +202,7 @@ describe.each(FAB_COLOR_CASES)(
       const values = await contract('fab.extended.small', [
         'label-text.line-height',
       ]);
-      const fab = await createFAB({ ...options, extended: true });
+      const fab = await createFAB({ ...options, extended: 'open' });
 
       expect(getComputedStyle(labelOf(fab)).lineHeight).toBe(
         resolveComputed(
@@ -260,7 +265,7 @@ describe.each(FAB_SIZE_CASES)(
       ]);
       const fab = await createFAB({
         size: testCase.attribute,
-        extended: true,
+        extended: 'open',
       });
 
       expect([
@@ -289,7 +294,7 @@ describe.each(FAB_SIZE_CASES)(
       ]);
       const fab = await createFAB({
         size: testCase.attribute,
-        extended: true,
+        extended: 'open',
       });
       // The label would inherit these if it didn't read its own tokens.
       fab.style.fontFamily = 'monospace';
@@ -329,7 +334,7 @@ describe.each(FAB_SIZE_CASES)(
       ]);
       const fab = await createFAB({
         size: testCase.attribute,
-        extended: true,
+        extended: 'open',
       });
 
       expect(
@@ -337,52 +342,60 @@ describe.each(FAB_SIZE_CASES)(
           iconOf(fab).getBoundingClientRect().right,
       ).toBeCloseTo(pixels(values['icon-label-space']!), 3);
     });
-
-    // Material's extended width is the leading space, the icon, the
-    // icon-to-label space, the label and the trailing space. No package selects
-    // the two spaces, so they are the size set's Material values.
-    // The large FAB draws 30px where Material's trailing space is 28px (#706).
-    const itFailsOnLarge = testCase.name === 'large' ? it.fails : it;
-
-    itFailsOnLarge(
-      `should space the extended icon and label by Material's leading and trailing space${testCase.name === 'large' ? ' (#706)' : ''}`,
-      async () => {
-        const leadingToken = `${testCase.extendedSet}.leading-space`;
-        const trailingToken = `${testCase.extendedSet}.trailing-space`;
-        const { values: spaces } = await commands.resolveMaterialTokens({
-          tokens: [leadingToken, trailingToken],
-        });
-        const values = await contract(testCase.extendedContract, [
-          'icon.size',
-          'icon-label-space',
-        ]);
-        const fab = await createFAB({
-          size: testCase.attribute,
-          extended: true,
-        });
-        const box = boxOf(fab).getBoundingClientRect();
-        const icon = iconOf(fab).getBoundingClientRect();
-        const label = labelOf(fab).getBoundingClientRect();
-        const leading = pixels(spaces[leadingToken]!);
-        const trailing = pixels(spaces[trailingToken]!);
-
-        expect([
-          icon.left - box.left,
-          box.right - label.right,
-          box.width,
-        ]).toEqual([
-          expect.closeTo(leading, 3),
-          expect.closeTo(trailing, 3),
-          expect.closeTo(
-            leading +
-              pixels(values['icon.size']!) +
-              pixels(values['icon-label-space']!) +
-              label.width +
-              trailing,
-            3,
-          ),
-        ]);
-      },
-    );
   },
 );
+
+describe.each(
+  (['mx-fab', 'mx-link-fab'] as const).flatMap((tag) =>
+    FAB_SIZE_CASES.map((testCase) => ({ tag, ...testCase })),
+  ),
+)('$tag $name extended box', ({ tag, ...testCase }) => {
+  // Material's extended width is the leading space, the icon, the icon-to-label
+  // space, the label and the trailing space (#706).
+  it("should space the open icon and label by its size's leading and trailing space", async () => {
+    const values = await contract(testCase.extendedContract, [
+      'leading-space',
+      'trailing-space',
+      'icon.size',
+      'icon-label-space',
+    ]);
+    const fab = await createFAB({
+      tag,
+      size: testCase.attribute,
+      extended: 'open',
+    });
+    const box = boxOf(fab).getBoundingClientRect();
+    const icon = iconOf(fab).getBoundingClientRect();
+    const label = labelOf(fab).getBoundingClientRect();
+    const leading = pixels(values['leading-space']!);
+    const trailing = pixels(values['trailing-space']!);
+
+    expect([icon.left - box.left, box.right - label.right, box.width]).toEqual([
+      expect.closeTo(leading, 3),
+      expect.closeTo(trailing, 3),
+      expect.closeTo(
+        leading +
+          pixels(values['icon.size']!) +
+          pixels(values['icon-label-space']!) +
+          label.width +
+          trailing,
+        3,
+      ),
+    ]);
+  });
+
+  it("should keep its size's FAB square when closed", async () => {
+    const values = await contract(testCase.contract, [
+      'container.width',
+      'container.height',
+    ]);
+    const { width, height } = boxOf(
+      await createFAB({ tag, size: testCase.attribute, extended: 'closed' }),
+    ).getBoundingClientRect();
+
+    expect([width, height]).toEqual([
+      pixels(values['container.width']!),
+      pixels(values['container.height']!),
+    ]);
+  });
+});

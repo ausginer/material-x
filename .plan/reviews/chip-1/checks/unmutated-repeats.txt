@@ -1,0 +1,12 @@
+## unmutated webkit run 1
+      Tests  346 passed | 25 skipped (371)
+## unmutated webkit run 2
+      Tests  346 passed | 25 skipped (371)
+## unmutated webkit run 3
+      Tests  346 passed | 25 skipped (371)
+## unmutated firefox run 1
+      Tests  364 passed | 7 skipped (371)
+## unmutated firefox run 2
+      Tests  364 passed | 7 skipped (371)
+## unmutated firefox run 3
+      Tests  364 passed | 7 skipped (371)

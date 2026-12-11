@@ -1,0 +1,172 @@
+# The reviewer's readings for #715, in slot d at 237cd2c94, on 2026-12-11.
+# probes/mutate.sh <engine> unmutated squeeze-next-frame squeeze-late press-late release-next-frame same-task-microtask, one engine at a time.
+# Each run is the row alone (-t 'task of the member'); the diff lines are the expected entries that the row didn't read.
+
+## chromium unmutated
+      Tests  1 passed | 66 skipped (67)
+## chromium squeeze-next-frame
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+-     [
+-       "--_squeeze-after",
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## chromium squeeze-late
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+-     [
+-       "--_squeeze-after",
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## chromium press-late
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## chromium release-next-frame
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+        "--_squeeze-before",
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## chromium same-task-microtask
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 passed | 66 skipped (67)
+
+## firefox unmutated
+      Tests  1 passed | 66 skipped (67)
+## firefox squeeze-next-frame
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+-     [
+-       "--_squeeze-after",
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## firefox squeeze-late
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+-     [
+-       "--_squeeze-after",
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## firefox press-late
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## firefox release-next-frame
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+        "--_squeeze-before",
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## firefox same-task-microtask
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 passed | 66 skipped (67)
+
+## webkit unmutated
+      Tests  1 passed | 66 skipped (67)
+## webkit squeeze-next-frame
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+-     [
+-       "--_squeeze-after",
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## webkit squeeze-late
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+-     [
+-       "--_squeeze-after",
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## webkit press-late
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## webkit release-next-frame
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:684 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+        "--_squeeze-before",
+-       "--_squeeze-after",
+-     [
+        "--_press",
+-     [
+-       "--_squeeze-before",
+      Tests  1 failed | 66 skipped (67)
+## webkit same-task-microtask
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 passed | 66 skipped (67)
+
+# The row repeated unmutated, and the whole file in Chromium
+## chromium: the row, 10 runs unmutated
+     10       Tests  1 passed | 66 skipped (67)
+## firefox: the row, 10 runs unmutated
+     10       Tests  1 passed | 66 skipped (67)
+## webkit: the row, 10 runs unmutated
+     10       Tests  1 passed | 66 skipped (67)
+## chromium: press.spec.browser.test.ts whole
+      Tests  67 passed (67)
