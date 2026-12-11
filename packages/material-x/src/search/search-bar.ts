@@ -13,11 +13,11 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './search-bar.tpl.html' with { type: 'html' };
 import styles from './styles/bar/main.css.ts' with { type: 'css' };

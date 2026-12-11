@@ -24,11 +24,11 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import template from './navigation-item.tpl.html' with { type: 'html' };

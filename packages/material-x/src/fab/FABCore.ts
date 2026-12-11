@@ -11,11 +11,11 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
-import { nativeElements } from '../core/utils/nativeElements.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import type { FABLike } from './fab-like.ts';
 import colorStyles from './styles/color/main.css.ts' with { type: 'css' };

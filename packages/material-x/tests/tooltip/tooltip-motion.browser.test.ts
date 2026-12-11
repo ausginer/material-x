@@ -100,9 +100,27 @@ async function reduceMotion(): Promise<void> {
   });
 }
 
+/**
+ * A fixed box 200px below the window's top edge, where both tooltips fit at
+ * their first place. Firefox's computed style of an element placed by a
+ * `position-try-fallbacks` option leaves out its running transitions, though
+ * its box has them, so a plain tooltip at the top edge, which flips below its
+ * anchor, would read its end values.
+ */
+function frame(): HTMLElement {
+  const element = document.createElement('div');
+  element.style.cssText = 'position: fixed; top: 200px; left: 200px;';
+  document.body.append(element);
+
+  return element;
+}
+
 describe.each([
-  ['mx-tooltip', async () => await createTooltip()],
-  ['mx-rich-tooltip', async () => await createRichTooltip()],
+  [
+    'mx-tooltip',
+    async () => await createTooltip(undefined, undefined, frame()),
+  ],
+  ['mx-rich-tooltip', async () => await createRichTooltip({}, frame())],
 ] as const)('%s motion (T17)', (_, create) => {
   it('should scale and fade the container in on opening, and animate nothing else', async () => {
     const host = await create();
@@ -133,14 +151,15 @@ describe.each([
     fade.currentTime = 0;
     const style = getComputedStyle(popover);
     // The origin is in the box before its scale, which `width` and `height`
-    // are, with `box-sizing: border-box`.
-    const half = (length: string): string =>
-      `${Number.parseFloat(length) / 2}px`;
+    // are, with `box-sizing: border-box`. WebKit serializes a length to six
+    // significant digits, so the origin is compared as numbers.
+    const origin = style.transformOrigin.split(' ').map(Number.parseFloat);
 
-    expect([style.scale, style.opacity, style.transformOrigin]).toEqual([
+    expect([style.scale, style.opacity, ...origin]).toEqual([
       '0.8',
       '0',
-      `${half(style.width)} ${half(style.height)}`,
+      expect.closeTo(Number.parseFloat(style.width) / 2, 3),
+      expect.closeTo(Number.parseFloat(style.height) / 2, 3),
     ]);
   });
 

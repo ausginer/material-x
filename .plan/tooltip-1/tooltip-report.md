@@ -30,6 +30,18 @@ The rich sheet's padding with actions, `:host(:state(has-action))`, which the st
 
 **A row that failed outside its witnesses.** T10's release row with real touch input, _should not click the anchor at the release of a long press_, failed in 2 of about 30 runs of the two browser files, each while other processes ran on the machine, with no detail kept. It passed in 6 runs alone and in 12 runs of the two files with nothing else running. One other run failed every focus row whose anchor is a package element, as if the registration were missing. It ran while `just size` rebuilt the package's modules, which is the probable cause, not established.
 
+## verify on `de806afaa`, run 48604416134
+
+Repaired on the branch, readings in [`checks/firefox-rtl-placement.txt`](checks/firefox-rtl-placement.txt):
+
+- **`import-x/order`** in the four files that import `nativeElements.ts`: the autofix's order.
+- **T17's opening row in Firefox:** the plain tooltip at the window's top edge flips below its anchor, and Firefox's computed style of an element placed by a fallback option leaves out its running transitions, though its box is scaled. The row places both tooltips 200px from the top. Without `@starting-style`, it still fails in Chromium.
+- **T17's opening row in WebKit:** WebKit serializes `transform-origin` to six significant digits, so the row compares the origin as numbers.
+
+The motion file passes in Chromium, Firefox and WebKit.
+
+**Stopped for the architect: the right-to-left rows of T6 and T7 in Firefox.** Firefox resolves `position-area` by the direction of the popover's parent, the tooltip's host, while the containing block is the window. In a right-to-left part of a left-to-right page, every value places the popover mirrored, `top` at x −828 where the anchor's centre is 860, and the rich tooltip's corners off the anchor. With `<html dir=rtl>` it is placed right. The anchor's and the popover's own direction change nothing. It is Mozilla's open bug 2019601. A repair inside the tooltip changes `RD-155`: `anchor()` insets in place of `position-area` replace what property 3's page moves through `::part(impl)`, and a left-to-right host with its direction given back to the anchor and the popover changes the host's computed direction for the page. Otherwise the case is a known limit of property 12, and the eleven right-to-left rows in Firefox take an engine condition.
+
 ## Size
 
 Brotli, by composition ([readings](checks/size.txt)), on `aa10ce931`'s source: `tooltip/tooltip` 2497 B and `tooltip/rich-tooltip` 3252 B, under the plan's 3 KB and 4 KB. `complete` reads 48010 B, against 46785 B without the two entries, so the tooltips add 1225 B. The registration adds 15 B to `button/button` (6006 → 6021), 13 B to `button/icon-button` (6273 → 6286), 12 B to `fab/fab`, 18 B to `navigation/navigation-item` and 10 B to `search/search-bar`, and 0 B to `complete`. The built `tooltip/tooltip.js` and its shared module import no element's module.
