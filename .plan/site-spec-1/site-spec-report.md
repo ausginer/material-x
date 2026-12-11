@@ -1,32 +1,84 @@
-# The site's unit S2, `/spec/` — the implementer's report
+# The site's unit S2, `/spec/`: the implementer's report
 
 Written by the implementer on 2026-12-11, on `repo/site-spec-1`, for #190 and `repo:RD-162`.
 
-## Done: the plan's first step
+## Done
 
-The routes, the Markdown, the manifest and `llms.txt`, with rows SP1, SP2, SP14 and SP15 (`tests/rows/spec-files.node.test.ts`), in `a7c9b57cc`:
+The plan's five steps, with rows SP1 to SP16 in `tests/rows/spec-files.node.test.ts`, `spec-rendering.node.test.ts` and `spec-page.node.test.ts`:
 
-- `src/spec/copy.ts` reads the copy as committed: its `manifest.json`, its `NOTICE` and each page's file. A page is a manifest entry with a checksum: the 4 entries that the copy leaves out have none and no file, so the copy's 83 entries give its 79 pages. `SITE_SPEC_COPY` names the copy's directory, `../../m3-spec` by default. The rows build a fixture copy of two pages through it, `tests/fixture/spec-copy/`, which the formatter leaves in the copy's form, as it leaves `m3-spec/`.
-- `src/content.config.ts` is the collection over the copy's pages. `/spec/<address>.md` serves each page's file, read from disk, byte for byte. `/spec/<address>/` renders the entry with Astro's Markdown, as is, and names its `.md` in its head through a new `head` slot of `Page.astro`. `/spec/manifest.json` and `/llms.txt` are as properties 9 and 10 say.
-- S1's G2 row sets the spec pages aside: SP1 lists them.
-- In Chromium, the two row files pass, 14 rows. The site's build with the 79 pages takes 33 s.
+1. **The routes, the Markdown, the manifest and `llms.txt`** (SP1, SP2, SP14, SP15), in `a7c9b57cc`. `src/spec/copy.ts` reads the copy as committed. The copy's 83 entries give 79 pages: the 4 entries that the copy leaves out have no checksum and no file. `SITE_SPEC_COPY` names the copy's directory, so the rows can build a fixture copy of two pages.
+2. **The rendering** (SP3 to SP6), in `db844bd14`, as Sätteri plugins in `src/spec/markdown.ts`, which `markdown.processor: satteri({ mdastPlugins, hastPlugins })` runs (the architect's ruling, `7949b4295`). The site declares `@astrojs/markdown-satteri` 0.4.10 and `satteri` 0.11.7, and the lockfile's set of packages doesn't change.
+3. **The layout, the tree and the toolbar** (SP7 to SP12, SP16), and **search and `/spec/`** (SP13), in `03546490a`:
+   - `src/pages/spec/[...address].astro` composes `Page.astro`, which gains a `lead` slot, a class for `<main>`, and `indexMain`, so that a page can index a part of its main.
+   - The tree, `SpecTree.astro`, is a disclosure under 840px, and a column from 840px that `::details-content` opens without a script. The side column joins the article from 1600px.
+   - Four modules on `@preact/signals-core`, loaded by `spec-entry.ts`: `view.ts` (_Rendered_ or _Markdown_, and _Copy as Markdown_), `token-copy.ts`, `tree-filter.ts` and `status.ts`.
+   - `/spec/` replaces the stub: the purpose, the notice, the card for agents, and each group's pages.
+4. **CI.** `.scripts/vitest-config.ts` already runs every file under `tests/rows/` in each engine's project, so the spec rows run in the three engines' jobs with no change.
 
-## Stopped for the architect: the transforms need a new dependency
+The site's whole suite passes in Chromium at `e549e58ea`, 294 rows, and in Firefox and WebKit at `d0c8f5907`, 260 rows each.
 
-The plan's second step puts the site's transforms (property 3: raw HTML as text, the links, the head, the images, the tables) in `.ts` modules that Astro's Markdown configuration calls, and the plan stops _"if Astro's Markdown can't take the site's transforms through its own options, so that they need a new dependency"_.
+## Readings that differ from the plan's
 
-- Astro 7.4.13's default Markdown processor is Sätteri, not unified. `markdown.remarkPlugins` fails the build: _"`markdown.remarkPlugins` … run on the `unified` processor from `@astrojs/markdown-remark`, which is no longer installed by default now that Sätteri is the default Markdown processor"_ (`astro/dist/core/config/validate.js`).
-- Sätteri takes plugins only through `markdown.processor: satteri({ mdastPlugins, hastPlugins })`, which `@astrojs/markdown-satteri` exports. That package is installed, at 0.4.10, as a dependency of `astro`, and the site doesn't declare it. Its plugins have Sätteri's own visitor API (`satteri`'s `MdastPluginDefinition`), not remark's.
-- The probe (C3) rendered the copy with Astro's defaults and didn't configure a plugin, so it didn't meet this.
+- **Smart punctuation is off.** Sätteri curls quotes by default, which changes the copy's text and its images' alt text, so the configuration sets `features: { smartPunctuation: false }`. An image's rendered alt is its plain text: the copy's escapes and its code spans' backticks go.
+- **Astro's content layer keeps rendered entries** in `node_modules/.astro` across builds. After a plugin changes, a build renders the old HTML until that directory is removed. The rows' and the witnesses' builds removed it.
+- **The copy's head ends at the first tab heading.** Astro adds heading ids after the site's hast plugins, as the ruling says, and the plugins' `after` hook sees a tab's heading already wrapped with its link. So the head ends at the first `h2` to `h6` or `.tab-heading`.
+- **A group that the copy has no page of isn't in the tree.** The fixture copy has no page of two groups, and an empty group would be an element that a script hides.
+- **The switch button's `checked` is written `checked=""`.** The snapshot fails a page whose script sets an attribute at load, and the element otherwise sets `checked` when it upgrades.
+- **S1's G9** reads only "Storybook". The copy has "sponsored", and Pagefind's prefix matching finds "Changelog" and "ydinjs" in it. In WebKit, Pagefind searches "Storybook" as "story" and "book", which the copy has, so the row reads that no result marks the word itself.
+- **S1's PL-7** serializes the site twice. With 85 pages, each of its two rows takes more than 30 s, so their timeout is 120 s.
+- **SP13** reads navigation-rail's text in Pagefind's index, and checks that none of the toolbar's, the stamps', the side column's or the tree's phrases are in it. The plan's reading through searched words can't fail: every word of the toolbar, the stamps and the facts is also in the copy, Pagefind leaves out a `<nav>`, which the tree and the breadcrumbs are, and the card has `data-pagefind-ignore`.
+- **SP16** reads the section's own elements: the toolbar's, the filter field and the card. The copy's images are hidden in both pages, because a lazy image loads only with scripts on, and an image without a size draws its alt text when it doesn't load. Two loads of `/spec/` with scripts on, both at 1280px, sometimes draw the top app bar's GitHub link button differently in Chromium: in 2 of 4 such probes. That button is S1's chrome, which G5 reads, and this unit doesn't read why.
 
-The options, for the architect:
+## Witnesses
 
-- **(a) Declare `@astrojs/markdown-satteri`** in the site's `devDependencies`, at the version that `astro` already installs, and write the transforms as Sätteri plugins. The lockfile gains no package. Sätteri's types come from `satteri`, which the site would declare too, or not use.
-- **(b) Declare `@astrojs/markdown-remark`** and keep remark plugins. It adds unified and its plugins to the lockfile.
-- **(c) No processor plugin:** a loader of the site's own renders each page's text, with the transforms applied to the Markdown before Astro renders it. Raw HTML as text and the links can be done on the text; the images' attributes, the disclosure and the copy buttons can't without raw HTML in the result, which property 3 excludes from the copy's own text but not from the site's.
+Each mutation was built with the content cache removed, and it failed its row in Chromium:
 
-A remark version of the transforms was drafted before the build failed and isn't committed.
+| Row | Mutation | Rows failed |
+| --- | --- | --- |
+| SP2 | the `.md` written from the entry's `body` | 1 |
+| SP3 | the raw-HTML transform removed | 3 |
+| SP4 | the link rewrite removed | 1 |
+| SP5 | the tab links removed | 1 |
+| SP5 | the head's disclosure open | 1 |
+| SP6 | Astro's image rendering, without the site's visitor | 3 |
+| SP6 | the light surface removed | 1 |
+| SP7 | the button's handler removed | 1 |
+| SP7 | an `mx-icon-button` per row | 3 |
+| SP8 | the `.md` fetched on load | 1 |
+| SP9 | `download` removed | 1 |
+| SP10 | the current page's `aria-current` removed | 1 |
+| SP10 | the filter matching from a title's start only | 1 |
+| SP11 | the 1600px query moved to 16000px | 2 |
+| SP12 | the store's stamp on every page | 1 |
+| SP13 | `data-pagefind-body` on `<main>`, the wrapper of the columns | 1 |
+| SP14 | relative addresses in `llms.txt` | 2 |
+| SP15 | the checksum of the entry's `body` in place of the `.md`'s | 1 |
+| SP16 | `.spec-toolbar > :not(:defined) { display: none }` | 4 |
 
-## Not done
+- **SP15:** the copy's manifest gives the `sha256` of each page's `.md` itself, and its `contentFile` isn't in the repository. So the witness hashes the entry's body, which lacks the file's last newline.
+- **SP16:** the toolbar's elements are held by their declarative shadow roots, not by a container of the site's. The witness hides them until they are defined.
 
-The plan's steps 2 to 5: the rendering (SP3 to SP6), the layout, the tree and the toolbar (SP7 to SP12, SP16), search and `/spec/` (SP13), CI and the measurement. No witness has run yet.
+## Measurement
+
+| | Before S2, `d82806953` | After |
+| --- | --- | --- |
+| The site's output | 29 files, 1,836,266 B | 293 files, 32,285,836 B |
+| Pagefind's index | 20 files, 640,942 B | 119 files, 1,694,385 B |
+| The build, cold and warm | 4.1 s and 3.5 s, serializing 6 pages in 1.9 s | 33.3 s and 33.2 s, serializing 85 pages in 30.5 s |
+
+| Page | HTML | gzip -9 |
+| --- | --- | --- |
+| `spec/styles/typography/` | 492,946 B | 46,883 B |
+| `spec/components/navigation-rail/` | 356,042 B | 34,598 B |
+
+The spec entry, `_astro/spec-entry.*.js`, is 30,362 B, or 7,985 B with gzip -9. The spec pages share its chunk: each page's own script is a 33 B module that imports it.
+
+## Not read
+
+- Whether GitHub Pages serves `.md` files as `text/markdown`, which the report reads after S7.
+- `verify` on the branch's head, which the pull request gives.
+
+## Issues
+
+- **#190's description** says that the section shows every component's tokens with their references and replacements. `RD-162` makes it a rendered page and a Markdown file for each page of the spec copy, with `llms.txt` and a manifest, so the description no longer holds.
+- **The top app bar's GitHub link button** draws differently between two loads with scripts on in Chromium, as SP16's reading says. It may be a finding on S1's chrome.
