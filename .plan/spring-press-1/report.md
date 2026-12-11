@@ -76,6 +76,16 @@ All three projects pass on 3e7e8833b in Chromium: behaviour 3572 rows (13 skippe
 - **S2-13.** The colours on the spatial row fail the colours row.
 - **S2-14.** A name built by concatenation fails the node row.
 
+## The feature proof's remedy, 2026-12-11
+
+On the [feature proof](../reviews/spring-press-1/feature-proof-claude.md), not accepted at `43614f76a`. Mutations: the review's [`run.sh`](../reviews/spring-press-1/probes/run.sh) in Chromium, Firefox and WebKit, [`checks/remedy-mutations.txt`](checks/remedy-mutations.txt).
+
+- **The merge with `main`.** #692 replaced `RD-149`'s ancestor row with `RD-153` property 1's row for nested shadow trees, which read the inner `mx-button`'s `border-radius` transition. That transition is gone here, so the row reads `--_rest-outer-corner`, the resting corner's transition, as the button's other reduced-motion cases do. `RD-153` property 1 states that the multiplier reaches every host of nested shadow trees, and names no property of the button: the row still reads `--_motion` on the three hosts and the inner button's corner taking no time.
+- **`reviewer-1`, S2-10.** The six rows read the members' extent, from the first member's box to the last's, where they read the group's own box, which is a block-level flex container and as wide as its containing block. The count of springs stays. `squeeze-half` fails 5 of the 6 in each engine, with the extent 1.2px to 2.6px off its rest. The sixth, 139 ms after a release at 100 ms, passes: the extent is then within 0.5px of its rest. `squeeze-set` fails the 6.
+- **`reviewer-2`, S2-11.** The row gives the member's own shadow root `--_press-stiffness: 200` and `--_press-damping: 0.9`, and expects the member to read the standard group's `pressed.item.width.motion.spring` tokens and to press as a member without the sheet. A rule of the group's tree for its slotted members wins over the member's `:host`, so only the group's declaration can give the tokens. `button-spring-in-group` fails it in each engine: `[200, 0.9, 411]` where `[800, 0.6, 348]` is expected.
+- **`reviewer-3`.** `spec-consistency.md`'s XS and S rows name the default sheet's `:host`, which declares the pressed corner that both sizes take.
+- **`reviewer-4`.** The JSDoc of `createScopedDeclarationRenderer` is back on it.
+
 ## Size
 
 Brotli, from `just size-reading` on the head and on the base, on the same machine. The JSON readings are [`checks/size-head.json`](checks/size-head.json) and [`checks/size-base.json`](checks/size-base.json).
