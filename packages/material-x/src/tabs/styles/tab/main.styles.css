@@ -1,0 +1,337 @@
+/*
+ * A tab of an `mx-tabs` or an `mx-link-tabs`. Its container gives it each
+ * value of its variant as private custom properties on its host, and its
+ * variant and layout as the `tabs-secondary` and `tabs-scrollable` states.
+ *
+ * The native element is the tab's box and a grid. A primary tab stacks the
+ * icon above the label, and a secondary one places them in a row. The active
+ * indicator is in the grid's last row, at the tab's bottom: on a primary tab
+ * under the content, and on a secondary one across the tab. The ripple draws
+ * the state layers over the whole tab.
+ */
+:host {
+  --_label-color: var(--_inactive-label-text-color);
+  --_icon-color: var(--_inactive-icon-color);
+  --_hover-label-color: var(--_inactive-hover-label-text-color);
+  --_hover-icon-color: var(--_inactive-hover-icon-color);
+  --_focus-label-color: var(--_inactive-focus-label-text-color);
+  --_focus-icon-color: var(--_inactive-focus-icon-color);
+  --_focus-layer-color: var(--_inactive-focus-state-layer-color);
+  --_focus-layer-opacity: var(--_inactive-focus-state-layer-opacity);
+  --_pressed-label-color: var(--_inactive-pressed-label-text-color);
+  --_pressed-icon-color: var(--_inactive-pressed-icon-color);
+  --_pressed-layer-color: var(--_inactive-pressed-state-layer-color);
+  --_pressed-layer-opacity: var(--_inactive-pressed-state-layer-opacity);
+  --_ripple-color: var(--_inactive-hover-state-layer-color);
+  --_ripple-opacity: var(--_inactive-hover-state-layer-opacity);
+
+  display: contents;
+}
+
+:host(:state(selected)) {
+  --_label-color: var(--_active-label-text-color);
+  --_icon-color: var(--_active-icon-color);
+  --_hover-label-color: var(--_active-hover-label-text-color);
+  --_hover-icon-color: var(--_active-hover-icon-color);
+  --_focus-label-color: var(--_active-focus-label-text-color);
+  --_focus-icon-color: var(--_active-focus-icon-color);
+  --_focus-layer-color: var(--_active-focus-state-layer-color);
+  --_focus-layer-opacity: var(--_active-focus-state-layer-opacity);
+  --_pressed-label-color: var(--_active-pressed-label-text-color);
+  --_pressed-icon-color: var(--_active-pressed-icon-color);
+  --_pressed-layer-color: var(--_active-pressed-state-layer-color);
+  --_pressed-layer-opacity: var(--_active-pressed-state-layer-opacity);
+  --_ripple-color: var(--_active-hover-state-layer-color);
+  --_ripple-opacity: var(--_active-hover-state-layer-opacity);
+}
+
+.host {
+  all: unset;
+  position: relative;
+  box-sizing: border-box;
+  display: grid;
+  /* A fixed tab takes an equal share of the bar's inline size. */
+  flex: 1 1 0;
+  min-inline-size: 0;
+  grid-template-columns:
+    var(--_padding-inline) minmax(0, auto) auto
+    var(--_padding-inline);
+  grid-template-rows: 1fr auto auto 1fr;
+  /* The icon is over the label only: the badge's column, whose minimum is
+   * intrinsic, would otherwise take the icon's width. */
+  grid-template-areas:
+    '. . . .'
+    '. icon . .'
+    '. label badge .'
+    '. . . .';
+  justify-content: center;
+  min-block-size: var(--_container-height);
+  border-radius: var(--_container-shape-top-left)
+    var(--_container-shape-top-right) var(--_container-shape-bottom-right)
+    var(--_container-shape-bottom-left);
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    --_label-color: var(--_hover-label-color);
+    --_icon-color: var(--_hover-icon-color);
+  }
+
+  &:focus-visible {
+    --_label-color: var(--_focus-label-color);
+    --_icon-color: var(--_focus-icon-color);
+
+    outline: var(--_focus-indicator-thickness) solid
+      var(--_focus-indicator-color);
+    outline-offset: var(--_focus-indicator-outline-offset);
+  }
+
+  &:active {
+    --_label-color: var(--_pressed-label-color);
+    --_icon-color: var(--_pressed-icon-color);
+    --_ripple-color: var(--_pressed-layer-color);
+    --_ripple-opacity: var(--_pressed-layer-opacity);
+  }
+}
+
+/* The focused state layer, over the whole tab, while it has the keyboard's
+ * focus. */
+.host:focus-visible > .ripple::before {
+  background-color: var(--_focus-layer-color);
+  opacity: var(--_focus-layer-opacity);
+}
+
+/* A primary tab with an icon and a label is taller. */
+:host:has(.icon:has-slotted):has(:not([name]):has-slotted) .host {
+  min-block-size: var(--_icon-and-label-container-height);
+}
+
+/*
+ * The icon, the label and the badge paint above the ripple, which is
+ * positioned.
+ */
+.icon {
+  position: relative;
+  display: flex;
+  grid-area: icon;
+  justify-self: center;
+  align-items: center;
+  justify-content: center;
+  font-size: var(--_icon-size);
+  color: var(--_icon-color);
+}
+
+/*
+ * A fixed tab's label wraps, and a label longer than two lines ends with an
+ * ellipsis at the second one.
+ */
+.label {
+  position: relative;
+  display: -webkit-box;
+  grid-area: label;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--_label-color);
+  font-family: var(--_label-text-font);
+  font-size: var(--_label-text-size);
+  font-weight: var(--_label-text-weight);
+  line-height: var(--_label-text-line-height);
+  letter-spacing: var(--_label-text-tracking);
+  text-align: center;
+}
+
+/* The badge follows the label. */
+.badge {
+  position: relative;
+  display: flex;
+  grid-area: badge;
+  align-items: center;
+
+  &:has-slotted {
+    margin-inline-start: var(--_label-badge-space);
+  }
+}
+
+/*
+ * On a primary tab with an icon, the badge overlaps the icon's top trailing
+ * corner: its slot is the icon's row, and its bottom leading corner is inside
+ * the icon by the overlap on both axes.
+ */
+:host(:not(:state(tabs-secondary))):has(.icon:has-slotted) .badge {
+  position: absolute;
+  grid-area: icon;
+  inset-block-end: calc(100% - var(--_badge-overlap));
+  inset-inline-start: calc(50% + var(--_icon-size) / 2 - var(--_badge-overlap));
+  margin-inline-start: 0;
+}
+
+/*
+ * The indicator is drawn only while the tab is selected. It keeps its box
+ * otherwise, which the container reads for the next selected tab's motion.
+ * On a primary tab, it is as wide as the content less the inset at each end,
+ * and at least the minimum length, with the shape's top corners.
+ */
+.indicator {
+  grid-area: 4 / 2 / 5 / 4;
+  align-self: end;
+  justify-self: center;
+  inline-size: max(
+    var(--_active-indicator-min-length),
+    100% - 2 * var(--_active-indicator-inset)
+  );
+  block-size: var(--_active-indicator-height);
+  border-start-start-radius: var(--_active-indicator-shape);
+  border-start-end-radius: var(--_active-indicator-shape);
+  background-color: var(--_active-indicator-color);
+  visibility: hidden;
+  /* The motion scales the indicator from its left edge. */
+  transform-origin: left;
+}
+
+:host(:state(selected)) .indicator {
+  visibility: visible;
+}
+
+/*
+ * When the page selects the tab after another, the indicator moves from the
+ * other's place and width to its own. The keyframes start where the tab's
+ * script measured the other indicator.
+ */
+:host(:state(indicator-motion)) .indicator {
+  animation: indicator-motion var(--_indicator-duration)
+    var(--_indicator-easing);
+}
+
+:host(:state(indicator-motion-again)) .indicator {
+  animation: indicator-motion-again var(--_indicator-duration)
+    var(--_indicator-easing);
+}
+
+@keyframes indicator-motion {
+  from {
+    transform: translateX(var(--_from-x)) scaleX(var(--_from-scale));
+  }
+}
+
+@keyframes indicator-motion-again {
+  from {
+    transform: translateX(var(--_from-x)) scaleX(var(--_from-scale));
+  }
+}
+
+/*
+ * A secondary tab places the icon before the label, and its indicator spans
+ * the whole tab.
+ */
+:host(:state(tabs-secondary)) {
+  .host {
+    grid-template-columns:
+      var(--_padding-inline) auto minmax(0, auto) auto
+      var(--_padding-inline);
+    grid-template-rows: 1fr auto 1fr;
+    grid-template-areas:
+      '. . . . .'
+      '. icon label badge .'
+      '. . . . .';
+  }
+
+  .icon:has-slotted {
+    margin-inline-end: var(--_icon-label-space);
+  }
+
+  /* The grid's tracks are centred in the tab, so the indicator is placed
+   * against the tab's own box. The set gives it no shape. */
+  .indicator {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    grid-area: auto;
+    justify-self: stretch;
+    inline-size: auto;
+    border-radius: 0;
+  }
+}
+
+/*
+ * A scrollable tab is as wide as its content and its padding, and its label
+ * takes one line.
+ */
+:host(:state(tabs-scrollable)) {
+  .host {
+    flex: none;
+  }
+
+  .label {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+/*
+ * Forced colors remove the indicator's fill, which is the only mark of the
+ * selected tab other than colour, so it is drawn in a system colour.
+ */
+@media (forced-colors: active) {
+  .indicator {
+    background-color: CanvasText;
+  }
+}
+
+/* The private properties that this sheet reads and that a tab outside a
+ * container doesn't declare, unset so that no ancestor's value reaches them.
+ * Every other declaration of the element stands above the layer (#217): the
+ * container's `::slotted` rules, which declare its set's values on each tab,
+ * are in an earlier tree and win over the tab's own `:host`. */
+@layer {
+  :host {
+    --_active-focus-icon-color: initial;
+    --_active-focus-label-text-color: initial;
+    --_active-focus-state-layer-color: initial;
+    --_active-focus-state-layer-opacity: initial;
+    --_active-hover-icon-color: initial;
+    --_active-hover-label-text-color: initial;
+    --_active-hover-state-layer-color: initial;
+    --_active-hover-state-layer-opacity: initial;
+    --_active-icon-color: initial;
+    --_active-indicator-color: initial;
+    --_active-indicator-height: initial;
+    --_active-indicator-shape: initial;
+    --_active-label-text-color: initial;
+    --_active-pressed-icon-color: initial;
+    --_active-pressed-label-text-color: initial;
+    --_active-pressed-state-layer-color: initial;
+    --_active-pressed-state-layer-opacity: initial;
+    --_container-height: initial;
+    --_container-shape-bottom-left: initial;
+    --_container-shape-bottom-right: initial;
+    --_container-shape-top-left: initial;
+    --_container-shape-top-right: initial;
+    --_focus-indicator-color: initial;
+    --_focus-indicator-outline-offset: initial;
+    --_focus-indicator-thickness: initial;
+    --_from-scale: initial;
+    --_from-x: initial;
+    --_icon-and-label-container-height: initial;
+    --_icon-size: initial;
+    --_inactive-focus-icon-color: initial;
+    --_inactive-focus-label-text-color: initial;
+    --_inactive-focus-state-layer-color: initial;
+    --_inactive-focus-state-layer-opacity: initial;
+    --_inactive-hover-icon-color: initial;
+    --_inactive-hover-label-text-color: initial;
+    --_inactive-hover-state-layer-color: initial;
+    --_inactive-hover-state-layer-opacity: initial;
+    --_inactive-icon-color: initial;
+    --_inactive-label-text-color: initial;
+    --_inactive-pressed-icon-color: initial;
+    --_inactive-pressed-label-text-color: initial;
+    --_inactive-pressed-state-layer-color: initial;
+    --_inactive-pressed-state-layer-opacity: initial;
+    --_label-text-font: initial;
+    --_label-text-line-height: initial;
+    --_label-text-size: initial;
+    --_label-text-tracking: initial;
+    --_label-text-weight: initial;
+  }
+}

@@ -1,0 +1,11 @@
+/*
+ * A panel is rendered only while its tab is selected, which its `mx-tabs`
+ * gives it as a custom state. A panel without a tab is never rendered.
+ */
+:host {
+  display: block;
+}
+
+:host(:not(:state(tab-selected))) {
+  display: none;
+}

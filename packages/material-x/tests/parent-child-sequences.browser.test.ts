@@ -6,6 +6,8 @@ import '../src/list/list-item.ts';
 import '../src/list/sortable-list.ts';
 import '../src/navigation/navigation-bar.ts';
 import '../src/navigation/navigation-item.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tabs.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
 import { nextFrame } from './browser.ts';
@@ -94,6 +96,23 @@ const LINKS: readonly Link[] = [
         parent.removeAttribute('layout');
       } else {
         parent.setAttribute('layout', 'horizontal');
+      }
+    },
+  },
+  {
+    name: 'the tabs and their tabs',
+    parents: {
+      A: '<mx-tabs variant="secondary"><mx-tab>X</mx-tab><mx-tab>A</mx-tab></mx-tabs>',
+      B: '<mx-tabs variant="secondary"><mx-tab>B</mx-tab></mx-tabs>',
+      C: '<mx-tabs><mx-tab>C</mx-tab></mx-tabs>',
+    },
+    n: '<mx-tab>N</mx-tab>',
+    observe: (child) => child.matches(':state(tabs-secondary)'),
+    change(parent) {
+      if (parent.hasAttribute('variant')) {
+        parent.removeAttribute('variant');
+      } else {
+        parent.setAttribute('variant', 'secondary');
       }
     },
   },

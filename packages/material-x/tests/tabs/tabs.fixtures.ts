@@ -1,0 +1,202 @@
+import '../../src/badge/badge.ts';
+import '../../src/icon/icon.ts';
+import '../../src/tabs/link-tab.ts';
+import '../../src/tabs/link-tabs.ts';
+import '../../src/tabs/tab-panel.ts';
+import '../../src/tabs/tab.ts';
+import '../../src/tabs/tabs.ts';
+import { type ControlledElement, internals } from '@ydinjs/core/element.js';
+import { nextFrame, slotChanged } from '../browser.ts';
+
+export type TabsKind = 'tabs' | 'link-tabs';
+
+export type TabsOptions = Readonly<{
+  /** `mx-tabs` or `mx-link-tabs`. */
+  kind?: TabsKind;
+  /** The tabs' labels, one tab each. An empty label gives an icon only. */
+  labels?: readonly string[];
+  /** The index of the selected tab, if any. */
+  selected?: number;
+  /** The number of panels of an `mx-tabs`; one per tab by default. */
+  panels?: number;
+  variant?: 'secondary';
+  layout?: 'scrollable';
+  /** The container's inline size, in pixels. */
+  width?: number;
+  dir?: 'ltr' | 'rtl';
+  /** Gives each tab an `mx-icon` with this glyph. */
+  icon?: string;
+}>;
+
+export type TabsFixture = Readonly<{
+  tabs: HTMLElement;
+  items: readonly HTMLElement[];
+  panels: readonly HTMLElement[];
+}>;
+
+export const LABELS: readonly string[] = [
+  'Flights',
+  'Trips',
+  'Explore',
+  'More',
+];
+
+/** An `mx-tab` or an `mx-link-tab` with `label`, and an icon of `icon`. */
+export function createTab(
+  kind: TabsKind,
+  label: string,
+  icon?: string,
+): HTMLElement {
+  const item = document.createElement(
+    kind === 'tabs' ? 'mx-tab' : 'mx-link-tab',
+  );
+
+  if (kind === 'link-tabs') {
+    item.setAttribute('href', `#${label.toLowerCase() || 'icon'}`);
+  }
+
+  if (icon) {
+    const glyph = document.createElement('mx-icon');
+    glyph.slot = 'icon';
+    glyph.textContent = icon;
+    item.append(glyph);
+  }
+
+  item.append(label);
+
+  return item;
+}
+
+/** An `mx-tab-panel` whose content names it. */
+export function createPanel(text: string): HTMLElement {
+  const panel = document.createElement('mx-tab-panel');
+  panel.slot = 'panel';
+  panel.textContent = text;
+  return panel;
+}
+
+/** Gives a tab an `mx-badge`: a small one without text, a large one with it. */
+export function addBadge(item: HTMLElement, text = ''): HTMLElement {
+  const badge = document.createElement('mx-badge');
+  badge.slot = 'badge';
+  badge.textContent = text;
+  item.append(badge);
+  return badge;
+}
+
+/** A container with a tab per label and its panels, in the page. */
+export async function createTabs({
+  kind = 'tabs',
+  labels = LABELS,
+  selected,
+  panels: panelCount = labels.length,
+  variant,
+  layout,
+  width,
+  dir,
+  icon,
+}: TabsOptions = {}): Promise<TabsFixture> {
+  const tabs = document.createElement(`mx-${kind}`);
+  tabs.setAttribute('aria-label', 'Sections');
+
+  if (variant) {
+    tabs.setAttribute('variant', variant);
+  }
+
+  if (layout) {
+    tabs.setAttribute('layout', layout);
+  }
+
+  if (width !== undefined) {
+    tabs.style.inlineSize = `${width}px`;
+  }
+
+  if (dir) {
+    tabs.dir = dir;
+  }
+
+  const items = labels.map((label) => createTab(kind, label, icon));
+
+  if (selected !== undefined) {
+    items[selected]!.toggleAttribute('selected', true);
+  }
+
+  const panels =
+    kind === 'tabs'
+      ? Array.from({ length: panelCount }, (_, index) =>
+          createPanel(`Panel ${index + 1}`),
+        )
+      : [];
+
+  tabs.append(...items, ...panels);
+  document.body.append(tabs);
+  await slotChanged();
+  await nextFrame();
+
+  return { tabs, items, panels };
+}
+
+/** A tab's native element: its button or its anchor. */
+export function implOf(item: HTMLElement): HTMLElement {
+  return item.shadowRoot!.querySelector<HTMLElement>('.host')!;
+}
+
+/** A tab's active indicator. */
+export function indicatorOf(item: HTMLElement): HTMLElement {
+  return item.shadowRoot!.querySelector<HTMLElement>('.indicator')!;
+}
+
+/** A container's part `bar`. */
+export function barOf(tabs: HTMLElement): HTMLElement {
+  return tabs.shadowRoot!.querySelector<HTMLElement>('[part="bar"]')!;
+}
+
+/** Selects `item` and deselects every other tab of its container, as a page. */
+export function select(items: readonly HTMLElement[], item: HTMLElement): void {
+  for (const each of items) {
+    each.toggleAttribute('selected', each === item);
+  }
+}
+
+/** Whether a panel is rendered. */
+export function isRendered(panel: HTMLElement): boolean {
+  return panel.getClientRects().length > 0;
+}
+
+/** An element's internals, which a row reads its role and relations from. */
+export function internalsOf(element: HTMLElement): ElementInternals {
+  return internals(element as ControlledElement);
+}
+
+type TreeNode = Readonly<{
+  role: string;
+  name: string;
+  properties: Readonly<Record<string, unknown>>;
+  children: readonly TreeNode[];
+}>;
+
+/**
+ * The children of a node of Chromium's tree, with each unnamed `generic` node
+ * replaced by its own children: a tab's host, which is `display: contents`,
+ * and the boxes inside a tab, which have no role.
+ */
+export function meaningfulChildren(node: TreeNode): readonly TreeNode[] {
+  return node.children.flatMap((child) =>
+    child.role === 'generic' && child.name === ''
+      ? meaningfulChildren(child)
+      : [child],
+  );
+}
+
+/** The first node of `role` below `node`, depth first. */
+export function findRole(node: TreeNode, role: string): TreeNode | undefined {
+  for (const child of node.children) {
+    const found = child.role === role ? child : findRole(child, role);
+
+    if (found) {
+      return found;
+    }
+  }
+
+  return undefined;
+}

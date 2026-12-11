@@ -62,6 +62,24 @@ const LABEL_SLOT = '<span slot="label">Name</span>';
 /** A search view's back button, and its results with their status. */
 const SEARCH_VIEW_CONTENT = `<mx-icon-button slot="lead" aria-label="Back">${ICON}</mx-icon-button><p role="status">2 results</p><mx-list><mx-list-link-item href="#a">A</mx-list-link-item><mx-list-link-item href="#b">B</mx-list-link-item></mx-list>`;
 
+/** An `mx-tabs` of three tabs and their panels, with the tab `shown` selected. */
+function TABS_HTML(shown: number): string {
+  const tabs = ['A', 'B', 'C']
+    .map(
+      (label, index) =>
+        `<mx-tab${index === shown ? ' selected' : ''}>${label}</mx-tab>`,
+    )
+    .join('');
+  const panels = ['A', 'B', 'C']
+    .map(
+      (label) =>
+        `<mx-tab-panel slot="panel"><button>${label} action</button></mx-tab-panel>`,
+    )
+    .join('');
+
+  return `<mx-tabs aria-label="Sections">${tabs}${panels}</mx-tabs>`;
+}
+
 function openSearchView(fixture: HTMLElement): void {
   fixture.querySelector('mx-search-view')!.showModal();
 }
@@ -734,6 +752,67 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
     {
       state: 'named, expanded',
       html: `<mx-navigation-rail aria-label="Main" expanded><mx-icon-button slot="menu" color="standard" aria-label="Menu" aria-expanded="true">${ICON}</mx-icon-button><mx-navigation-item href="#a" selected>${NAV_ICON}A</mx-navigation-item><mx-navigation-item href="#b">${NAV_ICON}B</mx-navigation-item></mx-navigation-rail>`,
+    },
+  ],
+  'mx-tabs': [
+    {
+      state: 'named, primary, the first panel shown',
+      html: TABS_HTML(0),
+    },
+    {
+      state: 'named, primary, the second panel shown',
+      html: TABS_HTML(1),
+    },
+    {
+      state: 'named by a heading, secondary and scrollable',
+      html: `<h2 id="tabs-heading">Package manager</h2><mx-tabs aria-labelledby="tabs-heading" variant="secondary" layout="scrollable"><mx-tab selected>npm</mx-tab><mx-tab>pnpm</mx-tab><mx-tab-panel slot="panel"><pre tabindex="0">npm add</pre></mx-tab-panel><mx-tab-panel slot="panel"><pre tabindex="0">pnpm add</pre></mx-tab-panel></mx-tabs>`,
+    },
+  ],
+  'mx-tab': [
+    {
+      state: 'unselected, with an icon',
+      html: `<mx-tabs aria-label="Sections"><mx-tab selected>A</mx-tab><mx-tab>${ICON_SLOT}B</mx-tab></mx-tabs>`,
+    },
+    {
+      state: 'with an icon, a label and a badge',
+      html: `<mx-tabs aria-label="Sections"><mx-tab selected>${ICON_SLOT}A<mx-badge slot="badge">3</mx-badge></mx-tab><mx-tab>B</mx-tab></mx-tabs>`,
+    },
+    {
+      state: 'icon only, named by aria-label',
+      // The host keeps the page's `aria-label`, so its node, which is
+      // `display: contents`, is a named `generic` between the tab list and
+      // the tab, which axe doesn't look through. Chromium names the tab by
+      // the label too.
+      violations: [
+        {
+          rule: 'aria-required-children',
+          target: 'mx-tabs > .bar',
+          owner: 'repo:RD-160 property 5',
+        },
+      ],
+      html: `<mx-tabs aria-label="Sections"><mx-tab selected aria-label="Flights">${ICON_SLOT}</mx-tab><mx-tab>B</mx-tab></mx-tabs>`,
+    },
+  ],
+  'mx-tab-panel': [
+    {
+      state: 'shown, holding nothing that takes focus',
+      html: `<mx-tabs aria-label="Sections"><mx-tab selected>A</mx-tab><mx-tab-panel slot="panel" tabindex="0">Text</mx-tab-panel></mx-tabs>`,
+    },
+  ],
+  'mx-link-tabs': [
+    {
+      state: 'named, scrollable',
+      html: `<mx-link-tabs aria-label="Sections" layout="scrollable"><mx-link-tab href="#a" aria-current="true" selected>A</mx-link-tab><mx-link-tab href="#b">B</mx-link-tab></mx-link-tabs>`,
+    },
+    {
+      state: 'named, secondary',
+      html: `<mx-link-tabs aria-label="Sections" variant="secondary"><mx-link-tab href="#a" selected>A</mx-link-tab><mx-link-tab href="#b">B</mx-link-tab></mx-link-tabs>`,
+    },
+  ],
+  'mx-link-tab': [
+    {
+      state: 'icon only, named by aria-label',
+      html: `<mx-link-tabs aria-label="Sections"><mx-link-tab href="#a" selected aria-label="Flights">${ICON_SLOT}</mx-link-tab><mx-link-tab href="#b">B</mx-link-tab></mx-link-tabs>`,
     },
   ],
   'mx-top-app-bar': [

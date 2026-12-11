@@ -40,6 +40,11 @@
     "slider/slider",
     "snackbar/snackbar",
     "switch/switch",
+    "tabs/tabs",
+    "tabs/tab",
+    "tabs/tab-panel",
+    "tabs/link-tabs",
+    "tabs/link-tab",
     "text-field/multiline-text-field",
     "text-field/text-field",
     "top-app-bar/top-app-bar"

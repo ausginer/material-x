@@ -1,0 +1,46 @@
+/*
+ * The bar holds the tabs in a row, on the container's colour, with the
+ * divider across its whole inline size at its bottom, inside its block size
+ * and under the tabs' indicators. Fixed tabs share its inline size equally,
+ * and scrollable ones keep their own, which the bar scrolls along with no
+ * scrollbar.
+ */
+:host {
+  display: block;
+}
+
+.bar {
+  display: flex;
+  background-color: var(--md-tabs-container-color, var(--_container-color));
+  background-image: linear-gradient(var(--_divider-color) 0 0);
+  background-position: bottom;
+  background-repeat: no-repeat;
+  background-size: 100% var(--_divider-thickness);
+}
+
+:host([layout='scrollable']) .bar {
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Forced colors remove the divider's image, so it is a border. */
+@media (forced-colors: active) {
+  .bar {
+    border-block-end: var(--_divider-thickness) solid CanvasText;
+  }
+}
+
+/* The private properties that this sheet reads, which its own `.bar` rules
+ * declare, unset on the host so that no ancestor's value reaches them (#217).
+ * Every other declaration of the element stands above the layer. */
+@layer {
+  :host {
+    --_container-color: initial;
+    --_divider-color: initial;
+    --_divider-thickness: initial;
+  }
+}

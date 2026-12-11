@@ -12,6 +12,9 @@ import '../src/navigation/navigation-item.ts';
 import '../src/navigation/navigation-rail.ts';
 import '../src/select/option.ts';
 import '../src/select/select.ts';
+import '../src/tabs/tab-panel.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tabs.ts';
 import { nextFrame, slotChanged } from './browser.ts';
 
 // A parent finds its children among its slot's elements and gives them its
@@ -144,6 +147,31 @@ describe('a child that leaves its parent', () => {
       false,
     ]);
   });
+
+  it("should lose the tabs' variant, layout and panel when its slot attribute unassigns it", async () => {
+    const [tabs] = render<HTMLElement>(
+      '<mx-tabs variant="secondary" layout="scrollable"><mx-tab>A</mx-tab><mx-tab selected>B</mx-tab><mx-tab-panel slot="panel">1</mx-tab-panel></mx-tabs>',
+      'mx-tabs',
+    );
+    await nextFrame();
+    const tab = tabs!.querySelector('mx-tab')!;
+    const button = tab.shadowRoot!.querySelector('button')!;
+    const observe = () => [
+      tab.matches(':state(tabs-secondary)'),
+      tab.matches(':state(tabs-scrollable)'),
+      button.ariaControlsElements?.length ?? 0,
+      button.getAttribute('tabindex'),
+    ];
+    const before = observe();
+
+    tab.slot = 'none';
+    await slotChanged();
+
+    expect([before, observe()]).toEqual([
+      [true, true, 1, '-1'],
+      [false, false, 0, null],
+    ]);
+  });
 });
 
 /**
@@ -197,6 +225,34 @@ describe('a child moved into a parent that connects in the same task', () => {
     );
 
     expect(item.matches(':state(layout-horizontal)')).toBe(true);
+  });
+
+  it("should take the tabs' variant, layout and tab stop", async () => {
+    const [, tab] = await moveIntoConnecting(
+      '<mx-tabs><mx-tab>A</mx-tab><mx-tab selected>B</mx-tab></mx-tabs>',
+      '<mx-tabs variant="secondary" layout="scrollable"></mx-tabs>',
+      'mx-tab',
+    );
+
+    expect([
+      tab.matches(':state(tabs-secondary)'),
+      tab.matches(':state(tabs-scrollable)'),
+      tab.shadowRoot!.querySelector('button')!.getAttribute('tabindex'),
+    ]).toEqual([true, true, null]);
+  });
+
+  it("should pair a panel by the second tabs' order", async () => {
+    const [tabs, panel] = await moveIntoConnecting(
+      '<mx-tabs><mx-tab>A</mx-tab><mx-tab-panel slot="panel">1</mx-tab-panel></mx-tabs>',
+      '<mx-tabs><mx-tab>X</mx-tab><mx-tab selected>Y</mx-tab><mx-tab-panel slot="panel">0</mx-tab-panel></mx-tabs>',
+      'mx-tab-panel',
+    );
+    const second = tabs.querySelectorAll('mx-tab')[1]!;
+
+    expect([
+      second.shadowRoot!.querySelector('button')!.ariaControlsElements,
+      panel.getBoundingClientRect().height > 0,
+    ]).toEqual([[panel], true]);
   });
 
   it("should take the sortable list's semantics", async () => {

@@ -37,6 +37,7 @@
     "slider",
     "snackbar",
     "switch",
+    "tabs",
     "text-field",
     "top-app-bar"
   ],
@@ -201,6 +202,26 @@
     "./switch/switch.js": {
       "types": "./switch/switch.d.ts",
       "default": "./switch/switch.js"
+    },
+    "./tabs/tabs.js": {
+      "types": "./tabs/tabs.d.ts",
+      "default": "./tabs/tabs.js"
+    },
+    "./tabs/tab.js": {
+      "types": "./tabs/tab.d.ts",
+      "default": "./tabs/tab.js"
+    },
+    "./tabs/tab-panel.js": {
+      "types": "./tabs/tab-panel.d.ts",
+      "default": "./tabs/tab-panel.js"
+    },
+    "./tabs/link-tabs.js": {
+      "types": "./tabs/link-tabs.d.ts",
+      "default": "./tabs/link-tabs.js"
+    },
+    "./tabs/link-tab.js": {
+      "types": "./tabs/link-tab.d.ts",
+      "default": "./tabs/link-tab.js"
     },
     "./text-field/multiline-text-field.js": {
       "types": "./text-field/multiline-text-field.d.ts",
