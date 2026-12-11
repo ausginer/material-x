@@ -1,0 +1,43 @@
+# The architect's readings for S2, /spec/ (#190), 2026-12-11, in slot f at origin/main dd0da909a, Node v26.13.1,
+# Astro 7.4.13 as packages/site installs it. The Astro probe is ../probes/astro-probe/, run as its astro.config.ts says.
+
+## 1. The spec copy (m3-spec/ at dd0da909a)
+pages under m3-spec/pages: 79 Markdown files (80 with m3-spec/index.md, which isn't a page)
+groups: 36 under components/, 27 under foundations/ and 13 under styles/, with components.md, foundations.md and styles.md
+image references (lines starting "![", in every page): 2327, each a firebasestorage.googleapis.com address
+  and each followed by "— <w>×<h>, `just m3-spec-images <address>` → `.m3-spec-cache/images/…`"
+raw HTML in the copy, by tag: only <br (128) and the autolinks <https://…> (3192); and the comments <!-- m3-spec:tokens {…} --> (42 pages)
+relative links between pages, "X.md#fragment" or "X.md": 1176; links to https://m3.material.io: 90
+token rows ("| `md." at a line's start): 4228 in all; per page, most: styles/typography 506, components/buttons 292,
+  styles/color/static 287, components/chips 270, components/split-button 263
+components.md groups its links under "### Buttons", "### Date & time pickers", "### Loading & progress",
+  "### Navigation", "### Sheets" and "### All other components"
+
+## 2. Astro's content layer and Markdown, in the probe
+glob({ pattern: '**/*.md', base: '../../../m3-spec/pages' }) loads the 79 pages from outside the package; the build
+  makes 79 rendered pages and 79 .md endpoints, plus the probe's two, "80 page(s) built in 2.55s"
+an endpoint "src/pages/spec/[...address].md.ts" writes /spec/components/buttons.md under trailingSlash: 'always'
+entry.body is the file without its last newline: cmp reports "EOF … after byte 66812" on components/buttons.md
+  (the file is 66813 bytes), so a byte-identical .md reads the file and not entry.body
+render(entry): GFM tables are <table> (15 on components/buttons); headings get GitHub's slugs, a repeated heading
+  gets "-1" ("default", "default-1"); "Availability & resources" is "availability--resources"
+links stay as written: href="buttons.md#specs", href="../foundations/design-tokens.md#overview"
+raw HTML passes through as markup (probes/raw-html.md): <script>alert(1)</script> and <img src=x onerror=alert(1)>
+  are elements in the output, <br> is a break, and the comment is kept
+an image is <img src="https://firebasestorage…" alt="…">: 2327 <img> on the rendered pages in all
+
+## 3. The copy's links against the rendered pages (probes/linkcheck.py)
+each relative "X.md#fragment", resolved against its page, names a rendered page and an id on it:
+  links 1176 missing pages 0 missing ids 0
+
+## 4. Sizes, from packages/site's own build at dd0da909a (aube exec just build, after material-x's build)
+a stub page, dist/spec/index.html: 181694 bytes, 13049 gzipped
+serialized elements on it (repo:RD-143), bytes of each element's HTML with its declarative root:
+  mx-icon-button 19465; mx-switch-icon-button 25697; mx-link-button 14100, 14082, 14833; mx-link-fab 13882;
+  mx-navigation-item about 7000 each (8)
+the probe's rendered article alone, with no chrome: components/buttons 86787 bytes, styles/typography 117313 bytes
+so one serialized mx-icon-button per token row would add about 506 × 19465 = 9.8 MB to styles/typography's HTML
+
+## 5. material-x at dd0da909a
+defined: mx-button, mx-connected-button-group, mx-link-button, mx-link-icon-button (with download), mx-text-field,
+  mx-card; no toolbar element (J2 hasn't landed)
