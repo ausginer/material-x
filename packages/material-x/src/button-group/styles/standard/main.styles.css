@@ -1,64 +1,25 @@
 :host {
-  --_interaction-direction-leading: 0;
-  --_interaction-direction-trailing: 0;
-
   display: flex;
   gap: var(--md-button-group-between-space, var(--_between-space));
 
+  /*
+   * A pressed member's inline spaces that face a neighbour grow by the
+   * multiplier, and each neighbour's space that faces it shrinks by it. The
+   * member draws them from its press and from its neighbours' presses, which
+   * the group moves (`repo:RD-156` property 5).
+   */
   ::slotted(*) {
-    padding-inline: calc(
-        var(--_leading-space) *
-          (
-            1 + var(--_interaction-direction-leading) *
-              var(
-                --md-button-group-interaction-width-multiplier,
-                var(--_interaction-width-multiplier)
-              )
-          )
-      )
-      calc(
-        var(--_trailing-space) *
-          (
-            1 + var(--_interaction-direction-trailing) *
-              var(
-                --md-button-group-interaction-width-multiplier,
-                var(--_interaction-width-multiplier)
-              )
-          )
-      );
+    --_width-multiplier: var(
+      --md-button-group-interaction-width-multiplier,
+      var(--_interaction-width-multiplier)
+    );
   }
 
-  ::slotted(:active:where(:not(:state(disabled))):not(:first-child):not(
-    :last-child
-  )) {
-    --_interaction-direction-leading: 1;
-    --_interaction-direction-trailing: 1;
+  ::slotted(:not(:first-child)) {
+    --_has-before: 1;
   }
 
-  ::slotted(:active:where(:not(:state(disabled))):first-child) {
-    --_interaction-direction-trailing: 1;
-  }
-
-  ::slotted(:active:where(:not(:state(disabled))):last-child) {
-    --_interaction-direction-leading: 1;
-  }
-
-  /* A pressed member's neighbours narrow. */
-  ::slotted(:state(group-before-pressed)) {
-    --_interaction-direction-leading: -1;
-  }
-
-  ::slotted(:state(group-after-pressed)) {
-    --_interaction-direction-trailing: -1;
-  }
-}
-
-/* The private properties that this sheet reads and that the host doesn't
- * always declare, unset so that no ancestor's value reaches them. Every other
- * declaration of the element stands above the layer (#217). */
-@layer {
-  :host {
-    --_leading-space: initial;
-    --_trailing-space: initial;
+  ::slotted(:not(:last-child)) {
+    --_has-after: 1;
   }
 }

@@ -1,10 +1,10 @@
 import { describe, expect, it, onTestFinished } from 'vitest';
-import { userEvent } from 'vitest/browser';
+import { commands, userEvent } from 'vitest/browser';
 import '../../src/button-group/button-group.ts';
 import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/switch-button.ts';
-import { slotChanged, nextFrame } from '../browser.ts';
+import { nextFrame, settleAnimations, slotChanged } from '../browser.ts';
 import { focusFirst, TAB } from '../focus-indicator.ts';
 
 const SIZE_STATE_CASES = [
@@ -160,39 +160,6 @@ describe('mx-button-group context forwarding', () => {
   });
 });
 
-describe('mx-button-group press interaction', () => {
-  it('should shrink the neighbours of the pressed button', async () => {
-    const group = createStandard();
-    await nextFrame();
-    const [first, middle, last] = [...group.children] as HTMLElement[];
-
-    middle!.dispatchEvent(
-      new PointerEvent('pointerdown', { bubbles: true, composed: true }),
-    );
-
-    expect([
-      first!.matches(':state(group-before-pressed)'),
-      last!.matches(':state(group-after-pressed)'),
-    ]).toEqual([true, true]);
-  });
-
-  it('should restore the neighbours on pointer release', async () => {
-    const group = createStandard();
-    await nextFrame();
-    const [first, middle, last] = [...group.children] as HTMLElement[];
-
-    middle!.dispatchEvent(
-      new PointerEvent('pointerdown', { bubbles: true, composed: true }),
-    );
-    group.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
-
-    expect([
-      first!.matches(':state(group-before-pressed)'),
-      last!.matches(':state(group-after-pressed)'),
-    ]).toEqual([false, false]);
-  });
-});
-
 // Line breaks, indentation and a comment between the buttons: the slot
 // assigns each of them to the group as a node of its own.
 const SEPARATED_BUTTONS = `
@@ -219,21 +186,32 @@ function collectErrors(): readonly unknown[] {
 }
 
 describe('mx-button-group with whitespace between its buttons', () => {
-  it('should shrink the neighbours of the pressed button', async () => {
+  // `repo:RD-156` property 5. S2-10, in the spec rows, reads the widths.
+  it('should narrow the neighbours of the pressed button', async () => {
     document.body.innerHTML = `<mx-button-group>${SEPARATED_BUTTONS}</mx-button-group>`;
     await nextFrame();
     const [first, middle, last] = [
       ...document.querySelectorAll<HTMLElement>('mx-button'),
     ];
-
-    middle!.dispatchEvent(
-      new PointerEvent('pointerdown', { bubbles: true, composed: true }),
+    const rect = middle!
+      .shadowRoot!.querySelector('.host')!
+      .getBoundingClientRect();
+    await commands.pointerPress(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
     );
+    onTestFinished(async () => {
+      await commands.pointerRelease();
+    });
+    await settleAnimations(document.body);
+    const read = (element: HTMLElement, name: string) =>
+      getComputedStyle(element).getPropertyValue(name);
 
     expect([
-      first!.matches(':state(group-before-pressed)'),
-      last!.matches(':state(group-after-pressed)'),
-    ]).toEqual([true, true]);
+      read(first!, '--_squeeze-after'),
+      read(last!, '--_squeeze-before'),
+      read(middle!, '--_press'),
+    ]).toEqual(['1', '1', '1']);
   });
 
   it('should press and release without an error', async () => {
@@ -243,11 +221,15 @@ describe('mx-button-group with whitespace between its buttons', () => {
     const middle = group.querySelectorAll('mx-button')[1]!;
     const errors = collectErrors();
 
-    middle.dispatchEvent(
-      new PointerEvent('pointerdown', { bubbles: true, composed: true }),
+    const rect = middle
+      .shadowRoot!.querySelector('.host')!
+      .getBoundingClientRect();
+    await commands.pointerPress(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
     );
-    group.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
-    group.dispatchEvent(new PointerEvent('pointercancel', { bubbles: true }));
+    await commands.pointerRelease();
+    await settleAnimations(group);
 
     expect(errors).toEqual([]);
   });

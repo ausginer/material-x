@@ -10,7 +10,6 @@ import {
   type GroupResult,
   type GroupSelector,
 } from '@ydinjs/tproc/utils.js';
-import { notDisabled } from '../../button/styles/utils.ts';
 
 const STATE_NAMES = ['pressed', 'selected'] as const;
 
@@ -29,8 +28,6 @@ export const BUTTON_GROUP_ALLOWED_TOKENS: readonly string[] = [
 
 export const STANDARD_ALLOWED_TOKENS: readonly string[] = [
   ...BUTTON_GROUP_ALLOWED_TOKENS,
-  'interaction.easing',
-  'interaction.duration',
   'interaction.width.multiplier',
 ];
 
@@ -41,6 +38,14 @@ export const CONNECTED_ALLOWED_TOKENS_WITH_SHAPE: readonly string[] = [
   ...BUTTON_GROUP_ALLOWED_TOKENS,
   'container.shape',
 ];
+
+/**
+ * The path of the declarations that every member takes at rest: the group's
+ * pressed geometry and spring, which the member's press mixes in and moves
+ * (`repo:RD-156` properties 2 and 4). The token contract keeps the pressed
+ * state.
+ */
+export const MEMBER_PATH = 'member';
 
 export function groupButtonGroupTokens(tokenName: string): GroupResult {
   const parts = tokenName.split('.');
@@ -71,13 +76,8 @@ export const connectedAllowedTokensSelector: GroupSelector =
 export const connectedAllowedTokensWithShapeSelector: GroupSelector =
   createAllowedTokensSelector(CONNECTED_ALLOWED_TOKENS_WITH_SHAPE);
 
-const pressedState = pseudoClass('active');
 const selectedState = pseudoClass('state', 'checked');
-// A disabled member has no pressed shape. `:where()` keeps the specificity.
-const slottedPressedState = pseudoElement(
-  'slotted',
-  selector(pressedState, notDisabled),
-);
+const slottedMember = pseudoElement('slotted', '*');
 const slottedSelectedState = pseudoElement('slotted', selectedState);
 
 type ButtonGroupRendererOptions = Readonly<{
@@ -102,24 +102,31 @@ export function createButtonGroupDeclarationRenderer({
       };
     }
 
-    if (useHostStates) {
-      const stateParam = path === 'pressed' ? pressedState : selectedState;
+    if (path === 'pressed') {
+      return null;
+    }
 
+    if (path === MEMBER_PATH) {
       return {
         path,
         declarations,
-        selectors: [selector(':host', scope, stateParam)],
+        selectors: [`${hostSelector} ${slottedMember}`],
+      };
+    }
+
+    if (useHostStates) {
+      return {
+        path,
+        declarations,
+        selectors: [selector(':host', scope, selectedState)],
       };
     }
 
     if (useSlottedStates) {
-      const stateSelector =
-        path === 'pressed' ? slottedPressedState : slottedSelectedState;
-
       return {
         path,
         declarations,
-        selectors: [`${hostSelector} ${stateSelector}`],
+        selectors: [`${hostSelector} ${slottedSelectedState}`],
       };
     }
 

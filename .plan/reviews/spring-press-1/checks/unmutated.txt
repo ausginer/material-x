@@ -1,0 +1,11 @@
+# The affected files unmutated in Chromium, at 43614f76a in slot e
+# MX_TEST_ENGINES=chromium aube exec just test tests/button tests/button-group tests/reduced-motion tests/private-properties tests/core/animations tests/core/press-target
+vitest run -c vitest.config.ts tests/button tests/button-group tests/reduced-motion tests/private-properties tests/core/animations tests/core/press-target
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/material-x
+ Test Files  34 passed (34)
+      Tests  1398 passed (1398)
+   Start at  10:41:34
+   Duration  96.16s (tests 94%, import 4%, worker 2%, setup 1%)
+
+# The node rows
+ ✓ tests/button/press.node.test.ts (2), tests/reduced-motion.node.test.ts (4): Tests 6 passed (6)

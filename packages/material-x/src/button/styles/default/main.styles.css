@@ -23,13 +23,6 @@
  * `--md-button-label-text-line-height`
  *   Also feeds into the --_padding-block max(); affects button height, not
  *   just typography.
- *
- * `--md-button-press-duration`
- *   Applied to 4 transition properties across .host and .icon::slotted;
- *   ::part only covers .host.
- *
- * `--md-button-press-easing`
- *   Same reasoning as press-duration.
  */
 
 :host {
@@ -49,6 +42,11 @@
       2
   );
   --_focus-z-index: auto;
+  /* The press, which a spring moves, and the presses of a standard group's
+   * members on either side (`repo:RD-156`). An animation sets them. */
+  --_press: 0;
+  --_squeeze-before: 0;
+  --_squeeze-after: 0;
   display: contents;
 }
 
@@ -61,9 +59,6 @@
   background-color: var(--_container-color);
   color: var(--_label-text-color);
   padding-block: var(--_padding-block);
-  padding-inline: var(--md-button-leading-space, var(--_leading-space))
-    var(--md-button-trailing-space, var(--_trailing-space));
-  border-radius: var(--_border-radius, var(--_container-shape));
   font-weight: var(--_label-text-font-weight);
   font-size: var(--_label-text-font-size);
   line-height: var(
@@ -81,23 +76,99 @@
   box-sizing: border-box;
   max-block-size: var(--_height);
 
+  /*
+   * The geometry that a press changes is a mix of its value at rest and its
+   * value pressed, by the press (`repo:RD-156` property 4). The typed values
+   * at rest and pressed are declared here, so that a change of either, by a
+   * selection, a hover or a change of size, is a transition on this element.
+   * `border-radius` and `padding-inline` have none.
+   *
+   * A corner is the outer corner, or the inner one where a connected group or
+   * a split button sets its `--_inner-<corner>` to 1. The outer corner is the
+   * button's shape unless the group gives its own.
+   */
+  --_rest-outer-corner: var(--_outer-corner, var(--_container-shape));
+  --_pressed-outer-corner: var(
+    --_outer-corner-pressed,
+    var(--_container-shape-pressed, var(--_container-shape))
+  );
+  --_rest-inner-corner: var(
+    --_inner-corner,
+    var(--_outer-corner, var(--_container-shape))
+  );
+  --_pressed-inner-corner: var(
+    --_inner-corner-pressed,
+    var(--_inner-corner, var(--_outer-corner, var(--_container-shape)))
+  );
+  --_rest-leading-space: var(--md-button-leading-space, var(--_leading-space));
+  --_rest-trailing-space: var(
+    --md-button-trailing-space,
+    var(--_trailing-space)
+  );
+  --_outer: calc(
+    var(--_rest-outer-corner) +
+      (var(--_pressed-outer-corner) - var(--_rest-outer-corner)) * var(--_press)
+  );
+  --_inner: calc(
+    var(--_rest-inner-corner) +
+      (var(--_pressed-inner-corner) - var(--_rest-inner-corner)) * var(--_press)
+  );
+  border-radius: calc(
+      var(--_outer) + (var(--_inner) - var(--_outer)) *
+        var(--_inner-top-left, 0)
+    )
+    calc(
+      var(--_outer) + (var(--_inner) - var(--_outer)) *
+        var(--_inner-top-right, 0)
+    )
+    calc(
+      var(--_outer) + (var(--_inner) - var(--_outer)) *
+        var(--_inner-bottom-right, 0)
+    )
+    calc(
+      var(--_outer) + (var(--_inner) - var(--_outer)) *
+        var(--_inner-bottom-left, 0)
+    );
+
+  /*
+   * In a standard group, a pressed member's spaces that face a neighbour grow
+   * by the group's multiplier, and a neighbour's space that faces a pressed
+   * member shrinks by it (`repo:RD-156` property 5). Outside one, the
+   * multiplier is 0.
+   */
+  padding-inline: calc(
+      var(--_rest-leading-space) *
+        (
+          1 + var(--_width-multiplier, 0) *
+            (var(--_press) * var(--_has-before, 0) - var(--_squeeze-before))
+        )
+    )
+    calc(
+      var(--_rest-trailing-space) *
+        (
+          1 + var(--_width-multiplier, 0) *
+            (var(--_press) * var(--_has-after, 0) - var(--_squeeze-after))
+        )
+    );
+
+  /* The colours take the effects spring, and the geometry at rest the
+   * spatial one (`repo:RD-107` point 4). */
   transition:
-    border-radius var(--md-button-press-duration, var(--_press-duration))
-      var(--md-button-press-easing, var(--_press-easing)),
-    background-color var(--md-button-press-duration, var(--_press-duration))
-      var(--md-button-press-easing, var(--_press-easing)),
-    color var(--md-button-press-duration, var(--_press-duration))
-      var(--md-button-press-easing, var(--_press-easing)),
-    padding-inline var(--md-button-press-duration, var(--_press-duration))
-      var(--md-button-press-easing, var(--_press-easing));
+    background-color var(--_color-duration) var(--_color-easing),
+    color var(--_color-duration) var(--_color-easing),
+    --_rest-outer-corner var(--_shape-duration) var(--_shape-easing),
+    --_pressed-outer-corner var(--_shape-duration) var(--_shape-easing),
+    --_rest-inner-corner var(--_shape-duration) var(--_shape-easing),
+    --_pressed-inner-corner var(--_shape-duration) var(--_shape-easing),
+    --_rest-leading-space var(--_shape-duration) var(--_shape-easing),
+    --_rest-trailing-space var(--_shape-duration) var(--_shape-easing);
 }
 
 .icon::slotted(*) {
   font-size: var(--md-button-icon-size, var(--_icon-size));
   color: var(--_icon-color);
   flex: 1 0 var(--md-button-icon-size, var(--_icon-size));
-  transition: color var(--md-button-press-duration, var(--_press-duration))
-    var(--md-button-press-easing, var(--_press-easing));
+  transition: color var(--_color-duration) var(--_color-easing);
   pointer-events: none;
 }
 
@@ -185,11 +256,31 @@
 
 /* The private properties that this sheet reads and that the host doesn't
  * always declare, unset so that no ancestor's value reaches them. Every other
- * declaration of the element stands above the layer (#217). */
+ * declaration of the element stands above the layer (#217). The values that
+ * `.host` mixes by the press are declared on `.host` and unset here too. */
 @layer {
   :host {
-    --_border-radius: initial;
     --_container-shape: initial;
+    --_container-shape-pressed: initial;
     --_forced-edge-color: initial;
+    --_has-after: initial;
+    --_has-before: initial;
+    --_inner-bottom-left: initial;
+    --_inner-bottom-right: initial;
+    --_inner: initial;
+    --_inner-corner: initial;
+    --_inner-corner-pressed: initial;
+    --_inner-top-left: initial;
+    --_inner-top-right: initial;
+    --_outer: initial;
+    --_outer-corner: initial;
+    --_outer-corner-pressed: initial;
+    --_pressed-inner-corner: initial;
+    --_pressed-outer-corner: initial;
+    --_rest-inner-corner: initial;
+    --_rest-leading-space: initial;
+    --_rest-outer-corner: initial;
+    --_rest-trailing-space: initial;
+    --_width-multiplier: initial;
   }
 }

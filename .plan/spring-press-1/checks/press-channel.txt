@@ -1,0 +1,87 @@
+# press-channel.browser.test.ts, at origin/main f5b0ee879, in slot h, 2026-12-10
+# Playwright 1.65.0; browsers chromium-1254, firefox-1572, webkit-2388.
+# From packages/material-x: MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --silent=false tests/<copy>
+
+== chromium
+P1 A radius, press 0.5 (formula 7px) => 10px (press on host 0.5, on box 0.5)
+P1 A transitions after the seek => border-top-left-radius
+P1 A radius, press 0.5, a frame later (formula 7px) => 9.95px (press on host 0.5, on box 0.5)
+P1 A transitions while the press plays => border-top-left-radius
+P2 A transitions after the selection => border-top-left-radius
+P2 A radius, selection 0.5, press 0 (formula 20px) => 20px (press on host 0, on box 0)
+P2 A radius, selection 0.5, press 0.5 (formula 12px) => 20px (press on host 0.5, on box 0.5)
+P2 A radius, selection 0.5, press 1 (formula 4px) => 20px (press on host 1, on box 1)
+P2 A transitions after the seeks => border-top-left-radius
+P3 B transitions after the selection => --probe-rest
+P3 B radius, selection 0.5, press 0 (formula 20px) => 20px (press on host 0, on box 0)
+P3 B radius, selection 0.5, press 0.5 (formula 12px) => 12px (press on host 0.5, on box 0.5)
+P3 B radius, selection 0.5, press 1 (formula 4px) => 4px (press on host 1, on box 1)
+P3 B transitions after the seeks => --probe-rest
+P4 B transitions after the selection => --probe-rest
+P4 B radius, selection 0.25, press 0.5 (formula 9.5px) => 9.5px (press on host 0.5, on box 0.5)
+P4 B radius, selection 0.25, press 0 (formula 15px) => 15px (press on host 0, on box 0)
+P5 button, Space held: element :active, host :active => true, false
+P5 button, Space released: element :active => false
+P5 button, Enter held: element :active, host :active => false, false
+P5 button, Enter released: element :active => false
+P5 link, Space held: element :active, host :active => false, false
+P5 link, Space released: element :active => false
+P5 link, Enter held: element :active, host :active => false, false
+P5 link, Enter released: element :active => false
+      Tests  5 passed (5)
+
+== firefox
+P1 A radius, press 0.5 (formula 7px) => 7px (press on host 0.5, on box 0.5)
+P1 A transitions after the seek => none
+P1 A radius, press 0.5, a frame later (formula 7px) => 7px (press on host 0.5, on box 0.5)
+P1 A transitions while the press plays => none
+P2 A transitions after the selection => border-top-left-radius
+P2 A radius, selection 0.5, press 0 (formula 20px) => 20px (press on host 0, on box 0)
+P2 A radius, selection 0.5, press 0.5 (formula 12px) => 20px (press on host 0.5, on box 0.5)
+P2 A radius, selection 0.5, press 1 (formula 4px) => 20px (press on host 1, on box 1)
+P2 A transitions after the seeks => border-top-left-radius
+P3 B transitions after the selection => --probe-rest
+P3 B radius, selection 0.5, press 0 (formula 20px) => 20px (press on host 0, on box 0)
+P3 B radius, selection 0.5, press 0.5 (formula 12px) => 12px (press on host 0.5, on box 0.5)
+P3 B radius, selection 0.5, press 1 (formula 4px) => 4px (press on host 1, on box 1)
+P3 B transitions after the seeks => --probe-rest
+P4 B transitions after the selection => --probe-rest
+P4 B radius, selection 0.25, press 0.5 (formula 9.5px) => 9.5px (press on host 0.5, on box 0.5)
+P4 B radius, selection 0.25, press 0 (formula 15px) => 15px (press on host 0, on box 0)
+P5 button, Space held: element :active, host :active => false, false
+P5 button, Space released: element :active => false
+P5 button, Enter held: element :active, host :active => false, false
+P5 button, Enter released: element :active => false
+P5 link, Space held: element :active, host :active => false, false
+P5 link, Space released: element :active => false
+P5 link, Enter held: element :active, host :active => false, false
+P5 link, Enter released: element :active => false
+      Tests  5 passed (5)
+
+== webkit
+P1 A radius, press 0.5 (formula 7px) => 10px (press on host 0.5, on box 0.5)
+P1 A transitions after the seek => border-top-left-radius
+P1 A radius, press 0.5, a frame later (formula 7px) => 9.955px (press on host 0.5, on box 0.5)
+P1 A transitions while the press plays => border-top-left-radius
+P2 A transitions after the selection => border-top-left-radius
+P2 A radius, selection 0.5, press 0 (formula 20px) => 20px (press on host 0, on box 0)
+P2 A radius, selection 0.5, press 0.5 (formula 12px) => 20px (press on host 0.5, on box 0.5)
+P2 A radius, selection 0.5, press 1 (formula 4px) => 20px (press on host 1, on box 1)
+P2 A transitions after the seeks => border-top-left-radius
+P3 B transitions after the selection => --probe-rest
+P3 B radius, selection 0.5, press 0 (formula 20px) => 20px (press on host 0, on box 0)
+P3 B radius, selection 0.5, press 0.5 (formula 12px) => 12px (press on host 0.5, on box 0.5)
+P3 B radius, selection 0.5, press 1 (formula 4px) => 4px (press on host 1, on box 1)
+P3 B transitions after the seeks => --probe-rest
+P4 B transitions after the selection => --probe-rest
+P4 B radius, selection 0.25, press 0.5 (formula 9.5px) => 9.5px (press on host 0.5, on box 0.5)
+P4 B radius, selection 0.25, press 0 (formula 15px) => 15px (press on host 0, on box 0)
+P5 button, Space held: element :active, host :active => true, false
+P5 button, Space released: element :active => false
+P5 button, Enter held: element :active, host :active => false, false
+P5 button, Enter released: element :active => false
+P5 link, Space held: element :active, host :active => false, false
+P5 link, Space released: element :active => false
+P5 link, Enter held: element :active, host :active => false, false
+P5 link, Enter released: element :active => false
+      Tests  5 passed (5)
