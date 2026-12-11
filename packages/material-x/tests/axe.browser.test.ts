@@ -787,7 +787,7 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
         {
           rule: 'aria-required-children',
           target: 'mx-tabs > .bar',
-          owner: 'repo:RD-160 property 5',
+          owner: 'repo:RF-94',
         },
       ],
       html: `<mx-tabs aria-label="Sections"><mx-tab selected aria-label="Flights">${ICON_SLOT}</mx-tab><mx-tab>B</mx-tab></mx-tabs>`,
