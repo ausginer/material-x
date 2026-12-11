@@ -1,0 +1,29 @@
+# reviewer's readings at 58d345a1c (macros/dev-server-lookup-1, PR #708), Vite 8.4.0-beta.1, Node v26.13.1, on 2026-12-11, after 'aube exec just build' in packages/macros
+# node ../../.plan/dev-server-lookup-1/probes/dev-dependency.ts, two runs
+## run 1
+dependency.ts, dependency/mark.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/dependency_mark__js.js?v=5033f8f9; decorator kept; NOT expanded
+  dev server, optimizeDeps.exclude ['dependency']: resolves to node_modules/dependency/mark.js?v=b9966f4d; decorator removed; expanded
+own.ts, @ydinjs/macros/bind.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js?v=1fe885b1; decorator kept; NOT expanded
+  dev server, optimizeDeps.exclude ['@ydinjs/macros']: resolves to node_modules/@ydinjs/macros/bind.js?v=04e2573f; decorator removed; expanded
+## run 2
+dependency.ts, dependency/mark.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/dependency_mark__js.js?v=1322b26f; decorator kept; NOT expanded
+  dev server, optimizeDeps.exclude ['dependency']: resolves to node_modules/dependency/mark.js?v=7bfb6fb0; decorator removed; expanded
+own.ts, @ydinjs/macros/bind.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js?v=f6a0f81b; decorator kept; NOT expanded
+  dev server, optimizeDeps.exclude ['@ydinjs/macros']: resolves to node_modules/@ydinjs/macros/bind.js?v=1b89165e; decorator removed; expanded
+# node ../../.plan/reviews/dev-server-lookup-1/probes/not-allowed.ts, two runs
+## run 1
+dependency.ts, dependency/mark.js, allow []
+  dev server, default optimizer: served; decorator kept
+  dev server, optimizeDeps.exclude ['dependency']: fails: [macro-not-allowed] macros of 'dependency' aren't allowed: list the package in the plugin's `allow`
+## run 2
+dependency.ts, dependency/mark.js, allow []
+  dev server, default optimizer: served; decorator kept
+  dev server, optimizeDeps.exclude ['dependency']: fails: [macro-not-allowed] macros of 'dependency' aren't allowed: list the package in the plugin's `allow`
