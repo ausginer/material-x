@@ -200,7 +200,13 @@ A macro's `call(context)` expands one call. The context reads:
 - `call`, the call's node, and `arguments`, its arguments;
 - `source`, the module's source as written, and `importOf(node)`, as a decorator's context has them.
 
-It makes one edit, `replace(text)`, which replaces the call with the text of one expression, and calls it once. The plugin writes the text as it is when it is a name, `this`, a literal or an expression in parentheses, and in parentheses otherwise, so the value means the same wherever the call stands: `2 * sum(1, 2)` gives `2 * (1 + 2)`, `() => point()` gives `() => ({ x: 0 })`, and `nameOf(value)` gives `'value'`. `uniqueName(name)`, `addImport(specifier, name)` and `error(node, code, message)` are a decorator's context's. A call macro has no wrap and no escape hatch, because it edits no class.
+It makes one edit, `replace(text)`, which replaces the call with the text of one expression, and calls it once. **The replacement gives the call's value wherever the call stands.** The plugin writes the text as it is when it is a name, `this`, a literal or an expression in parentheses, and in parentheses otherwise: `2 * sum(1, 2)` gives `2 * (1 + 2)`, `() => point()` gives `() => ({ x: 0 })`, and `nameOf(value)` gives `'value'`. Where a token beside the call would read that text otherwise, the plugin writes it so that it doesn't:
+
+- a name or a number that the next character would join goes in parentheses: `answer().toFixed(1)` gives `(42).toFixed(1)`, and `key()in map` gives `(name)in map`;
+- a string literal that is a whole statement goes in parentheses, so it isn't a directive;
+- a text with `(` first that starts a statement gets `;` before it, unless the statement is the first of its list or the one before it ends with `;`: after `let result = f`, a line with no semicolon, `check('x')` gives `;('x' || 'failed')`. The body of `if`, `else`, a loop or a label gets none.
+
+`uniqueName(name)`, `addImport(specifier, name)` and `error(node, code, message)` are a decorator's context's. A call macro has no wrap and no escape hatch, because it edits no class.
 
 A call macro's import goes when nothing else in the module reads the binding as a value. Every other import stays, an import that only the call's arguments read included, even when the replacement doesn't read it.
 

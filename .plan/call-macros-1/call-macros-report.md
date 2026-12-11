@@ -24,7 +24,7 @@ Tests are in `packages/macros/tests/`, all Node tests.
 | 1 | `call.node.test.ts` › _a call macro's use_: named, aliased and namespace calls, the places a call can stand, the non-uses, a decorator's own call, and twelve shadowing scopes. `plugin.node.test.ts` › _the macro of a call_ |
 | 2 | `call.node.test.ts` › _a called name that the macro module exports_. `plugin.node.test.ts` › _the macro of a call_ and _a dependency's call macros_, over iteration 1's fixture trees, with a sibling that records whether it ran |
 | 3 | `plugin.node.test.ts` › _the lookups_: three specifiers give three resolutions and three stats; built-in modules in Vite and in tsdown with `platform: 'node'`; an unresolved call |
-| 4 | `call.node.test.ts` › _the replacement_: the forms by expected text, a module that runs, `macro-edit`, an error at the node, `addImport` after a hashbang and the prologue, `uniqueName`, the source map |
+| 4 | `call.node.test.ts` › _the replacement_: the forms by expected text, a module that runs, `macro-edit`, an error at the node, `addImport` after a hashbang and the prologue, `uniqueName`, the source map; _the replacement's places_ (`RD-157` B7) |
 | 5 | `call.node.test.ts` › _importOf_ |
 | 6 | `call.node.test.ts` › _a use inside another_ |
 | 7 | `call.node.test.ts` › _order_; iteration 1's expected texts pass unchanged |
@@ -51,6 +51,11 @@ Tests are in `packages/macros/tests/`, all Node tests.
 | a built-in module refused as `macro-unresolved` | 3 | 2, in tsdown |
 | every replacement as is | 4 | 4, by expected text and by running |
 | every replacement in parentheses | 4 | 30, by expected text |
+| no `;` before a statement's `(` | 4, the replacement's places | 2, the `;` items |
+| a `;` before every statement's `(`, whatever ends the statement before it | 4, the replacement's places | 1, after a line that ends with `;` |
+| no parentheses where the next character joins the text's last token | 4, the replacement's places | 3, the joining items |
+| no parentheses around a string literal that is a whole statement | 4, the replacement's places | 2, `'use strict'` and `'use client'` |
+| parentheses around every string literal at a statement's start | 4, the replacement's places | 1, `nameOf(value).length;` |
 | a nested use expanded | 6 | 2 |
 | calls before decorators | 7 | the order's expected text |
 | an argument's import removed with the call | 8 | the argument's import |
@@ -107,6 +112,27 @@ On the [feature proof](../reviews/call-macros-1/feature-proof-claude.md), not ac
 - **Limit:** a decorator macro's text that a wrap puts inside a method body is read at the decorator, so a parameter of that method isn't seen. No macro of the package writes the import's name there.
 - **The rows' expected texts parenthesize the call,** as property 4 does today. `reviewer-1`'s ruling may change those texts as it changes the other rows'; the repair doesn't depend on it.
 - **`reviewer-3`, the implementer's half.** `RD-137`'s paragraph on `RD-157` and `RD-157`'s amendment of 2026-12-10 say **Implemented** by #699. `RD-137`'s text that the flattener _"reads every module"_ is the architect's.
+
+## The replacement's places, on the ruling of 2026-12-11
+
+On the plan's section [_The replacement's places_](call-macros-plan.md#the-replacements-places-2026-12-11), `RD-157` property 4 as amended (B7), for the feature proof's `reviewer-1`. Evidence: [`checks/replacement-places-rows.txt`](checks/replacement-places-rows.txt).
+
+- **The code.** `asExpression` still writes the general rule's text. A new `atCall` writes it where the call stands, from the call's steps down the tree that the expansion already parsed, and from the source, with no parse of its own:
+  - a text written as is that ends with a character of a name goes in parentheses when the source's next character continues a name, and a number in decimal digits when it is `.`;
+  - a string literal written as is whose parent is an expression statement goes in parentheses;
+  - a text with `(` first gets `;` before it when the innermost expression statement holding the call starts where the call does, sits in a list (an array of its parent), isn't the first, and the statement before it doesn't end with `;`.
+- **Rows,** in `call.node` › _the replacement's places_, each by expected text and by running the module:
+  - the `;` after a line with no semicolon, and after an object literal with no semicolon;
+  - parentheses for `integer().toFixed(1)`, `integer()in { 42: 1 }` and `key()in { a: 1 }`;
+  - `('use strict')` in a function with a default parameter, which runs, and `('use client')` as a module's first statement, with no directive;
+  - the general rule's text, unchanged, after a line that ends with `;`, as the body of `if (true)` after a line with no semicolon, as a block's first statement, before ` .toFixed` and `?.toFixed`, and for `nameOf(value).length;`.
+
+  The first three items' seven rows fail at `313fcbe19`, and the fourth item's six pass there.
+
+- **Mutations:** the five that the plan adds, each alone, fail their items (the table above). At this head the two older mutations of row 4 fail more rows than the table's first record: "every replacement as is" fails 8 (the rows of `reviewer-2`'s `addImport` and an object literal place among them), and "every replacement in parentheses" fails 33 (three of the new guards among them).
+- **The general rule's expected texts:** none changes. The 207 tests of `packages/macros` before the change pass unchanged, including every expected text that holds a replacement, in `call.node`, `expand.node`, `plugin.node` and `builds.node`. The flattener's suite passes too, on a fresh build: 314 tests.
+- **Documentation:** the README's _Writing a call macro_ states the property and the three places, and the JSDoc of `CallContext.replace` and of `atCall` state them.
+- **Lint:** the first version of `atCall` tripped `no-misleading-character-class` and `prefer-optional-chain`. I wrote the new code over again, its character class with `\u200D` first and its statement check as an optional chain. No existing code was hand-edited to satisfy the linter.
 
 ## Measurement
 

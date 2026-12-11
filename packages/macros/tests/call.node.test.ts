@@ -425,6 +425,153 @@ export const next = 1;
   });
 });
 
+describe("the replacement's places", () => {
+  /** `check(x)` gives `x || 'failed'`, which the plugin writes in parentheses. */
+  const check = replacing(
+    (context) => `${text(context, context.arguments[0]!)} || 'failed'`,
+  );
+  const PLACES = {
+    './m.ts': {
+      check,
+      nameOf,
+      integer: replacing(() => '42'),
+      key: replacing(() => 'name'),
+      client: replacing(() => "'use client'"),
+      strict: replacing(() => "'use strict'"),
+    },
+  };
+
+  /** The expansion of `body` after the macros' import, and its `result`. */
+  async function placed(body: string): Promise<[string, unknown]> {
+    const used = Object.keys(PLACES['./m.ts']).filter((name) =>
+      body.includes(`${name}(`),
+    );
+    const code = await expanded(
+      `import { ${used.join(', ')} } from './m.ts';\n${body}`,
+      PLACES,
+      'module.js',
+    );
+    const { result } = await run<{ result: unknown }>(code);
+
+    return [code, result];
+  }
+
+  it.each([
+    [
+      'a line with no semicolon',
+      "const f = (v) => 'called with ' + v\nlet result = f\ncheck('x')\nresult = typeof result\nexport { result };\n",
+      "const f = (v) => 'called with ' + v\nlet result = f\n;('x' || 'failed')\nresult = typeof result\nexport { result };\n",
+      'function',
+    ],
+    [
+      'an object literal with no semicolon',
+      "let result = {}\ncheck('').length > 0 && (result = 'replaced')\nresult = typeof result\nexport { result };\n",
+      "let result = {}\n;('' || 'failed').length > 0 && (result = 'replaced')\nresult = typeof result\nexport { result };\n",
+      'string',
+    ],
+  ])(
+    'should put ; before a statement that starts with ( after %s',
+    async (_, body, expected, result) => {
+      await expect(placed(body)).resolves.toEqual([expected, result]);
+    },
+  );
+
+  it.each([
+    [
+      'an integer before .',
+      'export const result = integer().toFixed(1);\n',
+      'export const result = (42).toFixed(1);\n',
+      '42.0',
+    ],
+    [
+      'an integer right before a name',
+      'export const result = integer()in { 42: 1 };\n',
+      'export const result = (42)in { 42: 1 };\n',
+      true,
+    ],
+    [
+      'a name right before a name',
+      "const name = 'a';\nexport const result = key()in { a: 1 };\n",
+      "const name = 'a';\nexport const result = (name)in { a: 1 };\n",
+      true,
+    ],
+  ])(
+    'should put in parentheses %s, which the next character would join',
+    async (_, body, expected, result) => {
+      await expect(placed(body)).resolves.toEqual([expected, result]);
+    },
+  );
+
+  it("should put in parentheses a function's first statement that is 'use strict', which would be a directive", async () => {
+    await expect(
+      placed(
+        'function g(a = 1) {\n  strict()\n  return a;\n}\nexport const result = g();\n',
+      ),
+    ).resolves.toEqual([
+      "function g(a = 1) {\n  ('use strict')\n  return a;\n}\nexport const result = g();\n",
+      1,
+    ]);
+  });
+
+  it("should put in parentheses a module's first statement that is 'use client', and the module has no directive", async () => {
+    const code = await expanded(
+      "client()\nimport { client } from './m.ts';\nexport const result = 'no directive';\n",
+      PLACES,
+      'module.js',
+    );
+    const { program } = parseSync('module.js', code);
+
+    expect([code, 'directive' in program.body[0]!]).toEqual([
+      "('use client')\nexport const result = 'no directive';\n",
+      false,
+    ]);
+  });
+
+  it.each([
+    [
+      'after a line that ends with ;',
+      "const f = (v) => 'called with ' + v;\nlet result = f;\ncheck('x');\nresult = typeof result;\nexport { result };\n",
+      "const f = (v) => 'called with ' + v;\nlet result = f;\n('x' || 'failed');\nresult = typeof result;\nexport { result };\n",
+      'function',
+    ],
+    [
+      'as the body of an if after a line with no semicolon',
+      "const f = (v) => 'called with ' + v\nlet result = f\nif (true) check('x')\nresult = typeof result\nexport { result };\n",
+      "const f = (v) => 'called with ' + v\nlet result = f\nif (true) ('x' || 'failed')\nresult = typeof result\nexport { result };\n",
+      'function',
+    ],
+    [
+      "as a block's first statement",
+      "let result = 'kept'\n{\n  check('x')\n}\nexport { result };\n",
+      "let result = 'kept'\n{\n  ('x' || 'failed')\n}\nexport { result };\n",
+      'kept',
+    ],
+    [
+      'an integer before a space and .',
+      'export const result = integer() .toFixed(1);\n',
+      'export const result = 42 .toFixed(1);\n',
+      '42.0',
+    ],
+    [
+      'an integer before ?.',
+      'export const result = integer()?.toFixed(1);\n',
+      'export const result = 42?.toFixed(1);\n',
+      '42.0',
+    ],
+    [
+      "a string literal that isn't the whole statement",
+      'let result;\nnameOf(value).length;\nexport { result };\n',
+      "let result;\n'value'.length;\nexport { result };\n",
+      undefined,
+    ],
+  ])(
+    'should write the general rule’s text %s',
+    async (_, body, expected, result) => {
+      await expect(placed(body)).resolves.toEqual([expected, result]);
+    },
+  );
+});
+
 describe('importOf', () => {
   /** A macro that writes, as a string, what `importOf` gives for its argument. */
   const probe = replacing((context) => {

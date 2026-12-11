@@ -141,6 +141,8 @@ type DecoratorUse = Readonly<{
 /** A call whose callee names a macro. */
 type CallUse = Readonly<{
   call: CallExpression;
+  /** The steps from the program down to the call. */
+  ancestors: readonly Step[];
   /** The local binding that the callee reads, `m` in `m.f()`. */
   local: string;
   macro: Macro;
@@ -1023,10 +1025,17 @@ const NAME = /^[\p{ID_Start}$_][\p{ID_Continue}$‌‍]*$/u;
 const LITERAL =
   /^(?:'(?:[^'\\\r\n]|\\[\s\S])*'|"(?:[^"\\\r\n]|\\[\s\S])*"|(?:0[BbOoXx][\dA-Fa-f_]+|(?:\d[\d_]*\.?[\d_]*|\.\d[\d_]*)(?:[Ee][+-]?\d[\d_]*)?)n?|true|false|null)$/u;
 
+/** A character that continues a name, or a number, right before it. */
+const NAME_PART = /^[\u200D\p{ID_Continue}$\u200C\\]$/u;
+
+/** A number in decimal digits, which a `.` right after it continues. */
+const INTEGER = /^\d[\d_]*$/u;
+
 /**
- * A call macro's text as it replaces the call: as it is when it is a name,
- * `this`, a literal or an expression in parentheses, so that it means the same
- * wherever the call stands, and in parentheses otherwise.
+ * A call macro's text by the general rule: as it is when it is a name, `this`,
+ * a literal or an expression in parentheses, and in parentheses otherwise, so
+ * that no operator beside the call changes it. `atCall` then writes it where
+ * a token beside the call would.
  */
 function asExpression(filename: string, text: string): string {
   const trimmed = text.trim();
@@ -1055,6 +1064,70 @@ function asExpression(filename: string, text: string): string {
   }
 
   return `(${text})`;
+}
+
+/**
+ * A call macro's text where its call stands, so that it gives the call's value
+ * there (`repo:RD-157` property 4). `written` is the general rule's text, from
+ * `asExpression`. In three places a token beside the call reads it otherwise:
+ *
+ * - A text written as is that ends with a character of a name goes in
+ *   parentheses when the next character continues a name: `(name)in map`. A
+ *   number in decimal digits does when the next character is `.`:
+ *   `(42).toFixed(1)`.
+ * - A string literal that is the whole of an expression statement goes in
+ *   parentheses, which keeps it from being a directive.
+ * - A text with `(` first that starts an expression statement gets `;` before
+ *   it, unless the statement is the first of its list or the one before it ends
+ *   with `;`, so that the statement before it doesn't continue: `;(a || b)`. A
+ *   statement that isn't in a list, the body of `if` or of a loop, gets none,
+ *   since the `;` would be that body.
+ */
+function atCall(
+  source: string,
+  { call, ancestors }: CallUse,
+  text: string,
+  written: string,
+): string {
+  let result = written;
+
+  if (written === text) {
+    const next = String.fromCodePoint(source.codePointAt(call.end) ?? 0);
+    const joins =
+      (NAME_PART.test(written.at(-1) ?? '') && NAME_PART.test(next)) ||
+      (INTEGER.test(written.trimStart()) && next === '.');
+    const parent = ancestors.at(-1)?.node;
+    const directive =
+      parent?.type === 'ExpressionStatement' && /^\s*['"]/u.test(written);
+
+    if (joins || directive) {
+      result = `(${written})`;
+    }
+  }
+
+  if (!result.trimStart().startsWith('(')) {
+    return result;
+  }
+
+  const index = ancestors.findLastIndex(
+    ({ node }) => node.type === 'ExpressionStatement',
+  );
+  const statement = ancestors[index]?.node;
+
+  if (statement?.start !== call.start) {
+    return result;
+  }
+
+  const { node: holder, key } = ancestors[index - 1]!;
+  const list = (holder as unknown as Record<string, unknown>)[key];
+
+  if (!Array.isArray(list)) {
+    return result;
+  }
+
+  const before = list[list.indexOf(statement) - 1] as Node | undefined;
+
+  return before && source[before.end - 1] !== ';' ? `;${result}` : result;
 }
 
 /** A lookup's failure, at the first use that names it. */
@@ -1200,6 +1273,7 @@ export async function expandModule(
       if (macro) {
         callUses.push({
           call,
+          ancestors,
           local: found.local,
           macro,
           label: `'${found.imported}' from '${found.specifier}'`,
@@ -1457,7 +1531,11 @@ export async function expandModule(
       return fail(thrown);
     }
 
-    records.push({ kind: 'call', use, text: asExpression(filename, text!) });
+    records.push({
+      kind: 'call',
+      use,
+      text: atCall(source, use, text!, asExpression(filename, text!)),
+    });
   }
 
   const assembly: Assembly = { program, imports, privateNames, added };

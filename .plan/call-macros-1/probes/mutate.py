@@ -150,6 +150,42 @@ MUTATIONS = {
         10,
         ['tests/builds.node.test.ts'],
     ),
+    # The replacement's places (`RD-157` property 4's items, B7), each alone.
+    'places-no-semicolon': (
+        EXPAND,
+        replace("before.end - 1] !== ';' ? `;${result}` : result;",
+                "before.end - 1] !== ';' ? result : result;"),
+        4,
+        ['tests/call.node.test.ts'],
+    ),
+    'places-semicolon-always': (
+        EXPAND,
+        replace("before && source[before.end - 1] !== ';' ?",
+                'before ?'),
+        4,
+        ['tests/call.node.test.ts'],
+    ),
+    'places-no-join-parentheses': (
+        EXPAND,
+        replace('if (joins || directive) {', 'if (directive) {'),
+        4,
+        ['tests/call.node.test.ts'],
+    ),
+    'places-no-directive-parentheses': (
+        EXPAND,
+        replace('if (joins || directive) {', 'if (joins) {'),
+        4,
+        ['tests/call.node.test.ts'],
+    ),
+    'places-every-statement-start-string': (
+        EXPAND,
+        replace(
+            "parent?.type === 'ExpressionStatement' &&",
+            "ancestors.some(({ node }) => node.type === 'ExpressionStatement' && node.start === call.start) &&",
+        ),
+        4,
+        ['tests/call.node.test.ts'],
+    ),
     # `addImport` giving an existing import's name where a scope at the use
     # binds it (the feature proof's `reviewer-2`).
     'add-import-ignores-scope': (

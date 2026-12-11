@@ -127,10 +127,14 @@ export type CallContext = Readonly<{
    */
   importOf(node: Expression | Decorator): MacroImport | undefined;
   /**
-   * Replaces the call with the text of one expression. The plugin writes the
-   * text as it is when it is a name, `this`, a literal or an expression in
-   * parentheses, and in parentheses otherwise, so it means the same wherever
-   * the call stands. A call macro calls it once.
+   * Replaces the call with the text of one expression, which gives the call's
+   * value wherever the call stands. The plugin writes the text as it is when it
+   * is a name, `this`, a literal or an expression in parentheses, and in
+   * parentheses otherwise. It also writes in parentheses a name or a number
+   * that the next character would join, as `(42).toFixed(1)`, and a string
+   * literal that is a whole statement. A text with `(` first that starts a
+   * statement gets `;` before it when the statement before it in its list
+   * doesn't end with `;`. A call macro calls it once.
    */
   replace(text: string): void;
   /**
