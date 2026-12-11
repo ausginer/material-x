@@ -1,0 +1,20 @@
+# node ../../.plan/dev-server-lookup-1/probes/dev-dependency.ts, from packages/macros
+# at origin/main 1e2b8aba5, Vite 8.4.0-beta.1, Node v26.13.1, on 2026-12-11; two runs
+## run 1
+dependency.ts, dependency/mark.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/dependency_mark__js.js?v=b4bfed12; decorator kept; NOT expanded
+  dev server, optimizeDeps.exclude ['dependency']: resolves to node_modules/dependency/mark.js?v=0c988d0a; decorator removed; expanded
+own.ts, @ydinjs/macros/bind.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js?v=9e0a303a; decorator kept; NOT expanded
+  dev server, optimizeDeps.exclude ['@ydinjs/macros']: resolves to node_modules/@ydinjs/macros/bind.js?v=af25aca1; decorator removed; expanded
+## run 2
+dependency.ts, dependency/mark.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/dependency_mark__js.js?v=7556852d; decorator kept; NOT expanded
+  dev server, optimizeDeps.exclude ['dependency']: resolves to node_modules/dependency/mark.js?v=d51ea908; decorator removed; expanded
+own.ts, @ydinjs/macros/bind.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js?v=b6bc2290; decorator kept; NOT expanded
+  dev server, optimizeDeps.exclude ['@ydinjs/macros']: resolves to node_modules/@ydinjs/macros/bind.js?v=d7817bf5; decorator removed; expanded

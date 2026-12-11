@@ -84,6 +84,9 @@ async function loadRegistry(): Promise<ContractRegistry> {
     searchView,
     navigationRail,
     dialog,
+    fabDefault,
+    fabSize,
+    fabTonal,
     snackbar,
   ] = await Promise.all([
     import('../../src/button/styles/size/tokens.ts'),
@@ -127,12 +130,18 @@ async function loadRegistry(): Promise<ContractRegistry> {
     import('../../src/search/styles/view/tokens.ts'),
     import('../../src/navigation/styles/rail/tokens.ts'),
     import('../../src/dialog/styles/tokens.ts'),
+    import('../../src/fab/styles/default/tokens.ts'),
+    import('../../src/fab/styles/size/tokens.ts'),
+    import('../../src/fab/styles/tonal/tokens.ts'),
     import('../../src/snackbar/styles/tokens.ts'),
   ]);
 
   // Both group token arrays are indexed by `BUTTON_GROUP_SIZES`:
-  // [xsmall, small, medium, large, xlarge]. The extended FAB's array starts with
-  // its small size and ends with large and medium. The split button's starts
+  // [xsmall, small, medium, large, xlarge]. The extended FAB's array is
+  // [small, tertiary-container, tertiary, primary, secondary,
+  // primary-container, secondary-container, large, medium]. The FAB's colour
+  // array is [primary, secondary], its size array [large, medium], and its
+  // tonal array [tertiary, primary, secondary]. The split button's starts
   // with its small size and goes on with xsmall, medium, large and xlarge.
   return {
     'button.size.xsmall': size.mainTokens[0]!,
@@ -185,10 +194,24 @@ async function loadRegistry(): Promise<ContractRegistry> {
     'list.reorder': listReorder.reorderTokens,
     elevation: elevation.elevationTokens,
     'focus.default': focus.focusTokens,
+    'fab.size.default': fabDefault.defaultTokens,
+    'fab.size.medium': fabSize.sizeTokens[1]!,
+    'fab.size.large': fabSize.sizeTokens[0]!,
     'fab.color.default': fabColor.defaultColorTokens,
+    'fab.color.primary': fabColor.colorTokens[0]!,
+    'fab.color.secondary': fabColor.colorTokens[1]!,
+    'fab.tonal.tertiary': fabTonal.tonalTokens[0]!,
+    'fab.tonal.primary': fabTonal.tonalTokens[1]!,
+    'fab.tonal.secondary': fabTonal.tonalTokens[2]!,
     'fab.extended.small': fabExtended.extendedTokens[0]!,
     'fab.extended.medium': fabExtended.extendedTokens.at(-1)!,
     'fab.extended.large': fabExtended.extendedTokens.at(-2)!,
+    'fab.extended.tertiary': fabExtended.extendedTokens[2]!,
+    'fab.extended.primary': fabExtended.extendedTokens[3]!,
+    'fab.extended.secondary': fabExtended.extendedTokens[4]!,
+    'fab.extended.tonal.tertiary': fabExtended.extendedTokens[1]!,
+    'fab.extended.tonal.primary': fabExtended.extendedTokens[5]!,
+    'fab.extended.tonal.secondary': fabExtended.extendedTokens[6]!,
     'card.filled': card.defaultTokens,
     'card.elevated': elevatedCard.elevatedTokens,
     'card.outlined': outlinedCard.outlinedTokens,

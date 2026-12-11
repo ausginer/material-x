@@ -1,0 +1,218 @@
+# #702 feature proof at 353c56780, slot d, detached head, after aube exec nx run-many -t build. One engine at a time; each run waited until no other vitest ran.
+
+# Unmutated, Chromium: tests/fab/fab.spec.browser.test.ts, tests/core/elevation.spec.browser.test.ts, tests/core/hover-layer.spec.browser.test.ts, tests/support/visual-contracts.node.test.ts
+ Test Files  4 passed (4)
+      Tests  189 passed (189)
+
+# Mutations, probes/mutations.py, in the three engines
+## hovered-level-unread: the hovered level read from the resting level [chromium] Tests  12 failed | 45 passed (57)
+  - mx-fab default colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab default colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab primary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab primary colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab secondary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab secondary colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab tonal colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab tonal colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab tonal primary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab tonal primary colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab tonal secondary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab tonal secondary colour contract > should draw its set's hovered elevation level when hovered
+## inline-padding-fixed: the inline padding read from a 56px width [chromium] Tests  4 failed | 53 passed (57)
+  - mx-fab large size contract > should derive the extended width from the container height and the label
+  - mx-fab large size contract > should render the tokenized container size
+  - mx-fab medium size contract > should derive the extended width from the container height and the label
+  - mx-fab medium size contract > should render the tokenized container size
+## icon-label-space-unread: the icon-to-label space fixed at 8px [chromium] Tests  4 failed | 53 passed (57)
+  - mx-fab large size contract > should derive the extended width from the container height and the label
+  - mx-fab large size contract > should render the tokenized icon-to-label space
+  - mx-fab medium size contract > should derive the extended width from the container height and the label
+  - mx-fab medium size contract > should render the tokenized icon-to-label space
+## label-font-size-unread: the label's font size unread [chromium] Tests  3 failed | 54 passed (57)
+  - mx-fab default size contract > should render the tokenized extended label typography
+  - mx-fab large size contract > should render the tokenized extended label typography
+  - mx-fab medium size contract > should render the tokenized extended label typography
+## material-padding-large: the large extended FAB's inline padding at Material's leading and trailing space, 28px [chromium] Tests  1 failed | 56 passed (57)
+  - mx-fab large size contract > should derive the extended width from the container height and the label
+## hovered-level-unread: the hovered level read from the resting level [firefox] Tests  12 failed | 45 passed (57)
+  - mx-fab default colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab default colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab primary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab primary colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab secondary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab secondary colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab tonal colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab tonal colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab tonal primary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab tonal primary colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab tonal secondary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab tonal secondary colour contract > should draw its set's hovered elevation level when hovered
+## inline-padding-fixed: the inline padding read from a 56px width [firefox] Tests  4 failed | 53 passed (57)
+  - mx-fab large size contract > should derive the extended width from the container height and the label
+  - mx-fab large size contract > should render the tokenized container size
+  - mx-fab medium size contract > should derive the extended width from the container height and the label
+  - mx-fab medium size contract > should render the tokenized container size
+## icon-label-space-unread: the icon-to-label space fixed at 8px [firefox] Tests  4 failed | 53 passed (57)
+  - mx-fab large size contract > should derive the extended width from the container height and the label
+  - mx-fab large size contract > should render the tokenized icon-to-label space
+  - mx-fab medium size contract > should derive the extended width from the container height and the label
+  - mx-fab medium size contract > should render the tokenized icon-to-label space
+## label-font-size-unread: the label's font size unread [firefox] Tests  3 failed | 54 passed (57)
+  - mx-fab default size contract > should render the tokenized extended label typography
+  - mx-fab large size contract > should render the tokenized extended label typography
+  - mx-fab medium size contract > should render the tokenized extended label typography
+## material-padding-large: the large extended FAB's inline padding at Material's leading and trailing space, 28px [firefox] Tests  1 failed | 56 passed (57)
+  - mx-fab large size contract > should derive the extended width from the container height and the label
+## hovered-level-unread: the hovered level read from the resting level [webkit] Tests  12 failed | 45 passed (57)
+  - mx-fab default colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab default colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab primary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab primary colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab secondary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab secondary colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab tonal colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab tonal colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab tonal primary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab tonal primary colour contract > should draw its set's hovered elevation level when hovered
+  - mx-fab tonal secondary colour contract > should draw its extended set's hovered elevation level when hovered
+  - mx-fab tonal secondary colour contract > should draw its set's hovered elevation level when hovered
+## inline-padding-fixed: the inline padding read from a 56px width [webkit] Tests  4 failed | 53 passed (57)
+  - mx-fab large size contract > should derive the extended width from the container height and the label
+  - mx-fab large size contract > should render the tokenized container size
+  - mx-fab medium size contract > should derive the extended width from the container height and the label
+  - mx-fab medium size contract > should render the tokenized container size
+## icon-label-space-unread: the icon-to-label space fixed at 8px [webkit] Tests  4 failed | 53 passed (57)
+  - mx-fab large size contract > should derive the extended width from the container height and the label
+  - mx-fab large size contract > should render the tokenized icon-to-label space
+  - mx-fab medium size contract > should derive the extended width from the container height and the label
+  - mx-fab medium size contract > should render the tokenized icon-to-label space
+## label-font-size-unread: the label's font size unread [webkit] Tests  3 failed | 54 passed (57)
+  - mx-fab default size contract > should render the tokenized extended label typography
+  - mx-fab large size contract > should render the tokenized extended label typography
+  - mx-fab medium size contract > should render the tokenized extended label typography
+## material-padding-large: the large extended FAB's inline padding at Material's leading and trailing space, 28px [webkit] Tests  1 failed | 56 passed (57)
+  - mx-fab large size contract > should derive the extended width from the container height and the label
+
+# probes/extended-padding-probe.browser.test.ts.txt, copied into tests/fab/ for the run and removed: each size's inline padding against md.comp.extended-fab.<size>.leading-space and trailing-space
+## probe, chromium
+      Tests  1 failed | 2 passed (3)
+ FAIL  |browser (chromium)| tests/fab/zz-extended-padding-probe.browser.test.ts:10 > reads the extended large FAB's inline padding
+## probe, firefox
+      Tests  1 failed | 2 passed (3)
+ FAIL  |browser/firefox (firefox)| tests/fab/zz-extended-padding-probe.browser.test.ts:10 > reads the extended large FAB's inline padding
+## probe, webkit
+      Tests  1 failed | 2 passed (3)
+ FAIL  |browser/webkit (webkit)| tests/fab/zz-extended-padding-probe.browser.test.ts:10 > reads the extended large FAB's inline padding
+
+## the large size's diff, each engine
+## probe, chromium, large
+- Expected
++ Received
+
+  {
+-   "leading": 28,
+-   "paddingInline": "28px 28px",
++   "leading": 30,
++   "paddingInline": "30px 30px",
+    "size": "large",
+-   "trailing": 28,
++   "trailing": 30,
+    "width": 214.640625,
+  }
+## probe, firefox, large
+- Expected
++ Received
+
+  {
+-   "leading": 28,
+-   "paddingInline": "28px 28px",
++   "leading": 30,
++   "paddingInline": "30px 30px",
+    "size": "large",
+-   "trailing": 28,
++   "trailing": 30,
+    "width": 214.63333129882812,
+  }
+## probe, webkit, large
+- Expected
++ Received
+
+  {
+-   "leading": 28,
+-   "paddingInline": "28px 28px",
++   "leading": 30,
++   "paddingInline": "30px 30px",
+    "size": "large",
+-   "trailing": 28,
++   "trailing": 30,
+    "width": 214.640625,
+  }
+
+# The store (packages/tproc), each size set's tokens other than states, as store.select gives them
+
+# Each read token in the package that the row's contract names: own (in state('default')) or inherited (effective only), with its effective value
+fab.size.default container.width=own:56px | container.height=own:56px | container.shape=own:16px | icon.size=own:24px
+fab.size.medium container.width=own:80px | container.height=own:80px | container.shape=own:20px | icon.size=own:28px
+fab.size.large container.width=own:96px | container.height=own:96px | container.shape=own:28px | icon.size=own:36px
+fab.color.default container.color=own:var(--md-sys-color-tertiary, #386663) | icon.color=own:var(--md-sys-color-on-tertiary, #FFFFFF) | container.shadow-color=own:var(--md-sys-color-shadow, #000000)
+fab.color.primary container.color=own:var(--md-sys-color-primary, #4C662B) | icon.color=own:var(--md-sys-color-on-primary, #FFFFFF) | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.color.secondary container.color=own:var(--md-sys-color-secondary, #586249) | icon.color=own:var(--md-sys-color-on-secondary, #FFFFFF | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.tonal.tertiary container.color=own:var(--md-sys-color-tertiary-container, # | icon.color=own:var(--md-sys-color-on-tertiary-container | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.tonal.primary container.color=own:var(--md-sys-color-primary-container, #C | icon.color=own:var(--md-sys-color-on-primary-container, | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.tonal.secondary container.color=own:var(--md-sys-color-secondary-container,  | icon.color=own:var(--md-sys-color-on-secondary-containe | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.extended.small container.height=INHERITED:56px | container.shape=INHERITED:16px | icon.size=INHERITED:24px | label-text.font-name=own:var(--md-ref-typeface-plain, "Roboto") | label-text.font-weight=own:var(--md-ref-typeface-weight-medium, 500 | label-text.font-size=own:16px | label-text.line-height=own:24px | label-text.font-tracking=own:0.15px | icon-label-space=own:8px | container.width=INHERITED:56px
+fab.extended.medium container.height=own:80px | container.shape=own:20px | icon.size=own:28px | label-text.font-name=own:var(--md-ref-typeface-brand, "Roboto") | label-text.font-weight=own:var(--md-ref-typeface-weight-regular, 40 | label-text.font-size=own:22px | label-text.line-height=own:28px | label-text.font-tracking=own:0px | icon-label-space=own:12px | container.width=INHERITED:56px
+fab.extended.large container.height=own:96px | container.shape=own:28px | icon.size=own:36px | label-text.font-name=own:var(--md-ref-typeface-brand, "Roboto") | label-text.font-weight=own:var(--md-ref-typeface-weight-regular, 40 | label-text.font-size=own:24px | label-text.line-height=own:32px | label-text.font-tracking=own:0px | icon-label-space=own:16px | container.width=INHERITED:56px
+fab.extended.tertiary container.color=INHERITED:var(--md-sys-color-tertiary, #386663) | label-text.color=own:var(--md-sys-color-on-tertiary, #FFFFFF) | icon.color=INHERITED:var(--md-sys-color-on-tertiary, #FFFFFF) | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.extended.primary container.color=own:var(--md-sys-color-primary, #4C662B) | label-text.color=own:var(--md-sys-color-on-primary, #FFFFFF) | icon.color=own:var(--md-sys-color-on-primary, #FFFFFF) | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.extended.secondary container.color=own:var(--md-sys-color-secondary, #586249) | label-text.color=own:var(--md-sys-color-on-secondary, #FFFFFF | icon.color=own:var(--md-sys-color-on-secondary, #FFFFFF | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.extended.tonal.tertiary container.color=own:var(--md-sys-color-tertiary-container, # | label-text.color=own:var(--md-sys-color-on-tertiary-container | icon.color=own:var(--md-sys-color-on-tertiary-container | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.extended.tonal.primary container.color=own:var(--md-sys-color-primary-container, #C | label-text.color=own:var(--md-sys-color-on-primary-container, | icon.color=own:var(--md-sys-color-on-primary-container, | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+fab.extended.tonal.secondary container.color=own:var(--md-sys-color-secondary-container,  | label-text.color=own:var(--md-sys-color-on-secondary-containe | icon.color=own:var(--md-sys-color-on-secondary-containe | container.shadow-color=INHERITED:var(--md-sys-color-shadow, #000000)
+
+# The sets' elevation tokens
+md.comp.fab.tertiary.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.fab.tertiary.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.fab.primary.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.fab.primary.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.fab.secondary.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.fab.secondary.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.fab.tertiary-container.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.fab.tertiary-container.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.fab.primary-container.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.fab.primary-container.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.fab.secondary-container.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.fab.secondary-container.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.extended-fab.tertiary.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.extended-fab.tertiary.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.extended-fab.primary.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.extended-fab.primary.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.extended-fab.secondary.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.extended-fab.secondary.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.extended-fab.tertiary-container.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.extended-fab.tertiary-container.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.extended-fab.primary-container.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.extended-fab.primary-container.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+md.comp.extended-fab.secondary-container.container.elevation {"elevation":{"value":6,"unit":"DIPS"}}
+md.comp.extended-fab.secondary-container.hovered.container.elevation {"elevation":{"value":8,"unit":"DIPS"}}
+
+# verify 48590786477 (pull_request) on 353c56780: every job passes; records and deploy skipped
+== chromium job 149311456728
+ ✓  spec/material-x (chromium)  tests/core/elevation.spec.browser.test.ts (26 tests) 3289ms
+ ✓  spec/material-x (chromium)  tests/fab/fab.spec.browser.test.ts (57 tests) 5038ms
+ ✓  spec/material-x (chromium)  tests/core/hover-layer.spec.browser.test.ts (70 tests) 15960ms
+ ✓  node/material-x  tests/support/visual-contracts.node.test.ts (36 tests) 202ms
+ Test Files  338 passed (338)
+      Tests  11468 passed | 27 skipped (11495)
+== firefox job 149311457056
+ ✓  spec/material-x/firefox (firefox)  tests/core/elevation.spec.browser.test.ts (26 tests) 2768ms
+ ✓  spec/material-x/firefox (firefox)  tests/fab/fab.spec.browser.test.ts (57 tests) 5070ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/hover-layer.spec.browser.test.ts (70 tests) 15150ms
+ Test Files  237 passed | 1 skipped (238)
+      Tests  8992 passed | 1 expected fail | 390 skipped (9383)
+== webkit job 149311456803
+ ✓  spec/material-x/webkit (webkit)  tests/core/elevation.spec.browser.test.ts (26 tests) 2589ms
+ ✓  spec/material-x/webkit (webkit)  tests/fab/fab.spec.browser.test.ts (57 tests) 4932ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/hover-layer.spec.browser.test.ts (70 tests) 15175ms
+ Test Files  236 passed | 2 skipped (238)
+      Tests  8759 passed | 3 expected fail | 621 skipped (9383)
