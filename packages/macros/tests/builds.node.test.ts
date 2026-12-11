@@ -1,4 +1,4 @@
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { originalPositionFor, TraceMap } from '@jridgewell/trace-mapping';
@@ -12,6 +12,7 @@ import {
   buildWithTsdown,
   buildWithVite,
   failure,
+  PACKAGE,
   removeTree,
   writeTree,
   type Tree,
@@ -224,14 +225,23 @@ describe.each(Object.entries(BUNDLERS))(
         ]);
       });
 
-      it.each(['public', 'private'])(
-        'should refuse @bind on a %s method of a trait that the flattener reads from source',
-        async (kind) => {
+      it.each([
+        ['public', 'trait-field'],
+        ['private', 'trait-member'],
+      ])(
+        'should refuse @bind on a %s method of a trait that the flattener reads from source, expanded, with %s',
+        async (kind, code) => {
           const dir = await tree(TRAITS);
 
-          await expect(
-            failure(bundle(dir, `bound-${kind}-consumer.ts`, plugins())),
-          ).resolves.toMatch(/trait-member.*a member has a decorator/su);
+          const message = await failure(
+            bundle(dir, `bound-${kind}-consumer.ts`, plugins()),
+          );
+
+          // Read as written, the trait's member would have a decorator.
+          expect([
+            message.includes(code),
+            message.includes('a member has a decorator'),
+          ]).toEqual([true, false]);
         },
       );
 
@@ -500,5 +510,434 @@ export class Holder {
     const found = originalPositionFor(map, { line: line!, column: column! });
 
     expect([found.line, found.column]).toEqual(place('`count is', LIBRARY));
+  });
+});
+
+/** `nameOf(x)` gives `'x'`, a call macro of the tree's own project. */
+function nameOfMacro(prefix = ''): Tree {
+  return {
+    'name-of.ts':
+      "export function nameOf(value: unknown): string {\n  throw new Error('nameOf runs only through @ydinjs/macros');\n}\n",
+    'name-of.macro.ts': `export const nameOf = {
+  call(context) {
+    const [argument] = context.arguments;
+    context.replace(\`'${prefix}\${context.source.slice(argument.start, argument.end)}'\`);
+  },
+};
+`,
+  };
+}
+
+/** A module with a call macro and a decorator macro. */
+const LABELS = `${BIND}
+import { nameOf } from './name-of.ts';
+
+const value = 1;
+export const label: string = nameOf(value);
+
+export class Labeled {
+  name: string = 'labeled';
+
+  @bind
+  read(): string {
+    return this.name;
+  }
+}
+
+const { read } = new Labeled();
+export const result: readonly string[] = [label, read(), String(value)];
+`;
+
+describe('a call macro of the own project, beside a decorator macro', () => {
+  it("should expand in Vite's application build, and run", async () => {
+    const dir = await tree({ ...nameOfMacro(), 'labels.ts': LABELS });
+    const code = await buildWithVite(dir, 'labels.ts', [macros()], {
+      build: { rolldownOptions: { input: join(dir, 'labels.ts') } },
+    });
+
+    expect([
+      code.includes('nameOf('),
+      (await run<{ result: readonly string[] }>(code)).result,
+    ]).toEqual([false, ['value', 'labeled', '1']]);
+  });
+
+  it("should be served by Vite's dev server, and served again after the call macro's module changes", async () => {
+    const dir = await tree({ ...nameOfMacro(), 'labels.ts': LABELS });
+    const server = await createServer({
+      root: dir,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [macros()],
+      server: { middlewareMode: true },
+    });
+
+    try {
+      const served = async () =>
+        (await server.transformRequest('/labels.ts'))?.code ?? '';
+      const before = await served();
+
+      await writeFile(
+        join(dir, 'name-of.macro.ts'),
+        nameOfMacro('changed ')['name-of.macro.ts'] as string,
+      );
+
+      // Vite's transform writes a string in double quotes.
+      await expect.poll(served, { timeout: 5000 }).toContain('"changed value"');
+      expect([before.includes('"value"'), before.includes('nameOf(')]).toEqual([
+        true,
+        false,
+      ]);
+    } finally {
+      await server.close();
+    }
+  });
+
+  it('should give a tsdown library that calls no declaration and runs, with the declarations of the source', async () => {
+    const dir = await tree({ ...nameOfMacro(), 'labels.ts': LABELS });
+    const read = await buildWithTsdown(dir, ['labels.ts'], {
+      dts: true,
+      plugins: [macros()],
+    });
+    const code = await read('labels.js');
+    const { result } = await load<{ result: readonly string[] }>(
+      join(dir, 'out/labels.js'),
+    );
+    const plain = await tree({
+      ...nameOfMacro(),
+      'labels.ts': LABELS.replace(BIND, '')
+        .replace("import { nameOf } from './name-of.ts';\n", '')
+        .replace('nameOf(value)', "'value'")
+        .replace(/@bind\s+/u, ''),
+    });
+    const readPlain = await buildWithTsdown(plain, ['labels.ts'], {
+      dts: true,
+      plugins: [macros()],
+    });
+
+    expect([code.includes('nameOf'), code.includes('name-of'), result]).toEqual(
+      [false, false, ['value', 'labeled', '1']],
+    );
+    await expect(read('labels.d.ts')).resolves.toBe(
+      await readPlain('labels.d.ts'),
+    );
+    await expect(read('labels.d.ts')).resolves.toContain(
+      'declare const label: string;',
+    );
+  });
+
+  it('should strip, in a tsdown build, a module that only a call macro expanded, and no module that the plugin left', async () => {
+    const dir = await tree({
+      ...nameOfMacro(),
+      'main.ts': `import { label } from './label.ts';
+import { plain } from './plain.ts';
+
+export const result: readonly string[] = [label, plain()];
+`,
+      'label.ts': `import { nameOf } from './name-of.ts';
+
+const value: number = 1;
+export const label: string = nameOf(value);
+`,
+      'plain.ts': 'export function plain(): string {\n  return "plain";\n}\n',
+    });
+
+    await buildWithTsdown(dir, ['main.ts'], { dts: true, plugins: [macros()] });
+
+    expect(stripped()).toEqual(['label.ts']);
+  });
+});
+
+/** A trait whose methods call `nameOf` and `stamped`, and its consumer. */
+const CALLING_TRAITS: Tree = {
+  ...nameOfMacro(),
+  'stamped.ts':
+    "export function stamped(): string {\n  throw new Error('stamped runs only through @ydinjs/macros');\n}\n",
+  'stamped.macro.ts': `export const stamped = {
+  call(context) {
+    const stamp = context.addImport('./stamp.ts', 'stamp');
+    context.replace(\`\${stamp}('stamped')\`);
+  },
+};
+`,
+  'stamp.ts':
+    "export function stamp(value: string): string {\n  return '[' + value + ']';\n}\n",
+  'named.ts': `import { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';
+import { trait } from '@ydinjs/core/traits/composition.js';
+import { nameOf } from './name-of.ts';
+import { stamped } from './stamped.ts';
+
+@trait
+export class Named extends AnyElement {
+  label(): string {
+    return nameOf(component);
+  }
+
+  stamp(): string {
+    return stamped();
+  }
+}
+`,
+  'named-consumer.ts': `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from './base.ts';
+import type { Named } from './named.ts';
+
+const B: Composed<typeof Base, [typeof Named]> = compose(Base);
+class C extends B {}
+export const result: readonly string[] = [new C().label(), new C().stamp()];
+`,
+  'refusing.ts': 'export function refusing(): void {}\n',
+  'refusing.macro.ts': `export const refusing = {
+  call(context) {
+    context.error(context.call, 'own-refusal', 'refused');
+  },
+};
+`,
+  'refused.ts': `import { AnyElement } from '@ydinjs/core/traits/attribute-traits.js';
+import { trait } from '@ydinjs/core/traits/composition.js';
+import { refusing } from './refusing.ts';
+
+@trait
+export class Refused extends AnyElement {
+  run(): void {
+    refusing();
+  }
+}
+`,
+  'refused-consumer.ts': `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from './base.ts';
+import type { Refused } from './refused.ts';
+
+const B: Composed<typeof Base, [typeof Refused]> = compose(Base);
+class C extends B {}
+export const result: readonly string[] = [String(new C())];
+`,
+};
+
+/** `file:line:column`, each from 1, of the first `text` in a file of `tree`. */
+function placeIn(dir: string, tree: Tree, file: string, text: string): string {
+  const lines = (tree[file] as string)
+    .slice(0, (tree[file] as string).indexOf(text))
+    .split('\n');
+
+  return `${join(dir, file)}:${lines.length}:${lines.at(-1)!.length + 1}`;
+}
+
+describe.each(Object.entries(BUNDLERS))(
+  'the flattener reads a trait with its call macros expanded, with %s',
+  (_, bundle) => {
+    describe.each(Object.entries(ORDERS))('%s', (__, plugins) => {
+      it('should copy the expansion, and link the import that a macro adds, and run', async () => {
+        const dir = await tree({ ...TRAITS, ...CALLING_TRAITS });
+
+        await expect(
+          bundle(dir, 'named-consumer.ts', plugins()),
+        ).resolves.toEqual(['component', '[stamped]']);
+      });
+
+      it("should fail with a call macro's diagnostic at the trait's file, line and column", async () => {
+        const files = { ...TRAITS, ...CALLING_TRAITS };
+        const dir = await tree(files);
+
+        await expect(
+          failure(bundle(dir, 'refused-consumer.ts', plugins())),
+        ).resolves.toContain(
+          `[own-refusal] refused, at ${placeIn(dir, files, 'refused.ts', 'refusing()')}`,
+        );
+      });
+    });
+  },
+);
+
+/**
+ * A module that two fixtures import only types from. It calls a binding of a
+ * dependency under `node_modules` that nothing else imports, so the expansion
+ * would look the call up through the host's resolver.
+ */
+const DECLARED: Tree = {
+  'node_modules/only-declared/package.json': JSON.stringify({
+    name: 'only-declared',
+    type: 'module',
+    exports: './index.js',
+  }),
+  'node_modules/only-declared/index.js':
+    'export function helper() {\n  return 1;\n}\n',
+  'declared.ts': `import { helper } from 'only-declared';
+import type { Greeter } from './greeter.ts';
+
+export type Shape = Readonly<{ value: string }>;
+export type Greeters = [typeof Greeter];
+export const value: number = helper();
+`,
+  // Its transform checks whether it reads a part, which reads the module of
+  // each relative import.
+  'shape-reader.ts': `import type { Shape } from './declared.ts';
+
+const shape: Shape = { value: 'shape' };
+export const result: readonly string[] = [shape.value];
+`,
+  'alias-consumer.ts': `import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
+import { Base } from './base.ts';
+import type { Greeters } from './declared.ts';
+
+const B: Composed<typeof Base, Greeters> = compose(Base);
+class C extends B {}
+export const result: readonly string[] = [new C().greet('alias')];
+`,
+};
+
+/** A plugin that records each importer that asks the host for `specifier`. */
+function resolutionSpy(specifier: string): Readonly<{
+  plugin: PluginOption;
+  importers: Array<string | undefined>;
+}> {
+  const importers: Array<string | undefined> = [];
+
+  return {
+    plugin: {
+      name: 'resolution-spy',
+      enforce: 'pre',
+      resolveId(source, importer) {
+        if (source === specifier) {
+          importers.push(importer);
+        }
+
+        return null;
+      },
+    },
+    importers,
+  };
+}
+
+describe.each(Object.entries(BUNDLERS))(
+  'the flattener reads a module that it reads only for what it declares as written, with %s',
+  (_, bundle) => {
+    describe.each(Object.entries(ORDERS))('%s', (__, plugins) => {
+      it.each([
+        ['a part check reads for its types', 'shape-reader.ts', ['shape']],
+        ['a tuple alias names', 'alias-consumer.ts', ['hello alias']],
+      ])(
+        'should ask the host to resolve nothing for a module that %s',
+        async (___, entry, result) => {
+          const dir = await tree({ ...TRAITS, ...DECLARED });
+          const spy = resolutionSpy('only-declared');
+
+          await expect(
+            bundle(dir, entry, [spy.plugin, ...plugins()]).then(
+              (values) => [values, spy.importers] as const,
+            ),
+          ).resolves.toEqual([result, []]);
+        },
+      );
+    });
+  },
+);
+
+describe("the flattener on Vite's dev server, for a module that it reads only for what it declares", () => {
+  it.each(['shape-reader.ts', 'alias-consumer.ts'])(
+    'should leave the optimizer no new dependency after %s is served',
+    async (entry) => {
+      const dir = await tree({ ...TRAITS, ...DECLARED });
+      const server = await createServer({
+        root: dir,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [macros(), viteTraitsPlugin()],
+        server: { middlewareMode: true },
+      });
+
+      try {
+        await server.transformRequest(`/${entry}`);
+        const optimizer = server.environments.client.depsOptimizer!;
+
+        expect(Object.keys(optimizer.metadata.discovered)).toEqual([]);
+      } finally {
+        await server.close();
+      }
+    },
+  );
+});
+
+describe("the flattener's diagnostic in a module whose macros it expanded", () => {
+  it('should be at the place in the file as written', async () => {
+    const files: Tree = {
+      ...nameOfMacro(),
+      'ripple.tpl.html': '<div></div>\n',
+      'ripple.ts': `import { definePart } from '@ydinjs/core/parts.js';
+import { nameOf } from './name-of.ts';
+import template from './ripple.tpl.html';
+
+export const label: string = nameOf(template);
+export const $ripple = definePart('Not A Name', template);
+`,
+      'host.tpl.html': '<button><!--#ripple--></button>\n',
+      'host.ts': `import { withParts } from '@ydinjs/core/parts.js';
+import { $ripple } from './ripple.ts';
+import template from './host.tpl.html';
+
+@withParts($ripple)
+export default class Host extends HTMLElement {
+  static template = template;
+}
+`,
+    };
+    const dir = await tree(files);
+
+    await expect(
+      failure(buildWithVite(dir, 'host.ts', [macros(), viteTraitsPlugin()])),
+    ).resolves.toContain(
+      `, at ${placeIn(dir, files, 'ripple.ts', "'Not A Name'")}`,
+    );
+  });
+});
+
+describe("the flattener on Vite's dev server", () => {
+  it("should serve the component a new expansion of a trait's call after the call macro's module changes", async () => {
+    const dir = await tree({ ...TRAITS, ...CALLING_TRAITS });
+    const server = await createServer({
+      root: dir,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: [macros(), viteTraitsPlugin()],
+      server: { middlewareMode: true },
+    });
+
+    try {
+      const served = async () =>
+        (await server.transformRequest('/named-consumer.ts'))?.code ?? '';
+      const before = await served();
+
+      await writeFile(
+        join(dir, 'name-of.macro.ts'),
+        nameOfMacro('changed ')['name-of.macro.ts'] as string,
+      );
+
+      await expect
+        .poll(served, { timeout: 5000 })
+        .toContain('"changed component"');
+      expect(before).toContain('"component"');
+    } finally {
+      await server.close();
+    }
+  });
+});
+
+describe('@ydinjs/vite-traits-plugin', () => {
+  const FLATTENER = join(PACKAGE, '../vite-traits-plugin');
+
+  it('should list no @ydinjs/macros in its manifest, and import nothing of it in its built files', async () => {
+    const manifest = await readFile(join(FLATTENER, 'package.json'), 'utf8');
+    const built = await Promise.all(
+      (await readdir(FLATTENER))
+        .filter((name) => name.endsWith('.js'))
+        .map((name) => readFile(join(FLATTENER, name), 'utf8')),
+    );
+
+    expect([
+      manifest.includes('@ydinjs/macros'),
+      built.length > 0,
+      built.some((code) =>
+        /\b(?:from|import)\s*\(?\s*['"]@ydinjs\/macros/u.test(code),
+      ),
+    ]).toEqual([false, true, false]);
   });
 });

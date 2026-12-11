@@ -1,0 +1,3 @@
+# node ../../.plan/call-macros-1/probes/builtin-import.ts, from packages/macros at f5b0ee879, Node v26.13.1
+tsdown: failed: RolldownError: [macro-unresolved] 'node:util' doesn't resolve, so its decorator can't be told from a macro
+Vite: failed: RolldownError: [macro-unresolved] 'node:util' doesn't resolve, so its decorator can't be told from a macro

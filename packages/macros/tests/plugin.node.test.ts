@@ -1,9 +1,10 @@
-import { writeFile } from 'node:fs/promises';
+import { stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
+import { decodedMappings, TraceMap } from '@jridgewell/trace-mapping';
 import { parseSync } from 'oxc-parser';
 import { createServer } from 'vite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { macros } from '../src/vite.ts';
+import { macros, type MacrosApi } from '../src/vite.ts';
 import {
   buildWithTsdown,
   buildWithVite,
@@ -21,12 +22,23 @@ vi.mock(import('oxc-parser'), async (importOriginal) => {
   return { ...original, parseSync: vi.fn(original.parseSync) };
 });
 
+// Each sibling check of the expansion, counted.
+vi.mock(import('node:fs/promises'), async (importOriginal) => {
+  const original = await importOriginal();
+  // A mock keeps one signature of `stat`'s overloads.
+  const counted = vi.fn(original.stat) as unknown as typeof original.stat;
+
+  return { ...original, stat: counted };
+});
+
 const parses = vi.mocked(parseSync);
+const stats = vi.mocked(stat);
 
 let dirs: string[] = [];
 
 beforeEach(() => {
   parses.mockClear();
+  stats.mockClear();
 });
 
 afterEach(async () => {
@@ -80,36 +92,60 @@ type Handler = (
 ) => Promise<{ code: string } | null>;
 
 /**
- * The expansion's transform, called as a host would, with a resolver that
- * maps a specifier to `resolved`.
+ * A plugin context as a host gives it, with a resolver that maps a specifier
+ * to `resolved`, and the specifiers that it resolved.
  */
-function transform(
-  resolved: (specifier: string) => string | null,
-): (code: string, id: string) => Promise<{ code: string } | null> {
-  const [expansion] = macros();
-  const { handler } = expansion!.transform as { handler: Handler };
+function hostContext(resolved: (specifier: string) => string | null) {
+  const specifiers: string[] = [];
   const context = {
     resolve: (specifier: string) => {
+      specifiers.push(specifier);
       const id = resolved(specifier);
 
       return Promise.resolve(id === null ? null : { id, external: false });
     },
     addWatchFile: () => undefined,
-    error: (error: { message: string; pos: number }) => {
-      throw Object.assign(new Error(error.message), { pos: error.pos });
+    error: (error: string | { message: string; pos: number }) => {
+      throw typeof error === 'string'
+        ? new Error(error)
+        : Object.assign(new Error(error.message), { pos: error.pos });
     },
   };
 
-  return (code, id) => handler.call(context, code, id);
+  return { context, specifiers };
+}
+
+/**
+ * The expansion's transform, called as a host would, with a resolver that
+ * maps a specifier to `resolved`.
+ */
+function transform(
+  resolved: (specifier: string) => string | null,
+  specifiers: string[] = [],
+): (
+  code: string,
+  id: string,
+) => Promise<{ code: string; map?: string } | null> {
+  const [expansion] = macros();
+  const { handler } = expansion!.transform as { handler: Handler };
+  const host = hostContext(resolved);
+
+  return async (code, id) => {
+    const result = await handler.call(host.context, code, id);
+
+    specifiers.push(...host.specifiers.splice(0));
+
+    return result;
+  };
 }
 
 describe('a module with no macro', () => {
-  it('should be left alone, unparsed, when it has no decorator', async () => {
+  it('should be left alone, unparsed, when it has no decorator and no static import', async () => {
     const run = transform(() => null);
 
     await expect(
       run(
-        '/**\n * {@link A}\n * @param x - a mail@example.com address\n */\nexport const x = 1;\n',
+        "/**\n * {@link A}\n * @param x - a mail@example.com address\n */\nexport const x = 1;\nexport const y = () => import('./y.ts');\nexport const z = import.meta.url;\n",
         '/p/a.ts',
       ),
     ).resolves.toBeNull();
@@ -357,5 +393,281 @@ describe('Vite', () => {
     } finally {
       await server.close();
     }
+  });
+});
+
+/** A call macro's module, which records that it ran. */
+const CALL_MACROS = `(globalThis.macroModulesRun ??= []).push(import.meta.url);
+export const mark = {
+  call(context) {
+    context.replace('"marked"');
+  },
+};
+`;
+
+/** The macro modules under `dir` that ran in this process. */
+function ranIn(dir: string): string[] {
+  const run = (globalThis as { macroModulesRun?: string[] }).macroModulesRun;
+
+  return (run ?? []).filter((url) => url.includes(dir));
+}
+
+/**
+ * A package whose `tools.js` exports `mark` and `helper`, and whose macro
+ * module exports `mark` as a call macro, or does through `export * from`.
+ */
+function callDependency(dir: string, name: string, star = false): Tree {
+  return {
+    [`${dir}/package.json`]: JSON.stringify({ name, type: 'module' }),
+    [`${dir}/tools.js`]:
+      "export function mark() {}\nexport function helper() {\n  return 'helper ran';\n}\n",
+    ...(star
+      ? {
+          [`${dir}/tools.macro.js`]: "export * from './more.js';\n",
+          [`${dir}/more.js`]: CALL_MACROS,
+        }
+      : { [`${dir}/tools.macro.js`]: CALL_MACROS }),
+  };
+}
+
+describe('the macro of a call', () => {
+  it("should expand a call of the macro module's export with call, and be macro-missing at a call of one without", async () => {
+    const dir = await tree({
+      'tools.ts': 'export function mark() {}\nexport function plain() {}\n',
+      'tools.macro.ts': `${CALL_MACROS}export const plain = { decorator() {} };\n`,
+    });
+    const run = transform((specifier) => join(dir, specifier));
+    const missing =
+      "import { plain } from './tools.ts';\nexport const a = plain();\n";
+
+    await expect(
+      run(
+        "import { mark } from './tools.ts';\nexport const a = mark();\n",
+        join(dir, 'a.ts'),
+      ),
+    ).resolves.toMatchObject({ code: 'export const a = "marked";\n' });
+    await expect(run(missing, join(dir, 'b.ts'))).rejects.toMatchObject({
+      message: expect.stringContaining('[macro-missing]') as string,
+      pos: at(missing, 'plain()'),
+    });
+  });
+
+  it("should leave a call of a name that the macro module doesn't export, and a call of an import with no macro module, with no diagnostic", async () => {
+    const dir = await tree({
+      'tools.ts': 'export function mark() {}\nexport function helper() {}\n',
+      'tools.macro.ts': CALL_MACROS,
+      'plain.ts': 'export function plain() {}\n',
+    });
+    const run = transform((specifier) => join(dir, specifier));
+
+    await expect(
+      run(
+        "import { helper } from './tools.ts';\nimport { plain } from './plain.ts';\nexport const a = [helper(), plain()];\n",
+        join(dir, 'a.ts'),
+      ),
+    ).resolves.toBeNull();
+    expect(ranIn(dir)).toEqual([]);
+  });
+});
+
+describe("a dependency's call macros", () => {
+  const helper =
+    "import { helper } from 'dependency/tools.js';\nexport const a = helper();\n";
+
+  it("should build a call of a name that the macro module doesn't export, without running it, while allow doesn't name the package", async () => {
+    const dir = await tree({
+      ...callDependency('node_modules/dependency', 'dependency'),
+      'main.ts': helper,
+    });
+
+    await expect(buildWithVite(dir, 'main.ts', [macros()])).resolves.toContain(
+      'helper()',
+    );
+    expect(ranIn(dir)).toEqual([]);
+  });
+
+  it('should refuse a call of a name that the macro module exports, with the package, without running it', async () => {
+    const dir = await tree({
+      ...callDependency('node_modules/dependency', 'dependency'),
+      'main.ts':
+        "import { mark } from 'dependency/tools.js';\nexport const a = mark();\n",
+    });
+
+    await expect(
+      failure(buildWithVite(dir, 'main.ts', [macros()])),
+    ).resolves.toMatch(/\[macro-not-allowed\] macros of 'dependency'/u);
+    expect(ranIn(dir)).toEqual([]);
+  });
+
+  it('should refuse any call of the package when its macro module has export * from', async () => {
+    const dir = await tree({
+      ...callDependency('node_modules/dependency', 'dependency', true),
+      'main.ts': helper,
+    });
+
+    await expect(
+      failure(buildWithVite(dir, 'main.ts', [macros()])),
+    ).resolves.toMatch(/\[macro-not-allowed\] macros of 'dependency'/u);
+    expect(ranIn(dir)).toEqual([]);
+  });
+
+  it("should build, once allowed, a call of a name that the macro module's export * from doesn't give as an ordinary call", async () => {
+    const dir = await tree({
+      ...callDependency('node_modules/dependency', 'dependency', true),
+      'main.ts': `${helper}import { mark } from 'dependency/tools.js';\nexport const b = mark();\n`,
+    });
+    const code = await buildWithVite(dir, 'main.ts', [
+      macros({ allow: ['dependency'] }),
+    ]);
+
+    expect([code.includes('helper()'), code.includes('"marked"')]).toEqual([
+      true,
+      true,
+    ]);
+  });
+});
+
+describe('the lookups', () => {
+  it('should resolve each specifier and check its sibling once per module', async () => {
+    const dir = await tree({
+      'one.ts': 'export function a() {}\nexport function b() {}\n',
+      'two.ts': 'export function c() {}\n',
+      'three.ts': 'export function d() {}\n',
+    });
+    const specifiers: string[] = [];
+    const run = transform((specifier) => join(dir, specifier), specifiers);
+
+    await run(
+      `import { a, b } from './one.ts';
+import { c } from './two.ts';
+import { d } from './three.ts';
+a();
+b();
+a();
+c();
+class A {
+  @d m() {}
+}
+`,
+      join(dir, 'main.ts'),
+    );
+
+    expect([specifiers.sort(), stats.mock.calls.length]).toEqual([
+      ['./one.ts', './three.ts', './two.ts'],
+      3,
+    ]);
+  });
+
+  const BUILTINS = `import { readFile } from 'node:fs/promises';
+import { join } from 'path';
+import { deprecate } from 'node:util';
+export class A {
+  @deprecate m() {}
+}
+export const read = () => readFile(join('a', 'b'));
+`;
+
+  it('should find no macro for a built-in module, in Vite', async () => {
+    const dir = await tree({ 'main.ts': BUILTINS });
+
+    // Vite's browser build reads a built-in module through its stub.
+    await expect(buildWithVite(dir, 'main.ts', [macros()])).resolves.toMatch(
+      /readFile\)?\(\(0, [\w.]+join\)\("a", "b"\)\)/u,
+    );
+  });
+
+  it('should find no macro for a built-in module, in tsdown', async () => {
+    const dir = await tree({ 'main.ts': BUILTINS });
+    const read = await buildWithTsdown(dir, ['main.ts'], {
+      dts: false,
+      platform: 'node',
+      plugins: [macros()],
+    });
+
+    await expect(read('main.js')).resolves.toContain('join("a", "b")');
+  });
+
+  it('should be macro-unresolved at a call whose import resolves to nothing', async () => {
+    const dir = await tree({ 'main.ts': '' });
+    const source =
+      "import { f } from 'not-a-package';\nexport const a = f();\n";
+    const run = transform(() => null);
+
+    await expect(run(source, join(dir, 'main.ts'))).rejects.toMatchObject({
+      message: expect.stringContaining('[macro-unresolved]') as string,
+      pos: at(source, 'f()'),
+    });
+  });
+});
+
+describe("the expansion's api", () => {
+  const api = () => {
+    const [expansion] = macros();
+
+    return (expansion as unknown as { api: MacrosApi }).api;
+  };
+
+  it("should give the text of the module's own transform, and its map decoded, as a plain object", async () => {
+    const dir = await tree({
+      'tools.ts': 'export function mark() {}\n',
+      'tools.macro.ts': CALL_MACROS,
+    });
+    const source =
+      "import { mark } from './tools.ts';\nexport const a = [mark(), 1];\n";
+    const resolved = (specifier: string) => join(dir, specifier);
+    const own = await transform(resolved)(source, join(dir, 'main.ts'));
+    const read = await api().expand(
+      hostContext(resolved).context as never,
+      source,
+      join(dir, 'main.ts'),
+    );
+
+    const encoded = JSON.parse(own!.map!) as Readonly<{
+      file?: string;
+      sources: string[];
+      sourcesContent: string[];
+      names: string[];
+    }>;
+    const expected = {
+      version: 3,
+      file: encoded.file ?? null,
+      sources: encoded.sources,
+      sourcesContent: encoded.sourcesContent,
+      names: encoded.names,
+      mappings: decodedMappings(new TraceMap(own!.map!)),
+    };
+
+    // A native map's fields are getters, which `JSON.stringify` doesn't
+    // write.
+    expect([read!.code, JSON.parse(JSON.stringify(read!.map))]).toEqual([
+      own!.code,
+      expected,
+    ]);
+  });
+
+  it('should give undefined for a module with no macro', async () => {
+    await expect(
+      api().expand(
+        hostContext(() => null).context as never,
+        'export const a = 1;\n',
+        '/p/a.ts',
+      ),
+    ).resolves.toBeUndefined();
+  });
+
+  it("should throw the module's diagnostic, with its file, line and column", async () => {
+    const dir = await tree({ 'main.ts': '' });
+    const source =
+      "import { f } from 'not-a-package';\nexport const a = f();\n";
+
+    await expect(
+      api().expand(
+        hostContext(() => null).context as never,
+        source,
+        join(dir, 'main.ts'),
+      ),
+    ).rejects.toThrow(
+      `[macro-unresolved] 'not-a-package' doesn't resolve, so its import can't be told from a macro's, at ${join(dir, 'main.ts')}:2:18`,
+    );
   });
 });

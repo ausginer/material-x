@@ -295,7 +295,9 @@ async function resolveRelative(
     : await loader.resolve(specifier, importer);
 }
 
-/** The descriptors a module exports, from the index or read once. */
+/**
+ * The descriptors a module exports, from the index or read once, as written.
+ */
 function descriptorsOf(
   id: string,
   loader: ModuleLoader,
@@ -303,7 +305,7 @@ function descriptorsOf(
 ): Promise<ReadonlySet<string>> {
   let entry = index.get(id);
   if (!entry) {
-    entry = loader.load(id).then(
+    entry = loader.loadDeclared(id).then(
       (code) =>
         code.includes('definePart')
           ? exportedDescriptors(parseModule(id, code))

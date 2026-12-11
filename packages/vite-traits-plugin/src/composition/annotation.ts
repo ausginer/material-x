@@ -32,6 +32,7 @@ import {
 import { kindOfType, kindOfValue } from './statics.ts';
 import {
   consumerSpecifier,
+  declaresClass,
   findTrait,
   loadCtx,
   type ModuleCtx,
@@ -252,10 +253,14 @@ async function addTrait(
   scope: DeclarationScope,
   name: string,
 ): Promise<void> {
-  let ctx = await loadCtx(x.r, scope.moduleId);
+  let ctx: ModuleCtx;
   let className = name;
   let rawSpecifier = '';
-  if (!ctx.classes.has(name)) {
+  // The module of a tuple alias is read for its code only when it declares
+  // the trait's class, whose members are copied.
+  if (await declaresClass(x.r, scope.moduleId, name)) {
+    ctx = await loadCtx(x.r, scope.moduleId);
+  } else {
     const imported = scope.imports.get(name);
     const id = imported
       ? await x.r.loader.resolve(imported.specifier, scope.moduleId)

@@ -1,0 +1,166 @@
+# RD-157 property 9's amendment of 2026-12-11 (B6), implemented in slot c on 2026-12-11 on 0fa67bfb8. Node 26, Vite 8.4.0-beta.1, Chromium only.
+
+## CI's chromium job's command, every Vite cache removed (node_modules/.vite, .vite-temp, packages/*/node_modules/.vite and .vite-temp, packages/material-x/.vitest)
+## DEBUG=vite:deps aube exec -- just test --coverage --tags-filter '!measurement'
+## every vite:deps line of the run, cache paths shortened:
+2026-12-11T10:56:03.722Z vite:deps (client) removing old cache dir packages/material-x/node_modules/.vite/vitest/<hash>/deps
+2026-12-11T10:56:03.726Z vite:deps scanning for dependencies...
+2026-12-11T10:56:03.778Z vite:deps static imports crawl ended
+2026-12-11T10:56:03.780Z vite:deps Crawling dependencies using entries: 
+2026-12-11T10:56:04.138Z vite:deps Scan completed in 410.81ms: 
+2026-12-11T10:56:04.330Z vite:deps Dependencies bundled in 190.09ms
+2026-12-11T10:56:04.330Z vite:deps using post-scan optimizer result, the scanner found every used dependency
+2026-12-11T10:56:04.331Z vite:deps dependencies optimized
+2026-12-11T10:59:59.273Z vite:deps (client) removing old cache dir packages/material-x/node_modules/.vite/vitest/<hash>/deps
+2026-12-11T10:59:59.278Z vite:deps scanning for dependencies...
+2026-12-11T10:59:59.301Z vite:deps Crawling dependencies using entries: 
+2026-12-11T10:59:59.331Z vite:deps static imports crawl ended
+2026-12-11T10:59:59.592Z vite:deps Scan completed in 314.16ms: 
+2026-12-11T10:59:59.681Z vite:deps Dependencies bundled in 86.48ms
+2026-12-11T10:59:59.681Z vite:deps using post-scan optimizer result, the scanner found every used dependency
+2026-12-11T10:59:59.682Z vite:deps dependencies optimized
+2026-12-11T11:03:06.200Z vite:deps (client) removing old cache dir packages/core/node_modules/.vite/vitest/<hash>/deps
+2026-12-11T11:03:06.203Z vite:deps scanning for dependencies...
+2026-12-11T11:03:06.246Z vite:deps Crawling dependencies using entries: 
+2026-12-11T11:03:06.253Z vite:deps static imports crawl ended
+2026-12-11T11:03:06.306Z vite:deps Scan completed in 102.99ms: 
+2026-12-11T11:03:06.441Z vite:deps Dependencies bundled in 132.83ms
+2026-12-11T11:03:06.441Z vite:deps using post-scan optimizer result, the scanner found every used dependency
+2026-12-11T11:03:06.442Z vite:deps dependencies optimized
+2026-12-11T11:03:18.065Z vite:deps (client) removing old cache dir packages/box-quad/node_modules/.vite/vitest/<hash>/deps
+2026-12-11T11:03:18.072Z vite:deps scanning for dependencies...
+2026-12-11T11:03:18.112Z vite:deps Crawling dependencies using entries: 
+2026-12-11T11:03:18.125Z vite:deps static imports crawl ended
+2026-12-11T11:03:18.202Z vite:deps Scan completed in 130.57ms: 
+2026-12-11T11:03:18.449Z vite:deps Dependencies bundled in 244.69ms
+2026-12-11T11:03:18.449Z vite:deps using post-scan optimizer result, the scanner found every used dependency
+2026-12-11T11:03:18.450Z vite:deps dependencies optimized
+2026-12-11T11:03:21.151Z vite:deps (client) removing old cache dir packages/drag/node_modules/.vite/vitest/<hash>/deps
+2026-12-11T11:03:21.157Z vite:deps scanning for dependencies...
+2026-12-11T11:03:21.214Z vite:deps static imports crawl ended
+2026-12-11T11:03:21.216Z vite:deps Crawling dependencies using entries: 
+2026-12-11T11:03:21.457Z vite:deps Scan completed in 299.87ms: 
+2026-12-11T11:03:21.932Z vite:deps Dependencies bundled in 472.79ms
+2026-12-11T11:03:21.932Z vite:deps using post-scan optimizer result, the scanner found every used dependency
+2026-12-11T11:03:21.932Z vite:deps dependencies optimized
+2026-12-11T11:05:42.955Z vite:deps (client) removing old cache dir packages/drag/node_modules/.vite/vitest/<hash>/deps
+2026-12-11T11:05:42.972Z vite:deps scanning for dependencies...
+2026-12-11T11:05:43.018Z vite:deps Crawling dependencies using entries: 
+2026-12-11T11:05:43.024Z vite:deps static imports crawl ended
+2026-12-11T11:05:43.065Z vite:deps Scan completed in 92.87ms: 
+2026-12-11T11:05:43.182Z vite:deps Dependencies bundled in 113.71ms
+2026-12-11T11:05:43.182Z vite:deps using post-scan optimizer result, the scanner found every used dependency
+2026-12-11T11:05:43.183Z vite:deps dependencies optimized
+2026-12-11T11:05:46.817Z vite:deps (client) removing old cache dir packages/drag/node_modules/.vite/vitest/<hash>/deps
+2026-12-11T11:05:46.820Z vite:deps scanning for dependencies...
+2026-12-11T11:05:46.848Z vite:deps Crawling dependencies using entries: 
+2026-12-11T11:05:46.872Z vite:deps static imports crawl ended
+2026-12-11T11:05:46.965Z vite:deps Scan completed in 144.82ms: 
+2026-12-11T11:05:47.245Z vite:deps Dependencies bundled in 278.93ms
+2026-12-11T11:05:47.246Z vite:deps using post-scan optimizer result, the scanner found every used dependency
+2026-12-11T11:05:47.246Z vite:deps dependencies optimized
+2026-12-11T11:08:05.012Z vite:deps (client) removing old cache dir packages/macros/tests/.fixtures/tree-s1gBl7/node_modules/.vite/deps
+2026-12-11T11:08:05.024Z vite:deps scanning for dependencies...
+2026-12-11T11:08:05.150Z vite:deps static imports crawl ended
+2026-12-11T11:08:05.150Z vite:deps no dependencies found by the scanner or crawling static imports
+2026-12-11T11:08:05.152Z vite:deps dependencies optimized
+2026-12-11T11:08:05.942Z vite:deps (client) removing old cache dir packages/macros/tests/.fixtures/tree-ebOrsz/node_modules/.vite/deps
+2026-12-11T11:08:05.946Z vite:deps scanning for dependencies...
+2026-12-11T11:08:06.009Z vite:deps removing cache dir packages/macros/tests/.fixtures/tree-ebOrsz/node_modules/.vite/deps_temp
+2026-12-11T11:08:06.134Z vite:deps (client) removing old cache dir packages/macros/tests/.fixtures/tree-oMW5vx/node_modules/.vite/deps
+2026-12-11T11:08:06.136Z vite:deps scanning for dependencies...
+2026-12-11T11:08:06.200Z vite:deps static imports crawl ended
+2026-12-11T11:08:06.200Z vite:deps no dependencies found by the scanner or crawling static imports
+2026-12-11T11:08:06.201Z vite:deps dependencies optimized
+2026-12-11T11:08:07.033Z vite:deps (client) removing old cache dir packages/macros/tests/.fixtures/tree-PB6uD0/node_modules/.vite/deps
+2026-12-11T11:08:07.036Z vite:deps scanning for dependencies...
+2026-12-11T11:08:07.051Z vite:deps removing cache dir packages/macros/tests/.fixtures/tree-PB6uD0/node_modules/.vite/deps_temp
+2026-12-11T11:08:07.070Z vite:deps (client) removing old cache dir packages/macros/tests/.fixtures/tree-KDHHhN/node_modules/.vite/deps
+2026-12-11T11:08:07.072Z vite:deps scanning for dependencies...
+2026-12-11T11:08:07.102Z vite:deps removing cache dir packages/macros/tests/.fixtures/tree-KDHHhN/node_modules/.vite/deps_temp
+2026-12-11T11:08:07.151Z vite:deps (client) removing old cache dir packages/macros/tests/.fixtures/tree-scb4jr/node_modules/.vite/deps
+2026-12-11T11:08:07.153Z vite:deps scanning for dependencies...
+2026-12-11T11:08:07.271Z vite:deps removing cache dir packages/macros/tests/.fixtures/tree-scb4jr/node_modules/.vite/deps_temp
+2026-12-11T11:08:15.540Z vite:deps (client) removing old cache dir packages/vite-traits-plugin/node_modules/.vite/deps
+2026-12-11T11:08:15.549Z vite:deps scanning for dependencies...
+2026-12-11T11:08:15.553Z vite:deps Crawling dependencies using entries: 
+2026-12-11T11:08:15.586Z vite:deps Scan completed in 36.42ms: no dependencies found
+2026-12-11T11:08:15.609Z vite:deps removing cache dir packages/vite-traits-plugin/node_modules/.vite/deps_temp
+2026-12-11T11:08:15.845Z vite:deps (client) removing old cache dir packages/vite-traits-plugin/node_modules/.vite/deps
+2026-12-11T11:08:15.849Z vite:deps scanning for dependencies...
+2026-12-11T11:08:15.852Z vite:deps Crawling dependencies using entries: 
+2026-12-11T11:08:15.893Z vite:deps Scan completed in 43.86ms: no dependencies found
+2026-12-11T11:08:15.938Z vite:deps removing cache dir packages/vite-traits-plugin/node_modules/.vite/deps_temp
++   "2026-12-11T11:08:59.641Z vite:deps (client) Hash is consistent. Skipping. Use --force to override.",
+## lines naming a new dependency, a re-optimization or a reload: 0
+## result
+ Test Files  4 failed | 312 passed (316)
+      Tests  4 failed | 11392 passed | 27 skipped (11423)
+ FAIL  |node/mutator| tests/mutator.node.test.ts:837 > mutator run, outcomes > should read a selected row whose browser doesn't start as void, with Vitest's output
+ FAIL  |node/material-x| tests/reduced-motion.node.test.ts:123 > repo:RD-153 the built package > should name, in each multiplier of each sheet, the property that the document sheet’s rule sets
+ FAIL  |node/material-x| tests/core/shadow-tree-lint.node.test.ts:76 > the shadow tree lint > should pass over material-x's sources
+ FAIL  |node/vite-traits-plugin| tests/declarations.node.test.ts:240 > the declarations of a trait with private members > should typecheck a component that composes both traits and declares its own #x
+## the four failures, rerun without DEBUG, after rebuilding material-x without the tooltip branch's ignored build output (packages/material-x/tooltip/, which reduced-motion's row read).
+## mutator's row read the DEBUG line as Vitest's output; the two others timed out at 5 s in the full run.
+ Test Files  4 passed (4)
+      Tests  63 passed (63)
+
+# probes/mutate.py descriptor-read-expanded alias-read-expanded loader-without-expansion
+## descriptor-read-expanded (row 10): tests/builds.node.test.ts
+       × should ask the host to resolve nothing for a module that a part check reads for its types 21ms
+       × should ask the host to resolve nothing for a module that a part check reads for its types 16ms
+       × should ask the host to resolve nothing for a module that a part check reads for its types 13ms
+       × should ask the host to resolve nothing for a module that a part check reads for its types 11ms
+     × should leave the optimizer no new dependency after shape-reader.ts is served 19ms
+      Tests  5 failed | 51 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ [ 'shape' ], …(1) ] to deeply equal [ [ 'shape' ], [] ]
+AssertionError: expected [ [ 'shape' ], …(1) ] to deeply equal [ [ 'shape' ], [] ]
+AssertionError: expected [ [ 'shape' ], [ …(3) ] ] to deeply equal [ [ 'shape' ], [] ]
+AssertionError: expected [ [ 'shape' ], [ …(3) ] ] to deeply equal [ [ 'shape' ], [] ]
+AssertionError: expected [ 'only-declared' ] to deeply equal []
+## alias-read-expanded (row 10): tests/builds.node.test.ts
+       × should ask the host to resolve nothing for a module that a tuple alias names 38ms
+       × should ask the host to resolve nothing for a module that a tuple alias names 37ms
+       × should ask the host to resolve nothing for a module that a tuple alias names 23ms
+       × should ask the host to resolve nothing for a module that a tuple alias names 20ms
+     × should leave the optimizer no new dependency after alias-consumer.ts is served 25ms
+      Tests  5 failed | 51 passed (56)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ [ 'hello alias' ], …(1) ] to deeply equal [ [ 'hello alias' ], [] ]
+AssertionError: expected [ [ 'hello alias' ], …(1) ] to deeply equal [ [ 'hello alias' ], [] ]
+AssertionError: expected [ [ 'hello alias' ], [ …(3) ] ] to deeply equal [ [ 'hello alias' ], [] ]
+AssertionError: expected [ [ 'hello alias' ], [ …(3) ] ] to deeply equal [ [ 'hello alias' ], [] ]
+AssertionError: expected [ 'only-declared' ] to deeply equal []
+## loader-without-expansion (row 10): tests/builds.node.test.ts
+       × should refuse @bind on a public method of a trait that the flattener reads from source, expanded, with trait-field 49ms
+       × should refuse @bind on a private method of a trait that the flattener reads from source, expanded, with trait-member 28ms
+       × should refuse @bind on a public method of a trait that the flattener reads from source, expanded, with trait-field 15ms
+       × should refuse @bind on a private method of a trait that the flattener reads from source, expanded, with trait-member 27ms
+       × should refuse @bind on a public method of a trait that the flattener reads from source, expanded, with trait-field 13ms
+       × should refuse @bind on a private method of a trait that the flattener reads from source, expanded, with trait-member 16ms
+       × should refuse @bind on a public method of a trait that the flattener reads from source, expanded, with trait-field 14ms
+       × should refuse @bind on a private method of a trait that the flattener reads from source, expanded, with trait-member 13ms
+       × should copy the expansion, and link the import that a macro adds, and run 41ms
+       × should fail with a call macro's diagnostic at the trait's file, line and column 51ms
+       × should copy the expansion, and link the import that a macro adds, and run 40ms
+       × should fail with a call macro's diagnostic at the trait's file, line and column 39ms
+       × should copy the expansion, and link the import that a macro adds, and run 38ms
+       × should fail with a call macro's diagnostic at the trait's file, line and column 21ms
+       × should copy the expansion, and link the import that a macro adds, and run 37ms
+       × should fail with a call macro's diagnostic at the trait's file, line and column 31ms
+     × should serve the component a new expansion of a trait's call after the call macro's module changes 5010ms
+      Tests  17 failed | 39 passed (56)
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ false, true ] to deeply equal [ true, false ]
+AssertionError: expected [ true, true ] to deeply equal [ true, false ]
+AssertionError: promise rejected "ReferenceError: component is not defined" instead of resolving
+AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at /workspaces…'
++ RolldownError: [own-refusal] refused
+AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at /workspaces…'
++ RolldownError: [own-refusal] refused
+AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at /workspaces…'
++ RolldownError: [own-refusal] refused
+AssertionError: expected 'Build failed with 1 error:\n\n[plugin…' to contain '[own-refusal] refused, at /workspaces…'
++ RolldownError: [own-refusal] refused
+Error: Test timed out in 5000ms.

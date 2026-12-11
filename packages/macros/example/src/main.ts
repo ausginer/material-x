@@ -1,3 +1,4 @@
+import { nameOf } from './name-of.ts';
 import { once } from './once.ts';
 import { bind } from '@ydinjs/macros/bind.js';
 
@@ -50,6 +51,7 @@ function render(): void {
     `two instances, two bound functions: ${counter.increment !== other.increment}`,
     `#describe in counter: ${Counter.isPrivateBound(counter)}, in {}: ${Counter.isPrivateBound({})}`,
     `@once, a macro of this project: ${counter.firstSeen()}`,
+    `nameOf, a call macro of this project: ${nameOf(counter.increment)}`,
     `the class's source after expansion:\n${Counter.toString()}`,
   ].join('\n');
 }
