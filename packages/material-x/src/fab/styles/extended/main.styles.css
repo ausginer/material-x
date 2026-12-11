@@ -14,7 +14,10 @@
     gap: 0;
     transition: var(--md-fab-unfold-duration, var(--_unfold-duration))
       var(--md-fab-unfold-easing, var(--_unfold-easing));
-    transition-property: grid-template-columns, gap;
+    /* WebKit runs no transition of the `padding-inline` shorthand, so the
+     * longhands. */
+    transition-property:
+      grid-template-columns, gap, padding-inline-start, padding-inline-end;
   }
 
   .icon {
@@ -39,6 +42,9 @@
   .host {
     grid-template-columns: var(--md-fab-icon-size, var(--_icon-size)) 1fr;
     gap: var(--md-fab-icon-label-space, var(--_icon-label-space));
+    /* Open, the box draws the extended size's spaces; closed, the FAB's
+     * square (#706). */
+    padding-inline: var(--_leading-space) var(--_trailing-space);
   }
 
   .label {
@@ -58,5 +64,7 @@
     --_label-text-font-tracking: initial;
     --_label-text-font-weight: initial;
     --_label-text-line-height: initial;
+    --_leading-space: initial;
+    --_trailing-space: initial;
   }
 }
