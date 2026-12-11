@@ -205,34 +205,6 @@ export type ButtonScope = Readonly<{
 }>;
 
 /**
- * Builds a `DeclarationBlockRenderer` that maps token paths to `:host` CSS
- * selectors, expanding across three independent dimensions:
- *
- * **Dimension 1 — scope** (how the color/variant is addressed):
- *   - Custom-state form → `:host(:state(standard)…)`
- *
- * **Dimension 2 — checked** (only for `selected.*` token paths):
- *   - Custom-state form → `:state(checked)`
- *
- * **Dimension 3 — disabled** (only for `disabled` token paths):
- *   - Native form        → `:disabled`  (element's own `disabled` attr)
- *   - Custom-state form  → `:state(disabled)`  (written by the button from its group's value)
- *
- * A hovered or pressed selector also takes {@link notDisabled}.
- *
- * Dimensions 2 and 3 are crossed via `flatMap`, so the output is:
- *   - Default/other tokens:  1 selector  (scope only)
- *   - Selected tokens:       1 selector  (scope + :state(checked))
- *   - Disabled tokens:       2 selectors (scope × disabled)
- *   - Selected+disabled:     2 selectors (scope × checked × disabled)
- *
- * Example output for `disabled`:
- * ```css
- * :host(:state(standard):disabled),
- * :host(:state(standard):state(disabled))
- * ```
- */
-/**
  * The pressed geometry of a button and its spring, named at rest, from a set
  * whose pressed state has them. `.host` mixes the geometry at rest and
  * pressed by the press, which the spring moves (`repo:RD-156` properties 2
@@ -268,6 +240,34 @@ export function isPressedGeometry(
   );
 }
 
+/**
+ * Builds a `DeclarationBlockRenderer` that maps token paths to `:host` CSS
+ * selectors, expanding across three independent dimensions:
+ *
+ * **Dimension 1 — scope** (how the color/variant is addressed):
+ *   - Custom-state form → `:host(:state(standard)…)`
+ *
+ * **Dimension 2 — checked** (only for `selected.*` token paths):
+ *   - Custom-state form → `:state(checked)`
+ *
+ * **Dimension 3 — disabled** (only for `disabled` token paths):
+ *   - Native form        → `:disabled`  (element's own `disabled` attr)
+ *   - Custom-state form  → `:state(disabled)`  (written by the button from its group's value)
+ *
+ * A hovered or pressed selector also takes {@link notDisabled}.
+ *
+ * Dimensions 2 and 3 are crossed via `flatMap`, so the output is:
+ *   - Default/other tokens:  1 selector  (scope only)
+ *   - Selected tokens:       1 selector  (scope + :state(checked))
+ *   - Disabled tokens:       2 selectors (scope × disabled)
+ *   - Selected+disabled:     2 selectors (scope × checked × disabled)
+ *
+ * Example output for `disabled`:
+ * ```css
+ * :host(:state(standard):disabled),
+ * :host(:state(standard):state(disabled))
+ * ```
+ */
 export function createScopedDeclarationRenderer(
   scope?: ButtonScope,
 ): DeclarationBlockRenderer {

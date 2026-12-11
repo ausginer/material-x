@@ -493,6 +493,19 @@ function paddingsOf(group: Element): number[][] {
   });
 }
 
+/**
+ * The members' extent: from the first member's box to the last's. The group's
+ * own box is a block-level flex container, as wide as its containing block,
+ * so the members' widths don't change it.
+ */
+function extentOf(group: Element): number {
+  const boxes = [...group.children].map((member) =>
+    implementationOf(member).getBoundingClientRect(),
+  );
+
+  return boxes.at(-1)!.right - boxes[0]!.left;
+}
+
 /** Every spring animation of the group's members. */
 function groupSpringsOf(group: Element): Animation[] {
   return [...group.children].flatMap((member) =>
@@ -612,27 +625,25 @@ describe('repo:RD-156 property 5: a standard group’s width', () => {
   });
 
   it.each([50, 139, 250])(
-    'should keep the group’s width at %i ms of a press',
+    'should keep the members’ extent at %i ms of a press',
     async (ms) => {
       const group = await standardGroup();
-      const { width } = group.getBoundingClientRect();
+      const rest = extentOf(group);
       await pointerPress(implementationOf(group.children[1]!));
       const springs = groupSpringsOf(group);
 
       expect(springs).toHaveLength(3);
       springs.forEach((animation) => seek(animation, ms));
 
-      expect(
-        Math.abs(group.getBoundingClientRect().width - width),
-      ).toBeLessThan(PIXEL);
+      expect(Math.abs(extentOf(group) - rest)).toBeLessThan(PIXEL);
     },
   );
 
   it.each([0, 50, 139])(
-    'should keep the group’s width at %i ms of a release at 100 ms',
+    'should keep the members’ extent at %i ms of a release at 100 ms',
     async (ms) => {
       const group = await standardGroup();
-      const { width } = group.getBoundingClientRect();
+      const rest = extentOf(group);
       await pointerPress(implementationOf(group.children[1]!));
       groupSpringsOf(group).forEach((animation) => seek(animation, 100));
       await commands.pointerRelease();
@@ -643,9 +654,7 @@ describe('repo:RD-156 property 5: a standard group’s width', () => {
       expect(springs).toHaveLength(3);
       springs.forEach((animation) => seek(animation, ms));
 
-      expect(
-        Math.abs(group.getBoundingClientRect().width - width),
-      ).toBeLessThan(PIXEL);
+      expect(Math.abs(extentOf(group) - rest)).toBeLessThan(PIXEL);
     },
   );
 });
@@ -668,27 +677,34 @@ async function pressDuration(button: HTMLElement): Promise<number> {
 }
 
 describe('repo:RD-156 property 2: the group’s spring', () => {
-  it('should take a standard group’s stiffness for its member’s press', async () => {
-    const lone = mount('<mx-button>Lone</mx-button>');
-    lone.shadowRoot!.adoptedStyleSheets = [
-      ...lone.shadowRoot!.adoptedStyleSheets,
-      stiffness(':host', 200),
+  // The member's own sheet gives other values, which the group's rule for
+  // its slotted members overrides: a rule of the outer tree wins over the
+  // member's `:host`. Without the group's tokens, the member reads its own.
+  it('should take a standard group’s spring tokens for its member’s press, over the button’s own', async () => {
+    const SPRING = [
+      'md.comp.button-group.standard.small.pressed.item.width.motion.spring.stiffness',
+      'md.comp.button-group.standard.small.pressed.item.width.motion.spring.dampening',
+    ];
+    const values = await tokens(SPRING);
+    const group = await standardGroup();
+    const plain = await pressDuration(group.children[0] as HTMLElement);
+    const member = group.children[1] as HTMLElement;
+    const own = new CSSStyleSheet();
+    own.replaceSync(
+      ':host { --_press-stiffness: 200; --_press-damping: 0.9; }',
+    );
+    member.shadowRoot!.adoptedStyleSheets = [
+      ...member.shadowRoot!.adoptedStyleSheets,
+      own,
     ];
     await nextFrame();
-    const expected = await pressDuration(lone);
-    const group = await standardGroup();
-    const shadow = group.shadowRoot!;
-    const plain = await pressDuration(group.children[1] as HTMLElement);
+    const style = getComputedStyle(member);
 
-    shadow.adoptedStyleSheets = [
-      ...shadow.adoptedStyleSheets,
-      stiffness(':host ::slotted(*)', 200),
-    ];
-    await settleAnimations(group);
-    const given = await pressDuration(group.children[0] as HTMLElement);
-
-    expect(given).not.toBe(plain);
-    expect(given).toBe(expected);
+    expect([
+      Number(style.getPropertyValue('--_press-stiffness')),
+      Number(style.getPropertyValue('--_press-damping')),
+      await pressDuration(member),
+    ]).toEqual([Number(values[SPRING[0]!]), Number(values[SPRING[1]!]), plain]);
   });
 
   it('should take a connected group member’s own stiffness', async () => {
