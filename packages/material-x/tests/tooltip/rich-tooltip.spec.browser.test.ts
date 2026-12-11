@@ -15,6 +15,7 @@ import {
   actionsOf,
   boxOf,
   createRichTooltip,
+  isMisplacedByFirefox,
   popoverOf,
   tab,
   tabOnto,
@@ -433,37 +434,37 @@ describe.each(['ltr', 'rtl'] as const)(
   },
 );
 
+/** The tooltip's place against its anchor, in the tooltip's direction. */
+function placeOf(host: RichTooltipElement, dir: 'ltr' | 'rtl'): unknown {
+  const anchor = host.getBoundingClientRect();
+  const box = popoverOf(host).getBoundingClientRect();
+  const [anchorStart, anchorEnd] =
+    dir === 'rtl' ? [anchor.right, anchor.left] : [anchor.left, anchor.right];
+  const [boxStart, boxEnd] =
+    dir === 'rtl' ? [box.right, box.left] : [box.left, box.right];
+
+  return {
+    inline:
+      Math.abs(boxStart - anchorEnd) < 1
+        ? 'end'
+        : Math.abs(boxEnd - anchorStart) < 1
+          ? 'start'
+          : [boxStart, boxEnd, anchorStart, anchorEnd],
+    block:
+      Math.abs(box.top - anchor.bottom - LITERALS.gap.value) < 1
+        ? 'below'
+        : Math.abs(anchor.top - box.bottom - LITERALS.gap.value) < 1
+          ? 'above'
+          : [box.top, box.bottom, anchor.top, anchor.bottom],
+  };
+}
+
 describe.each(['ltr', 'rtl'] as const)(
   'mx-rich-tooltip placement, %s (T7)',
   (dir) => {
-    /** The tooltip's place against its anchor, in the tooltip's direction. */
-    function placeOf(host: RichTooltipElement): unknown {
-      const anchor = host.getBoundingClientRect();
-      const box = popoverOf(host).getBoundingClientRect();
-      const [anchorStart, anchorEnd] =
-        dir === 'rtl'
-          ? [anchor.right, anchor.left]
-          : [anchor.left, anchor.right];
-      const [boxStart, boxEnd] =
-        dir === 'rtl' ? [box.right, box.left] : [box.left, box.right];
+    const itPlaced = isMisplacedByFirefox(dir) ? it.fails : it;
 
-      return {
-        inline:
-          Math.abs(boxStart - anchorEnd) < 1
-            ? 'end'
-            : Math.abs(boxEnd - anchorStart) < 1
-              ? 'start'
-              : [boxStart, boxEnd, anchorStart, anchorEnd],
-        block:
-          Math.abs(box.top - anchor.bottom - LITERALS.gap.value) < 1
-            ? 'below'
-            : Math.abs(anchor.top - box.bottom - LITERALS.gap.value) < 1
-              ? 'above'
-              : [box.top, box.bottom, anchor.top, anchor.bottom],
-      };
-    }
-
-    it.each([
+    itPlaced.each([
       ['in the window', {}, { inline: 'end', block: 'below' }],
       [
         'at the window’s inline-end edge',
@@ -485,11 +486,25 @@ describe.each(['ltr', 'rtl'] as const)(
       async (_, place, expected) => {
         const host = await showRich({ dir }, place);
 
-        expect(placeOf(host)).toEqual(expected);
+        expect(placeOf(host, dir)).toEqual(expected);
       },
     );
   },
 );
+
+// A page that is right-to-left throughout, which every engine places right.
+describe('mx-rich-tooltip placement in a right-to-left page (T7)', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('dir');
+  });
+
+  it('should be placed at the anchor’s corner with the anchor in the window', async () => {
+    document.documentElement.dir = 'rtl';
+    const host = await showRich({ dir: 'rtl' });
+
+    expect(placeOf(host, 'rtl')).toEqual({ inline: 'end', block: 'below' });
+  });
+});
 
 // Playwright doesn't emulate forced colors in WebKit.
 describe.skipIf(server.browser === 'webkit')(

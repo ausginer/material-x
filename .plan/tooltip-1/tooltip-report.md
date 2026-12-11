@@ -42,6 +42,15 @@ The motion file passes in Chromium, Firefox and WebKit.
 
 **Stopped for the architect: the right-to-left rows of T6 and T7 in Firefox.** Firefox resolves `position-area` by the direction of the popover's parent, the tooltip's host, while the containing block is the window. In a right-to-left part of a left-to-right page, every value places the popover mirrored, `top` at x −828 where the anchor's centre is 860, and the rich tooltip's corners off the anchor. With `<html dir=rtl>` it is placed right. The anchor's and the popover's own direction change nothing. It is Mozilla's open bug 2019601. A repair inside the tooltip changes `RD-155`: `anchor()` insets in place of `position-area` replace what property 3's page moves through `::part(impl)`, and a left-to-right host with its direction given back to the anchor and the popover changes the host's computed direction for the page. Otherwise the case is a known limit of property 12, and the eleven right-to-left rows in Firefox take an engine condition.
 
+## `RD-155`'s fifth amendment, on 2026-12-11
+
+The architect ruled Firefox's placement a limit of property 12. The rows and the documentation follow it, and the source doesn't change.
+
+- **T6 and T7's right-to-left rows** are expected failures in Firefox alone, through `isMisplacedByFirefox` in `tests/tooltip/tooltip.fixtures.ts`, whose comment names Mozilla's bug 2019601. There are eleven: T6's four centred rows, its top-edge, start-edge and `::part(impl)` rows, and T7's four corner rows. Firefox fails each of them as shipped, so a Firefox release that places them right fails them.
+- **Two plain rows under a right-to-left root,** run in every engine: T6's centred row with an `mx-icon-button`, and T7's row with the anchor in the window.
+- **The pages:** `tooltip.mdx` and `rich-tooltip.mdx` have a Firefox bullet under _Placement_.
+- **Rows:** `tests/tooltip/`, five files, in Chromium 162 passed and 2 skipped. In Firefox, 142 passed, 11 expected failures and 11 skipped. In WebKit, 151 passed and 13 skipped. Nothing that Chromium draws changes, so #705's baselines, recorded at `de806afaa`, stand.
+
 ## Size
 
 Brotli, by composition ([readings](checks/size.txt)), on `aa10ce931`'s source: `tooltip/tooltip` 2497 B and `tooltip/rich-tooltip` 3252 B, under the plan's 3 KB and 4 KB. `complete` reads 48010 B, against 46785 B without the two entries, so the tooltips add 1225 B. The registration adds 15 B to `button/button` (6006 → 6021), 13 B to `button/icon-button` (6273 → 6286), 12 B to `fab/fab`, 18 B to `navigation/navigation-item` and 10 B to `search/search-bar`, and 0 B to `complete`. The built `tooltip/tooltip.js` and its shared module import no element's module.
@@ -49,7 +58,7 @@ Brotli, by composition ([readings](checks/size.txt)), on `aa10ce931`'s source: `
 ## Not done, and limits
 
 - **The visual rows' baselines:** the pull request needs `record-baselines` for V1 to V8, eight new images, none changed.
-- **Firefox and WebKit** aren't run here, by the rule for implementers; CI's run on the head reads them. The feature proof reads Firefox's and WebKit's trees for T15 and T19 with a probe, as the plan says.
+- **Firefox and WebKit** ran here only for `tests/tooltip/`, after the fifth amendment; CI's run on the head reads the rest. The feature proof reads Firefox's and WebKit's trees for T15 and T19 with a probe, as the plan says.
 - **`RD-155`'s status sentence** names the pull request in a commit after it opens.
 - Not read, as the plan lists them: a real long press in Firefox and WebKit and on a phone, and the production build's sheets.
 

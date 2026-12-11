@@ -3,7 +3,7 @@ import '../../src/button/icon-button.ts';
 import '../../src/icon/icon.ts';
 import '../../src/tooltip/rich-tooltip.ts';
 import '../../src/tooltip/tooltip.ts';
-import { commands, userEvent } from 'vitest/browser';
+import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 
@@ -181,4 +181,15 @@ export function countCloses(host: AnyTooltip): { count: number } {
   });
 
   return counter;
+}
+
+/**
+ * Firefox places a popover by the direction of its parent, the tooltip's
+ * host, where the window's applies: Mozilla's bug 2019601, a limit of
+ * `repo:RD-155` property 12. A right-to-left part of a left-to-right page
+ * misplaces every tooltip there, so T6's and T7's placement rows there are
+ * expected to fail in Firefox, and fail once Firefox places them right.
+ */
+export function isMisplacedByFirefox(dir: 'ltr' | 'rtl'): boolean {
+  return dir === 'rtl' && server.browser === 'firefox';
 }

@@ -12,6 +12,7 @@ import {
   NATIVE_BUTTON,
   popoverOf,
   type TooltipElement,
+  isMisplacedByFirefox,
 } from './tooltip.fixtures.ts';
 
 /**
@@ -94,6 +95,21 @@ afterEach(async () => {
   await page.viewport(1280, 720);
   await commands.emulateForcedColors(false);
 });
+
+/** The tooltip's centre and its gap above `host`'s box, and what T6 asks. */
+async function centredAbove(host: TooltipElement) {
+  const values = await resolve(['gap.trigger-tooltip']);
+  const anchorBox = host.getBoundingClientRect();
+  const box = popoverOf(host).getBoundingClientRect();
+
+  return {
+    actual: [centre(box), anchorBox.top - box.bottom],
+    expected: [
+      drawn(centre(anchorBox)),
+      drawn(px(values, 'gap.trigger-tooltip')),
+    ],
+  };
+}
 
 describe.each(['ltr', 'rtl'] as const)(
   'mx-tooltip container, %s (T1)',
@@ -205,61 +221,87 @@ describe.each(['ltr', 'rtl'] as const)(
 describe.each(['ltr', 'rtl'] as const)(
   'mx-tooltip placement, %s (T6)',
   (dir) => {
-    it.each([
+    const itPlaced = isMisplacedByFirefox(dir) ? it.fails : it;
+
+    itPlaced.each([
       ['an mx-icon-button', ICON_BUTTON],
       ['a native button', NATIVE_BUTTON],
       ['the split button', SPLIT_BUTTON],
       ['a span of display: contents around a button', CONTENTS_SPAN],
     ])('should be centred above %s, the gap from it', async (_, anchor) => {
-      const values = await resolve(['gap.trigger-tooltip']);
-      const host = await showTooltip(anchor, 'Settings', { dir });
-      const anchorBox = host.getBoundingClientRect();
-      const box = popoverOf(host).getBoundingClientRect();
+      const { actual, expected } = await centredAbove(
+        await showTooltip(anchor, 'Settings', { dir }),
+      );
 
-      expect([centre(box), anchorBox.top - box.bottom]).toEqual([
-        drawn(centre(anchorBox)),
-        drawn(px(values, 'gap.trigger-tooltip')),
-      ]);
+      expect(actual).toEqual(expected);
     });
 
-    it('should be below an anchor at the window’s top edge, the gap from it', async () => {
-      const values = await resolve(['gap.trigger-tooltip']);
-      const host = await showTooltip(ICON_BUTTON, 'Settings', { top: 0, dir });
-      const anchorBox = host.getBoundingClientRect();
-      const box = popoverOf(host).getBoundingClientRect();
+    itPlaced(
+      'should be below an anchor at the window’s top edge, the gap from it',
+      async () => {
+        const values = await resolve(['gap.trigger-tooltip']);
+        const host = await showTooltip(ICON_BUTTON, 'Settings', {
+          top: 0,
+          dir,
+        });
+        const anchorBox = host.getBoundingClientRect();
+        const box = popoverOf(host).getBoundingClientRect();
 
-      expect([centre(box), box.top - anchorBox.bottom]).toEqual([
-        drawn(centre(anchorBox)),
-        drawn(px(values, 'gap.trigger-tooltip')),
-      ]);
-    });
+        expect([centre(box), box.top - anchorBox.bottom]).toEqual([
+          drawn(centre(anchorBox)),
+          drawn(px(values, 'gap.trigger-tooltip')),
+        ]);
+      },
+    );
 
-    it('should stay in the window with an anchor at the window’s start edge', async () => {
-      const host = await showTooltip(ICON_BUTTON, 'Settings for this page', {
-        left: 0,
-        dir,
-      });
-      const box = popoverOf(host).getBoundingClientRect();
+    itPlaced(
+      'should stay in the window with an anchor at the window’s start edge',
+      async () => {
+        const host = await showTooltip(ICON_BUTTON, 'Settings for this page', {
+          left: 0,
+          dir,
+        });
+        const box = popoverOf(host).getBoundingClientRect();
 
-      expect([box.left >= 0, box.right <= innerWidth]).toEqual([true, true]);
-    });
+        expect([box.left >= 0, box.right <= innerWidth]).toEqual([true, true]);
+      },
+    );
 
-    it('should be placed below by a page’s position-area on the part impl', async () => {
-      const style = document.createElement('style');
-      style.textContent = 'mx-tooltip::part(impl) { position-area: bottom; }';
-      document.head.append(style);
-      const host = await showTooltip(ICON_BUTTON, 'Settings', { dir });
-      const anchorBox = host.getBoundingClientRect();
-      const box = popoverOf(host).getBoundingClientRect();
-      style.remove();
+    itPlaced(
+      'should be placed below by a page’s position-area on the part impl',
+      async () => {
+        const style = document.createElement('style');
+        style.textContent = 'mx-tooltip::part(impl) { position-area: bottom; }';
+        document.head.append(style);
+        const host = await showTooltip(ICON_BUTTON, 'Settings', { dir });
+        const anchorBox = host.getBoundingClientRect();
+        const box = popoverOf(host).getBoundingClientRect();
+        style.remove();
 
-      expect([centre(box), box.top >= anchorBox.bottom]).toEqual([
-        drawn(centre(anchorBox)),
-        true,
-      ]);
-    });
+        expect([centre(box), box.top >= anchorBox.bottom]).toEqual([
+          drawn(centre(anchorBox)),
+          true,
+        ]);
+      },
+    );
   },
 );
+
+// A page that is right-to-left throughout, which every engine places right.
+describe('mx-tooltip placement in a right-to-left page (T6)', () => {
+  afterEach(() => {
+    document.documentElement.removeAttribute('dir');
+  });
+
+  it('should be centred above an mx-icon-button, the gap from it', async () => {
+    document.documentElement.dir = 'rtl';
+    const { actual, expected } = await centredAbove(
+      await showTooltip(ICON_BUTTON, 'Settings', { dir: 'rtl' }),
+    );
+
+    expect(actual).toEqual(expected);
+  });
+});
 
 // Playwright doesn't emulate forced colors in WebKit.
 describe.skipIf(server.browser === 'webkit')(

@@ -128,6 +128,8 @@ Or 8px from an anchor that has no visual boundary, such as a text:
 
 <Source code={textSnippet} language="css" />
 
+- **Firefox misplaces a tooltip whose direction isn't the page's,** such as one in a right-to-left part of a left-to-right page, or a left-to-right part of a right-to-left page: the tooltip lands far from its anchor, often outside the window. That is Mozilla's bug 2019601, and it applies to a placement that the page gives through `impl` too. A page that is right-to-left throughout is placed right.
+
 ## Accessibility
 
 - **Role:** the tooltip's popover has the role `tooltip`. The host has no role.
