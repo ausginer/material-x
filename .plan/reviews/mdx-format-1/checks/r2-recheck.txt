@@ -1,0 +1,49 @@
+# #683 reviewer-1 recheck at 204489123, slot d, detached head
+
+$ git merge-base HEAD origin/main   # origin/main at c52e80822
+525ab4306fd637f23dd43f3416065cf3c9ca4ba2
+$ git diff --stat origin/main...HEAD -- ':!.plan'
+ .oxfmtrc.json                           | 3 ++-
+ Justfile                                | 4 +++-
+ packages/material-x/src/shape/shape.mdx | 8 ++++++--
+ 3 files changed, 11 insertions(+), 4 deletions(-)
+$ git diff --quiet origin/main HEAD -- package-lock.json package.json 'packages/*/package.json' && echo identical
+identical
+$ git diff --stat affd7dfd6 204489123 -- package-lock.json
+ 1 file changed, 11 insertions(+), 52 deletions(-)
+
+# what the merges brought from main (f5b0ee879..525ab4306) and what main added since (525ab4306..c52e80822), matching .mdx, Justfile, .oxfmtrc.json, package.json or package-lock.json
+$ git diff --name-only f5b0ee879 c52e80822 | grep -E '\.mdx$|Justfile$|oxfmtrc|package(-lock)?\.json$'
+(none)
+$ git merge-tree --write-tree origin/main HEAD
+clean
+
+$ aube install --lockfile-only --prefer-offline
+Lockfile is up to date, resolution step is skipped
+$ aube install
+aube 2.10.0 by jdx.dev · ✓ Already up to date
+$ aube exec just lint (root)
+exit 0
+  Recoverable time:  <1ms
+oxlint --ignore-pattern 'packages/**' .
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts --ignore-pattern 'packages/**' .
+$ aube exec just fmt-check (root)
+exit 0
+0
+All matched files use the correct format.
+Finished in 221ms on 1859 files using 12 threads.
+
+# verify 48588668481 (pull_request) on 204489123
+scope: success
+static: success
+system-deps (firefox): success
+system-deps (webkit): success
+system-deps (chromium): success
+records: skipped
+chromium: success
+webkit: success
+measurements: success
+docs: success
+firefox: success
+deploy: skipped
+verify: success

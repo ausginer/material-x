@@ -1,0 +1,174 @@
+Remedy of reviewer-2 (#683's recheck at 92697decb, read on the head 8f791fb99), oxfmt 0.78.0, acorn 8.19.0, acorn-jsx 5.3.2.
+
+The check parses each ESM block with acorn extended by acorn-jsx, the parser that micromark-extension-mdxjs builds
+for Storybook's MDX compiler: @storybook/addon-docs 10.6.7 bundles acorn-jsx's index.js and xhtml.js in
+dist/_node-chunks/chunk-JBIA2IBX.js. acorn-jsx is a new root devDependency, added with `aube add -D -W acorn-jsx`,
+because only .scripts/mdx-snippets.ts imports it and no published file does. It was in the tree only as espree's
+dependency. The script imports `acorn-jsx/index.js`: the package has no `main` or `exports` field, which ESLint's
+import-x/no-unresolved can't resolve, and Node and TypeScript resolve the file path.
+
+## The two new tests against the check at 8f791fb99 (plain acorn)
+     × should pass an export whose value is JSX beside a healthy snippet
+     × should refuse a snippet beside an export whose value is JSX
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 12 passed (14)
+
+## The tests at the remedy
+      Tests  14 passed (14)
+
+## Mutations, each run against the tests and reverted
+## plain acorn, without the JSX extension
+     × should pass an export whose value is JSX beside a healthy snippet
+     × should refuse a snippet beside an export whose value is JSX
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 12 passed (14)
+## never refuse a probe
+     × should refuse a snippet whose blank line a CSS comment and rule follow
+     × should refuse a snippet that the formatter has already joined to the next export
+     × should read a snippet past an escaped backtick
+     × should refuse a snippet without a semicolon that is the last export
+     × should refuse a tagged snippet
+     × should refuse a snippet on the line after its name
+     × should refuse a snippet past a substitution that holds a template literal
+     × should refuse a snippet beside an export whose value is JSX
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  8 failed | 6 passed (14)
+## a block that doesn't parse passes
+     × should refuse an ESM block that does not parse
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 13 passed (14)
+## a block isn't read past its first blank line
+     × should refuse a snippet whose blank line a CSS comment and rule follow
+     × should refuse a snippet that the formatter has already joined to the next export
+     × should read a snippet past an escaped backtick
+     × should refuse a snippet without a semicolon that is the last export
+     × should refuse a tagged snippet
+     × should refuse a snippet on the line after its name
+     × should refuse a snippet past a substitution that holds a template literal
+     × should refuse a snippet beside an export whose value is JSX
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  8 failed | 6 passed (14)
+## the probe adds no ; to a statement without one
+     × should pass a snippet without a semicolon or a blank line
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 13 passed (14)
+## only the first statement of a block is read
+     × should refuse a snippet that the formatter has already joined to the next export
+     × should refuse a snippet beside an export whose value is JSX
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 12 passed (14)
+
+## The recheck's formatted file whose export holds JSX (checks/recheck-jsx.txt of the review)
+$ oxfmt -c .oxfmtrc.json --check jsx-export.mdx
+All matched files use the correct format.
+$ node .scripts/mdx-snippets.ts jsx-export.mdx
+exit 0
+
+## node .scripts/mdx-snippets.ts   # the tree
+exit 0
+
+## probes/cases.ts: the reviewer's cases probe with five more cases of JSX, its check output as name@line (null: a block that doesn't parse)
+## fixture: blank line, comment and rule, next export
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## the same, with no semicolon
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: no: Could not parse import/exports with acorn
+check on the source: [cssSnippet@1]; on the committed file: [null@1]
+## the same, with no semicolon, the last export
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## the same, the last export, then a blank line
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## universal selector after the blank line
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n- { margin: 0; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## shell comment line after the blank line
+formatter passes until stable: 1; literals changed: shSnippet
+  shSnippet committed: "`npm i x\n\n# then\n\nnpx y`"
+committed file compiles: yes
+check on the source: [shSnippet@1]; on the committed file: [shSnippet@1]
+## tagged literal String.raw
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## literal on the line after =
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@1]; on the committed file: [cssSnippet@1]
+## substitution holding a template literal
+formatter passes until stable: 1; literals changed: jsSnippet
+  jsSnippet committed: "`el.title = ${`x`};\n\n/_ A comment. _/ el.hidden = false;`"
+committed file compiles: yes
+check on the source: [jsSnippet@1]; on the committed file: [jsSnippet@1]
+## HTML after the blank line, next export
+formatter passes until stable: 1; literals changed: none
+committed file compiles: yes
+check on the source: [htmlSnippet@1]; on the committed file: [htmlSnippet@1]
+## recheck: a snippet in an arrow function
+formatter passes until stable: 1; literals changed: none
+committed file compiles: yes
+check on the source: [make@1]; on the committed file: [make@1]
+## recheck: a snippet in an object
+formatter passes until stable: 1; literals changed: none
+committed file compiles: yes
+check on the source: [snippets@1]; on the committed file: [snippets@1]
+## recheck: a snippet after a fenced code block that holds an export
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@7]; on the committed file: [cssSnippet@7]
+## recheck: an export whose value is JSX, and a healthy snippet
+formatter passes until stable: 0; literals changed: none
+committed file compiles: yes
+check on the source: []; on the committed file: []
+## remedy: an export whose value is JSX, and a damaged snippet
+formatter passes until stable: 1; literals changed: cssSnippet
+  cssSnippet committed: "`a {\n  color: red;\n}\n\n/_ A comment. _/ b { color: blue; }`"
+committed file compiles: yes
+check on the source: [cssSnippet@2]; on the committed file: [cssSnippet@2]
+## remedy: a JSX attribute that holds a healthy snippet
+formatter passes until stable: 1; literals changed: none
+committed file compiles: yes
+check on the source: [card@1]; on the committed file: []
+## remedy: a JSX attribute that holds a damaged snippet
+formatter passes until stable: 1; literals changed: none
+committed file compiles: yes
+check on the source: [card@1]; on the committed file: [card@1]
+## remedy: a JSX fragment over two lines, and a healthy snippet
+formatter passes until stable: 0; literals changed: none
+committed file compiles: yes
+check on the source: []; on the committed file: []
+## remedy: JSX that does not close
+formatter passes until stable: 0; literals changed: none
+committed file compiles: no: Could not parse import/exports with acorn
+check on the source: [null@1]; on the committed file: [null@1]
+## interactive-card.mdx as it is
+formatter passes until stable: 0; literals changed: none
+committed file compiles: yes
+check on the source: []; on the committed file: []
+## interactive-card.mdx without inertSnippet and layoutSnippet
+formatter passes until stable: 1; literals changed: usageSnippet
+  usageSnippet committed: "`<mx-link-card variant=\"outlined\" href=\"/components/buttons\">\n  <h3>Buttons</h3>\n  <p>Seven kinds of button, and their sizes.</p>\n</mx-link-card>\n\n<mx-button-card variant=\"outlined\">\n  <h3>Light theme</h3>\n  <p>Use the light color scheme.</p>\n</mx-button-card>\n`"
+committed file compiles: yes
+check on the source: [importSnippet@20, usageSnippet@22]; on the committed file: [usageSnippet@22]
+
+## Note on the JSX attribute cases
+The formatter damages a snippet in a JSX attribute as it does an exported one: it formats
+`<pre title={`a {…}\n\n/* A comment. */\nb {…}`}>` to `/_ A comment. _/ b { color: blue; }` and joins the next export,
+and leaves that result alone on its next run. The probe's `literals changed` reads only `export const name = `…`` and
+doesn't see it. So the refusal of the committed file in "a JSX attribute that holds a damaged snippet" is a refusal of a
+file whose literal the formatter doesn't keep. The healthy attribute's source is refused because it isn't formatted, and
+its committed file passes.

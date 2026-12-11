@@ -1,0 +1,47 @@
+Witnesses for #678 r0 on repo/mdx-format-1, from origin/main at f5b0ee879, oxfmt 0.78.0.
+
+check-runs.txt  the check on the tree (passes), on the fixture (refuses
+                cssSnippet) and on shape.mdx at f5b0ee879 (refuses both
+                damaged snippets, which `oxfmt --check` accepts).
+tests.txt       .scripts/mdx-snippets.node.test.ts in the repo project.
+reviewer-1.txt  the remedy of the feature proof's reviewer-1: the check
+                parses each ESM block and probes every top-level
+                statement that holds a template literal, in any form. The
+                new tests against the old scanner, the mutations that
+                replace those below, the reviewer's cases probe, and the
+                check on the tree and on the fixture.
+reviewer-2.txt  the remedy of the recheck's reviewer-2: the check parses
+                each ESM block with acorn and acorn-jsx, as MDX does, so an
+                export that holds JSX parses. The new tests against the
+                check before, the mutations, the cases probe with JSX cases
+                (probes/cases.ts), and the check on the recheck's JSX file.
+
+Mutations of the first scanner, at de1e960cb, each run against the tests and
+reverted (reviewer-1.txt has the current ones):
+- the probe's comparison replaced by `null` (never refuse): the fixture and
+  the already-joined tests fail.
+- every probe's statement name returned (always refuse): the multi-line test
+  fails.
+- the scanner stops honouring `\` escapes: the escaped-backtick test fails.
+
+Storybook, `just docs-dev` in packages/material-x, shape--docs read in
+Playwright's Chromium; the <pre> texts of the two snippets:
+---
+.avatar {
+  clip-path: var(--md-shape-cookie-9-sided);
+  transition: clip-path 300ms;
+}
+.avatar:hover {
+  clip-path: var(--md-shape-pixel-circle);
+}
+---
+:root {
+  --md-shape-heart: var(--md-shape-circle);
+}
+
+Observation, from probes of oxfmt's format() API: interactive-card.mdx's
+usageSnippet survives because the formatter reads it, and the lines after it
+up to the next blank line, as one HTML block that it keeps verbatim. Formatted
+alone and followed by another export, the same statement gains a line break
+before its closing backtick and the export is joined to it. The check passes
+it in its file, where it is safe.
