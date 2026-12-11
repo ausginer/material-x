@@ -42,6 +42,11 @@ function run(code: string): string {
   const body = js
     .replace(/^import \{ helper \} from "\.\/h\.ts";$/mu, '')
     .replace(/^import \{ helper \} from '\.\/h\.ts';$/mu, '')
+    // An import that `addImport` adds under another name reads the same value.
+    .replace(
+      /^import \{ helper as (\w+) \} from "\.\/h\.ts";$/mu,
+      'const $1 = helper;',
+    )
     .replace(/^export /gmu, '');
 
   try {
