@@ -41,3 +41,12 @@ so one serialized mx-icon-button per token row would add about 506 × 19465 = 9.
 ## 5. material-x at dd0da909a
 defined: mx-button, mx-connected-button-group, mx-link-button, mx-link-icon-button (with download), mx-text-field,
   mx-card; no toolbar element (J2 hasn't landed)
+
+## 6. The copy's images, for S2-Q1 (b) (m3-spec/ at 3ababe28f, which has dd0da909a's copy)
+$ grep -rhE '^!\[' m3-spec/pages | wc -l                         → 2327
+$ grep -rhE '^!\[' m3-spec/pages | grep -c 'size not given'     → 247   (so 2080 have "— <w>×<h>")
+$ grep -rhE '!\[' m3-spec/pages | grep -vE '^!\[' | wc -l       → 0     (every image is a line of its own)
+$ grep -rhE '^Video: ' m3-spec/pages | wc -l                    → 452   (text lines with a link, not images)
+hosts: 2327 firebasestorage.googleapis.com; formats: 2323 .png, 4 .gif
+.m3-spec-cache/ in this worktree (untracked, local): 177 PNGs, each colour type 6 (RGBA, 8-bit);
+  whether their pixels are transparent wasn't read
