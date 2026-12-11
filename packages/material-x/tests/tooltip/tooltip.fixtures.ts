@@ -99,7 +99,10 @@ export function actionsOf(host: RichTooltipElement): HTMLElement[] {
   return [...host.querySelectorAll<HTMLElement>('[slot="action"]')];
 }
 
-/** The box of an element that draws one, or of its `.host` native element. */
+/**
+ * The box of an element that draws one, or of the native element, `.host`,
+ * of a native container whose host is `display: contents`.
+ */
 export function boxOf(element: Element): DOMRect {
   const rect = element.getBoundingClientRect();
 
@@ -174,6 +177,23 @@ export function focusedHost(): Element | null {
 }
 
 /** Counts the host's `close` events. */
+/**
+ * Resolves at the popover's `toggle` to closed, a queued task, after the
+ * tooltip's own listener, which fires `close` from it.
+ */
+export async function whenToggledClosed(host: AnyTooltip): Promise<void> {
+  await new Promise<void>((resolve) => {
+    const popover = popoverOf(host);
+    const onToggle = ({ newState }: ToggleEvent) => {
+      if (newState === 'closed') {
+        popover.removeEventListener('toggle', onToggle);
+        resolve();
+      }
+    };
+    popover.addEventListener('toggle', onToggle);
+  });
+}
+
 export function countCloses(host: AnyTooltip): { count: number } {
   const counter = { count: 0 };
   host.addEventListener('close', () => {

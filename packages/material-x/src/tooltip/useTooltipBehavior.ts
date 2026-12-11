@@ -35,10 +35,12 @@ const HIDE_DELAY = 1500;
  * A persistent tooltip, which `isPersistent` tells when it opens, is an `auto`
  * popover, and a click on the anchor shows and closes it.
  *
- * When the tooltip closes with focus in one of its slotted elements other than
- * the anchor, by Escape or `close()`, it focuses the anchor, as the platform
- * returns focus only from a popover's own descendants. A press outside has
- * already moved focus when the platform closes the tooltip.
+ * Whenever the tooltip closes with focus in one of its slotted elements other
+ * than the anchor, by Escape, `close()` or another transient tooltip that
+ * opens, it focuses the anchor: the platform returns focus only from a
+ * popover's own descendants, and only on a close request or `hidePopover()`.
+ * A press outside has already moved focus when the platform closes the
+ * tooltip.
  *
  * The anchor's `ariaDescribedByElements` is the text slots' elements, unless
  * the anchor has a description of the page's: an `aria-describedby` attribute,

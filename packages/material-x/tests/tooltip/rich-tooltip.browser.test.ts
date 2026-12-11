@@ -26,6 +26,7 @@ import {
   LONG_PRESS,
   NATIVE_BUTTON,
   popoverOf,
+  whenToggledClosed,
   tab,
   tabOnto,
 } from './tooltip.fixtures.ts';
@@ -169,10 +170,14 @@ describe('mx-tooltip on a long press (T10)', () => {
       await nextFrame();
       vi.advanceTimersByTime(HIDE_DELAY - 1);
       const states = [host.open];
+      const closed = whenToggledClosed(host);
       vi.advanceTimersByTime(1);
       states.push(host.open);
-      // The popover's `toggle`, which fires `close`, is queued as a task.
-      await nextFrame();
+
+      // The popover's `toggle`, which fires `close`, is a queued task.
+      if (!host.open) {
+        await closed;
+      }
 
       expect({ states, clicks: clicks.count, closes: closes.count }).toEqual({
         states: [true, false],
@@ -344,6 +349,22 @@ describe('mx-rich-tooltip focus order (T14)', () => {
     host.close();
 
     expect([host.open, focusedHost()]).toEqual([false, anchorOf(host)]);
+  });
+
+  it('should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action', async () => {
+    const { host } = await setUp();
+    const plain = await createTooltip(NATIVE_BUTTON, 'Save the file');
+    plain.style.marginInlineStart = '300px';
+    await tabOnto(host);
+    await tab();
+    await hover(plain);
+    vi.advanceTimersByTime(HOVER_DELAY);
+
+    expect([host.open, plain.open, focusedHost()]).toEqual([
+      false,
+      true,
+      anchorOf(host),
+    ]);
   });
 
   it('should leave focus on a page button whose click closes a persistent tooltip with focus on an action', async () => {

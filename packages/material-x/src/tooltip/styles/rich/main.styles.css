@@ -14,7 +14,7 @@
   --_level: var(--_container-elevation);
 }
 
-.host {
+[popover] {
   margin-block-start: var(--_gap-trigger-tooltip);
   padding: var(--_container-padding-top) var(--_container-padding-inline)
     var(--_container-padding-bottom);
@@ -34,7 +34,7 @@
   }
 }
 
-:host(:state(has-action)) .host {
+:host(:state(has-action)) [popover] {
   padding-block-end: var(--_with-action-container-padding-bottom);
 }
 

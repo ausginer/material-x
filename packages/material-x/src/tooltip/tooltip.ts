@@ -69,7 +69,7 @@ export default class Tooltip extends ControlledElement {
     this.#control = useTooltipBehavior(
       this,
       anchorSlot!,
-      root.querySelector('.host')!,
+      root.querySelector<HTMLElement>('[popover]')!,
       [textSlot!],
     );
   }

@@ -199,12 +199,13 @@ describe('mx-tooltip visual regression', () => {
 
   it('should match a plain and a rich tooltip in forced colors (V8)', async () => {
     await commands.emulateForcedColors(true);
-    const frame = createFrame({ width: 520, height: 320, place: 'corner' });
+    const frame = createFrame({ width: 640, height: 320, place: 'corner' });
     // The persistent rich tooltip is an `auto` popover, which the plain
-    // tooltip's `hint` popover leaves open.
+    // tooltip's `hint` popover leaves open. The plain anchor is at the frame's
+    // inline end, clear of the rich tooltip, which is at most 320px wide.
     const rich = await createRichTooltip({ ...RICH, persistent: true }, frame);
     const plain = await createTooltip(ICON_BUTTON, 'Settings', frame);
-    plain.style.marginInlineStart = '160px';
+    plain.style.marginInlineStart = 'auto';
     plain.style.alignSelf = 'center';
     rich.show();
     plain.show();

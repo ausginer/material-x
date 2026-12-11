@@ -109,7 +109,7 @@ export default class RichTooltip extends RichTooltipConstructor {
     this.#control = useTooltipBehavior(
       this,
       anchorSlot!,
-      root.querySelector('.host')!,
+      root.querySelector<HTMLElement>('[popover]')!,
       slots.slice(0, 2),
       slots.slice(2),
       () => this.persistent,

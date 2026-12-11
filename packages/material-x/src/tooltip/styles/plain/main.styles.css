@@ -3,7 +3,7 @@
  * no room above. Near the window's inline edges, it shifts to stay in the
  * window. Text beyond its maximum height is clipped.
  */
-.host {
+[popover] {
   margin-block-end: var(--_gap-trigger-tooltip);
   padding: var(--_padding-vertical) var(--_padding-horizontal);
   min-inline-size: var(--_min-width);
