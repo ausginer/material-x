@@ -315,6 +315,54 @@ describe.each(CHIPS)('%s activation', (tag) => {
   });
 });
 
+describe('mx-input-chip click() with listeners added before the definition', () => {
+  /**
+   * An input chip with `attributes` whose host has the page's listeners from
+   * before its upgrade. It is made in a document without the definition, and
+   * upgraded when it is connected here, as a page defines the element after
+   * rendering it.
+   */
+  async function createUpgraded(attributes: string) {
+    const inert = document.implementation.createHTMLDocument();
+    inert.body.innerHTML = `<mx-input-chip removelabel="Remove Ping" ${attributes}>Ping</mx-input-chip>`;
+    const chip = inert.body.firstElementChild as InputChip;
+    const log = recordEvents(chip);
+    const isUpgradedEarly =
+      chip instanceof customElements.get('mx-input-chip')!;
+    mount('').append(document.adoptNode(chip));
+    await slotChanged();
+    await nextFrame();
+
+    return { chip, log, isUpgradedEarly };
+  }
+
+  it('should fire one click at the host and the document at click() on the host', async () => {
+    const { chip, log, isUpgradedEarly } = await createUpgraded('');
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ isUpgradedEarly, host: log, page: pageLog }).toEqual({
+      isUpgradedEarly: false,
+      host: ['click'],
+      page: ['click'],
+    });
+  });
+
+  it('should fire nothing at the host and the document at click() on a remove-only host', async () => {
+    const { chip, log, isUpgradedEarly } = await createUpgraded('removeonly');
+    const pageLog = recordEvents(document);
+
+    chip.click();
+
+    expect({ isUpgradedEarly, host: log, page: pageLog }).toEqual({
+      isUpgradedEarly: false,
+      host: [],
+      page: [],
+    });
+  });
+});
+
 describe('mx-input-chip disabled host', () => {
   it('should fire nothing at the host and the document at click() on the host', async () => {
     const chip = await createChip('mx-input-chip', 'disabled');

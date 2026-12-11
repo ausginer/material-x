@@ -57,6 +57,15 @@ On `material-x/chip-1` at `7da46f2f7`, after #695's baselines were merged in (`b
 
 **`verify`** runs on the head that adds this section, and was pending when it was written. Its state is on the pull request.
 
+## The merge of `main`, and `recheck-1`
+
+On 2026-12-11, for the coordinator's task after [the recheck](../reviews/chip-1/feature-proof-recheck-claude.md) and the plan's third amendment.
+
+- **The merge of `origin/main`** (`95d1fb0c9`) conflicted only where #673's snackbar and the chips each add an entry: `tests/support/visual-contracts.node.ts`, `tests/traits-baseline.browser.test.ts` and `tests/__snapshots__/traits-baseline.json`. Both sides are kept. The snapshot was regenerated with Vitest's `-u` on `tests/traits-baseline.browser.test.ts` in Chromium. Against the two sides kept by hand, it adds only the keys that each side lacked: `SnackbarLike: false` to the six chip entries, and `ChipLike` and `InputChipLike`, both `false`, to the snackbar's entry. No chip source changed.
+- **`recheck-1`:** two C10 and C20 rows call `click()` on an input chip whose listeners the page added before the element was defined. The chip is made in a document without the definition, from `document.implementation.createHTMLDocument()`, and upgraded when it is adopted and connected. Each row also reads that the element wasn't upgraded when the listeners were added. Without `removeonly`, the host and the document see one `click`. With it, they see nothing.
+- **Witnesses** ([`checks/recheck-witnesses.txt`](checks/recheck-witnesses.txt)), in Chromium, Firefox and WebKit: C1, the host listener in the bubble phase, fails both rows in each engine. **The architect's prediction for C20 holds.** M1 to M3, R6 and R7 still fail their rows, and M1 to M3 fail the new rows too.
+- **Rows:** in Chromium, `tests/chip/`, reduced motion, hidden, traits baseline, private properties and preflight restore, 8 files, 836 passed; the node files `support/visual-contracts.node.test.ts` and `core/parts.node.test.ts`, 148 passed. The two browser files: 123 passed and 7 skipped in Firefox and in WebKit.
+
 ## Interpretations for review
 
 - The assist and suggestion chips take `md.comp.chips.filter.padding.*`, the only 16px padding tokens.
