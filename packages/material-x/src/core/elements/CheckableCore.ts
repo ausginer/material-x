@@ -49,6 +49,24 @@ export type CheckableCore = InstanceType<
 >;
 
 /**
+ * What a checkable control's behavior reports to the component, such as the
+ * switch's press (`repo:RD-165` property 3).
+ */
+export interface CheckableReports {
+  /**
+   * Takes `true` when `Space` goes down on the host, and `false` when that
+   * hold ends: at its `keyup`, at the host's `blur` or when the control is
+   * disabled.
+   */
+  readonly space?: (held: boolean) => void;
+  /**
+   * Takes whether the control is disabled, by its own `disabled` or a
+   * fieldset's, each time that changes.
+   */
+  readonly disabled?: (disabled: boolean) => void;
+}
+
+/**
  * Gives a checkable control whose host is the control its shadow root, with
  * `aria-checked="false"` on its internals before `checked` first changes. The
  * root doesn't delegate focus: the host is the focus stop. The press target's
@@ -100,6 +118,7 @@ export function useCheckableCore(
  *   It is the activation target of every `click` inside the shadow tree.
  * - `:state(checked)`, the checked state and the form value follow `checked`
  *   alone, and `:state(error)` follows `error`.
+ * - `reports` takes the `Space` hold and the disabled state.
  */
 export function useCheckableBehavior(
   host: CheckableCore,
@@ -119,6 +138,7 @@ export function useCheckableBehavior(
    * `change`. A radio's doesn't, as a native radio's doesn't.
    */
   firesWhenChecked: boolean,
+  reports?: CheckableReports,
 ): void {
   const innards = internals(host);
   useValidatable(host, innards, anchor);
@@ -147,7 +167,11 @@ export function useCheckableBehavior(
   let isSpaceDown = false;
 
   const releaseSpace = () => {
-    isSpaceDown = false;
+    if (isSpaceDown) {
+      isSpaceDown = false;
+      reports?.space?.(false);
+    }
+
     toggleState(innards, 'pressed', false);
   };
 
@@ -163,6 +187,8 @@ export function useCheckableBehavior(
     if (disabled) {
       releaseSpace();
     }
+
+    reports?.disabled?.(disabled);
   });
 
   // The consumer's `tabindex` stands.
@@ -177,7 +203,12 @@ export function useCheckableBehavior(
       if (event.key === ' ') {
         // The page doesn't scroll.
         event.preventDefault();
-        isSpaceDown = true;
+
+        if (!isSpaceDown) {
+          isSpaceDown = true;
+          reports?.space?.(true);
+        }
+
         toggleState(innards, 'pressed', true);
       } else if (keys.includes(event.key)) {
         // The activator's own key activation doesn't run beside it.
