@@ -304,10 +304,18 @@ describe('repo:RD-164 property 2: a release mid-flight', () => {
 });
 
 describe('repo:RD-164 property 2: the spring', () => {
-  /** The duration of a press of the element, whose press is its host's. */
-  async function pressDuration(host: HTMLElement): Promise<number> {
+  /**
+   * The duration of a press of the element, whose press moves on `element`:
+   * an item's host, or a button's `.host` (`repo:RD-168` property 2).
+   */
+  async function pressDuration(
+    host: HTMLElement,
+    element: Element = host,
+  ): Promise<number> {
     await pointerPress(implementationOf(host));
-    const duration = Number(pressOf(host).effect!.getComputedTiming().duration);
+    const duration = Number(
+      pressOf(element).effect!.getComputedTiming().duration,
+    );
     await commands.pointerRelease();
 
     return duration;
@@ -337,7 +345,7 @@ describe('repo:RD-164 property 2: the spring', () => {
     }
 
     await nextFrame();
-    const expected = await pressDuration(button);
+    const expected = await pressDuration(button, implementationOf(button));
 
     expect([expected === 348, await pressDuration(item)]).toEqual([
       false,

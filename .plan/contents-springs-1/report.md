@@ -1,0 +1,63 @@
+# Values that animations move, on elements with a box: implementation report
+
+**#728, `repo:RD-168`,** on `material-x/contents-springs-1`, from the [plan](contents-springs-plan.md). The unit merged `origin/main` at `315654595` first, as the plan's _The stack_ says, as b0b7ce0c5, which is the base for the size readings. The witnesses ran in Firefox, the engine that shows them, and the suites in Chromium.
+
+## What was built
+
+- **The press module** (`src/core/animations/press/press.ts`). `usePress` takes the element whose `--_press` its spring moves as its second parameter, `element`, after `host`, and keeps its lifecycle on `host`. The parameter is required, so a caller states where the press moves. `useButtonBehavior` gives its target, the `.host` `<button>` or `<a>`. `useInteractiveListItemBehavior` gives its host. The switch isn't a caller on `main`: #727 adds it, and its call gains the argument when one of the two merges after the other.
+- **The button's sheet** keeps `--_press: 0` and the two squeezes at 0 on `:host` (#217). Its comment says that the springs move them on `.host`.
+- **A standard group** (`src/button-group/button-group.ts`) moves each member's `--_squeeze-before` and `--_squeeze-after` springs on the member's native element, from `nativeElements`. Its JSDoc names the group as a reader.
+- **The FAB.** Its default sheet declares `--_level` and its transition on `.host`, after `all: unset`, and the hover's level on `:host(:hover) .host`. The extended sheet's transition list on `.host` has `--_level` first, because its `transition` would otherwise drop it. The `@layer` block of the elevation sheet still declares `--_level: 0` on the host.
+- **The elevation layers, plan §Work item 3: the FAB's sheet declares them on `.host` again.** `src/core/styles/elevation/tokens.ts` exports `nativeElevationTokens`, the three layers with the same token text, rendered on `.host`, and the FAB's default sheet includes them. The shared sheet still computes them on `:host` for every other component, so nothing else draws differently or grows. The layers on `.host` read the level that `.host` sets. Where they were computed on the host, they would read the host's level, which the `@layer` block keeps at 0.
+- **`Spring`'s JSDoc** in `@ydinjs/core` has `RD-168` property 5's sentence. `Spring` doesn't change.
+
+## Rows
+
+- **#728's witnesses**, read through `tests/support/drawn-sizes.ts`. It counts each element's new border-box sizes from a ResizeObserver over the frames after an input, and awaits the frames with `requestAnimationFrame` alone:
+  - 1: `tests/button/press.browser.test.ts`, _#728: a press drawn at each frame_, 2 rows: `mx-button` and `mx-link-button`. The slowed spring is set inline on the host, `--_press-stiffness: 4` and `--_press-damping: 1`, which the native element inherits.
+  - 2: `tests/button-group/button-group.browser.test.ts`, _#728: a standard group's widths drawn at each frame_, 1 row.
+  - 3: `tests/fab/fab-hover.browser.test.ts`, a new file, 2 rows: `mx-fab` and `mx-link-fab`.
+- **Plan §Work item 5, and the rows that read where a value moves.** `press.browser`, `press.spec.browser` and `list-item-press.browser` read the button's press from its `.host`'s `getAnimations()` and computed style. `list-item-press.browser`'s L-8 rows read the action's press from the action's `.host`, because on the host they would find none and the row couldn't fail. `list-item-press.spec.browser`'s L-11 reads the comparison button's press from its `.host`. `button-group.browser` reads the members' press and squeezes from their `.host`. `fab-extended-transition.browser` expects `--_level` in the anchor's transition list. `ripple.browser`'s helper keeps the animations of `.ripple`, because the shadow root also lists the press spring that a disconnection holds at 0. `tests/browser.ts`'s comment on `settleAnimations` names the list item's `:host` transition as its example, because the FAB's isn't on its host now.
+
+## Witnesses
+
+In Firefox, with the head's test files: [`checks/witnesses-firefox.txt`](checks/witnesses-firefox.txt).
+
+| State | 1: press | 2: group | 3: FAB |
+| --- | --- | --- | --- |
+| head | pass, pass | pass (34, 34, 34) | pass, pass |
+| M0: `src` at `5b774957c` | fail: 0, 2 | fail | fail: 2, 4 |
+| M1: the press spring on the host | fail: 0, 2 | pass | pass |
+| M2: the squeeze springs on the hosts | pass | **pass (33, 34, 33)** | pass |
+| M3: the FAB's level and transition on the host | pass | pass | fail: 2, 4 |
+
+### Witness 2 doesn't fail under its second change
+
+#728 says that witness 2 fails for the first and the last members when the squeeze springs move the members' hosts while the press value is on the native element. It doesn't: under M2, the first and the last members draw 33 new sizes in 40 frames, and the middle one 34. The pressed member's press spring runs on its native element in the same frames, unthrottled, and Firefox then updates the hosts' throttled squeeze animations at each frame too. The architect's probe moved every spring on the hosts, so it didn't read this case. The row fails at `5b774957c`, as #728 says, and the implementation moves the squeezes on the native element, as `RD-168` property 3 says. Whether witness 2 needs another form to tell property 3 apart, such as a group whose press doesn't run in the same frames, is the architect's ruling. No reading here says that a value moved on a native element misses a frame, so the plan's stopping condition isn't met.
+
+## Suites
+
+In Chromium, `aube exec just test` in `packages/material-x`: before the two repairs above, 8 rows failed in `ripple.browser` (7) and `list-item-press.spec.browser` (1), and 8653 passed. After them, the two files pass (69 rows), and so do the six files of the rows above (178). Typecheck passes in `@ydinjs/core` and `@ydinjs/material-x`.
+
+## Size
+
+Brotli, from `size-limit --json` on the head and on b0b7ce0c5's `src`, on the same machine: [`checks/size-head.json`](checks/size-head.json) and [`checks/size-base.json`](checks/size-base.json). The other 37 rows don't change.
+
+| Row                         | Base  | Head  | Change |
+| --------------------------- | ----- | ----- | ------ |
+| `button/button`             | 7452  | 7462  | +10    |
+| `button/icon-button`        | 7737  | 7730  | −7     |
+| `button/link-button`        | 7458  | 7460  | +2     |
+| `button/link-icon-button`   | 7847  | 7856  | +9     |
+| `button/switch-button`      | 8016  | 7991  | −25    |
+| `button/switch-icon-button` | 8386  | 8406  | +20    |
+| `button/split-button`       | 11126 | 11165 | +39    |
+| `button-group/button-group` | 5323  | 5311  | −12    |
+| `fab/fab`                   | 5162  | 5156  | −6     |
+| `fab/link-fab`              | 5190  | 5208  | +18    |
+| `list/list-button-item`     | 7375  | 7355  | −20    |
+| `list/list-link-item`       | 7612  | 7620  | +8     |
+| `text-field/text-field`     | 11322 | 11339 | +17    |
+| `complete`                  | 52198 | 52224 | +26    |
+
+`size-limit` exited 0 on both trees, so no row is over its budget.
