@@ -39,7 +39,12 @@ function hexOf(scheme, role) {
   return mcu.hexFromArgb(colors[role]().getArgb(scheme)).toUpperCase();
 }
 
-console.log('seed', theme.seed, 'roles', Object.keys(theme.schemes.light).length);
+console.log(
+  'seed',
+  theme.seed,
+  'roles',
+  Object.keys(theme.schemes.light).length,
+);
 for (const [name, Scheme] of Object.entries(VARIANTS)) {
   for (const spec of ['2021', '2025']) {
     const differences = [];
