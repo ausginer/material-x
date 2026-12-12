@@ -1,6 +1,6 @@
 # The switch handle on spring motion — report
 
-**#523, `repo:RD-165`,** on `material-x/spring-switch-1`, from the [plan](spring-switch-plan.md) at `d19a41908`, merged with #686's implementation (`material-x/spring-list-press-1` at `49256110c`, then at `f32ac1b2f`, which adds only #721's feature proof). The base for the size readings is this branch after that first merge, `0d263430f`. Witnesses and size readings are from Chromium. The affected suites ran in all three engines.
+**#523, `repo:RD-165`,** on `material-x/spring-switch-1`, from the [plan](spring-switch-plan.md) at `d19a41908`, merged with #686's implementation (`material-x/spring-list-press-1` at `49256110c`, then at `f32ac1b2f` and `2b4291cc6`, which add only #721's feature proof and `repo:RD-167`'s record). The base for the size readings is this branch after that first merge, `0d263430f`. Witnesses and size readings are from Chromium. The affected suites ran in all three engines.
 
 ## What changed
 
