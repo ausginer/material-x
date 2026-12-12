@@ -1,0 +1,23 @@
+Readings of the implementer's probe for #680, touch-release, 2026-12-10, on material-x/tooltip-1 at the resumed source.
+The probe was copied from ../probes/touch-release.browser.test.ts.txt to packages/material-x/tests/tooltip/ and run once with
+`aube exec vitest run -c vitest.config.ts --project browser <file>`, in Chromium 158 alone: Playwright holds touch input
+only there, through CDP's Input.dispatchTouchEvent. No contextmenu fired for any hold.
+
+== touch-release
+engine Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+(1) hold 100 ms, preventDefault on none: pointerdown:closed touchstart:closed pointerup:open touchend:open click:closed; after closed
+(1) hold 100 ms, preventDefault on pointerdown: pointerdown:closed touchstart:closed pointerup:open touchend:open click:closed; after closed
+(1) hold 100 ms, preventDefault on pointerup: pointerdown:closed touchstart:closed pointerup:open touchend:open click:closed; after closed
+(1) hold 100 ms, preventDefault on touchstart: pointerdown:closed touchstart:closed pointerup:open touchend:open; after open
+(1) hold 100 ms, preventDefault on touchend: pointerdown:closed touchstart:closed pointerup:open touchend:open; after open
+(1) hold 700 ms, preventDefault on none: pointerdown:closed touchstart:closed pointerup:open touchend:open click:closed; after closed
+(1) hold 700 ms, preventDefault on pointerdown: pointerdown:closed touchstart:closed pointerup:open touchend:open click:closed; after closed
+(1) hold 700 ms, preventDefault on pointerup: pointerdown:closed touchstart:closed pointerup:open touchend:open click:closed; after closed
+(1) hold 700 ms, preventDefault on touchstart: pointerdown:closed touchstart:closed pointerup:open touchend:open; after open
+(1) hold 700 ms, preventDefault on touchend: pointerdown:closed touchstart:closed pointerup:open touchend:open; after open
+(1) hold 1200 ms, preventDefault on none: pointerdown:closed touchstart:closed pointerup:open touchend:open click:closed; after closed
+(1) hold 1200 ms, preventDefault on pointerdown: pointerdown:closed touchstart:closed pointerup:open touchend:open click:closed; after closed
+(1) hold 1200 ms, preventDefault on pointerup: pointerdown:closed touchstart:closed pointerup:open touchend:open click:closed; after closed
+(1) hold 1200 ms, preventDefault on touchstart: pointerdown:closed touchstart:closed pointerup:open touchend:open; after open
+(1) hold 1200 ms, preventDefault on touchend: pointerdown:closed touchstart:closed pointerup:open touchend:open; after open
+(2) mx-tooltip, mx-icon-button, hold 700 ms: open before the release true, 100 ms after it false

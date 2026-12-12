@@ -1,0 +1,60 @@
+/*
+ * What the plain and the rich tooltip share. The host is `inline-grid`, and
+ * the anchor, slotted into the default slot, fills its one area, so the host's
+ * box is the anchor's margin box, and the anchor's box is the one that it has
+ * without the host, also where the page's container stretches its items. The
+ * popover is the container, in the top layer, placed by CSS anchor
+ * positioning at the host's box, which names itself. The name is scoped to
+ * the shadow tree, so each popover finds its own host.
+ *
+ * The container scales from its centre and fades in when it opens, and back
+ * when it closes, through which it keeps its place in the top layer.
+ */
+:host {
+  display: inline-grid;
+  anchor-name: --mx-tooltip;
+}
+
+[popover] {
+  position-anchor: --mx-tooltip;
+  box-sizing: border-box;
+  inset: auto;
+  margin: 0;
+  border: 0;
+  border-radius: var(--_container-shape);
+  background-color: var(--_container-color);
+  color: var(--_supporting-text-color);
+  font-family: var(--_supporting-text-type-font-name);
+  font-size: var(--_supporting-text-type-font-size);
+  font-weight: var(--_supporting-text-type-font-weight);
+  line-height: var(--_supporting-text-type-line-height);
+  letter-spacing: var(--_supporting-text-type-font-tracking);
+  opacity: 0;
+  scale: 0.8;
+  transition:
+    opacity var(--_effects-duration) var(--_effects-easing),
+    scale var(--_spatial-duration) var(--_spatial-easing),
+    display var(--_spatial-duration) allow-discrete,
+    overlay var(--_spatial-duration) allow-discrete;
+}
+
+[popover]:popover-open {
+  opacity: 1;
+  scale: 1;
+}
+
+@starting-style {
+  [popover]:popover-open {
+    opacity: 0;
+    scale: 0.8;
+  }
+}
+
+/* Forced colors replace the container's fill and its elevation, so it keeps
+ * an edge. */
+@media (forced-colors: active) {
+  [popover] {
+    outline: 1px solid CanvasText;
+    outline-offset: -1px;
+  }
+}

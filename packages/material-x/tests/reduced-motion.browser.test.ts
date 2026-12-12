@@ -43,6 +43,8 @@ import '../src/switch/switch.ts';
 import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
 import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
 import '../src/top-app-bar/top-app-bar.ts';
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
@@ -292,13 +294,15 @@ const CASES: readonly Case[] = [
     mount: () => mount('<mx-fab extended="closed">Label</mx-fab>'),
     expects: 'grid-template-columns',
   },
+  // The corner's resting value has the transition, and the press moves the
+  // corner on a spring (`repo:RD-164` properties 5 and 6).
   {
     name: 'mx-list-button-item, pressed',
     mount: () =>
       mount('<mx-list><mx-list-button-item>A</mx-list-button-item></mx-list>')
         .firstElementChild as HTMLElement,
     act: press,
-    expects: 'border-radius',
+    expects: '--_rest-container-shape',
   },
   {
     name: 'mx-sortable-list item',
@@ -388,6 +392,19 @@ const CASES: readonly Case[] = [
     act: openDialog,
     expects: 'opacity',
   })),
+  ...['tooltip', 'rich-tooltip'].map((kind): Case => ({
+    // The container scales and fades in (`repo:RD-155` property 10).
+    name: `mx-${kind}, opening`,
+    mount: () =>
+      mount(
+        `<mx-${kind}><button>Anchor</button><span slot="supporting-text">Text</span></mx-${kind}>`,
+      ),
+    act: async (element) => {
+      (element as HTMLElementTagNameMap['mx-tooltip']).show();
+      await nextFrame();
+    },
+    expects: 'scale',
+  })),
   {
     // The container fades, and keeps its time (`repo:RD-152`).
     name: 'mx-snackbar, opening',
@@ -461,11 +478,6 @@ const PUBLIC_DURATIONS: ReadonlyArray<
     '--md-fab-unfold-duration',
     '<mx-fab extended="open">Label</mx-fab>',
     'grid-template-columns',
-  ],
-  [
-    '--md-list-item-press-duration',
-    '<mx-list-button-item>A</mx-list-button-item>',
-    'border-radius',
   ],
   [
     '--md-text-field-focus-duration',

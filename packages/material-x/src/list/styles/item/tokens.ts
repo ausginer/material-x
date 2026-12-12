@@ -16,8 +16,12 @@ const SPECIAL_TOKENS = {
   'state-layer.color': `${SET_NAME}.list-item.pressed.state-layer.color`,
   'state-layer.opacity': `${SET_NAME}.list-item.hover.state-layer.opacity`,
   'press-layer.opacity': `${SET_NAME}.list-item.pressed.state-layer.opacity`,
-  'press.duration': motionEffects['expressive.fast-spatial.duration'],
-  'press.easing': motionEffects['expressive.fast-spatial'],
+  'corner.duration': motionEffects['expressive.fast-spatial.duration'],
+  'corner.easing': motionEffects['expressive.fast-spatial'],
+  // `md.comp.list` names no spring, so the press takes the system spatial
+  // spring (`repo:RD-164` property 2).
+  'press.stiffness': 'md.sys.motion.spring.fast.spatial.stiffness',
+  'press.damping': 'md.sys.motion.spring.fast.spatial.damping',
   'ripple.color': CSSVariable.ref('state-layer.color'),
   'ripple.opacity': CSSVariable.ref('state-layer.opacity'),
   'shadow.color': 'md.comp.list.reorder.list-item.shadow-color',

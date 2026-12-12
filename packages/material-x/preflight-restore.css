@@ -68,6 +68,8 @@
   mx-tab-panel,
   mx-tabs,
   mx-text-field,
+  mx-rich-tooltip,
+  mx-tooltip,
   mx-top-app-bar
 ),
 :where(
@@ -123,6 +125,8 @@
   mx-tab-panel,
   mx-tabs,
   mx-text-field,
+  mx-rich-tooltip,
+  mx-tooltip,
   mx-top-app-bar
 )::before,
 :where(
@@ -178,6 +182,8 @@
   mx-tab-panel,
   mx-tabs,
   mx-text-field,
+  mx-rich-tooltip,
+  mx-tooltip,
   mx-top-app-bar
 )::after {
   all: revert-layer;

@@ -1,0 +1,57 @@
+# #718's remediation of its feature proof (reviewer-1, reviewer-2), from packages/macros, on macros/dev-server-lookup-2 at 7f4dcf0e7 plus this change
+# Vite 8.4.0-beta.1, Node v26.13.1, on 2026-12-12, after 'aube exec just build' in packages/macros and packages/vite-traits-plugin; timings stripped
+# vitest run -c vitest.config.ts tests/plugin.node.test.ts -t 'dependency optimizer' --reporter=verbose, per mutation; each mutation was written into src/vite.ts for its run and restored from a copy saved before it; the count after each heading is the number of lines that the mutation changed
+## M-6: expandWith skips by file.includes('/node_modules/.vite/') in place of the optimizer's isOptimizedDepFile (the code at 3e7ad783b)
+1
+ ✓ |node| tests/plugin.node.test.ts:488 > the dev server's dependency optimizer > should serve the expansion of an allowed dependency's decorator macro
+ ✓ |node| tests/plugin.node.test.ts:503 > the dev server's dependency optimizer > should serve the expansion of @bind from @ydinjs/macros under node_modules with allow empty
+ ✓ |node| tests/plugin.node.test.ts:520 > the dev server's dependency optimizer > should serve the replacement of an allowed dependency's call macro
+ ✓ |node| tests/plugin.node.test.ts:532 > the dev server's dependency optimizer > should refuse a decorator macro of a dependency that allow doesn't name
+ ✓ |node| tests/plugin.node.test.ts:543 > the dev server's dependency optimizer > should refuse a call of a name that the macro module of a dependency that allow doesn't name exports
+ ✓ |node| tests/plugin.node.test.ts:555 > the dev server's dependency optimizer > should serve the expansion with the cache directory outside node_modules
+ ✓ |node| tests/plugin.node.test.ts:568 > the dev server's dependency optimizer > should be macro-unresolved for a copy whose source the optimizer doesn't name
+ ✓ |node| tests/plugin.node.test.ts:601 > the dev server's dependency optimizer > should give the expansion to a dev server's plugin that calls the api with its own context
+ ✓ |node| tests/plugin.node.test.ts:625 > the dev server's dependency optimizer > should serve the expansion from a second server, whose optimizer restores the dependency's entry from its cache
+ × |node| tests/plugin.node.test.ts:658 > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the cache directory outside node_modules
+ ✓ |node| tests/plugin.node.test.ts:658 > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the default cache directory
+ ✓ |node| tests/plugin.node.test.ts:709 > the dev server's dependency optimizer > should leave the optimizer's include and exclude as they are without the plugin
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 11 passed | 29 skipped (41)
+## M-discovered-only: the lookup searches Object.values(metadata.discovered) in place of metadata.depInfoList
+1
+ ✓ |node| tests/plugin.node.test.ts:488 > the dev server's dependency optimizer > should serve the expansion of an allowed dependency's decorator macro
+ ✓ |node| tests/plugin.node.test.ts:503 > the dev server's dependency optimizer > should serve the expansion of @bind from @ydinjs/macros under node_modules with allow empty
+ ✓ |node| tests/plugin.node.test.ts:520 > the dev server's dependency optimizer > should serve the replacement of an allowed dependency's call macro
+ ✓ |node| tests/plugin.node.test.ts:532 > the dev server's dependency optimizer > should refuse a decorator macro of a dependency that allow doesn't name
+ ✓ |node| tests/plugin.node.test.ts:543 > the dev server's dependency optimizer > should refuse a call of a name that the macro module of a dependency that allow doesn't name exports
+ ✓ |node| tests/plugin.node.test.ts:555 > the dev server's dependency optimizer > should serve the expansion with the cache directory outside node_modules
+ × |node| tests/plugin.node.test.ts:568 > the dev server's dependency optimizer > should be macro-unresolved for a copy whose source the optimizer doesn't name
+ ✓ |node| tests/plugin.node.test.ts:601 > the dev server's dependency optimizer > should give the expansion to a dev server's plugin that calls the api with its own context
+ × |node| tests/plugin.node.test.ts:625 > the dev server's dependency optimizer > should serve the expansion from a second server, whose optimizer restores the dependency's entry from its cache
+ ✓ |node| tests/plugin.node.test.ts:658 > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the cache directory outside node_modules
+ ✓ |node| tests/plugin.node.test.ts:658 > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the default cache directory
+ ✓ |node| tests/plugin.node.test.ts:709 > the dev server's dependency optimizer > should leave the optimizer's include and exclude as they are without the plugin
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [Function] to throw error including '[macro-unresolved] \'dependency/mark.…' but got 'Cannot convert undefined or null to o…'
+      Tests  2 failed | 10 passed | 29 skipped (41)
+## unmutated
+ ✓ |node| tests/plugin.node.test.ts:488 > the dev server's dependency optimizer > should serve the expansion of an allowed dependency's decorator macro
+ ✓ |node| tests/plugin.node.test.ts:503 > the dev server's dependency optimizer > should serve the expansion of @bind from @ydinjs/macros under node_modules with allow empty
+ ✓ |node| tests/plugin.node.test.ts:520 > the dev server's dependency optimizer > should serve the replacement of an allowed dependency's call macro
+ ✓ |node| tests/plugin.node.test.ts:532 > the dev server's dependency optimizer > should refuse a decorator macro of a dependency that allow doesn't name
+ ✓ |node| tests/plugin.node.test.ts:543 > the dev server's dependency optimizer > should refuse a call of a name that the macro module of a dependency that allow doesn't name exports
+ ✓ |node| tests/plugin.node.test.ts:555 > the dev server's dependency optimizer > should serve the expansion with the cache directory outside node_modules
+ ✓ |node| tests/plugin.node.test.ts:568 > the dev server's dependency optimizer > should be macro-unresolved for a copy whose source the optimizer doesn't name
+ ✓ |node| tests/plugin.node.test.ts:601 > the dev server's dependency optimizer > should give the expansion to a dev server's plugin that calls the api with its own context
+ ✓ |node| tests/plugin.node.test.ts:625 > the dev server's dependency optimizer > should serve the expansion from a second server, whose optimizer restores the dependency's entry from its cache
+ ✓ |node| tests/plugin.node.test.ts:658 > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the cache directory outside node_modules
+ ✓ |node| tests/plugin.node.test.ts:658 > the dev server's dependency optimizer > should serve the optimizer's copy of a dependency as it bundled it, with the default cache directory
+ ✓ |node| tests/plugin.node.test.ts:709 > the dev server's dependency optimizer > should leave the optimizer's include and exclude as they are without the plugin
+      Tests  12 passed | 29 skipped (41)
+## full suites, after both root builds
+# packages/macros: aube exec just test
+ Test Files  5 passed (5)
+      Tests  232 passed (232)
+# packages/vite-traits-plugin: aube exec just test
+ Test Files  13 passed (13)
+      Tests  314 passed (314)

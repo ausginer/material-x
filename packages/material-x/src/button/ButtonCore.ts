@@ -15,6 +15,7 @@ import type {
   DisableableProps,
 } from '@ydinjs/core/traits/disableable.js';
 import { switchState, toggleState } from '@ydinjs/core/utils/DOM.js';
+import { usePress } from '../core/animations/press/press.ts';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import elevationStyles from '../core/styles/elevation/elevation.css.ts' with { type: 'css' };
 import '../core/styles/elevation/elevation.runtime.ts';
@@ -24,13 +25,14 @@ import {
   useFocusForwarding,
   type FocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
 } from '../core/utils/useARIAReferences.ts';
 import { useConnectionAnnouncement } from '../core/utils/useConnectionAnnouncement.ts';
 import { useCore } from '../core/utils/useCore.ts';
-import { usePress } from './press.ts';
+import './press.runtime.ts';
 import disabledStyles from './styles/default/disabled.css.ts' with { type: 'css' };
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import shapeStyles from './styles/shape/main.css.ts' with { type: 'css' };
@@ -212,6 +214,7 @@ export function useButtonBehavior(
   useARIAReferences(host, [target], [target]);
 
   useFocusForwarding(host, target);
+  nativeElements.set(host, target);
 
   useRipple(host, ripple, target);
 

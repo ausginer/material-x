@@ -1,0 +1,231 @@
+Readings of the architect's probes for #680's ruling on anchors without a box, 2026-12-10, at df7285b0d.
+Each probe was copied from ../probes/<name>.txt to packages/material-x/tests/tooltip/ and run with
+`MX_TEST_ENGINES=chromium,firefox,webkit aube exec vitest run -c vitest.config.ts <file>` (anchor-trap-variants in
+Firefox alone). Engines: Chromium 158, Firefox 159, WebKit 27.2. Boxes are x y width height.
+
+== anchor-source
+-- HeadlessChrome/158
+(1) native button, source = anchor, top 300: box 300 300 54 21; popover 297 269 59 27
+(1) native button, source = anchor, top 0: box 300 0 54 21; popover 297 25 59 27
+(1) native button, source = box, top 300: box 300 300 54 21; popover 297 269 59 27
+(1) native button, source = box, top 0: box 300 0 54 21; popover 297 25 59 27
+(1) mx-icon-button, source = anchor, top 300: box 300 300 25 36; popover 0 0 59 27
+(1) mx-icon-button, source = anchor, top 0: box 300 0 25 36; popover 0 0 59 27
+(1) mx-icon-button, source = box, top 300: box 300 300 25 36; popover 283 269 59 27
+(1) mx-icon-button, source = box, top 0: box 300 0 25 36; popover 283 40 59 27
+(1) mx-button, source = anchor, top 300: box 300 300 69 40; popover 0 0 59 27
+(1) mx-button, source = anchor, top 0: box 300 0 69 40; popover 0 0 59 27
+(1) mx-button, source = box, top 300: box 300 300 69 40; popover 305 269 59 27
+(1) mx-button, source = box, top 0: box 300 0 69 40; popover 305 44 59 27
+(1) mx-split-button, source = anchor, top 300: box 300 300 107 40; popover 0 0 59 27
+(1) mx-split-button, source = anchor, top 0: box 300 0 107 40; popover 0 0 59 27
+(1) mx-split-button, source = box, top 300: box 300 300 107 40; popover 324 269 59 27
+(1) mx-split-button, source = box, top 0: box 300 0 107 40; popover 324 44 59 27
+(5) native button, pointer onto the box and off: pointerover, pointerenter, mouseenter, pointerout, pointerleave
+(2) native button, no source, Escape on the action: open false, active body.mx-test-body
+(3) native button, by Tab: active button; anchor :focus true, :focus-visible true; box :focus-visible true
+(2) native button, Tab from the anchor with the popover open: button#action, then button#after; Shift+Tab: button#action; open true
+(2) native button, Escape on the action: open false, active body.mx-test-body
+(2) native button, click on the source while open: closed by the click's press true, open after false
+(3) native button, by click: active button; anchor :focus true, :focus-visible false; box :focus-visible false
+(5) mx-icon-button, pointer onto the box and off: pointerout, pointerleave
+(2) mx-icon-button, no source, Escape on the action: open false, active body.mx-test-body
+(3) mx-icon-button, by Tab: active mx-icon-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible true
+(2) mx-icon-button, Tab from the anchor with the popover open: button#action, then button#after; Shift+Tab: button#action; open true
+(2) mx-icon-button, Escape on the action: open false, active body.mx-test-body
+(2) mx-icon-button, click on the source while open: closed by the click's press true, open after false
+(3) mx-icon-button, by click: active mx-icon-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible false
+(5) mx-button, pointer onto the box and off: pointerout, pointerleave
+(2) mx-button, no source, Escape on the action: open false, active body.mx-test-body
+(3) mx-button, by Tab: active mx-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible true
+(2) mx-button, Tab from the anchor with the popover open: button#action, then button#after; Shift+Tab: button#action; open true
+(2) mx-button, Escape on the action: open false, active body.mx-test-body
+(2) mx-button, click on the source while open: closed by the click's press true, open after false
+(3) mx-button, by click: active mx-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible false
+(4) [a]: 1 record(s), attribute ""; [a] again: 1 record(s), attribute ""; [a, b]: 1 record(s), attribute ""; null: 1 record(s), attribute null
+-- Firefox/159
+(1) native button, source = anchor, top 300: box 300 300 48 23; popover 297 267 54 29
+(1) native button, source = anchor, top 0: box 300 0 48 23; popover 297 27 54 29
+(1) native button, source = box, top 300: box 300 300 48 23; popover 297 267 54 29
+(1) native button, source = box, top 0: box 300 0 48 23; popover 297 27 54 29
+(1) mx-icon-button, source = anchor, top 300: box 300 300 25 36; popover 300 336 54 29
+(1) mx-icon-button, source = anchor, top 0: box 300 0 25 36; popover 300 36 54 29
+(1) mx-icon-button, source = box, top 300: box 300 300 25 36; popover 285 267 54 29
+(1) mx-icon-button, source = box, top 0: box 300 0 25 36; popover 285 40 54 29
+(1) mx-button, source = anchor, top 300: box 300 300 69 40; popover 300 340 54 29
+(1) mx-button, source = anchor, top 0: box 300 0 69 40; popover 300 40 54 29
+(1) mx-button, source = box, top 300: box 300 300 69 40; popover 308 267 54 29
+(1) mx-button, source = box, top 0: box 300 0 69 40; popover 308 44 54 29
+(1) mx-split-button, source = anchor, top 300: box 300 300 107 40; popover 300 340 54 29
+(1) mx-split-button, source = anchor, top 0: box 300 0 107 40; popover 300 40 54 29
+(1) mx-split-button, source = box, top 300: box 300 300 107 40; popover 327 267 54 29
+(1) mx-split-button, source = box, top 0: box 300 0 107 40; popover 327 44 54 29
+(5) native button, pointer onto the box and off: pointerover, pointerenter, mouseenter, pointerout, pointerleave
+(2) native button, no source, Escape on the action: open false, active body.mx-test-body
+(3) native button, by Tab: active button; anchor :focus true, :focus-visible true; box :focus-visible true
+(2) native button, Tab from the anchor with the popover open: button#action, then button#after; Shift+Tab: button#action; open true
+(2) native button, Escape on the action: open false, active body.mx-test-body
+(2) native button, click on the source while open: closed by the click's press true, open after false
+(3) native button, by click: active button; anchor :focus true, :focus-visible false; box :focus-visible false
+(5) mx-icon-button, pointer onto the box and off: pointerout, pointerleave
+(2) mx-icon-button, no source, Escape on the action: open false, active button#action
+(3) mx-icon-button, by Tab: active mx-icon-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible true
+(2) mx-icon-button, Tab from the anchor with the popover open: button#action, then mx-icon-button > button.host; Shift+Tab: button#before; open true
+(2) mx-icon-button, Escape on the action: open false, active button#action
+(2) mx-icon-button, click on the source while open: closed by the click's press true, open after false
+(3) mx-icon-button, by click: active mx-icon-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible false
+(5) mx-button, pointer onto the box and off: pointerout, pointerleave
+(2) mx-button, no source, Escape on the action: open false, active button#action
+(3) mx-button, by Tab: active mx-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible true
+(2) mx-button, Tab from the anchor with the popover open: button#action, then mx-button > button.host; Shift+Tab: button#before; open true
+(2) mx-button, Escape on the action: open false, active button#action
+(2) mx-button, click on the source while open: closed by the click's press true, open after false
+(3) mx-button, by click: active mx-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible false
+(4) [a]: 1 record(s), attribute ""; [a] again: 1 record(s), attribute ""; [a, b]: 1 record(s), attribute ""; null: 1 record(s), attribute null
+-- Version/27.2 Safari
+(1) native button, source = anchor, top 300: box 300 300 60 30; popover 297 260 65 36
+(1) native button, source = anchor, top 0: box 300 0 60 30; popover 297 34 65 36
+(1) native button, source = box, top 300: box 300 300 60 30; popover 297 260 65 36
+(1) native button, source = box, top 0: box 300 0 60 30; popover 297 34 65 36
+(1) mx-icon-button, source = anchor, top 300: box 300 300 25 36; popover 300 336 65 36
+(1) mx-icon-button, source = anchor, top 0: box 300 0 25 36; popover 300 36 65 36
+(1) mx-icon-button, source = box, top 300: box 300 300 25 36; popover 280 260 65 36
+(1) mx-icon-button, source = box, top 0: box 300 0 25 36; popover 280 40 65 36
+(1) mx-button, source = anchor, top 300: box 300 300 69 40; popover 300 340 65 36
+(1) mx-button, source = anchor, top 0: box 300 0 69 40; popover 300 40 65 36
+(1) mx-button, source = box, top 300: box 300 300 69 40; popover 302 260 65 36
+(1) mx-button, source = box, top 0: box 300 0 69 40; popover 302 44 65 36
+(1) mx-split-button, source = anchor, top 300: box 300 300 107 40; popover 300 300 65 36
+(1) mx-split-button, source = anchor, top 0: box 300 0 107 40; popover 300 0 65 36
+(1) mx-split-button, source = box, top 300: box 300 300 107 40; popover 321 260 65 36
+(1) mx-split-button, source = box, top 0: box 300 0 107 40; popover 321 44 65 36
+(5) native button, pointer onto the box and off: pointerover, pointerenter, mouseenter, pointerout, pointerleave
+(2) native button, no source, Escape on the action: open false, active button#action
+(3) native button, by Tab: active button; anchor :focus true, :focus-visible true; box :focus-visible true
+(2) native button, Tab from the anchor with the popover open: button#action, then button#after; Shift+Tab: button#action; open true
+(2) native button, Escape on the action: open false, active button#action
+(2) native button, click on the source while open: closed by the click's press true, open after false
+(3) native button, by click: active button; anchor :focus true, :focus-visible false; box :focus-visible false
+(5) mx-icon-button, pointer onto the box and off: pointerover, pointerenter, mouseenter, pointerout, pointerleave
+(2) mx-icon-button, no source, Escape on the action: open false, active button#action
+(3) mx-icon-button, by Tab: active mx-icon-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible true
+(2) mx-icon-button, Tab from the anchor with the popover open: button#action, then button#after; Shift+Tab: button#action; open true
+(2) mx-icon-button, Escape on the action: open false, active button#action
+(2) mx-icon-button, click on the source while open: closed by the click's press true, open after false
+(3) mx-icon-button, by click: active mx-icon-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible false
+(5) mx-button, pointer onto the box and off: pointerover, pointerenter, mouseenter, pointerout, pointerleave
+(2) mx-button, no source, Escape on the action: open false, active button#action
+(3) mx-button, by Tab: active mx-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible true
+(2) mx-button, Tab from the anchor with the popover open: button#action, then button#after; Shift+Tab: button#action; open true
+(2) mx-button, Escape on the action: open false, active body.mx-test-body
+(2) mx-button, click on the source while open: closed by the click's press true, open after false
+(3) mx-button, by click: active mx-button > button.host; anchor :focus true, :focus-visible false; box :focus-visible false
+(4) [a]: 1 record(s), attribute ""; [a] again: 1 record(s), attribute ""; [a, b]: 1 record(s), attribute ""; null: 1 record(s), attribute null
+
+== anchor-focus
+-- HeadlessChrome/158
+Tab native button, closed: from #before button → #after → #last → body; back #last → #after → button → #before
+Tab native button, no source: from #before button → #action → #after → #last; back #after → #action → button → #before
+Tab native button, source = anchor: from #before button → #action → #after → #last; back #after → #action → button → #before
+Tab native button, source = box: from #before button → #action → #after → #last; back #after → #action → button → #before
+Pointer native button, from #before onto the box and back: pointerover, pointerenter, pointerout, pointerleave
+Tab mx-icon-button, closed: from #before mx-icon-button>button → #after → #last → body; back #last → #after → mx-icon-button>button → #before
+Tab mx-icon-button, no source: from #before mx-icon-button>button → #action → #after → #last; back #after → #action → mx-icon-button>button → #before
+Tab mx-icon-button, source = anchor: from #before mx-icon-button>button → #action → #after → #last; back #after → mx-icon-button>button → #before → body
+Tab mx-icon-button, source = box: from #before mx-icon-button>button → #action → #after → #last; back #after → #action → mx-icon-button>button → #before
+Pointer mx-icon-button, from #before onto the box and back: pointerover, pointerenter, pointerout, pointerleave
+-- Firefox/159
+Tab native button, closed: from #before button → #after → #last → body; back #last → #after → button → #before
+Tab native button, no source: from #before button → #action → #after → #last; back #after → #action → button → #before
+Tab native button, source = anchor: from #before button → #action → #after → #last; back #after → #action → button → #before
+Tab native button, source = box: from #before button → #action → #after → #last; back #after → #action → button → #before
+Pointer native button, from #before onto the box and back: pointerover, pointerenter, pointerout, pointerleave
+Tab mx-icon-button, closed: from #before mx-icon-button>button → mx-icon-button>button → mx-icon-button>button → mx-icon-button>button; back #before → body → #last → #after
+Tab mx-icon-button, no source: from #before mx-icon-button>button → #action → mx-icon-button>button → #action; back mx-icon-button>button → #before → body → #last
+Tab mx-icon-button, source = anchor: from #before #action → mx-icon-button>button → #action → mx-icon-button>button; back #action → #before → body → #last
+Tab mx-icon-button, source = box: from #before mx-icon-button>button → #action → mx-icon-button>button → #action; back mx-icon-button>button → #before → body → #last
+Pointer mx-icon-button, from #before onto the box and back: pointerover, pointerenter, pointerout, pointerleave
+-- Version/27.2 Safari
+Tab native button, closed: from #before button → #after → #last → body; back #last → #after → button → #before
+Tab native button, no source: from #before button → #action → #after → #last; back #after → #action → button → #before
+Tab native button, source = anchor: from #before button → #action → #after → #last; back #after → #action → button → #before
+Tab native button, source = box: from #before button → #action → #after → #last; back #after → #action → button → #before
+Pointer native button, from #before onto the box and back: pointerover, pointerenter, pointerout, pointerleave
+Tab mx-icon-button, closed: from #before mx-icon-button>button → #after → #last → body; back #last → #after → mx-icon-button>button → #before
+Tab mx-icon-button, no source: from #before mx-icon-button>button → #action → #after → #last; back #after → #action → mx-icon-button>button → #before
+Tab mx-icon-button, source = anchor: from #before mx-icon-button>button → #action → #after → #last; back #after → #action → mx-icon-button>button → #before
+Tab mx-icon-button, source = box: from #before mx-icon-button>button → #action → #after → #last; back #after → #action → mx-icon-button>button → #before
+Pointer mx-icon-button, from #before onto the box and back: pointerover, pointerenter, pointerout, pointerleave
+
+== anchor-trap
+-- HeadlessChrome/158
+mx-icon-button alone: mx-icon-button>button → #after → body
+mx-icon-button in display: contents host: mx-icon-button>button → #after → body
+mx-icon-button in display: block host: mx-icon-button>button → #after → body
+mx-icon-button in light display: contents span: mx-icon-button>button → #after → body
+mx-button alone: mx-button>button → #after → #before
+mx-button in display: contents host: mx-button>button → #after → body
+mx-button in display: block host: mx-button>button → #after → body
+mx-button in light display: contents span: mx-button>button → #after → body
+-- Firefox/159
+mx-icon-button alone: mx-icon-button>button → #after → body
+mx-icon-button in display: contents host: mx-icon-button>button → mx-icon-button>button → mx-icon-button>button
+mx-icon-button in display: block host: mx-icon-button>button → #after → #after
+mx-icon-button in light display: contents span: mx-icon-button>button → #after → body
+mx-button alone: mx-button>button → #after → #after
+mx-button in display: contents host: mx-button>button → mx-button>button → mx-button>button
+mx-button in display: block host: mx-button>button → #after → body
+mx-button in light display: contents span: mx-button>button → #after → #after
+-- Version/27.2 Safari
+mx-icon-button alone: mx-icon-button>button → #after → body
+mx-icon-button in display: contents host: mx-icon-button>button → #after → body
+mx-icon-button in display: block host: mx-icon-button>button → #after → body
+mx-icon-button in light display: contents span: mx-icon-button>button → #after → body
+mx-button alone: mx-button>button → #after → body
+mx-button in display: contents host: mx-button>button → #after → body
+mx-button in display: block host: mx-button>button → #after → body
+mx-button in light display: contents span: mx-button>button → #after → body
+
+== anchor-trap-min
+-- HeadlessChrome/158
+probe-inner-delegating alone: probe-inner-delegating>button → #after; Shift+Tab probe-inner-delegating>button
+probe-inner-delegating in display: contents host: probe-inner-delegating>button → #after; Shift+Tab probe-inner-delegating>button
+probe-inner-plain alone: probe-inner-plain>button → #after; Shift+Tab probe-inner-plain>button
+probe-inner-plain in display: contents host: probe-inner-plain>button → #after; Shift+Tab probe-inner-plain>button
+-- Firefox/159
+probe-inner-delegating alone: probe-inner-delegating>button → #after; Shift+Tab probe-inner-delegating>button
+probe-inner-delegating in display: contents host: probe-inner-delegating>button → probe-inner-delegating>button; Shift+Tab #before
+probe-inner-plain alone: probe-inner-plain>button → #after; Shift+Tab probe-inner-plain>button
+probe-inner-plain in display: contents host: probe-inner-plain>button → probe-inner-plain>button; Shift+Tab #before
+-- Version/27.2 Safari
+probe-inner-delegating alone: probe-inner-delegating>button → #after; Shift+Tab probe-inner-delegating>button
+probe-inner-delegating in display: contents host: probe-inner-delegating>button → #after; Shift+Tab probe-inner-delegating>button
+probe-inner-plain alone: probe-inner-plain>button → #after; Shift+Tab probe-inner-plain>button
+probe-inner-plain in display: contents host: probe-inner-plain>button → #after; Shift+Tab probe-inner-plain>button
+
+== anchor-trap-variants
+-- Firefox/159
+slot directly, shadow host: probe-inner-three>button → probe-inner-three>button
+slot directly, light span: button → #after
+slot in a display: contents div, shadow host: probe-inner-three>button → probe-inner-three>button
+slot in a display: contents div, light span: button → #after
+slot display: inline, shadow host: probe-inner-three>button → probe-inner-three>button
+slot display: inline, light span: button → #after
+slot display: contents, popover after, shadow host: probe-inner-three>button → probe-inner-three>button
+slot display: contents, popover after, light span: button → #after
+host display: inline, shadow host: probe-inner-three>button → #after
+host display: inline, light span: button → #after
+
+== anchor-host-box
+-- HeadlessChrome/158
+wrapper none: row 24 45 25 36 | 57 45 25 36, row height 36; line 56 97 25 36, p height 36; Tab mx-icon-button>button → mx-icon-button>button → #after
+wrapper contents: row 24 45 25 36 | 57 45 25 36, row height 36; line 56 97 25 36, p height 36; Tab mx-icon-button>button → mx-icon-button>button → #after
+wrapper inline-flex: row 24 45 25 36 | 57 45 25 36, row height 36; line 56 97 25 36, p height 36; Tab mx-icon-button>button → mx-icon-button>button → #after
+-- Firefox/159
+wrapper none: row 24 47 25 36 | 57 47 25 36, row height 36; line 58 99 25 36, p height 36; Tab mx-icon-button>button → mx-icon-button>button → #after
+wrapper contents: row 24 47 25 36 | 57 47 25 36, row height 36; line 58 99 25 36, p height 36; Tab mx-icon-button>button → mx-icon-button>button → mx-icon-button>button
+wrapper inline-flex: row 24 47 25 36 | 57 47 25 36, row height 36; line 58 99 25 36, p height 36; Tab mx-icon-button>button → mx-icon-button>button → #after
+-- Version/27.2 Safari
+wrapper none: row 24 54 25 36 | 57 54 25 36, row height 36; line 58 106 25 36, p height 36; Tab mx-icon-button>button → mx-icon-button>button → #after
+wrapper contents: row 24 54 25 36 | 57 54 25 36, row height 36; line 58 106 25 36, p height 36; Tab mx-icon-button>button → mx-icon-button>button → #after
+wrapper inline-flex: row 24 54 25 36 | 57 54 25 36, row height 36; line 58 106 25 36, p height 36; Tab mx-icon-button>button → mx-icon-button>button → #after

@@ -3,6 +3,7 @@
   "ignorePatterns": [
     "packages/tproc/tokens",
     "/m3-spec",
+    "packages/site/tests/fixture/spec-copy",
     "packages/material-x/tests/__snapshots__",
     "packages/site/dist",
     "packages/site/.astro",

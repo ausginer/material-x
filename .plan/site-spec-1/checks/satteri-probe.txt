@@ -1,0 +1,25 @@
+## The raw-HTML fixture
+<h1 id="probe">Probe</h1>
+<p>Text &lt;script&gt;alert(1)&lt;/script&gt; and &lt;img src=x onerror=alert(1)&gt; and a<br>break.</p>
+<h2 id="default">Default</h2>
+<h2 id="default-1">Default</h2>
+<p><img src="https://example.com/a.png" alt="alt text" loading="lazy" referrerpolicy="no-referrer" width="10" height="10"></p>
+
+
+## components/navigation-rail
+headings with ids: 43 [
+  { depth: 1, slug: 'navigation-rail', text: 'Navigation rail' },
+  { depth: 2, slug: 'overview', text: 'Overview' },
+  {
+    depth: 3,
+    slug: 'availability--resources',
+    text: 'Availability & resources'
+  }
+]
+<script> / <style> / comments: 0 0 0
+links still to X.md: 0 ; rewritten to ../X/: 13
+<img>: 50 ; lazy: 50 ; no-referrer: 50 ; with width: 40
+size notes left: 0
+tables wrapped: 8 of 8
+copy buttons: 51 ; for the rail token: 1
+first image: <img src="https://firebasestorage.googleapis.com/v0/b/design-spec/o/projects%2Fgoogle-material-3%2Fimages%2Fm0fsz2c4-2.png?alt=media" alt="A collapsed and expanded navigation rail." loading="lazy" referrerpolicy="no-referrer" width="1352" height="1262">

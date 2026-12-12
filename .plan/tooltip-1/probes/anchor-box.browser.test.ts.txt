@@ -1,0 +1,52 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-box.browser.test.ts.txt`:
+// where the tooltip's popover is placed, and which node of Chromium's tree has
+// the description, for an anchor with a box and for anchors whose host is
+// `display: contents`.
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+
+const ANCHORS: Readonly<Record<string, string>> = {
+  'native button': '<button>Native</button>',
+  'mx-icon-button': '<mx-icon-button aria-label="Settings">S</mx-icon-button>',
+  'mx-button': '<mx-button>Share</mx-button>',
+  'span display: contents around a button':
+    '<span style="display: contents"><button>Inner</button></span>',
+};
+
+const round = (rect: DOMRect) =>
+  [rect.x, rect.y, rect.width, rect.height].map(Math.round).join(' ');
+
+it('should read the placement and the description of each anchor', async () => {
+  const lines: string[] = [];
+
+  for (const [name, html] of Object.entries(ANCHORS)) {
+    document.body.innerHTML = `<div style="position: absolute; top: 300px; left: 300px"><mx-tooltip>${html}<span slot="supporting-text">Tip</span></mx-tooltip></div>`;
+    await nextFrame();
+    const tooltip = document.querySelector('mx-tooltip')!;
+    const anchor = tooltip.firstElementChild!;
+    const boxed = anchor.getClientRects().length
+      ? anchor
+      : [
+          ...(anchor.shadowRoot ?? anchor).querySelectorAll('*'),
+        ].find((element) => element.getClientRects().length)!;
+    const tree = await commands.readAccessibilityTree('mx-tooltip');
+    tooltip.show();
+    await nextFrame();
+    await nextFrame();
+    const popover = tooltip.shadowRoot!.querySelector('.host')!;
+    const describe = (node: typeof tree): string[] => [
+      ...(node.description ? [`${node.role} "${node.name}": "${node.description}"`] : []),
+      ...node.children.flatMap(describe),
+    ];
+    lines.push(
+      `${name}: anchor's box ${round(boxed.getBoundingClientRect())}; open ${tooltip.open}, popover ${round(popover.getBoundingClientRect())}, position-visibility ${getComputedStyle(popover).positionVisibility}; described nodes, closed: ${describe(tree).join(', ') || 'none'}; roles below the tooltip, closed: ${tree.children.map((node) => `${node.role} "${node.description}"`).join(', ')}`,
+    );
+    tooltip.close();
+  }
+
+  throw new Error(`\n${lines.join('\n')}`);
+});

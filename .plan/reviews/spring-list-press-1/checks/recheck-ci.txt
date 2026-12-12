@@ -1,0 +1,70 @@
+verify, run 48916557409, on PR #721's head 8544a03b6 (merged into ca2a2af5f as 1ab4086): verify FAIL; chromium pass, firefox pass, webkit FAIL.
+
+== firefox job
+HEAD is now at 1ab4086 Merge 8544a03b690b6ff36fd994e9f16b255b269e39e7 into ca2a2af5f1d8285d4ece79bb835cbc74f109f94c
+ Test Files  251 passed | 1 skipped (252)
+      Tests  9754 passed | 1 expected fail | 415 skipped (10170)
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (92 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-press.browser.test.ts (32 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-actions.browser.test.ts (22 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/private-properties.browser.test.ts (56 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item.browser.test.ts (23 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-selected.browser.test.ts (12 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test)
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list-item-order.browser.test.ts (1 test)
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test)
+ ✓  browser/material-x/firefox (firefox)  tests/list/press-registration.browser.test.ts (1 test)
+ ✓  spec/material-x/firefox (firefox)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item.spec.browser.test.ts (135 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/core/elevation.spec.browser.test.ts (26 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item-press.spec.browser.test.ts (39 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/list/sortable-list.spec.browser.test.ts (41 tests)
+
+== webkit job
+HEAD is now at 1ab4086 Merge 8544a03b690b6ff36fd994e9f16b255b269e39e7 into ca2a2af5f1d8285d4ece79bb835cbc74f109f94c
+ Test Files  1 failed | 249 passed | 2 skipped (252)
+      Tests  1 failed | 9501 passed | 3 expected fail | 665 skipped (10170)
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (92 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-press.browser.test.ts (32 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-actions.browser.test.ts (22 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/private-properties.browser.test.ts (56 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item.browser.test.ts (23 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-selected.browser.test.ts (12 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test)
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list-item-order.browser.test.ts (1 test)
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test)
+ ✓  browser/material-x/webkit (webkit)  tests/list/press-registration.browser.test.ts (1 test)
+ ↓  spec/material-x/webkit (webkit)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests | 213 skipped)
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item.spec.browser.test.ts (135 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/core/elevation.spec.browser.test.ts (26 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item-press.spec.browser.test.ts (39 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/list/sortable-list.spec.browser.test.ts (41 tests)
+
+== webkit's one failure, outside the affected files
+ FAIL   spec/material-x/webkit (webkit)  tests/card/interactive-card.spec.browser.test.ts > mx-button-card elevated states (IC-3) > should draw the hovered group's state layer and elevation on hover
+AssertionError: expected { layer: [ 26, 28, 22, 0.02 ], …(1) } to deeply equal { layer: [ 26, 28, 22, 0.08 ], …(1) }
+
+- Expected
++ Received
+
+  {
+    "layer": [
+      26,
+      28,
+      22,
+-     0.08,
++     0.02,
+    ],
+    "level": 3,
+  }
+
+ ❯ tests/card/interactive-card.spec.browser.test.ts:506:8
+    504|       layer: paintedColor(getRipple(card), 'background-color', '::befo…
+
+== the same file locally in WebKit at 8544a03b6, twice: 112 passed | 2 skipped (114), twice.

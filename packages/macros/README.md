@@ -96,6 +96,8 @@ The file is judged by its real path, after symlinks:
 
 The import resolves as an `import` from the module would, with the `import` condition. Every import that a decorator or a call names is looked up, once per module and specifier at each transform. An import that resolves to nothing, and isn't a built-in module, fails the build with `macro-unresolved`, because nothing tells it from a macro.
 
+On Vite's dev server, an import that the dependency optimizer serves as its optimized copy, under `node_modules/.vite/deps/` or wherever `cacheDir` puts it, is judged by the file that the copy bundles, which the optimizer names. So a dependency's macro expands, or fails with `macro-not-allowed`, as in a build, with the optimizer as configured: nothing needs to be added to `optimizeDeps.exclude`. A copy whose file the optimizer doesn't name fails with `macro-unresolved`. The optimizer's own modules, its copies and the chunks that they share, wherever `cacheDir` puts them, aren't expanded.
+
 ## Writing a macro
 
 A macro has two halves: the declaration that the source imports and TypeScript checks, and the macro, an export of the same name in the sibling module, which the build runs. The declaration never runs.
@@ -268,7 +270,7 @@ const { code } = await expand(
 const expanded = await api.expand(this, code, id);
 ```
 
-It expands the module as the module's own transform would, with the same lookup, `allow` and diagnostics, and gives `{ code, map }`, or `undefined` when the module has no macro. `map` is a `DecodedSourceMap`: a plain object in the shape that `RolldownMagicString`'s `generateDecodedMap` gives, with `version`, `file`, `sources`, `sourcesContent` and `names`, and `mappings` decoded, a list per line of segments `[generated column, source index, line, column]`, each from 0. `JSON.stringify` writes all of it. The module's own transform gives the host its map encoded, as before. It resolves and watches through the context that it is given, so the macro modules that the expansion uses are watched for the module that the calling plugin transforms. A diagnostic throws through that context, with a message that names the module's id and the line and column in `code`.
+It expands the module as the module's own transform would, with the same lookup, `allow` and diagnostics, and gives `{ code, map }`, or `undefined` when the module has no macro. `map` is a `DecodedSourceMap`: a plain object in the shape that `RolldownMagicString`'s `generateDecodedMap` gives, with `version`, `file`, `sources`, `sourcesContent` and `names`, and `mappings` decoded, a list per line of segments `[generated column, source index, line, column]`, each from 0. `JSON.stringify` writes all of it. The module's own transform gives the host its map encoded, as before. It resolves and watches through the context that it is given, so the macro modules that the expansion uses are watched for the module that the calling plugin transforms. On Vite's dev server it also reads the dependency optimizer of the context's `environment`, so the plugin passes its hook's own `this`, as above, and not an object that copies some of its members. A diagnostic throws through that context, with a message that names the module's id and the line and column in `code`.
 
 ## Limits
 

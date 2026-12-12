@@ -1,4 +1,3 @@
-import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../../src/button/icon-button.ts';
@@ -224,35 +223,6 @@ describe.each(INTERACTIVE_ITEMS)('%s selected and disabled contract', (tag) => {
       );
     },
   );
-});
-
-/**
- * The press's entry in tproc's motion table. The package gives the entry's
- * value by hand, so the row compares with the entry and not with the package's
- * value.
- */
-const PRESS_MOTION = 'expressive.fast-spatial';
-
-describe.each(INTERACTIVE_ITEMS)('%s press transition contract', (tag) => {
-  it('should transition the container shape over the press duration and easing', async () => {
-    const style = getComputedStyle(getControl(await createItem(tag)));
-
-    expect({
-      property: style.transitionProperty,
-      duration: style.transitionDuration,
-      easing: style.transitionTimingFunction,
-    }).toEqual({
-      property: 'border-radius',
-      duration: resolveComputed(
-        'transition-duration',
-        motionEffects[`${PRESS_MOTION}.duration`],
-      ),
-      easing: resolveComputed(
-        'transition-timing-function',
-        motionEffects[PRESS_MOTION],
-      ),
-    });
-  });
 });
 
 const TEXTS = [

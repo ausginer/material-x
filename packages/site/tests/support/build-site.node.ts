@@ -5,7 +5,8 @@
  * `just build` runs: Astro's build, then Pagefind's index. The snapshot's rows
  * also read the site's pages as Astro writes them without the snapshot, and
  * the snapshot's fixture, built as the site is (`repo:RD-143`), under
- * `tests/fixture/dist/`.
+ * `tests/fixture/dist/`, and the site built from the spec copy's fixture,
+ * `tests/fixture/spec-copy/` (`repo:RD-162`).
  *
  * The run reads the GitHub star count once, before its first build, and each
  * build inherits it as `MX_STAR_COUNT`, so the builds that the snapshot's rows
@@ -114,6 +115,10 @@ async function build(): Promise<Builds> {
     (await astroBuild({})) ??
     (await run(['aube', 'exec', '--', 'pagefind', '--site', 'dist'])) ??
     (await astroBuild({ outDir: `${FIXTURE}/dist/site-astro` }, OFF)) ??
+    (await astroBuild(
+      { outDir: `${FIXTURE}/dist/spec-copy` },
+      { SITE_SPEC_COPY: `${FIXTURE}/spec-copy` },
+    )) ??
     (await astroBuild(
       { root: FIXTURE, outDir: 'dist/pass' },
       { SNAPSHOT_FIXTURE: 'pass' },

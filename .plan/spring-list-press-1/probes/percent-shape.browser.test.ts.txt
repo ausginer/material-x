@@ -1,0 +1,49 @@
+// Architect's probe for reviewer-2 of #721's feature proof: does a corner
+// registered as `<length-percentage>` draw a percentage through RD-164's
+// mix, and transition between a length and a percentage, in each engine?
+import { afterEach, expect, it } from 'vitest';
+
+for (const name of ['--probe-rest', '--probe-pressed']) {
+  CSS.registerProperty({ inherits: true, initialValue: '0px', name, syntax: '<length-percentage>' });
+}
+
+afterEach(() => document.body.replaceChildren());
+
+function box(rest: string, pressed: string, press: number): HTMLElement {
+  const el = document.createElement('div');
+  el.style.cssText = `inline-size: 200px; block-size: 40px; --probe-rest: ${rest}; --probe-pressed: ${pressed}; --press: ${press};
+    border-radius: calc(var(--probe-rest) + (var(--probe-pressed) - var(--probe-rest)) * var(--press));`;
+  document.body.append(el);
+  return el;
+}
+
+function corner(el: HTMLElement): string {
+  return getComputedStyle(el).borderTopLeftRadius;
+}
+
+it('a percentage through the mix', () => {
+  const ref = document.createElement('div');
+  ref.style.cssText = 'inline-size: 200px; block-size: 40px; border-radius: 50%;';
+  document.body.append(ref);
+  const read = [0, 0.5, 1, 1.105, -0.104].map((p) => `${p}:${corner(box('50%', '50%', p))}`);
+  const lengths = [0, 0.5, 1].map((p) => `${p}:${corner(box('12px', '16px', p))}`);
+  expect.soft(JSON.stringify({ ref: corner(ref), percent: read, lengths }), 'PROBE mix').toBe('x');
+});
+
+it('a transition from a length to a percentage', () => {
+  const el = box('12px', '16px', 0);
+  el.style.transition = '--probe-rest 1s linear';
+  getComputedStyle(el).getPropertyValue('--probe-rest');
+  el.style.setProperty('--probe-rest', '50%');
+  el.style.setProperty('--probe-pressed', '50%');
+  const animations = el.getAnimations();
+  for (const animation of animations) {
+    animation.pause();
+    animation.currentTime = 500;
+  }
+  expect.soft(JSON.stringify({
+    running: animations.map((a) => (a as CSSTransition).transitionProperty),
+    rest: getComputedStyle(el).getPropertyValue('--probe-rest'),
+    corner: corner(el),
+  }), 'PROBE transition').toBe('x');
+});

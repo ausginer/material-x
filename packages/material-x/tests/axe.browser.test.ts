@@ -80,6 +80,18 @@ function TABS_HTML(shown: number): string {
   return `<mx-tabs aria-label="Sections">${tabs}${panels}</mx-tabs>`;
 }
 
+/** A rich tooltip's anchor, subhead, text and action. */
+const RICH_TOOLTIP_CONTENT =
+  '<mx-button>Share</mx-button><span slot="subhead">Shared albums</span><span slot="supporting-text">Anyone with the link can add photos.</span><mx-button slot="action" color="text">Learn more</mx-button>';
+
+function showTooltip(fixture: HTMLElement): void {
+  fixture
+    .querySelector<HTMLElementTagNameMap['mx-tooltip']>(
+      'mx-tooltip, mx-rich-tooltip',
+    )!
+    .show();
+}
+
 function openSearchView(fixture: HTMLElement): void {
   fixture.querySelector('mx-search-view')!.showModal();
 }
@@ -620,6 +632,25 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       state: 'open, full-screen, with a close button',
       html: `<mx-dialog layout="full-screen"><mx-icon-button slot="close" aria-label="Close">${ICON}</mx-icon-button>${DIALOG_CONTENT}</mx-dialog>`,
       change: openDialog,
+    },
+  ],
+  'mx-tooltip': [
+    {
+      state: 'open, around an icon button',
+      html: `<mx-tooltip><mx-icon-button aria-label="Settings">${ICON}</mx-icon-button><span slot="supporting-text">Settings</span></mx-tooltip>`,
+      change: showTooltip,
+    },
+  ],
+  'mx-rich-tooltip': [
+    {
+      state: 'open, with a subhead, a text and an action',
+      html: `<mx-rich-tooltip>${RICH_TOOLTIP_CONTENT}</mx-rich-tooltip>`,
+      change: showTooltip,
+    },
+    {
+      state: 'open, persistent',
+      html: `<mx-rich-tooltip persistent>${RICH_TOOLTIP_CONTENT}</mx-rich-tooltip>`,
+      change: showTooltip,
     },
   ],
   'mx-snackbar': [
