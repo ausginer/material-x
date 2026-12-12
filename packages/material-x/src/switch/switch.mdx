@@ -125,7 +125,8 @@ The element has no native validators: its validity and its error display are bot
 - **Keyboard:** focusable with `Tab`; `Space` and `Enter` activate it. A `tabindex` that you set on the host stands.
 - **Focus indicator:** drawn around the track on keyboard focus.
 - **Press target:** the switch takes presses 8 px above and below its 52 × 32 px box, a target of 48 px in each axis, without changing its layout. A container that clips its overflow cuts the target, and an element painted over the target takes the presses there instead of the switch. A control within 8 px above or below the switch that is painted under it is covered by the target, so the switch takes the presses there. Where the target reaches past a scroll container's block-end padding edge, it lengthens the scrollable area by up to 8 px: a container whose block-end padding is at least 8 px doesn't scroll for it.
-- **Reduced motion:** with `prefers-reduced-motion: reduce`, the handle moves and resizes at once.
+- **Motion:** a press grows the handle on Material's fast spatial spring, and a change of the selection moves and resizes it on its fast spatial motion.
+- **Reduced motion:** with `prefers-reduced-motion: reduce`, the handle moves, resizes and grows with a press at once.
 - **Forced colours:** the track, the handle and the icons take system colours, and a selected track is `Highlight`.
 
 ## Content guidelines
