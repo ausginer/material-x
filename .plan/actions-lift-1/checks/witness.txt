@@ -1,0 +1,16 @@
+The two new rows of tests/list/sortable-list.browser.test.ts ("should raise the
+elevation of an mx-list-button-item / mx-list-link-item with its handle in
+actions through a running transition with the landing's timing"), run with
+`-t "handle in actions through"`, on 49256110c's tree with
+packages/material-x/src/list/styles/item/interactive-box.styles.css replaced.
+
+Sheet                        chromium         firefox          webkit
+49256110c                    2 failed         2 failed         2 failed
+f59553231 (sheet only)       2 failed         2 failed         2 failed
+this branch (no fallbacks)   2 passed         2 passed         2 passed
+
+Each failure: AssertionError: expected { dragged: true, …(2) } to deeply equal
+{ dragged: true, duration: 568, …(1) }. No --_level transition runs on the host.
+
+The final sheet adds fallbacks to the drag pair. The rows pass with it in the
+three suites in list-chromium.txt, list-firefox.txt and list-webkit.txt.
