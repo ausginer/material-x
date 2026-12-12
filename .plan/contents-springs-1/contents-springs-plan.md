@@ -47,6 +47,14 @@ None of #721, #725, #726, #727 or #713 waits for this unit, and this unit change
 
 **Stopping condition.** A witness that passes in Firefox at `5b774957c`, or a reading that a value moved on a native element still doesn't reach a descendant at frame rate, stops the unit and returns to the architect.
 
+## Witness 2's form
+
+The implementer's [report](report.md) reads #728's witness 2 passing under its second change, M2: the squeeze springs on the members' hosts and the press value on the native element. The architect read the row's form again at `ded204d76`, in Firefox. **The probe:** [`probes/witness-2-form.browser.test.ts.txt`](probes/witness-2-form.browser.test.ts.txt). **Its output:** [`checks/witness-2-form-firefox.txt`](checks/witness-2-form-firefox.txt).
+
+- **Counted from the press, with every member's spring slowed.** The first and the last members draw 33 to 35 sizes in 40 frames under M2, and 35 at the head. The pressed member's press moves on its native element in the same frames, and Firefox then draws the hosts' squeezes at each frame too. The readings don't settle why: the press is an animation that Firefox doesn't throttle, and the width that it draws also lays the page out again, which the observer reads. Either way, this form can't tell `RD-168` property 3 apart from M2.
+- **Counted once the pressed member's animations have ended.** The middle member's spring is left as it ships, and the first and the last members' springs are slowed. After the press, the probe waits 25 frames, about 415 ms, until no animation of the middle member or of its shadow tree runs. The only animations still running are then the first and the last members' squeezes. In the next 40 frames, those two members draw 40 sizes each at the head and none under M2. The middle member draws none in either state, because nothing that it draws moves then.
+- **What this changes.** #728's witness 2 takes the second form, from its revision 2. `RD-168` doesn't change, and nothing in this unit's source does. No reading says that a value moved on a native element misses a frame, so the stopping condition above isn't met.
+
 ## For the owner: a report to Gecko
 
 Filing it is the owner's choice. Nobody checked Bugzilla for a duplicate, because it refused the architect's automated search. The reduced case:
