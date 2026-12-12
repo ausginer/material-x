@@ -1,0 +1,27 @@
+# #708's two probes, from packages/macros, on the repair (macros/dev-server-lookup-2 at e4702aa82 plus this unit's change), after 'aube exec just build'; Vite 8.4.0-beta.1, Node v26.13.1, on 2026-12-12; two runs each
+## node ../../.plan/dev-server-lookup-1/probes/dev-dependency.ts, run 1
+dependency.ts, dependency/mark.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/dependency_mark__js.js?v=0ee532b4; decorator removed; expanded
+  dev server, optimizeDeps.exclude ['dependency']: resolves to node_modules/dependency/mark.js?v=f2feba4a; decorator removed; expanded
+own.ts, @ydinjs/macros/bind.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js?v=d9efbab3; decorator removed; expanded
+  dev server, optimizeDeps.exclude ['@ydinjs/macros']: resolves to node_modules/@ydinjs/macros/bind.js?v=c573b26b; decorator removed; expanded
+## node ../../.plan/dev-server-lookup-1/probes/dev-dependency.ts, run 2
+dependency.ts, dependency/mark.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/dependency_mark__js.js?v=512893e8; decorator removed; expanded
+  dev server, optimizeDeps.exclude ['dependency']: resolves to node_modules/dependency/mark.js?v=491889a6; decorator removed; expanded
+own.ts, @ydinjs/macros/bind.js
+  vite build: expanded
+  dev server, default optimizer: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js?v=0fcd4855; decorator removed; expanded
+  dev server, optimizeDeps.exclude ['@ydinjs/macros']: resolves to node_modules/@ydinjs/macros/bind.js?v=1e66f047; decorator removed; expanded
+## node ../../.plan/reviews/dev-server-lookup-1/probes/not-allowed.ts, run 1
+dependency.ts, dependency/mark.js, allow []
+  dev server, default optimizer: fails: [macro-not-allowed] macros of 'dependency' aren't allowed: list the package in the plugin's `allow`
+  dev server, optimizeDeps.exclude ['dependency']: fails: [macro-not-allowed] macros of 'dependency' aren't allowed: list the package in the plugin's `allow`
+## node ../../.plan/reviews/dev-server-lookup-1/probes/not-allowed.ts, run 2
+dependency.ts, dependency/mark.js, allow []
+  dev server, default optimizer: fails: [macro-not-allowed] macros of 'dependency' aren't allowed: list the package in the plugin's `allow`
+  dev server, optimizeDeps.exclude ['dependency']: fails: [macro-not-allowed] macros of 'dependency' aren't allowed: list the package in the plugin's `allow`

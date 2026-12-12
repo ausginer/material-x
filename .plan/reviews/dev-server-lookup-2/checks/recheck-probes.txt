@@ -1,0 +1,18 @@
+# The feature proof's probes, run again at a070b333e (copied into packages/macros/tests and removed after), 2026-12-12, slot e.
+=== head a070b333e
+{"probe":1,"seen":["optimized: -; discovered: dependency/mark.js","optimized: dependency/mark.js; discovered: -"],"results":["expanded","expanded"]}
+{"probe":2,"report":{"default":{"copy":"/node_modules/.vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco.js"],"served":"served; decorator kept"},".cache/vite":{"copy":"/.cache/vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco.js"],"served":"served; decorator kept"}}}
+{"probe":3,"report":{"default":{"copy":"/node_modules/.vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco-CcPM55PZ.js"],"served":"served; decorator kept"},".cache/vite":{"copy":"/.cache/vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco-CcPM55PZ.js"],"served":"served; decorator kept"}}}
+      Tests  3 passed (3)
+
+# Which server fails the warm-cache witness under each one-record mutation. The lookup was instrumented to print the optimizer's
+# optimized and discovered keys before its find; -t 'second server'. The first line is the cache-writing server, the second the server under test.
+=== discovered-only
+LOOKUP [] ["dependency/mark.js"]
+LOOKUP ["dependency/mark.js"] []
+Unknown Error: [macro-unresolved] 'dependency/mark.js' resolves to an optimized copy whose source the optimizer doesn't name
+      Tests  1 failed | 40 skipped (41)
+=== optimized-only
+LOOKUP [] ["dependency/mark.js"]
+Unknown Error: [macro-unresolved] 'dependency/mark.js' resolves to an optimized copy whose source the optimizer doesn't name
+      Tests  1 failed | 40 skipped (41)
