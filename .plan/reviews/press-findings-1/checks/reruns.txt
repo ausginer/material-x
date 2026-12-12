@@ -1,0 +1,35 @@
+# The reviewer's reruns of PR #724's probes, 2026-12-12, slot e, each engine alone:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project <browser|browser/<engine>> <files> [-t PROBE], from packages/material-x.
+# link-drag: the reviewer's variant (probes/review-link-drag.browser.test.ts.txt), which adds the <a>'s :active after the second click,
+#   with tests/list/list-item-press.fixtures.ts from 49256110c. actions-lift: the architect's probe as written, appended to sortable-list.browser.test.ts.
+# Source at 749d2dcb4 (whose material-x and core sources equal f59553231's), then at 49256110c. Each probe file was removed or restored after.
+
+## main's source (749d2dcb4 = f59553231 for packages/material-x/src and packages/core/src)
+### link-drag
+chromium: PROBE mx-link-button: pressed=1 moved=0 active=true released=0 active=false events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 active=false events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+chromium: PROBE mx-list-link-item: pressed=null moved=null active=true released=null active=false events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=null active=false events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+firefox: PROBE mx-link-button: pressed=1 moved=0 active=true released=0 active=true events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 active=false events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+firefox: PROBE mx-list-link-item: pressed=null moved=null active=true released=null active=true events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=null active=false events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+webkit: PROBE mx-link-button: pressed=1 moved=1 active=true released=1 active=true events=[pointerdown,dragstart,dragend] afterSecondClick=0 active=false events=[pointerdown,dragstart,dragend,pointerup]
+webkit: PROBE mx-list-link-item: pressed=null moved=null active=true released=null active=true events=[pointerdown,dragstart,dragend] afterSecondClick=null active=false events=[pointerdown,dragstart,dragend,pointerup]
+### actions-lift
+chromium: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.695799 running=[--_level]
+chromium: PROBE actions=true dragged=true transition-property=[border-radius] --_level 0 -> 8 running=[]
+firefox: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.696581 running=[--_level]
+firefox: PROBE actions=true dragged=true transition-property=[border-radius] --_level 0 -> 8 running=[]
+webkit: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.142229 running=[--_level]
+webkit: PROBE actions=true dragged=true transition-property=[border-radius] --_level 0 -> 8 running=[]
+
+## #721's head 49256110c, both probes in one run per engine
+chromium: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 5.10829 running=[--_level,]
+chromium: PROBE actions=true dragged=true transition-property=[--_rest-container-shape, --_pressed-container-shape] --_level 0 -> 8 running=[--_pressed-container-shape,--_rest-container-shape,]
+chromium: PROBE mx-link-button: pressed=1 moved=0 active=true released=0 active=false events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 active=false events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+chromium: PROBE mx-list-link-item: pressed=1 moved=0 active=true released=0 active=false events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 active=false events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+firefox: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.694224 running=[--_level,]
+firefox: PROBE actions=true dragged=true transition-property=[--_rest-container-shape, --_pressed-container-shape] --_level 0 -> 8 running=[--_rest-container-shape,]
+firefox: PROBE mx-link-button: pressed=1 moved=0 active=true released=0 active=true events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 active=false events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+firefox: PROBE mx-list-link-item: pressed=1 moved=0 active=true released=0 active=true events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 active=false events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+webkit: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 1.368563 running=[--_level,]
+webkit: PROBE actions=true dragged=true transition-property=[--_rest-container-shape, --_pressed-container-shape] --_level 0 -> 8 running=[--_pressed-container-shape,--_rest-container-shape,]
+webkit: PROBE mx-link-button: pressed=1 moved=1 active=true released=1 active=true events=[pointerdown,dragstart,dragend] afterSecondClick=0 active=false events=[pointerdown,dragstart,dragend,pointerup]
+webkit: PROBE mx-list-link-item: pressed=1 moved=1 active=true released=1 active=true events=[pointerdown,dragstart,dragend] afterSecondClick=0 active=false events=[pointerdown,dragstart,dragend,pointerup]
