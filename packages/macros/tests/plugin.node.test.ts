@@ -2,7 +2,12 @@ import { stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { decodedMappings, TraceMap } from '@jridgewell/trace-mapping';
 import { parseSync } from 'oxc-parser';
-import { createServer } from 'vite';
+import {
+  createServer,
+  type InlineConfig,
+  type Plugin,
+  type PluginOption,
+} from 'vite';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { macros, type MacrosApi } from '../src/vite.ts';
 import {
@@ -393,6 +398,212 @@ describe('Vite', () => {
     } finally {
       await server.close();
     }
+  });
+});
+
+describe("the dev server's dependency optimizer", () => {
+  /** `@ydinjs/macros` under the tree's `node_modules`, from the package's build. */
+  const ownPackage = (): Tree => {
+    const own = 'node_modules/@ydinjs/macros';
+
+    return {
+      [`${own}/package.json`]: { copy: join(PACKAGE, 'package.json') },
+      [`${own}/bind.js`]: { copy: join(PACKAGE, 'bind.js') },
+      [`${own}/bind.d.ts`]: { copy: join(PACKAGE, 'bind.d.ts') },
+      [`${own}/bind.macro.js`]: { copy: join(PACKAGE, 'bind.macro.js') },
+    };
+  };
+
+  /**
+   * Module `entry` as Vite's dev server serves it, in middleware mode, with
+   * its dependency optimizer as `config` leaves it.
+   */
+  const serve = async (
+    dir: string,
+    entry: string,
+    plugins: PluginOption[],
+    config: InlineConfig = {},
+  ) => {
+    const server = await createServer({
+      root: dir,
+      configFile: false,
+      logLevel: 'silent',
+      plugins,
+      server: { middlewareMode: true },
+      ...config,
+    });
+
+    try {
+      return (await server.transformRequest(`/${entry}`))?.code ?? '';
+    } finally {
+      await server.close();
+    }
+  };
+
+  it("should serve the expansion of an allowed dependency's decorator macro", async () => {
+    const dir = await tree({
+      ...dependency('node_modules/dependency', 'dependency'),
+      'main.ts': user('dependency/mark.js'),
+    });
+    const code = await serve(dir, 'main.ts', [
+      macros({ allow: ['dependency'] }),
+    ]);
+
+    expect([
+      code.includes('origin = "dependency"'),
+      code.includes('@mark'),
+    ]).toEqual([true, false]);
+  });
+
+  it('should serve the expansion of @bind from @ydinjs/macros under node_modules with allow empty', async () => {
+    const dir = await tree({
+      ...ownPackage(),
+      'main.ts': `import { bind } from '@ydinjs/macros/bind.js';
+export class A {
+  @bind m() {}
+}
+`,
+    });
+    const code = await serve(dir, 'main.ts', [macros()]);
+
+    expect([
+      code.includes('m = this.m.bind(this);'),
+      code.includes('@bind'),
+    ]).toEqual([true, false]);
+  });
+
+  it("should serve the replacement of an allowed dependency's call macro", async () => {
+    const dir = await tree({
+      ...callDependency('node_modules/dependency', 'dependency'),
+      'main.ts':
+        "import { mark } from 'dependency/tools.js';\nexport const a = mark();\n",
+    });
+
+    await expect(
+      serve(dir, 'main.ts', [macros({ allow: ['dependency'] })]),
+    ).resolves.toContain('export const a = "marked";');
+  });
+
+  it("should refuse a decorator macro of a dependency that allow doesn't name", async () => {
+    const dir = await tree({
+      ...dependency('node_modules/dependency', 'dependency'),
+      'main.ts': user('dependency/mark.js'),
+    });
+
+    await expect(
+      failure(serve(dir, 'main.ts', [macros({ allow: [] })])),
+    ).resolves.toMatch(/\[macro-not-allowed\] macros of 'dependency'/u);
+  });
+
+  it("should refuse a call of a name that the macro module of a dependency that allow doesn't name exports", async () => {
+    const dir = await tree({
+      ...callDependency('node_modules/dependency', 'dependency'),
+      'main.ts':
+        "import { mark } from 'dependency/tools.js';\nexport const a = mark();\n",
+    });
+
+    await expect(
+      failure(serve(dir, 'main.ts', [macros({ allow: [] })])),
+    ).resolves.toMatch(/\[macro-not-allowed\] macros of 'dependency'/u);
+  });
+
+  it('should serve the expansion with the cache directory outside node_modules', async () => {
+    const dir = await tree({
+      ...dependency('node_modules/dependency', 'dependency'),
+      'main.ts': user('dependency/mark.js'),
+    });
+
+    await expect(
+      serve(dir, 'main.ts', [macros({ allow: ['dependency'] })], {
+        cacheDir: join(dir, '.cache/vite'),
+      }),
+    ).resolves.toContain('origin = "dependency"');
+  });
+
+  it("should be macro-unresolved for a copy whose source the optimizer doesn't name", async () => {
+    const dir = await tree({ 'main.ts': '' });
+    const copy = join(dir, '.cache/vite/deps/dependency_mark__js.js');
+    const context = {
+      ...hostContext(() => copy).context,
+      environment: {
+        mode: 'dev',
+        depsOptimizer: {
+          isOptimizedDepFile: (id: string) => id === copy,
+          metadata: {
+            depInfoList: [
+              {
+                id: 'other',
+                file: join(dir, '.cache/vite/deps/other.js'),
+                src: join(dir, 'node_modules/other/index.js'),
+              },
+            ],
+          },
+        },
+      },
+    };
+    const [expansion] = macros({ allow: ['dependency'] });
+    const { api } = expansion as unknown as { api: MacrosApi };
+
+    await expect(
+      api.expand(
+        context as never,
+        user('dependency/mark.js'),
+        join(dir, 'main.ts'),
+      ),
+    ).rejects.toThrow("[macro-unresolved] 'dependency/mark.js'");
+  });
+
+  it("should give the expansion to a dev server's plugin that calls the api with its own context", async () => {
+    const dir = await tree({
+      ...dependency('node_modules/dependency', 'dependency'),
+      'main.ts': user('dependency/mark.js'),
+    });
+    const [expansion] = macros({ allow: ['dependency'] });
+    const { api } = expansion as unknown as { api: MacrosApi };
+    let expanded: string | undefined;
+    const reader: Plugin = {
+      name: 'reader',
+      async transform(code, id) {
+        if (id.endsWith('/main.ts')) {
+          expanded = (await api.expand(this, code, id))?.code;
+        }
+
+        return null;
+      },
+    };
+
+    await serve(dir, 'main.ts', [reader]);
+
+    expect(expanded).toContain('origin = "dependency"');
+  });
+
+  it("should leave the optimizer's include and exclude as they are without the plugin", async () => {
+    const dir = await tree({
+      ...dependency('node_modules/dependency', 'dependency'),
+      'main.ts': user('dependency/mark.js'),
+    });
+    const optimizeDeps = async (plugins: PluginOption[]) => {
+      const server = await createServer({
+        root: dir,
+        configFile: false,
+        logLevel: 'silent',
+        plugins,
+        server: { middlewareMode: true },
+      });
+
+      try {
+        const { include, exclude } = server.config.optimizeDeps;
+        const client = server.config.environments['client']!.optimizeDeps;
+
+        return [include, exclude, client.include, client.exclude];
+      } finally {
+        await server.close();
+      }
+    };
+
+    await expect(
+      optimizeDeps([macros({ allow: ['dependency'] })]),
+    ).resolves.toEqual(await optimizeDeps([]));
   });
 });
 

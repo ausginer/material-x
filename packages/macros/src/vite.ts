@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import type { PluginContext, Plugin as RolldownPlugin } from 'rolldown';
 import { ResolverFactory } from 'rolldown/experimental';
 import { transformSync } from 'rolldown/utils';
-import type { Plugin } from 'vite';
+import type { Environment, Plugin } from 'vite';
 import {
   expandModule,
   exportsOf,
@@ -43,12 +43,16 @@ export type MacrosPlugin = Plugin & RolldownPlugin;
 
 /**
  * What the expansion reads of a plugin's context: its resolver, its list of
- * watched files and its errors. A hook's `this` in Vite 8 and in tsdown is one.
+ * watched files and its errors, and the host's environment where the context
+ * has one. On Vite's dev server the environment's dependency optimizer tells
+ * the file that an optimized copy bundles. A hook's `this` in Vite 8 and in
+ * tsdown is one.
  */
 export type ExpansionContext = Pick<
   PluginContext,
   'resolve' | 'addWatchFile' | 'error'
->;
+> &
+  Readonly<{ environment?: Environment }>;
 
 /**
  * A module's text with its macros expanded, and its source map, whose
@@ -153,11 +157,35 @@ export function macros(options: MacrosOptions = {}): MacrosPlugin[] {
       let target: string | undefined;
 
       if (resolved && !resolved.external) {
-        target = fileOf(resolved.id);
+        const file = fileOf(resolved.id);
 
         // A module with no file, as a virtual module, has no macro.
-        if (!isAbsolute(target)) {
+        if (!isAbsolute(file)) {
           return undefined;
+        }
+
+        const { environment } = context;
+        const optimizer =
+          environment?.mode === 'dev' ? environment.depsOptimizer : undefined;
+
+        if (optimizer?.isOptimizedDepFile(file)) {
+          // The dev server gives the optimizer's copy of a dependency, which
+          // has no sibling. The import's code is the file that the copy
+          // bundles, which the optimizer records as its entry's `src`. The
+          // optimizer, not a path segment, recognizes a copy, because
+          // `cacheDir` moves the copies.
+          target = optimizer.metadata.depInfoList.find(
+            (info) => info.file === file && info.src,
+          )?.src;
+
+          if (!target) {
+            throw new MacroError(
+              'macro-unresolved',
+              `'${specifier}' resolves to an optimized copy whose source the optimizer doesn't name`,
+            );
+          }
+        } else {
+          target = file;
         }
       } else if (isBuiltin(specifier)) {
         // A built-in module of the host, as `node:fs`, has no file either.
