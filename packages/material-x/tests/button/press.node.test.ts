@@ -38,7 +38,7 @@ describe('repo:RD-156 properties 2 and 6: the registered names', () => {
     >;
     const sheet = await read('button/styles/default/main.css.js');
 
-    expect(source).toHaveLength(9);
+    expect(source).toHaveLength(8);
     expect(built).toEqual(source.map((name) => renames[name]));
     expect(
       built.filter((name) => !new RegExp(`${name}\\b`, 'u').test(sheet)),

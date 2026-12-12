@@ -13,6 +13,7 @@ import type {
   SelectableProps,
 } from '@ydinjs/core/traits/selectable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
+import { usePress } from '../core/animations/press/press.ts';
 import { useRipple } from '../core/animations/ripple/ripple.ts';
 import {
   useARIAReferences,
@@ -25,15 +26,12 @@ import {
   type ListItemCoreProperties,
 } from './ListItemCore.ts';
 import interactiveBoxStyles from './styles/item/interactive-box.css.ts' with { type: 'css' };
+import './press.runtime.ts';
 
 export type ListInteractiveItemCoreProperties = ListItemCoreProperties &
   SelectableProps &
   DisableableProps;
-export type ListInteractiveItemCoreCSSProperties = ListItemCoreCSSProperties &
-  Readonly<{
-    '--md-list-item-press-duration'?: string;
-    '--md-list-item-press-easing'?: string;
-  }>;
+export type ListInteractiveItemCoreCSSProperties = ListItemCoreCSSProperties;
 
 export type ListInteractiveItemCoreTraits = readonly [
   ...ListItemCoreTraits,
@@ -64,6 +62,11 @@ export function useInteractiveListItemCore(
  * element of its shadow tree, and to its `.ripple` element, both of which the
  * component finds and passes. `useListItemBehavior` comes first, with the
  * target as the item's box.
+ *
+ * The item's press, from its native element, moves the host's `--_press`,
+ * which mixes the container's corners at rest and pressed (`repo:RD-164`). A
+ * press on an element in `actions` isn't the item's. The press ends when the
+ * item is disabled.
  */
 export function useInteractiveListItemBehavior(
   host: ListInteractiveItemCore,
@@ -75,6 +78,7 @@ export function useInteractiveListItemBehavior(
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
   useRipple(host, ripple, target, target);
+  const press = usePress(host, target, () => host.disabled);
   useAttributes(host, {
     selected: via(Bool, (_, newValue) => {
       toggleState(internals(host), 'selected', newValue);
@@ -82,6 +86,10 @@ export function useInteractiveListItemBehavior(
     }),
     disabled: via(Bool, (_, newValue) => {
       toggleState(internals(host), 'disabled', newValue);
+
+      if (newValue) {
+        press.end();
+      }
     }),
   });
 }
