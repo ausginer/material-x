@@ -1,0 +1,198 @@
+[
+  {
+    "name": "badge/badge",
+    "size": 1535
+  },
+  {
+    "name": "button/button",
+    "size": 7447
+  },
+  {
+    "name": "button/icon-button",
+    "size": 7725
+  },
+  {
+    "name": "button/link-button",
+    "size": 7458
+  },
+  {
+    "name": "button/link-icon-button",
+    "size": 7890
+  },
+  {
+    "name": "button/switch-button",
+    "size": 7985
+  },
+  {
+    "name": "button/switch-icon-button",
+    "size": 8450
+  },
+  {
+    "name": "button/split-button",
+    "size": 11107
+  },
+  {
+    "name": "button-group/button-group",
+    "size": 5278
+  },
+  {
+    "name": "button-group/connected-button-group",
+    "size": 5839
+  },
+  {
+    "name": "card/card",
+    "size": 1567
+  },
+  {
+    "name": "card/link-card",
+    "size": 4135
+  },
+  {
+    "name": "card/button-card",
+    "size": 4037
+  },
+  {
+    "name": "checkbox/checkbox",
+    "size": 5452
+  },
+  {
+    "name": "chip/assist-chip",
+    "size": 4583
+  },
+  {
+    "name": "chip/chip-set",
+    "size": 4054
+  },
+  {
+    "name": "chip/filter-chip",
+    "size": 5113
+  },
+  {
+    "name": "chip/input-chip",
+    "size": 5509
+  },
+  {
+    "name": "chip/suggestion-chip",
+    "size": 4595
+  },
+  {
+    "name": "dialog/dialog",
+    "size": 3818
+  },
+  {
+    "name": "divider/divider",
+    "size": 1177
+  },
+  {
+    "name": "fab/fab",
+    "size": 5128
+  },
+  {
+    "name": "fab/link-fab",
+    "size": 5169
+  },
+  {
+    "name": "icon/icon",
+    "size": 926
+  },
+  {
+    "name": "loading-indicator/loading-indicator",
+    "size": 4399
+  },
+  {
+    "name": "menu/menu",
+    "size": 4628
+  },
+  {
+    "name": "menu/menu-item",
+    "size": 2328
+  },
+  {
+    "name": "navigation/navigation-bar",
+    "size": 1863
+  },
+  {
+    "name": "navigation/navigation-item",
+    "size": 4566
+  },
+  {
+    "name": "navigation/navigation-rail",
+    "size": 2745
+  },
+  {
+    "name": "progress-indicator/linear-progress-indicator",
+    "size": 2952
+  },
+  {
+    "name": "progress-indicator/circular-progress-indicator",
+    "size": 3472
+  },
+  {
+    "name": "list/list",
+    "size": 801
+  },
+  {
+    "name": "list/list-item",
+    "size": 3247
+  },
+  {
+    "name": "list/list-button-item",
+    "size": 7374
+  },
+  {
+    "name": "list/list-link-item",
+    "size": 7635
+  },
+  {
+    "name": "list/sortable-list",
+    "size": 10635
+  },
+  {
+    "name": "radio/radio",
+    "size": 4883
+  },
+  {
+    "name": "search/search-bar",
+    "size": 3857
+  },
+  {
+    "name": "search/search-view",
+    "size": 4221
+  },
+  {
+    "name": "select/option",
+    "size": 2412
+  },
+  {
+    "name": "select/select",
+    "size": 9492
+  },
+  {
+    "name": "slider/slider",
+    "size": 4563
+  },
+  {
+    "name": "snackbar/snackbar",
+    "size": 2723
+  },
+  {
+    "name": "switch/switch",
+    "size": 6885
+  },
+  {
+    "name": "text-field/multiline-text-field",
+    "size": 5360
+  },
+  {
+    "name": "text-field/text-field",
+    "size": 11337
+  },
+  {
+    "name": "top-app-bar/top-app-bar",
+    "size": 1824
+  },
+  {
+    "name": "complete",
+    "size": 51105
+  }
+]

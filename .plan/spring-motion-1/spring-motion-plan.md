@@ -66,6 +66,8 @@ The pull request of S1 says `Refs #520`. S3's pull request, or the last one, clo
 
 **Dated 2026-12-11 by the architect: the interactive list items' press is a unit of #520 too,** #686, decided as [`repo:RD-164`](../decisions/RD-164.md) with its [plan](../spring-list-press-1/spring-list-press-plan.md), on `material-x/spring-list-press-1`. It comes before S3, the switch handle (#523), and moves S2's press module into material-x's `src/core/`.
 
+**Dated 2026-12-12 by the architect: S3 is decided as [`repo:RD-165`](../decisions/RD-165.md),** with its [plan](../spring-switch-1/spring-switch-plan.md), on `material-x/spring-switch-1`, stacked on #686's branch. The handle's size follows a press on the runtime spring, and its place stays a CSS transition of the selection.
+
 ## S1: required properties and their witnesses
 
 The rows name no engine. Each row controls time by pausing an `Animation` and setting its `currentTime`, and never waits on the clock. The oracle is the closed form of `RD-106` point 1, written in the test, and the readings above, which cite this record.

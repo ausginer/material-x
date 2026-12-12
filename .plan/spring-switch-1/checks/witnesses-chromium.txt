@@ -1,0 +1,205 @@
+# .plan/spring-switch-1/probes/run-witnesses.sh in Chromium, on 5e4fde0b7. W2a's rows are from its rerun, in the next block.
+### W1-pressed-keyed-on-active
+applied W1-pressed-keyed-on-active
+      Tests  5 failed | 268 passed (273)
+ Test Files  2 failed | 7 passed (9)
+AssertionError: expected [ 348, 348 ] to strictly equal []
+AssertionError: expected [ [ false, false ], 1, [ true, true ] ] to deeply equal [ [ true, true ], 1, [ true, true ] ]
+AssertionError: expected [ [], [], [ 'running' ], …(1) ] to deeply equal [ Array(4) ]
+switch/switch-motion.browser.test.ts:101 > mx-switch motion > should run no transition of the handle when pressed
+switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the selected handle at rest at press 0 and pressed at press 1
+switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected handle at rest at press 0 and pressed at press 1
+switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected with an icon handle at rest at press 0 and pressed at press 1
+switch/switch-press.spec.browser.test.ts:174 > repo:RD-165 properties 5 and 6: a press and a change of selection > should mix the size at rest’s transition with the press, with no transition of the size
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+### W2a-linear-press
+applied W2a-linear-press
+(rerun alone: the first run printed no result)
+### W2b-size-transition-kept
+applied W2b-size-transition-kept
+      Tests  9 failed | 264 passed (273)
+ Test Files  2 failed | 7 passed (9)
+AssertionError: expected [ 348, 348 ] to strictly equal []
+AssertionError: expected [ 348, 348, 348, 348, 348 ] to strictly equal [ 348, 348, 348 ]
+AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+AssertionError: expected [ [ true, true ], 1, [ false, false ] ] to deeply equal [ [ true, true ], 1, [ true, true ] ]
+AssertionError: expected [ true, [ false, false ], …(1) ] to deeply equal [ Array(3) ]
+switch/switch-motion.browser.test.ts:101 > mx-switch motion > should run no transition of the handle when pressed
+switch/switch-motion.browser.test.ts:93 > mx-switch motion > should move and resize the handle on the fast spatial duration when checked changes
+switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the selected handle at rest at press 0 and pressed at press 1
+switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected handle at rest at press 0 and pressed at press 1
+switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected with an icon handle at rest at press 0 and pressed at press 1
+switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 139 ms
+switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 250 ms
+switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 50 ms
+switch/switch-press.spec.browser.test.ts:174 > repo:RD-165 properties 5 and 6: a press and a change of selection > should mix the size at rest’s transition with the press, with no transition of the size
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+### W3-release-by-set
+applied W3-release-by-set
+      Tests  1 failed | 272 passed (273)
+ Test Files  1 failed | 8 passed (9)
+AssertionError: expected [ true, false, false, …(2) ] to deeply equal [ true, false, true, …(2) ]
+switch/switch-press.spec.browser.test.ts:145 > repo:RD-165 property 3: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous size
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### W4-end-at-pointerleave
+applied W4-end-at-pointerleave
+      Tests  1 failed | 272 passed (273)
+ Test Files  1 failed | 8 passed (9)
+AssertionError: expected +0 to be 1 // Object.is equality
+switch/switch-press.browser.test.ts:41 > repo:RD-165 property 3: a pointer > should keep pressing while the pointer is off the switch, and end at its release there
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### W5-no-caller-key-source
+applied W5-no-caller-key-source
+      Tests  7 failed | 266 passed (273)
+ Test Files  2 failed | 7 passed (9)
+AssertionError: expected [ 16, 16 ] to strictly equal [ 28, 28 ]
+AssertionError: expected [ 24, 24 ] to strictly equal [ 28, 28 ]
+AssertionError: expected null to be +0 // Object.is equality
+AssertionError: expected null to be 1 // Object.is equality
+switch/switch-press.browser.test.ts:64 > repo:RD-165 property 3: keys > should press while Space is held, and end at its release
+switch/switch-press.browser.test.ts:76 > repo:RD-165 property 3: keys > should end the press when the switch loses focus while Space is held
+switch/switch-press.browser.test.ts:88 > repo:RD-165 property 3: keys > should end the press when the switch is disabled while Space is held
+switch/switch.spec.browser.test.ts:329 > mx-switch handle contract > should size the selected handle pressed while Space is held, with an icon: false
+switch/switch.spec.browser.test.ts:329 > mx-switch handle contract > should size the selected handle pressed while Space is held, with an icon: true
+switch/switch.spec.browser.test.ts:329 > mx-switch handle contract > should size the unselected handle pressed while Space is held, with an icon: false
+switch/switch.spec.browser.test.ts:329 > mx-switch handle contract > should size the unselected handle pressed while Space is held, with an icon: true
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+### W6-touch-at-pointerdown
+applied W6-touch-at-pointerdown
+      Tests  2 failed | 271 passed (273)
+ Test Files  1 failed | 8 passed (9)
+AssertionError: expected 1 to be null
+AssertionError: expected [ Animation{} ] to deeply equal []
+switch/switch-press.browser.test.ts:130 > repo:RD-165 property 3: a touch > should press at the ripple’s delay of a held touch, and end at its release
+switch/switch-press.browser.test.ts:164 > repo:RD-165 property 3: a touch > should not press for a touch that the browser cancels during the delay
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+### W7a-ignores-disabled
+applied W7a-ignores-disabled
+      Tests  4 failed | 269 passed (273)
+ Test Files  1 failed | 8 passed (9)
+AssertionError: expected 1 to be +0 // Object.is equality
+AssertionError: expected [ Animation{} ] to deeply equal []
+switch/switch-press.browser.test.ts:194 > repo:RD-165 property 3: disabled and disconnected > should not press a switch disabled by a fieldset’s, by a pointer or by Space
+switch/switch-press.browser.test.ts:194 > repo:RD-165 property 3: disabled and disconnected > should not press a switch disabled by its own disabled, by a pointer or by Space
+switch/switch-press.browser.test.ts:215 > repo:RD-165 property 3: disabled and disconnected > should end the press when the switch is disabled by a fieldset’s while a pointer presses it
+switch/switch-press.browser.test.ts:215 > repo:RD-165 property 3: disabled and disconnected > should end the press when the switch is disabled by its own disabled while a pointer presses it
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+### W7b-ignores-fieldset
+applied W7b-ignores-fieldset
+      Tests  1 failed | 272 passed (273)
+ Test Files  1 failed | 8 passed (9)
+AssertionError: expected [ Animation{} ] to deeply equal []
+switch/switch-press.browser.test.ts:194 > repo:RD-165 property 3: disabled and disconnected > should not press a switch disabled by a fieldset’s, by a pointer or by Space
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### W8-stops-in-forced-colors
+applied W8-stops-in-forced-colors
+      Tests  1 failed | 272 passed (273)
+ Test Files  1 failed | 8 passed (9)
+AssertionError: expected null to be 1 // Object.is equality
+switch/switch-press.browser.test.ts:245 > repo:RD-165 property 3: forced colours > should press under forced colours
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### W10-other-spring-token
+applied W10-other-spring-token
+      Tests  5 failed | 268 passed (273)
+ Test Files  1 failed | 8 passed (9)
+AssertionError: expected 505 to be 348 // Object.is equality
+AssertionError: expected [ false, [ true, true ], …(1) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ false, false, true, …(2) ] to deeply equal [ true, false, true, …(2) ]
+switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 139 ms
+switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 250 ms
+switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 50 ms
+switch/switch-press.spec.browser.test.ts:145 > repo:RD-165 property 3: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous size
+switch/switch-press.spec.browser.test.ts:217 > repo:RD-165 property 2: the spring > should take 348 ms on the system fast spatial spring
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+### W11-place-without-transition
+applied W11-place-without-transition
+      Tests  5 failed | 268 passed (273)
+ Test Files  4 failed | 5 passed (9)
+AssertionError: expected [ 'ease', '0s' ] to strictly equal [ …(2) ]
+AssertionError: expected [ 348, 348 ] to strictly equal [ 348, 348, 348 ]
+AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
+AssertionError: expected [ [], '0s', 'ease', [] ] to deeply equal [ [ 348 ], '0.348s', …(2) ]
+AssertionError: expected [] to include true
+reduced-motion.browser.test.ts:707 > #183 reduced motion > property 1: the computed durations > should take no time for mx-switch’s motion, and keep its colour’s
+switch/switch-motion.browser.test.ts:93 > mx-switch motion > should move and resize the handle on the fast spatial duration when checked changes
+switch/switch-press.spec.browser.test.ts:174 > repo:RD-165 properties 5 and 6: a press and a change of selection > should mix the size at rest’s transition with the press, with no transition of the size
+switch/switch-press.spec.browser.test.ts:237 > repo:RD-165 property 6: the place > should move the place by a CSS transition on the fast spatial row when checked changes, with no press
+switch/switch.spec.browser.test.ts:537 > mx-switch motion contract > should move the handle on the fast spatial curve and duration
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+### W12a-spring-ignores-preference
+applied W12a-spring-ignores-preference
+      Tests  7 failed | 266 passed (273)
+ Test Files  3 failed | 6 passed (9)
+AssertionError: expected [ '--_press 348' ] to deeply equal []
+AssertionError: expected [ '0.0916762', [ Animation{} ] ] to strictly equal [ '1', [] ]
+AssertionError: expected [ +0, [ Animation{} ] ] to deeply equal [ 1, [] ]
+AssertionError: expected { …(36) } to deeply equal { …(36) }
+reduced-motion.browser.test.ts:707 > #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it lifts a sortable list item with a pointer
+reduced-motion.browser.test.ts:707 > #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it presses a button
+reduced-motion.browser.test.ts:707 > #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it presses a button
+reduced-motion.browser.test.ts:897 > #183 reduced motion > property 3: a change of the preference > should follow the preference at each press of mx-button, without a reconnect
+reduced-motion.browser.test.ts:919 > #183 reduced motion > property 3: a change of the preference > should follow the preference at a press of mx-button of an element connected after the change (#401)
+switch/switch-motion.browser.test.ts:115 > mx-switch motion > under reduced motion > should set the press value at once, with no running animation, when pressed
+switch/switch-press.browser.test.ts:259 > repo:RD-165 property 7: reduced motion > should set the press at once, with no running animation
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+### W12b-rest-size-not-multiplied
+applied W12b-rest-size-not-multiplied
+      Tests  3 failed | 270 passed (273)
+ Test Files  2 failed | 7 passed (9)
+AssertionError: expected [ 348, 348 ] to strictly equal []
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+reduced-motion.browser.test.ts:707 > #183 reduced motion > property 1: the computed durations > should take no time for mx-switch’s motion, and keep its colour’s
+switch/switch-motion.browser.test.ts:108 > mx-switch motion > under reduced motion > should run no transition of the handle when checked changes
+switch/switch-motion.browser.test.ts:130 > mx-switch motion > under reduced motion > should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+### W13a-second-press-registration
+applied W13a-second-press-registration
+      Tests  1 failed (1)
+ Test Files  9 failed (9)
+AssertionError: expected [ '--_press', …(2) ] to deeply equal [ '--_rest-inline-size', …(1) ]
+Caused by: InvalidModificationError: Failed to execute 'registerProperty' on 'CSS': The name provided has already been registered.
+Error: Failed to import test file /workspaces/worktrees/b/packages/material-x/tests/reduced-motion.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/b/packages/material-x/tests/switch/press-registration.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/b/packages/material-x/tests/switch/switch-a11y.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/b/packages/material-x/tests/switch/switch-motion.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/b/packages/material-x/tests/switch/switch-press.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/b/packages/material-x/tests/switch/switch-press.spec.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/b/packages/material-x/tests/switch/switch.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/b/packages/material-x/tests/switch/switch.spec.browser.test.ts
+Serialized Error: { code: 13, INDEX_SIZE_ERR: 1, DOMSTRING_SIZE_ERR: 2, HIERARCHY_REQUEST_ERR: 3, WRONG_DOCUMENT_ERR: 4, INVALID_CHARACTER_ERR: 5, NO_DATA_ALLOWED_ERR: 6, NO_MODIFICATION_ALLOWED_ERR: 7, NOT_FOUND_ERR: 8, NOT_SUPPORTED_ERR: 9, INUSE_ATTRIBUTE_ERR: 10, INVALID_STATE_ERR: 11, SYNTAX_ERR: 12, INVALID_MODIFICATION_ERR: 13, NAMESPACE_ERR: 14, INVALID_ACCESS_ERR: 15, VALIDATION_ERR: 16, TYPE_MISMATCH_ERR: 17, SECURITY_ERR: 18, NETWORK_ERR: 19, ABORT_ERR: 20, URL_MISMATCH_ERR: 21, QUOTA_EXCEEDED_ERR: 22, TIMEOUT_ERR: 23, INVALID_NODE_TYPE_ERR: 24, DATA_CLONE_ERR: 25 }
+switch/press.node.test.ts:27 > repo:RD-165 property 5: the registered names > should register in src/switch/press.runtime.ts the names that the built sheet uses
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### W13b-press-for-every-checkable
+applied W13b-press-for-every-checkable
+      Tests  2 failed | 271 passed (273)
+ Test Files  1 failed | 8 passed (9)
+AssertionError: expected [ Animation{} ] to deeply equal []
+switch/switch-press.browser.test.ts:279 > repo:RD-165 property 1: the other checkable controls > should start no press animation on mx-checkbox, by a pointer or by Space
+switch/switch-press.browser.test.ts:279 > repo:RD-165 property 1: the other checkable controls > should start no press animation on mx-radio, by a pointer or by Space
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+### W2a-linear-press (rerun)
+applied W2a-linear-press
+      Tests  13 failed | 260 passed (273)
+ Test Files  4 failed | 5 passed (9)
+AssertionError: expected 348 to be 696 // Object.is equality
+AssertionError: expected [ '--_press 348' ] to deeply equal []
+AssertionError: expected [ '0.0477011', [ Animation{} ] ] to strictly equal [ '1', [] ]
+AssertionError: expected [ +0, [ Animation{} ] ] to deeply equal [ +0, [] ]
+AssertionError: expected [ +0, [ Animation{} ] ] to deeply equal [ 1, [] ]
+AssertionError: expected [ false, [ true, true ], …(1) ] to deeply equal [ Array(3) ]
+AssertionError: expected [ false, false, true, …(2) ] to deeply equal [ true, false, true, …(2) ]
+AssertionError: expected { …(36) } to deeply equal { …(36) }
+reduced-motion.browser.test.ts:707 > #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it lifts a sortable list item with a pointer
+reduced-motion.browser.test.ts:707 > #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it presses a button
+reduced-motion.browser.test.ts:707 > #183 reduced motion > property 2: the resting appearance > should rest at once where its animations end when it presses a button
+reduced-motion.browser.test.ts:897 > #183 reduced motion > property 3: a change of the preference > should follow the preference at each press of mx-button, without a reconnect
+reduced-motion.browser.test.ts:919 > #183 reduced motion > property 3: a change of the preference > should follow the preference at a press of mx-button of an element connected after the change (#401)
+switch/switch-motion.browser.test.ts:115 > mx-switch motion > under reduced motion > should set the press value at once, with no running animation, when pressed
+switch/switch-press.browser.test.ts:231 > repo:RD-165 property 3: disabled and disconnected > should be at rest, with no running animation, when it connects again after a removal while pressed
+switch/switch-press.browser.test.ts:259 > repo:RD-165 property 7: reduced motion > should set the press at once, with no running animation
+switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 139 ms
+switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 250 ms
+switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 50 ms
+switch/switch-press.spec.browser.test.ts:145 > repo:RD-165 property 3: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous size
+switch/switch-press.spec.browser.test.ts:221 > repo:RD-165 property 2: the spring > should take the duration of a private stiffness that the switch’s sheet gives
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯

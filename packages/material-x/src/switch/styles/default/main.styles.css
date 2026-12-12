@@ -14,10 +14,10 @@
  * drawing reads them:
  *
  * - `--_track` and `--_outline`, the track's colour and outline colour;
- * - `--_handle-color`, `--_handle-inline-size` and `--_handle-block-size`, the
- *   handle's; `--_rest-inline-size` and `--_rest-block-size`, the unselected
- *   handle's at rest, which slotted content in `unselected-icon` sets, so that
- *   no rule of a state competes with it;
+ * - `--_handle-color`, the handle's; `--_unselected-inline-size` and
+ *   `--_unselected-block-size`, the unselected handle's size at rest, which
+ *   slotted content in `unselected-icon` sets, so that no rule of a state
+ *   competes with it;
  * - `--_icon-color` and `--_icon-size`, the slotted icon's;
  * - `--_ripple-color` and `--_ripple-opacity`, the hover layer's, which the
  *   ripple reads; `--_focus-color` and `--_focus-opacity`, the focus layer's;
@@ -28,10 +28,8 @@
   --_track: var(--_unselected-track-color);
   --_outline: var(--_unselected-track-outline-color);
   --_handle-color: var(--_unselected-handle-color);
-  --_rest-inline-size: var(--_unselected-handle-width);
-  --_rest-block-size: var(--_unselected-handle-height);
-  --_handle-inline-size: var(--_rest-inline-size);
-  --_handle-block-size: var(--_rest-block-size);
+  --_unselected-inline-size: var(--_unselected-handle-width);
+  --_unselected-block-size: var(--_unselected-handle-height);
   --_icon-color: var(--_unselected-icon-color);
   --_icon-size: var(--_unselected-icon-size);
   --_ripple-color: var(--_unselected-hover-state-layer-color);
@@ -41,6 +39,16 @@
   --_focus-color: var(--_unselected-focus-state-layer-color);
   --_focus-opacity: var(--_unselected-focus-state-layer-opacity);
   --_centre: calc(var(--_track-height) / 2);
+  /*
+   * The press, which a spring moves (`repo:RD-165` property 2). An animation
+   * sets it, and the declaration keeps an ancestor's value out of the switch.
+   * The handle's sizes at rest are declared and transitioned on
+   * `.handle::before`, and declared here only to keep an ancestor's values
+   * out.
+   */
+  --_press: 0;
+  --_rest-inline-size: initial;
+  --_rest-block-size: initial;
 
   position: relative;
   display: inline-block;
@@ -63,8 +71,8 @@
 }
 
 :host:has(.unselected-icon:has-slotted) {
-  --_rest-inline-size: var(--_with-icon-handle-width);
-  --_rest-block-size: var(--_with-icon-handle-height);
+  --_unselected-inline-size: var(--_with-icon-handle-width);
+  --_unselected-block-size: var(--_with-icon-handle-height);
 }
 
 /* A selected track has no outline in any state. */
@@ -72,8 +80,6 @@
   --_track: var(--_selected-track-color);
   --_outline: transparent;
   --_handle-color: var(--_selected-handle-color);
-  --_handle-inline-size: var(--_selected-handle-width);
-  --_handle-block-size: var(--_selected-handle-height);
   --_icon-color: var(--_selected-icon-color);
   --_icon-size: var(--_selected-icon-size);
   --_ripple-color: var(--_selected-hover-state-layer-color);
@@ -89,7 +95,8 @@
  * The interaction states, of an enabled switch, in rising precedence: hovered,
  * focused and pressed. Pressed is a pointer's press, or `Space` held down.
  * Each selection's rules have one specificity, so their order is their
- * precedence, and a selected rule outranks an unselected one.
+ * precedence, and a selected rule outranks an unselected one. The pressed
+ * rules set colours only: the press value draws the handle's pressed size.
  */
 :host(:hover:not(:disabled)) {
   --_track: var(--_unselected-hover-track-color);
@@ -124,8 +131,6 @@
   --_track: var(--_unselected-pressed-track-color);
   --_outline: var(--_unselected-pressed-track-outline-color);
   --_handle-color: var(--_unselected-pressed-handle-color);
-  --_handle-inline-size: var(--_pressed-handle-width);
-  --_handle-block-size: var(--_pressed-handle-height);
   --_icon-color: var(--_unselected-pressed-icon-color);
 }
 
@@ -202,18 +207,40 @@
   pointer-events: none;
   transition: inset-inline-start var(--_handle-duration) var(--_handle-easing);
 
+  /*
+   * Each size is a mix of its value at rest and its pressed value, by the
+   * press (`repo:RD-165` property 4), and the handle stays centred. The typed
+   * values at rest are declared here, so that a change of the selection or of
+   * the unselected icon is a transition on this element. The sizes have none.
+   */
   &::before {
+    --_rest-inline-size: var(--_unselected-inline-size);
+    --_rest-block-size: var(--_unselected-block-size);
+
     content: '';
     position: absolute;
     inset: 0;
     margin: auto;
-    inline-size: var(--_handle-inline-size);
-    block-size: var(--_handle-block-size);
+    inline-size: calc(
+      var(--_rest-inline-size) +
+        (var(--_pressed-handle-width) - var(--_rest-inline-size)) *
+        var(--_press)
+    );
+    block-size: calc(
+      var(--_rest-block-size) +
+        (var(--_pressed-handle-height) - var(--_rest-block-size)) *
+        var(--_press)
+    );
     border-radius: var(--_handle-shape);
     background-color: var(--_handle-color);
-    transition-property: inline-size, block-size;
+    transition-property: --_rest-inline-size, --_rest-block-size;
     transition-duration: var(--_handle-duration);
     transition-timing-function: var(--_handle-easing);
+  }
+
+  :host(:state(checked)) &::before {
+    --_rest-inline-size: var(--_selected-handle-width);
+    --_rest-block-size: var(--_selected-handle-height);
   }
 }
 
