@@ -1,0 +1,25 @@
+Review probes of #721 at 49256110c, slot d. Each probe ran from tests/list/, untracked, and was removed after.
+The value received is the probe's reading.
+
+== course-values.browser.test.ts, unmutated, Chromium
+PROBE mx-list-button-item false: {"rest":16,"pressed":16,"value":1.0945,"corners":[16,16,16,16],"focus":true,"hover":true}
+PROBE mx-list-button-item true:  {"rest":16,"pressed":16,"value":1.0945,"corners":[16,16,16,16],"focus":true,"hover":true}
+PROBE mx-list-link-item false:   {"rest":16,"pressed":16,"value":1.0945,"corners":[16,16,16,16],"focus":true,"hover":true}
+PROBE mx-list-link-item true:    {"rest":16,"pressed":16,"value":1.0945,"corners":[16,16,16,16],"focus":true,"hover":true}
+PROBE percent: {"button":"0px","rest":"0px","static":"50%"}
+
+== disabled-frame.browser.test.ts, under W7-ignores-disabled
+chromium mx-list-button-item: {"downs":["down"],"target":1,"time":16.69999999999994,"before":4,"after":5.10011}
+chromium mx-list-link-item:   {"downs":["down"],"target":1,"time":16.665999999999848,"before":4,"after":5.09596}
+firefox  mx-list-button-item: {"downs":["down"],"target":1,"time":0,"before":4,"after":4}
+firefox  mx-list-link-item:   {"downs":["down"],"target":1,"time":17.08,"before":4,"after":5.14714}
+webkit   mx-list-button-item: {"downs":["down"],"target":1,"time":10,"before":4,"after":4.432552}
+webkit   mx-list-link-item:   {"downs":["down"],"target":1,"time":0,"before":4,"after":4}
+
+== link-drag.browser.test.ts, unmutated
+chromium link-drag: {"during":{"target":0,"springs":1,"events":["dragstart","pointercancel"]},"after":{"target":0,"events":["dragstart","pointercancel","dragend"]},"later":{"target":0,"events":["dragstart","pointercancel","dragend","pointerup"]}}
+chromium static:    {"hover":false,"active":true}
+firefox  link-drag: {"during":{"target":0,"springs":1,"events":["dragstart","pointercancel"]},"after":{"target":0,"events":["dragstart","pointercancel","dragend"]},"later":{"target":0,"events":["dragstart","pointercancel","dragend","pointerup"]}}
+firefox  static:    {"hover":true,"active":true}
+webkit   link-drag: {"during":{"target":1,"springs":1,"events":["dragstart"]},"after":{"target":1,"events":["dragstart","dragend"]},"later":{"target":0,"events":["dragstart","dragend","pointerup"]}}
+webkit   static:    {"hover":false,"active":true}
