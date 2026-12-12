@@ -1,0 +1,7 @@
+# review-scroll probe: scrollLeft set to 10.4 on a 300px scrollable bar, and the bar's heights; unmutated and with M11c (both scrollbar rules removed).
+-- unmutated chromium: {"read":10,"offsetHeight":48,"clientHeight":48}
+-- unmutated firefox: {"read":10.399999618530273,"offsetHeight":48,"clientHeight":48}
+-- unmutated webkit: {"read":10,"offsetHeight":48,"clientHeight":48}
+-- M11c chromium: {"read":10,"offsetHeight":48,"clientHeight":48}
+-- M11c firefox: {"read":10.399999618530273,"offsetHeight":48,"clientHeight":48}
+-- M11c webkit: {"read":10,"offsetHeight":48,"clientHeight":48}
