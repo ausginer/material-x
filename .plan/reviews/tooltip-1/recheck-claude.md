@@ -111,3 +111,12 @@ The counts are the feature proof's, plus T14's new hover row where its mechanism
 
 - `recheck-1` goes to the implementer.
 - Acceptance: #705 merges into `material-x/tooltip-1`, and `verify` passes on the head that the merge gives.
+
+## Acceptance at `b0585ffbc`
+
+**Read 2026-12-12 at `b0585ffbc`,** the head of `material-x/tooltip-1` and of #704, on the coordinator's task. **`b0585ffbc` is accepted.**
+
+- **`b443cc102`** is the owner's merge of #705, a single-parent commit on `ee416c4a9`. It adds eight files and changes nothing else. Each is `tooltip.visual.browser.test.ts`'s image, with the blob that #705 proposed at `c7a0e7e4d` and that this recheck approved.
+- **`recheck-1`, fixed at `b0585ffbc`.** In `tests/tooltip/tooltip.fixtures.ts`, `/** Counts the host's \`close\` events. */`moved from above`whenToggledClosed`'s doc comment to directly above `countCloses`. Nothing else changed: `git diff b443cc102 b0585ffbc` is that one line, removed and added. Each fixture's doc comment is now directly above its function.
+- **`verify` passes on `b0585ffbc`:** run [48907802778](https://github.com/ausginer/material-x/actions/runs/48907802778), `pull_request`. `scope`, `static`, `system-deps` (3), `chromium`, `firefox`, `webkit`, `docs` and `measurements` passed, and so did the `verify` check. `records` and `deploy` were skipped. In `chromium`, 356 files passed and none failed: 12503 tests passed and 30 skipped. `tests/tooltip/tooltip.visual.browser.test.ts` passed its eight rows, V1 to V8, against the merged baselines.
+- **Nothing else changed** since `ee416c4a9`, the commit that this recheck's record made, apart from the eight images and the comment.
