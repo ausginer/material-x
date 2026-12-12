@@ -176,7 +176,6 @@ export function focusedHost(): Element | null {
   return root instanceof ShadowRoot ? root.host : active;
 }
 
-/** Counts the host's `close` events. */
 /**
  * Resolves at the popover's `toggle` to closed, a queued task, after the
  * tooltip's own listener, which fires `close` from it.
@@ -194,6 +193,7 @@ export async function whenToggledClosed(host: AnyTooltip): Promise<void> {
   });
 }
 
+/** Counts the host's `close` events. */
 export function countCloses(host: AnyTooltip): { count: number } {
   const counter = { count: 0 };
   host.addEventListener('close', () => {
