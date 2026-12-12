@@ -1,6 +1,6 @@
 /**
  * A spec page's layout, tree, toolbar and search (`repo:RD-162` properties 3
- * to 8): rows SP7 to SP13 and SP16 of `.plan/site-spec-1/site-spec-plan.md`,
+ * to 8): rows SP7 to SP13, SP16 and SP17 of `.plan/site-spec-1/site-spec-plan.md`,
  * read from the built pages and in the engine of the project.
  */
 import { readFile } from 'node:fs/promises';
@@ -714,4 +714,56 @@ describe('SP16: no jump, no flash, no runtime', () => {
       }
     }
   }
+});
+
+describe('SP17: a token table’s own scroll container', () => {
+  it(`should scroll each table wider than the article in its own container, on ${RAIL} at 599px`, async () => {
+    const page = await openSpec(RAIL, 599);
+
+    try {
+      const reading = await page.evaluate(() => {
+        const article = document.querySelector('.spec-article')!;
+        const wide = [...article.querySelectorAll('table')].filter(
+          (table) =>
+            table.getBoundingClientRect().width >
+            article.getBoundingClientRect().width,
+        );
+
+        return {
+          wide: wide.length > 0,
+          tables: wide.map((table) => {
+            const container = table.parentElement!;
+            const cell = table.querySelector('th, td')!;
+            const before = cell.getBoundingClientRect().left;
+            container.scrollLeft = 40;
+
+            return {
+              alone: container.children.length === 1,
+              narrower:
+                container.getBoundingClientRect().width <
+                table.getBoundingClientRect().width,
+              scrollLeft: container.scrollLeft,
+              moved: Math.round(before - cell.getBoundingClientRect().left),
+            };
+          }),
+          documentOverflow:
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        };
+      });
+
+      expect(reading).toEqual({
+        wide: true,
+        tables: reading.tables.map(() => ({
+          alone: true,
+          narrower: true,
+          scrollLeft: 40,
+          moved: 40,
+        })),
+        documentOverflow: 0,
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
 });

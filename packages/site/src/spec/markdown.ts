@@ -5,7 +5,11 @@
  * it.
  *
  * - The copy's text is data (`repo:RD-94` property 9): raw HTML other than
- *   `<br>` is shown as text, and comments are dropped.
+ *   `<br>` is shown as text, and comments are dropped. A link or an image is
+ *   drawn only at an `http:` or `https:` address, resolved as the browser
+ *   resolves it against the page's own address, so a scheme in any letter case
+ *   or split by a tab is caught. Any other link is its text, and any other
+ *   image its alt text.
  * - `X.md#fragment` leads to X's rendered page at the same fragment. Astro
  *   gives the headings GitHub's slugs, which the copy's links use.
  * - The copy's title isn't drawn: the page draws it as its `<h1>`.
@@ -123,7 +127,14 @@ function tokenOf(row: Element): string | null {
     : null;
 }
 
-function drawCopy(address: string): HastPluginDefinition {
+/** Whether `address`, resolved against `page`, is an `http:` or `https:` one. */
+function isWebAddress(address: unknown, page: URL): boolean {
+  const { protocol } = URL.parse(String(address), page) ?? {};
+
+  return protocol === 'http:' || protocol === 'https:';
+}
+
+function drawCopy(address: string, page: URL): HastPluginDefinition {
   let tabs: readonly Tab[] = [];
 
   return defineHastPlugin({
@@ -135,6 +146,22 @@ function drawCopy(address: string): HastPluginDefinition {
         )?.tabs ?? [];
     },
     element: [
+      {
+        filter: ['a'],
+        visit(node, ctx) {
+          if (!isWebAddress(node.properties.href, page)) {
+            ctx.replaceNode(node, node.children);
+          }
+        },
+      },
+      {
+        filter: ['img'],
+        visit(node, ctx) {
+          if (!isWebAddress(node.properties.src, page)) {
+            ctx.replaceNode(node, text(node.properties.alt ?? ''));
+          }
+        },
+      },
       {
         filter: ['p'],
         visit(node, ctx) {
@@ -273,13 +300,22 @@ export const specMdastPlugins: ReadonlyArray<
   (context: PluginFactoryContext) => MdastPluginDefinition | null
 > = [(context) => (isSpecPage(context) ? rewriteCopy : null)];
 
-/** The hast plugins of the site's Sätteri processor. */
-export const specHastPlugins: ReadonlyArray<
+/**
+ * The hast plugins of the site's Sätteri processor, for the site whose pages'
+ * base is at `root`, such as `https://ausginer.github.io/material-x/`.
+ */
+export function specHastPlugins(
+  root: URL,
+): ReadonlyArray<
   (context: PluginFactoryContext) => HastPluginDefinition | null
-> = [
-  ({ fileURL }) => {
-    const address = addressOf(fileURL);
+> {
+  return [
+    ({ fileURL }) => {
+      const address = addressOf(fileURL);
 
-    return address === null ? null : drawCopy(address);
-  },
-];
+      return address === null
+        ? null
+        : drawCopy(address, new URL(`spec/${address}/`, root));
+    },
+  ];
+}

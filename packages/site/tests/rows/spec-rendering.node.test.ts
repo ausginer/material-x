@@ -95,6 +95,46 @@ describe('SP3: the copy’s text is data', () => {
     });
   });
 
+  it('should draw a link or an image only at an http or https address', () => {
+    const page = new URL(`${BASE}spec/components/fixture/`, ORIGIN);
+    const addressed = findAll(
+      fixture,
+      (element) =>
+        attribute(element, 'href') !== undefined ||
+        attribute(element, 'src') !== undefined,
+    );
+    const schemes = addressed.map(
+      (element) =>
+        URL.parse(
+          attribute(element, 'href') ?? attribute(element, 'src')!,
+          page,
+        )?.protocol ?? 'unparsed',
+    );
+
+    expect({
+      text: textOf(fixture).includes(
+        'Addresses: one, two, three, four, five, six, seven, eight and ',
+      ),
+      others: schemes.filter(
+        (scheme) => scheme !== 'http:' && scheme !== 'https:',
+      ),
+      link: findAll(
+        fixture,
+        (element) =>
+          element.tagName === 'a' &&
+          attribute(element, 'href') === 'https://example.com/' &&
+          textOf(element) === 'eight',
+      ).length,
+      image: findAll(
+        fixture,
+        (element) =>
+          element.tagName === 'img' &&
+          attribute(element, 'src') === 'https://example.com/nine.png' &&
+          attribute(element, 'alt') === 'nine',
+      ).length,
+    }).toEqual({ text: true, others: [], link: 1, image: 1 });
+  });
+
   it('should leave out the copy’s comments', async () => {
     const html = await import('node:fs/promises').then(({ readFile }) =>
       readFile(

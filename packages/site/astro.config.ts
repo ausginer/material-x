@@ -4,12 +4,15 @@ import { defineConfig } from 'astro/config';
 import { snapshotIntegration } from './src/snapshot/integration.ts';
 import { specHastPlugins, specMdastPlugins } from './src/spec/markdown.ts';
 
+const site = 'https://ausginer.github.io';
+const base = '/material-x/';
+
 // Static pages under the Pages base, each at `<route>/index.html`. The pages
 // ship no Astro client runtime (`repo:RD-134`, `repo:RD-138`): the one
 // integration runs at the end of the build, and adds no client code.
 const config: AstroUserConfig = defineConfig({
-  site: 'https://ausginer.github.io',
-  base: '/material-x/',
+  site,
+  base,
   trailingSlash: 'always',
   output: 'static',
   build: { format: 'directory' },
@@ -19,7 +22,7 @@ const config: AstroUserConfig = defineConfig({
   markdown: {
     processor: satteri({
       mdastPlugins: specMdastPlugins,
-      hastPlugins: specHastPlugins,
+      hastPlugins: specHastPlugins(new URL(base, site)),
       // The copy's text as it writes it, quotes and apostrophes too.
       features: { smartPunctuation: false },
     }),

@@ -15,6 +15,8 @@ Left out of this copy:
 
 Text <script>window.fixtureScript = true</script> and <img src=x onerror="window.fixtureOnerror = true"> and <a href="javascript:window.fixtureLink = true">a link</a> and <style>body { display: none }</style> and a<br>break.
 
+Addresses: [one](javascript:alert(1)), [two](JAVASCRIPT:alert(1)), [three](java&#9;script:alert(1)), [four](vbscript:x), [five](data:text/html;base64,PGI+eDwvYj4=), ![six](javascript:alert(2)), ![seven](data:image/svg+xml;base64,PHN2Zy8+), [eight](https://example.com/) and ![nine](https://example.com/nine.png).
+
 ## Specs
 
 <!-- m3-spec:tokens {"type":"TOKEN_TABLE"} -->
