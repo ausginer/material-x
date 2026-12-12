@@ -1,0 +1,206 @@
+### W1-pressed-left-out
+applied W1-pressed-left-out
+      Tests  4 failed | 87 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ true, …(3) ] to deeply equal [ true, …(3) ]
+list-item-press.spec.browser.test.ts:95 > mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-button-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-link-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+### W2-border-radius-kept
+applied W2-border-radius-kept
+      Tests  10 failed | 81 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ true, …(3) ] to deeply equal [ true, …(3) ]
+AssertionError: expected [ undefined, …(1) ] to deeply equal [ undefined, …(1) ]
+AssertionError: expected { properties: [ …(3) ], …(2) } to deeply equal { properties: [ …(2) ], …(2) }
+list-item-press.spec.browser.test.ts:145 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:145 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:145 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:145 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:197 > mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:197 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:197 > mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:197 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:95 > mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+### W3-release-by-set
+applied W3-release-by-set
+      Tests  1 failed | 90 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ true, false, false, …(2) ] to deeply equal [ true, false, true, …(2) ]
+list-item-press.spec.browser.test.ts:224 > repo:RD-164 property 2: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous corner
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### W4-end-at-pointerleave
+applied W4-end-at-pointerleave
+      Tests  2 failed | 89 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected +0 to be 1 // Object.is equality
+list-item-press.browser.test.ts:38 > repo:RD-164 property 3: a pointer held off mx-list-button-item, with actions false > should keep pressing while the pointer is off the item, and end at its release there
+list-item-press.browser.test.ts:38 > repo:RD-164 property 3: a pointer held off mx-list-button-item, with actions true > should keep pressing while the pointer is off the item, and end at its release there
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+### W5a-no-key-source
+applied W5a-no-key-source
+      Tests  3 failed | 88 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ null, [] ] to deeply equal [ 1, [] ]
+AssertionError: expected null to be +0 // Object.is equality
+AssertionError: expected null to be 1 // Object.is equality
+list-item-press.browser.test.ts:103 > repo:RD-164 property 3: keys > should end mx-list-button-item’s press when it loses focus while Space is held
+list-item-press.browser.test.ts:343 > repo:RD-164 property 9: the document’s listeners > should add no listener for a press by Space
+list-item-press.browser.test.ts:91 > repo:RD-164 property 3: keys > should press mx-list-button-item while Space is held, and end at its release
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+### W5b-key-source-on-enter
+applied W5b-key-source-on-enter
+      Tests  1 failed | 90 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ Animation{} ] to deeply equal []
+list-item-press.browser.test.ts:115 > repo:RD-164 property 3: keys > should not press mx-list-button-item by Enter
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### W6-touch-at-pointerdown
+applied W6-touch-at-pointerdown
+      Tests  2 failed | 89 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected 1 to be null
+AssertionError: expected [ Animation{} ] to deeply equal []
+list-item-press.browser.test.ts:170 > repo:RD-164 property 3: a touch > should press at the ripple’s delay of a held touch, and end at its release
+list-item-press.browser.test.ts:204 > repo:RD-164 property 3: a touch > should not press for a touch that the browser cancels during the delay
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+### W7-ignores-disabled
+applied W7-ignores-disabled
+      Tests  11 failed | 80 passed (91)
+ Test Files  2 failed | 2 passed (4)
+AssertionError: expected '5.09596px' to be '4px' // Object.is equality
+AssertionError: expected 1 to be +0 // Object.is equality
+AssertionError: expected [ Animation{} ] to deeply equal []
+list-item-press.browser.test.ts:140 > repo:RD-164 property 3: keys > should not press a disabled mx-list-button-item by Space
+list-item-press.browser.test.ts:55 > mx-list-button-item > repo:RD-164 property 3: disabled and disconnected > should not press a disabled item by a pointer
+list-item-press.browser.test.ts:55 > mx-list-button-item with actions > repo:RD-164 property 3: disabled and disconnected > should not press a disabled item by a pointer
+list-item-press.browser.test.ts:55 > mx-list-link-item > repo:RD-164 property 3: disabled and disconnected > should not press a disabled item by a pointer
+list-item-press.browser.test.ts:55 > mx-list-link-item with actions > repo:RD-164 property 3: disabled and disconnected > should not press a disabled item by a pointer
+list-item-press.browser.test.ts:63 > mx-list-button-item > repo:RD-164 property 3: disabled and disconnected > should end the press when the item is disabled
+list-item-press.browser.test.ts:63 > mx-list-button-item with actions > repo:RD-164 property 3: disabled and disconnected > should end the press when the item is disabled
+list-item-press.browser.test.ts:63 > mx-list-link-item > repo:RD-164 property 3: disabled and disconnected > should end the press when the item is disabled
+list-item-press.browser.test.ts:63 > mx-list-link-item with actions > repo:RD-164 property 3: disabled and disconnected > should end the press when the item is disabled
+list-item.browser.test.ts:221 > mx-list-button-item disabled pointer input > should keep its shape while pressed
+list-item.browser.test.ts:221 > mx-list-link-item disabled pointer input > should keep its shape while pressed
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+### W8-press-from-host
+applied W8-press-from-host
+      Tests  4 failed | 87 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ [ Animation{} ], 1 ] to deeply equal [ [], 1 ]
+AssertionError: expected [ null, [] ] to deeply equal [ 1, [] ]
+AssertionError: expected null to be +0 // Object.is equality
+AssertionError: expected null to be 1 // Object.is equality
+list-item-press.browser.test.ts:103 > repo:RD-164 property 3: keys > should end mx-list-button-item’s press when it loses focus while Space is held
+list-item-press.browser.test.ts:217 > repo:RD-164 property 3: an action’s press > should not press the item for a press on its action, which presses itself
+list-item-press.browser.test.ts:343 > repo:RD-164 property 9: the document’s listeners > should add no listener for a press by Space
+list-item-press.browser.test.ts:91 > repo:RD-164 property 3: keys > should press mx-list-button-item while Space is held, and end at its release
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+### W9-stops-in-forced-colors
+applied W9-stops-in-forced-colors
+      Tests  1 failed | 90 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected null to be 1 // Object.is equality
+list-item-press.browser.test.ts:236 > repo:RD-164 property 3: forced colours > should press under forced colours
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### W11-other-spring-token
+applied W11-other-spring-token
+      Tests  14 failed | 77 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected 505 to be 348 // Object.is equality
+AssertionError: expected [ false, [ true, true, true, true ] ] to deeply equal [ true, [ true, true, true, true ] ]
+AssertionError: expected [ false, false, true, …(2) ] to deeply equal [ true, false, true, …(2) ]
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list-item-press.spec.browser.test.ts:224 > repo:RD-164 property 2: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous corner
+list-item-press.spec.browser.test.ts:271 > repo:RD-164 property 2: the spring > should take 348 ms on the system fast spatial spring
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+### W12-pressed-ignores-public
+applied W12-pressed-ignores-public
+      Tests  4 failed | 87 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ [ 10, 10, 10, 10 ], …(2) ] to deeply equal [ [ 10, 10, 10, 10 ], …(2) ]
+list-item-press.spec.browser.test.ts:171 > mx-list-button-item > repo:RD-164 property 4: the public shape > should draw --md-list-item-container-shape at every press value
+list-item-press.spec.browser.test.ts:171 > mx-list-button-item with actions > repo:RD-164 property 4: the public shape > should draw --md-list-item-container-shape at every press value
+list-item-press.spec.browser.test.ts:171 > mx-list-link-item > repo:RD-164 property 4: the public shape > should draw --md-list-item-container-shape at every press value
+list-item-press.spec.browser.test.ts:171 > mx-list-link-item with actions > repo:RD-164 property 4: the public shape > should draw --md-list-item-container-shape at every press value
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+### W13-old-transition
+applied W13-old-transition
+      Tests  10 failed | 81 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ true, …(3) ] to deeply equal [ true, …(3) ]
+AssertionError: expected { …(3) } to deeply equal { properties: [ …(2) ], …(2) }
+AssertionError: the corner’s transition at rest: expected undefined to be defined
+list-item-press.spec.browser.test.ts:145 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:145 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:145 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:145 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:197 > mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:197 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:197 > mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:197 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:95 > mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+### W15-active-corner-kept
+applied W15-active-corner-kept
+      Tests  13 failed | 78 passed (91)
+ Test Files  2 failed | 2 passed (4)
+AssertionError: expected [ Array(2) ] to deeply equal [ true, [ true, true, true, true ] ]
+AssertionError: expected [ false, …(3) ] to deeply equal [ true, …(3) ]
+AssertionError: expected [ true, [ 16, 16, 16, 16 ] ] to deeply equal [ true, [ 4, 4, 4, 4 ] ]
+AssertionError: the corner’s transition at rest: expected undefined to be defined
+list-item-press.browser.test.ts:274 > repo:RD-164 property 7: the static item > should keep mx-list-item’s resting corners while it is pressed
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:145 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:145 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:145 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:145 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:95 > mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-button-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-link-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+### W16-second-press-registration
+applied W16-second-press-registration
+      Tests  no tests
+ Test Files  4 failed (4)
+Caused by: InvalidModificationError: Failed to execute 'registerProperty' on 'CSS': The name provided has already been registered.
+Error: Failed to import test file /workspaces/worktrees/d/packages/material-x/tests/list/list-item-press.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/d/packages/material-x/tests/list/list-item-press.spec.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/d/packages/material-x/tests/list/list-item.browser.test.ts
+Error: Failed to import test file /workspaces/worktrees/d/packages/material-x/tests/list/press-registration.browser.test.ts
+### W17a-listener-left
+applied W17a-listener-left
+      Tests  2 failed | 89 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ [ [ 'pointerup', true ], …(1) ], [] ] to deeply equal [ …(2) ]
+AssertionError: expected [ [ [ …(2) ], [] ], [] ] to deeply equal [ [ [ …(2) ], [] ], …(1) ]
+list-item-press.browser.test.ts:324 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+list-item-press.browser.test.ts:334 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+### W17b-listener-at-construction
+applied W17b-listener-at-construction
+      Tests  1 failed | 90 passed (91)
+ Test Files  1 failed | 3 passed (4)
+AssertionError: expected [ [ 'pointerup', true ], …(1) ] to deeply equal []
+list-item-press.browser.test.ts:317 > repo:RD-164 property 9: the document’s listeners > should add no listener at construction
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
