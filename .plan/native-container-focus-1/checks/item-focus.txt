@@ -1,0 +1,46 @@
+# The architect, slot h, 2026-12-11, on main at 642f29cc9. The probe: probes/item-focus.browser.test.ts.txt, with the row "should reach its native element and then the action with Tab" of tests/list/list-item-actions.browser.test.ts.
+# Each probe line: the shadow root's first root element, the document's activeElement, and the class of the shadow root's activeElement after focus() on the item. The mutation moves <slot class="actions" name="actions"> before the native element in both templates.
+
+-- chromium
+== unmutated, 642f29cc9
+{"engine":"chromium","firstRoot":"button.host","documentActive":"item","shadowActive":"host"}
+{"engine":"chromium","firstRoot":"a.host","documentActive":"item","shadowActive":"host"}
+      Tests  4 passed | 20 skipped (24)
+== mutated: the actions slot before the native element in both templates
+{"engine":"chromium","firstRoot":"slot.actions has-slotted","documentActive":"item","shadowActive":"host"}
+{"engine":"chromium","firstRoot":"slot.actions has-slotted","documentActive":"item","shadowActive":"host"}
+     × should reach its native element and then the action with Tab 345ms
+     × should reach its native element and then the action with Tab 153ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/list/list-item-actions.browser.test.ts:109 > mx-list-button-item with an action > should reach its native element and then the action with Tab
+ FAIL  |browser (chromium)| tests/list/list-item-actions.browser.test.ts:109 > mx-list-link-item with an action > should reach its native element and then the action with Tab
+      Tests  2 failed | 2 passed | 20 skipped (24)
+
+== unmutated, 642f29cc9
+-- firefox
+{"engine":"firefox","firstRoot":"button.host","documentActive":"item","shadowActive":"host"}
+{"engine":"firefox","firstRoot":"a.host","documentActive":"item","shadowActive":"host"}
+      Tests  4 passed | 20 skipped (24)
+-- webkit
+{"engine":"webkit","firstRoot":"button.host","documentActive":"item","shadowActive":"host"}
+{"engine":"webkit","firstRoot":"a.host","documentActive":"item","shadowActive":"host"}
+      Tests  4 passed | 20 skipped (24)
+== mutated: the actions slot before the native element in both templates
+-- firefox
+     × should reach its native element and then the action with Tab 493ms
+     × should reach its native element and then the action with Tab 288ms
+{"engine":"firefox","firstRoot":"slot.actions has-slotted","documentActive":"item","shadowActive":"host"}
+{"engine":"firefox","firstRoot":"slot.actions has-slotted","documentActive":"item","shadowActive":"host"}
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/list/list-item-actions.browser.test.ts:109 > mx-list-button-item with an action > should reach its native element and then the action with Tab
+ FAIL  |browser/firefox (firefox)| tests/list/list-item-actions.browser.test.ts:109 > mx-list-link-item with an action > should reach its native element and then the action with Tab
+      Tests  2 failed | 2 passed | 20 skipped (24)
+-- webkit
+{"engine":"webkit","firstRoot":"slot.actions has-slotted","documentActive":"item","shadowActive":"host"}
+{"engine":"webkit","firstRoot":"slot.actions has-slotted","documentActive":"item","shadowActive":"host"}
+     × should reach its native element and then the action with Tab 336ms
+     × should reach its native element and then the action with Tab 89ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/list/list-item-actions.browser.test.ts:109 > mx-list-button-item with an action > should reach its native element and then the action with Tab
+ FAIL  |browser/webkit (webkit)| tests/list/list-item-actions.browser.test.ts:109 > mx-list-link-item with an action > should reach its native element and then the action with Tab
+      Tests  2 failed | 2 passed | 20 skipped (24)
