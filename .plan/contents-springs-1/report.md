@@ -21,19 +21,19 @@
 
 ## Witnesses
 
-In Firefox, with the head's test files: [`checks/witnesses-firefox.txt`](checks/witnesses-firefox.txt).
+In Firefox: [`checks/witnesses-firefox.txt`](checks/witnesses-firefox.txt). Witnesses 1 and 3 ran with the head's test files at d39c12744. Witness 2 is in #728 r2's form, and ran on top of f105ce5b9, two runs of each state. — marks a state it wasn't run in.
 
-| State | 1: press | 2: group | 3: FAB |
+| State | 1: press | 2: group, r2 | 3: FAB |
 | --- | --- | --- | --- |
-| head | pass, pass | pass (34, 34, 34) | pass, pass |
-| M0: `src` at `5b774957c` | fail: 0, 2 | fail | fail: 2, 4 |
-| M1: the press spring on the host | fail: 0, 2 | pass | pass |
-| M2: the squeeze springs on the hosts | pass | **pass (33, 34, 33)** | pass |
-| M3: the FAB's level and transition on the host | pass | pass | fail: 2, 4 |
+| head | pass, pass | pass (40, 40; 40, 40) | pass, pass |
+| M0: `src` at `5b774957c` | fail: 0, 2 | fail (0, 0; 0, 0) | fail: 2, 4 |
+| M1: the press spring on the host | fail: 0, 2 | — | pass |
+| M2: the squeeze springs on the hosts | pass | fail (0, 0; 0, 0) | pass |
+| M3: the FAB's level and transition on the host | pass | — | fail: 2, 4 |
 
-### Witness 2 doesn't fail under its second change
+### Witness 2's form
 
-#728 says that witness 2 fails for the first and the last members when the squeeze springs move the members' hosts while the press value is on the native element. It doesn't: under M2, the first and the last members draw 33 new sizes in 40 frames, and the middle one 34. The pressed member's press spring runs on its native element in the same frames, unthrottled, and Firefox then updates the hosts' throttled squeeze animations at each frame too. The architect's probe moved every spring on the hosts, so it didn't read this case. The row fails at `5b774957c`, as #728 says, and the implementation moves the squeezes on the native element, as `RD-168` property 3 says. Whether witness 2 needs another form to tell property 3 apart, such as a group whose press doesn't run in the same frames, is the architect's ruling. No reading here says that a value moved on a native element misses a frame, so the plan's stopping condition isn't met.
+In its first form, witness 2 counted the three members for 40 frames from the press, and it passed under M2: the first and the last members drew 33 new sizes, and the middle one 34. The pressed member's press ran unthrottled on its native element in the same frames, and Firefox then drew the hosts' squeezes at each frame too. The architect ruled on the form in #728 r2 and the plan's _Witness 2's form_. The row now leaves the middle member's spring as it ships, slows the first and the last members' springs, and holds the press. It waits, reading style, until no animation of the middle member or its shadow tree runs, and checks that every animation still running moves the first or the last member's squeeze. It then counts the first and the last members' native elements for 40 frames. The counts are each member's new sizes in those frames.
 
 ## Suites
 

@@ -67,3 +67,39 @@ AssertionError: expected 2 to be greater than or equal to 20
 ## The group row's counts, with its assertion replaced by toEqual([]) to print them: first, middle, last member
 head: [ 34, 34, 34 ]
 M2:   [ 33, 34, 33 ]
+
+## Witness 2 in #728 r2's form, on 2026-12-12, at f105ce5b9 with the rewritten row, two runs of each state
+# MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project browser/firefox --reporter=verbose tests/button-group/button-group.browser.test.ts -t '#728'
+# The counts are the first and the last members', from a second run with the counts' assertion replaced by toEqual([]) to print them.
+### head, run 1
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+      Tests  1 passed | 39 skipped (40)
+counts: [ 40, 40 ]
+### head, run 2
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+      Tests  1 passed | 39 skipped (40)
+counts: [ 40, 40 ]
+### M0, run 1
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+   → expected [ false, false ] to deeply equal [ true, true ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 39 skipped (40)
+counts: [ +0, +0 ]
+### M0, run 2
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+   → expected [ false, false ] to deeply equal [ true, true ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 39 skipped (40)
+counts: [ +0, +0 ]
+### M2, run 1
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+   → expected [ false, false ] to deeply equal [ true, true ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 39 skipped (40)
+counts: [ +0, +0 ]
+### M2, run 2
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+   → expected [ false, false ] to deeply equal [ true, true ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 39 skipped (40)
+counts: [ +0, +0 ]
