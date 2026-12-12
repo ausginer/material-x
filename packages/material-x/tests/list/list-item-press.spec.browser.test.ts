@@ -127,16 +127,18 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
       'should be on the spring, and mix the corners by it, at %i ms',
       async (ms) => {
         const item = await mountItem(tag, { actions });
-        await pointerPress(implementationOf(item));
-        finishTransitions(item);
+        // The focus moves away, so that the corner at rest is the hovered one
+        // and not the focused one, which is the pressed one.
+        await pressHeld(item);
         seek(pressOf(item), ms);
         const value = pressValueOf(item);
         const [rest, pressed] = mixedValuesOf(containerOf(item));
 
         expect([
+          Math.abs(rest - pressed) >= 1,
           Math.abs(value - oracle(0, 0, 1, ms)) < BOUND,
           cornersNear(cornersOf(containerOf(item)), mix(rest, pressed, value)),
-        ]).toEqual([true, [true, true, true, true]]);
+        ]).toEqual([true, true, [true, true, true, true]]);
       },
     );
   });
@@ -157,13 +159,22 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
         Number(transition!.effect!.getComputedTiming().duration) / 2;
       const [rest, pressed] = mixedValuesOf(container);
 
+      // An engine reports a transition of `border-radius` as one per corner.
       expect([
-        transitionOf(container, 'border-radius'),
+        [
+          'border-top-left-radius',
+          'border-top-right-radius',
+          'border-bottom-right-radius',
+          'border-bottom-left-radius',
+        ].map((corner) => transitionOf(container, corner)),
         cornersNear(
           cornersOf(container),
           mix(rest, pressed, pressValueOf(item)),
         ),
-      ]).toEqual([undefined, [true, true, true, true]]);
+      ]).toEqual([
+        [undefined, undefined, undefined, undefined],
+        [true, true, true, true],
+      ]);
     });
   });
 
@@ -190,6 +201,36 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
         [10, 10, 10, 10],
         [10, 10, 10, 10],
       ]);
+    });
+  });
+
+  describe('repo:RD-167 property 2: a percentage in the public shape', () => {
+    it('should draw a --md-list-item-container-shape of 50% at every press value', async () => {
+      const item = await mountItem(tag, { actions });
+      item.style.setProperty('--md-list-item-container-shape', '50%');
+      await nextFrame();
+      finishTransitions(item);
+      await pointerPress(implementationOf(item));
+      const press = pressOf(item);
+      const corners = [
+        0,
+        139,
+        Number(press.effect!.getComputedTiming().endTime),
+      ].map((ms) => {
+        seek(press, ms);
+        const style = getComputedStyle(containerOf(item));
+
+        return [
+          style.borderTopLeftRadius,
+          style.borderTopRightRadius,
+          style.borderBottomRightRadius,
+          style.borderBottomLeftRadius,
+        ];
+      });
+
+      expect(corners).toEqual(
+        Array.from({ length: 3 }, () => ['50%', '50%', '50%', '50%']),
+      );
     });
   });
 
@@ -224,10 +265,12 @@ describe('repo:RD-164 property 2: a release mid-flight', () => {
   it('should continue from 1.0111 at +4.988 per second, with a continuous corner', async () => {
     const item = await mountItem('mx-list-button-item');
     const container = containerOf(item);
-    await pointerPress(implementationOf(item));
-    finishTransitions(item);
+    // The focus moves away, so that the corner at rest is the hovered one and
+    // not the focused one, which is the pressed one.
+    await pressHeld(item);
     const press = pressOf(item);
     seek(press, 100);
+    const [rest, pressed] = mixedValuesOf(container);
     const before = cornersOf(container);
     const at = pressValueOf(item);
     await commands.pointerRelease();
@@ -241,6 +284,7 @@ describe('repo:RD-164 property 2: a release mid-flight', () => {
     });
 
     expect([
+      Math.abs(rest - pressed) >= 1,
       Math.abs(at - 1.0111) < BOUND,
       release === press,
       Math.abs(continued[0] - at) < BOUND,
@@ -249,6 +293,7 @@ describe('repo:RD-164 property 2: a release mid-flight', () => {
       ),
       course.map((error) => error < BOUND),
     ]).toEqual([
+      true,
       true,
       false,
       true,

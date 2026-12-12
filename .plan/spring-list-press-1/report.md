@@ -134,3 +134,36 @@ Firefox's count includes one expected fail, which predates this unit. The node r
 ## `verify`
 
 Not yet run on the head when this report was written. The closing message gives its state.
+
+## Remediation of the feature proof
+
+On [#721's feature proof](../reviews/spring-list-press-1/feature-proof-claude.md) of `49256110c`, `reviewer-1`, and the plan's [rulings](spring-list-press-plan.md#feature-proofs-rulings), which implement [`repo:RD-167`](../decisions/RD-167.md) for `reviewer-2`. Read at `2b4291cc6`.
+
+### `reviewer-1`: L-2 and L-3 read the corners with the two values apart
+
+- **The change.** L-2 and L-3 press with `pressHeld`, as L-1 and L-10 do: the pointer stays on the item, the focus moves away, and the transitions that those changes start finish. For an unselected item, the resting corner is then the hovered 12px and the pressed one 16px. Each row also asserts that the two values are at least 1px apart, so it fails if a setup brings them together again.
+- **W2, `border-radius`'s transition kept** ([`checks/remediation-witnesses.txt`](checks/remediation-witnesses.txt)):
+  - Chromium: L-2 at 50, 139 and 250 ms for the two items without `actions` (6 rows), L-1 (2), L-10 (4) and L-13 (4).
+  - WebKit: L-2 (6), L-1 (2) and L-13 (4).
+  - Firefox: L-13 (4) only.
+- **Where W2 can't be shown by a corner, and why.** With `actions`, the corner is the host's own `border-radius`, and the press value is an animation on the same host. Without `actions`, the corner is on `.host`, which inherits the press value from the host's animation. A change that an animation makes on the element itself starts no CSS transition in any of the three engines. Firefox also starts none from a value that the element inherits from an animation, as #698 read. In those cases, keeping `border-radius`'s transition changes no corner that the rows read at any time that they seek, so no row that reads the course can fail. L-13 reads the declared transition list and fails in each engine for each item. L-10 is different: its selection change sets a new resting value, so under W2 each engine starts the four `border-*-radius` longhand transitions, for each item. L-10 reads them by their longhand names and fails W2 for each of the four items in each engine; see [_Remediation of the recheck_](#remediation-of-the-recheck).
+- **W15, the unselected pressed corner keyed on `:active` again,** fails L-2 at 139 ms, L-1 and L-10 for each of the four items in each engine (12 rows).
+- **L-3** reads its continuity with the values apart. W15 and W2 don't fail it, because a corner mixed from the same two values is continuous under either mutation. Its own witness, a release by `spring.set(0)`, is unchanged.
+
+### `reviewer-2`: `repo:RD-167`
+
+- **`src/list/press.runtime.ts`** registers `--_rest-container-shape` and `--_pressed-container-shape` with the syntax `<length-percentage>`, and its comment says why.
+- **Row L-19,** _"should draw a --md-list-item-container-shape of 50% at every press value"_, under `repo:RD-167` property 2, beside L-12, for L-12's four item cases. With `--md-list-item-container-shape: 50%`, each of the container's four corners computes to `50%` with the press seeked to 0 ms, 139 ms (1.0948) and its end (1). It is in `list-item-press.spec.browser.test.ts`, because L-12 is there. The ruling names `list-item-press.browser.test.ts`, which doesn't hold L-12.
+- **L-19's witness:** with the syntax back at `<length>`, the four L-19 rows fail in each engine and the file's other rows pass ([`checks/remediation-witnesses.txt`](checks/remediation-witnesses.txt)). No size reading is owed.
+
+### Runs
+
+- The button press files and `tests/list/`, in the `browser` and `spec` projects, one engine at a time: Chromium 1384 passed; Firefox and WebKit 1366 passed and 18 skipped ([`checks/remediation-suites-chromium.txt`](checks/remediation-suites-chromium.txt), [`-firefox`](checks/remediation-suites-firefox.txt), [`-webkit`](checks/remediation-suites-webkit.txt)). The list's and button's `press.node` rows pass.
+- `just fmt`, `just lint` and `just typecheck` in `packages/material-x`: clean. `oxfmt --check` on the changed files: clean.
+
+## Remediation of the recheck
+
+On [#721's recheck](../reviews/spring-list-press-1/recheck-claude.md) of `8544a03b6`, `recheck-1`. Read at `f4129c82b`.
+
+- **The change.** L-10 looks for a transition of each of the four corner longhands, `border-top-left-radius` to `border-bottom-left-radius`, where it looked for one of the `border-radius` shorthand. An engine reports a transition of `border-radius` as one per corner, so the shorthand's check couldn't fail.
+- **L-10, unmutated and under W2,** in each engine ([script](probes/recheck-l10.sh), [output](checks/recheck-l10.txt)). Unmutated, the file's 39 rows pass in Chromium, Firefox and WebKit. Under W2, L-10 fails for each of the four items in each engine: Chromium 16 rows and WebKit 16 (L-1, L-2 without `actions`, L-10 and L-13), Firefox 8 (L-10 and L-13). These match the recheck's `L10-longhand-W2` counts.
