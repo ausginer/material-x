@@ -65,6 +65,17 @@ export function useTabBehavior(
   // keyframes, so that a motion that starts while another runs starts over.
   let motion = false;
 
+  // A motion's state leaves when its animation ends or is cancelled. An
+  // element whose box returns after `display: none` starts its CSS animations
+  // again, so a state that stayed would replay the last motion, from where the
+  // former tab was then, each time the container is rendered again. Each
+  // state is named after its keyframes.
+  const endMotion = ({ animationName }: AnimationEvent) => {
+    toggleState(innards, animationName, false);
+  };
+  indicator.addEventListener('animationend', endMotion);
+  indicator.addEventListener('animationcancel', endMotion);
+
   const part: TabPart = {
     setTabStop(isTabStop) {
       setAttribute(target, 'tabindex', isTabStop ? null : '-1');

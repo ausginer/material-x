@@ -8,7 +8,12 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, resolveComputed, setReducedMotion } from '../browser.ts';
+import {
+  nextFrame,
+  resolveComputed,
+  setReducedMotion,
+  settleAnimations,
+} from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
 import {
   barOf,
@@ -89,6 +94,60 @@ describe('mx-tabs indicator motion', () => {
     // The former tab's motion, hidden with its indicator, runs out.
     expect(animationsOf(items[1]!).length).toBe(1);
   });
+
+  it('should draw the indicator in place when its container is shown again after the motion', async () => {
+    const { tabs, items } = await createTabs({ selected: 0, width: 800 });
+    select(items, items[2]!);
+    await nextFrame();
+    await settleAnimations(items[2]!);
+    // The motion's `animationend` arrives in the next frame.
+    await nextFrame();
+    const rest = indicatorOf(items[2]!).getBoundingClientRect().left;
+
+    tabs.style.display = 'none';
+    await nextFrame();
+    tabs.style.display = '';
+    await nextFrame();
+
+    expect([
+      animationsOf(items[2]!),
+      indicatorOf(items[2]!).getBoundingClientRect().left,
+    ]).toEqual([[], rest]);
+  });
+
+  describe.each(['after', 'during'] as const)(
+    'secondary tabs in a primary tab’s panel, %s the motion',
+    (moment) => {
+      it('should draw the indicator in place when the primary tab is selected again', async () => {
+        const outer = await createTabs({ labels: ['One', 'Two'], selected: 0 });
+        const inner = await createTabs({
+          variant: 'secondary',
+          selected: 0,
+          width: 800,
+        });
+        outer.panels[0]!.replaceChildren(inner.tabs);
+        await nextFrame();
+        const rest = indicatorOf(inner.items[3]!).getBoundingClientRect().left;
+        select(inner.items, inner.items[3]!);
+        await nextFrame();
+
+        if (moment === 'after') {
+          await settleAnimations(inner.items[3]!);
+          await nextFrame();
+        }
+
+        select(outer.items, outer.items[1]!);
+        await nextFrame();
+        select(outer.items, outer.items[0]!);
+        await nextFrame();
+
+        expect([
+          animationsOf(inner.items[3]!),
+          indicatorOf(inner.items[3]!).getBoundingClientRect().left,
+        ]).toEqual([[], rest]);
+      });
+    },
+  );
 
   describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
     it('should take no time', async () => {

@@ -21,10 +21,6 @@
 :host([layout='scrollable']) .bar {
   overflow-x: auto;
   scrollbar-width: none;
-
-  &::-webkit-scrollbar {
-    display: none;
-  }
 }
 
 /* Forced colors remove the divider's image, so it is a border. */

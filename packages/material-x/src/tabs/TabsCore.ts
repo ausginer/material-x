@@ -70,8 +70,9 @@ export function useTabsBehavior(
   });
 
   // Scrolls the bar along its inline axis, and nothing else, until the item
-  // is wholly in view. The engine rounds a scroll position to whole pixels,
-  // so the shift is rounded away from the item's edges.
+  // is wholly in view. Chromium and WebKit round a scroll position to whole
+  // pixels, and Firefox keeps the fraction, so the shift is rounded away from
+  // the item's edges: no engine then leaves part of the item out of view.
   const reveal = (item: TabItem) => {
     if (!scrollable) {
       return;

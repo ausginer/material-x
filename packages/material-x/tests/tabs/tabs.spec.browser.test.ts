@@ -31,6 +31,14 @@ import {
 
 const SECONDARY = 'md.comp.secondary-navigation-tab';
 
+/** Labels whose scrollable tabs are wider together than a 300px bar. */
+const SCROLLING_LABELS: readonly string[] = [
+  'First destination',
+  'Second destination',
+  'Third destination',
+  'Fourth destination',
+];
+
 /** Within a layout unit of the coarsest engine, 1/60px. */
 function near(actual: number, expected: number): boolean {
   return Math.abs(actual - expected) <= 1 / 60;
@@ -623,32 +631,53 @@ describe.each(['ltr', 'rtl'] as const)('mx-tabs layouts, %s', (dir) => {
     );
   });
 
-  it('should scroll a scrollable bar along its inline axis, with no scrollbar, the first tab at its leading edge', async () => {
-    const values = await resolveTab('primary', ['container.height']);
+  it('should scroll a scrollable bar along its inline axis, the first tab at its leading edge', async () => {
     const { tabs, items } = await createTabs({
       layout: 'scrollable',
-      labels: [
-        'First destination',
-        'Second destination',
-        'Third destination',
-        'Fourth destination',
-      ],
+      labels: SCROLLING_LABELS,
       width: 300,
       dir,
     });
     const bar = barOf(tabs);
     const [start] = span(implOf(items[0]!).getBoundingClientRect(), tabs);
 
-    expect([
-      bar.scrollWidth > bar.clientWidth,
-      bar.getBoundingClientRect().height,
-      bar.clientHeight,
-      start,
-    ]).toEqual([
-      true,
+    expect([bar.scrollWidth > bar.clientWidth, start]).toEqual([true, 0]);
+  });
+
+  /*
+   * No engine of the gate draws a scrollbar that takes block size by default:
+   * Playwright starts Chromium with hidden scrollbars, and Firefox and WebKit
+   * draw overlay scrollbars on Linux. WebKit draws a classic one, which takes
+   * block size, once a sheet styles `::-webkit-scrollbar`, and a page can't
+   * reach the bar's through `::part`. So the row adopts such a sheet into the
+   * container's shadow root, and fails in WebKit when the bar draws a
+   * scrollbar: 60px tall with a `clientHeight` of 48px. Chromium and Firefox
+   * keep their default.
+   */
+  it('should draw no scrollbar on a scrollable bar', async () => {
+    const values = await resolveTab('primary', ['container.height']);
+    const { tabs } = await createTabs({
+      layout: 'scrollable',
+      labels: SCROLLING_LABELS,
+      width: 300,
+      dir,
+    });
+    const classicScrollbar = new CSSStyleSheet();
+    classicScrollbar.replaceSync('.bar::-webkit-scrollbar { height: 12px }');
+    tabs.shadowRoot!.adoptedStyleSheets = [
+      ...tabs.shadowRoot!.adoptedStyleSheets,
+      classicScrollbar,
+    ];
+    // WebKit applies a scrollbar's new style when it builds the box again.
+    const bar = barOf(tabs);
+    tabs.style.display = 'none';
+    bar.getBoundingClientRect();
+    tabs.style.display = '';
+    await nextFrame();
+
+    expect([bar.getBoundingClientRect().height, bar.clientHeight]).toEqual([
       pixels(values['container.height']!),
       pixels(values['container.height']!),
-      0,
     ]);
   });
 });
