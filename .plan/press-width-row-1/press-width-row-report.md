@@ -23,7 +23,7 @@ Each reading is within `PIXEL`, 0.5px. A new helper, `widthsOf`, reads the width
 | Firefox  | 3 of 3 fail            | 12 pass                    | 15 pass   |
 | WebKit   | 3 of 3 fail            | 12 pass                    | 15 pass   |
 
-The mutation is #134 r1's. After the group settles, `standardGroup()` adopts into each member's shadow root a sheet that sets `.host { box-sizing: border-box; inline-size: <its resting width>px; }`. Under it, the settled padding rows still pass, and so do the Space row, the multiplier row, the extent rows and the task row. Only the width row fails. The mutation was applied only to a scratch copy of the test file, for these runs.
+The mutation is #134 r1's. After the group settles, `standardGroup()` adopts into each member's shadow root a sheet that sets `.host { box-sizing: border-box; inline-size: <its resting width>px; }`. Under it, the settled padding rows still pass, and so do the Space row, the multiplier row, the extent rows and the task row. Only the width row fails. The mutation was written into the test file for these runs, and the file was then restored from a copy saved before it. It isn't committed.
 
 ## Verification
 
