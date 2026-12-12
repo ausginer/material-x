@@ -1,0 +1,71 @@
+vitest run -c vitest.config.ts tests/list/list-item-press.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+ ❯ |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts (32 tests | 2 failed) 3076ms
+   ❯ repo:RD-164 property 3: a pointer held off mx-list-button-item, with actions false (1)
+     × should keep pressing while the pointer is off the item, and end at its release there 232ms
+   ❯ repo:RD-164 property 3: a pointer held off mx-list-button-item, with actions true (1)
+     × should keep pressing while the pointer is off the item, and end at its release there 106ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:38 > repo:RD-164 property 3: a pointer held off mx-list-button-item, with actions false > should keep pressing while the pointer is off the item, and end at its release there
+AssertionError: expected +0 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ tests/list/list-item-press.browser.test.ts:44:30
+     42|       await commands.pointerMove(x, y + 400, 3);
+     43|
+     44|       expect(targetOf(item)).toBe(1);
+       |                              ^
+     45|
+     46|       await commands.pointerRelease();
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +5ms     104ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:38 > repo:RD-164 property 3: a pointer held off mx-list-button-item, with actions true > should keep pressing while the pointer is off the item, and end at its release there
+AssertionError: expected +0 to be 1 // Object.is equality
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- 1[39m
+[31m+ 0[39m
+
+ ❯ tests/list/list-item-press.browser.test.ts:44:30
+     42|       await commands.pointerMove(x, y + 400, 3);
+     43|
+     44|       expect(targetOf(item)).toBe(1);
+       |                              ^
+     45|
+     46|       await commands.pointerRelease();
+
+
+Trace:
+  step   locator         start  duration  location
+  hover  locator('div')   +1ms      52ms  tests/support/browser-setup.ts:77:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 30 passed (32)
+   Start at  01:34:14
+   Duration  4.72s (tests 71%, import 16%, worker 12%, setup 2%)
+
+error: recipe `test` failed on line 73 with exit code 1
+
+real	0m6.112s
+user	0m5.658s
+sys	0m1.108s

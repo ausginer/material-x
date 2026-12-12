@@ -1,0 +1,67 @@
+vitest run -c vitest.config.ts tests/button-group/button-group-disabled.browser.test.ts tests/button-group/button-group-first-frame.browser.test.ts tests/button-group/button-group-focus.spec.browser.test.ts tests/button-group/button-group-late-switch.browser.test.ts tests/button-group/button-group-leave.browser.test.ts tests/button-group/button-group-order.browser.test.ts tests/button-group/button-group-rtl.browser.test.ts tests/button-group/button-group-rtl.spec.browser.test.ts tests/button-group/button-group-switch-order.browser.test.ts tests/button-group/button-group-target.browser.test.ts tests/button-group/button-group.browser.test.ts tests/button-group/button-group.spec.browser.test.ts tests/button/SwitchCore.browser.test.ts tests/button/button-disabled-press.browser.test.ts tests/button/button-label-breaks.browser.test.ts tests/button/button.browser.test.ts tests/button/button.color.spec.browser.test.ts tests/button/button.override.spec.browser.test.ts tests/button/button.spec.browser.test.ts tests/button/link-icon-button.browser.test.ts tests/button/link-icon-button.spec.browser.test.ts tests/button/outline-width.spec.browser.test.ts tests/button/press-wave.spec.browser.test.ts tests/button/press.browser.test.ts tests/button/press.node.test.ts tests/button/press.spec.browser.test.ts tests/button/split-button.browser.test.ts tests/button/split-button.spec.browser.test.ts tests/core/animations/ripple-wiring.browser.test.ts tests/core/animations/ripple.browser.test.ts tests/fab/fab-disabled-press.browser.test.ts tests/fab/fab-extended-transition.browser.test.ts tests/fab/fab.spec.browser.test.ts tests/fab/link-fab.browser.test.ts tests/fab/link-fab.spec.browser.test.ts tests/list/list-item-actions.browser.test.ts tests/list/list-item-opacity-tokens.node.test.ts tests/list/list-item-overflow.spec.browser.test.ts tests/list/list-item-press.browser.test.ts tests/list/list-item-press.spec.browser.test.ts tests/list/list-item-selected.browser.test.ts tests/list/list-item.browser.test.ts tests/list/list-item.spec.browser.test.ts tests/list/list-roles.browser.test.ts tests/list/press-registration.browser.test.ts tests/list/press.node.test.ts tests/list/sortable-list-item-order.browser.test.ts tests/list/sortable-list.browser.test.ts tests/list/sortable-list.spec.browser.test.ts tests/reduced-motion.browser.test.ts tests/reduced-motion-document.browser.test.ts tests/reduced-motion.node.test.ts tests/private-properties.browser.test.ts tests/press-target.browser.test.ts tests/custom-states-collected.browser.test.ts tests/axe.browser.test.ts tests/traits-baseline.browser.test.ts tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts tests/slotted-content.browser.test.ts tests/aria-own-value.browser.test.ts tests/manifest-exports.node.test.ts tests/package-entries.node.test.ts tests/core/hover-layer.spec.browser.test.ts tests/core/elevation.spec.browser.test.ts tests/forced-colors/forced-colors.spec.browser.test.ts tests/divider/divider.browser.test.ts tests/divider/divider.spec.browser.test.ts tests/search/search-view.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+ ❯ |node| tests/reduced-motion.node.test.ts (5 tests | 1 failed) 132ms
+   ❯ repo:RD-153 the built package (3)
+     × should name, in each multiplier of each sheet, the property that the document sheet’s rule sets 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |node| tests/reduced-motion.node.test.ts:123 > repo:RD-153 the built package > should name, in each multiplier of each sheet, the property that the document sheet’s rule sets
+AssertionError: expected [ 'tooltip/styles/main.css.js', …(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "tooltip/styles/main.css.js",
++   "tabs/styles/tab/main.css.js",
++ ]
+
+ ❯ tests/reduced-motion.node.test.ts:130:54
+    128|     // so a build that writes no multiplier fails here too.
+    129|     expect(names.size).toBeGreaterThan(10);
+    130|     expect(namingOther(names, multiplierOf(sheets))).toEqual([]);
+       |                                                      ^
+    131|   });
+    132|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 68 passed (69)
+      Tests  1 failed | 3863 passed | 11 skipped (3875)
+   Start at  01:16:36
+   Duration  242.22s (tests 97%, import 2%, worker 1%)
+
+error: recipe `test` failed on line 73 with exit code 1
+
+== Note by the reviewer
+The one failure above, reduced-motion.node, read tooltip/ and tabs/ build output left in the slot by another branch; neither has a source at 49256110c.
+After just clean-build, a rebuild and the removal of those two ignored directories, reduced-motion.node passed 5 of 5, and the five node files passed 149 rows besides it.
