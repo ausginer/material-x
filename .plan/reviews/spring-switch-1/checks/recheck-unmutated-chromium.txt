@@ -1,0 +1,35 @@
+# Affected files at d9d664ed8, unmutated, Chromium, with nothing else running, after material-x's just build (exit 0).
+# MX_TEST_ENGINES=chromium aube exec just test <the 49 files of checks/unmutated-chromium.txt's first line>
+vitest run -c vitest.config.ts tests/button/button-disabled-press.browser.test.ts tests/button/press-wave.spec.browser.test.ts tests/button/press.browser.test.ts tests/button/press.node.test.ts tests/button/press.spec.browser.test.ts tests/checkbox/checkbox.browser.test.ts tests/checkbox/checkbox.spec.browser.test.ts tests/core/animations/ripple-wiring.browser.test.ts tests/core/animations/ripple.browser.test.ts tests/core/elements/CheckableCore-a11y.browser.test.ts tests/core/elements/CheckableCore.browser.test.ts tests/core/elements/checkbox-radio.spec.browser.test.ts tests/core/press-target.spec.browser.test.ts tests/list/list-item-actions.browser.test.ts tests/list/list-item-opacity-tokens.node.test.ts tests/list/list-item-overflow.spec.browser.test.ts tests/list/list-item-press.browser.test.ts tests/list/list-item-press.spec.browser.test.ts tests/list/list-item-selected.browser.test.ts tests/list/list-item.browser.test.ts tests/list/list-item.spec.browser.test.ts tests/list/list-roles.browser.test.ts tests/list/press-registration.browser.test.ts tests/list/press.node.test.ts tests/list/sortable-list-item-order.browser.test.ts tests/list/sortable-list.browser.test.ts tests/list/sortable-list.spec.browser.test.ts tests/radio/radio.browser.test.ts tests/radio/radio.spec.browser.test.ts tests/switch/press-registration.browser.test.ts tests/switch/press.node.test.ts tests/switch/switch-a11y.browser.test.ts tests/switch/switch-motion.browser.test.ts tests/switch/switch-press.browser.test.ts tests/switch/switch-press.spec.browser.test.ts tests/switch/switch.browser.test.ts tests/switch/switch.spec.browser.test.ts tests/reduced-motion.browser.test.ts tests/reduced-motion-document.browser.test.ts tests/reduced-motion.node.test.ts tests/private-properties.browser.test.ts tests/press-target.browser.test.ts tests/fieldset-disabled.browser.test.ts tests/form-state-restore.browser.test.ts tests/validatable.browser.test.ts tests/custom-states-collected.browser.test.ts tests/axe.browser.test.ts tests/traits-baseline.browser.test.ts tests/forced-colors/forced-colors.spec.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+Token is deprecated:  md.sys.color.surface-tint
+
+ Test Files  49 passed (49)
+      Tests  2944 passed | 12 skipped (2956)
+   Start at  02:58:57
+   Duration  192.43s (tests 96%, import 2%, worker 1%)
+
+exit 0
