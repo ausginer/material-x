@@ -338,6 +338,27 @@ describe('repo:RD-166 property 2: the start of a drag', () => {
     expect([moved, targetOf(item)]).toEqual([0, 0]);
   });
 
+  it('should not press for a touch in its delay when the drag of the link starts, nor after its cancel', async () => {
+    const item = await mountItem('mx-list-link-item');
+    const link = implementationOf(item);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    touch(link, 'pointerdown');
+    vi.advanceTimersByTime(50);
+    // Playwright drives no touch drag, so the row dispatches the drag's start.
+    link.dispatchEvent(
+      new DragEvent('dragstart', {
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+      }),
+    );
+    vi.advanceTimersByTime(200);
+    const afterDelay = pressesOf(item).length;
+    touch(document, 'pointercancel');
+
+    expect([afterDelay, pressesOf(item).length]).toEqual([0, 0]);
+  });
+
   it('should keep the press of mx-list-link-item until the release when a listener cancels the drag', async () => {
     const item = await mountItem('mx-list-link-item');
     const controller = new AbortController();

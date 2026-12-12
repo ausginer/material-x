@@ -26,3 +26,11 @@ Input: `material-x/link-drag-press-1` at `f025872b1`, stacked on #721's head `49
 
 - `verify` on the pull request's head: pending when this was written.
 - Not read, as the plan says: Safari outside Playwright, and a drag by a pen or by touch.
+
+## Witness 5 (#722 r2)
+
+On `reviewer-1` of #726's [feature proof](../reviews/link-drag-press-1/feature-proof-claude.md), and #722 r2, which adds witness 5. Merged first: #721's head `8544a03b6`, with `RD-166`'s and `RD-167`'s paragraphs both kept in `RD-164.md`, and the reviewer's `4a7fd1429`.
+
+- **The row,** in `tests/list/list-item-press.browser.test.ts`, beside witness 1's row: _"should not press for a touch in its delay when the drag of the link starts, nor after its cancel"_. With `setTimeout` and `clearTimeout` faked, it dispatches a primary touch `pointerdown` on `mx-list-link-item`'s `<a>`, then an uncancelled `dragstart` on the `<a>` 50 ms later, and then advances 200 ms. It expects no press animation after the delay, and still none after the pointer's `pointercancel` on the document. Playwright drives no touch drag, so the row dispatches the events.
+- **The witness** ([`checks/witness-5.txt`](checks/witness-5.txt)): under M5, `releasePointer()` in place of `forget()` at the drag's start, the row fails in Chromium, Firefox and WebKit, and it is the only row of the two files that fails. Unmutated, the 64 rows of the two files pass in each engine.
+- **Suites on the merged tree:** the button press files and `tests/list/`, in the `browser` and `spec` projects: Chromium 1392 passed; Firefox and WebKit 1374 passed and 18 skipped ([`checks/suites-r2-chromium.txt`](checks/suites-r2-chromium.txt), [`-firefox`](checks/suites-r2-firefox.txt), [`-webkit`](checks/suites-r2-webkit.txt)). `just lint` and `just typecheck`: clean. `oxfmt --check` on the changed files: clean.
