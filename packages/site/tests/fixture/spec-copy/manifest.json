@@ -1,0 +1,39 @@
+{
+  "copyVersion": 1,
+  "store": { "release": "2000-01-01_00-00-00" },
+  "pages": [
+    {
+      "address": "components",
+      "slug": "components",
+      "title": "Components",
+      "release": "2000-01-01_00-00-00",
+      "tabs": [{ "name": "Tab 1", "url": "https://m3.material.io/components" }],
+      "sha256": "fixture"
+    },
+    {
+      "address": "components/fixture",
+      "slug": "fixture",
+      "title": "Fixture",
+      "release": "2000-01-01_00-00-00",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/fixture/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/fixture/specs"
+        }
+      ],
+      "sha256": "fixture"
+    },
+    {
+      "address": "components/left-out",
+      "slug": "left-out",
+      "title": "Left out",
+      "release": "2000-01-01_00-00-00",
+      "tabs": [],
+      "leftOut": "a page that the copy leaves out has no file"
+    }
+  ]
+}

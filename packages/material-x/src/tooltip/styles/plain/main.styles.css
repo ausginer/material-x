@@ -1,0 +1,16 @@
+/*
+ * The plain tooltip is centred above its anchor, and below it where there is
+ * no room above. Near the window's inline edges, it shifts to stay in the
+ * window. Text beyond its maximum height is clipped.
+ */
+[popover] {
+  margin-block-end: var(--_gap-trigger-tooltip);
+  padding: var(--_padding-vertical) var(--_padding-horizontal);
+  min-inline-size: var(--_min-width);
+  min-block-size: var(--_min-height);
+  max-inline-size: var(--_max-width);
+  max-block-size: var(--_max-height);
+  overflow: hidden;
+  position-area: top;
+  position-try-fallbacks: flip-block;
+}

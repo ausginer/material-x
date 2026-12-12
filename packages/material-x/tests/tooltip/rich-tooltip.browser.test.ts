@@ -1,0 +1,565 @@
+/**
+ * `repo:RD-155`: the long press, the persistent rich tooltip, the focus order,
+ * the role and the description, rows T10, T12, T14, T15 and T19 of
+ * `.plan/tooltip-1/tooltip-plan.md`.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame, slotChanged } from '../browser.ts';
+import { findRole } from '../search/search.a11y.ts';
+import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
+import {
+  actionsOf,
+  anchorOf,
+  BUTTON,
+  centreOf,
+  click,
+  countCloses,
+  createRichTooltip,
+  createTooltip,
+  focusedHost,
+  HIDE_DELAY,
+  hover,
+  HOVER_DELAY,
+  hoverAway,
+  ICON_BUTTON,
+  LONG_PRESS,
+  NATIVE_BUTTON,
+  popoverOf,
+  whenToggledClosed,
+  tab,
+  tabOnto,
+} from './tooltip.fixtures.ts';
+
+afterEach(async () => {
+  vi.useRealTimers();
+  await commands.pointerRelease().catch(() => {});
+  await hoverAway();
+});
+
+/** Fakes the timers that the tooltip waits on. */
+function fakeTimers(): void {
+  vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+}
+
+/** A `pointerType: 'touch'` pointer event of `type` at `target`. */
+function dispatchTouch(target: Element, type: 'pointerdown' | 'pointerup') {
+  target.dispatchEvent(
+    new PointerEvent(type, {
+      pointerType: 'touch',
+      bubbles: true,
+      composed: true,
+    }),
+  );
+}
+
+/**
+ * A cancelable `touchend` at `target`, as a touch's release dispatches it.
+ * A plain `Event`, because Firefox and WebKit on the desktop have no
+ * `TouchEvent` constructor. Returns whether its default was prevented.
+ */
+function dispatchTouchEnd(target: Element): boolean {
+  const event = new Event('touchend', {
+    bubbles: true,
+    cancelable: true,
+    composed: true,
+  });
+  target.dispatchEvent(event);
+
+  return event.defaultPrevented;
+}
+
+/** Counts the `click` events that reach `element`. */
+function countClicks(element: Element): { count: number } {
+  const counter = { count: 0 };
+  element.addEventListener('click', () => {
+    counter.count += 1;
+  });
+
+  return counter;
+}
+
+describe('mx-tooltip on a long press (T10)', () => {
+  beforeEach(fakeTimers);
+
+  it('should show at 500 ms of a touch on the anchor, and hide 1500 ms after it ends, on the pointer events', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS - 1);
+    const states = [host.open];
+    vi.advanceTimersByTime(1);
+    states.push(host.open);
+    dispatchTouch(anchor, 'pointerup');
+    vi.advanceTimersByTime(HIDE_DELAY - 1);
+    states.push(host.open);
+    vi.advanceTimersByTime(1);
+    states.push(host.open);
+
+    expect(states).toEqual([false, true, true, false]);
+  });
+
+  it('should show nothing for a touch shorter than 500 ms, on the pointer events', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS - 1);
+    dispatchTouch(anchor, 'pointerup');
+    vi.advanceTimersByTime(HIDE_DELAY * 2);
+
+    expect(host.open).toBe(false);
+  });
+
+  it("should prevent the default of the long press's touchend", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS);
+    dispatchTouch(anchor, 'pointerup');
+
+    expect(dispatchTouchEnd(anchor)).toBe(true);
+  });
+
+  it("should leave the default of a shorter touch's touchend", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS - 1);
+    dispatchTouch(anchor, 'pointerup');
+
+    expect(dispatchTouchEnd(anchor)).toBe(false);
+  });
+
+  it('should leave the default of the touchend of a touch after a long press', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS);
+    dispatchTouch(anchor, 'pointerup');
+    dispatchTouchEnd(anchor);
+    dispatchTouch(anchor, 'pointerdown');
+    dispatchTouch(anchor, 'pointerup');
+
+    expect(dispatchTouchEnd(anchor)).toBe(false);
+  });
+
+  // Only Chromium's touch input is held through CDP.
+  describe.runIf(server.browser === 'chromium')('with real touch input', () => {
+    it('should show at 500 ms of a held touch, not at 499 ms', async () => {
+      const host = await createTooltip(ICON_BUTTON);
+      const [x, y] = centreOf(anchorOf(host));
+      await commands.touch('touchStart', [x, y]);
+      vi.advanceTimersByTime(LONG_PRESS - 1);
+      const states = [host.open];
+      vi.advanceTimersByTime(1);
+      states.push(host.open);
+      await commands.touch('touchEnd');
+
+      expect(states).toEqual([false, true]);
+    });
+
+    it('should not click the anchor at the release of a long press, and hide 1500 ms after it with one close', async () => {
+      const host = await createTooltip(ICON_BUTTON);
+      const anchor = anchorOf(host);
+      const clicks = countClicks(anchor);
+      const closes = countCloses(host);
+      const [x, y] = centreOf(anchor);
+      await commands.touch('touchStart', [x, y]);
+      vi.advanceTimersByTime(LONG_PRESS);
+      await commands.touch('touchEnd');
+      await nextFrame();
+      vi.advanceTimersByTime(HIDE_DELAY - 1);
+      const states = [host.open];
+      const closed = whenToggledClosed(host);
+      vi.advanceTimersByTime(1);
+      states.push(host.open);
+
+      // The popover's `toggle`, which fires `close`, is a queued task.
+      if (!host.open) {
+        await closed;
+      }
+
+      expect({ states, clicks: clicks.count, closes: closes.count }).toEqual({
+        states: [true, false],
+        clicks: 0,
+        closes: 1,
+      });
+    });
+
+    it('should show nothing for a touch shorter than 500 ms, and click the anchor', async () => {
+      const host = await createTooltip(ICON_BUTTON);
+      const anchor = anchorOf(host);
+      const clicks = countClicks(anchor);
+      const [x, y] = centreOf(anchor);
+      await commands.touch('touchStart', [x, y]);
+      vi.advanceTimersByTime(LONG_PRESS - 1);
+      await commands.touch('touchEnd');
+      await nextFrame();
+      vi.advanceTimersByTime(HIDE_DELAY * 2);
+
+      expect({ open: host.open, clicks: clicks.count }).toEqual({
+        open: false,
+        clicks: 1,
+      });
+    });
+  });
+});
+
+describe('mx-rich-tooltip, persistent (T12)', () => {
+  beforeEach(fakeTimers);
+
+  it('should show nothing on hover, focus or a long press', async () => {
+    const host = await createRichTooltip({ persistent: true });
+    const anchor = anchorOf(host);
+    await hover(anchor);
+    vi.advanceTimersByTime(HOVER_DELAY);
+    await hoverAway();
+    await tabOnto(host);
+    dispatchTouch(anchor, 'pointerdown');
+    vi.advanceTimersByTime(LONG_PRESS);
+    dispatchTouch(anchor, 'pointerup');
+
+    expect(host.open).toBe(false);
+  });
+
+  it('should show on a click on the anchor, and close on a second', async () => {
+    const host = await createRichTooltip({ persistent: true });
+    await click(anchorOf(host));
+    const first = host.open;
+    await click(anchorOf(host));
+
+    expect([first, host.open]).toEqual([true, false]);
+  });
+
+  it('should close on a click on a page button outside, with one close, and the button should get the click', async () => {
+    const host = await createRichTooltip({ persistent: true });
+    const outside = document.createElement('button');
+    outside.textContent = 'Outside';
+    outside.style.cssText = 'position: fixed; inset-block-end: 0';
+    document.body.append(outside);
+    let clicks = 0;
+    outside.addEventListener('click', () => {
+      clicks += 1;
+    });
+    const closes = countCloses(host);
+    await click(anchorOf(host));
+    await click(outside);
+    vi.useRealTimers();
+    await nextFrame();
+
+    expect([host.open, closes.count, clicks]).toEqual([false, 1, 1]);
+  });
+
+  it('should close on Escape', async () => {
+    const host = await createRichTooltip({ persistent: true });
+    await click(anchorOf(host));
+    await userEvent.keyboard('{Escape}');
+
+    expect(host.open).toBe(false);
+  });
+
+  it('should stay open when the pointer stays away for 3000 ms', async () => {
+    const host = await createRichTooltip({ persistent: true });
+    await click(anchorOf(host));
+    await hoverAway();
+    vi.advanceTimersByTime(3000);
+
+    expect(host.open).toBe(true);
+  });
+
+  it('should keep a removal of persistent from an open tooltip until it closes, and then show on hover', async () => {
+    const host = await createRichTooltip({ persistent: true });
+    await click(anchorOf(host));
+    host.persistent = false;
+    await hoverAway();
+    vi.advanceTimersByTime(3000);
+    const before = host.open;
+    host.close();
+    await hover(anchorOf(host));
+    vi.advanceTimersByTime(HOVER_DELAY);
+
+    expect([before, host.open]).toEqual([true, true]);
+  });
+});
+
+describe('mx-rich-tooltip focus order (T14)', () => {
+  beforeEach(fakeTimers);
+
+  /** A rich tooltip with two actions and a page button after it. */
+  async function setUp() {
+    const host = await createRichTooltip({ actions: ['First', 'Second'] });
+    const next = document.createElement('button');
+    next.textContent = 'Next';
+    host.after(next);
+
+    return { host, next, actions: actionsOf(host) };
+  }
+
+  it('should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves', async () => {
+    const { host, next, actions } = await setUp();
+    await tabOnto(host);
+    const order = [focusedHost()];
+    await tab();
+    order.push(focusedHost());
+    await tab();
+    order.push(focusedHost());
+    await tab();
+    order.push(focusedHost());
+    vi.advanceTimersByTime(HIDE_DELAY - 1);
+    const before = host.open;
+    vi.advanceTimersByTime(1);
+
+    expect({ order, before, after: host.open }).toEqual({
+      order: [anchorOf(host), actions[0], actions[1], next],
+      before: true,
+      after: false,
+    });
+  });
+
+  it('should go back the same way by Shift+Tab', async () => {
+    const { host, next, actions } = await setUp();
+    await tabOnto(host);
+    await tab();
+    await tab();
+    await tab();
+    const order = [focusedHost()];
+    await tab(true);
+    order.push(focusedHost());
+    await tab(true);
+    order.push(focusedHost());
+    await tab(true);
+    order.push(focusedHost());
+
+    expect(order).toEqual([next, actions[1], actions[0], anchorOf(host)]);
+  });
+
+  it('should close on Escape on an action and focus the anchor', async () => {
+    const { host } = await setUp();
+    await tabOnto(host);
+    await tab();
+    await userEvent.keyboard('{Escape}');
+
+    expect([host.open, focusedHost()]).toEqual([false, anchorOf(host)]);
+  });
+
+  it('should focus the anchor on close() with focus on an action', async () => {
+    const { host } = await setUp();
+    await tabOnto(host);
+    await tab();
+    host.close();
+
+    expect([host.open, focusedHost()]).toEqual([false, anchorOf(host)]);
+  });
+
+  it('should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action', async () => {
+    const { host } = await setUp();
+    const plain = await createTooltip(NATIVE_BUTTON, 'Save the file');
+    plain.style.marginInlineStart = '300px';
+    await tabOnto(host);
+    await tab();
+    await hover(plain);
+    vi.advanceTimersByTime(HOVER_DELAY);
+
+    expect([host.open, plain.open, focusedHost()]).toEqual([
+      false,
+      true,
+      anchorOf(host),
+    ]);
+  });
+
+  it('should leave focus on a page button whose click closes a persistent tooltip with focus on an action', async () => {
+    const host = await createRichTooltip({
+      persistent: true,
+      actions: ['First'],
+    });
+    const outside = document.createElement('button');
+    outside.textContent = 'Outside';
+    outside.style.cssText = 'position: fixed; inset-block-end: 0';
+    document.body.append(outside);
+    await click(anchorOf(host));
+    actionsOf(host)[0]!.focus();
+    await click(outside);
+
+    expect([host.open, focusedHost()]).toEqual([false, outside]);
+  });
+});
+
+describe('mx-rich-tooltip role (T15)', () => {
+  it.each([
+    ['mx-tooltip', () => createTooltip()],
+    ['mx-rich-tooltip', () => createRichTooltip()],
+  ])('should give the popover of %s the role tooltip', async (_, create) => {
+    const host = await create();
+
+    expect(popoverOf(host).role).toBe('tooltip');
+  });
+
+  // The tree is read through CDP, which Playwright opens only in Chromium.
+  describe.runIf(server.browser === 'chromium')(
+    "Chromium's accessibility tree",
+    () => {
+      it('should expose an open plain tooltip as a tooltip node with its text', async () => {
+        const host = await createTooltip(ICON_BUTTON, 'Settings');
+        host.id = 'fixture';
+        host.show();
+        await nextFrame();
+        const tooltip = findRole(
+          await commands.readAccessibilityTree('#fixture', true),
+          'tooltip',
+        );
+
+        expect(tooltip?.name).toBe('Settings');
+      });
+
+      it("should expose an open rich tooltip's actions as button nodes below its tooltip node", async () => {
+        const host = await createRichTooltip({ actions: ['First', 'Second'] });
+        host.id = 'fixture';
+        host.show();
+        await nextFrame();
+        const tooltip = findRole(
+          await commands.readAccessibilityTree('#fixture'),
+          'tooltip',
+        )!;
+
+        const names = (node: AccessibilityNode): string[] =>
+          node.children.flatMap((child) =>
+            child.role === 'button' ? [child.name] : names(child),
+          );
+
+        expect(names(tooltip)).toEqual(['First', 'Second']);
+      });
+    },
+  );
+});
+
+describe('mx-tooltip describes its anchor (T19)', () => {
+  it("should set a plain tooltip's anchor's ariaDescribedByElements to its text elements, while closed", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+
+    expect([host.open, anchorOf(host).ariaDescribedByElements]).toEqual([
+      false,
+      [...host.querySelectorAll('[slot="supporting-text"]')],
+    ]);
+  });
+
+  it("should set a rich tooltip's anchor's list to its subhead, then its text, with no action", async () => {
+    const host = await createRichTooltip({ anchor: NATIVE_BUTTON });
+
+    expect(anchorOf(host).ariaDescribedByElements).toEqual([
+      host.querySelector('[slot="subhead"]'),
+      host.querySelector('[slot="supporting-text"]'),
+    ]);
+  });
+
+  it('should change the list when the slotted text changes', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const second = document.createElement('span');
+    second.slot = 'supporting-text';
+    host.append(second);
+    await slotChanged();
+
+    expect(anchorOf(host).ariaDescribedByElements).toEqual([
+      ...host.querySelectorAll('[slot="supporting-text"]'),
+    ]);
+  });
+
+  it("should keep the page's aria-describedby set before the tooltip connects", async () => {
+    const host = await createTooltip(
+      '<button aria-describedby="own">Save</button><span id="own">Own</span>',
+    );
+
+    expect(anchorOf(host).getAttribute('aria-describedby')).toBe('own');
+  });
+
+  it("should keep the page's ariaDescribedByElements set before the tooltip connects", async () => {
+    const own = document.createElement('span');
+    document.body.append(own);
+    const host = document.createElement('mx-tooltip');
+    host.innerHTML = `${NATIVE_BUTTON}<span slot="supporting-text">Text</span>`;
+    anchorOf(host).ariaDescribedByElements = [own];
+    document.body.append(host);
+    await nextFrame();
+
+    expect(anchorOf(host).ariaDescribedByElements).toEqual([own]);
+  });
+
+  it("should keep the page's ariaDescribedByElements set after, when the text changes", async () => {
+    const own = document.createElement('span');
+    document.body.append(own);
+    const host = await createTooltip(NATIVE_BUTTON);
+    anchorOf(host).ariaDescribedByElements = [own];
+    const second = document.createElement('span');
+    second.slot = 'supporting-text';
+    host.append(second);
+    await slotChanged();
+
+    expect(anchorOf(host).ariaDescribedByElements).toEqual([own]);
+  });
+
+  it("should keep the page's aria-describedby set after, when the text changes", async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    anchorOf(host).setAttribute('aria-describedby', 'own');
+    const second = document.createElement('span');
+    second.slot = 'supporting-text';
+    host.append(second);
+    await slotChanged();
+
+    expect(anchorOf(host).getAttribute('aria-describedby')).toBe('own');
+  });
+
+  it('should clear the list from an anchor moved out of the default slot', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    const anchor = anchorOf(host);
+    document.body.append(anchor);
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toBeNull();
+  });
+
+  it('should set the list on an anchor moved into the default slot', async () => {
+    const host = await createTooltip(NATIVE_BUTTON);
+    anchorOf(host).remove();
+    const anchor = document.createElement('button');
+    host.prepend(anchor);
+    await slotChanged();
+
+    expect(anchor.ariaDescribedByElements).toEqual([
+      host.querySelector('[slot="supporting-text"]'),
+    ]);
+  });
+
+  // The tree is read through CDP, which Playwright opens only in Chromium.
+  describe.runIf(server.browser === 'chromium')(
+    "Chromium's accessibility tree",
+    () => {
+      /** The description of the `button` node below `#fixture`. */
+      async function buttonDescription(): Promise<string | undefined> {
+        const tree: AccessibilityNode =
+          await commands.readAccessibilityTree('#fixture');
+
+        return findRole(tree, 'button')?.description;
+      }
+
+      it.each([
+        ['a native <button>', NATIVE_BUTTON],
+        ['an mx-icon-button', ICON_BUTTON],
+        ['an mx-button', BUTTON],
+      ])(
+        'should give the button node of %s the text as its description, while closed and while open',
+        async (_, anchor) => {
+          const host = await createTooltip(anchor, 'Opens the settings');
+          host.id = 'fixture';
+          await nextFrame();
+          const closed = await buttonDescription();
+          host.show();
+          await nextFrame();
+
+          expect([closed, await buttonDescription()]).toEqual([
+            'Opens the settings',
+            'Opens the settings',
+          ]);
+        },
+      );
+    },
+  );
+});

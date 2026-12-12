@@ -1,0 +1,64 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-trap-variants.browser.test.ts.txt`:
+// which structure of the wrapping host's shadow tree keeps Firefox's Tab from
+// being trapped by a slotted `display: contents` host that holds a button.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+
+customElements.define(
+  'probe-inner-three',
+  class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML =
+        '<style>:host { display: contents; }</style><button>Inner</button>';
+    }
+  },
+);
+
+const VARIANTS: Readonly<Record<string, string>> = {
+  'slot directly': '<style>:host { display: contents; }</style><slot></slot>',
+  'slot in a display: contents div': '<style>:host { display: contents; } div { display: contents; }</style><div><slot></slot></div>',
+  'slot display: inline': '<style>:host { display: contents; } slot { display: inline; }</style><slot></slot>',
+  'slot display: contents, popover after': '<style>:host { display: contents; }</style><slot></slot><div popover>P</div>',
+  'host display: inline': '<style>:host { display: inline; }</style><slot></slot>',
+};
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.id ? `#${active.id}` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+let n = 0;
+it('should read Tab order for each wrapper structure', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+  for (const [name, html] of Object.entries(VARIANTS)) {
+    const tag = `probe-outer-v${n++}`;
+    customElements.define(
+      tag,
+      class extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = html;
+        }
+      },
+    );
+    for (const anchor of ['<probe-inner-three></probe-inner-three>', '<span style="display: contents"><button>In span</button></span>']) {
+      document.body.innerHTML = `<button id="before">Before</button><${tag}>${anchor}</${tag}><button id="after">After</button>`;
+      await nextFrame();
+      document.querySelector<HTMLElement>('#before')!.focus();
+      const forward: string[] = [];
+      for (let i = 0; i < 2; i++) {
+        await userEvent.keyboard('{Tab}');
+        forward.push(deepActive());
+      }
+      lines.push(`${name}, ${anchor.startsWith('<span') ? 'light span' : 'shadow host'}: ${forward.join(' → ')}`);
+    }
+  }
+  throw new Error(`\n${lines.join('\n')}`);
+});

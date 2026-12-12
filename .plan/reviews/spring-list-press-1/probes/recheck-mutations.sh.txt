@@ -1,0 +1,40 @@
+#!/usr/bin/env bash
+# #721's recheck: the remediation's witnesses on list-item-press.spec.browser.test.ts,
+# each engine in turn, one run at a time. Restores src/ and the test file after each.
+set -u
+W=/workspaces/worktrees/e
+PKG="${W:?}/packages/material-x"
+OUT="${1:?}"
+MUTATE="${W:?}/.plan/spring-list-press-1/probes/mutate.py"
+FILE=tests/list/list-item-press.spec.browser.test.ts
+cd "${PKG:?}" || exit 1
+: > "${OUT:?}"
+
+restore() {
+  git -C "${W:?}" checkout -q -- packages/material-x/src "packages/material-x/${FILE:?}"
+}
+
+run() {
+  local engine="$1" name="$2"
+  echo "== ${engine} | ${name} | $(git -C "${W:?}" diff --stat | tail -1)" >> "${OUT:?}"
+  MX_TEST_ENGINES="${engine}" timeout 500 aube exec just test "${FILE:?}" 2>&1 \
+    | sed 's/\x1b\[[0-9;]*m//g' \
+    | grep -E "FAIL .*>|Tests  " | sed 's/.*| tests\/list\/list-item-press.spec.browser.test.ts:[0-9]* > //' | sort -u >> "${OUT:?}"
+  restore
+}
+
+l10_longhand() {
+  sed -i "s/transitionOf(container, 'border-radius'),/transitionOf(container, 'border-top-left-radius'),/" "${FILE:?}"
+  grep -q "'border-top-left-radius'" "${FILE:?}" || { echo "L-10 edit failed" >> "${OUT:?}"; exit 1; }
+}
+
+for engine in chromium firefox webkit; do
+  python3 "${MUTATE:?}" W2-border-radius-kept >/dev/null && run "${engine}" W2-border-radius-kept
+  python3 "${MUTATE:?}" W15-active-corner-kept >/dev/null && run "${engine}" W15-active-corner-kept
+  python3 "${MUTATE:?}" W3-release-by-set >/dev/null && run "${engine}" W3-release-by-set
+  sed -i "s/syntax: '<length-percentage>',/syntax: '<length>',/" src/list/press.runtime.ts && run "${engine}" L19-witness-length
+  l10_longhand && run "${engine}" L10-longhand-unmutated
+  l10_longhand && python3 "${MUTATE:?}" W2-border-radius-kept >/dev/null && run "${engine}" L10-longhand-W2
+done
+git -C "${W:?}" status --short >> "${OUT:?}"
+echo done >> "${OUT:?}"

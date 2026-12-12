@@ -159,13 +159,22 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
         Number(transition!.effect!.getComputedTiming().duration) / 2;
       const [rest, pressed] = mixedValuesOf(container);
 
+      // An engine reports a transition of `border-radius` as one per corner.
       expect([
-        transitionOf(container, 'border-radius'),
+        [
+          'border-top-left-radius',
+          'border-top-right-radius',
+          'border-bottom-right-radius',
+          'border-bottom-left-radius',
+        ].map((corner) => transitionOf(container, corner)),
         cornersNear(
           cornersOf(container),
           mix(rest, pressed, pressValueOf(item)),
         ),
-      ]).toEqual([undefined, [true, true, true, true]]);
+      ]).toEqual([
+        [undefined, undefined, undefined, undefined],
+        [true, true, true, true],
+      ]);
     });
   });
 

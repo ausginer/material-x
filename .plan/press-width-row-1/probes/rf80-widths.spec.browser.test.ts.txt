@@ -1,0 +1,45 @@
+// The architect's probe for #134 (repo:RF-80): the rendered widths of a
+// standard group's members under a real press, at rest, settled while the
+// middle member is pressed, and settled after the release, and the middle
+// member's inline padding after the release. Each width is the member's
+// `.host` box, which draws the button.
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button-group/button-group.ts';
+import '../../src/button/button.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  document.body.replaceChildren();
+});
+
+const widths = (group: Element) =>
+  [...group.children].map(
+    (member) =>
+      member.shadowRoot!.querySelector('.host')!.getBoundingClientRect().width,
+  );
+
+it('reads the members’ widths at rest, pressed and released', async () => {
+  document.body.innerHTML =
+    '<mx-button-group><mx-button>One</mx-button><mx-button>Two</mx-button><mx-button>Three</mx-button></mx-button-group>';
+  const group = document.querySelector('mx-button-group')!;
+  await nextFrame();
+  await settleAnimations(group);
+  const rest = widths(group);
+  const middle = group.children[1]!.shadowRoot!.querySelector('.host')!;
+  const box = middle.getBoundingClientRect();
+  await commands.pointerPress(
+    box.left + box.width / 2,
+    box.top + box.height / 2,
+  );
+  await settleAnimations(group);
+  const pressed = widths(group);
+  await commands.pointerRelease();
+  await settleAnimations(group);
+  const released = widths(group);
+  const padding = getComputedStyle(middle).paddingInlineStart;
+
+  console.log(JSON.stringify({ rest, pressed, released, padding }));
+  expect(pressed[1]).toBeGreaterThan(rest[1]!);
+});

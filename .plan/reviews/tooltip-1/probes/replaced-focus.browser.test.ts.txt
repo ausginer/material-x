@@ -1,0 +1,62 @@
+/**
+ * The reviewer's probe for #704: a transient rich tooltip, with focus on its
+ * first action by Tab, closed because another tooltip opens on hover. It
+ * reads where focus is, and which tooltip is open, after the second tooltip's
+ * hover delay and again 100 ms later.
+ */
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import {
+  actionsOf,
+  createRichTooltip,
+  createTooltip,
+  focusedHost,
+  hover,
+  HOVER_DELAY,
+  hoverAway,
+  NATIVE_BUTTON,
+  tab,
+  tabOnto,
+} from './tooltip.fixtures.ts';
+
+afterEach(async () => {
+  await hoverAway();
+  document.body.replaceChildren();
+});
+
+const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
+
+it('reads focus and the open tooltips when a hover replaces a rich tooltip that has focus on its action', async () => {
+  const rich = await createRichTooltip({ actions: ['First', 'Second'] });
+  const plain = await createTooltip(NATIVE_BUTTON, 'Save the file');
+  plain.style.marginInlineStart = '300px';
+  await nextFrame();
+  await tabOnto(rich);
+  await tab();
+  const [first] = actionsOf(rich);
+  const before = {
+    focus: focusedHost() === first ? 'first action' : String(focusedHost()?.tagName),
+    rich: rich.open,
+    plain: plain.open,
+  };
+
+  await hover(plain);
+  await wait(HOVER_DELAY + 50);
+  const label = (element: Element | null) =>
+    element === first
+      ? 'first action'
+      : element === rich.querySelector(':scope > :not([slot])')
+        ? 'rich anchor'
+        : element === document.body
+          ? 'body'
+          : String(element?.tagName);
+  const atDelay = { focus: label(focusedHost()), rich: rich.open, plain: plain.open };
+  await wait(100);
+  const later = { focus: label(focusedHost()), rich: rich.open, plain: plain.open };
+
+  console.log(JSON.stringify({ engine: navigator.userAgent.match(/(Chrome|Firefox|Safari)\/\S+/)?.[0], before, atDelay, later }));
+  expect(before).toEqual({ focus: 'first action', rich: true, plain: false });
+  // Prints the readings: the property 8 reading would keep the plain tooltip open.
+  expect({ atDelay, later }).toEqual({ atDelay: { plain: true }, later: { plain: true } });
+});

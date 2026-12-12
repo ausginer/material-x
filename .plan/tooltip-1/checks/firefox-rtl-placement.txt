@@ -1,0 +1,58 @@
+Readings of 2026-12-11 by the implementer, on de806afaa, for #704's verify run
+48604416134. Playwright's Firefox (firefox-1572) and Chromium (chromium-1254),
+MX_TEST_ENGINES=<engine>, a scratch browser test, deleted after the readings.
+Window 1280x720, left-to-right document unless a line says otherwise.
+
+1. mx-tooltip in a `position: fixed` div of `dir` at top 200px and
+   inset-inline-start 400px. Anchor: mx-icon-button, 40px wide. `pop` is the
+   popover's left edge, 63px wide. A centred popover's left is 828.5 in the
+   right-to-left frame.
+
+   Firefox, frame rtl:
+     as shipped (position-area: top, flip-block)        pop=-828.48
+     position-try-fallbacks: none                       pop=-828.48
+     justify-self: anchor-center                        pop=-828.48
+     .host { direction: ltr }                           pop=-828.48
+     :host { direction: ltr }                           pop= 828.48
+     <html dir=rtl>, as shipped                         pop= 828.47
+     frame position: absolute / static                  still mirrored
+     position-area: top span-all / block-start          pop=-828.48
+     position-area: top center / block-start center     pop= 851.52
+     position-area: top left                            pop=   0
+     position-area: top right                           pop= 543.05
+     position-area: none; left: anchor(left)            pop= 840 (the anchor's left, as written)
+   Firefox, frame ltr: every line places as Chromium does.
+
+2. Light DOM, no component: a `popover="manual"` div with position-anchor,
+   `position-area: top`, `inset: auto`, 60px wide, inside a div of dir
+   `parent`; a fixed 40px <button> at left 840 with the anchor-name, inside a
+   div of dir `anchor`.
+
+                       Firefox  Chromium   (left edge; top left / top right / top center)
+   parent ltr, anchor ltr   823   823      766/880/823 both
+   parent rtl, anchor ltr  -823   823      Firefox 0/554/857, Chromium 766/880/823
+   parent ltr, anchor rtl   823   823      766/880/823 both
+   parent rtl, anchor rtl  -823   823      Firefox 0/554/857, Chromium 766/880/823
+
+   Firefox resolves position-area by the direction of the popover's parent,
+   where the containing block is the window, whose direction is the root's.
+   The anchor's and the popover's own direction change nothing. Open as
+   Mozilla bug 2019601, "Anchor positioning issue: misplacing elements
+   (popovers) in RTL mode", read through a web search on 2026-12-11.
+
+3. T17's opening row, mx-tooltip at the window's top edge, where
+   flip-block places it below. Transitions paused at 0, then at 100 ms:
+
+   Firefox, top 0, as shipped           t0 scale=1 opacity=1, box 50.43px wide; t100 1 1, 63.18px
+   Firefox, top 200                     t0 0.8 0; t100 1.00209 0.984538
+   Firefox, top 0, fallbacks none       t0 0.8 0
+   Firefox, top 0, position-area bottom t0 0.8 0
+   Chromium, each of the four           t0 0.8 0; t100 1.00209 0.984538
+
+   Firefox's computed style of an element placed by a fallback option leaves
+   out its running transitions, while its box has them: 50.43px is 0.8 of
+   63.18px. The row now places both tooltips 200px from the top.
+
+4. WebKit, T17's opening row on mx-rich-tooltip (CI): transform-origin
+   serialized as 134.460938px against width / 2 = 134.4609375px. The row now
+   compares the origin as numbers.

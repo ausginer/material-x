@@ -1,0 +1,160 @@
+== chromium | W2-border-radius-kept |  1 file changed, 4 insertions(+), 2 deletions(-)
+      Tests  16 failed | 23 passed (39)
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+== chromium | W15-active-corner-kept |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  12 failed | 27 passed (39)
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+== chromium | W3-release-by-set |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 38 passed (39)
+repo:RD-164 property 2: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous corner
+== chromium | L19-witness-length |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  4 failed | 35 passed (39)
+mx-list-button-item > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+mx-list-button-item with actions > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+mx-list-link-item > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+mx-list-link-item with actions > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+== chromium | L10-longhand-unmutated |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  39 passed (39)
+== chromium | L10-longhand-W2 |  2 files changed, 5 insertions(+), 3 deletions(-)
+      Tests  16 failed | 23 passed (39)
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+== firefox | W2-border-radius-kept |  1 file changed, 4 insertions(+), 2 deletions(-)
+      Tests  4 failed | 35 passed (39)
+mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+== firefox | W15-active-corner-kept |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  12 failed | 27 passed (39)
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+== firefox | W3-release-by-set |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 38 passed (39)
+repo:RD-164 property 2: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous corner
+== firefox | L19-witness-length |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  4 failed | 35 passed (39)
+mx-list-button-item > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+mx-list-button-item with actions > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+mx-list-link-item > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+mx-list-link-item with actions > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+== firefox | L10-longhand-unmutated |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  39 passed (39)
+== firefox | L10-longhand-W2 |  2 files changed, 5 insertions(+), 3 deletions(-)
+      Tests  8 failed | 31 passed (39)
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+== webkit | W2-border-radius-kept |  1 file changed, 4 insertions(+), 2 deletions(-)
+      Tests  12 failed | 27 passed (39)
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+== webkit | W15-active-corner-kept |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  12 failed | 27 passed (39)
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item with actions > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item with actions > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+== webkit | W3-release-by-set |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  1 failed | 38 passed (39)
+repo:RD-164 property 2: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous corner
+== webkit | L19-witness-length |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  4 failed | 35 passed (39)
+mx-list-button-item > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+mx-list-button-item with actions > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+mx-list-link-item > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+mx-list-link-item with actions > repo:RD-167 property 2: a percentage in the public shape > should draw a --md-list-item-container-shape of 50% at every press value
+== webkit | L10-longhand-unmutated |  1 file changed, 1 insertion(+), 1 deletion(-)
+      Tests  39 passed (39)
+== webkit | L10-longhand-W2 |  2 files changed, 5 insertions(+), 3 deletions(-)
+      Tests  16 failed | 23 passed (39)
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+done

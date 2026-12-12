@@ -1,0 +1,24 @@
+# MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project <browser|browser/<engine>> tests/list/link-drag.browser.test.ts, from packages/material-x,
+# with probes/link-drag.browser.test.ts.txt copied to tests/list/link-drag.browser.test.ts and tests/list/list-item-press.fixtures.ts taken from 49256110c,
+# Playwright 2.10.0, Node v26.13.1, on 2026-12-12. pressed, moved and released: the target of the host's press value, null when nothing moved it.
+# active: the <a>'s :active. events: what reached the window up to the release, then up to the end.
+## #721's head 49256110c
+AssertionError: expected 'PROBE mx-list-link-item: pressed=1 mo…' to be '' // Object.is equality
+chromium: PROBE mx-list-link-item: pressed=1 moved=0 active=true released=0 active=false events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+AssertionError: expected 'PROBE mx-link-button: pressed=1 moved…' to be '' // Object.is equality
+chromium: PROBE mx-link-button: pressed=1 moved=0 active=true released=0 active=false events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+AssertionError: expected 'PROBE mx-list-link-item: pressed=1 mo…' to be '' // Object.is equality
+firefox: PROBE mx-list-link-item: pressed=1 moved=0 active=true released=0 active=true events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+AssertionError: expected 'PROBE mx-link-button: pressed=1 moved…' to be '' // Object.is equality
+firefox: PROBE mx-link-button: pressed=1 moved=0 active=true released=0 active=true events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+AssertionError: expected 'PROBE mx-list-link-item: pressed=1 mo…' to be '' // Object.is equality
+webkit: PROBE mx-list-link-item: pressed=1 moved=1 active=true released=1 active=true events=[pointerdown,dragstart,dragend] afterSecondClick=0 events=[pointerdown,dragstart,dragend,pointerup]
+AssertionError: expected 'PROBE mx-link-button: pressed=1 moved…' to be '' // Object.is equality
+webkit: PROBE mx-link-button: pressed=1 moved=1 active=true released=1 active=true events=[pointerdown,dragstart,dragend] afterSecondClick=0 events=[pointerdown,dragstart,dragend,pointerup]
+## origin/main f59553231, where mx-list-link-item's corner is keyed on :active and has no press value
+chromium: PROBE mx-list-link-item: pressed=null moved=null active=true released=null active=false events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=null events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+chromium: PROBE mx-link-button: pressed=1 moved=0 active=true released=0 active=false events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+firefox: PROBE mx-list-link-item: pressed=null moved=null active=true released=null active=true events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=null events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+firefox: PROBE mx-link-button: pressed=1 moved=0 active=true released=0 active=true events=[pointerdown,dragstart,pointercancel,dragend] afterSecondClick=0 events=[pointerdown,dragstart,pointercancel,dragend,pointerdown,pointerup]
+webkit: PROBE mx-list-link-item: pressed=null moved=null active=true released=null active=true events=[pointerdown,dragstart,dragend] afterSecondClick=null events=[pointerdown,dragstart,dragend,pointerup]
+webkit: PROBE mx-link-button: pressed=1 moved=1 active=true released=1 active=true events=[pointerdown,dragstart,dragend] afterSecondClick=0 events=[pointerdown,dragstart,dragend,pointerup]

@@ -1,0 +1,467 @@
+# #704 recheck at ba54b168d, slot d, 2026-12-12.
+
+## The affected files unmutated, Chromium (22 files: tests/tooltip without the visual file, axe, core/hidden, reduced-motion, traits-baseline, private-properties, visual-contracts.node, package-entries, manifest-exports, preflight-restore x2, button, press, link-icon-button, split-button, fab-disabled-press, navigation-item, search-bar)
+ Test Files  22 passed (22)
+      Tests  1199 passed | 2 skipped (1201)
+
+## Mutations, probes/recheck-mutations.py chromium
+## unmutated (all) [chromium] Tests  163 passed | 2 skipped (165)
+## display-contents (T5, Tab past a package anchor) [chromium] Tests  10 failed | 80 passed (90)
+  - rich-tooltip.browser.test.ts:225 > mx-rich-tooltip, persistent (T12) > should show on a click on the anchor, and close on a second
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a flex row with a gap
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a line of text
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a flex row with a gap
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a line of text
+## inline-flex (T5) [chromium] Tests  4 failed | 86 passed (90)
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+## no-position-anchor (T6, T7) [chromium] Tests  22 failed | 42 passed (64)
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor in the window
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor in the window
+  - rich-tooltip.spec.browser.test.ts:501 > mx-rich-tooltip placement in a right-to-left page (T7) > should be placed at the anchor’s corner with the anchor in the window
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above a native button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above a span of display: contents around a button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above an mx-icon-button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above the split button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, rtl (T6) > should be centred above a native button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, rtl (T6) > should be centred above a span of display: contents around a button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, rtl (T6) > should be centred above an mx-icon-button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, rtl (T6) > should be centred above the split button, the gap from it
+  - tooltip.spec.browser.test.ts:239 > mx-tooltip placement, ltr (T6) > should be below an anchor at the window’s top edge, the gap from it
+  - tooltip.spec.browser.test.ts:239 > mx-tooltip placement, rtl (T6) > should be below an anchor at the window’s top edge, the gap from it
+  - tooltip.spec.browser.test.ts:270 > mx-tooltip placement, ltr (T6) > should be placed below by a page’s position-area on the part impl
+  - tooltip.spec.browser.test.ts:270 > mx-tooltip placement, rtl (T6) > should be placed below by a page’s position-area on the part impl
+  - tooltip.spec.browser.test.ts:296 > mx-tooltip placement in a right-to-left page (T6) > should be centred above an mx-icon-button, the gap from it
+## no-plain-fallback (T6 top edge) [chromium] Tests  2 failed | 62 passed (64)
+  - tooltip.spec.browser.test.ts:239 > mx-tooltip placement, ltr (T6) > should be below an anchor at the window’s top edge, the gap from it
+  - tooltip.spec.browser.test.ts:239 > mx-tooltip placement, rtl (T6) > should be below an anchor at the window’s top edge, the gap from it
+## no-rich-fallbacks (T7 fallbacks) [chromium] Tests  6 failed | 58 passed (64)
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+## anchor-pointer-only (T8 gap) [chromium] Tests  1 failed | 89 passed (90)
+  - tooltip.browser.test.ts:155 > mx-tooltip on hover (T8, T20) > should stay open while the pointer is on the tooltip, across the gap
+## no-focus-visible (T9 click) [chromium] Tests  2 failed | 88 passed (90)
+  - tooltip.browser.test.ts:199 > mx-tooltip on focus (T9, T20) > should not show on a real click that focuses a native <button>
+  - tooltip.browser.test.ts:199 > mx-tooltip on focus (T9, T20) > should not show on a real click that focuses an mx-icon-button
+## focus-visible-on-anchor (T9 icon-button Tab) [chromium] Tests  16 failed | 74 passed (90)
+  - rich-tooltip.browser.test.ts:298 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+  - rich-tooltip.browser.test.ts:319 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+  - tooltip.browser.test.ts:189 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-fab
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-fab
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-navigation-item
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-search-bar
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-icon-button
+## no-touchend-cancel (T10) [chromium] Tests  2 failed | 88 passed (90)
+  - rich-tooltip.browser.test.ts:113 > mx-tooltip on a long press (T10) > should prevent the default of the long press's touchend
+  - rich-tooltip.browser.test.ts:161 > mx-tooltip on a long press (T10) > with real touch input > should not click the anchor at the release of a long press, and hide 1500 ms after it with one close
+## auto-transient (T11 menu) [chromium] Tests  1 failed | 89 passed (90)
+  - tooltip.browser.test.ts:274 > mx-tooltip, one at a time (T11) > should leave an open mx-menu open while a tooltip shows and hides
+## source-host (T14 Shift+Tab) [chromium] Tests  1 failed | 89 passed (90)
+  - rich-tooltip.browser.test.ts:319 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+## no-focus-return (T14 Escape) [chromium] Tests  3 failed | 87 passed (90)
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+## focus-return-always (T14 click) [chromium] Tests  1 failed | 89 passed (90)
+  - rich-tooltip.browser.test.ts:370 > mx-rich-tooltip focus order (T14) > should leave focus on a page button whose click closes a persistent tooltip with focus on an action
+## no-scale-transition (T17) [chromium] Tests  9 failed | 2 skipped (11)
+  - tooltip-motion.browser.test.ts:125 > mx-rich-tooltip motion (T17) > should scale and fade the container in on opening, and animate nothing else
+  - tooltip-motion.browser.test.ts:125 > mx-tooltip motion (T17) > should scale and fade the container in on opening, and animate nothing else
+  - tooltip-motion.browser.test.ts:132 > mx-rich-tooltip motion (T17) > should scale from 0.8 and fade from 0, from its centre
+  - tooltip-motion.browser.test.ts:132 > mx-tooltip motion (T17) > should scale from 0.8 and fade from 0, from its centre
+  - tooltip-motion.browser.test.ts:167 > mx-rich-tooltip motion (T17) > should scale and fade the container out on closing, and animate nothing else but its presence
+  - tooltip-motion.browser.test.ts:167 > mx-tooltip motion (T17) > should scale and fade the container out on closing, and animate nothing else but its presence
+  - tooltip-motion.browser.test.ts:199 > mx-rich-tooltip motion (T17) > should take no time to scale under reduced motion, and keep the fade’s
+  - tooltip-motion.browser.test.ts:199 > mx-tooltip motion (T17) > should take no time to scale under reduced motion, and keep the fade’s
+  - tooltip-motion.browser.test.ts:217 > mx-tooltip exit (T17) > should draw the container at its place, scaled between 0.8 and 1, partway through its exit
+## no-button-registration (T22) [chromium] Tests  12 failed | 78 passed (90)
+  - rich-tooltip.browser.test.ts:298 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+  - rich-tooltip.browser.test.ts:319 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+  - tooltip.browser.test.ts:189 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-icon-button
+## focus-return-requested-only (T14 hover (sixth amendment)) [chromium] Tests  1 failed | 89 passed (90)
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+## no-close-event (T10 release, T11, T13) [chromium] Tests  5 failed | 85 passed (90)
+  - rich-tooltip.browser.test.ts:161 > mx-tooltip on a long press (T10) > with real touch input > should not click the anchor at the release of a long press, and hide 1500 ms after it with one close
+  - rich-tooltip.browser.test.ts:234 > mx-rich-tooltip, persistent (T12) > should close on a click on a page button outside, with one close, and the button should get the click
+  - tooltip.browser.test.ts:140 > mx-tooltip on hover (T8, T20) > should hide 1500 ms after the pointer leaves, with one close
+  - tooltip.browser.test.ts:239 > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+  - tooltip.browser.test.ts:321 > mx-tooltip open state (T13) > should close on close(), with one close
+## double-close-event (T10 release, T11, T13) [chromium] Tests  5 failed | 85 passed (90)
+  - rich-tooltip.browser.test.ts:161 > mx-tooltip on a long press (T10) > with real touch input > should not click the anchor at the release of a long press, and hide 1500 ms after it with one close
+  - rich-tooltip.browser.test.ts:234 > mx-rich-tooltip, persistent (T12) > should close on a click on a page button outside, with one close, and the button should get the click
+  - tooltip.browser.test.ts:140 > mx-tooltip on hover (T8, T20) > should hide 1500 ms after the pointer leaves, with one close
+  - tooltip.browser.test.ts:239 > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+  - tooltip.browser.test.ts:321 > mx-tooltip open state (T13) > should close on close(), with one close
+
+## Mutations, probes/recheck-mutations.py firefox
+## unmutated (all) [firefox] Tests  143 passed | 11 expected fail | 11 skipped (165)
+## display-contents (T5, Tab past a package anchor) [firefox] Tests  11 failed | 71 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:298 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+  - rich-tooltip.browser.test.ts:319 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a flex row with a gap
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a line of text
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a flex row with a gap
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a line of text
+## inline-flex (T5) [firefox] Tests  4 failed | 78 passed | 8 skipped (90)
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+## no-position-anchor (T6, T7) [firefox] Tests  13 failed | 41 passed | 10 expected fail (64)
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor in the window
+  - rich-tooltip.spec.browser.test.ts:501 > mx-rich-tooltip placement in a right-to-left page (T7) > should be placed at the anchor’s corner with the anchor in the window
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above a native button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above a span of display: contents around a button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above an mx-icon-button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above the split button, the gap from it
+  - tooltip.spec.browser.test.ts:240 > mx-tooltip placement, ltr (T6) > should be below an anchor at the window’s top edge, the gap from it
+  - tooltip.spec.browser.test.ts:258 > mx-tooltip placement, rtl (T6) > should stay in the window with an anchor at the window’s start edge
+  - tooltip.spec.browser.test.ts:271 > mx-tooltip placement, ltr (T6) > should be placed below by a page’s position-area on the part impl
+  - tooltip.spec.browser.test.ts:296 > mx-tooltip placement in a right-to-left page (T6) > should be centred above an mx-icon-button, the gap from it
+## no-plain-fallback (T6 top edge) [firefox] Tests  1 failed | 52 passed | 11 expected fail (64)
+  - tooltip.spec.browser.test.ts:240 > mx-tooltip placement, ltr (T6) > should be below an anchor at the window’s top edge, the gap from it
+## no-rich-fallbacks (T7 fallbacks) [firefox] Tests  3 failed | 50 passed | 11 expected fail (64)
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+## anchor-pointer-only (T8 gap) [firefox] Tests  1 failed | 81 passed | 8 skipped (90)
+  - tooltip.browser.test.ts:155 > mx-tooltip on hover (T8, T20) > should stay open while the pointer is on the tooltip, across the gap
+## no-focus-visible (T9 click) [firefox] Tests  2 failed | 80 passed | 8 skipped (90)
+  - tooltip.browser.test.ts:199 > mx-tooltip on focus (T9, T20) > should not show on a real click that focuses a native <button>
+  - tooltip.browser.test.ts:199 > mx-tooltip on focus (T9, T20) > should not show on a real click that focuses an mx-icon-button
+## focus-visible-on-anchor (T9 icon-button Tab) [firefox] Tests  16 failed | 66 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:298 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+  - rich-tooltip.browser.test.ts:319 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+  - tooltip.browser.test.ts:189 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-fab
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-fab
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-navigation-item
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-search-bar
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-icon-button
+## no-touchend-cancel (T10) [firefox] Tests  1 failed | 81 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:113 > mx-tooltip on a long press (T10) > should prevent the default of the long press's touchend
+## auto-transient (T11 menu) [firefox] Tests  1 failed | 81 passed | 8 skipped (90)
+  - tooltip.browser.test.ts:274 > mx-tooltip, one at a time (T11) > should leave an open mx-menu open while a tooltip shows and hides
+## source-host (T14 Shift+Tab) [firefox] Tests  5 failed | 77 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:298 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+  - rich-tooltip.browser.test.ts:319 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+## no-focus-return (T14 Escape) [firefox] Tests  3 failed | 79 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+## focus-return-always (T14 click) [firefox] Tests  1 failed | 81 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:370 > mx-rich-tooltip focus order (T14) > should leave focus on a page button whose click closes a persistent tooltip with focus on an action
+## no-scale-transition (T17) [firefox] Tests  6 failed | 2 passed | 3 skipped (11)
+  - tooltip-motion.browser.test.ts:125 > mx-rich-tooltip motion (T17) > should scale and fade the container in on opening, and animate nothing else
+  - tooltip-motion.browser.test.ts:125 > mx-tooltip motion (T17) > should scale and fade the container in on opening, and animate nothing else
+  - tooltip-motion.browser.test.ts:132 > mx-rich-tooltip motion (T17) > should scale from 0.8 and fade from 0, from its centre
+  - tooltip-motion.browser.test.ts:132 > mx-tooltip motion (T17) > should scale from 0.8 and fade from 0, from its centre
+  - tooltip-motion.browser.test.ts:199 > mx-rich-tooltip motion (T17) > should take no time to scale under reduced motion, and keep the fade’s
+  - tooltip-motion.browser.test.ts:199 > mx-tooltip motion (T17) > should take no time to scale under reduced motion, and keep the fade’s
+## no-button-registration (T22) [firefox] Tests  12 failed | 70 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:298 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+  - rich-tooltip.browser.test.ts:319 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+  - tooltip.browser.test.ts:189 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-icon-button
+## focus-return-requested-only (T14 hover (sixth amendment)) [firefox] Tests  1 failed | 81 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+## no-close-event (T10 release, T11, T13) [firefox] Tests  4 failed | 78 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:234 > mx-rich-tooltip, persistent (T12) > should close on a click on a page button outside, with one close, and the button should get the click
+  - tooltip.browser.test.ts:140 > mx-tooltip on hover (T8, T20) > should hide 1500 ms after the pointer leaves, with one close
+  - tooltip.browser.test.ts:239 > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+  - tooltip.browser.test.ts:321 > mx-tooltip open state (T13) > should close on close(), with one close
+## double-close-event (T10 release, T11, T13) [firefox] Tests  4 failed | 78 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:234 > mx-rich-tooltip, persistent (T12) > should close on a click on a page button outside, with one close, and the button should get the click
+  - tooltip.browser.test.ts:140 > mx-tooltip on hover (T8, T20) > should hide 1500 ms after the pointer leaves, with one close
+  - tooltip.browser.test.ts:239 > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+  - tooltip.browser.test.ts:321 > mx-tooltip open state (T13) > should close on close(), with one close
+
+## Mutations, probes/recheck-mutations.py webkit
+## unmutated (all) [webkit] Tests  152 passed | 13 skipped (165)
+## display-contents (T5, Tab past a package anchor) [webkit] Tests  9 failed | 73 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a flex row with a gap
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a line of text
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a flex row with a gap
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a line of text
+## inline-flex (T5) [webkit] Tests  4 failed | 78 passed | 8 skipped (90)
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with a native <button> > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a flex column that stretches its items
+  - tooltip.browser.test.ts:84 > mx-tooltip as a layout item (T5) > with an mx-icon-button > should keep the anchor's box, and make the host's box the anchor's, in a grid of fixed columns
+## no-position-anchor (T6, T7) [webkit] Tests  22 failed | 40 passed | 2 skipped (64)
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor in the window
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor in the window
+  - rich-tooltip.spec.browser.test.ts:501 > mx-rich-tooltip placement in a right-to-left page (T7) > should be placed at the anchor’s corner with the anchor in the window
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above a native button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above a span of display: contents around a button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above an mx-icon-button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, ltr (T6) > should be centred above the split button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, rtl (T6) > should be centred above a native button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, rtl (T6) > should be centred above a span of display: contents around a button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, rtl (T6) > should be centred above an mx-icon-button, the gap from it
+  - tooltip.spec.browser.test.ts:231 > mx-tooltip placement, rtl (T6) > should be centred above the split button, the gap from it
+  - tooltip.spec.browser.test.ts:240 > mx-tooltip placement, ltr (T6) > should be below an anchor at the window’s top edge, the gap from it
+  - tooltip.spec.browser.test.ts:240 > mx-tooltip placement, rtl (T6) > should be below an anchor at the window’s top edge, the gap from it
+  - tooltip.spec.browser.test.ts:271 > mx-tooltip placement, ltr (T6) > should be placed below by a page’s position-area on the part impl
+  - tooltip.spec.browser.test.ts:271 > mx-tooltip placement, rtl (T6) > should be placed below by a page’s position-area on the part impl
+  - tooltip.spec.browser.test.ts:296 > mx-tooltip placement in a right-to-left page (T6) > should be centred above an mx-icon-button, the gap from it
+## no-plain-fallback (T6 top edge) [webkit] Tests  2 failed | 60 passed | 2 skipped (64)
+  - tooltip.spec.browser.test.ts:240 > mx-tooltip placement, ltr (T6) > should be below an anchor at the window’s top edge, the gap from it
+  - tooltip.spec.browser.test.ts:240 > mx-tooltip placement, rtl (T6) > should be below an anchor at the window’s top edge, the gap from it
+## no-rich-fallbacks (T7 fallbacks) [webkit] Tests  6 failed | 56 passed | 2 skipped (64)
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, ltr (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom edge
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s bottom inline-end corner
+  - rich-tooltip.spec.browser.test.ts:485 > mx-rich-tooltip placement, rtl (T7) > should be placed at the anchor’s corner with the anchor at the window’s inline-end edge
+## anchor-pointer-only (T8 gap) [webkit] Tests  1 failed | 81 passed | 8 skipped (90)
+  - tooltip.browser.test.ts:155 > mx-tooltip on hover (T8, T20) > should stay open while the pointer is on the tooltip, across the gap
+## no-focus-visible (T9 click) [webkit] Tests  2 failed | 80 passed | 8 skipped (90)
+  - tooltip.browser.test.ts:199 > mx-tooltip on focus (T9, T20) > should not show on a real click that focuses a native <button>
+  - tooltip.browser.test.ts:199 > mx-tooltip on focus (T9, T20) > should not show on a real click that focuses an mx-icon-button
+## focus-visible-on-anchor (T9 icon-button Tab) [webkit] Tests  16 failed | 66 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:298 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+  - rich-tooltip.browser.test.ts:319 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+  - tooltip.browser.test.ts:189 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-fab
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-fab
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-navigation-item
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-search-bar
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-icon-button
+## no-touchend-cancel (T10) [webkit] Tests  1 failed | 81 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:113 > mx-tooltip on a long press (T10) > should prevent the default of the long press's touchend
+## auto-transient (T11 menu) [webkit] Tests  1 failed | 81 passed | 8 skipped (90)
+  - tooltip.browser.test.ts:274 > mx-tooltip, one at a time (T11) > should leave an open mx-menu open while a tooltip shows and hides
+## source-host (T14 Shift+Tab) [webkit] Tests  82 passed | 8 skipped (90)
+## no-focus-return (T14 Escape) [webkit] Tests  3 failed | 79 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+## focus-return-always (T14 click) [webkit] Tests  1 failed | 81 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:370 > mx-rich-tooltip focus order (T14) > should leave focus on a page button whose click closes a persistent tooltip with focus on an action
+## no-scale-transition (T17) [webkit] Tests  6 failed | 2 passed | 3 skipped (11)
+  - tooltip-motion.browser.test.ts:125 > mx-rich-tooltip motion (T17) > should scale and fade the container in on opening, and animate nothing else
+  - tooltip-motion.browser.test.ts:125 > mx-tooltip motion (T17) > should scale and fade the container in on opening, and animate nothing else
+  - tooltip-motion.browser.test.ts:132 > mx-rich-tooltip motion (T17) > should scale from 0.8 and fade from 0, from its centre
+  - tooltip-motion.browser.test.ts:132 > mx-tooltip motion (T17) > should scale from 0.8 and fade from 0, from its centre
+  - tooltip-motion.browser.test.ts:199 > mx-rich-tooltip motion (T17) > should take no time to scale under reduced motion, and keep the fade’s
+  - tooltip-motion.browser.test.ts:199 > mx-tooltip motion (T17) > should take no time to scale under reduced motion, and keep the fade’s
+## no-button-registration (T22) [webkit] Tests  12 failed | 70 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:298 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+  - rich-tooltip.browser.test.ts:319 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+  - rich-tooltip.browser.test.ts:336 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+  - rich-tooltip.browser.test.ts:345 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+  - tooltip.browser.test.ts:189 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-icon-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-button
+  - tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-icon-button
+## focus-return-requested-only (T14 hover (sixth amendment)) [webkit] Tests  1 failed | 81 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:354 > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+## no-close-event (T10 release, T11, T13) [webkit] Tests  4 failed | 78 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:234 > mx-rich-tooltip, persistent (T12) > should close on a click on a page button outside, with one close, and the button should get the click
+  - tooltip.browser.test.ts:140 > mx-tooltip on hover (T8, T20) > should hide 1500 ms after the pointer leaves, with one close
+  - tooltip.browser.test.ts:239 > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+  - tooltip.browser.test.ts:321 > mx-tooltip open state (T13) > should close on close(), with one close
+## double-close-event (T10 release, T11, T13) [webkit] Tests  4 failed | 78 passed | 8 skipped (90)
+  - rich-tooltip.browser.test.ts:234 > mx-rich-tooltip, persistent (T12) > should close on a click on a page button outside, with one close, and the button should get the click
+  - tooltip.browser.test.ts:140 > mx-tooltip on hover (T8, T20) > should hide 1500 ms after the pointer leaves, with one close
+  - tooltip.browser.test.ts:239 > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+  - tooltip.browser.test.ts:321 > mx-tooltip open state (T13) > should close on close(), with one close
+
+## The merges: lines that the merge result removes from each parent, per file that git show --cc lists
+### f068fb841
+packages/material-x/src/button/ButtonCore.ts: -p1 5 -p2 0
+packages/material-x/tests/reduced-motion.browser.test.ts: -p1 10 -p2 0
+packages/material-x/tests/support/visual-contracts.node.ts: -p1 2 -p2 0
+### ba54b168d
+packages/material-x/files.json: -p1 0 -p2 0
+packages/material-x/package.json: -p1 0 -p2 0
+packages/material-x/preflight-restore.css: -p1 0 -p2 0
+packages/material-x/src/react.ts: -p1 0 -p2 0
+packages/material-x/tests/__snapshots__/traits-baseline.json: -p1 114 -p2 0
+packages/material-x/tests/axe.browser.test.ts: -p1 0 -p2 0
+packages/material-x/tests/reduced-motion.browser.test.ts: -p1 0 -p2 0
+packages/material-x/tests/support/visual-contracts.node.test.ts: -p1 0 -p2 0
+packages/material-x/tests/support/visual-contracts.node.ts: -p1 0 -p2 0
+packages/material-x/tests/traits-baseline.browser.test.ts: -p1 0 -p2 0
+### ba54b168d traits-baseline.json, element by element against both parents: 50 elements (45 and 48 in the parents), none missing or extra; no instanceOf value changed or dropped; every added instanceOf key is false; every other field equal; sorted by tag.
+
+## #705 (c7a0e7e4d) against the images approved at a5485eea7, by blob
+changed tooltip-forced-colors-chromium-linux.png
+same tooltip-plain-below-chromium-linux.png
+same tooltip-plain-chromium-linux.png
+same tooltip-plain-long-chromium-linux.png
+same tooltip-rich-action-focused-chromium-linux.png
+same tooltip-rich-chromium-linux.png
+same tooltip-rich-one-action-chromium-linux.png
+same tooltip-rich-rtl-chromium-linux.png
+
+## #705's images against the reference screenshots of verify run 48901145797's chromium job on ba54b168d (artifact 'screenshots'), probes/cmp.py
+tooltip-forced-colors-chromium-linux.png (640, 320) (640, 320) differing pixels: 0
+tooltip-plain-below-chromium-linux.png (240, 120) (240, 120) differing pixels: 0
+tooltip-plain-chromium-linux.png (240, 120) (240, 120) differing pixels: 0
+tooltip-plain-long-chromium-linux.png (400, 200) (400, 200) differing pixels: 0
+tooltip-rich-action-focused-chromium-linux.png (520, 320) (520, 320) differing pixels: 0
+tooltip-rich-chromium-linux.png (520, 320) (520, 320) differing pixels: 0
+tooltip-rich-one-action-chromium-linux.png (520, 320) (520, 320) differing pixels: 0
+tooltip-rich-rtl-chromium-linux.png (520, 320) (520, 320) differing pixels: 0
+
+## V7 (tooltip-rich-action-focused), columns x 84-99 at rows 120 (container edge at x 93), 180, 196 (the ring at x 88-90), 215-224; probes/png.py
+120 ffffff ffffff ffffff fefefe fdfdfd fbfbfb f8f8f8 f0f0f0 dbdbdb eeefe3 eeefe3 eeefe3 eeefe3 eeefe3 eeefe3 eeefe3
+180 ffffff ffffff ffffff fefefe fdfdfd fbfbfb f8f8f8 f0f0f0 dbdbdb 9aa18d 586249 586249 586249 a8ac9b eeefe3 eeefe3
+196 ffffff ffffff ffffff fefefe 5f6850 586249 586249 e9e9e8 dbdbdb dee1d0 dde0cf dde0cf dde0cf dde0cf dde0cf dde0cf
+215 ffffff ffffff ffffff fefefe fdfdfd fbfbfb f9f9f9 f2f2f2 dddddd d2d2cd eeefe3 eeefe3 edeee1 9aa08d 586249 586249
+218 ffffff ffffff ffffff fefefe fdfdfd fcfcfc fafafa f6f6f6 e9e9e9 d2d2d2 bdbdbb ecede1 eeefe3 eeefe3 eeefe3 eeefe3
+220 ffffff ffffff ffffff ffffff fefefe fcfcfc fbfbfb f8f8f8 f2f2f2 e5e5e5 cccccc b3b3b3 c9cac4 eeefe3 eeefe3 eeefe3
+222 ffffff ffffff ffffff ffffff fefefe fdfdfd fcfcfc fafafa f7f7f7 f2f2f2 e7e7e7 d5d5d5 c0c0c0 adadad acadab d6d7ce
+224 ffffff ffffff ffffff ffffff ffffff fefefe fdfdfd fcfcfc fafafa f8f8f8 f4f4f4 efefef e4e4e4 d7d7d7 c5c5c5 b6b6b6
+
+## T10's real-touch rows in Chromium, probes/t10-repeat.sh 30 11
+# alone
+1:       Tests  3 passed | 33 skipped (36) 
+2:       Tests  3 passed | 33 skipped (36) 
+3:       Tests  3 passed | 33 skipped (36) 
+4:       Tests  3 passed | 33 skipped (36) 
+5:       Tests  3 passed | 33 skipped (36) 
+6:       Tests  3 passed | 33 skipped (36) 
+7:       Tests  3 passed | 33 skipped (36) 
+8:       Tests  3 passed | 33 skipped (36) 
+9:       Tests  3 passed | 33 skipped (36) 
+10:       Tests  3 passed | 33 skipped (36) 
+11:       Tests  3 passed | 33 skipped (36) 
+12:       Tests  3 passed | 33 skipped (36) 
+13:       Tests  3 passed | 33 skipped (36) 
+14:       Tests  3 passed | 33 skipped (36) 
+15:       Tests  3 passed | 33 skipped (36) 
+16:       Tests  3 passed | 33 skipped (36) 
+17:       Tests  3 passed | 33 skipped (36) 
+18:       Tests  3 passed | 33 skipped (36) 
+19:       Tests  3 passed | 33 skipped (36) 
+20:       Tests  3 passed | 33 skipped (36) 
+21:       Tests  3 passed | 33 skipped (36) 
+22:       Tests  3 passed | 33 skipped (36) 
+23:       Tests  3 passed | 33 skipped (36) 
+24:       Tests  3 passed | 33 skipped (36) 
+25:       Tests  3 passed | 33 skipped (36) 
+26:       Tests  3 passed | 33 skipped (36) 
+27:       Tests  3 passed | 33 skipped (36) 
+28:       Tests  3 passed | 33 skipped (36) 
+29:       Tests  3 passed | 33 skipped (36) 
+30:       Tests  3 passed | 33 skipped (36) 
+# with 11 busy loops
+1:       Tests  3 passed | 33 skipped (36) 
+2:       Tests  3 passed | 33 skipped (36) 
+3:       Tests  3 passed | 33 skipped (36) 
+4:       Tests  3 passed | 33 skipped (36) 
+5:       Tests  3 passed | 33 skipped (36) 
+6:       Tests  3 passed | 33 skipped (36) 
+7:       Tests  3 passed | 33 skipped (36) 
+8:       Tests  3 passed | 33 skipped (36) 
+9:       Tests  3 passed | 33 skipped (36) 
+10:       Tests  3 passed | 33 skipped (36) 
+11:       Tests  3 passed | 33 skipped (36) 
+12:       Tests  3 passed | 33 skipped (36) 
+13:       Tests  3 passed | 33 skipped (36) 
+14:       Tests  3 passed | 33 skipped (36) 
+15:       Tests  3 passed | 33 skipped (36) 
+16:       Tests  3 passed | 33 skipped (36) 
+17:       Tests  3 passed | 33 skipped (36) 
+18:       Tests  3 passed | 33 skipped (36) 
+19:       Tests  3 passed | 33 skipped (36) 
+20:       Tests  3 passed | 33 skipped (36) 
+21:       Tests  3 passed | 33 skipped (36) 
+22:       Tests  3 passed | 33 skipped (36) 
+23:       Tests  3 passed | 33 skipped (36) 
+24:       Tests  3 passed | 33 skipped (36) 
+25:       Tests  3 passed | 33 skipped (36) 
+26:       Tests  3 passed | 33 skipped (36) 
+27:       Tests  3 passed | 33 skipped (36) 
+28:       Tests  3 passed | 33 skipped (36) 
+29:       Tests  3 passed | 33 skipped (36) 
+30:       Tests  3 passed | 33 skipped (36) 

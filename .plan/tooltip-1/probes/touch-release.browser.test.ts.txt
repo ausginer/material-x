@@ -1,0 +1,55 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/touch-release.browser.test.ts.txt`:
+// what a touch released on a tooltip's anchor does to an open `hint` popover,
+// in Chromium alone, whose touch input Playwright holds through CDP. Real
+// timers. (1) A page `<button>` and a `hint` popover shown after the touch
+// starts, held 100, 700 and 1200 ms, with no listener's `preventDefault()`
+// and with one on `pointerdown`, `pointerup`, `touchstart` or `touchend`:
+// the events the button receives, the popover's state in each, and after.
+// (2) `mx-tooltip` around an `mx-icon-button`, held 700 ms: open before the
+// release, and 100 ms after it.
+import { it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+
+const wait = async (ms: number) => await new Promise((r) => setTimeout(r, ms));
+
+it('probe', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+
+  for (const hold of [100, 700, 1200]) {
+    for (const prevent of ['none', 'pointerdown', 'pointerup', 'touchstart', 'touchend']) {
+      document.body.innerHTML = '<button id="a" style="margin:100px">A</button><div id="p" popover="hint">Tip</div>';
+      const a = document.getElementById('a')!;
+      const p = document.getElementById('p')!;
+      const log: string[] = [];
+      for (const type of ['pointerdown', 'touchstart', 'pointerup', 'pointercancel', 'touchend', 'contextmenu', 'click']) {
+        a.addEventListener(type, (e) => {
+          log.push(`${type}:${p.matches(':popover-open') ? 'open' : 'closed'}`);
+          if (type === prevent) e.preventDefault();
+        }, { passive: false });
+      }
+      const r = a.getBoundingClientRect();
+      await commands.touch('touchStart', [r.x + 5, r.y + 5]);
+      p.showPopover();
+      await wait(hold);
+      await commands.touch('touchEnd');
+      await wait(100);
+      lines.push(`(1) hold ${hold} ms, preventDefault on ${prevent}: ${log.join(' ')}; after ${p.matches(':popover-open') ? 'open' : 'closed'}`);
+    }
+  }
+
+  document.body.innerHTML = '<mx-tooltip style="margin:100px"><mx-icon-button aria-label="S">S</mx-icon-button><span slot="supporting-text">Settings</span></mx-tooltip>';
+  await nextFrame();
+  const tooltip = document.querySelector('mx-tooltip')!;
+  const r = tooltip.getBoundingClientRect();
+  await commands.touch('touchStart', [r.x + r.width / 2, r.y + r.height / 2]);
+  await wait(700);
+  const before = tooltip.open;
+  await commands.touch('touchEnd');
+  await wait(100);
+  lines.push(`(2) mx-tooltip, mx-icon-button, hold 700 ms: open before the release ${before}, 100 ms after it ${tooltip.open}`);
+
+  throw new Error(`\n${lines.join('\n')}`);
+});

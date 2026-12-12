@@ -1,0 +1,66 @@
+# size-limit --json, Brotli bytes, in packages/material-x after `aube exec just size --json` built aa10ce931's source, before the merge of origin/main
+# head: the source as committed
+badge/badge	1528
+button/button	6021
+button/icon-button	6286
+button/link-button	6032
+button/link-icon-button	6428
+button/switch-button	6567
+button/switch-icon-button	6997
+button/split-button	9731
+button-group/button-group	4232
+button-group/connected-button-group	5628
+card/card	1571
+card/link-card	4149
+card/button-card	4049
+checkbox/checkbox	5431
+dialog/dialog	3816
+divider/divider	1178
+fab/fab	5091
+fab/link-fab	5140
+icon/icon	926
+loading-indicator/loading-indicator	4424
+menu/menu	4663
+menu/menu-item	2329
+navigation/navigation-bar	1866
+navigation/navigation-item	4579
+navigation/navigation-rail	2743
+progress-indicator/linear-progress-indicator	2936
+progress-indicator/circular-progress-indicator	3487
+list/list	799
+list/list-item	3225
+list/list-button-item	6060
+list/list-link-item	6315
+list/sortable-list	10635
+radio/radio	4855
+search/search-bar	3876
+search/search-view	4211
+select/option	2399
+select/select	9475
+slider/slider	4573
+switch/switch	5547
+text-field/multiline-text-field	5346
+text-field/text-field	9924
+tooltip/rich-tooltip	3252
+tooltip/tooltip	2497
+top-app-bar/top-app-bar	1820
+complete	48010
+
+# complete without the tooltips: files.json's runtime list without tooltip/tooltip and tooltip/rich-tooltip, the same source
+complete	46785
+
+# without the native element's registration: the import of nativeElements.ts and its set() removed from ButtonCore.ts, FABCore.ts, navigation-item.ts and search-bar.ts, the same source
+button/button	6006
+button/icon-button	6273
+button/link-button	6038
+button/link-icon-button	6409
+button/switch-button	6568
+button/switch-icon-button	7005
+button/split-button	9694
+fab/fab	5079
+fab/link-fab	5131
+navigation/navigation-item	4561
+search/search-bar	3866
+complete	48010
+
+# the built tooltip/tooltip.js imports ../core/utils/useCore.js, ./styles/main.css.js, ./styles/plain/main.css.js, ./tooltip.tpl.html.js, ./useTooltipBehavior.js and @ydinjs/core/element.js; useTooltipBehavior.js imports ../core/utils/nativeElements.js, @ydinjs/core/controllers/useEvents.js and @ydinjs/core/element.js. No element's module.

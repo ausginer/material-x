@@ -62,6 +62,18 @@ const LABEL_SLOT = '<span slot="label">Name</span>';
 /** A search view's back button, and its results with their status. */
 const SEARCH_VIEW_CONTENT = `<mx-icon-button slot="lead" aria-label="Back">${ICON}</mx-icon-button><p role="status">2 results</p><mx-list><mx-list-link-item href="#a">A</mx-list-link-item><mx-list-link-item href="#b">B</mx-list-link-item></mx-list>`;
 
+/** A rich tooltip's anchor, subhead, text and action. */
+const RICH_TOOLTIP_CONTENT =
+  '<mx-button>Share</mx-button><span slot="subhead">Shared albums</span><span slot="supporting-text">Anyone with the link can add photos.</span><mx-button slot="action" color="text">Learn more</mx-button>';
+
+function showTooltip(fixture: HTMLElement): void {
+  fixture
+    .querySelector<HTMLElementTagNameMap['mx-tooltip']>(
+      'mx-tooltip, mx-rich-tooltip',
+    )!
+    .show();
+}
+
 function openSearchView(fixture: HTMLElement): void {
   fixture.querySelector('mx-search-view')!.showModal();
 }
@@ -602,6 +614,25 @@ const ROWS: Readonly<Record<string, readonly Row[]>> = {
       state: 'open, full-screen, with a close button',
       html: `<mx-dialog layout="full-screen"><mx-icon-button slot="close" aria-label="Close">${ICON}</mx-icon-button>${DIALOG_CONTENT}</mx-dialog>`,
       change: openDialog,
+    },
+  ],
+  'mx-tooltip': [
+    {
+      state: 'open, around an icon button',
+      html: `<mx-tooltip><mx-icon-button aria-label="Settings">${ICON}</mx-icon-button><span slot="supporting-text">Settings</span></mx-tooltip>`,
+      change: showTooltip,
+    },
+  ],
+  'mx-rich-tooltip': [
+    {
+      state: 'open, with a subhead, a text and an action',
+      html: `<mx-rich-tooltip>${RICH_TOOLTIP_CONTENT}</mx-rich-tooltip>`,
+      change: showTooltip,
+    },
+    {
+      state: 'open, persistent',
+      html: `<mx-rich-tooltip persistent>${RICH_TOOLTIP_CONTENT}</mx-rich-tooltip>`,
+      change: showTooltip,
     },
   ],
   'mx-snackbar': [

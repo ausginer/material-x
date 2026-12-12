@@ -1,0 +1,22 @@
+# node ../../.plan/dev-server-lookup-1/probes/optimizer-source.ts, from packages/macros
+# at origin/main f59553231, Vite 8.4.0-beta.1, Node v26.13.1, on 2026-12-11; two runs
+## run 1
+cold, no index.html
+  dependency.ts, dependency/mark.js: resolves to node_modules/.vite/deps/dependency_mark__js.js; isOptimizedDepFile true; entry 'dependency/mark.js' in discovered; src node_modules/dependency/mark.js; sibling exists
+  own.ts, @ydinjs/macros/bind.js: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js; isOptimizedDepFile true; entry '@ydinjs/macros/bind.js' in discovered; src node_modules/@ydinjs/macros/bind.js; sibling exists
+cold, cache removed, index.html
+  dependency.ts, dependency/mark.js: resolves to node_modules/.vite/deps/dependency_mark__js.js; isOptimizedDepFile true; entry 'dependency/mark.js' in discovered; src node_modules/dependency/mark.js; sibling exists
+  own.ts, @ydinjs/macros/bind.js: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js; isOptimizedDepFile true; entry '@ydinjs/macros/bind.js' in optimized; src node_modules/@ydinjs/macros/bind.js; sibling exists
+warm, the cache that the previous servers wrote
+  dependency.ts, dependency/mark.js: resolves to node_modules/.vite/deps/dependency_mark__js.js; isOptimizedDepFile true; entry 'dependency/mark.js' in optimized; src node_modules/dependency/mark.js; sibling exists
+  own.ts, @ydinjs/macros/bind.js: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js; isOptimizedDepFile true; entry '@ydinjs/macros/bind.js' in optimized; src node_modules/@ydinjs/macros/bind.js; sibling exists
+## run 2
+cold, no index.html
+  dependency.ts, dependency/mark.js: resolves to node_modules/.vite/deps/dependency_mark__js.js; isOptimizedDepFile true; entry 'dependency/mark.js' in discovered; src node_modules/dependency/mark.js; sibling exists
+  own.ts, @ydinjs/macros/bind.js: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js; isOptimizedDepFile true; entry '@ydinjs/macros/bind.js' in discovered; src node_modules/@ydinjs/macros/bind.js; sibling exists
+cold, cache removed, index.html
+  dependency.ts, dependency/mark.js: resolves to node_modules/.vite/deps/dependency_mark__js.js; isOptimizedDepFile true; entry 'dependency/mark.js' in discovered; src node_modules/dependency/mark.js; sibling exists
+  own.ts, @ydinjs/macros/bind.js: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js; isOptimizedDepFile true; entry '@ydinjs/macros/bind.js' in optimized; src node_modules/@ydinjs/macros/bind.js; sibling exists
+warm, the cache that the previous servers wrote
+  dependency.ts, dependency/mark.js: resolves to node_modules/.vite/deps/dependency_mark__js.js; isOptimizedDepFile true; entry 'dependency/mark.js' in optimized; src node_modules/dependency/mark.js; sibling exists
+  own.ts, @ydinjs/macros/bind.js: resolves to node_modules/.vite/deps/@ydinjs_macros_bind__js.js; isOptimizedDepFile true; entry '@ydinjs/macros/bind.js' in optimized; src node_modules/@ydinjs/macros/bind.js; sibling exists

@@ -1,0 +1,19 @@
+# MX_TEST_ENGINES=<engine> aube exec vitest run --project <spec|spec/<engine>> tests/button/rf80-widths.spec.browser.test.ts --silent=false, from packages/material-x,
+# with probes/rf80-widths.spec.browser.test.ts.txt copied to tests/button/rf80-widths.spec.browser.test.ts
+# at origin/main f59553231, Playwright 2.10.0, Node v26.13.1, on 2026-12-12; widths in px of each member's .host box
+## chromium
+{"rest":[57.25,58.8125,68.640625],"pressed":[54.84375,63.59375,66.234375],"released":[57.25,58.8125,68.640625],"padding":"16px"}
+      Tests  1 passed (1)
+## firefox
+{"rest":[57.25,58.80000305175781,68.63333129882812],"pressed":[54.850006103515625,63.59999084472656,66.23333740234375],"released":[57.25,58.80000305175781,68.63333129882812],"padding":"16px"}
+      Tests  1 passed (1)
+## webkit
+{"rest":[57.25,58.8125,68.640625],"pressed":[54.84375,63.59375,66.234375],"released":[57.25,58.8125,68.640625],"padding":"16px"}
+      Tests  1 passed (1)
+# The mutation that #134 r1 names, in Chromium only: after the resting widths are read, a sheet adopted into
+# each member's shadow root sets `.host { box-sizing: border-box; inline-size: <its resting width>px; }`, and the
+# probe also prints the middle member's padding while pressed.
+## chromium, mutated
+pressed padding 18.4px
+{"rest":[57.25,58.8125,68.640625],"pressed":[57.25,58.8125,68.640625],"released":[57.25,58.8125,68.640625],"padding":"16px"}
+      Tests  1 failed (1)
