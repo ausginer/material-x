@@ -1,0 +1,82 @@
+# #714 at 57798f256 (recorded at a2e74a2e4) against #714 at a6511baac, which the feature proof approved, and against verify's capture on 7d4a3ce9d (run 48906892159, artifact 'screenshots'). Slot e, 2026-12-12.
+
+## Blobs, a6511baac -> 57798f256
+CHANGED link-tabs-section-bar 0f4e5ae7ba 8f6cc795d5
+CHANGED link-tabs-section-bar-rtl 891226caea 55893399ce
+CHANGED link-tabs-section-bar-forced-colors 7ee8204540 85992a62cf
+same tabs-placement 11b370fd3e 11b370fd3e
+same tabs-placement-forced-colors 8fe183fc22 8fe183fc22
+same tabs-primary-icons a405cbff9f a405cbff9f
+same tabs-primary-icons-rtl 99842f37d1 99842f37d1
+same tabs-scrollable-panel 041e5d1b07 041e5d1b07
+same tabs-secondary-icons 0926600e31 0926600e31
+
+## Pixels changed, a6511baac -> 57798f256 (probes/imgdiff.py)
+### link-tabs-section-bar
+size 1232 48 changed 483
+bbox x 122 282 y 45 47
+ row 45 x 122 - 282 n 161
+ row 46 x 122 - 282 n 161
+ row 47 x 122 - 282 n 161
+### link-tabs-section-bar-rtl
+size 1232 48 changed 483
+bbox x 717 877 y 45 47
+ row 45 x 717 - 877 n 161
+ row 46 x 717 - 877 n 161
+ row 47 x 717 - 877 n 161
+### link-tabs-section-bar-forced-colors
+size 1232 49 changed 483
+bbox x 122 282 y 45 47
+ row 45 x 122 - 282 n 161
+ row 46 x 122 - 282 n 161
+ row 47 x 122 - 282 n 161
+
+## Columns, rows 42-48 (probes/png.py <image> <x,...>)
+### V5 old, x=108,121,122,124,200,280,282,283,298
+42 e7eada e7eada e7eada e7eada e7eada e7eada e7eada e7eada 576245
+43 e7eada e7eada e7eada e7eada e7eada e7eada e7eada e7eada 576245
+44 e7eada e7eada e7eada e7eada e7eada e7eada e7eada e7eada 576245
+45 576245 576245 576245 576245 576245 576245 576245 576245 576245
+46 576245 576245 576245 576245 576245 576245 576245 576245 576245
+47 576245 576245 576245 576245 576245 576245 576245 576245 576245
+### V5 new
+42 e7eada e7eada e7eada e7eada e7eada e7eada e7eada e7eada 576245
+43 e7eada e7eada e7eada e7eada e7eada e7eada e7eada e7eada 576245
+44 e7eada e7eada e7eada e7eada e7eada e7eada e7eada e7eada 576245
+45 576245 576245 556142 4d652d 4c662b 4d652d 556142 576245 576245
+46 576245 576245 4f6433 4c662b 4c662b 4c662b 4f6433 576245 576245
+47 576245 576245 4c662c 4c662b 4c662b 4c662b 4c662c 576245 576245
+### V6 section bar new, x=703,716,717,797,877,878
+42 e7eada e7eada e7eada e7eada e7eada e7eada
+43 e7eada e7eada e7eada e7eada e7eada e7eada
+44 e7eada e7eada e7eada e7eada e7eada e7eada
+45 576245 576245 556142 4c662b 556142 576245
+46 576245 576245 4f6433 4c662b 4f6433 576245
+47 576245 576245 4c662c 4c662b 4c662c 576245
+### V8 old, x=108,121,122,124,200,280,282,283,298
+42 ffffff ffffff ffffff ffffff ffffff ffffff ffffff ffffff 37336d
+43 ffffff ffffff ffffff ffffff ffffff ffffff ffffff ffffff 37336d
+44 ffffff ffffff ffffff ffffff ffffff ffffff ffffff ffffff 37336d
+45 37336d 37336d 322e68 08043e 04003a 08043e 322e68 37336d 37336d
+46 37336d 37336d 15114b 04003a 04003a 04003a 15114b 37336d 37336d
+47 37336d 37336d 07033d 04003a 04003a 04003a 07033d 37336d 37336d
+48 000000 000000 000000 000000 000000 000000 000000 000000 000000
+### V8 new
+42 ffffff ffffff ffffff ffffff ffffff ffffff ffffff ffffff 37336d
+43 ffffff ffffff ffffff ffffff ffffff ffffff ffffff ffffff 37336d
+44 ffffff ffffff ffffff ffffff ffffff ffffff ffffff ffffff 37336d
+45 37336d 37336d 312e62 05040a 000000 05040a 312e62 37336d 37336d
+46 37336d 37336d 131125 000000 000000 000000 131125 37336d 37336d
+47 37336d 37336d 030306 000000 000000 000000 030306 37336d 37336d
+48 000000 000000 000000 000000 000000 000000 000000 000000 000000
+
+## 57798f256 against verify's capture on 7d4a3ce9d
+link-tabs-section-bar: size 1232 48 changed 0
+link-tabs-section-bar-rtl: size 1232 48 changed 0
+link-tabs-section-bar-forced-colors: size 1232 49 changed 0
+tabs-placement: size 1232 96 changed 0
+tabs-placement-forced-colors: size 1232 98 changed 0
+tabs-primary-icons: size 1232 83 changed 0
+tabs-primary-icons-rtl: size 1232 83 changed 0
+tabs-scrollable-panel: size 1232 95 changed 0
+tabs-secondary-icons: size 1232 48 changed 0

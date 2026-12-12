@@ -1,0 +1,199 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './tabs.stories';
+
+export const TAG = 'mx-tabs';
+export const TAB_TAG = 'mx-tab';
+export const PANEL_TAG = 'mx-tab-panel';
+export const LINK_TAG = 'mx-link-tabs';
+export const LINK_TAB_TAG = 'mx-link-tab';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/tabs/tabs.js';
+import '@ydinjs/material-x/tabs/tab.js';
+import '@ydinjs/material-x/tabs/tab-panel.js';`;
+export const linkImportSnippet = `import '@ydinjs/material-x/tabs/link-tabs.js';
+import '@ydinjs/material-x/tabs/link-tab.js';`;
+export const usageSnippet = `<mx-tabs id="tabs" aria-label="Package manager">
+  <mx-tab selected>npm</mx-tab>
+  <mx-tab>pnpm</mx-tab>
+  <mx-tab-panel slot="panel"><pre tabindex="0">npm add …</pre></mx-tab-panel>
+  <mx-tab-panel slot="panel"><pre tabindex="0">pnpm add …</pre></mx-tab-panel>
+</mx-tabs>`;
+export const selectionSnippet = `tabs.addEventListener('click', (event) => {
+  const tab = event.target.closest('mx-tab');
+  if (tab) {
+    for (const each of tabs.querySelectorAll(':scope > mx-tab')) {
+      each.selected = each === tab;
+    }
+  }
+});`;
+export const linkSnippet = `<mx-link-tabs layout="scrollable" aria-label="Sections">
+  <mx-link-tab href="#playground" aria-current="true" selected>
+    Playground
+  </mx-link-tab>
+  <mx-link-tab href="#tokens">Tokens</mx-link-tab>
+</mx-link-tabs>`;
+export const offsetSnippet = `mx-tabs[layout='scrollable']::part(bar) {
+  padding-inline-start: 52px;
+}`;
+export const iconOnlySnippet = `<mx-tab aria-label="Flights">
+  <mx-icon slot="icon">flight</mx-icon>
+</mx-tab>`;
+export const colorSnippet = `mx-tabs {
+  --md-tabs-container-color: var(--md-sys-color-surface-container);
+}`;
+
+<Meta of={Stories} />
+
+# Tabs
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+## Two sets
+
+- **`mx-tabs`** with `mx-tab` and `mx-tab-panel`: tabs that show panels of one view, one at a time. The bar is a tab list, each tab a tab, and each panel a tab panel.
+- **`mx-link-tabs`** with `mx-link-tab`: tabs that lead to destinations, such as the sections of a page. The container is a `navigation` landmark, and each tab is a link.
+
+Both draw the same tabs, take the same `variant` and `layout`, and move focus between their tabs with the arrow keys.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+<Source code={linkImportSnippet} language="ts" />
+
+### Basic usage
+
+<Source code={usageSnippet} language="html" />
+
+## Selection
+
+The page owns `selected`. Neither the container nor a tab changes it: a tab fires `click`, and the page selects it in its handler, as for a tab that the page's router selects.
+
+<Source code={selectionSnippet} language="js" />
+
+When the page moves `selected` from one tab to another, the indicator moves from the former tab to the new one, and a scrollable bar scrolls until the new tab is in view.
+
+## Panels
+
+- The panels go in the `panel` slot, in the order of their tabs: the first panel is the first tab's. A tab without a panel controls nothing, and a panel without a tab is never shown.
+- Only the selected tab's panel is shown.
+- A panel takes no tab stop. Give one that holds nothing that takes focus, such as a code sample, `tabindex="0"`, on the panel or on its content, so that Tab reaches it from the tab.
+
+## Link tabs
+
+Link tabs lead to destinations. For the sections of one page, the page sets `aria-current="true"` on the current tab's host, and sets `selected` from its own watch of the scroll, such as an `IntersectionObserver` on the sections. Without `aria-current` on the host, the selected tab's link has `aria-current="page"`.
+
+<Source code={linkSnippet} language="html" />
+
+<Canvas of={Stories.LinkTabs} />
+
+## Examples
+
+### Primary
+
+<Canvas of={Stories.Primary} />
+
+### Secondary
+
+<Canvas of={Stories.Secondary} />
+
+### Secondary below primary
+
+<Canvas of={Stories.PrimaryAndSecondary} />
+
+### Scrollable
+
+<Canvas of={Stories.Scrollable} />
+
+### Badges
+
+<Canvas of={Stories.Badges} />
+
+## Playground
+
+<LinkTo kind="Tabs" story="Playground">
+  Playground
+</LinkTo>
+
+## Variant and layout
+
+- Omitted, `variant` gives primary tabs, which sit below a top app bar and lead the view's content. `variant="secondary"` gives secondary tabs, which sit below primary ones, or within the content, for a second level.
+- Omitted, `layout` gives fixed tabs, which share the bar's width equally. A label that is too long takes two lines and ends with an ellipsis.
+- `layout="scrollable"` gives tabs as wide as their labels, on one line, in a bar that scrolls along its inline axis and draws no scrollbar. Material offsets the first scrollable tab by 52dp from the leading edge, so that the bar shows that it scrolls: pad the part `bar`.
+
+<Source code={offsetSnippet} language="css" />
+
+## Accessibility
+
+- **Names:** name the container with `aria-label`, or with `aria-labelledby` that references a heading of the page. Name a tab that shows only an icon with `aria-label`.
+- **Tabs:** each tab of an `mx-tabs` is a tab, named by its label and its badge, selected or not, which controls its panel. Each panel is a tab panel, named by its tab.
+- **Link tabs:** the container is a `navigation` landmark, each tab a link, and the current one has `aria-current`.
+- **Keyboard:** the set takes one tab stop, the selected tab. ArrowLeft and ArrowRight move focus between the tabs, mirrored in right-to-left text, and wrap. Home and End reach the first and the last tab. A tab with `hidden` is skipped. Focus that moves selects nothing: Enter or Space on an `mx-tab` fires `click`. Enter on an `mx-link-tab` follows the link, and Space doesn't, as for every link.
+- **Selection** shows through the indicator, which forced colors draw in a system colour, with the divider.
+
+<Source code={iconOnlySnippet} language="html" />
+
+## Anatomy
+
+- `mx-tabs`: the tab list, the part `bar`, which draws the tabs' container and its divider. Its default slot takes the tabs, and its `panel` slot the panels.
+- `mx-link-tabs`: the same bar, with its default slot.
+- `mx-tab` and `mx-link-tab`:
+  - `icon` slot: an `mx-icon`, above the label on a primary tab and before it on a secondary one;
+  - default slot: the label;
+  - `badge` slot: an `mx-badge`, over the icon's top trailing corner on a primary tab with an icon, and after the label otherwise;
+  - the active indicator, under the content on a primary tab and across the tab on a secondary one.
+- `mx-tab-panel`: the content that its tab shows.
+
+## Theming
+
+Uses Material 3 Expressive primary and secondary navigation tab tokens and works with the global Storybook light/dark theme toggle. `--md-tabs-container-color` on a container colours its bar.
+
+<Source code={colorSnippet} language="css" />
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+<ApiTables tag={TAB_TAG} />
+
+<ApiTables tag={PANEL_TAG} />
+
+<ApiTables tag={LINK_TAG} />
+
+<ApiTables tag={LINK_TAB_TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/tabs/overview](https://m3.material.io/components/tabs/overview)
+- Not built:
+  - disabled tabs, and vertical tabs;
+  - a swipe in the content that moves to the next tab;
+  - scroll buttons at the ends of a scrollable bar;
+  - tabs that hide when the content scrolls.
+- Deltas:
+  - The bar draws no shadow.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

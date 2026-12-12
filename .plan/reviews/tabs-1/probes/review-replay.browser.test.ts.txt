@@ -1,0 +1,67 @@
+/**
+ * Review probe (feature proof of #713): does a tab's indicator replay its
+ * last motion when its container is rendered again? Selects the third tab
+ * after the first, lets the motion end, hides the container (directly, and
+ * as secondary tabs in a primary tab's panel), shows it again, and reads the
+ * indicator's animations and its box.
+ */
+import { describe, expect, it } from 'vitest';
+import { nextFrame, settleAnimations } from '../browser.ts';
+import { createPanel, createTab, createTabs, indicatorOf, select } from './tabs.fixtures.ts';
+
+function running(item: HTMLElement) {
+  return item
+    .shadowRoot!.getAnimations()
+    .filter(({ effect }) => (effect as KeyframeEffect).target === indicatorOf(item))
+    .map((a) => a.playState);
+}
+
+describe('probe: indicator after the container is rendered again', () => {
+  it('container display none, then shown', async () => {
+    const { tabs, items } = await createTabs({ selected: 0, width: 800 });
+    select(items, items[2]!);
+    await nextFrame();
+    await settleAnimations(items[2]!);
+    const rest = indicatorOf(items[2]!).getBoundingClientRect().left;
+    const before = running(items[2]!);
+    tabs.style.display = 'none';
+    await nextFrame();
+    tabs.style.display = '';
+    await nextFrame();
+    const after = running(items[2]!);
+    const left = indicatorOf(items[2]!).getBoundingClientRect().left;
+    console.log(JSON.stringify({ before, after, rest, left }));
+    expect({ after, left }).toEqual({ after: [], left: rest });
+  });
+
+  it('secondary tabs in a primary panel, the primary tab left and chosen again', async () => {
+    const outer = document.createElement('mx-tabs');
+    outer.style.inlineSize = '800px';
+    const outerTabs = [createTab('tabs', 'One'), createTab('tabs', 'Two')];
+    outerTabs[0]!.toggleAttribute('selected', true);
+    const panels = [createPanel(''), createPanel('Second')];
+    const inner = document.createElement('mx-tabs');
+    inner.setAttribute('variant', 'secondary');
+    const innerTabs = ['A', 'B', 'C', 'D'].map((l) => createTab('tabs', l));
+    innerTabs[0]!.toggleAttribute('selected', true);
+    inner.append(...innerTabs);
+    panels[0]!.append(inner);
+    outer.append(...outerTabs, ...panels);
+    document.body.append(outer);
+    await nextFrame();
+    await nextFrame();
+    select(innerTabs, innerTabs[3]!);
+    await nextFrame();
+    await settleAnimations(innerTabs[3]!);
+    const rest = indicatorOf(innerTabs[3]!).getBoundingClientRect().left;
+    select(outerTabs, outerTabs[1]!);
+    await nextFrame();
+    select(outerTabs, outerTabs[0]!);
+    await nextFrame();
+    const after = running(innerTabs[3]!);
+    const left = indicatorOf(innerTabs[3]!).getBoundingClientRect().left;
+    console.log(JSON.stringify({ after, rest, left }));
+    outer.remove();
+    expect({ after, left }).toEqual({ after: [], left: rest });
+  });
+});

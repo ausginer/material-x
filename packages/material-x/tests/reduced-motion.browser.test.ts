@@ -40,6 +40,8 @@ import '../src/select/option.ts';
 import '../src/select/select.ts';
 import '../src/slider/slider.ts';
 import '../src/switch/switch.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/tabs.ts';
 import '../src/text-field/text-field.ts';
 import '../src/top-app-bar/top-app-bar.ts';
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
@@ -345,6 +347,19 @@ const CASES: readonly Case[] = [
       mount(`<mx-navigation-bar>${ITEMS}</mx-navigation-bar>`)
         .firstElementChild as HTMLElement,
     expects: 'scale',
+  },
+  {
+    // The page moves `selected` to the second tab, whose indicator moves.
+    name: 'mx-tab, selected after another',
+    mount: () =>
+      mount('<mx-tabs><mx-tab selected>A</mx-tab><mx-tab>B</mx-tab></mx-tabs>')
+        .lastElementChild as HTMLElement,
+    async act(tab) {
+      tab.previousElementSibling!.toggleAttribute('selected', false);
+      tab.toggleAttribute('selected', true);
+      await nextFrame();
+    },
+    expects: '@indicator-motion',
   },
   {
     name: 'mx-navigation-rail, collapsed',

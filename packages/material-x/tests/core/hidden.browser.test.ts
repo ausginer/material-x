@@ -3,6 +3,7 @@ import files from '../../files.json' with { type: 'json' };
 import Dialog from '../../src/dialog/dialog.ts';
 import SearchView from '../../src/search/search-view.ts';
 import Snackbar from '../../src/snackbar/snackbar.ts';
+import TabPanel from '../../src/tabs/tab-panel.ts';
 import { nextFrame } from '../browser.ts';
 
 const modules = import.meta.glob<unknown>('../../src/**/*.ts');
@@ -41,6 +42,16 @@ async function create(
   // open one.
   if (element instanceof Snackbar) {
     element.show();
+  }
+
+  // A panel is rendered only as its selected tab's, in an `mx-tabs`.
+  if (element instanceof TabPanel) {
+    const tabs = document.createElement('mx-tabs');
+    const tab = document.createElement('mx-tab');
+    tab.toggleAttribute('selected', true);
+    element.slot = 'panel';
+    tabs.append(tab, element);
+    document.body.append(tabs);
   }
 
   await nextFrame();
