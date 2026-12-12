@@ -1,0 +1,26 @@
+# The architect's recheck of the 531-Q2 rows' witness, 2026-12-12, in slot f.
+# Source at a2e74a2e4, with packages/material-x/src/tabs/styles/tab/main.styles.css
+# replaced by its text at bca83afbc, then restored. Each engine run alone:
+#   MX_TEST_ENGINES=<engine> aube exec just test tests/tabs/tabs.spec.browser.test.ts \
+#     tests/tabs/tabs-reduced-motion.browser.test.ts -t "active indicator over its focus indicator"
+
+=== chromium
+      Tests  4 failed | 106 passed | 973 skipped (1083)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:245 > mx-tabs forced colors > should draw a primary link tab’s active indicator over its focus indicator
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:245 > mx-tabs forced colors > should draw a primary tab’s active indicator over its focus indicator
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary link tab’s active indicator over its focus indicator
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary tab’s active indicator over its focus indicator
+=== firefox
+      Tests  2 failed | 108 passed | 973 skipped (1083)
+ FAIL  |spec/firefox (firefox)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary link tab’s active indicator over its focus indicator
+ FAIL  |spec/firefox (firefox)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary tab’s active indicator over its focus indicator
+=== webkit
+      Tests  2 failed | 105 passed | 976 skipped (1083)
+ FAIL  |spec/webkit (webkit)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary link tab’s active indicator over its focus indicator
+ FAIL  |spec/webkit (webkit)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary tab’s active indicator over its focus indicator
+
+# The sheet at a2e74a2e4, the same command:
+=== chromium
+      Tests  110 passed | 973 skipped (1083)
+=== firefox
+      Tests  110 passed | 973 skipped (1083)
