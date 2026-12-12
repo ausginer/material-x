@@ -1,0 +1,28 @@
+Architect's probe for reviewer-2 of #721's feature proof (repo:RD-167).
+Probe: ../probes/percent-shape.browser.test.ts.txt, copied to
+packages/material-x/tests/list/zz-percent-shape.browser.test.ts, run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*'
+and removed. Read 2026-12-12, in slot h, at 49256110c's source
+(origin/material-x/spring-list-press-1 at f32ac1b2f, whose src equals 49256110c's).
+It mounts no component: it registers two properties as <length-percentage>
+and draws a 200x40 box's border-radius with RD-164 property 4's mix.
+
+mix: border-top-left-radius at press values 0, 0.5, 1, 1.105, -0.104, with
+both values 50%; then 12px rest and 16px pressed at 0, 0.5, 1; ref is
+border-radius: 50% on the same box.
+transition: rest 12px -> 50% with a 1s linear transition, paused at 500 ms.
+
+== chromium
+mix        {"ref":"50%","percent":["0:50%","0.5:50%","1:50%","1.105:50%","-0.104:50%"],"lengths":["0:12px","0.5:14px","1:16px"]}
+transition {"running":["--probe-rest"],"rest":"calc(25% + 6px)","corner":"calc(25% + 6px)"}
+== firefox
+mix        {"ref":"50%","percent":["0:50%","0.5:50%","1:50%","1.105:50%","-0.104:50%"],"lengths":["0:12px","0.5:14px","1:16px"]}
+transition {"running":["--probe-rest"],"rest":"calc(25% + 6px)","corner":"calc(25% + 6px)"}
+== webkit
+mix        {"ref":"50%","percent":["0:50%","0.5:50%","1:50%","1.105:50%","-0.104:50%"],"lengths":["0:12px","0.5:14px","1:16px"]}
+transition {"running":["--probe-rest"],"rest":"calc(25% + 6px)","corner":"calc(25% + 6px)"}
+
+Reading: in each engine, a <length-percentage> value draws a percentage through
+the mix at every press value, overshoot included, as border-radius: 50% draws
+it; lengths mix as with <length>; and a change from a length to a percentage
+runs a transition whose midpoint is the calc() of the two.
