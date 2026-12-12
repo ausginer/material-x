@@ -292,13 +292,15 @@ const CASES: readonly Case[] = [
     mount: () => mount('<mx-fab extended="closed">Label</mx-fab>'),
     expects: 'grid-template-columns',
   },
+  // The corner's resting value has the transition, and the press moves the
+  // corner on a spring (`repo:RD-164` properties 5 and 6).
   {
     name: 'mx-list-button-item, pressed',
     mount: () =>
       mount('<mx-list><mx-list-button-item>A</mx-list-button-item></mx-list>')
         .firstElementChild as HTMLElement,
     act: press,
-    expects: 'border-radius',
+    expects: '--_rest-container-shape',
   },
   {
     name: 'mx-sortable-list item',
@@ -461,11 +463,6 @@ const PUBLIC_DURATIONS: ReadonlyArray<
     '--md-fab-unfold-duration',
     '<mx-fab extended="open">Label</mx-fab>',
     'grid-template-columns',
-  ],
-  [
-    '--md-list-item-press-duration',
-    '<mx-list-button-item>A</mx-list-button-item>',
-    'border-radius',
   ],
   [
     '--md-text-field-focus-duration',

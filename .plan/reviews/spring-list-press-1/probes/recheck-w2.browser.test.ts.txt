@@ -1,0 +1,83 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { nextFrame } from '../browser.ts';
+import {
+  containerOf,
+  cornersOf,
+  finishTransitions,
+  ITEM_CASES,
+  mixedValuesOf,
+  mountItem,
+  pressHeld,
+  pressOf,
+  seek,
+} from './list-item-press.fixtures.ts';
+
+// The recheck's probe: what a selection change starts on the container, with
+// and without a running press, under the sheet as it is.
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  document.body.replaceChildren();
+});
+
+const names = (element: Element): string[] =>
+  element
+    .getAnimations()
+    .map((a) => (a instanceof CSSTransition ? a.transitionProperty : `anim:${a.constructor.name}`));
+
+describe.each(ITEM_CASES)('%s', (name, tag, actions) => {
+  it('course', async () => {
+    const item = await mountItem(tag, { actions });
+    await pressHeld(item);
+    const container = containerOf(item);
+    const press = pressOf(item);
+    const read: unknown[] = [];
+    for (const ms of [50, 139, 250]) {
+      seek(press, ms);
+      await nextFrame();
+      read.push({ ms, animations: names(container), corner: cornersOf(container)[0], values: mixedValuesOf(container) });
+    }
+    press.play();
+    await nextFrame();
+    await nextFrame();
+    read.push({ playing: true, animations: names(container) });
+    await commands.writeFile(`./zz-out/${server.browser}-${name.replaceAll(' ', '_')}-course.txt`,
+      `COURSE ${server.browser} | ${name} | ${JSON.stringify(read)}\n`);
+  });
+
+  it.each(['pressed', 'resting'] as const)('selection change, %s', async (mode) => {
+    const item = await mountItem(tag, { actions });
+    if (mode === 'pressed') {
+      await pressHeld(item);
+      seek(pressOf(item), 100);
+    } else {
+      await nextFrame();
+      finishTransitions(item);
+    }
+    const container = containerOf(item);
+    const before = { values: mixedValuesOf(container), corner: cornersOf(container)[0] };
+    item.toggleAttribute('selected', true);
+    await nextFrame();
+    const after = {
+      animations: names(container),
+      hostAnimations: container === item ? [] : names(item),
+      l10: (() => {
+        const rest = container
+          .getAnimations()
+          .find((a) => a instanceof CSSTransition && a.transitionProperty === '--_rest-container-shape');
+        if (!rest) return 'no rest transition';
+        rest.pause();
+        rest.currentTime = Number(rest.effect!.getComputedTiming().duration) / 2;
+        const [r, p] = mixedValuesOf(container);
+        const press = Number.parseFloat(getComputedStyle(item).getPropertyValue('--_press') || '0');
+        return { corners: cornersOf(container), rest: r, pressed: p, press, mix: r + (p - r) * press };
+      })(),
+    };
+    finishTransitions(item);
+    const target = mixedValuesOf(container);
+    await commands.writeFile(`./zz-out/${server.browser}-${name.replaceAll(' ', '_')}-${mode}.txt`,
+      `PROBE ${server.browser} | ${name} | ${mode} | before ${JSON.stringify(before)} | after ${JSON.stringify(after)} | targets ${JSON.stringify(target)}\n`,
+    );
+
+  });
+});

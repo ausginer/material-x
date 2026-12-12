@@ -1,25 +1,29 @@
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
 import { Spring } from '@ydinjs/core/utils/spring.js';
-import { TOUCH_DELAY_MS } from '../core/animations/ripple/ripple.ts';
+import { TOUCH_DELAY_MS } from '../ripple/ripple.ts';
 import './press.runtime.ts';
 
-/** What holds a press: a pointer, or `Space` held on the focused button. */
+/** What holds a press: a pointer, or `Space` held on the focused `<button>`. */
 type Source = 'pointer' | 'key';
 
-/** A button's press, which {@link usePress} returns. */
+/** A control's press, which {@link usePress} returns. */
 export type Press = Readonly<{
   /** Ends the press from every source, as a release does. */
   end: () => void;
 }>;
 
 /**
- * Tracks a button's press and moves the host's `--_press`, 0 at rest and 1
- * pressed, with a spring (`repo:RD-156` properties 2 and 3).
+ * Tracks the press of a button or an interactive list item and moves the
+ * host's `--_press`, 0 at rest and 1 pressed, with a spring (`repo:RD-156`
+ * properties 2 and 3, `repo:RD-164` properties 2 and 3).
  *
  * A press is held while any of its sources holds it:
  * - a primary pointer, with the primary button of a mouse or a pen, from its
  *   `pointerdown` on `target` to its `pointerup` or `pointercancel`, wherever
- *   the pointer is then;
+ *   the pointer is then. Until that press ends, the press listens for that
+ *   pointer's release on the host's document, in the capture phase, because a
+ *   release off `target` reaches neither the host nor its shadow tree
+ *   (`repo:RD-164` property 9);
  * - a touch, from the ripple's touch delay after its `pointerdown`, or from
  *   its release if that comes first, to its release. A touch that the browser
  *   cancels during the delay presses nothing;
@@ -27,15 +31,15 @@ export type Press = Readonly<{
  *   isn't a repeat to its `keyup`, or until `target` loses focus.
  *
  * No press starts while `isDisabled` returns `true`. The caller ends the press
- * when the button is disabled. A press ends at once when the host disconnects,
+ * when the control is disabled. A press ends at once when the host disconnects,
  * so that it is at rest when it connects again.
  *
  * `onChange` runs when the press starts and when it ends, in the same task as
  * the spring.
  *
  * @param host - The host whose `--_press` moves.
- * @param target - The button's native element.
- * @param isDisabled - Whether the button is disabled.
+ * @param target - The control's native element.
+ * @param isDisabled - Whether the control is disabled.
  * @param onChange - Takes `true` when the press starts and `false` when it
  *   ends.
  */

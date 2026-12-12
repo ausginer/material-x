@@ -1,0 +1,27 @@
+# Read at f59553231 with `aube exec just debug <sheet>` in packages/material-x.
+# Each rule that sets the container's corner, and each declaration that draws or transitions it.
+# A rule's selector list is printed before its declaration.
+
+## src/list/styles/item/main.css.ts
+:host {    --_container-expressive-shape: 4px;
+:host {    --_press-duration: 0.348s;
+:host(:hover) {    --_container-expressive-shape: 12px;
+:host(:focus-within) {    --_container-expressive-shape: 16px;
+:host(:active) {    --_container-expressive-shape: 16px;
+:host(:state(disabled)) {    --_container-expressive-shape: 4px;
+.lead {      border-radius: var(--_leading-avatar-shape);
+.lead {      border-radius: var(--_leading-image-expressive-shape);
+.lead {      border-radius: var(--_leading-video-shape);
+
+## src/list/styles/item/interactive-box.css.ts
+:host(:state(selected)) {    --_container-expressive-shape: 16px;
+:host(:state(selected):hover), :host(:state(selected):focus-within) {    --_container-expressive-shape: 16px;
+:host(:state(selected):active) {    --_container-expressive-shape: 16px;
+:host(:state(selected):state(disabled)) {    --_container-expressive-shape: 16px;
+.host {    border-radius: var(
+.host {    transition: border-radius
+:host:has(.actions.has-slotted), :host(:state(has-actions)) {    border-radius: var(
+:host:has(.actions.has-slotted), :host(:state(has-actions)) {    transition: border-radius
+
+## src/list/styles/item/static-box.css.ts
+:host {    border-radius: var(
