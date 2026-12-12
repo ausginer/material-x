@@ -1,0 +1,121 @@
+# Mutations of press.ts at 5876d06aa over tests/button/press.browser.test.ts and tests/list/list-item-press.browser.test.ts, one engine at a time, press.ts restored after each (probes/recheck-mutate.py.txt, probes/recheck-run.sh.txt). M0 is press.ts at #721's head 8544a03b6, the same as at 49256110c.
+### chromium M0-base
+applied M0-base
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### chromium M1-end-at-dragend
+applied M1-end-at-dragend
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### chromium M2-every-dragstart
+applied M2-every-dragstart
+      Tests  2 failed | 62 passed (64)
+ Test Files  2 failed (2)
+tests/button/press.browser.test.ts:132 > repo:RD-166 property 2: the start of a drag > should keep the press of mx-link-button until the release when a listener cancels the drag
+tests/list/list-item-press.browser.test.ts:362 > repo:RD-166 property 2: the start of a drag > should keep the press of mx-list-link-item until the release when a listener cancels the drag
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+### chromium M3-on-document
+applied M3-on-document
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:389 > repo:RD-166 property 3: the drag’s listener > should add no dragstart listener to the document for a press of mx-list-link-item and the drag of its link
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### chromium M4-listeners-left
+applied M4-listeners-left
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### chromium M5-touch-delay-kept
+applied M5-touch-delay-kept
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### firefox M0-base
+applied M0-base
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### firefox M1-end-at-dragend
+applied M1-end-at-dragend
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### firefox M2-every-dragstart
+applied M2-every-dragstart
+      Tests  2 failed | 62 passed (64)
+ Test Files  2 failed (2)
+tests/button/press.browser.test.ts:132 > repo:RD-166 property 2: the start of a drag > should keep the press of mx-link-button until the release when a listener cancels the drag
+tests/list/list-item-press.browser.test.ts:362 > repo:RD-166 property 2: the start of a drag > should keep the press of mx-list-link-item until the release when a listener cancels the drag
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+### firefox M3-on-document
+applied M3-on-document
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:389 > repo:RD-166 property 3: the drag’s listener > should add no dragstart listener to the document for a press of mx-list-link-item and the drag of its link
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### firefox M4-listeners-left
+applied M4-listeners-left
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### firefox M5-touch-delay-kept
+applied M5-touch-delay-kept
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### webkit M0-base
+applied M0-base
+      Tests  5 failed | 59 passed (64)
+ Test Files  2 failed (2)
+tests/button/press.browser.test.ts:124 > repo:RD-166 property 2: the start of a drag > should end the press of <mx-link-button href="#press">Label</mx-link-button> when the browser starts the drag of its link
+tests/button/press.browser.test.ts:124 > repo:RD-166 property 2: the start of a drag > should end the press of <mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button> when the browser starts the drag of its link
+tests/list/list-item-press.browser.test.ts:330 > repo:RD-166 property 2: the start of a drag > should end the press of mx-list-link-item when the browser starts the drag of its link
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+tests/list/list-item-press.browser.test.ts:378 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+### webkit M1-end-at-dragend
+applied M1-end-at-dragend
+      Tests  5 failed | 59 passed (64)
+ Test Files  2 failed (2)
+tests/button/press.browser.test.ts:124 > repo:RD-166 property 2: the start of a drag > should end the press of <mx-link-button href="#press">Label</mx-link-button> when the browser starts the drag of its link
+tests/button/press.browser.test.ts:124 > repo:RD-166 property 2: the start of a drag > should end the press of <mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button> when the browser starts the drag of its link
+tests/list/list-item-press.browser.test.ts:330 > repo:RD-166 property 2: the start of a drag > should end the press of mx-list-link-item when the browser starts the drag of its link
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+tests/list/list-item-press.browser.test.ts:378 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+### webkit M2-every-dragstart
+applied M2-every-dragstart
+      Tests  2 failed | 62 passed (64)
+ Test Files  2 failed (2)
+tests/button/press.browser.test.ts:132 > repo:RD-166 property 2: the start of a drag > should keep the press of mx-link-button until the release when a listener cancels the drag
+tests/list/list-item-press.browser.test.ts:362 > repo:RD-166 property 2: the start of a drag > should keep the press of mx-list-link-item until the release when a listener cancels the drag
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+### webkit M3-on-document
+applied M3-on-document
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:389 > repo:RD-166 property 3: the drag’s listener > should add no dragstart listener to the document for a press of mx-list-link-item and the drag of its link
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+### webkit M4-listeners-left
+applied M4-listeners-left
+      Tests  2 failed | 62 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+tests/list/list-item-press.browser.test.ts:378 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+### webkit M5-touch-delay-kept
+applied M5-touch-delay-kept
+      Tests  1 failed | 63 passed (64)
+ Test Files  1 failed | 1 passed (2)
+tests/list/list-item-press.browser.test.ts:341 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
