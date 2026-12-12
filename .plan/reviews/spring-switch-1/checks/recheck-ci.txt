@@ -1,0 +1,149 @@
+# verify run 48920185739 (pull_request) on d9d664ed8: conclusion success. Every job succeeded: scope, static, system-deps x3, chromium, firefox, webkit, measurements, docs, verify; records and deploy skipped.
+# Annotations of the run: notices from tests/loading-indicator/loading-indicator.browser.test.ts (chromium, webkit) and tests/shape/shape.node.test.ts (chromium), outside the affected files.
+# The affected files' lines (the 49 files of checks/unmutated-chromium.txt) and each job's totals:
+## job 150457497928
+ ✓  browser/material-x (chromium)  tests/list/sortable-list.browser.test.ts (234 tests) 55348ms
+ ✓  browser/material-x (chromium)  tests/axe.browser.test.ts (146 tests) 13291ms
+ ✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (92 tests) 16376ms
+ ✓  browser/material-x (chromium)  tests/switch/switch.browser.test.ts (58 tests) 4685ms
+ ✓  browser/material-x (chromium)  tests/list/list-roles.browser.test.ts (47 tests) 6025ms
+ ✓  browser/material-x (chromium)  tests/core/elements/CheckableCore.browser.test.ts (112 tests) 7494ms
+ ✓  browser/material-x (chromium)  tests/core/animations/ripple.browser.test.ts (30 tests) 17802ms
+ ✓  browser/material-x (chromium)  tests/validatable.browser.test.ts (132 tests) 6763ms
+ ✓  browser/material-x (chromium)  tests/button/press.browser.test.ts (24 tests) 2815ms
+ ✓  browser/material-x (chromium)  tests/list/list-item-press.browser.test.ts (32 tests) 3855ms
+ ✓  browser/material-x (chromium)  tests/press-target.browser.test.ts (350 tests | 11 skipped) 33574ms
+ ✓  browser/material-x (chromium)  tests/list/list-item-actions.browser.test.ts (22 tests) 2669ms
+ ✓  browser/material-x (chromium)  tests/form-state-restore.browser.test.ts (12 tests) 3399ms
+ ✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test) 118ms
+ ✓  browser/material-x (chromium)  tests/private-properties.browser.test.ts (56 tests) 2976ms
+ ✓  browser/material-x (chromium)  tests/switch/switch-press.browser.test.ts (18 tests) 2541ms
+ ✓  browser/material-x (chromium)  tests/list/list-item.browser.test.ts (23 tests) 2648ms
+ ✓  browser/material-x (chromium)  tests/core/elements/CheckableCore-a11y.browser.test.ts (31 tests) 1946ms
+ ✓  browser/material-x (chromium)  tests/fieldset-disabled.browser.test.ts (40 tests) 2588ms
+ ✓  browser/material-x (chromium)  tests/reduced-motion-document.browser.test.ts (42 tests) 5005ms
+ ✓  browser/material-x (chromium)  tests/switch/switch-a11y.browser.test.ts (15 tests) 1006ms
+ ✓  browser/material-x (chromium)  tests/checkbox/checkbox.browser.test.ts (16 tests) 820ms
+ ✓  browser/material-x (chromium)  tests/switch/switch-motion.browser.test.ts (5 tests) 742ms
+ ✓  browser/material-x (chromium)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests) 2003ms
+ ✓  browser/material-x (chromium)  tests/custom-states-collected.browser.test.ts (2 tests) 298ms
+ ✓  browser/material-x (chromium)  tests/list/list-item-selected.browser.test.ts (12 tests) 612ms
+ ✓  browser/material-x (chromium)  tests/radio/radio.browser.test.ts (3 tests) 169ms
+ ✓  browser/material-x (chromium)  tests/list/sortable-list-item-order.browser.test.ts (1 test) 107ms
+ ✓  browser/material-x (chromium)  tests/button/button-disabled-press.browser.test.ts (192 tests) 26161ms
+ ✓  browser/material-x (chromium)  tests/list/press-registration.browser.test.ts (1 test) 117ms
+ ✓  browser/material-x (chromium)  tests/switch/press-registration.browser.test.ts (1 test) 93ms
+ ✓  spec/material-x (chromium)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests) 20401ms
+ ✓  spec/material-x (chromium)  tests/button/press.spec.browser.test.ts (67 tests) 8053ms
+ ✓  spec/material-x (chromium)  tests/switch/switch.spec.browser.test.ts (72 tests) 7626ms
+ ✓  spec/material-x (chromium)  tests/list/list-item.spec.browser.test.ts (135 tests) 21591ms
+ ✓  spec/material-x (chromium)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2876ms
+ ✓  spec/material-x (chromium)  tests/list/list-item-press.spec.browser.test.ts (39 tests) 5190ms
+ ✓  spec/material-x (chromium)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests) 35133ms
+ ✓  spec/material-x (chromium)  tests/switch/switch-press.spec.browser.test.ts (11 tests) 1507ms
+ ✓  spec/material-x (chromium)  tests/list/sortable-list.spec.browser.test.ts (41 tests) 10889ms
+ ✓  spec/material-x (chromium)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped) 361ms
+ ✓  spec/material-x (chromium)  tests/core/press-target.spec.browser.test.ts (33 tests) 1680ms
+ ✓  spec/material-x (chromium)  tests/button/press-wave.spec.browser.test.ts (10 tests) 1351ms
+ ✓  spec/material-x (chromium)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 325ms
+ ✓  node/material-x  tests/reduced-motion.node.test.ts (5 tests) 82ms
+ ✓  node/material-x  tests/list/press.node.test.ts (4 tests) 33ms
+ ✓  node/material-x  tests/button/press.node.test.ts (2 tests) 32ms
+ ✓  node/material-x  tests/switch/press.node.test.ts (1 test) 4ms
+ ✓  node/material-x  tests/list/list-item-opacity-tokens.node.test.ts (11 tests) 11ms
+ Test Files  358 passed (358)
+      Tests  12409 passed | 28 skipped (12437)
+## job 150457497835
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped) 44900ms
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (92 tests) 11758ms
+ ↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (146 tests | 146 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch.browser.test.ts (58 tests) 3863ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped) 4846ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/elements/CheckableCore.browser.test.ts (112 tests) 6482ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple.browser.test.ts (30 tests) 18079ms
+ ✓  browser/material-x/firefox (firefox)  tests/press-target.browser.test.ts (350 tests | 11 skipped) 28476ms
+ ✓  browser/material-x/firefox (firefox)  tests/validatable.browser.test.ts (132 tests | 9 skipped) 6176ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/press.browser.test.ts (24 tests) 1981ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-press.browser.test.ts (32 tests) 2966ms
+ ✓  browser/material-x/firefox (firefox)  tests/form-state-restore.browser.test.ts (12 tests) 5165ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-actions.browser.test.ts (22 tests) 2149ms
+ ✓  browser/material-x/firefox (firefox)  tests/private-properties.browser.test.ts (56 tests) 4599ms
+ ✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test) 154ms
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch-press.browser.test.ts (18 tests) 1941ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item.browser.test.ts (23 tests) 2273ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/elements/CheckableCore-a11y.browser.test.ts (31 tests | 19 skipped) 638ms
+ ✓  browser/material-x/firefox (firefox)  tests/fieldset-disabled.browser.test.ts (40 tests) 2422ms
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion-document.browser.test.ts (42 tests) 5124ms
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch-a11y.browser.test.ts (15 tests | 11 skipped) 222ms
+ ✓  browser/material-x/firefox (firefox)  tests/checkbox/checkbox.browser.test.ts (16 tests) 832ms
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch-motion.browser.test.ts (5 tests) 698ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/button-disabled-press.browser.test.ts (192 tests) 22463ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests) 1493ms
+ ✓  browser/material-x/firefox (firefox)  tests/custom-states-collected.browser.test.ts (2 tests) 545ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-selected.browser.test.ts (12 tests) 622ms
+ ✓  browser/material-x/firefox (firefox)  tests/radio/radio.browser.test.ts (3 tests) 167ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list-item-order.browser.test.ts (1 test) 107ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/press-registration.browser.test.ts (1 test) 107ms
+ ✓  browser/material-x/firefox (firefox)  tests/switch/press-registration.browser.test.ts (1 test) 116ms
+ ✓  spec/material-x/firefox (firefox)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests) 20202ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/press.spec.browser.test.ts (67 tests) 6167ms
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item.spec.browser.test.ts (135 tests) 16982ms
+ ✓  spec/material-x/firefox (firefox)  tests/switch/switch.spec.browser.test.ts (72 tests) 6533ms
+ ✓  spec/material-x/firefox (firefox)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2220ms
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests) 35219ms
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item-press.spec.browser.test.ts (39 tests) 3978ms
+ ✓  spec/material-x/firefox (firefox)  tests/switch/switch-press.spec.browser.test.ts (11 tests) 1206ms
+ ✓  spec/material-x/firefox (firefox)  tests/list/sortable-list.spec.browser.test.ts (41 tests) 7953ms
+ ✓  spec/material-x/firefox (firefox)  tests/radio/radio.spec.browser.test.ts (4 tests) 374ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/press-target.spec.browser.test.ts (33 tests) 1686ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/press-wave.spec.browser.test.ts (10 tests) 1022ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 367ms
+ Test Files  251 passed | 1 skipped (252)
+      Tests  9715 passed | 1 expected fail | 415 skipped (10131)
+## job 150457497854
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list.browser.test.ts (234 tests | 14 skipped) 43587ms
+ ↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (146 tests | 146 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (92 tests) 16409ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch.browser.test.ts (58 tests) 4288ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped) 4223ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/elements/CheckableCore.browser.test.ts (112 tests) 6775ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple.browser.test.ts (30 tests) 18086ms
+ ✓  browser/material-x/webkit (webkit)  tests/validatable.browser.test.ts (132 tests | 9 skipped) 6271ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/press.browser.test.ts (24 tests) 2167ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-press.browser.test.ts (32 tests) 2963ms
+ ✓  browser/material-x/webkit (webkit)  tests/press-target.browser.test.ts (350 tests | 11 skipped) 29981ms
+ ✓  browser/material-x/webkit (webkit)  tests/form-state-restore.browser.test.ts (12 tests) 4464ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-actions.browser.test.ts (22 tests) 2321ms
+ ✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test) 293ms
+ ✓  browser/material-x/webkit (webkit)  tests/private-properties.browser.test.ts (56 tests) 3166ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch-press.browser.test.ts (18 tests) 2111ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item.browser.test.ts (23 tests) 2450ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/elements/CheckableCore-a11y.browser.test.ts (31 tests | 19 skipped) 656ms
+ ✓  browser/material-x/webkit (webkit)  tests/fieldset-disabled.browser.test.ts (40 tests) 2699ms
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion-document.browser.test.ts (42 tests) 5997ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch-a11y.browser.test.ts (15 tests | 11 skipped) 283ms
+ ✓  browser/material-x/webkit (webkit)  tests/checkbox/checkbox.browser.test.ts (16 tests) 818ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch-motion.browser.test.ts (5 tests) 730ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple-wiring.browser.test.ts (17 tests) 1583ms
+ ✓  browser/material-x/webkit (webkit)  tests/custom-states-collected.browser.test.ts (2 tests) 931ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-selected.browser.test.ts (12 tests) 643ms
+ ✓  browser/material-x/webkit (webkit)  tests/radio/radio.browser.test.ts (3 tests) 197ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/button-disabled-press.browser.test.ts (192 tests) 22440ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list-item-order.browser.test.ts (1 test) 145ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/press-registration.browser.test.ts (1 test) 151ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/press-registration.browser.test.ts (1 test) 130ms
+ ↓  spec/material-x/webkit (webkit)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests | 213 skipped)
+ ✓  spec/material-x/webkit (webkit)  tests/button/press.spec.browser.test.ts (67 tests) 6447ms
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item.spec.browser.test.ts (135 tests) 18142ms
+ ✓  spec/material-x/webkit (webkit)  tests/switch/switch.spec.browser.test.ts (72 tests | 1 skipped) 6743ms
+ ✓  spec/material-x/webkit (webkit)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2488ms
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item-press.spec.browser.test.ts (39 tests) 4393ms
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests) 35530ms
+ ✓  spec/material-x/webkit (webkit)  tests/switch/switch-press.spec.browser.test.ts (11 tests) 1364ms
+ ✓  spec/material-x/webkit (webkit)  tests/list/sortable-list.spec.browser.test.ts (41 tests) 9692ms
+ ✓  spec/material-x/webkit (webkit)  tests/radio/radio.spec.browser.test.ts (4 tests | 1 skipped) 340ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/press-target.spec.browser.test.ts (33 tests) 1725ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/press-wave.spec.browser.test.ts (10 tests) 1153ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 376ms
+ Test Files  250 passed | 2 skipped (252)
+      Tests  9463 passed | 3 expected fail | 665 skipped (10131)

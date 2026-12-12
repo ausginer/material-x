@@ -5,6 +5,7 @@ import {
 import { withParts } from '@ydinjs/core/parts.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import type { EmptyObject } from 'type-fest';
+import { usePress } from '../core/animations/press/press.ts';
 import { useRipple, $ripple } from '../core/animations/ripple/ripple.ts';
 import {
   type CheckableCoreProps,
@@ -13,6 +14,7 @@ import {
   useCheckableCore,
 } from '../core/elements/CheckableCore.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
+import './press.runtime.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 import switchTemplate from './switch.tpl.html' with { type: 'html' };
 
@@ -58,8 +60,9 @@ const SwitchConstructor: Composed<
  * **Form participation.** The element is form-associated and submits its
  * `value`, `"on"` without one, under `name` while `checked`.
  *
- * **Motion.** The handle moves and resizes on Material's fast spatial
- * motion, and at once when the user prefers reduced motion.
+ * **Motion.** The handle grows with a press on Material's fast spatial
+ * spring, and moves and resizes with the selection on its fast spatial motion,
+ * both at once when the user prefers reduced motion.
  *
  * @tag mx-switch
  *
@@ -102,7 +105,18 @@ export default class Switch extends SwitchConstructor {
     ]);
     const activator = root.querySelector<HTMLButtonElement>('#activator')!;
     const handle = root.querySelector<HTMLElement>('.handle')!;
-    useCheckableBehavior(this, activator, handle, ['Enter'], true);
+    // The handle's size follows a press of the activator or `Space` held on
+    // the host, and the press ends when the switch is disabled
+    // (`repo:RD-165`). The activator is disabled with the switch.
+    const press = usePress(this, activator, () => activator.disabled);
+    useCheckableBehavior(this, activator, handle, ['Enter'], true, {
+      space: press.key,
+      disabled(disabled) {
+        if (disabled) {
+          press.end();
+        }
+      },
+    });
 
     // The press wave is drawn on the state layer, the handle's box.
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, handle);

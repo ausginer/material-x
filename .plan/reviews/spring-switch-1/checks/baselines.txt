@@ -1,0 +1,8 @@
+baselines run 48915791932 at 96521a1ef, artifact 'baselines' (342 B), downloaded with gh run download on 2026-12-12:
+drwxr-xr-x. 1 node node  48 Dec 12 02:06 .
+drwx------. 1 node node 670 Dec 12 02:33 ..
+-rw-r--r--. 1 node node  87 Dec 12 02:06 environment.txt
+-rw-r--r--. 1 node node   0 Dec 12 02:06 files.txt
+files.txt: 0 bytes, so the run proposed no image.
+
+record job: visual/material-x with --update, 25 files and 133 rows passed, switch.visual.browser.test.ts 10 rows.

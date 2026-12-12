@@ -3,19 +3,29 @@ import { Spring } from '@ydinjs/core/utils/spring.js';
 import { TOUCH_DELAY_MS } from '../ripple/ripple.ts';
 import './press.runtime.ts';
 
-/** What holds a press: a pointer, or `Space` held on the focused `<button>`. */
+/**
+ * What holds a press: a pointer, or `Space` held, on the focused `<button>` or
+ * as the caller reports it.
+ */
 type Source = 'pointer' | 'key';
 
 /** A control's press, which {@link usePress} returns. */
 export type Press = Readonly<{
   /** Ends the press from every source, as a release does. */
   end: () => void;
+  /**
+   * Holds the press while `held` is `true`, for a control whose `Space` isn't
+   * on `target`, as `Space` held on a `<button>` target holds it. No hold
+   * starts while `isDisabled` returns `true`.
+   */
+  key: (held: boolean) => void;
 }>;
 
 /**
- * Tracks the press of a button or an interactive list item and moves the
- * host's `--_press`, 0 at rest and 1 pressed, with a spring (`repo:RD-156`
- * properties 2 and 3, `repo:RD-164` properties 2 and 3).
+ * Tracks the press of a button, an interactive list item or a switch and moves
+ * the host's `--_press`, 0 at rest and 1 pressed, with a spring (`repo:RD-156`
+ * properties 2 and 3, `repo:RD-164` properties 2 and 3, `repo:RD-165`
+ * properties 2 and 3).
  *
  * A press is held while any of its sources holds it:
  * - a primary pointer, with the primary button of a mouse or a pen, from its
@@ -28,7 +38,8 @@ export type Press = Readonly<{
  *   its release if that comes first, to its release. A touch that the browser
  *   cancels during the delay presses nothing;
  * - `Space` held on `target`, when it's a `<button>`, from a `keydown` that
- *   isn't a repeat to its `keyup`, or until `target` loses focus.
+ *   isn't a repeat to its `keyup`, or until `target` loses focus; or as the
+ *   caller reports it through `key`.
  *
  * No press starts while `isDisabled` returns `true`. The caller ends the press
  * when the control is disabled. A press ends at once when the host disconnects,
@@ -119,6 +130,14 @@ export function usePress(
     stop('key');
   };
 
+  const key = (held: boolean) => {
+    if (!held) {
+      stop('key');
+    } else if (!isDisabled()) {
+      start('key');
+    }
+  };
+
   target.addEventListener('pointerdown', (event) => {
     if (
       !event.isPrimary ||
@@ -146,8 +165,8 @@ export function usePress(
 
   if (target instanceof HTMLButtonElement) {
     target.addEventListener('keydown', (event) => {
-      if (event.key === ' ' && !event.repeat && !isDisabled()) {
-        start('key');
+      if (event.key === ' ' && !event.repeat) {
+        key(true);
       }
     });
     target.addEventListener('keyup', (event) => {
@@ -175,5 +194,5 @@ export function usePress(
     },
   });
 
-  return { end };
+  return { end, key };
 }
