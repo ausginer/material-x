@@ -1,10 +1,67 @@
 ---
+/**
+ * `/roadmap/` (`repo:RD-169`): the entries of `roadmap.json` in the
+ * columns that the committed reading of the work queue gives them, the
+ * entries shipped most recently, and the coverage map. CSS lays out the
+ * columns, and the page has no script of its own.
+ */
+import { readComponentStates } from '../../components/status.ts';
 import Page from '../../layouts/Page.astro';
+import CoverageMap from '../../roadmap/CoverageMap.astro';
+import RoadmapCard from '../../roadmap/RoadmapCard.astro';
+import { readRoadmap, type Column } from '../../roadmap/roadmap.ts';
+import '../../styles/roadmap.styles.css';
+
+const { date, columns, shipped } = await readRoadmap();
+const states = await readComponentStates();
+const elementsOf = (page: string | undefined) =>
+  states.find(({ address }) => address === page)?.elements ?? [];
+const readingDate = new Date(`${date}T00:00:00Z`).toLocaleDateString('en', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+const COLUMNS: ReadonlyArray<readonly [Column, string, string]> = [
+  ['now', 'Now', 'in progress'],
+  ['next', 'Next', 'planned'],
+  ['later', 'Later', 'considered'],
+];
 ---
 
-<Page title="Roadmap" section="roadmap">
-  <p>
-    The roadmap is coming: what is being built now, what comes next, and what
-    shipped recently.
+<Page title="Roadmap" section="roadmap" mainClass="roadmap">
+  <p class="roadmap-intro">
+    What Material X is building now, what comes next and what shipped recently,
+    each with its issue. Where each entry stands comes from the project's work
+    queue, read on <time datetime={date}>{readingDate}</time>.
   </p>
+  <div class="roadmap-columns">
+    {COLUMNS.map(([column, name, note]) => (
+      <section class="roadmap-column" aria-labelledby={`column-${column}`}>
+        <h2 id={`column-${column}`}>
+          {name} <span class="column-note">{note}</span>
+        </h2>
+        {columns[column].length > 0 ? (
+          <ul class="roadmap-list">
+            {columns[column].map((entry) => (
+              <li>
+                <RoadmapCard entry={entry} />
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p class="roadmap-empty">Nothing at the moment.</p>
+        )}
+      </section>
+    ))}
+  </div>
+  <section class="roadmap-shipped" aria-labelledby="shipped">
+    <h2 id="shipped">Recently shipped</h2>
+    <ul class="roadmap-list">
+      {shipped.map((entry) => (
+        <li>
+          <RoadmapCard entry={entry} elements={elementsOf(entry.page)} />
+        </li>
+      ))}
+    </ul>
+  </section>
+  <CoverageMap />
 </Page>

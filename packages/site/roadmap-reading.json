@@ -1,0 +1,145 @@
+{
+  "date": "2026-12-12",
+  "issues": [
+    {
+      "issue": 531,
+      "status": "In progress",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 520,
+      "status": "In progress",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 174,
+      "status": "In progress",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 682,
+      "status": "Queued",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 512,
+      "status": "Queued",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 57,
+      "status": "Queued",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 251,
+      "status": "Not urgent",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 685,
+      "status": "Not urgent",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 418,
+      "status": "Waiting on owner",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 111,
+      "status": "Not urgent",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 150,
+      "status": "Not urgent",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    },
+    {
+      "issue": 680,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-12T02:02:17Z"
+    },
+    {
+      "issue": 190,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-12T01:59:56Z"
+    },
+    {
+      "issue": 681,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-11T13:50:14Z"
+    },
+    {
+      "issue": 669,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-10T16:53:38Z"
+    },
+    {
+      "issue": 659,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-10T09:20:06Z"
+    },
+    {
+      "issue": 534,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-06T16:09:24Z"
+    },
+    {
+      "issue": 533,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-05T20:15:51Z"
+    },
+    {
+      "issue": 530,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-06T00:00:27Z"
+    },
+    {
+      "issue": 521,
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-05T17:21:48Z"
+    }
+  ]
+}

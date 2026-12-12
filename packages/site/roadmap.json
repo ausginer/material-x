@@ -1,0 +1,135 @@
+[
+  {
+    "issue": 531,
+    "title": "Tabs",
+    "summary": "Primary and secondary tabs, including tabs that are links, with roving focus.",
+    "page": "components/tabs",
+    "icon": "tab"
+  },
+  {
+    "issue": 520,
+    "title": "Spring motion",
+    "summary": "Material's spring tokens drive the components' motion, and a new gesture can interrupt it.",
+    "icon": "animation"
+  },
+  {
+    "issue": 174,
+    "title": "The theme picker",
+    "summary": "Pick a seed colour and see this site recoloured with the scheme it makes.",
+    "icon": "palette"
+  },
+  {
+    "issue": 682,
+    "title": "Bottom sheets",
+    "summary": "Sheets that hold secondary content, anchored to the bottom of the window.",
+    "page": "components/bottom-sheets",
+    "icon": "bottom_panel_open"
+  },
+  {
+    "issue": 512,
+    "title": "@ydinjs/core released",
+    "summary": "The first release of the core that material-x builds its elements on.",
+    "icon": "deployed_code"
+  },
+  {
+    "issue": 57,
+    "title": "@ydinjs/drag released",
+    "summary": "The first release of the drag-and-drop package that sortable lists use.",
+    "icon": "drag_pan"
+  },
+  {
+    "issue": 251,
+    "title": "Range, stepped and vertical sliders",
+    "summary": "A slider with two handles, a slider with stops and a vertical slider.",
+    "page": "components/sliders",
+    "icon": "tune"
+  },
+  {
+    "issue": 685,
+    "title": "Link chips",
+    "summary": "Assist and suggestion chips that are links.",
+    "page": "components/chips",
+    "icon": "link"
+  },
+  {
+    "issue": 418,
+    "title": "A select with a text field's face",
+    "summary": "A select whose face is a text field's input, with an optional filter.",
+    "page": "components/menus",
+    "icon": "arrow_drop_down_circle"
+  },
+  {
+    "issue": 111,
+    "title": "@ydinjs/signals",
+    "summary": "A signals package with declared dependencies, in place of the event emitter in core.",
+    "icon": "sensors"
+  },
+  {
+    "issue": 150,
+    "title": "Tests with screen readers",
+    "summary": "Each component tested with the screen readers that people use.",
+    "icon": "record_voice_over"
+  },
+  {
+    "issue": 680,
+    "title": "Tooltips",
+    "summary": "Plain and rich tooltips.",
+    "page": "components/tooltips",
+    "icon": "info"
+  },
+  {
+    "issue": 190,
+    "title": "The spec section",
+    "summary": "Material 3's guidance pages on this site, rendered and as Markdown, for people and agents.",
+    "icon": "menu_book"
+  },
+  {
+    "issue": 681,
+    "title": "Chips",
+    "summary": "Assist, filter, input and suggestion chips, and a set to hold them.",
+    "page": "components/chips",
+    "icon": "label"
+  },
+  {
+    "issue": 669,
+    "title": "Snackbar",
+    "summary": "Short messages about a process, at the bottom of the window.",
+    "page": "components/snackbar",
+    "icon": "feedback"
+  },
+  {
+    "issue": 659,
+    "title": "Dialogs",
+    "summary": "Basic and full-screen dialogs.",
+    "page": "components/dialogs",
+    "icon": "web_asset"
+  },
+  {
+    "issue": 534,
+    "title": "Link icon buttons and link FABs",
+    "summary": "An icon button and a FAB that are links.",
+    "page": "components/icon-buttons",
+    "icon": "link"
+  },
+  {
+    "issue": 533,
+    "title": "The interactive card",
+    "summary": "A whole card that is one link or one button.",
+    "page": "components/cards",
+    "icon": "touch_app"
+  },
+  {
+    "issue": 530,
+    "title": "Search",
+    "summary": "A search bar, and a view that holds its results.",
+    "page": "components/search",
+    "icon": "search"
+  },
+  {
+    "issue": 521,
+    "title": "Navigation rail",
+    "summary": "A rail, collapsed and expanded, as this site uses it.",
+    "page": "components/navigation-rail",
+    "icon": "view_sidebar"
+  }
+]

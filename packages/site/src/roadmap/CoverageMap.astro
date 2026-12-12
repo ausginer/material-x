@@ -1,0 +1,68 @@
+---
+/**
+ * The coverage map (`repo:RD-169` property 6): the count of available
+ * components over the count of components, the count in progress, and a row
+ * of glyphs for each group of the spec copy's _Components_ page. The site
+ * draws the glyphs (`repo:RD-110` property 5). Each status differs from
+ * the others in its border's style or its fill's shape, not only in colour,
+ * and each glyph gives its component and status as text.
+ */
+import {
+  readComponentStates,
+  STATUS_LABELS,
+  type ComponentState,
+  type ComponentStatus,
+} from '../components/status.ts';
+import { url } from '../site.ts';
+
+const states = await readComponentStates();
+const groups = Map.groupBy(states, ({ group }) => group);
+const count = (status: ComponentStatus) =>
+  states.filter((state) => state.status === status).length;
+const statuses = Object.keys(STATUS_LABELS) as ComponentStatus[];
+---
+
+<section class="coverage" aria-labelledby="coverage-title">
+  <div class="coverage-head">
+    <h2 id="coverage-title">Where this leaves the map</h2>
+    <mx-link-button color="text" href={url('components/')}>
+      Open the map
+    </mx-link-button>
+  </div>
+  <p class="coverage-counts">
+    <span>
+      <strong class="coverage-available">
+        {count('available')}/{states.length}
+      </strong>
+      available
+    </span>
+    <span>
+      <strong class="coverage-in-progress">{count('in-progress')}</strong>
+      in progress
+    </span>
+  </p>
+  <ul class="coverage-legend" aria-label="Statuses">
+    {statuses.map((status) => (
+      <li>
+        <span class="glyph" data-status={status} aria-hidden="true" />
+        {STATUS_LABELS[status]}
+      </li>
+    ))}
+  </ul>
+  <div class="coverage-groups">
+    {[...groups].map(([group, members]: [string, ComponentState[]]) => (
+      <div class="coverage-group">
+        <h3>{group}</h3>
+        <ul class="glyphs" aria-label={group}>
+          {members.map(({ title, status }) => (
+            <li class="glyph" data-status={status}>
+              <span class="glyph-text">
+                {title}: {STATUS_LABELS[status]}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+</section>
