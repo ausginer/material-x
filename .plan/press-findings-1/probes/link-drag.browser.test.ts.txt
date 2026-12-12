@@ -1,0 +1,51 @@
+// The architect's probe of a link's press when the pointer drags the link off
+// (#721's report, finding 1). For `mx-list-link-item` and `mx-link-button`, a
+// real mouse press on the native `<a>`, then a move of 400px in 5 steps that
+// starts the browser's drag of the link, then the release, then a press and a
+// release elsewhere. It reads the target of the host's press value, the
+// `:active` match of the `<a>` and the pointer and drag events that reach the
+// window in the capture phase. It fails on purpose, so the reading is printed.
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/link-button.ts';
+import { nextFrame } from '../browser.ts';
+import { centerOf, implementationOf, mountItem, targetOf } from './list-item-press.fixtures.ts';
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  document.body.replaceChildren();
+});
+
+async function mountLinkButton(): Promise<HTMLElement> {
+  const button = document.createElement('mx-link-button');
+  button.setAttribute('href', '#press');
+  button.textContent = 'Link';
+  button.addEventListener('click', (event) => event.preventDefault());
+  document.body.append(button);
+  await nextFrame();
+  return button;
+}
+
+it.each(['mx-list-link-item', 'mx-link-button'])('PROBE link drag %s', async (tag) => {
+  const host = tag === 'mx-link-button' ? await mountLinkButton() : await mountItem('mx-list-link-item');
+  const native = implementationOf(host);
+  const log: string[] = [];
+  for (const type of ['pointerdown', 'dragstart', 'dragend', 'pointercancel', 'pointerup']) {
+    addEventListener(type, () => log.push(type), true);
+  }
+  const [x, y] = centerOf(native);
+  await commands.pointerPress(x, y);
+  const pressed = targetOf(host);
+  await commands.pointerMove(x, y + 400, 5);
+  await nextFrame();
+  const moved = `${targetOf(host)} active=${native.matches(':active')}`;
+  await commands.pointerRelease();
+  await nextFrame();
+  const released = `${targetOf(host)} active=${native.matches(':active')}`;
+  const afterRelease = log.join(',');
+  await commands.pointerPress(5, innerHeight - 5);
+  await commands.pointerRelease();
+  await nextFrame();
+  const later = targetOf(host);
+  expect(`PROBE ${tag}: pressed=${pressed} moved=${moved} released=${released} events=[${afterRelease}] afterSecondClick=${later} events=[${log.join(',')}]`).toBe('');
+});

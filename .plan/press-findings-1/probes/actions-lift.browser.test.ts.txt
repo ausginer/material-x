@@ -1,0 +1,27 @@
+// The architect's probe of the lift's `--_level` transition on an interactive
+// item with an element in `actions` (#721's report, finding 2). Appended to
+// `tests/list/sortable-list.browser.test.ts`, it uses that file's helpers. In
+// an `mx-sortable-list` with the landing's tokens, it lifts a button item
+// without and with an `mx-icon-button` in `actions`, by a press and a 12px
+// move, and reads the host's transition-property, `--_level` before the lift
+// and in the next frame, and the host's running transitions. It fails on
+// purpose, so the reading is printed.
+describe('PROBE #721 finding 2', () => {
+  it.each([false, true])('lift transition, button item with actions %s', async (actions) => {
+    const [, [a]] = await createList(['A', 'B'], { item: 'mx-list-button-item', tokenLanding: true });
+    if (actions) {
+      const action = document.createElement('mx-icon-button');
+      action.slot = 'actions';
+      action.textContent = 'x';
+      a!.append(action);
+      await nextFrame();
+    }
+    const props = getComputedStyle(a!).transitionProperty;
+    const before = getComputedStyle(a!).getPropertyValue('--_level');
+    await lift(visualOf(a!));
+    await nextFrame();
+    const running = a!.getAnimations().map((x) => (x as CSSTransition).transitionProperty);
+    const after = getComputedStyle(a!).getPropertyValue('--_level');
+    expect(`PROBE actions=${actions} dragged=${isDragged(a!)} transition-property=[${props}] --_level ${before} -> ${after} running=[${running}]`).toBe("");
+  });
+});
