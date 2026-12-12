@@ -1,14 +1,14 @@
 # The site's unit S5: the Roadmap page, from entries that the site lists and a committed reading of the work queue
 
-**Status: decided as [`repo:RD-169`](../decisions/RD-169.md), with one question for the owner, [S5-Q1](#the-owners-question). Ready for an implementer once the owner answers it.** Written by the architect on 2026-12-12, on the coordinator's task for #729, on `repo/site-roadmap-1` from `origin/main` at `315654595`. S5 is `repo:RD-139` property 1's fifth unit, and the [site plan](../site-1/site-plan.md#the-sites-units) gave its plan the way the queue reaches the build. The implementer continues on this branch.
+**Status: decided as [`repo:RD-169`](../decisions/RD-169.md), with no question open. The owner answered [S5-Q1](#the-owners-question) on 2026-12-12 by making the `Work queue` board public, and `RD-169` is amended for it. Ready for an implementer.** Written by the architect on 2026-12-12, on the coordinator's task for #729, on `repo/site-roadmap-1` from `origin/main` at `315654595`. S5 is `repo:RD-139` property 1's fifth unit, and the [site plan](../site-1/site-plan.md#the-sites-units) gave its plan the way the queue reaches the build. The implementer continues on this branch.
 
 ## The answer in short
 
-- **The board can't reach the build.** The `Work queue` project is private and the organization's, and a workflow's `GITHUB_TOKEN` can't read an organization's project (R1). So the build reads the queue from the repository, and `RD-139` property 8 stands.
-- **Two files.** `roadmap.json` lists the entries, by hand: an issue, a title and a summary for a visitor, and optionally a spec page and an icon. `roadmap-reading.json` holds each listed issue's column on the board and its state, written only by a recipe that reads the board with `gh`. The build joins them and fails on any mismatch.
+- **The build reads the queue from the repository,** and `RD-139` property 8 stands. The board is public since the owner's answer, and GitHub's REST API reads it with no credential (R1), but the roadmap is the page's content, which a build reads from files, as property 8's reason says. _(Amended 2026-12-12.)_
+- **Two files.** `roadmap.json` lists the entries, by hand: an issue, a title and a summary for a visitor, and optionally a spec page and an icon. `roadmap-reading.json` holds each listed issue's column on the board and its state, written only by a recipe that reads the public board through GitHub's REST API. The build joins them and fails on any mismatch.
 - **The page is the round-3 board `roadmap`:** _Now_, _Next_ and _Later_, _Recently shipped_, and the coverage map, with five differences that `RD-169` names.
 - **S5 builds the components' status,** which `RD-162` gave to S3: available, in progress, planned or not started, from material-x's custom elements manifest and the entries. S3 and S4 read it.
-- **One question:** may the page publish the columns of the private board for the listed issues?
+- **The owner's question is answered:** he made the board public, which settles S5-Q1 as (a).
 
 ## Inputs
 
@@ -16,7 +16,8 @@
 - **Records:** `repo:RD-139`, with property 1 for S5 and property 8 for the network; the [site plan](../site-1/site-plan.md); `repo:RD-108` to `RD-110`, the [landing design plan](../landing-design-1/landing-design-plan.md); `repo:RD-143`; `repo:RD-162` and the [S2 plan](../site-spec-1/site-spec-plan.md); `repo:RD-22` through [`work-queue.md`](../../.agents/docs/work-queue.md).
 - **The design,** in the main checkout's git-ignored `.coordinator/`, read and not copied: the board `landing-screenshots/sketch-3/roadmap.png`, and what `landing-design-brief.md` and `landing-design-brief-round3.md` say of the roadmap.
 - **Code at `315654595`:** `packages/site`'s `package.json`, `Justfile`, `astro.config.ts`, `src/site.ts`, `src/github.ts`, `src/spec/copy.ts`, `src/content.config.ts`, the Roadmap and Components stubs, and the test support's build of fixtures; `m3-spec/pages/components.md`; the tag names in material-x's built `custom-elements.json`.
-- **The board and the issues,** read with `gh` on 2026-12-12 ([`board-probe.txt`](checks/board-probe.txt)).
+- **The board and the issues,** read with `gh` on 2026-12-12 while the board was private ([`board-probe.txt`](checks/board-probe.txt)), and again with no credential after the owner made it public ([`public-board-probe.txt`](checks/public-board-probe.txt)).
+- **The owner's answer to S5-Q1,** relayed by the coordinator on 2026-12-12: he made the `Work queue` project public.
 - **GitHub's documentation** on [automating projects with Actions](https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/automating-projects-using-actions), read on 2026-12-12.
 
 ## What exists
@@ -27,15 +28,15 @@
 
 ## Readings
 
-- **R1. The board is private and the organization's.** `gh project list` gives `Work Queue`, number 1, `public: false`. GitHub's documentation says that `GITHUB_TOKEN` is scoped to the repository and can't access projects, and recommends a GitHub App with the organization's _Projects_ permission for an organization's project. The owner's `gh` login in this container reads it.
+- **R1. The board is public, and GitHub's REST API reads it with no credential.** _(Amended 2026-12-12.)_ `gh project view` gives `Work Queue`, number 1, `public: true`. Without a credential, `GET /orgs/ausginer/projectsV2/1/items` gives 100 items a page, with a cursor for the next, and with `fields` set to `Status`'s id each item has its `Status`, and an issue's item its number, state, state reason and closing date. GraphQL refuses a request without a credential with 403. The unauthenticated limit is 60 requests an hour for an address, and the board's 445 items take five ([`public-board-probe.txt`](checks/public-board-probe.txt)). Before the owner's answer, the board was private, and GitHub's documentation says that a workflow's `GITHUB_TOKEN` can't read an organization's project ([`board-probe.txt`](checks/board-probe.txt)).
 - **R2. The board isn't a roadmap.** 445 items: 359 _Done_, 36 _Queued_, 27 _Not urgent_, 18 _In progress_ and 5 _Waiting on owner_, with no _Next_ item on 2026-12-12. _In progress_ holds 14 issues and 4 pull requests: units, findings, repository tasks and their pull requests. Titles open with record addresses where an entry exists.
-- **R3. What `gh` gives.** `gh project item-list` gives each item's `Status` and its issue's number, title and body, without a state reason or a closing date. `gh issue list --state all --json number,state,stateReason,closedAt` gives those.
+- **R3. What each reading gives.** `gh project item-list` gives each item's `Status` and its issue's number, title and body, without a state reason or a closing date, and `gh issue list --state all --json number,state,stateReason,closedAt` gives those. The REST items endpoint of R1 gives all of them in one reading, with no login. _(Amended 2026-12-12.)_
 - **R4. The copy's _Components_ page** lists 36 components in six groups: _Buttons_, _Date & time pickers_, _Loading & progress_, _Navigation_, _Sheets_ and _All other components_. Two of them, _Segmented buttons_ and _Navigation drawer_, link Material's site, because the copy doesn't hold their pages. `readComponentGroups` in `src/spec/copy.ts` reads only the 34 links into the copy. The board draws 35 under its own categories, as a sample.
 
 ## What S5 builds
 
 1. **`packages/site/roadmap.json`,** the entries of `RD-169` property 2, with the first set [below](#the-first-entries).
-2. **The `roadmap` recipe** in the site's `Justfile`, which writes `packages/site/roadmap-reading.json` as `RD-169` property 3 says, from `gh`'s readings of R3. It needs a `gh` login that reads the organization's projects, which the owner's has. It isn't run by CI or by a build.
+2. **The `roadmap` recipe** in the site's `Justfile`, which writes `packages/site/roadmap-reading.json` as `RD-169` property 3 says, from the public REST API of R1 and R3, with no credential, so anyone can run it. It isn't run by CI or by a build. _(Amended 2026-12-12.)_
 3. **The build's reading of both files,** with the checks of `RD-169` property 3, and a variable that names another directory for the two files, as `SITE_SPEC_COPY` names a fixture copy, so that the rows build fixtures.
 4. **The components' status** of `RD-169` property 5: the components from the copy's _Components_ page, the 36 of R4 with the two outside the copy; the mapping to elements; and the reading of material-x's custom elements manifest from its build (`RD-139` property 8). The implementer chooses the mapping and lists it in the report, where a component has more than one candidate, such as _Menus_ and `mx-select`.
 5. **The page** of `RD-169` properties 1, 4, 6 and 7, in place of the stub.
@@ -92,7 +93,7 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 | RM10 | **No jump, no flash, no runtime.** On `/roadmap/`, `RD-139` property 4 holds for the cards and _Open the map_ at 599px and 1280px, as S2's SP16 measures them. The page carries no script but the site's entries (S1's G2) |
 | RM11 | **Search.** A word that is only in an entry's summary finds `/roadmap/`, with the section _Roadmap_ |
 
-**Checked by hand, in the report:** the recipe run against the board, with the reading that it writes for the first entries, and its stop on an issue that isn't on the board. CI can't read the private board (R1), so no row runs it.
+**Checked by hand, in the report:** the recipe run against the board, with the reading that it writes for the first entries, and its stop on an issue that isn't on the board. No row runs it, because what it writes changes with the queue. _(Amended 2026-12-12.)_
 
 **Witnesses,** each a mutation that removes a row's mechanism and fails its row: _Queued_ placed in _Later_, and no cut on _Recently shipped_ (RM1); the spec link at Material's page (RM2); the date written in the page (RM3); each of RM4's checks removed, one at a time (RM4); _in progress_ before _available_, and the components read with `readComponentGroups`'s 34 (RM5); one element removed from the mapping (RM6); the glyphs' text removed, and two statuses that differ only in colour (RM7); an issue link drawn by a script (RM8); the 840px query removed (RM9); _Open the map_ left out of the build's serialization (RM10); the entries outside `data-pagefind-body` (RM11).
 
@@ -108,12 +109,14 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 
 ## Stop for the architect if
 
-- the board gives a `Status` that `RD-169` property 4 doesn't place, or `gh` doesn't give what R3 says;
+- the board gives a `Status` that `RD-169` property 4 doesn't place, or the API doesn't give what R1 and R3 say;
 - a component of the copy's _Components_ page can't be given elements, or an element can't be given a component or listed as none, without a choice that changes what the map counts;
 - a material-x element of the page can't do what a row needs;
 - the build needs the network.
 
 ## The owner's question
+
+**The owner answered on 2026-12-12,** relayed by the coordinator: he made the `Work queue` project public. That is (a), and more: the whole board is public, not only the listed issues' columns. `RD-169`'s amendment of the same day records it, and the recipe now reads the board with no credential (R1). The question stays below as it was asked.
 
 ### S5-Q1 — May the Roadmap page publish the columns of the private board?
 
@@ -131,5 +134,4 @@ The `Work queue` board is private (R1). Its issues are public, but where each st
 ## Not read
 
 - The board's dark pass and the other boards, which S5's page shares through S1's chrome.
-- Whether the owner's `gh` token is a classic token with `read:project` or another kind. The recipe needs only that `gh project item-list` works, which it did here.
 - Pagefind's size for the page, which the implementer's report gives.
