@@ -1,0 +1,38 @@
+# #714's nine images (a6511baac, recorded at 0f1f69614) against the reference screenshots that verify run 48900349124's chromium job captured on d5c109b93 (artifact 'screenshots'). probes/cmp.py; differing pixels per image.
+link-tabs-section-bar-chromium-linux.png (1232, 48) (1232, 48) differing pixels: 0
+link-tabs-section-bar-forced-colors-chromium-linux.png (1232, 49) (1232, 49) differing pixels: 0
+link-tabs-section-bar-rtl-chromium-linux.png (1232, 48) (1232, 48) differing pixels: 0
+tabs-placement-chromium-linux.png (1232, 96) (1232, 96) differing pixels: 0
+tabs-placement-forced-colors-chromium-linux.png (1232, 98) (1232, 98) differing pixels: 0
+tabs-primary-icons-chromium-linux.png (1232, 83) (1232, 83) differing pixels: 0
+tabs-primary-icons-rtl-chromium-linux.png (1232, 83) (1232, 83) differing pixels: 0
+tabs-scrollable-panel-chromium-linux.png (1232, 95) (1232, 95) differing pixels: 0
+tabs-secondary-icons-chromium-linux.png (1232, 48) (1232, 48) differing pixels: 0
+
+# #714's V5 and V8 images, bottom rows, at x = 50 (unselected), 104-110 (the ring's left edge), 200 (under the selected label), 298-300 (the ring's right edge), 400 (unselected). probes/png.py
+## link-tabs-section-bar-chromium-linux.png
+36 f9faef 576245 576245 e7eada e7eada e7eada 576245 576245 f9faef
+37 f9faef 576245 576245 e7eada e7eada e7eada 576245 576245 f9faef
+38 f9faef 576245 576245 e7eada e7eada e7eada 576245 576245 f9faef
+39 f9faef 576245 576245 e7eada e7eada e7eada 576245 576245 f9faef
+40 f9faef 576245 576245 e7eada e7eada e7eada 576245 576245 f9faef
+41 f9faef 576245 576245 e7eada e7eada e7eada 576245 576245 f9faef
+42 f9faef 576245 576245 e7eada e7eada e7eada 576245 576245 f9faef
+43 f9faef 576245 576245 e7eada e7eada e7eada 576245 576245 f9faef
+44 f9faef 576245 576245 e7eada e7eada e7eada 576245 576245 f9faef
+45 f9faef 576245 576245 576245 576245 576245 576245 576245 f9faef
+46 f9faef 576245 576245 576245 576245 576245 576245 576245 f9faef
+47 c5c8ba 576245 576245 576245 576245 576245 576245 576245 c5c8ba
+## link-tabs-section-bar-forced-colors-chromium-linux.png
+37 ffffff 37336d 37336d ffffff ffffff ffffff 37336d 37336d ffffff
+38 ffffff 37336d 37336d ffffff ffffff ffffff 37336d 37336d ffffff
+39 ffffff 37336d 37336d ffffff ffffff ffffff 37336d 37336d ffffff
+40 ffffff 37336d 37336d ffffff ffffff ffffff 37336d 37336d ffffff
+41 ffffff 37336d 37336d ffffff ffffff ffffff 37336d 37336d ffffff
+42 ffffff 37336d 37336d ffffff ffffff ffffff 37336d 37336d ffffff
+43 ffffff 37336d 37336d ffffff ffffff ffffff 37336d 37336d ffffff
+44 ffffff 37336d 37336d ffffff ffffff ffffff 37336d 37336d ffffff
+45 ffffff 37336d 37336d 37336d 37336d 04003a 37336d 37336d ffffff
+46 ffffff 37336d 37336d 37336d 37336d 04003a 37336d 37336d ffffff
+47 ffffff 37336d 37336d 37336d 37336d 04003a 37336d 37336d ffffff
+48 000000 000000 000000 000000 000000 000000 000000 000000 000000
