@@ -1,0 +1,15 @@
+ packages/site/src/spec/markdown.ts | 1 +
+ 1 file changed, 1 insertion(+)
+=== the cache as the last build left it: data-store.json
+vite-sync
+ × |rows| SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ × |rows| SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows| SP3: the copy’s text is data > should leave out the copy’s comments
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 skipped (15)
+=== the cache removed
+ × |rows| SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ × |rows| SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows| SP3: the copy’s text is data > should leave out the copy’s comments
+ Test Files  1 failed (1)
+      Tests  3 failed | 12 skipped (15)

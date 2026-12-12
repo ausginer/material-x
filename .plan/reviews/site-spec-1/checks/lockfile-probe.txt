@@ -1,0 +1,21 @@
+pairs base 1420 head 1420
+only base: []
+only head: []
+paths only base: [
+  'packages/site/node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/core',
+  'packages/site/node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/core/node_modules/@emnapi/wasi-threads',
+  'packages/site/node_modules/@bruits/satteri-wasm32-wasi/node_modules/@emnapi/runtime',
+  'packages/site/node_modules/@bruits/satteri-wasm32-wasi/node_modules/@napi-rs/wasm-runtime',
+  'packages/site/node_modules/@emnapi/core',
+  'packages/site/node_modules/@emnapi/runtime'
+]
+paths only head: [
+  'packages/site/node_modules/@astrojs/astro2tsx/node_modules/@emnapi/core',
+  'packages/site/node_modules/@astrojs/astro2tsx/node_modules/@emnapi/core/node_modules/@emnapi/wasi-threads',
+  'packages/site/node_modules/@astrojs/astro2tsx/node_modules/@emnapi/runtime',
+  'packages/site/node_modules/@astrojs/astro2tsx/node_modules/@napi-rs/wasm-runtime',
+  'packages/site/node_modules/@img/sharp-wasm32/node_modules/@emnapi/runtime'
+]
+changed packages/site/node_modules/@emnapi/wasi-threads {"v":"1.2.3","devOpt":true} -> {"v":"1.2.2","opt":true,"peer":true}
+changed packages/site/node_modules/@napi-rs/wasm-runtime {"v":"1.2.4","dev":true} -> {"v":"1.2.7","opt":true}
+changed packages/site/node_modules/magic-string {"v":"1.4.5"} -> {"v":"1.4.5","dev":true}

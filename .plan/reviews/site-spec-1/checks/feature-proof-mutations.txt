@@ -1,0 +1,190 @@
+=== SP6-surface
+ packages/site/src/styles/spec.styles.css | 1 -
+ 1 file changed, 1 deletion(-)
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:318 > SP6: images > should draw each image of the copy in its place, with its attributes
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:354 > SP6: images > should leave out the copy’s note after each image
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:362 > SP6: images > should keep each video a line of text with its link
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:432 > SP6: images > in the browser > should draw no image wider than the article at 599px, each keeping its ratio
+ × |rows| tests/rows/spec-rendering.node.test.ts:442 > SP6: images > in the browser > should draw each image on a light surface in the dark theme
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:318 > SP6: images > should draw each image of the copy in its place, with its attributes
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:354 > SP6: images > should leave out the copy’s note after each image
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:362 > SP6: images > should keep each video a line of text with its link
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:432 > SP6: images > in the browser > should draw no image wider than the article at 599px, each keeping its ratio
+ × |rows/firefox| tests/rows/spec-rendering.node.test.ts:442 > SP6: images > in the browser > should draw each image on a light surface in the dark theme
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:318 > SP6: images > should draw each image of the copy in its place, with its attributes
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:354 > SP6: images > should leave out the copy’s note after each image
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:362 > SP6: images > should keep each video a line of text with its link
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:432 > SP6: images > in the browser > should draw no image wider than the article at 599px, each keeping its ratio
+ × |rows/webkit| tests/rows/spec-rendering.node.test.ts:442 > SP6: images > in the browser > should draw each image on a light surface in the dark theme
+ Test Files  3 failed (3)
+      Tests  3 failed | 12 passed | 30 skipped (45)
+=== SP7-handler
+ packages/site/src/spec/token-copy.ts | 1 +
+ 1 file changed, 1 insertion(+)
+ × |rows| tests/rows/spec-page.node.test.ts:113 > SP7: a token’s copy button > should copy the token’s full name and say so
+ ✓ |rows| tests/rows/spec-page.node.test.ts:125 > SP7: a token’s copy button > should make each a button named for its token
+ ✓ |rows| tests/rows/spec-page.node.test.ts:146 > SP7: a token’s copy button > should reach a button by Tab, and draw its focus ring
+ ✓ |rows| tests/rows/spec-page.node.test.ts:181 > SP7: a token’s copy button > should draw no material-x element per token row
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:113 > SP7: a token’s copy button > should copy the token’s full name and say so
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:125 > SP7: a token’s copy button > should make each a button named for its token
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:146 > SP7: a token’s copy button > should reach a button by Tab, and draw its focus ring
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:181 > SP7: a token’s copy button > should draw no material-x element per token row
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:113 > SP7: a token’s copy button > should copy the token’s full name and say so
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:125 > SP7: a token’s copy button > should make each a button named for its token
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:146 > SP7: a token’s copy button > should reach a button by Tab, and draw its focus ring
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:181 > SP7: a token’s copy button > should draw no material-x element per token row
+ Test Files  3 failed (3)
+      Tests  3 failed | 9 passed | 102 skipped (114)
+=== SP8-fetch-on-load
+ packages/site/src/spec/view.ts | 1 +
+ 1 file changed, 1 insertion(+)
+ × |rows| tests/rows/spec-page.node.test.ts:194 > SP8: rendered or Markdown > should load with Rendered chosen, the article shown and the Markdown not requested
+ ✓ |rows| tests/rows/spec-page.node.test.ts:212 > SP8: rendered or Markdown > should show the Markdown file in the article’s place, and bring the article back
+ ✓ |rows| tests/rows/spec-page.node.test.ts:248 > SP8: rendered or Markdown > should keep Rendered chosen when it is pressed again
+ ✓ |rows| tests/rows/spec-page.node.test.ts:267 > SP8: rendered or Markdown > should copy the file’s text as Markdown on its first use
+ ✓ |rows| tests/rows/spec-page.node.test.ts:267 > SP8: rendered or Markdown > should copy the file’s text as Markdown after Markdown was chosen
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:194 > SP8: rendered or Markdown > should load with Rendered chosen, the article shown and the Markdown not requested
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:212 > SP8: rendered or Markdown > should show the Markdown file in the article’s place, and bring the article back
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:248 > SP8: rendered or Markdown > should keep Rendered chosen when it is pressed again
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:267 > SP8: rendered or Markdown > should copy the file’s text as Markdown on its first use
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:267 > SP8: rendered or Markdown > should copy the file’s text as Markdown after Markdown was chosen
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:194 > SP8: rendered or Markdown > should load with Rendered chosen, the article shown and the Markdown not requested
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:212 > SP8: rendered or Markdown > should show the Markdown file in the article’s place, and bring the article back
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:248 > SP8: rendered or Markdown > should keep Rendered chosen when it is pressed again
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:267 > SP8: rendered or Markdown > should copy the file’s text as Markdown on its first use
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:267 > SP8: rendered or Markdown > should copy the file’s text as Markdown after Markdown was chosen
+ Test Files  3 failed (3)
+      Tests  3 failed | 12 passed | 99 skipped (114)
+=== SP10-prefix
+ packages/site/src/spec/tree-filter.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ ✓ |rows| tests/rows/spec-page.node.test.ts:353 > SP10: the tree > should list every page under its group in the index’s order, with its count, and the current page in its open group
+ × |rows| tests/rows/spec-page.node.test.ts:409 > SP10: the tree > should leave the titles that contain the filter’s text, with the counts
+ ✓ |rows| tests/rows/spec-page.node.test.ts:439 > SP10: the tree > should say so in a status when the filter matches nothing
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:353 > SP10: the tree > should list every page under its group in the index’s order, with its count, and the current page in its open group
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:409 > SP10: the tree > should leave the titles that contain the filter’s text, with the counts
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:439 > SP10: the tree > should say so in a status when the filter matches nothing
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:353 > SP10: the tree > should list every page under its group in the index’s order, with its count, and the current page in its open group
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:409 > SP10: the tree > should leave the titles that contain the filter’s text, with the counts
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:439 > SP10: the tree > should say so in a status when the filter matches nothing
+ Test Files  3 failed (3)
+      Tests  3 failed | 6 passed | 105 skipped (114)
+=== SP11-1600
+ packages/site/src/styles/spec.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px
+ × |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px, scripts off
+ × |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px, scripts off
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px, scripts off
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px, scripts off
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px, scripts off
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px, scripts off
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px, scripts off
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px, scripts off
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px, scripts off
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px, scripts off
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px, scripts off
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px, scripts off
+ Test Files  3 failed (3)
+      Tests  6 failed | 24 passed | 84 skipped (114)
+=== SP13-body-on-main
+ packages/site/src/pages/spec/[...address].astro | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ ✓ |rows| tests/rows/spec-page.node.test.ts:619 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec
+ ✓ |rows| tests/rows/spec-page.node.test.ts:649 > SP13: search > should index none of the tree’s, the toolbar’s, the stamps’ or the side column’s text
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:619 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:649 > SP13: search > should index none of the tree’s, the toolbar’s, the stamps’ or the side column’s text
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:619 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:649 > SP13: search > should index none of the tree’s, the toolbar’s, the stamps’ or the side column’s text
+ Test Files  3 passed (3)
+      Tests  6 passed | 108 skipped (114)
+=== SP16-toolbar-undefined
+ packages/site/src/styles/spec.styles.css | 4 ++++
+ 1 file changed, 4 insertions(+)
+ × |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded
+ × |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded
+ × |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded
+ × |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, off, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, held, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, off, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, held, as upgraded
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, off, as upgraded
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, held, as upgraded
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, off, as upgraded
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, held, as upgraded
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, off, as upgraded
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, held, as upgraded
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, off, as upgraded
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, held, as upgraded
+ Test Files  3 failed (3)
+      Tests  12 failed | 12 passed | 90 skipped (114)
+=== tree-details-content
+ packages/site/src/styles/spec.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ ✓ |rows| tests/rows/spec-page.node.test.ts:353 > SP10: the tree > should list every page under its group in the index’s order, with its count, and the current page in its open group
+ × |rows| tests/rows/spec-page.node.test.ts:409 > SP10: the tree > should leave the titles that contain the filter’s text, with the counts
+ × |rows| tests/rows/spec-page.node.test.ts:439 > SP10: the tree > should say so in a status when the filter matches nothing
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px, scripts off
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:353 > SP10: the tree > should list every page under its group in the index’s order, with its count, and the current page in its open group
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:409 > SP10: the tree > should leave the titles that contain the filter’s text, with the counts
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:439 > SP10: the tree > should say so in a status when the filter matches nothing
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px, scripts off
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px, scripts off
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px, scripts off
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px, scripts off
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px, scripts off
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:353 > SP10: the tree > should list every page under its group in the index’s order, with its count, and the current page in its open group
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:409 > SP10: the tree > should leave the titles that contain the filter’s text, with the counts
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:439 > SP10: the tree > should say so in a status when the filter matches nothing
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px, scripts off
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px, scripts off
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px, scripts off
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px, scripts off
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px, scripts off
+ Test Files  3 failed (3)
+      Tests  6 failed | 33 passed | 75 skipped (114)

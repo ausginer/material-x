@@ -1,0 +1,13 @@
+---
+import { getCollection, render } from 'astro:content';
+const [page] = await getCollection('probe');
+const { Content } = await render(page!);
+---
+
+<html>
+  <body>
+    <main>
+      <Content />
+    </main>
+  </body>
+</html>

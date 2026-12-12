@@ -1,0 +1,80 @@
+=== SP13-body-moved
+ packages/site/src/pages/spec/[...address].astro | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+ ✓ |rows| tests/rows/spec-page.node.test.ts:619 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec
+ × |rows| tests/rows/spec-page.node.test.ts:649 > SP13: search > should index none of the tree’s, the toolbar’s, the stamps’ or the side column’s text
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:619 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:649 > SP13: search > should index none of the tree’s, the toolbar’s, the stamps’ or the side column’s text
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:619 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:649 > SP13: search > should index none of the tree’s, the toolbar’s, the stamps’ or the side column’s text
+ Test Files  3 failed (3)
+      Tests  3 failed | 3 passed | 108 skipped (114)
+=== G9-body
+ packages/site/src/layouts/Page.astro | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+ ✓ |rows| tests/rows/search.node.test.ts:192 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt
+ × |rows| tests/rows/search.node.test.ts:216 > G9: results from content only > should find no result that marks "Storybook", which is only in the chrome
+ ✓ |rows/firefox| tests/rows/search.node.test.ts:192 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt
+ × |rows/firefox| tests/rows/search.node.test.ts:216 > G9: results from content only > should find no result that marks "Storybook", which is only in the chrome
+ ✓ |rows/webkit| tests/rows/search.node.test.ts:192 > G9: results from content only > should find a page by a word of its content, as a link under the base with its title, section and excerpt
+ × |rows/webkit| tests/rows/search.node.test.ts:216 > G9: results from content only > should find no result that marks "Storybook", which is only in the chrome
+ Test Files  3 failed (3)
+      Tests  3 failed | 3 passed | 30 skipped (36)
+=== table-scroll
+ packages/site/src/styles/spec.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ ✓ |rows| tests/rows/spec-page.node.test.ts:113 > SP7: a token’s copy button > should copy the token’s full name and say so
+ ✓ |rows| tests/rows/spec-page.node.test.ts:125 > SP7: a token’s copy button > should make each a button named for its token
+ ✓ |rows| tests/rows/spec-page.node.test.ts:146 > SP7: a token’s copy button > should reach a button by Tab, and draw its focus ring
+ ✓ |rows| tests/rows/spec-page.node.test.ts:181 > SP7: a token’s copy button > should draw no material-x element per token row
+ ✓ |rows| tests/rows/spec-page.node.test.ts:194 > SP8: rendered or Markdown > should load with Rendered chosen, the article shown and the Markdown not requested
+ ✓ |rows| tests/rows/spec-page.node.test.ts:212 > SP8: rendered or Markdown > should show the Markdown file in the article’s place, and bring the article back
+ ✓ |rows| tests/rows/spec-page.node.test.ts:248 > SP8: rendered or Markdown > should keep Rendered chosen when it is pressed again
+ ✓ |rows| tests/rows/spec-page.node.test.ts:267 > SP8: rendered or Markdown > should copy the file’s text as Markdown on its first use
+ ✓ |rows| tests/rows/spec-page.node.test.ts:267 > SP8: rendered or Markdown > should copy the file’s text as Markdown after Markdown was chosen
+ ✓ |rows| tests/rows/spec-page.node.test.ts:296 > SP9: download and Original > should make the download a link to the page’s Markdown before its element upgrades
+ ✓ |rows| tests/rows/spec-page.node.test.ts:313 > SP9: download and Original > should save the file’s bytes
+ ✓ |rows| tests/rows/spec-page.node.test.ts:334 > SP9: download and Original > should lead Original to the official address of the page’s first tab
+ ✓ |rows| tests/rows/spec-page.node.test.ts:353 > SP10: the tree > should list every page under its group in the index’s order, with its count, and the current page in its open group
+ ✓ |rows| tests/rows/spec-page.node.test.ts:409 > SP10: the tree > should leave the titles that contain the filter’s text, with the counts
+ ✓ |rows| tests/rows/spec-page.node.test.ts:439 > SP10: the tree > should say so in a status when the filter matches nothing
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 599px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out one column at 700px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 840px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out the tree beside the article at 1280px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:503 > SP11: columns > should lay out both columns beside the article at 1600px, scripts off
+ ✓ |rows| tests/rows/spec-page.node.test.ts:541 > SP12: stamps and facts > should show navigation-rail’s group, its release and the store’s, and its facts
+ ✓ |rows| tests/rows/spec-page.node.test.ts:563 > SP12: stamps and facts > should show no store release in the stamps of a page without token tables
+ ✓ |rows| tests/rows/spec-page.node.test.ts:573 > SP12: stamps and facts > should show no Material X fact
+ ✓ |rows| tests/rows/spec-page.node.test.ts:619 > SP13: search > should find navigation-rail by a word of its article alone, in the section Spec
+ ✓ |rows| tests/rows/spec-page.node.test.ts:649 > SP13: search > should index none of the tree’s, the toolbar’s, the stamps’ or the side column’s text
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, off, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, held, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, off, as upgraded
+ ✓ |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, held, as upgraded
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should leave out the copy’s comments
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:123 > SP4: links > should lead each link between pages to a rendered page and an id on it
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:160 > SP4: links > should resolve each relative link of each Markdown file to a served Markdown file
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:185 > SP4: links > should link each tab to the copy’s official address
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:207 > SP5: attribution > should open each article with the copy’s head
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:242 > SP5: attribution > should show what the copy left out in a closed disclosure
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:276 > SP5: attribution > should link each tab’s official page beside its section’s heading
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:306 > SP5: attribution > should draw the copy’s title once, as the page’s h1
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:318 > SP6: images > should draw each image of the copy in its place, with its attributes
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:354 > SP6: images > should leave out the copy’s note after each image
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:362 > SP6: images > should keep each video a line of text with its link
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:432 > SP6: images > in the browser > should draw no image wider than the article at 599px, each keeping its ratio
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:442 > SP6: images > in the browser > should draw each image on a light surface in the dark theme
+ Test Files  2 passed (2)
+      Tests  53 passed (53)

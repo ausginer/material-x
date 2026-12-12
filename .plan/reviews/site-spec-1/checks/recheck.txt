@@ -1,0 +1,21 @@
+# #717 recheck at 6d970355c, slot d, 2026-12-12. From packages/site, after aube install at the head.
+
+## reviewer-1: with packages/site/.astro and packages/site/dist moved out of the tree
+# aube exec just lint -> exit 0
+oxlint .
+eslint --flag unstable_native_nodejs_ts_config -c eslint.config.ts .
+# aube exec just typecheck -> exit 0 (it writes .astro again)
+- 0 warnings
+- 0 hints
+
+# aube exec just fmt-check -> exit 0
+All matched files use the correct format.
+Finished in 162ms on 75 files using 12 threads.
+# witness: src/content.config.ts as at 838fca185, .astro removed again, aube exec just lint -> exit 1
+src/content.config.ts:11:51: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+error: recipe `lint` failed on line 41 with exit code 1
+# astro 7.4.13's package.json exports include ./content/config
+
+## The site's whole suite, unmutated, Chromium: aube exec just test
+ Test Files  11 passed (11)
+      Tests  296 passed (296)

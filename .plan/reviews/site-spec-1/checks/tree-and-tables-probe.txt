@@ -1,0 +1,6 @@
+{"engine":"chromium","width":1280,"treeLinksInAccessibilityTree":39,"linkInTree":true,"reached":["summary in tree: Components37","a in tree: Components","a in tree: All buttons","a in tree: App bars","a in tree: Badges","a in tree: Bottom sheets"]}
+{"engine":"chromium","width":599,"pageOverflows":false,"tables":8,"tablesWiderThanContainer":6,"containersScroll":true}
+{"engine":"firefox","width":1280,"treeLinksInAccessibilityTree":39,"linkInTree":true,"reached":["summary in tree: Components37","a in tree: Components","a in tree: All buttons","a in tree: App bars","a in tree: Badges","a in tree: Bottom sheets"]}
+{"engine":"firefox","width":599,"pageOverflows":false,"tables":8,"tablesWiderThanContainer":6,"containersScroll":true}
+{"engine":"webkit","width":1280,"treeLinksInAccessibilityTree":39,"linkInTree":true,"reached":["summary in tree: Components37","a in tree: Components","a in tree: All buttons","a in tree: App bars","a in tree: Badges","a in tree: Bottom sheets"]}
+{"engine":"webkit","width":599,"pageOverflows":false,"tables":8,"tablesWiderThanContainer":6,"containersScroll":true}

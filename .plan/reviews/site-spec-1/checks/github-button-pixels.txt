@@ -1,0 +1,26 @@
+The reviewer's read of what differs in the top app bar's GitHub link button
+between two scripts-on loads of /spec/ at 1280x900 in Chromium, 2026-12-11,
+at 16be56447, with SP16's style that hides the article's images. A scratch
+script (not kept) took two full-page screenshots per round, as
+compareWithUpgraded does, and compared every pixel. Its output, 8 rounds:
+
+0 [] (no pixel differs)
+1 []
+2 []
+3 ["mx-top-app-bar #0","mx-link-button #2 a #0"]
+  differing pixels 72 in [ 1170, 12, 1275, 51 ] sizes 1280 1761 1280 1761
+4 []
+5 ["mx-top-app-bar #0","mx-link-button #2 a #0"]
+  differing pixels 72 in [ 1170, 12, 1275, 51 ] sizes 1280 1761 1280 1761
+6 ["mx-top-app-bar #0","mx-link-button #2 a #0"]
+  differing pixels 72 in [ 1170, 12, 1275, 51 ] sizes 1280 1761 1280 1761
+7 []
+
+In round 3, each of the 72 pixels differs by 1 to 4 levels of 255 in one or
+more channels (largest summed difference: 4), and all lie on the antialiased
+edge of the button's outline. Both loads report the same document height
+(1761), no scrollbar, no :hover, and the same label ("starGitHub 5").
+
+Document heights at 1280x900, scripts on: / 900, components/ 900,
+get-started/ 900, roadmap/ 900, spec/ 1761,
+spec/components/navigation-rail/ 42736.
