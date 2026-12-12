@@ -1,0 +1,98 @@
+# #704's feature-proof remedies and the sixth amendment's row, on 21a741b67, 2026-12-11, slot g.
+
+## T10 (reviewer-2): the reviewer's probes/t10-repeat.sh 30 11, pointed at this worktree: the three real-touch rows in Chromium, 30 runs alone, then 30 with 11 busy Node loops on the 12 cores
+# alone
+1:       Tests  3 passed | 32 skipped (35) 
+2:       Tests  3 passed | 32 skipped (35) 
+3:       Tests  3 passed | 32 skipped (35) 
+4:       Tests  3 passed | 32 skipped (35) 
+5:       Tests  3 passed | 32 skipped (35) 
+6:       Tests  3 passed | 32 skipped (35) 
+7:       Tests  3 passed | 32 skipped (35) 
+8:       Tests  3 passed | 32 skipped (35) 
+9:       Tests  3 passed | 32 skipped (35) 
+10:       Tests  3 passed | 32 skipped (35) 
+11:       Tests  3 passed | 32 skipped (35) 
+12:       Tests  3 passed | 32 skipped (35) 
+13:       Tests  3 passed | 32 skipped (35) 
+14:       Tests  3 passed | 32 skipped (35) 
+15:       Tests  3 passed | 32 skipped (35) 
+16:       Tests  3 passed | 32 skipped (35) 
+17:       Tests  3 passed | 32 skipped (35) 
+18:       Tests  3 passed | 32 skipped (35) 
+19:       Tests  3 passed | 32 skipped (35) 
+20:       Tests  3 passed | 32 skipped (35) 
+21:       Tests  3 passed | 32 skipped (35) 
+22:       Tests  3 passed | 32 skipped (35) 
+23:       Tests  3 passed | 32 skipped (35) 
+24:       Tests  3 passed | 32 skipped (35) 
+25:       Tests  3 passed | 32 skipped (35) 
+26:       Tests  3 passed | 32 skipped (35) 
+27:       Tests  3 passed | 32 skipped (35) 
+28:       Tests  3 passed | 32 skipped (35) 
+29:       Tests  3 passed | 32 skipped (35) 
+30:       Tests  3 passed | 32 skipped (35) 
+# with 11 busy loops
+1:       Tests  3 passed | 32 skipped (35) 
+2:       Tests  3 passed | 32 skipped (35) 
+3:       Tests  3 passed | 32 skipped (35) 
+4:       Tests  3 passed | 32 skipped (35) 
+5:       Tests  3 passed | 32 skipped (35) 
+6:       Tests  3 passed | 32 skipped (35) 
+7:       Tests  3 passed | 32 skipped (35) 
+8:       Tests  3 passed | 32 skipped (35) 
+9:       Tests  3 passed | 32 skipped (35) 
+10:       Tests  3 passed | 32 skipped (35) 
+11:       Tests  3 passed | 32 skipped (35) 
+12:       Tests  3 passed | 32 skipped (35) 
+13:       Tests  3 passed | 32 skipped (35) 
+14:       Tests  3 passed | 32 skipped (35) 
+15:       Tests  3 passed | 32 skipped (35) 
+16:       Tests  3 passed | 32 skipped (35) 
+17:       Tests  3 passed | 32 skipped (35) 
+18:       Tests  3 passed | 32 skipped (35) 
+19:       Tests  3 passed | 32 skipped (35) 
+20:       Tests  3 passed | 32 skipped (35) 
+21:       Tests  3 passed | 32 skipped (35) 
+22:       Tests  3 passed | 32 skipped (35) 
+23:       Tests  3 passed | 32 skipped (35) 
+24:       Tests  3 passed | 32 skipped (35) 
+25:       Tests  3 passed | 32 skipped (35) 
+26:       Tests  3 passed | 32 skipped (35) 
+27:       Tests  3 passed | 32 skipped (35) 
+28:       Tests  3 passed | 32 skipped (35) 
+29:       Tests  3 passed | 32 skipped (35) 
+30:       Tests  3 passed | 32 skipped (35) 
+
+## T14's hover row: H1, the return of focus applied only on Escape and close() (close() and an Escape keydown at the host set a flag that beforetoggle reads), T14's rows in each engine
+## The H1 patch is m_H1 in the script that applied it, reproduced here:
+m_H1() {
+  p 's/(  const close = \(\) => \{\n)/  let isRequested = false;\n\n$1    isRequested = true;\n/'
+  p 's/(  useEvents\(host, \{\n    pointerover:)/  useEvents(host, {\n    keydown: ({ key }) => {\n      if (key === "Escape") {\n        isRequested = true;\n      }\n    },\n  });\n\n$1/'
+  p 's/(beforetoggle: \(\{ newState \}\) => \{\n)(\s*)if \(\n(\s*)newState === .closed. &&/$1$2const requested = isRequested;\n$2isRequested = false;\n$2if (\n$3requested \&\&\n$3newState === "closed" \&\&/'
+}
+== none (chromium)
+      Tests  6 passed | 30 skipped (36)
+== H1 (chromium)
+     × should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+AssertionError: expected [ false, true, …(1) ] to deeply equal [ false, true, …(1) ]
+      Tests  1 failed | 5 passed | 30 skipped (36)
+== none (firefox)
+      Tests  6 passed | 30 skipped (36)
+== H1 (firefox)
+     × should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+AssertionError: expected [ false, true, …(1) ] to deeply equal [ false, true, …(1) ]
+      Tests  1 failed | 5 passed | 30 skipped (36)
+== none (webkit)
+      Tests  6 passed | 30 skipped (36)
+== H1 (webkit)
+     × should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+AssertionError: expected [ false, true, …(1) ] to deeply equal [ false, true, …(1) ]
+      Tests  1 failed | 5 passed | 30 skipped (36)
+
+## V1 to V7 (RD-161 property 4): recorded locally at 21a741b67, then run against that recording with src/tooltip at 4a1befec4: 7 passed, pixel for pixel. Against #705's images at a5485eea7, both sources differ locally by the same 240 to 5014 pixels: they were recorded on GitHub's runner.
+
+## Size, size-limit --json, Brotli bytes: src/tooltip at 4a1befec4, then at 21a741b67
+tooltip/tooltip	2513	2502
+tooltip/rich-tooltip	3253	3256
+complete	48587	48581

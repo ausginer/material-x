@@ -506,6 +506,13 @@ function extentOf(group: Element): number {
   return boxes.at(-1)!.right - boxes[0]!.left;
 }
 
+/** The rendered width of each of the group's members' `.host`s. */
+function widthsOf(group: Element): number[] {
+  return [...group.children].map(
+    (member) => implementationOf(member).getBoundingClientRect().width,
+  );
+}
+
 /** Every spring animation of the group's members. */
 function groupSpringsOf(group: Element): Animation[] {
   return [...group.children].flatMap((member) =>
@@ -628,6 +635,38 @@ describe('repo:RD-156 property 5: a standard group’s width', () => {
             1,
           );
         });
+    },
+  );
+
+  // A padding computes whether or not it draws, so the rows above pass with
+  // each `.host`'s width held. This row reads the widths that the paddings
+  // draw.
+  it.each([0, 1, 2])(
+    'should widen member %i and narrow its neighbours by the multiplied spaces, and restore each width after the release',
+    async (index) => {
+      const [length, factor] = await space();
+      const group = await standardGroup();
+      const rest = widthsOf(group);
+      await pointerPress(implementationOf(group.children[index]!));
+      await settleAnimations(group);
+      const pressed = widthsOf(group);
+      await commands.pointerRelease();
+      await settleAnimations(group);
+      const released = widthsOf(group);
+      const expected = expectedPaddings(length, factor, index).map(
+        ([start, end], member) => rest[member]! + start! + end! - 2 * length,
+      );
+
+      expected.forEach((width, member) => {
+        expect(
+          Math.abs(pressed[member]! - width),
+          `member ${member} pressed`,
+        ).toBeLessThan(PIXEL);
+        expect(
+          Math.abs(released[member]! - rest[member]!),
+          `member ${member} released`,
+        ).toBeLessThan(PIXEL);
+      });
     },
   );
 

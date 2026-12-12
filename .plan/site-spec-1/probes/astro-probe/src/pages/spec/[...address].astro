@@ -1,0 +1,20 @@
+---
+import { getCollection, render } from 'astro:content';
+export async function getStaticPaths() {
+  const pages = await getCollection('spec');
+  return pages.map((page) => ({
+    params: { address: page.id },
+    props: { page },
+  }));
+}
+const { page } = Astro.props;
+const { Content, headings } = await render(page);
+---
+
+<html>
+  <body>
+    <main data-headings={headings.length}>
+      <Content />
+    </main>
+  </body>
+</html>

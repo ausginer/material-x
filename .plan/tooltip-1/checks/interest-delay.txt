@@ -1,0 +1,5 @@
+chromium 158.0.8127.18
+  computed interest-delay-start: normal
+  run 1: shown after 256 ms, hidden after 167 ms
+  run 2: shown after 258 ms, hidden after 168 ms
+  run 3: shown after 257 ms, hidden after 167 ms

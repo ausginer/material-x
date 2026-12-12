@@ -1,0 +1,34 @@
+# The reviewer's probe (.plan/reviews/dev-server-lookup-2/checks/optimizer-records.probe.node.test.ts), copied to packages/macros/tests,
+# run by the architect from packages/macros: aube exec just test --reporter=verbose tests/optimizer-records.probe.node.test.ts
+# at 06412a758 (macros/dev-server-lookup-2), Vite 8.4.0-beta.1, Node v26.13.1, on 2026-12-12, after both packages' builds.
+# 'the package's tests' count the copied probe's 3. 'skip by the optimizer' is this edit of packages/macros/src/vite.ts's expandWith, a probe and not the repair:
+#   diff --git a/packages/macros/src/vite.ts b/packages/macros/src/vite.ts
+#   index d6f7260f3..b9d11e0a8 100644
+#   --- a/packages/macros/src/vite.ts
+#   +++ b/packages/macros/src/vite.ts
+#   @@ -272,7 +272,8 @@ export function macros(options: MacrosOptions = {}): MacrosPlugin[] {
+#        if (
+#          !CANDIDATE.test(file) ||
+#          DECLARATION.test(file) ||
+#   -      file.includes('/node_modules/.vite/') ||
+#   +      (context.environment?.mode === 'dev' &&
+#   +        context.environment.depsOptimizer?.isOptimizedDepFile(file)) ||
+#          !mayHaveUse(code)
+#        ) {
+#          return undefined;
+## skip by the optimizer
+{"probe":1,"seen":["optimized: -; discovered: dependency/mark.js","optimized: dependency/mark.js; discovered: -"],"results":["expanded","expanded"]}
+{"probe":2,"report":{"default":{"copy":"/node_modules/.vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco.js"],"served":"served; decorator kept"},".cache/vite":{"copy":"/.cache/vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco.js"],"served":"served; decorator kept"}}}
+{"probe":3,"report":{"default":{"copy":"/node_modules/.vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco-DjNHWyU9.js"],"served":"served; decorator kept"},".cache/vite":{"copy":"/.cache/vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco-DjNHWyU9.js"],"served":"served; decorator kept"}}}
+      Tests  3 passed (3)
+# the package's tests:
+ Test Files  6 passed (6)
+      Tests  232 passed (232)
+## head, the path skip
+{"probe":1,"seen":["optimized: -; discovered: dependency/mark.js","optimized: dependency/mark.js; discovered: -"],"results":["expanded","expanded"]}
+{"probe":2,"report":{"default":{"copy":"/node_modules/.vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco.js"],"served":"served; decorator kept"},".cache/vite":{"copy":"/.cache/vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco.js"],"served":"served; decorator kept"}}}
+{"probe":3,"report":{"default":{"copy":"/node_modules/.vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco-BgezRJ8m.js"],"served":"served; decorator kept"},".cache/vite":{"copy":"/.cache/vite/deps/lib.js","copyHasDecorator":true,"copyImports":["./deco-BgezRJ8m.js"],"served":"fails: [macro-unresolved] './deco-BgezRJ8m.js' resolves to an optimized copy whose source the optimizer doesn't name"}}}
+      Tests  3 passed (3)
+# the package's tests:
+ Test Files  6 passed (6)
+      Tests  232 passed (232)

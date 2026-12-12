@@ -209,19 +209,25 @@ describe('G9: results from content only', () => {
     }
   });
 
-  for (const word of ['sponsored', 'Storybook']) {
-    it(`should find nothing for "${word}", which is only in the chrome`, async () => {
-      const page = await open();
+  // "Storybook" is in the top app bar and the footer, and in no content. The
+  // footer's notice has no word of its own since the spec copy's attribution
+  // says each, and WebKit searches "Storybook" as "story" and "book", which
+  // the copy has (#190). So no result marks the word itself.
+  it('should find no result that marks "Storybook", which is only in the chrome', async () => {
+    const page = await open();
 
-      try {
-        await search(page, word);
-        await expect.poll(() => readStatus(page)).toBe('No results');
-        await expect(readResults(page)).resolves.toEqual([]);
-      } finally {
-        await page.context().close();
-      }
-    });
-  }
+    try {
+      await search(page, 'Storybook');
+      await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+      const marks = (await readResults(page)).flatMap(({ marks }) => marks);
+
+      expect(
+        marks.filter((mark) => mark.toLowerCase().includes('storybook')),
+      ).toEqual([]);
+    } finally {
+      await page.context().close();
+    }
+  });
 });
 
 describe('G10: Enter follows the first result', () => {

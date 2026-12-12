@@ -1,0 +1,17 @@
+verify, run 48919597147, on PR #721's head 52fad3c55: verify success; chromium, firefox, webkit success.
+
+== firefox job
+HEAD is now at 0a74025 Merge 52fad3c553b5c238fcacad4e40f1a5b382bf0c84 into 83eef66930877d6fc1cb8693b48a005f82f32e79
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-press.browser.test.ts (32 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/card/interactive-card.spec.browser.test.ts (114 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item-press.spec.browser.test.ts (39 tests)
+ Test Files  256 passed | 1 skipped (257)
+      Tests  9913 passed | 12 expected fail | 429 skipped (10354)
+
+== webkit job
+HEAD is now at 0a74025 Merge 52fad3c553b5c238fcacad4e40f1a5b382bf0c84 into 83eef66930877d6fc1cb8693b48a005f82f32e79
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-press.browser.test.ts (32 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/card/interactive-card.spec.browser.test.ts (114 tests | 2 skipped)
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item-press.spec.browser.test.ts (39 tests)
+ Test Files  255 passed | 2 skipped (257)
+      Tests  9670 passed | 3 expected fail | 681 skipped (10354)

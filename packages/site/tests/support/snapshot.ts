@@ -130,12 +130,21 @@ export async function refuseOtherOrigins(
   });
 }
 
+export type StateOptions = Readonly<{
+  /**
+   * A stylesheet that the page gets once loaded, such as one that hides what
+   * a row doesn't measure.
+   */
+  style?: string;
+}>;
+
 /** Opens `url` in `state`, in a context of its own that reads no network. */
 export async function openState(
   browser: Browser,
   url: string,
   state: LoadState,
   viewport: ViewportSize,
+  { style }: StateOptions = {},
 ): Promise<Page> {
   const page = await openPage(browser, {
     viewport,
@@ -148,6 +157,16 @@ export async function openState(
   }
 
   await page.goto(url);
+
+  // Playwright evaluates in a world of its own, which also runs with the
+  // page's scripts off.
+  if (style) {
+    await page.evaluate((content) => {
+      const sheet = document.createElement('style');
+      sheet.textContent = content;
+      document.head.append(sheet);
+    }, style);
+  }
 
   if (state === 'on') {
     await settle(page);
@@ -347,11 +366,12 @@ export async function compareWithUpgraded(
   url: string,
   state: Exclude<LoadState, 'on'>,
   viewport: ViewportSize,
+  options: StateOptions = {},
 ): Promise<Difference> {
   const read = async () => {
     const [before, after] = await Promise.all([
-      openState(browser, url, state, viewport),
-      openState(browser, url, 'on', viewport),
+      openState(browser, url, state, viewport, options),
+      openState(browser, url, 'on', viewport, options),
     ]);
 
     try {

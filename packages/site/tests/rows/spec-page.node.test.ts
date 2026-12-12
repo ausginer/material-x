@@ -1,0 +1,769 @@
+/**
+ * A spec page's layout, tree, toolbar and search (`repo:RD-162` properties 3
+ * to 8): rows SP7 to SP13, SP16 and SP17 of `.plan/site-spec-1/site-spec-plan.md`,
+ * read from the built pages and in the engine of the project.
+ */
+import { readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import type { Browser, BrowserContext, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import '../support/require-build.ts';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
+import { compareWithUpgraded } from '../support/snapshot.ts';
+import {
+  attribute,
+  COPY,
+  copyManifest,
+  type Element,
+  findAll,
+  hasClass,
+  PAGES,
+  readSpecPage,
+  textOf,
+} from '../support/spec.ts';
+
+const RAIL = 'components/navigation-rail';
+const RAIL_TOKEN = 'md.comp.nav-rail.collapsed.container.color';
+
+let browser: Browser;
+let server: SiteServer;
+
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+/**
+ * The permissions that let a row read the clipboard: Chromium asks for both,
+ * WebKit for reading, and Firefox lets a page read what it wrote.
+ */
+const CLIPBOARD: Readonly<Record<typeof ENGINE, string[]>> = {
+  chromium: ['clipboard-read', 'clipboard-write'],
+  firefox: [],
+  webkit: ['clipboard-read'],
+};
+
+/** A spec page, defined, at `width`. */
+async function openSpec(
+  address: string,
+  width = 1280,
+  { javaScriptEnabled = true } = {},
+): Promise<Page> {
+  const page = await openPage(browser, {
+    viewport: { width, height: 900 },
+    javaScriptEnabled,
+    permissions: CLIPBOARD[ENGINE],
+  });
+  const { origin } = new URL(server.url);
+  await refuse(page.context(), origin);
+  await page.goto(`${server.url}spec/${address}${address ? '/' : ''}`);
+
+  if (javaScriptEnabled) {
+    await page.waitForFunction(() =>
+      [
+        'mx-connected-button-group',
+        'mx-switch-button',
+        'mx-button',
+        'mx-text-field',
+      ].every((name) => customElements.get(name)),
+    );
+  }
+
+  return page;
+}
+
+/** Refuses every request to another origin, such as Google's images. */
+async function refuse(context: BrowserContext, origin: string): Promise<void> {
+  await context.route('**/*', (route) =>
+    new URL(route.request().url()).origin === origin
+      ? route.continue()
+      : route.abort('blockedbyclient'),
+  );
+}
+
+function readClipboard(page: Page): Promise<string> {
+  return page.evaluate(() => navigator.clipboard.readText());
+}
+
+function readStatus(page: Page): Promise<string> {
+  return page.evaluate(
+    () => document.querySelector('.spec-status')!.textContent,
+  );
+}
+
+const railMarkdown = await readFile(
+  resolve(COPY, 'pages', `${RAIL}.md`),
+  'utf8',
+);
+
+/** Each page's built document, read once. */
+const documents = new Map(
+  await Promise.all(
+    PAGES.map(
+      async ({ address }) => [address, await readSpecPage(address)] as const,
+    ),
+  ),
+);
+
+describe('SP7: a token’s copy button', () => {
+  it('should copy the token’s full name and say so', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      await page.locator(`[data-token="${RAIL_TOKEN}"]`).click();
+      await expect.poll(() => readStatus(page)).toBe(`Copied ${RAIL_TOKEN}`);
+      await expect(readClipboard(page)).resolves.toBe(RAIL_TOKEN);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should make each a button named for its token', () => {
+    const buttons = PAGES.flatMap(({ address }) =>
+      findAll(documents.get(address)!, (element) =>
+        hasClass(element, 'copy-token'),
+      ).map((button) => [
+        button.tagName,
+        attribute(button, 'type'),
+        attribute(button, 'aria-label') ===
+          `Copy ${attribute(button, 'data-token')}`,
+      ]),
+    );
+
+    expect({
+      count: buttons.length > 4000,
+      kinds: [...new Set(buttons.map((button) => JSON.stringify(button)))],
+    }).toEqual({
+      count: true,
+      kinds: [JSON.stringify(['button', 'button', true])],
+    });
+  });
+
+  it('should reach a button by Tab, and draw its focus ring', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      // The focusable element before the first button, in the article.
+      await page.evaluate(() => {
+        const focusable = [
+          ...document.querySelectorAll<HTMLElement>(
+            '.spec-article a[href], .spec-article button, .spec-article summary',
+          ),
+        ];
+        const first = focusable.findIndex((element) =>
+          element.classList.contains('copy-token'),
+        );
+        focusable[first - 1]!.focus();
+      });
+      await page.keyboard.press('Tab');
+
+      await expect(
+        page.evaluate(() => {
+          const active = document.activeElement as HTMLElement;
+          const style = getComputedStyle(active);
+
+          return [
+            active.classList.contains('copy-token'),
+            style.outlineStyle,
+            style.outlineWidth,
+          ];
+        }),
+      ).resolves.toEqual([true, 'solid', '3px']);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should draw no material-x element per token row', () => {
+    const count = (address: string) =>
+      findAll(documents.get(address)!, ({ tagName }) =>
+        tagName.startsWith('mx-'),
+      ).length;
+
+    // `styles/typography` has the copy's most token rows, and
+    // `foundations/glossary` none.
+    expect(count('styles/typography')).toBe(count('foundations/glossary'));
+  });
+});
+
+describe('SP8: rendered or Markdown', () => {
+  it('should load with Rendered chosen, the article shown and the Markdown not requested', async () => {
+    const before = server.requests.length;
+    const page = await openSpec(RAIL);
+
+    try {
+      await expect(
+        page.evaluate(() => [
+          document.querySelector<HTMLElement & { value: string }>('.spec-view')!
+            .value,
+          getComputedStyle(document.querySelector('.spec-article')!).display,
+        ]),
+      ).resolves.toEqual(['rendered', 'block']);
+      expect(server.requests.slice(before)).not.toContain(`spec/${RAIL}.md`);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should show the Markdown file in the article’s place, and bring the article back', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      await page.locator('mx-switch-button[value="markdown"]').click();
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () => document.querySelector('.spec-markdown code')!.textContent,
+          ),
+        )
+        .toBe(railMarkdown);
+      const markdownShown = await page.evaluate(() => [
+        getComputedStyle(document.querySelector('.spec-article')!).display,
+        getComputedStyle(document.querySelector('.spec-markdown')!).display,
+      ]);
+      const overviewHeadings = await page
+        .getByRole('heading', { name: 'Overview', exact: true })
+        .count();
+
+      await page.locator('mx-switch-button[value="rendered"]').click();
+      const renderedShown = await page.evaluate(() => [
+        getComputedStyle(document.querySelector('.spec-article')!).display,
+        getComputedStyle(document.querySelector('.spec-markdown')!).display,
+      ]);
+
+      expect({ markdownShown, overviewHeadings, renderedShown }).toEqual({
+        markdownShown: ['none', 'block'],
+        overviewHeadings: 0,
+        renderedShown: ['block', 'none'],
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should keep Rendered chosen when it is pressed again', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      await page.locator('mx-switch-button[value="rendered"]').click();
+
+      await expect(
+        page.evaluate(() => [
+          document.querySelector<HTMLElement & { value: string }>('.spec-view')!
+            .value,
+          getComputedStyle(document.querySelector('.spec-article')!).display,
+        ]),
+      ).resolves.toEqual(['rendered', 'block']);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  for (const first of ['copy', 'markdown'] as const) {
+    it(`should copy the file’s text as Markdown${first === 'markdown' ? ' after Markdown was chosen' : ' on its first use'}`, async () => {
+      const page = await openSpec(RAIL);
+
+      try {
+        if (first === 'markdown') {
+          await page.locator('mx-switch-button[value="markdown"]').click();
+          await expect
+            .poll(() =>
+              page.evaluate(
+                () =>
+                  document.querySelector('.spec-markdown code')!.textContent,
+              ),
+            )
+            .not.toBe('');
+        }
+
+        await page.locator('.copy-markdown').click();
+        await expect
+          .poll(() => readStatus(page))
+          .toBe('Copied the page as Markdown');
+        await expect(readClipboard(page)).resolves.toBe(railMarkdown);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
+describe('SP9: download and Original', () => {
+  it('should make the download a link to the page’s Markdown before its element upgrades', async () => {
+    const page = await openSpec(RAIL, 1280, { javaScriptEnabled: false });
+
+    try {
+      await expect(
+        page
+          .locator('.download a')
+          .evaluate((anchor) => [
+            anchor.getAttribute('href'),
+            anchor.getAttribute('download'),
+          ]),
+      ).resolves.toEqual([`/material-x/spec/${RAIL}.md`, 'navigation-rail.md']);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should save the file’s bytes', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      const [download] = await Promise.all([
+        page.waitForEvent('download'),
+        page.locator('.download').click(),
+      ]);
+
+      expect([
+        download.suggestedFilename(),
+        await readFile(await download.path()),
+      ]).toEqual([
+        'navigation-rail.md',
+        await readFile(resolve(COPY, 'pages', `${RAIL}.md`)),
+      ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should lead Original to the official address of the page’s first tab', () => {
+    expect(
+      PAGES.map(({ address }) => {
+        const toolbar = findAll(documents.get(address)!, (element) =>
+          hasClass(element, 'spec-toolbar'),
+        )[0]!;
+
+        return findAll(
+          toolbar,
+          ({ tagName }) => tagName === 'mx-link-button',
+        ).map((link) => attribute(link, 'href'));
+      }),
+    ).toEqual(PAGES.map(({ tabs }) => [tabs[0]!.url]));
+  });
+});
+
+const GROUPS = ['components', 'foundations', 'styles'];
+
+describe('SP10: the tree', () => {
+  it('should list every page under its group in the index’s order, with its count, and the current page in its open group', () => {
+    const expected = (current: string) =>
+      GROUPS.map((group) => {
+        const pages = PAGES.filter(
+          ({ address }) => address === group || address.startsWith(`${group}/`),
+        );
+
+        return {
+          group,
+          count: String(pages.length),
+          open: pages.some(({ address }) => address === current),
+          links: pages.map(({ address, title }) => [
+            title,
+            `/material-x/spec/${address}/`,
+            address === current ? 'page' : null,
+          ]),
+        };
+      });
+
+    expect(
+      PAGES.map(({ address }) =>
+        findAll(documents.get(address)!, (element) =>
+          hasClass(element, 'tree-group'),
+        ).map((group: Element) => ({
+          group: attribute(group, 'data-group'),
+          count: textOf(
+            findAll(group, (element) => hasClass(element, 'tree-count'))[0]!,
+          ),
+          open: attribute(group, 'open') !== undefined,
+          links: findAll(group, ({ tagName }) => tagName === 'a').map(
+            (link) => [
+              textOf(link).trim(),
+              attribute(link, 'href'),
+              attribute(link, 'aria-current') ?? null,
+            ],
+          ),
+        })),
+      ),
+    ).toEqual(PAGES.map(({ address }) => expected(address)));
+  });
+
+  /** The tree's shown titles and counts, by group. */
+  function readTree(page: Page) {
+    return page.evaluate(() =>
+      [...document.querySelectorAll<HTMLDetailsElement>('.tree-group')].map(
+        (group) => ({
+          shown: !group.hidden,
+          count: group.querySelector('.tree-count')!.textContent,
+          titles: [...group.querySelectorAll<HTMLElement>('li')]
+            .filter((item) => !item.hidden)
+            .map((item) => item.textContent.trim()),
+        }),
+      ),
+    );
+  }
+
+  it('should leave the titles that contain the filter’s text, with the counts', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      await page.locator('.tree-filter input').fill('rail');
+      const titles = PAGES.filter(({ title }) =>
+        title.toLowerCase().includes('rail'),
+      );
+
+      await expect
+        .poll(() => readTree(page))
+        .toEqual(
+          GROUPS.map((group) => {
+            const shown = titles.filter(({ address }) =>
+              address.startsWith(group),
+            );
+
+            return {
+              shown: shown.length > 0,
+              count: String(shown.length),
+              titles: shown.map(({ title }) => title),
+            };
+          }),
+        );
+      expect(titles.map(({ title }) => title)).toContain('Navigation rail');
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should say so in a status when the filter matches nothing', async () => {
+    const page = await openSpec(RAIL);
+
+    try {
+      await page.locator('.tree-filter input').fill('qqqq');
+
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () => document.querySelector('.tree-status')!.textContent,
+          ),
+        )
+        .toContain('qqqq');
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('SP11: columns', () => {
+  type Layout = Readonly<{
+    columns: 'one' | 'tree' | 'both' | 'none';
+    treeOpen: boolean;
+  }>;
+
+  /** Where the tree, the article and the side column lie. */
+  async function readLayout(page: Page): Promise<Layout> {
+    return await page.evaluate(() => {
+      const box = (selector: string) =>
+        document.querySelector(selector)!.getBoundingClientRect();
+      const tree = box('.spec-tree');
+      const body = box('.spec-body');
+      const side = box('.spec-side');
+      const treeBeside = tree.right <= body.left;
+      const sideBeside = side.left >= body.right;
+      const treeAbove = tree.bottom <= body.top;
+      const sideAfter = side.top >= body.bottom;
+      const columns =
+        treeBeside && sideBeside
+          ? 'both'
+          : treeBeside && sideAfter
+            ? 'tree'
+            : treeAbove && sideAfter
+              ? 'one'
+              : 'none';
+
+      const layout: Layout = {
+        columns,
+        treeOpen:
+          document.querySelector<HTMLDetailsElement>('.spec-tree')!.open,
+      };
+
+      return layout;
+    });
+  }
+
+  for (const javaScriptEnabled of [true, false]) {
+    for (const [width, columns] of [
+      [599, 'one'],
+      [700, 'one'],
+      [840, 'tree'],
+      [1280, 'tree'],
+      [1600, 'both'],
+    ] as const) {
+      it(`should lay out ${columns === 'one' ? 'one column' : columns === 'tree' ? 'the tree beside the article' : 'both columns beside the article'} at ${width}px${javaScriptEnabled ? '' : ', scripts off'}`, async () => {
+        const page = await openSpec(RAIL, width, { javaScriptEnabled });
+
+        try {
+          await expect(readLayout(page)).resolves.toEqual({
+            columns,
+            treeOpen: false,
+          });
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  }
+});
+
+describe('SP12: stamps and facts', () => {
+  function read(address: string) {
+    const document = documents.get(address)!;
+    const [stamps] = findAll(document, (element) =>
+      hasClass(element, 'stamps'),
+    );
+    const [facts] = findAll(document, (element) =>
+      hasClass(element, 'spec-facts'),
+    );
+
+    return {
+      stamps: findAll(stamps!, ({ tagName }) => tagName === 'li').map((stamp) =>
+        textOf(stamp).trim(),
+      ),
+      facts: findAll(facts!, ({ tagName }) => tagName === 'div').map((fact) =>
+        findAll(fact, ({ tagName }) => /^d[td]$/u.test(tagName)).map((part) =>
+          textOf(part).trim(),
+        ),
+      ),
+    };
+  }
+
+  it('should show navigation-rail’s group, its release and the store’s, and its facts', async () => {
+    const rail = PAGES.find(({ address }) => address === RAIL)!;
+    const tables = (
+      await readFile(resolve(COPY, 'pages', `${RAIL}.md`), 'utf8')
+    ).match(/^\| Token \| Value \|$/gmu)!.length;
+    const store = copyManifest.store.release;
+
+    expect(read(RAIL)).toEqual({
+      stamps: [
+        'Navigation',
+        `Spec page release ${rail.release.slice(0, 10)}`,
+        `Token store release ${store.slice(0, 10)}`,
+      ],
+      facts: [
+        ['Spec page release', rail.release],
+        ['Token store release', store],
+        ['Tabs', '4'],
+        ['Token tables', String(tables)],
+      ],
+    });
+  });
+
+  it('should show no store release in the stamps of a page without token tables', () => {
+    const glossary = PAGES.find(
+      ({ address }) => address === 'foundations/glossary',
+    )!;
+
+    expect(read('foundations/glossary').stamps).toEqual([
+      `Spec page release ${glossary.release.slice(0, 10)}`,
+    ]);
+  });
+
+  it('should show no Material X fact', () => {
+    expect(
+      PAGES.filter(({ address }) =>
+        read(address).facts.some(([name]) => name === 'Material X'),
+      ),
+    ).toEqual([]);
+  });
+});
+
+describe('SP13: search', () => {
+  /** Searches the site from `/spec/`, and reads each result's page. */
+  async function search(word: string) {
+    const page = await openSpec('', 1280);
+
+    try {
+      await page.keyboard.press('Control+K');
+      await page.keyboard.type(word);
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              document.querySelector('mx-search-view [role="status"]')!
+                .textContent,
+          ),
+        )
+        .toMatch(/result/u);
+
+      // The spec copy's pages among the results: `/spec/` itself says what
+      // the section holds.
+      return (
+        await page.evaluate(() =>
+          [
+            ...document.querySelectorAll('mx-search-view mx-list-link-item'),
+          ].map((item) => [
+            item.getAttribute('href'),
+            item.querySelector('[slot="overline"]')?.textContent.trim(),
+          ]),
+        )
+      ).filter(([href]) => href !== '/material-x/spec/');
+    } finally {
+      await page.context().close();
+    }
+  }
+
+  // Pagefind also finds the words that share the word's stem, so the row
+  // reads navigation-rail among the results.
+  it('should find navigation-rail by a word of its article alone, in the section Spec', async () => {
+    await expect(search('modality')).resolves.toContainEqual([
+      `/material-x/spec/${RAIL}/`,
+      'Spec',
+    ]);
+  });
+
+  /** The text that Pagefind holds for navigation-rail, which `word` finds. */
+  async function readIndexedText(word: string) {
+    const page = await openSpec('', 1280);
+
+    try {
+      // A string, because Vitest rewrites an `import()` in a function.
+      return await page.evaluate<string | undefined>(`(async () => {
+        const pagefind = await import('/material-x/pagefind/pagefind.js');
+        await pagefind.options({ baseUrl: '/material-x/' });
+        const { results } = await pagefind.search(${JSON.stringify(word)});
+        const data = await Promise.all(results.map((result) => result.data()));
+
+        return data.find(({ url }) => url.endsWith('/navigation-rail/'))?.content;
+      })()`);
+    } finally {
+      await page.context().close();
+    }
+  }
+
+  // Each word of the tree, the toolbar, the stamps and the side column is
+  // also in the copy's text, so the row reads the page's indexed text for
+  // their phrases. Pagefind leaves out a `<nav>`, which the tree and the
+  // breadcrumbs are, and the card says that Pagefind ignores it.
+  it('should index none of the tree’s, the toolbar’s, the stamps’ or the side column’s text', async () => {
+    const text = await readIndexedText('modality');
+
+    expect(text).toContain('Use navigation rails in medium');
+    expect(
+      [
+        'Spec page release',
+        'Token store release',
+        'Copy as Markdown',
+        'Rendered',
+        'Token tables',
+        'Filter pages',
+        'For agents',
+        'manifest.json',
+      ].filter((phrase) => text!.includes(phrase)),
+    ).toEqual([]);
+  });
+});
+
+describe('SP16: no jump, no flash, no runtime', () => {
+  // The copy's images are SP6's. A lazy image loads only with scripts on, and
+  // one that the copy gives no size draws its alt text when it fails, so the
+  // row leaves them out of both pages and measures the elements alone.
+  const style = '.spec-article img { display: none !important }';
+
+  /**
+   * Whether a difference's key is an element of the section's own: the
+   * toolbar's, the filter field or the card. The chrome is G5's and PL-3's,
+   * and the top app bar has 3 link buttons before the toolbar's Original.
+   */
+  const isSection = (key: string) =>
+    /^mx-(?:connected-button-group|switch-button|button|link-icon-button|text-field|card) /u.test(
+      key,
+    ) || /^mx-link-button #(?:[3-9]|\d{2,}) /u.test(key);
+
+  async function compareSection(
+    path: string,
+    width: number,
+    state: 'off' | 'held',
+  ) {
+    const { animations, boxes, images } = await compareWithUpgraded(
+      browser,
+      `${server.url}${path}`,
+      state,
+      { width, height: 900 },
+      { style },
+    );
+
+    return {
+      animations,
+      boxes: boxes.filter(isSection),
+      images: images.filter(isSection),
+    };
+  }
+
+  for (const path of [`spec/${RAIL}/`, 'spec/']) {
+    for (const width of [599, 1280]) {
+      for (const state of ['off', 'held'] as const) {
+        it(`should draw the section's elements on /${path} at ${width}px, ${state}, as upgraded`, async () => {
+          await expect(compareSection(path, width, state)).resolves.toEqual({
+            animations: [],
+            boxes: [],
+            images: [],
+          });
+        });
+      }
+    }
+  }
+});
+
+describe('SP17: a token table’s own scroll container', () => {
+  it(`should scroll each table wider than the article in its own container, on ${RAIL} at 599px`, async () => {
+    const page = await openSpec(RAIL, 599);
+
+    try {
+      const reading = await page.evaluate(() => {
+        const article = document.querySelector('.spec-article')!;
+        const wide = [...article.querySelectorAll('table')].filter(
+          (table) =>
+            table.getBoundingClientRect().width >
+            article.getBoundingClientRect().width,
+        );
+
+        return {
+          wide: wide.length > 0,
+          tables: wide.map((table) => {
+            const container = table.parentElement!;
+            const cell = table.querySelector('th, td')!;
+            const before = cell.getBoundingClientRect().left;
+            container.scrollLeft = 40;
+
+            return {
+              alone: container.children.length === 1,
+              narrower:
+                container.getBoundingClientRect().width <
+                table.getBoundingClientRect().width,
+              scrollLeft: container.scrollLeft,
+              moved: Math.round(before - cell.getBoundingClientRect().left),
+            };
+          }),
+          documentOverflow:
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        };
+      });
+
+      expect(reading).toEqual({
+        wide: true,
+        tables: reading.tables.map(() => ({
+          alone: true,
+          narrower: true,
+          scrollLeft: 40,
+          moved: 40,
+        })),
+        documentOverflow: 0,
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+});

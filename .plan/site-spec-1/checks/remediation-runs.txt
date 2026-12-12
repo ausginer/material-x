@@ -1,0 +1,62 @@
+# The remediation of #717's feature proof (reviewer-1 to reviewer-4), from packages/site, on repo/site-spec-1 at 838fca185 merged with d28364819, plus this change
+# Playwright 1.65.0, Node v26.13.1, on 2026-12-12; timings stripped. Each mutation was written into the tree for its run, then restored from a copy saved before it
+
+## reviewer-1: the site's lint with packages/site/.astro moved away
+# before, at 838fca185: aube exec just lint
+src/content.config.ts:11:51: error typescript(no-unsafe-call): Unsafe call of a(n) `error` type typed value.
+error: recipe `lint` failed on line 41 with exit code 1
+# after: aube exec just lint exits 0, and so does tsrs -p tsconfig.json --noEmit
+
+## reviewer-4, SP1, mutated: src/pages/spec/x.txt.ts, a GET endpoint that writes /spec/x.txt; spec-files.node.test.ts as at 838fca185 run beside it as spec-files-old.node.test.ts; Chromium
+# vitest run -c vitest.config.ts tests/rows/spec-files.node.test.ts tests/rows/spec-files-old.node.test.ts -t SP1 --reporter=verbose
+ × |rows| tests/rows/spec-files.node.test.ts:72 > SP1: routes > should write a rendered page and a Markdown file for each page, /spec/, its manifest, and nothing else under /spec/
+ ✓ |rows| tests/rows/spec-files.node.test.ts:78 > SP1: routes > should write /llms.txt
+ × |rows| tests/rows/spec-files.node.test.ts:84 > SP1: routes > should write the routes of the fixture copy's two pages and no others
+ ✓ |rows| tests/rows/spec-files.node.test.ts:140 > SP14: llms.txt > should have one title and a summary that names Google and CC BY 4.0
+ ✓ |rows| tests/rows/spec-files.node.test.ts:151 > SP14: llms.txt > should list each group's pages by title and the absolute address of their Markdown
+ ✓ |rows| tests/rows/spec-files.node.test.ts:177 > SP14: llms.txt > should list addresses that resolve in the build
+ ✓ |rows| tests/rows/spec-files.node.test.ts:214 > SP15: manifest.json > should give the format's version, the store's release, and the notice with its licence
+ ✓ |rows| tests/rows/spec-files.node.test.ts:225 > SP15: manifest.json > should list each page once in the index's order, with its fields
+ ✓ |rows| tests/rows/spec-files.node.test.ts:241 > SP15: manifest.json > should give the SHA-256 of each served Markdown file
+ ✓ |rows| tests/rows/spec-files.node.test.ts:254 > SP15: manifest.json > should give addresses that resolve in the build
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:70 > SP1: routes > should write a rendered page and a Markdown file for each page, /spec/, its manifest, and nothing else under /spec/
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:76 > SP1: routes > should write /llms.txt
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:82 > SP1: routes > should write the routes of the fixture copy's two pages and no others
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:138 > SP14: llms.txt > should have one title and a summary that names Google and CC BY 4.0
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:149 > SP14: llms.txt > should list each group's pages by title and the absolute address of their Markdown
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:175 > SP14: llms.txt > should list addresses that resolve in the build
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:212 > SP15: manifest.json > should give the format's version, the store's release, and the notice with its licence
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:223 > SP15: manifest.json > should list each page once in the index's order, with its fields
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:239 > SP15: manifest.json > should give the SHA-256 of each served Markdown file
+ ✓ |rows| tests/rows/spec-files-old.node.test.ts:252 > SP15: manifest.json > should give addresses that resolve in the build
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 18 passed | 4 skipped (24)
+
+# MX_TEST_ENGINES=chromium,firefox,webkit vitest run -c vitest.config.ts --no-file-parallelism <files> -t <row> --reporter=verbose
+## SP3's addresses, mutated: src/spec/markdown.ts and astro.config.ts as at 838fca185 (no scheme rule)
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ × |rows| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should draw a link or an image only at an http or https address
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:138 > SP3: the copy’s text is data > should leave out the copy’s comments
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ × |rows/firefox| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows/firefox| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should draw a link or an image only at an http or https address
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:138 > SP3: the copy’s text is data > should leave out the copy’s comments
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ × |rows/webkit| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows/webkit| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should draw a link or an image only at an http or https address
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:138 > SP3: the copy’s text is data > should leave out the copy’s comments
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  6 failed | 6 passed | 36 skipped (48)
+## SP17, mutated: .table-scroll at overflow-x: visible in src/styles/spec.styles.css
+ × |rows| tests/rows/spec-page.node.test.ts:720 > SP17: a token table’s own scroll container > should scroll each table wider than the article in its own container, on components/navigation-rail at 599px
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:720 > SP17: a token table’s own scroll container > should scroll each table wider than the article in its own container, on components/navigation-rail at 599px
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:720 > SP17: a token table’s own scroll container > should scroll each table wider than the article in its own container, on components/navigation-rail at 599px
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 114 skipped (117)
+## unmutated, three engines: spec-rendering, spec-page, spec-files
+ Test Files  9 passed (9)
+      Tests  201 passed (201)
+## unmutated, Chromium: the site's whole suite
+ Test Files  11 passed (11)
+      Tests  296 passed (296)

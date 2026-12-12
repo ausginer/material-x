@@ -1,0 +1,118 @@
+Readings of the implementer's witnesses for #680, 2026-12-10, on material-x/tooltip-1, in Chromium 158 under Playwright.
+Each mutation was applied to the source, the named test files were run once, and the source was restored.
+The browser witnesses ran through witnesses/mutate.py, whose table names each mutation's replacement, over
+tests/tooltip/tooltip.browser.test.ts and rich-tooltip.browser.test.ts (89 rows), with
+`aube exec vitest run -c vitest.config.ts --project browser <files>`. The others ran by hand, as each line says.
+
+== spec, motion and long-press witnesses
+T10 preventDefault removed: fail "should prevent the default of the long press's touchend", CDP "should not click the anchor at the release of a long press..." (2 of 8)
+T10 preventDefault on every touchend: fail "should leave the default of a shorter touch's touchend", "...of a touch after a long press", CDP "should show nothing for a touch shorter than 500 ms, and click the anchor" (3 of 8)
+T6 position-try-fallbacks removed (plain sheet): fail top-edge row, ltr and rtl (2 of 25)
+T6 position-anchor removed: fail every centred, top-edge and part position-area row, ltr and rtl (12 of 25)
+T7 flip-inline removed: fail inline-end edge row, ltr and rtl (2 of 37)
+T7 flip-block removed: fail bottom edge row, ltr and rtl (2 of 37)
+T7 "flip-block flip-inline" removed: fail bottom inline-end corner row, ltr and rtl (2 of 37)
+T17 scale transition removed: fail all 9 motion rows (both elements)
+
+== browser witnesses
+Read again on aa10ce931, after T5's line of text took a 48px line and T9's click row counted openings:
+the three below. Their first readings, on the rows before that, didn't fail T5's line of text, T8's gap
+or T9's click row. The first anchor-pointer-only mutation changed only `pointerout`, which the
+tooltip's own `pointerover` masked; the reading below changes both.
+== inline-block | 6 failed | 83 passed (89)
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with a native <button> > ... in a flex column that stretches its items
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with a native <button> > ... in a grid of fixed columns
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with a native <button> > ... in a line of text
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with an mx-icon-button > ... in a flex column that stretches its items
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with an mx-icon-button > ... in a grid of fixed columns
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with an mx-icon-button > ... in a line of text
+== no-focus-visible | 2 failed | 87 passed (89)
+    tooltip.browser.test.ts > mx-tooltip on focus (T9, T20) > should not show on a real click that focuses a native <button>
+    tooltip.browser.test.ts > mx-tooltip on focus (T9, T20) > should not show on a real click that focuses an mx-icon-button
+== anchor-pointer-only+anchor-pointer-only-out | 1 failed | 88 passed (89)
+    tooltip.browser.test.ts > mx-tooltip on hover (T8, T20) > should stay open while the pointer is on the tooltip, across the gap
+
+Read on eeb9847c4's rows, before the change above, which touches none of them but T5's line of text, which inline-flex doesn't fail:
+== inline-flex | 4 failed | 85 passed (89)
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with a native <button> > ... in a flex column that stretches its items
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with a native <button> > ... in a grid of fixed columns
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with an mx-icon-button > ... in a flex column that stretches its items
+    tooltip.browser.test.ts > mx-tooltip as a layout item (T5) > with an mx-icon-button > ... in a grid of fixed columns
+== focus-visible-on-anchor | 15 failed | 74 passed (89)
+    rich-tooltip.browser.test.ts:293 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+    rich-tooltip.browser.test.ts:314 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+    rich-tooltip.browser.test.ts:331 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+    rich-tooltip.browser.test.ts:340 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+    tooltip.browser.test.ts:187 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-fab
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-icon-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-fab
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-icon-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-navigation-item
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-search-bar
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-icon-button
+== auto-transient | 1 failed | 88 passed (89)
+    tooltip.browser.test.ts:266 > mx-tooltip, one at a time (T11) > should leave an open mx-menu open while a tooltip shows and hides
+== no-second-click-toggle | 1 failed | 88 passed (89)
+    rich-tooltip.browser.test.ts:220 > mx-rich-tooltip, persistent (T12) > should show on a click on the anchor, and close on a second
+== close-on-closed | 1 failed | 88 passed (89)
+    tooltip.browser.test.ts:323 > mx-tooltip open state (T13) > should fire no close on close() of a closed tooltip
+== list-whatever | 8 failed | 81 passed (89)
+    rich-tooltip.browser.test.ts:445 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set before the tooltip connects
+    rich-tooltip.browser.test.ts:453 > mx-tooltip describes its anchor (T19) > should keep the page's ariaDescribedByElements set before the tooltip connects
+    rich-tooltip.browser.test.ts:465 > mx-tooltip describes its anchor (T19) > should keep the page's ariaDescribedByElements set after, when the text changes
+    rich-tooltip.browser.test.ts:478 > mx-tooltip describes its anchor (T19) > should keep the page's aria-describedby set after, when the text changes
+    tooltip.browser.test.ts:138 > mx-tooltip on hover (T8, T20) > should hide 1500 ms after the pointer leaves, with one close
+    tooltip.browser.test.ts:231 > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+    tooltip.browser.test.ts:483 > mx-tooltip around each native container (T22) > should not show on a real click on mx-navigation-item
+== list-not-cleared | 1 failed | 88 passed (89)
+    rich-tooltip.browser.test.ts:489 > mx-tooltip describes its anchor (T19) > should clear the list from an anchor moved out of the default slot
+== no-hover-delay | 1 failed | 88 passed (89)
+    tooltip.browser.test.ts:118 > mx-tooltip on hover (T8, T20) > should be closed at 249 ms and open at 250 ms of a pointer on the anchor
+== delay-on-focus | 18 failed | 71 passed (89)
+    rich-tooltip.browser.test.ts:293 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+    rich-tooltip.browser.test.ts:314 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+    rich-tooltip.browser.test.ts:331 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+    rich-tooltip.browser.test.ts:340 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+    tooltip.browser.test.ts:187 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto a native <button>
+    tooltip.browser.test.ts:187 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+    tooltip.browser.test.ts:205 > mx-tooltip on focus (T9, T20) > should hide 1500 ms after Tab moves focus away
+    tooltip.browser.test.ts:418 > mx-tooltip listeners (T18, T21) > should show and hide on the input and its methods when the popover is manual, and add no listener
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-fab
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-icon-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-fab
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-icon-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-navigation-item
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-search-bar
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-icon-button
+== source-host | 1 failed | 88 passed (89)
+    rich-tooltip.browser.test.ts:314 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+== no-focus-return | 2 failed | 87 passed (89)
+    rich-tooltip.browser.test.ts:331 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+    rich-tooltip.browser.test.ts:340 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+== focus-return-always | 1 failed | 88 passed (89)
+    rich-tooltip.browser.test.ts:349 > mx-rich-tooltip focus order (T14) > should leave focus on a page button whose click closes a persistent tooltip with focus on an action
+== no-button-registration | 13 failed | 76 passed (89)
+    rich-tooltip.browser.test.ts:160 > mx-tooltip on a long press (T10) > with real touch input > should not click the anchor at the release of a long press, and hide 1500 ms after it with one close
+    rich-tooltip.browser.test.ts:293 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+    rich-tooltip.browser.test.ts:314 > mx-rich-tooltip focus order (T14) > should go back the same way by Shift+Tab
+    rich-tooltip.browser.test.ts:331 > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+    rich-tooltip.browser.test.ts:340 > mx-rich-tooltip focus order (T14) > should focus the anchor on close() with focus on an action
+    tooltip.browser.test.ts:187 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+    tooltip.browser.test.ts:231 > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-icon-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-link-icon-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-button
+    tooltip.browser.test.ts:475 > mx-tooltip around each native container (T22) > should show on a real Tab onto mx-switch-icon-button
+
+The T10 CDP release row also failed in the first inline-block reading and in no-button-registration's,
+which change nothing on the touch path. The report names it as a row that failed outside its witnesses.
