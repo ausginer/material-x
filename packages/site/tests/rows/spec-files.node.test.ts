@@ -5,7 +5,7 @@
  */
 import { createHash } from 'node:crypto';
 import { readdir, readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { join, relative, resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import '../support/require-build.ts';
 import { DIST } from '../support/site.ts';
@@ -35,14 +35,16 @@ const copyManifest = JSON.parse(
 /** The copy's pages, in its index's order: the manifest's pages with a file. */
 const PAGES = copyManifest.pages.filter(({ sha256 }) => sha256 !== undefined);
 
-/** The paths under `/spec/` that a build writes, but its rendered pages' own. */
+/** Every file that a build writes under `/spec/`, by its path from there. */
 async function specFiles(dist: string): Promise<string[]> {
-  const entries = await readdir(resolve(dist, 'spec'), { recursive: true });
+  const spec = resolve(dist, 'spec');
+  const entries = await readdir(spec, { recursive: true, withFileTypes: true });
 
   return entries
-    .filter((entry) => entry.endsWith('.md') || entry.endsWith('.json'))
-    .concat(entries.filter((entry) => entry.endsWith('index.html')))
-    .map((entry) => entry.replaceAll('\\', '/'))
+    .filter((entry) => !entry.isDirectory())
+    .map((entry) =>
+      relative(spec, join(entry.parentPath, entry.name)).replaceAll('\\', '/'),
+    )
     .sort();
 }
 
