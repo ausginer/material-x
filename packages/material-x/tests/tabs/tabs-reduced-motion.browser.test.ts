@@ -20,7 +20,9 @@ import {
   createTabs,
   implOf,
   indicatorOf,
+  readFocusedIndicator,
   select,
+  type TabsOptions,
 } from './tabs.fixtures.ts';
 
 const MOTION = 'expressive.fast-spatial' as const;
@@ -234,6 +236,26 @@ describe.skipIf(
       resolveComputed('color', 'CanvasText'),
     ]);
   });
+
+  it.each([
+    ['a primary tab', {}],
+    ['a secondary tab', { variant: 'secondary' }],
+    ['a primary link tab', { kind: 'link-tabs' }],
+  ] as const)(
+    'should draw %s’s active indicator over its focus indicator',
+    async (_, options: TabsOptions) => {
+      await commands.emulateForcedColors(true);
+      const fixture = await createTabs({ ...options, selected: 0, width: 800 });
+      const { indicator, ring, ringBeside } =
+        await readFocusedIndicator(fixture);
+
+      expect({ indicator, ring, ringBeside }).toEqual({
+        indicator: indicator.map(() => true),
+        ring: true,
+        ringBeside: options.variant === 'secondary' ? null : true,
+      });
+    },
+  );
 
   it('should draw the focus indicator', async () => {
     await commands.emulateForcedColors(true);

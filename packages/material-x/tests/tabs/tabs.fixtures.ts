@@ -6,7 +6,14 @@ import '../../src/tabs/tab-panel.ts';
 import '../../src/tabs/tab.ts';
 import '../../src/tabs/tabs.ts';
 import { type ControlledElement, internals } from '@ydinjs/core/element.js';
-import { nextFrame, slotChanged } from '../browser.ts';
+import {
+  capture,
+  nextFrame,
+  settleAnimations,
+  slotChanged,
+  srgb,
+} from '../browser.ts';
+import { focusFirst } from '../focus-indicator.ts';
 
 export type TabsKind = 'tabs' | 'link-tabs';
 
@@ -199,4 +206,67 @@ export function findRole(node: TreeNode, role: string): TreeNode | undefined {
   }
 
   return undefined;
+}
+
+/** What {@link readFocusedIndicator} reads of a focused, selected tab. */
+export type FocusedIndicator = Readonly<{
+  /** Per row of the indicator's pixels, at its inline centre: its colour. */
+  indicator: readonly boolean[];
+  /** At the ring's inline-start edge, halfway down: not the container's. */
+  ring: boolean;
+  /**
+   * On the tab's bottom row, halfway between the ring's inline-start edge and
+   * the indicator's start: the ring's colour. `null` where the indicator
+   * spans the tab.
+   */
+  ringBeside: boolean | null;
+}>;
+
+/** Whether two colours are within 2 per channel. */
+function near(
+  painted: readonly number[],
+  expected: readonly number[],
+): boolean {
+  return expected
+    .slice(0, 3)
+    .every((channel, index) => Math.abs(painted[index]! - channel) <= 2);
+}
+
+/**
+ * Focuses the selected first tab of `fixture` with Tab, settles it, and reads
+ * the pixels that `capture()` takes of its native element where its focus
+ * indicator and its active indicator overlap (`repo:RD-160` 531-Q2), in
+ * left-to-right text.
+ */
+export async function readFocusedIndicator({
+  tabs,
+  items,
+}: TabsFixture): Promise<FocusedIndicator> {
+  const [item] = items;
+  await focusFirst(tabs);
+  await settleAnimations(item!);
+  const impl = implOf(item!);
+  const indicator = indicatorOf(item!);
+  const box = impl.getBoundingClientRect();
+  const indicatorBox = indicator.getBoundingClientRect();
+  const image = await capture(impl);
+  const pixel = (x: number, y: number) => {
+    const index = (Math.floor(y) * image.width + Math.floor(x)) * 4;
+    return [...image.data.subarray(index, index + 3)];
+  };
+  const indicatorColor = srgb(getComputedStyle(indicator).backgroundColor);
+  const centre = indicatorBox.left + indicatorBox.width / 2 - box.left;
+  const rows = Array.from(
+    { length: Math.round(indicatorBox.height) },
+    (_, row) => Math.round(indicatorBox.top - box.top) + row,
+  );
+  const ring = pixel(1, box.height / 2);
+  const start = indicatorBox.left - box.left;
+
+  return {
+    indicator: rows.map((y) => near(pixel(centre, y), indicatorColor)),
+    ring: !near(ring, srgb(getComputedStyle(barOf(tabs)).backgroundColor)),
+    ringBeside:
+      start >= 2 ? near(pixel(start / 2, box.height - 1), ring) : null,
+  };
 }

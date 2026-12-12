@@ -171,8 +171,14 @@
  * otherwise, which the container reads for the next selected tab's motion.
  * On a primary tab, it is as wide as the content less the inset at each end,
  * and at least the minimum length, with the shape's top corners.
+ *
+ * It is positioned above the native element's outline, so where the focus
+ * indicator and the active indicator overlap, the active indicator is drawn.
+ * That also puts it above the ripple's state layer.
  */
 .indicator {
+  position: relative;
+  z-index: 1;
   grid-area: 4 / 2 / 5 / 4;
   align-self: end;
   justify-self: center;

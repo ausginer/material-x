@@ -17,6 +17,8 @@ import {
   createTabs,
   implOf,
   indicatorOf,
+  readFocusedIndicator,
+  type TabsOptions,
 } from './tabs.fixtures.ts';
 import {
   contentSpan,
@@ -582,6 +584,31 @@ describe.each(['primary', 'secondary'] as const)(
     });
   },
 );
+
+/**
+ * Where a selected tab's focus indicator and active indicator overlap, the
+ * active indicator is drawn (`repo:RD-160` 531-Q2).
+ */
+describe('mx-tabs focused, selected tab', () => {
+  it.each([
+    ['a primary tab', {}],
+    ['a secondary tab', { variant: 'secondary' }],
+    ['a primary link tab', { kind: 'link-tabs' }],
+  ] as const)(
+    'should draw %s’s active indicator over its focus indicator',
+    async (_, options: TabsOptions) => {
+      const fixture = await createTabs({ ...options, selected: 0, width: 800 });
+      const { indicator, ring, ringBeside } =
+        await readFocusedIndicator(fixture);
+
+      expect({ indicator, ring, ringBeside }).toEqual({
+        indicator: indicator.map(() => true),
+        ring: true,
+        ringBeside: options.variant === 'secondary' ? null : true,
+      });
+    },
+  );
+});
 
 describe.each(['ltr', 'rtl'] as const)('mx-tabs layouts, %s', (dir) => {
   it('should divide an 800px bar into four tabs of 200px', async () => {

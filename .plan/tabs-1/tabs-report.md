@@ -41,9 +41,9 @@ P-1 passed in Chromium, Firefox and WebKit, in its own commit. The probe is [`pr
 
 ## Choices the plan left to the implementer
 
-- **The indicator's motion** is a CSS animation of `transform` in the tab's sheet. Its keyframes start at `translateX(var(--_from-x)) scaleX(var(--_from-scale))`, from the left edge. When the page selects another tab, the container reads the former indicator's box and passes it to the new tab's part. The tab then writes the two private properties on its own indicator and toggles one of two custom states, `indicator-motion` and `indicator-motion-again`, which run the same keyframes, so a motion that starts during another starts over. The parent writes no style on a child. The reduced-motion visitor's multiplier reaches the duration, which T12's row and witness 4 show.
+- **The indicator's motion** is a CSS animation of `transform` in the tab's sheet. Its keyframes start at `translateX(var(--_from-x)) scaleX(var(--_from-scale))`, from the left edge. When the page selects another tab, the container reads the former indicator's box and passes it to the new tab's part. The tab then writes the two private properties on its own indicator and toggles one of two custom states, `indicator-motion` and `indicator-motion-again`, which run the same keyframes, so a motion that starts during another starts over. Each state leaves when its animation ends or is cancelled, so a container that is shown again doesn't replay the motion (reviewer-1, below). The parent writes no style on a child. The reduced-motion visitor's multiplier reaches the duration, which T12's row and witness 4 show.
 - **The easing overshoots.** `expressive.fast-spatial` passes the end past the middle of the motion, so T12's row samples at an eighth of the duration, where the indicator lies between the two places.
-- **The scroll into view** changes only the bar's `scrollLeft`. The engine rounds a scroll position to whole pixels, so the shift is rounded away from the tab's edges: rounded as it was, it left the tab 0.08px out of view.
+- **The scroll into view** changes only the bar's `scrollLeft`. Chromium and WebKit round a scroll position to whole pixels, and Firefox keeps the fraction, so the shift is rounded away from the tab's edges: rounded as Chromium rounded it, it left the tab 0.08px out of view.
 - **A panel's rendering** is the custom state `tab-selected` on the panel's internals, which the container gives the selected tab's panel. Without it, the panel's `:host` is `display: none`.
 - **The primary tab's grid:** the icon is over the label's column only. Over the label's and the badge's columns, the badge's column, whose minimum is intrinsic, took the icon's 24px, and the indicator was 24px too wide under a tab with an icon.
 - **The secondary indicator** is positioned against the tab's box. The grid's tracks are centred in the tab, so a grid area from the first line to the last didn't reach the tab's edges. The secondary set gives no indicator shape, so the sheet sets `border-radius: 0`, where the package had appended `md.sys.shape.corner.none`. That rendered four corner properties, which the sheet didn't read.
@@ -101,7 +101,7 @@ On the working tree, with the packages built:
 
 ## Not done
 
-- **Visual baselines.** V1 to V8 have none: the pull request needs `record-baselines`, which the owner or the coordinator adds.
+- **Visual baselines.** #714 proposes the nine images, recorded at `0f1f69614`, and the feature proof approved them as read. V5, V6 and V8 are recorded again after the 531-Q2 repair (below), and the other six don't change.
 - **Firefox and WebKit** ran only P-1 at first. The section below records their run of the tabs suites.
 - **The Storybook page** wasn't built. The page and the stories typecheck.
 
@@ -113,3 +113,64 @@ On the coordinator's task of 2026-12-11, on `ee2260f30`. `verify`'s run 48787616
 - **The fix:** each T9 row calls `settleAnimations` on the tab before it reads, as the interactive card's state rows do. The implementation, the tokens and the duration don't change.
 - **The merge:** `origin/main` at `f59553231` is merged. `core/parts.node.test.ts` conflicted, and its count is now 26 with the chips' 3 templates. The traits snapshot merged without a conflict, but each side's elements lacked the other side's traits. The regenerated snapshot adds only `"TabsLike": false` to the chips' elements, and `"ChipLike": false` and `"InputChipLike": false` to the five tab elements.
 - **Verification:** the tabs suites, `tests/tabs/` without the visual file, pass in Chromium (138), Firefox (131 passed, 7 skipped) and WebKit (129 passed, 9 skipped). The suites that the merge touched pass in Chromium: `traits-baseline`, `core/parts`, `support/visual-contracts`, `axe`, `reduced-motion`, `parent-child` and `parent-child-sequences`. `just typecheck`, the format and lint loop on the changed files, and `oxfmt --check` at the root pass. V1 to V8 still wait for the baselines of #714.
+
+## The feature proof's findings, and 531-Q2
+
+On the coordinator's task of 2026-12-12, on `402194e62`, which adds the [feature proof](../reviews/tabs-1/feature-proof-claude.md) of `d5c109b93`, and with `b3927d1aa` merged, which records the owner's answer (a) to 531-Q2 in [`repo:RD-160`](../decisions/RD-160.md).
+
+### reviewer-1: the indicator replayed its motion when its container was shown again
+
+- **The fix:** `useTabBehavior` listens for `animationend` and `animationcancel` on the indicator, and removes the custom state named after the animation's keyframes. A container that is shown again then starts no motion, and draws the selected tab's indicator in place. A motion that starts during another still starts over, because the cancel of the former names the state that is already off.
+- **The rows,** in `tabs-reduced-motion.browser.test.ts`: the container shown again after the motion, and secondary tabs in a primary tab's panel, after and during the motion, with the primary tab selected again. Each reads that the indicator has no animation and is at its place at rest.
+- **The witnesses,** in each engine:
+
+  | Mutation | Chromium | Firefox | WebKit |
+  | --- | --- | --- | --- |
+  | no listener, the source at `402194e62` | 3 | 2 | 3 |
+  | no `animationend` listener | 2 (the two _after_ rows) | 2 | 2 |
+  | no `animationcancel` listener | 1 (_during_) | 1 | 1 |
+
+  Firefox doesn't restart an animation when the container's own `display` returns, so the first row can't fail there on the source at `402194e62`. It fails there without the `animationend` listener. A motion's `animationend` arrives in the frame after `settleAnimations` finishes it, so the _after_ rows wait one frame before they hide the container. When they didn't, the cancel listener alone covered them.
+
+### reviewer-3: T11's scrollbar row couldn't fail
+
+- **Why no engine drew a scrollbar:** Playwright starts Chromium with hidden scrollbars, and Firefox and WebKit draw overlay scrollbars on Linux, which take no block size. WebKit draws a classic scrollbar, 12px tall here, once a sheet styles `::-webkit-scrollbar`, and applies a new style when it builds the box again. No engine applies `::-webkit-scrollbar` after `::part(bar)`, so a page can't style the bar's.
+- **The row:** T11's row is two rows. One reads the scroll and the first tab's place. The other, _should draw no scrollbar on a scrollable bar_, adopts a sheet giving `.bar::-webkit-scrollbar` a height into the container's shadow root, hides and shows the container, and reads that the bar is the container's height with that `clientHeight`. Without `scrollbar-width: none`, it fails in WebKit, LTR and RTL: the bar is 60px tall with a `clientHeight` of 48. It passes in Chromium and Firefox, which keep their default.
+- **The bar's `::-webkit-scrollbar { display: none }` rule is deleted.** In WebKit, `scrollbar-width: none` hides a styled scrollbar too (12px without it, 0 with it, in a probe). Chromium ignores `::-webkit-scrollbar` on an element whose `scrollbar-width` isn't `auto`. Firefox doesn't support it. So no engine of the current Baseline read the rule.
+
+### reviewer-4: the scroll's rounding
+
+`useTabsBehavior`'s comment and the choice above name the engines: Chromium and WebKit round a scroll position to whole pixels, and Firefox keeps the fraction. The rounding keeps the tab wholly in view in each, and only Chromium and WebKit need it, which is why M18 and M19 survive in Firefox.
+
+### reviewer-2 and 531-Q2: the active indicator over the focus indicator
+
+- **The repair:** the tab's `.indicator` is `position: relative; z-index: 1`, in the tab's sheet, so it is drawn above the native element's outline. The ring's thickness, colour, offset and shape, and its `:focus-visible` condition, don't change. The secondary indicator was already positioned, so it keeps `position: absolute` and takes the `z-index`.
+- **One effect beyond the ring:** a primary indicator is now also above the ripple's state layer, as the secondary indicator already was. A hovered, focused or pressed selected primary tab draws its indicator in its own colour, where the state layer tinted it before. The outline is drawn above the ripple, so no order puts the indicator above the outline and below the ripple, and the other order, the ripple above the outline, would tint every focus ring.
+- **The rows:** `readFocusedIndicator` in `tabs.fixtures.ts` takes the reading that the ruling names, through `capture()`. A primary tab, a secondary tab and a primary link tab, each selected and focused with Tab: _should draw … active indicator over its focus indicator_, in `tabs.spec.browser.test.ts`, and beside T14 in `tabs-reduced-motion.browser.test.ts`, under forced colours.
+- **The witness, on the tab's sheet at `bca83afbc`:**
+
+  | Row                              | Chromium | Firefox | WebKit  |
+  | -------------------------------- | -------- | ------- | ------- |
+  | primary tab, default mode        | fails    | fails   | fails   |
+  | primary link tab, default mode   | fails    | fails   | fails   |
+  | secondary tab, default mode      | passes   | passes  | passes  |
+  | primary tab, forced colours      | fails    | passes  | skipped |
+  | primary link tab, forced colours | fails    | passes  | skipped |
+  | secondary tab, forced colours    | passes   | passes  | skipped |
+
+  The failing rows fail on the first check, and their other checks pass. **Two cases contradict the ruling's witness clause,** which says that each row fails at `bca83afbc` in each engine where it runs:
+  - **The secondary tab:** its indicator is absolutely positioned, and each engine already drew it above the outline, at `bca83afbc` too: the indicator's two rows are `rgb(76, 102, 43)` under the ring. The covered indicator was the primary tab's alone, which V5, V6 and V8 show.
+  - **Firefox's forced colours:** Firefox draws the ring in `CanvasText`, the indicator's colour, so the overlap looks the same in either order. Chromium draws the ring in `rgba(5, 0, 73, 0.8)`.
+
+  With the repair, all of these rows pass.
+
+- **The images,** compared in local Chromium, whose fonts differ from GitHub's runner, so #714's images don't match a local run at all: images recorded on the sheet at `bca83afbc`, then compared with the repaired sheet. V5, V6's section bar and V8 differ, and V1, V2, V3, V4, V6's primary tabs and V7 match. So the other six of #714's images don't change.
+
+### reviewer-5
+
+The pull request's description names #714, and _Not done_ above names it. `verify` on `d5c109b93`, run [48900349124](https://github.com/ausginer/material-x/actions/runs/48900349124): `chromium` failed on the nine visual rows alone, which have no reference images until #714 merges, and `firefox` and `webkit` passed. `verify` on this section's head is pending when it is pushed. The coordinator reads it.
+
+### Verification
+
+- The tabs suites, `tests/tabs/` without the visual file: Chromium 149 passed; Firefox 142 passed and 7 skipped; WebKit 137 passed and 12 skipped. The skipped rows are the Chromium tree rows and, in WebKit, the forced-colours rows.
+- `just typecheck`; the format and lint loop on the changed files, with no error; `oxfmt --check` at the root; `git diff --check`.
