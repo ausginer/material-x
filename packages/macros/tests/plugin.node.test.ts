@@ -1,4 +1,4 @@
-import { stat, writeFile } from 'node:fs/promises';
+import { readFile, stat, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { decodedMappings, TraceMap } from '@jridgewell/trace-mapping';
 import { parseSync } from 'oxc-parser';
@@ -440,6 +440,51 @@ describe("the dev server's dependency optimizer", () => {
     }
   };
 
+  /**
+   * Serves module `entry` once, and waits until the optimizer's cache on disk
+   * holds `ids` among its optimized entries, for a later server to restore.
+   */
+  const writeCache = async (
+    dir: string,
+    entry: string,
+    ids: readonly string[],
+    plugins: PluginOption[],
+    config: InlineConfig = {},
+  ) => {
+    const server = await createServer({
+      root: dir,
+      configFile: false,
+      logLevel: 'silent',
+      plugins,
+      server: { middlewareMode: true },
+      ...config,
+    });
+
+    try {
+      await server.transformRequest(`/${entry}`);
+      const metadata = join(server.config.cacheDir, 'deps/_metadata.json');
+
+      await expect
+        .poll(
+          async () => {
+            try {
+              const { optimized } = JSON.parse(
+                await readFile(metadata, 'utf8'),
+              ) as { optimized: Record<string, unknown> };
+
+              return ids.every((id) => id in optimized);
+            } catch {
+              return false;
+            }
+          },
+          { timeout: 10_000 },
+        )
+        .toBe(true);
+    } finally {
+      await server.close();
+    }
+  };
+
   it("should serve the expansion of an allowed dependency's decorator macro", async () => {
     const dir = await tree({
       ...dependency('node_modules/dependency', 'dependency'),
@@ -576,6 +621,90 @@ export class A {
 
     expect(expanded).toContain('origin = "dependency"');
   });
+
+  it("should serve the expansion from a second server, whose optimizer restores the dependency's entry from its cache", async () => {
+    const dir = await tree({
+      ...dependency('node_modules/dependency', 'dependency'),
+      'main.ts': user('dependency/mark.js'),
+    });
+    const plugins = () => [macros({ allow: ['dependency'] })];
+    await writeCache(dir, 'main.ts', ['dependency/mark.js'], plugins());
+    const server = await createServer({
+      root: dir,
+      configFile: false,
+      logLevel: 'silent',
+      plugins: plugins(),
+      server: { middlewareMode: true },
+    });
+
+    try {
+      const code = (await server.transformRequest('/main.ts'))?.code ?? '';
+      const { optimized, discovered } =
+        server.environments.client.depsOptimizer!.metadata;
+
+      expect({
+        expanded: code.includes('origin = "dependency"'),
+        optimized: 'dependency/mark.js' in optimized,
+        discovered: 'dependency/mark.js' in discovered,
+      }).toEqual({ expanded: true, optimized: true, discovered: false });
+    } finally {
+      await server.close();
+    }
+  });
+
+  it.each([
+    ['the cache directory outside node_modules', '.cache/vite'],
+    ['the default cache directory', undefined],
+  ])(
+    "should serve the optimizer's copy of a dependency as it bundled it, with %s",
+    async (_, cache) => {
+      // `lib`'s class carries `@dec` from `deco`, which `lib2` imports too and
+      // the application doesn't, so the optimizer writes `deco` as a chunk
+      // that the two copies share.
+      const manifest = (name: string) =>
+        JSON.stringify({ name, type: 'module', main: 'index.js' });
+      const dir = await tree({
+        'node_modules/deco/package.json': manifest('deco'),
+        'node_modules/deco/index.js':
+          'export function dec(value) { return value; }\n',
+        'node_modules/lib/package.json': manifest('lib'),
+        'node_modules/lib/index.js':
+          "import { dec } from 'deco';\nexport class X {\n  @dec m() {}\n}\n",
+        'node_modules/lib2/package.json': manifest('lib2'),
+        'node_modules/lib2/index.js':
+          "import { dec } from 'deco';\nexport const y = dec(1);\n",
+        'main.ts':
+          "import { X } from 'lib';\nimport { y } from 'lib2';\nexport { X, y };\n",
+      });
+      const config = cache ? { cacheDir: join(dir, cache) } : {};
+      await writeCache(dir, 'main.ts', ['lib', 'lib2'], [macros()], config);
+      const server = await createServer({
+        root: dir,
+        configFile: false,
+        logLevel: 'silent',
+        plugins: [macros()],
+        server: { middlewareMode: true },
+        ...config,
+      });
+
+      try {
+        await server.transformRequest('/main.ts');
+        const { file } =
+          server.environments.client.depsOptimizer!.metadata.optimized['lib']!;
+        const code = (await server.transformRequest(`/@fs${file}`))?.code ?? '';
+
+        // The copy on disk imports `dec` from the shared chunk.
+        const copy = await readFile(file, 'utf8');
+
+        expect({
+          decorator: code.includes('@dec'),
+          chunk: /from ["']\.\/deco-[^"']+\.js["']/u.test(copy),
+        }).toEqual({ decorator: true, chunk: true });
+      } finally {
+        await server.close();
+      }
+    },
+  );
 
   it("should leave the optimizer's include and exclude as they are without the plugin", async () => {
     const dir = await tree({

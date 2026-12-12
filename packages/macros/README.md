@@ -96,7 +96,7 @@ The file is judged by its real path, after symlinks:
 
 The import resolves as an `import` from the module would, with the `import` condition. Every import that a decorator or a call names is looked up, once per module and specifier at each transform. An import that resolves to nothing, and isn't a built-in module, fails the build with `macro-unresolved`, because nothing tells it from a macro.
 
-On Vite's dev server, an import that the dependency optimizer serves as its optimized copy, under `node_modules/.vite/deps/` or wherever `cacheDir` puts it, is judged by the file that the copy bundles, which the optimizer names. So a dependency's macro expands, or fails with `macro-not-allowed`, as in a build, with the optimizer as configured: nothing needs to be added to `optimizeDeps.exclude`. A copy whose file the optimizer doesn't name fails with `macro-unresolved`.
+On Vite's dev server, an import that the dependency optimizer serves as its optimized copy, under `node_modules/.vite/deps/` or wherever `cacheDir` puts it, is judged by the file that the copy bundles, which the optimizer names. So a dependency's macro expands, or fails with `macro-not-allowed`, as in a build, with the optimizer as configured: nothing needs to be added to `optimizeDeps.exclude`. A copy whose file the optimizer doesn't name fails with `macro-unresolved`. The optimizer's own modules, its copies and the chunks that they share, wherever `cacheDir` puts them, aren't expanded.
 
 ## Writing a macro
 

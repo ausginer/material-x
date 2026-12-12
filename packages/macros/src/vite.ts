@@ -117,6 +117,15 @@ function fileOf(id: string): string {
 }
 
 /**
+ * The dependency optimizer of the environment that transforms the module, on
+ * Vite's dev server. It alone knows which files are its own: `cacheDir` moves
+ * them.
+ */
+function optimizerOf({ environment }: ExpansionContext) {
+  return environment?.mode === 'dev' ? environment.depsOptimizer : undefined;
+}
+
+/**
  * The plugins that expand macros and strip the expanded modules' types where
  * the host would parse them as TypeScript, for Vite 8's and tsdown's plugin
  * lists, each of which takes the array as one entry.
@@ -164,16 +173,12 @@ export function macros(options: MacrosOptions = {}): MacrosPlugin[] {
           return undefined;
         }
 
-        const { environment } = context;
-        const optimizer =
-          environment?.mode === 'dev' ? environment.depsOptimizer : undefined;
+        const optimizer = optimizerOf(context);
 
         if (optimizer?.isOptimizedDepFile(file)) {
           // The dev server gives the optimizer's copy of a dependency, which
           // has no sibling. The import's code is the file that the copy
-          // bundles, which the optimizer records as its entry's `src`. The
-          // optimizer, not a path segment, recognizes a copy, because
-          // `cacheDir` moves the copies.
+          // bundles, which the optimizer records as its entry's `src`.
           target = optimizer.metadata.depInfoList.find(
             (info) => info.file === file && info.src,
           )?.src;
@@ -272,8 +277,11 @@ export function macros(options: MacrosOptions = {}): MacrosPlugin[] {
     if (
       !CANDIDATE.test(file) ||
       DECLARATION.test(file) ||
-      file.includes('/node_modules/.vite/') ||
-      !mayHaveUse(code)
+      !mayHaveUse(code) ||
+      // The optimizer's own modules, wherever `cacheDir` puts them, bundle
+      // dependencies' built code, which holds no macro use. Expanding one
+      // would look up a chunk that copies share, which names no source.
+      optimizerOf(context)?.isOptimizedDepFile(file)
     ) {
       return undefined;
     }
