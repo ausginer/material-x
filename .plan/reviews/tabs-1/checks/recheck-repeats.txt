@@ -1,0 +1,14 @@
+# The reviewer-1 rows, unmutated at 7d4a3ce9d, repeated in each engine alone (probes/recheck-repeat.sh).
+# The -t filter didn't narrow the file, so each run is the whole of tabs-reduced-motion.browser.test.ts.
+
+### chromium: 20 runs
+     20       Tests  14 passed (14)
+
+### firefox: 12 runs
+     12       Tests  14 passed (14)
+
+### webkit: 12 runs
+     12       Tests  9 passed | 5 skipped (14)
+
+### chromium, R2c applied, 8 runs of tabs-reduced-motion.browser.test.ts
+      8       Tests  14 passed (14)
