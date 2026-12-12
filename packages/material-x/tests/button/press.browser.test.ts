@@ -11,6 +11,7 @@ import '../../src/button-group/button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
+import '../../src/button/link-icon-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import { nextFrame, settleAnimations } from '../browser.ts';
@@ -91,6 +92,54 @@ describe('repo:RD-156 property 3: a pointer held off the button', () => {
     await commands.pointerRelease();
 
     expect(targetOf(host)).toBe(0);
+  });
+});
+
+/**
+ * Presses `host`'s link and moves the pointer 400px off it, which starts the
+ * browser's drag of the link, and returns the press value's target after the
+ * move and after the release.
+ */
+async function dragLink(
+  host: HTMLElement,
+): Promise<ReadonlyArray<number | null>> {
+  // The activation of the link would leave the test's page.
+  host.addEventListener('click', (event) => event.preventDefault());
+  const [x, y] = centerOf(implementationOf(host));
+  await commands.pointerPress(x, y);
+  await commands.pointerMove(x, y + 400, 5);
+  await nextFrame();
+  const moved = targetOf(host);
+  await commands.pointerRelease();
+  await nextFrame();
+
+  return [moved, targetOf(host)];
+}
+
+describe('repo:RD-166 property 2: the start of a drag', () => {
+  it.each([
+    '<mx-link-button href="#press">Label</mx-link-button>',
+    '<mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button>',
+  ])(
+    'should end the press of %s when the browser starts the drag of its link',
+    async (html) => {
+      const host = await mountButton(html);
+
+      expect(await dragLink(host)).toEqual([0, 0]);
+    },
+  );
+
+  it('should keep the press of mx-link-button until the release when a listener cancels the drag', async () => {
+    const host = await mountButton(
+      '<mx-link-button href="#press">Label</mx-link-button>',
+    );
+    const controller = new AbortController();
+    onTestFinished(() => controller.abort());
+    document.addEventListener('dragstart', (event) => event.preventDefault(), {
+      signal: controller.signal,
+    });
+
+    expect(await dragLink(host)).toEqual([1, 0]);
   });
 });
 
