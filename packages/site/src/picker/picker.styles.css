@@ -1,0 +1,136 @@
+/*
+ * The picker's popover and controls (`repo:RD-170` properties 7 and 8). The
+ * popover is in the top layer, below the top app bar: at the inline end from
+ * 600px, and across the window's width under it.
+ */
+
+.picker {
+  position: fixed;
+  inset-block: var(--site-top-bar-height) auto;
+  inset-inline: auto 16px;
+  box-sizing: border-box;
+  max-inline-size: calc(100vw - 32px);
+  margin: 0;
+  padding: 16px 24px 24px;
+  border: none;
+  border-radius: 16px;
+  color: var(--md-sys-color-on-surface);
+  background-color: var(--md-sys-color-surface-container-high);
+  box-shadow:
+    0 2px 6px 2px rgb(0 0 0 / 15%),
+    0 1px 2px rgb(0 0 0 / 30%);
+}
+
+@media (width < 600px) {
+  .picker {
+    inset-inline: 0;
+    inline-size: auto;
+    max-inline-size: none;
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+}
+
+.controls {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+}
+
+.seeds {
+  display: flex;
+  gap: 8px;
+}
+
+/*
+ * A swatch is its label, which isn't clipped and draws the focus ring. The
+ * radio covers it and is transparent. The shape is clipped, and draws the
+ * seed and the state layer (`repo:RD-110` property 5).
+ */
+.swatch {
+  position: relative;
+  display: grid;
+  place-items: center;
+  inline-size: 48px;
+  block-size: 48px;
+  border-radius: 50%;
+}
+
+.swatch:has(:focus-visible) {
+  outline: 3px solid var(--md-sys-color-secondary);
+  outline-offset: 2px;
+}
+
+.swatch input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  outline: none;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.swatch .shape,
+.swatch mx-icon {
+  grid-area: 1 / 1;
+  pointer-events: none;
+}
+
+.swatch .shape {
+  position: relative;
+  inline-size: 44px;
+  block-size: 44px;
+  background-color: var(--seed);
+  clip-path: var(--md-shape-cookie-9-sided);
+}
+
+.swatch .shape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: var(--md-sys-color-on-surface);
+  opacity: 0;
+}
+
+.swatch:hover .shape::after {
+  opacity: 0.08;
+}
+
+.swatch:has(:focus-visible) .shape::after,
+.swatch:active .shape::after {
+  opacity: 0.1;
+}
+
+/* A selected swatch turns by one lobe of nine, so its outline is the same. */
+.swatch :checked + .shape {
+  rotate: 40deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .swatch .shape {
+    transition: rotate 300ms cubic-bezier(0.2, 0, 0, 1);
+  }
+}
+
+.swatch mx-icon {
+  color: #fff;
+}
+
+.swatch :not(:checked) ~ mx-icon {
+  visibility: hidden;
+}
+
+.dark {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+
+.selection {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+  font-family: var(--site-code-font);
+  font-size: var(--md-sys-typescale-body-medium-size);
+}

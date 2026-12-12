@@ -9,4 +9,5 @@ import '@ydinjs/material-x/navigation/navigation-rail.js';
 import '@ydinjs/material-x/search/search-bar.js';
 import '@ydinjs/material-x/top-app-bar/top-app-bar.js';
 import '../theme/scheme-switch.ts';
+import '../picker/palette.ts';
 import '../search/search-entry.ts';
