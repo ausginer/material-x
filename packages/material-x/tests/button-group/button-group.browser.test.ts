@@ -6,6 +6,7 @@ import '../../src/button/button.ts';
 import '../../src/button/switch-button.ts';
 import { nextFrame, settleAnimations, slotChanged } from '../browser.ts';
 import { focusFirst, TAB } from '../focus-indicator.ts';
+import { countDrawnSizes } from '../support/drawn-sizes.ts';
 
 const SIZE_STATE_CASES = [
   { attribute: 'xsmall' },
@@ -204,8 +205,12 @@ describe('mx-button-group with whitespace between its buttons', () => {
       await commands.pointerRelease();
     });
     await settleAnimations(document.body);
+    // The press and the squeezes move on each member's `.host`
+    // (`repo:RD-168` properties 2 and 3).
     const read = (element: HTMLElement, name: string) =>
-      getComputedStyle(element).getPropertyValue(name);
+      getComputedStyle(
+        element.shadowRoot!.querySelector('.host')!,
+      ).getPropertyValue(name);
 
     expect([
       read(first!, '--_squeeze-after'),
@@ -649,5 +654,45 @@ describe('mx-connected-button-group selection', () => {
     group.setAttribute('value', 'two');
 
     expect(group.children[1]!.matches(':state(checked)')).toBe(true);
+  });
+});
+
+describe('#728: a standard group’s widths drawn at each frame', () => {
+  // `repo:RD-168` properties 1 and 3. The press and the squeezes move on
+  // each member's native element, which has a box, so Firefox draws the
+  // widths at each frame, as the other engines do. Nothing reads style
+  // between the frames.
+  it('should draw each member’s width in at least 20 of 40 frames of a press of the middle member', async () => {
+    const group = createStandard();
+    const members = [...group.querySelectorAll<HTMLElement>('mx-button')];
+
+    for (const member of members) {
+      // A slowed spring, about 4.6 s to settle.
+      member.style.setProperty('--_press-stiffness', '4');
+      member.style.setProperty('--_press-damping', '1');
+    }
+
+    await nextFrame();
+    await settleAnimations(group);
+    const boxes = members.map((member) =>
+      member.shadowRoot!.querySelector<HTMLElement>('.host')!,
+    );
+    const rect = boxes[1]!.getBoundingClientRect();
+    onTestFinished(async () => {
+      await commands.pointerRelease();
+    });
+
+    const counts = await countDrawnSizes(
+      boxes,
+      async () => {
+        await commands.pointerPress(
+          rect.left + rect.width / 2,
+          rect.top + rect.height / 2,
+        );
+      },
+      40,
+    );
+
+    expect(counts.map((count) => count >= 20)).toEqual([true, true, true]);
   });
 });

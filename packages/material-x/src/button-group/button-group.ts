@@ -4,6 +4,7 @@ import {
 } from '@ydinjs/core/element.js';
 import { compose, type Composed } from '@ydinjs/core/traits/composition.js';
 import { Spring } from '@ydinjs/core/utils/spring.js';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import buttonGroupTemplate from './button-group.tpl.html' with { type: 'html' };
 import {
   type ButtonGroupCoreTraits,
@@ -64,7 +65,9 @@ export default class ButtonGroup extends ButtonGroupConstructor {
 
     // Each member's press, and the presses that its neighbours give it, as
     // its `--_squeeze-before` and `--_squeeze-after` springs move them
-    // (`repo:RD-156` property 5).
+    // (`repo:RD-156` property 5). The springs move the member's native
+    // element, which has a box where the member's host has none
+    // (`repo:RD-168` property 3).
     const pressed = new Set<ControlledElement>();
     const squeezes = new Map<ControlledElement, Squeeze>();
 
@@ -72,15 +75,16 @@ export default class ButtonGroup extends ButtonGroupConstructor {
       let entry = squeezes.get(member);
 
       if (!entry) {
+        const element = nativeElements.get(member)!;
         entry = {
           before: new Spring(
-            member,
+            element,
             '--_squeeze-before',
             '--_press-stiffness',
             '--_press-damping',
           ),
           after: new Spring(
-            member,
+            element,
             '--_squeeze-after',
             '--_press-stiffness',
             '--_press-damping',

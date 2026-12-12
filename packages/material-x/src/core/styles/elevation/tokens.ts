@@ -52,3 +52,25 @@ function createPackage() {
 export const elevationTokens: ReadonlySignal<TokenPackage> = computed(() =>
   createPackage(),
 );
+
+/**
+ * The three layers again, computed on the native element `.host` from the
+ * level that it sets, for a component whose level moves there because its
+ * host has no box (`repo:RD-168` property 4). A layer computed on the host
+ * would read the host's level.
+ */
+export const nativeElevationTokens: ReadonlySignal<TokenPackage> = computed(
+  () =>
+    t
+      .set({
+        'elevation.umbra': umbra,
+        'elevation.penumbra': penumbra,
+        'elevation.ambient': ambient,
+      })
+      .renderDeclarations((path, declarations) => ({
+        path,
+        selectors: ['.host'],
+        declarations,
+      }))
+      .build(),
+);
