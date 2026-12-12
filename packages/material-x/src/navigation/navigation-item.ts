@@ -24,6 +24,7 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -94,6 +95,7 @@ export default class NavigationItem extends NavigationItemConstructor {
     useARIAReferences(this, [anchor], [anchor]);
     useLinkable(this, anchor);
     useFocusForwarding(this, anchor);
+    nativeElements.set(this, anchor);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, indicator);
 
     useAttributes(this, {

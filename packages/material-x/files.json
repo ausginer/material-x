@@ -47,6 +47,8 @@
     "switch/switch",
     "text-field/multiline-text-field",
     "text-field/text-field",
+    "tooltip/rich-tooltip",
+    "tooltip/tooltip",
     "top-app-bar/top-app-bar"
   ],
   "typeOnly": ["react"],

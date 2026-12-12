@@ -66,6 +66,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": true,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -180,6 +181,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -359,6 +361,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -507,6 +510,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -679,6 +683,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -808,6 +813,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -1004,6 +1010,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -1178,6 +1185,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -1293,6 +1301,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -1465,6 +1474,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -1628,6 +1638,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": true,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -1774,6 +1785,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -1941,6 +1953,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -2108,6 +2121,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": true,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -2213,6 +2227,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -2379,6 +2394,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -2561,6 +2577,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": true,
       "SnackbarLike": false,
@@ -2714,6 +2731,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -2903,6 +2921,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -3076,6 +3095,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -3280,6 +3300,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -3533,6 +3554,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -3673,6 +3695,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -3771,6 +3794,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -3856,6 +3880,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -3988,6 +4013,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -4107,6 +4133,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -4201,6 +4228,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -4295,6 +4323,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -4525,6 +4554,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -4735,6 +4765,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -4873,6 +4904,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -4992,6 +5024,7 @@
       "NavigationRailLike": true,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -5113,6 +5146,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -5302,6 +5336,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -5436,6 +5471,116 @@
     ]
   },
   {
+    "tag": "mx-rich-tooltip",
+    "className": "RichTooltip",
+    "observedAttributes": [
+      "persistent"
+    ],
+    "reflection": [
+      {
+        "name": "persistent",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": true,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "RichTooltip"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "RichTooltip",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "persistent",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "show",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:RichTooltipLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-search-bar",
     "className": "SearchBar",
     "observedAttributes": [],
@@ -5466,6 +5611,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -5574,6 +5720,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": true,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -5800,6 +5947,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -6163,6 +6311,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -6383,6 +6532,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": true,
@@ -6478,6 +6628,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -6644,6 +6795,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -6794,6 +6946,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": true,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -6993,6 +7146,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -7295,6 +7449,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -7634,6 +7789,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -7983,6 +8139,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
@@ -8144,6 +8301,84 @@
     ]
   },
   {
+    "tag": "mx-tooltip",
+    "className": "Tooltip",
+    "observedAttributes": [],
+    "reflection": [],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Tooltip"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Tooltip",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "show",
+            "kind": "function",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-top-app-bar",
     "className": "TopAppBar",
     "observedAttributes": [],
@@ -8174,6 +8409,7 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,

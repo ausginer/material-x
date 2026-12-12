@@ -1,0 +1,84 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-focus.browser.test.ts.txt`:
+// Tab's order through an open popover of one shadow tree whose slotted action
+// follows the anchor, by the popover's `source`; and the boundary events at a
+// `display: contents` anchor for a pointer that starts far from it.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import { nextFrame } from '../browser.ts';
+
+class ProbeTip2 extends HTMLElement {
+  readonly pop: HTMLElement;
+
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>:host { display: contents; } [popover] { margin: 0; inset: auto; position-area: top; padding: 0; overflow: visible; }</style><slot></slot><div popover="hint"><slot name="action"></slot></div>`;
+    this.pop = root.querySelector('[popover]')!;
+  }
+}
+customElements.define('probe-tip-two', ProbeTip2);
+
+const ANCHORS: Readonly<Record<string, string>> = {
+  'native button': '<button>Native</button>',
+  'mx-icon-button': '<mx-icon-button aria-label="Settings">S</mx-icon-button>',
+};
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.id ? `#${active.id}` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+const mount = async (html: string) => {
+  document.body.innerHTML = `<button id="before">Before</button><div style="position: absolute; top: 300px; left: 300px"><probe-tip-two>${html}<button slot="action" id="action">Action</button></probe-tip-two></div><button id="after">After</button><button id="last">Last</button>`;
+  await nextFrame();
+  const tip = document.querySelector<ProbeTip2>('probe-tip-two')!;
+  return { tip, anchor: tip.firstElementChild as HTMLElement };
+};
+
+it('should read Tab order and boundary events', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+
+  for (const [name, html] of Object.entries(ANCHORS)) {
+    for (const mode of ['closed', 'no source', 'source = anchor', 'source = box'] as const) {
+      const { tip, anchor } = await mount(html);
+      const box = (anchor.getClientRects().length ? anchor : anchor.shadowRoot!.querySelector('.host')!) as HTMLElement;
+      document.querySelector<HTMLElement>('#before')!.focus();
+      if (mode !== 'closed') {
+        tip.pop.showPopover(mode === 'no source' ? undefined : { source: mode === 'source = anchor' ? anchor : box });
+      }
+      await nextFrame();
+      const forward: string[] = [];
+      for (let i = 0; i < 4; i++) {
+        await userEvent.keyboard('{Tab}');
+        forward.push(deepActive());
+      }
+      const backward: string[] = [];
+      for (let i = 0; i < 4; i++) {
+        await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+        backward.push(deepActive());
+      }
+      lines.push(`Tab ${name}, ${mode}: from #before ${forward.join(' → ')}; back ${backward.join(' → ')}`);
+      if (tip.pop.matches(':popover-open')) tip.pop.hidePopover();
+    }
+
+    const { anchor } = await mount(html);
+    const box = (anchor.getClientRects().length ? anchor : anchor.shadowRoot!.querySelector('.host')!) as HTMLElement;
+    await userEvent.hover(document.querySelector('#before')!);
+    const seen: string[] = [];
+    for (const type of ['pointerover', 'pointerenter', 'pointerout', 'pointerleave']) {
+      anchor.addEventListener(type, () => seen.push(type));
+    }
+    await userEvent.hover(box);
+    await userEvent.hover(document.querySelector('#before')!);
+    lines.push(`Pointer ${name}, from #before onto the box and back: ${seen.join(', ')}`);
+  }
+
+  throw new Error(`\n${lines.join('\n')}`);
+});

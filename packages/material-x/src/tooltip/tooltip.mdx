@@ -1,0 +1,171 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks';
+import LinkTo from '@storybook/addon-links/react';
+import { ApiTables } from '../../../../.storybook/docs/ApiTables.tsx';
+import {
+  BREAKING_CHANGES_NOTE,
+  EARLY_STAGE_STATUS,
+  THEME_TOGGLE_LABEL,
+} from '../../../../.storybook/docs/DocCopy.ts';
+import { Source } from '../../../../.storybook/docs/Source.tsx';
+import { SummaryOrWarning } from '../../../../.storybook/docs/SummaryOrWarning.tsx';
+import { ThemeToggleLink } from '../../../../.storybook/docs/ThemeToggleLink.tsx';
+import { getDeclarationByTag } from '../../../../.storybook/docs/cem.ts';
+import * as Stories from './tooltip.stories';
+
+export const TAG = 'mx-tooltip';
+
+export const declaration = getDeclarationByTag(TAG);
+export const summary = declaration?.summary?.trim();
+
+export const importSnippet = `import '@ydinjs/material-x/tooltip/tooltip.js';`;
+export const usageSnippet = `<mx-tooltip>
+  <mx-icon-button aria-label="Settings">
+    <mx-icon>settings</mx-icon>
+  </mx-icon-button>
+  <span slot="supporting-text">Settings</span>
+</mx-tooltip>`;
+export const belowSnippet = `mx-top-app-bar mx-tooltip::part(impl) {
+  position-area: bottom;
+  margin-block: 4px 0;
+}`;
+export const textSnippet = `.inline-help::part(impl) {
+  margin-block-end: 8px;
+}`;
+export const layoutSnippet = `<div style="display: flex">
+  <!-- flex: 1 goes on the tooltip, not on the button -->
+  <mx-tooltip style="flex: 1">
+    <button style="inline-size: 100%">Save</button>
+    <span slot="supporting-text">Saves a copy to your drive</span>
+  </mx-tooltip>
+</div>`;
+export const describedSnippet = `<mx-tooltip>
+  <button aria-describedby="save-help save-note">Save</button>
+  <span slot="supporting-text" id="save-help">Saves a copy to your drive</span>
+</mx-tooltip>
+<p id="save-note">Copies are kept for 30 days.</p>`;
+
+<Meta of={Stories} />
+
+# Tooltip
+
+## Summary
+
+<SummaryOrWarning summary={summary} tag={TAG} />
+
+`mx-tooltip` is Material's plain tooltip: a short text that describes the element it wraps, its anchor, shown above the anchor while a pointer hovers it, while it has focus from the keyboard, or after a touch holds it. A rich tooltip, with a subhead and actions, is `mx-rich-tooltip`, on its own page.
+
+## Quick start
+
+### Import
+
+<Source code={importSnippet} language="ts" />
+
+### Basic usage
+
+The anchor is the first element in the default slot, one element, and the text is in the `supporting-text` slot:
+
+<Source code={usageSnippet} language="html" />
+
+## Examples
+
+### A toolbar
+
+<Canvas of={Stories.Toolbar} />
+
+### A native button
+
+<Canvas of={Stories.NativeAnchor} />
+
+### Below an app bar's actions
+
+<Canvas of={Stories.BelowAnAppBar} />
+
+## Playground
+
+<LinkTo kind="Tooltip" story="Playground">
+  Playground
+</LinkTo>
+
+## When to use it
+
+- Give an icon button a plain tooltip that repeats its label, as Material's toolbars do. The icon button keeps its own `aria-label`.
+- Don't give a plain tooltip to an element that already shows its label, such as a button with a text: the tooltip would only repeat it.
+- Keep the text short, on one line. A text longer than the tooltip's 320px wraps, and the tooltip clips it at 56px.
+
+## Showing and hiding
+
+- **Hover:** a mouse or a pen that stays over the anchor for 250 ms shows the tooltip. A pointer that crosses the anchor on its way elsewhere shows nothing.
+- **Focus:** focus on the anchor from the keyboard shows it at once. A click that focuses the anchor doesn't.
+- **Long press:** a touch held on the anchor for 500 ms shows it. That touch doesn't click the anchor, and the tooltip stays after the finger lifts. A shorter touch clicks the anchor as usual and shows nothing.
+- **Hiding:** the tooltip hides 1500 ms after the pointer has left the anchor and the tooltip, focus has left the anchor, and the touch has ended. A pointer moved from the anchor onto the tooltip keeps it open.
+- Escape and a press outside close it, and one tooltip is open at a time: opening one closes the other. An open menu stays open.
+- `show()` opens it, without moving focus, and `close()` closes it. `open` reads whether it is open, and the host fires `close` each time it closes.
+- **Released Safari before 27.3** reads the tooltip's popover as `manual`: there, two tooltips can be open together, and Escape and a press outside don't close one. Each still hides 1500 ms after the pointer and focus leave.
+
+## Anchors
+
+- An anchor that takes focus itself, such as a `<button>`, and the package's buttons, icon buttons, FABs, navigation items and search bars show the tooltip on focus.
+- A page's own element of `display: contents`, and `mx-split-button`, whose focus is in a nested button, show it on hover and a long press only.
+- The tooltip is placed at every anchor.
+
+## Layout
+
+The tooltip's box is its anchor's: the anchor keeps its size and place in a line of text, a flex row and a grid. The tooltip is then the item of the page's flex or grid container:
+
+- Write an item's properties, such as `flex`, `grid-area`, `align-self`, `order` and its margins, on the tooltip, not on the anchor. On the anchor, they apply inside the tooltip's box.
+- A percentage size on the anchor resolves against the tooltip's box, so size the tooltip.
+- A page's `anchor-name` goes on the anchor. On the tooltip, it replaces the tooltip's own, and the tooltip has no place.
+
+<Source code={layoutSnippet} language="html" />
+
+## Placement
+
+The tooltip is centred above its anchor, 4px from it, and below it where there is no room above. Near the window's sides, it shifts to stay in the window. A page moves it through its `impl` part, for example below the actions of an app bar:
+
+<Source code={belowSnippet} language="css" />
+
+Or 8px from an anchor that has no visual boundary, such as a text:
+
+<Source code={textSnippet} language="css" />
+
+- **Firefox misplaces a tooltip whose direction isn't the page's,** such as one in a right-to-left part of a left-to-right page, or a left-to-right part of a right-to-left page: the tooltip lands far from its anchor, often outside the window. That is Mozilla's bug 2019601, and it applies to a placement that the page gives through `impl` too. A page that is right-to-left throughout is placed right.
+
+## Accessibility
+
+- **Role:** the tooltip's popover has the role `tooltip`. The host has no role.
+- **Description:** the tooltip sets its anchor's `ariaDescribedByElements` to the slotted text, so a screen reader reads the text with the anchor, also while the tooltip is closed. It sets it again when the text changes, and clears it when the anchor leaves the tooltip.
+- An anchor with a description of the page's, an `aria-describedby` attribute or `ariaDescribedByElements`, keeps it, and the tooltip adds nothing. To have both, the page names the tooltip's text too:
+
+<Source code={describedSnippet} language="html" />
+
+- **Keyboard:** Tab onto the anchor shows the tooltip, and Escape closes it.
+
+## Anatomy
+
+- Default slot: the anchor.
+- `supporting-text` slot: the text.
+- `impl` part: the container.
+
+## Theming
+
+Uses Material 3 plain tooltip tokens, and works with the global Storybook light/dark theme toggle.
+
+<ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
+
+## API reference
+
+<ApiTables tag={TAG} />
+
+## Material 3 reference and deltas
+
+- Material 3 overview: [https://m3.material.io/components/tooltips/overview](https://m3.material.io/components/tooltips/overview)
+- Deltas:
+  - The tooltip waits 250 ms before it shows on hover, and a long press waits 500 ms. Material states neither.
+  - It scales from 0.8 and fades in, as Material's Compose tooltip does.
+  - At most 320px wide, the token's value, and its places don't move in 8dp steps.
+  - Not built: a caret.
+
+## Changelog / stability
+
+- {EARLY_STAGE_STATUS}
+- {BREAKING_CHANGES_NOTE}

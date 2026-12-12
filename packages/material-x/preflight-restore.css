@@ -63,6 +63,8 @@
   mx-switch-button,
   mx-switch-icon-button,
   mx-text-field,
+  mx-rich-tooltip,
+  mx-tooltip,
   mx-top-app-bar
 ),
 :where(
@@ -113,6 +115,8 @@
   mx-switch-button,
   mx-switch-icon-button,
   mx-text-field,
+  mx-rich-tooltip,
+  mx-tooltip,
   mx-top-app-bar
 )::before,
 :where(
@@ -163,6 +167,8 @@
   mx-switch-button,
   mx-switch-icon-button,
   mx-text-field,
+  mx-rich-tooltip,
+  mx-tooltip,
   mx-top-app-bar
 )::after {
   all: revert-layer;

@@ -13,6 +13,7 @@ import {
   type FocusForwarding,
   useFocusForwarding,
 } from '../core/traits/focus-forwarding.ts';
+import { nativeElements } from '../core/utils/nativeElements.ts';
 import {
   useARIAReferences,
   withoutReferences,
@@ -68,6 +69,7 @@ export default class SearchBar extends SearchBarConstructor {
     const resolveReferences = useARIAReferences(this, [target], [target]);
     useEvents(this, { focus: resolveReferences }, target);
     useFocusForwarding(this, target);
+    nativeElements.set(this, target);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
   }

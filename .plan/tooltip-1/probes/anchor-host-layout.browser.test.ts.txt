@@ -1,0 +1,56 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-host-layout.browser.test.ts.txt`:
+// a wrapping host of `display: inline-flex`, `inline-grid`, `inline-block` or `contents`
+// around an anchor: the host's box against the anchor's margin box, and the
+// anchor's box against the unwrapped anchor's, in a flex row with a gap, in a
+// line of text and in a grid; and, in Chromium, the accessibility tree below
+// the flex row.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import { nextFrame } from '../browser.ts';
+
+for (const display of ['contents', 'inline-flex', 'inline-grid', 'inline-block']) {
+  customElements.define(
+    `probe-host-${display}`,
+    class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = `<style>:host { display: ${display}; }</style><slot></slot>`;
+      }
+    },
+  );
+}
+
+const ANCHORS: Readonly<Record<string, string>> = {
+  'mx-icon-button': '<mx-icon-button aria-label="Settings">S</mx-icon-button>',
+  'native button': '<button>Native</button>',
+};
+
+const visibleOf = (anchor: Element): Element =>
+  anchor.getClientRects().length ? anchor : anchor.shadowRoot!.querySelector('.host')!;
+const round = (rect: DOMRect) => [rect.x, rect.y, rect.width, rect.height].map(Math.round).join(' ');
+
+it('should read the boxes and the tree for each wrapper', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+  for (const [name, html] of Object.entries(ANCHORS)) {
+    for (const display of ['none', 'contents', 'inline-flex', 'inline-grid', 'inline-block']) {
+      const wrap = (inner: string) => (display === 'none' ? inner : `<probe-host-${display}>${inner}</probe-host-${display}>`);
+      document.body.innerHTML = `<div id="row" style="display: flex; gap: 8px; align-items: center">${wrap(html)}<button>Next</button></div><p style="font: 16px/24px serif">Text ${wrap(html)} text</p><div style="display: grid; grid-template-columns: 100px 100px">${wrap(html)}<span>Cell</span></div>`;
+      await nextFrame();
+      const read = (container: Element) => {
+        const anchor = container.querySelector(name === 'native button' ? 'button' : 'mx-icon-button')!;
+        const host = anchor.parentElement!.localName.startsWith('probe-host') ? anchor.parentElement! : null;
+        const hostBox = host && display !== 'contents' ? round(host.getBoundingClientRect()) : 'none';
+        return `anchor ${round(visibleOf(anchor).getBoundingClientRect())} host ${hostBox} container height ${Math.round(container.getBoundingClientRect().height)}`;
+      };
+      const [row, p, grid] = [...document.body.children];
+      let tree = '';
+      if (server.browser === 'chromium') {
+        const node = await commands.readAccessibilityTree('#row');
+        tree = `; tree below the row: ${node.children.map((child) => `${child.role} "${child.name}"`).join(', ')}`;
+      }
+      lines.push(`${name}, wrapper ${display}: row ${read(row!)}; line ${read(p!)}; grid ${read(grid!)}${tree}`);
+    }
+  }
+  throw new Error(`\n${lines.join('\n')}`);
+});

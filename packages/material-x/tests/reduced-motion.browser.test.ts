@@ -41,6 +41,8 @@ import '../src/select/select.ts';
 import '../src/slider/slider.ts';
 import '../src/switch/switch.ts';
 import '../src/text-field/text-field.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
 import '../src/top-app-bar/top-app-bar.ts';
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
@@ -372,6 +374,19 @@ const CASES: readonly Case[] = [
       ),
     act: openDialog,
     expects: 'opacity',
+  })),
+  ...['tooltip', 'rich-tooltip'].map((kind): Case => ({
+    // The container scales and fades in (`repo:RD-155` property 10).
+    name: `mx-${kind}, opening`,
+    mount: () =>
+      mount(
+        `<mx-${kind}><button>Anchor</button><span slot="supporting-text">Text</span></mx-${kind}>`,
+      ),
+    act: async (element) => {
+      (element as HTMLElementTagNameMap['mx-tooltip']).show();
+      await nextFrame();
+    },
+    expects: 'scale',
   })),
   {
     // The container fades, and keeps its time (`repo:RD-152`).

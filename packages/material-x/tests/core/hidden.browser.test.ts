@@ -3,6 +3,8 @@ import files from '../../files.json' with { type: 'json' };
 import Dialog from '../../src/dialog/dialog.ts';
 import SearchView from '../../src/search/search-view.ts';
 import Snackbar from '../../src/snackbar/snackbar.ts';
+import RichTooltip from '../../src/tooltip/rich-tooltip.ts';
+import Tooltip from '../../src/tooltip/tooltip.ts';
 import { nextFrame } from '../browser.ts';
 
 const modules = import.meta.glob<unknown>('../../src/**/*.ts');
@@ -24,6 +26,15 @@ async function create(
   }
 
   element.textContent = 'Text';
+
+  // A tooltip's anchor is an element.
+  const isTooltip =
+    element instanceof Tooltip || element instanceof RichTooltip;
+
+  if (isTooltip) {
+    element.innerHTML = '<span>Text</span>';
+  }
+
   document.body.append(element);
 
   // A closed popover, such as `mx-menu`, has no box, whatever `hidden` says.
@@ -44,6 +55,14 @@ async function create(
   }
 
   await nextFrame();
+
+  // A closed tooltip's popover has no box either. `hidden` doesn't close an
+  // open one.
+  if (isTooltip) {
+    element.show();
+    await nextFrame();
+  }
+
   return element;
 }
 

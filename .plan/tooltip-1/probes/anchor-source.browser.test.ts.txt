@@ -1,0 +1,188 @@
+// Probe for #680's anchors without a box, saved as
+// `.plan/tooltip-1/probes/anchor-source.browser.test.ts.txt`. It reads, in each
+// engine:
+// (1) where a top-layer popover of one shadow tree is placed when `source` is
+//     an element of another component's shadow tree;
+// (2) Tab's order and focus return with that source, and whether a press on
+//     the source light-dismisses an `auto` popover;
+// (3) whether a `delegatesFocus` host whose box is `display: contents`
+//     matches `:focus-visible` and `:focus` when its inner button has focus by
+//     Tab, and by a click;
+// (4) whether setting `ariaDescribedByElements` again, with an equal or a
+//     different list, queues an attribute record;
+// (5) the boundary events at the anchor; the pointer starts where the last
+//     anchor's click left it, so `anchor-focus` reads them again from afar.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/split-button.ts';
+import { nextFrame } from '../browser.ts';
+
+class ProbeTip extends HTMLElement {
+  readonly pop: HTMLElement;
+
+  constructor() {
+    super();
+    const root = this.attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>
+        :host { display: contents; }
+        [popover] {
+          margin: 0; inset: auto; position-area: top;
+          margin-block-end: 4px; padding: 0; overflow: visible;
+          position-try-fallbacks: flip-block;
+        }
+      </style><slot></slot><div popover="auto"><slot name="action"></slot></div>`;
+    this.pop = root.querySelector('[popover]')!;
+  }
+}
+customElements.define('probe-tip', ProbeTip);
+
+const ANCHORS: Readonly<Record<string, string>> = {
+  'native button': '<button>Native</button>',
+  'mx-icon-button': '<mx-icon-button aria-label="Settings">S</mx-icon-button>',
+  'mx-button': '<mx-button>Share</mx-button>',
+  'mx-split-button': '<mx-split-button>Split</mx-split-button>',
+};
+
+// The element that is the anchor's box: the probe reads the shadow tree,
+// which the tooltip would get from the anchor's class.
+const boxOf = (anchor: Element): Element =>
+  anchor.getClientRects().length ? anchor : anchor.shadowRoot!.querySelector('.host')!;
+
+const round = (rect: DOMRect) =>
+  [rect.x, rect.y, rect.width, rect.height].map(Math.round).join(' ');
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.localName + (active.id ? `#${active.id}` : '') + (active.className ? `.${String(active.className).split(' ')[0]}` : ''));
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join(' > ') || 'none';
+};
+
+const mount = async (html: string, top = 300) => {
+  document.body.innerHTML = `<button id="before">Before</button><div style="position: absolute; top: ${top}px; left: 300px"><probe-tip>${html}<button slot="action" id="action">Action</button></probe-tip></div><button id="after">After</button>`;
+  await nextFrame();
+  await nextFrame();
+  const tip = document.querySelector<ProbeTip>('probe-tip')!;
+  return { tip, anchor: tip.firstElementChild! };
+};
+
+it('should read placement, focus and relations for sources in another shadow tree', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+
+  for (const [name, html] of Object.entries(ANCHORS)) {
+    for (const [mode, pick] of [
+      ['source = anchor', (anchor: Element) => anchor],
+      ['source = box', boxOf],
+    ] as const) {
+      for (const top of [300, 0]) {
+        const { tip, anchor } = await mount(html, top);
+        const source = pick(anchor) as HTMLElement;
+        tip.pop.showPopover({ source });
+        await nextFrame();
+        lines.push(
+          `(1) ${name}, ${mode}, top ${top}: box ${round(boxOf(anchor).getBoundingClientRect())}; popover ${round(tip.pop.getBoundingClientRect())}`,
+        );
+        tip.pop.hidePopover();
+      }
+    }
+  }
+
+  for (const [name, html] of Object.entries(ANCHORS)) {
+    if (name === 'mx-split-button') continue;
+    const { tip, anchor } = await mount(html);
+    const box = boxOf(anchor) as HTMLElement;
+
+    // (5) Boundary events at the anchor for a real pointer.
+    const seen: string[] = [];
+    for (const type of ['pointerenter', 'pointerleave', 'mouseenter', 'pointerover', 'pointerout']) {
+      anchor.addEventListener(type, () => seen.push(type));
+    }
+    await userEvent.hover(box);
+    await userEvent.hover(document.querySelector('#after')!);
+    lines.push(`(5) ${name}, pointer onto the box and off: ${seen.join(', ')}`);
+
+    // (2) Escape on the action with no source.
+    tip.pop.showPopover();
+    document.querySelector<HTMLElement>('#action')!.focus();
+    await userEvent.keyboard('{Escape}');
+    lines.push(
+      `(2) ${name}, no source, Escape on the action: open ${tip.pop.matches(':popover-open')}, active ${deepActive()}`,
+    );
+
+    // (3) Tab onto the anchor.
+    document.querySelector<HTMLElement>('#before')!.focus();
+    await userEvent.keyboard('{Tab}');
+    lines.push(
+      `(3) ${name}, by Tab: active ${deepActive()}; anchor :focus ${anchor.matches(':focus')}, :focus-visible ${anchor.matches(':focus-visible')}; box :focus-visible ${box.matches(':focus-visible')}`,
+    );
+
+    // (2) Open with source = box while the anchor has focus, then Tab.
+    tip.pop.showPopover({ source: box });
+    await nextFrame();
+    await userEvent.keyboard('{Tab}');
+    const afterOne = deepActive();
+    await userEvent.keyboard('{Tab}');
+    const afterTwo = deepActive();
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+    const back = deepActive();
+    lines.push(
+      `(2) ${name}, Tab from the anchor with the popover open: ${afterOne}, then ${afterTwo}; Shift+Tab: ${back}; open ${tip.pop.matches(':popover-open')}`,
+    );
+    // Focus the action, then Escape: where does focus return?
+    document.querySelector<HTMLElement>('#action')!.focus();
+    await userEvent.keyboard('{Escape}');
+    lines.push(
+      `(2) ${name}, Escape on the action: open ${tip.pop.matches(':popover-open')}, active ${deepActive()}`,
+    );
+
+    // (2) A press on the source while the auto popover is open.
+    tip.pop.showPopover({ source: box });
+    await nextFrame();
+    let closedAtPress = false;
+    box.addEventListener('pointerdown', () => {}, { once: true });
+    box.addEventListener(
+      'click',
+      () => {
+        closedAtPress = !tip.pop.matches(':popover-open');
+      },
+      { once: true },
+    );
+    await userEvent.click(box);
+    lines.push(
+      `(2) ${name}, click on the source while open: closed by the click's press ${closedAtPress}, open after ${tip.pop.matches(':popover-open')}`,
+    );
+    tip.pop.hidePopover();
+
+    // (3) A click focuses the anchor.
+    document.querySelector<HTMLElement>('#after')!.focus();
+    await userEvent.click(box);
+    lines.push(
+      `(3) ${name}, by click: active ${deepActive()}; anchor :focus ${anchor.matches(':focus')}, :focus-visible ${anchor.matches(':focus-visible')}; box :focus-visible ${box.matches(':focus-visible')}`,
+    );
+  }
+
+  // (4) Records of `aria-describedby` for repeated element sets.
+  document.body.innerHTML = '<button id="target">T</button><span id="a">A</span><span id="b">B</span>';
+  const target = document.querySelector('#target')!;
+  const [a, b] = [document.querySelector('#a')!, document.querySelector('#b')!];
+  const observer = new MutationObserver(() => {});
+  observer.observe(target, { attributes: true, attributeFilter: ['aria-describedby'] });
+  const counts: string[] = [];
+  for (const [step, list] of [
+    ['[a]', [a]],
+    ['[a] again', [a]],
+    ['[a, b]', [a, b]],
+    ['null', null],
+  ] as const) {
+    target.ariaDescribedByElements = list as Element[] | null;
+    counts.push(`${step}: ${observer.takeRecords().length} record(s), attribute ${JSON.stringify(target.getAttribute('aria-describedby'))}`);
+  }
+  lines.push(`(4) ${counts.join('; ')}`);
+
+  throw new Error(`\n${lines.join('\n')}`);
+});

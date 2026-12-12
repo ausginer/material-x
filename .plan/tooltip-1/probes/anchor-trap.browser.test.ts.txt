@@ -1,0 +1,53 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-trap.browser.test.ts.txt`:
+// Tab's order past an `mx-icon-button` and an `mx-button`, alone and assigned
+// to the slot of a shadow host whose box is `display: contents` or `block`.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import { nextFrame } from '../browser.ts';
+
+for (const display of ['contents', 'block']) {
+  customElements.define(
+    `probe-wrap-${display}`,
+    class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = `<style>:host { display: ${display}; }</style><slot></slot>`;
+      }
+    },
+  );
+}
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.id ? `#${active.id}` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+it('should read Tab order past the button family', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+  for (const anchor of ['<mx-icon-button aria-label="S">S</mx-icon-button>', '<mx-button>B</mx-button>']) {
+    for (const [context, html] of [
+      ['alone', anchor],
+      ['in display: contents host', `<probe-wrap-contents>${anchor}</probe-wrap-contents>`],
+      ['in display: block host', `<probe-wrap-block>${anchor}</probe-wrap-block>`],
+      ['in light display: contents span', `<span style="display: contents">${anchor}</span>`],
+    ] as const) {
+      document.body.innerHTML = `<button id="before">Before</button>${html}<button id="after">After</button>`;
+      await nextFrame();
+      document.querySelector<HTMLElement>('#before')!.focus();
+      const forward: string[] = [];
+      for (let i = 0; i < 3; i++) {
+        await userEvent.keyboard('{Tab}');
+        forward.push(deepActive());
+      }
+      lines.push(`${anchor.slice(1, anchor.indexOf(' '))} ${context}: ${forward.join(' → ')}`);
+    }
+  }
+  throw new Error(`\n${lines.join('\n')}`);
+});

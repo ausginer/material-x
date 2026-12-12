@@ -1,0 +1,525 @@
+Readings of the architect's probes for #680's third amendment of RD-155, on Q4's answer, 2026-12-10, at f27b92400.
+Each probe was copied from ../probes/<name>.txt to packages/material-x/tests/tooltip/ and run once per engine with
+`MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <file>`. Engines: Chromium 158, Firefox 159 and
+WebKit 27.2. Boxes are x y width height. Each section prints the engine's user agent, then the probe's lines.
+
+== anchor-host-source
+engine Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+(1) native button, source = host, top 300: visible 300 300 54 21; host 300 300 54 21; popover 297 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = host, top 0: visible 300 0 54 21; host 300 0 54 21; popover 297 25 60 24; below, gap 4; centre offset 0
+(1) native button, source = native, top 300: visible 300 300 54 21; host 300 300 54 21; popover 297 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = native, top 0: visible 300 0 54 21; host 300 0 54 21; popover 297 25 60 24; below, gap 4; centre offset 0
+(1) native button, margin 6px 10px, source = host, top 300: visible 310 306 57 21; host 300 300 77 33; popover 308 272 60 24; above, gap 10; centre offset 0
+(1) native button, margin 6px 10px, source = host, top 0: visible 310 6 57 21; host 300 0 77 33; popover 308 37 60 24; below, gap 10; centre offset 0
+(1) native button, margin 6px 10px, source = native, top 300: visible 310 306 57 21; host 300 300 77 33; popover 308 278 60 24; above, gap 4; centre offset 0
+(1) native button, margin 6px 10px, source = native, top 0: visible 310 6 57 21; host 300 0 77 33; popover 308 31 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = host, top 300: visible 300 300 25 36; host 300 300 25 36; popover 282 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = host, top 0: visible 300 0 25 36; host 300 0 25 36; popover 282 40 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 300: visible 300 300 25 36; host 300 300 25 36; popover 282 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 0: visible 300 0 25 36; host 300 0 25 36; popover 282 40 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = host, top 300: visible 300 300 69 40; host 300 300 69 40; popover 304 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = host, top 0: visible 300 0 69 40; host 300 0 69 40; popover 304 44 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = native, top 300: visible 300 300 69 40; host 300 300 69 40; popover 304 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = native, top 0: visible 300 0 69 40; host 300 0 69 40; popover 304 44 60 24; below, gap 4; centre offset 0
+(1) mx-fab, source = host, top 300: visible 300 300 42 51; host 300 300 42 51; popover 291 272 60 24; above, gap 4; centre offset 0
+(1) mx-fab, source = host, top 0: visible 300 0 42 51; host 300 0 42 51; popover 291 55 60 24; below, gap 4; centre offset 0
+(1) mx-fab, source = native, top 300: visible 300 300 42 51; host 300 300 42 51; popover 291 272 60 24; above, gap 4; centre offset 0
+(1) mx-fab, source = native, top 0: visible 300 0 42 51; host 300 0 42 51; popover 291 55 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = host, top 300: visible 300 300 107 40; host 300 300 107 40; popover 323 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = host, top 0: visible 300 0 107 40; host 300 0 107 40; popover 323 44 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 300: visible 300 300 107 40; host 300 300 107 40; popover 323 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 0: visible 300 0 107 40; host 300 0 107 40; popover 323 44 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = host, top 300: visible 300 300 46 21; host 300 300 46 21; popover 293 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = host, top 0: visible 300 0 46 21; host 300 0 46 21; popover 293 25 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 300: visible 300 300 46 21; host 300 300 46 21; popover 293 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 0: visible 300 0 46 21; host 300 0 46 21; popover 293 25 60 24; below, gap 4; centre offset 0
+(2) native button, source = host, open: Tab from #before button → #action → #after; Shift+Tab #action → #before → body; open true
+(2) native button, source = native, open: Tab from #before button → #action → #after; Shift+Tab #action → button → #before; open true
+(2) mx-icon-button, source = host, open: Tab from #before mx-icon-button>button → #action → #after; Shift+Tab #action → #before → body; open true
+(2) mx-icon-button, source = native, open: Tab from #before mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → #before; open true
+(2) mx-button, source = host, open: Tab from #before mx-button>button → #action → #after; Shift+Tab #action → #before → body; open true
+(2) mx-button, source = native, open: Tab from #before mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → #before; open true
+(3) native button, source = host, auto, click on the anchor: closed by the press false, open after false
+(3) native button, source = native, auto, click on the anchor: closed by the press false, open after false
+(3) mx-icon-button, source = host, auto, click on the anchor: closed by the press false, open after false
+(3) mx-icon-button, source = native, auto, click on the anchor: closed by the press false, open after false
+engine Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+(1) native button, source = host, top 300: visible 300 300 48 23; host 300 300 48 23; popover 294 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = host, top 0: visible 300 0 48 23; host 300 0 48 23; popover 294 27 60 24; below, gap 4; centre offset 0
+(1) native button, source = native, top 300: visible 300 300 48 23; host 300 300 48 23; popover 294 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = native, top 0: visible 300 0 48 23; host 300 0 48 23; popover 294 27 60 24; below, gap 4; centre offset 0
+(1) native button, margin 6px 10px, source = host, top 300: visible 310 306 51 23; host 300 300 71 35; popover 306 272 60 24; above, gap 10; centre offset 0
+(1) native button, margin 6px 10px, source = host, top 0: visible 310 6 51 23; host 300 0 71 35; popover 306 39 60 24; below, gap 10; centre offset 0
+(1) native button, margin 6px 10px, source = native, top 300: visible 310 306 51 23; host 300 300 71 35; popover 306 278 60 24; above, gap 4; centre offset 0
+(1) native button, margin 6px 10px, source = native, top 0: visible 310 6 51 23; host 300 0 71 35; popover 306 33 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = host, top 300: visible 300 300 25 36; host 300 300 25 36; popover 282 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = host, top 0: visible 300 0 25 36; host 300 0 25 36; popover 282 40 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 300: visible 300 300 25 36; host 300 300 25 36; popover 282 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 0: visible 300 0 25 36; host 300 0 25 36; popover 282 40 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = host, top 300: visible 300 300 69 40; host 300 300 69 40; popover 304 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = host, top 0: visible 300 0 69 40; host 300 0 69 40; popover 304 44 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = native, top 300: visible 300 300 69 40; host 300 300 69 40; popover 304 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = native, top 0: visible 300 0 69 40; host 300 0 69 40; popover 304 44 60 24; below, gap 4; centre offset 0
+(1) mx-fab, source = host, top 300: visible 300 300 42 51; host 300 300 42 51; popover 291 272 60 24; above, gap 4; centre offset 0
+(1) mx-fab, source = host, top 0: visible 300 0 42 51; host 300 0 42 51; popover 291 55 60 24; below, gap 4; centre offset 0
+(1) mx-fab, source = native, top 300: visible 300 300 42 51; host 300 300 42 51; popover 291 272 60 24; above, gap 4; centre offset 0
+(1) mx-fab, source = native, top 0: visible 300 0 42 51; host 300 0 42 51; popover 291 55 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = host, top 300: visible 300 300 107 40; host 300 300 107 40; popover 323 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = host, top 0: visible 300 0 107 40; host 300 0 107 40; popover 323 44 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 300: visible 300 300 107 40; host 300 300 107 40; popover 323 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 0: visible 300 0 107 40; host 300 0 107 40; popover 323 44 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = host, top 300: visible 300 300 41 23; host 300 300 41 23; popover 291 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = host, top 0: visible 300 0 41 23; host 300 0 41 23; popover 291 27 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 300: visible 300 300 41 23; host 300 300 41 23; popover 291 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 0: visible 300 0 41 23; host 300 0 41 23; popover 291 27 60 24; below, gap 4; centre offset 0
+(2) native button, source = host, open: Tab from #before #action → button → #after; Shift+Tab button → #action → #before; open true
+(2) native button, source = native, open: Tab from #before button → #action → #after; Shift+Tab #action → button → #before; open true
+(2) mx-icon-button, source = host, open: Tab from #before #action → mx-icon-button>button → #after; Shift+Tab mx-icon-button>button → #action → #before; open true
+(2) mx-icon-button, source = native, open: Tab from #before mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → #before; open true
+(2) mx-button, source = host, open: Tab from #before #action → mx-button>button → #after; Shift+Tab mx-button>button → #action → #before; open true
+(2) mx-button, source = native, open: Tab from #before mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → #before; open true
+(3) native button, source = host, auto, click on the anchor: closed by the press true, open after false
+(3) native button, source = native, auto, click on the anchor: closed by the press true, open after false
+(3) mx-icon-button, source = host, auto, click on the anchor: closed by the press true, open after false
+(3) mx-icon-button, source = native, auto, click on the anchor: closed by the press true, open after false
+engine Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+(1) native button, source = host, top 300: visible 300 300 60 30; host 300 300 60 30; popover 300 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = host, top 0: visible 300 0 60 30; host 300 0 60 30; popover 300 34 60 24; below, gap 4; centre offset 0
+(1) native button, source = native, top 300: visible 300 300 60 30; host 300 300 60 30; popover 300 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = native, top 0: visible 300 0 60 30; host 300 0 60 30; popover 300 34 60 24; below, gap 4; centre offset 0
+(1) native button, margin 6px 10px, source = host, top 300: visible 310 306 63 30; host 300 300 83 42; popover 312 272 60 24; above, gap 10; centre offset 0
+(1) native button, margin 6px 10px, source = host, top 0: visible 310 6 63 30; host 300 0 83 42; popover 312 46 60 24; below, gap 10; centre offset 0
+(1) native button, margin 6px 10px, source = native, top 300: visible 310 306 63 30; host 300 300 83 42; popover 312 278 60 24; above, gap 4; centre offset 0
+(1) native button, margin 6px 10px, source = native, top 0: visible 310 6 63 30; host 300 0 83 42; popover 312 40 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = host, top 300: visible 300 300 25 36; host 300 300 25 36; popover 282 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = host, top 0: visible 300 0 25 36; host 300 0 25 36; popover 282 40 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 300: visible 300 300 25 36; host 300 300 25 36; popover 282 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 0: visible 300 0 25 36; host 300 0 25 36; popover 282 40 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = host, top 300: visible 300 300 69 40; host 300 300 69 40; popover 304 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = host, top 0: visible 300 0 69 40; host 300 0 69 40; popover 304 44 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = native, top 300: visible 300 300 69 40; host 300 300 69 40; popover 304 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = native, top 0: visible 300 0 69 40; host 300 0 69 40; popover 304 44 60 24; below, gap 4; centre offset 0
+(1) mx-fab, source = host, top 300: visible 300 300 42 51; host 300 300 42 51; popover 291 272 60 24; above, gap 4; centre offset 0
+(1) mx-fab, source = host, top 0: visible 300 0 42 51; host 300 0 42 51; popover 291 55 60 24; below, gap 4; centre offset 0
+(1) mx-fab, source = native, top 300: visible 300 300 42 51; host 300 300 42 51; popover 291 272 60 24; above, gap 4; centre offset 0
+(1) mx-fab, source = native, top 0: visible 300 0 42 51; host 300 0 42 51; popover 291 55 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = host, top 300: visible 300 300 107 40; host 300 300 107 40; popover 323 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = host, top 0: visible 300 0 107 40; host 300 0 107 40; popover 323 44 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 300: visible 300 300 107 40; host 300 300 107 40; popover 323 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 0: visible 300 0 107 40; host 300 0 107 40; popover 323 44 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = host, top 300: visible 300 300 51 30; host 300 300 51 30; popover 296 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = host, top 0: visible 300 0 51 30; host 300 0 51 30; popover 296 34 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 300: visible 300 300 51 30; host 300 300 51 30; popover 296 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 0: visible 300 0 51 30; host 300 0 51 30; popover 296 34 60 24; below, gap 4; centre offset 0
+(2) native button, source = host, open: Tab from #before button → #action → #after; Shift+Tab #action → button → #before; open true
+(2) native button, source = native, open: Tab from #before button → #action → #after; Shift+Tab #action → button → #before; open true
+(2) mx-icon-button, source = host, open: Tab from #before mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → #before; open true
+(2) mx-icon-button, source = native, open: Tab from #before mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → #before; open true
+(2) mx-button, source = host, open: Tab from #before mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → #before; open true
+(2) mx-button, source = native, open: Tab from #before mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → #before; open true
+(3) native button, source = host, auto, click on the anchor: closed by the press true, open after false
+(3) native button, source = native, auto, click on the anchor: closed by the press true, open after false
+(3) mx-icon-button, source = host, auto, click on the anchor: closed by the press true, open after false
+(3) mx-icon-button, source = native, auto, click on the anchor: closed by the press true, open after false
+
+== anchor-host-name
+engine Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+(1) native button, source = none, top 300: visible 354 300 54 21; popover 351 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = none, top 0: visible 354 0 54 21; popover 351 25 60 24; below, gap 4; centre offset 0
+(1) native button, source = native, top 300: visible 354 300 54 21; popover 351 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = native, top 0: visible 354 0 54 21; popover 351 25 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = none, top 300: visible 325 300 25 36; popover 307 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = none, top 0: visible 325 0 25 36; popover 307 40 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 300: visible 325 300 25 36; popover 307 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 0: visible 325 0 25 36; popover 307 40 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = none, top 300: visible 369 300 69 40; popover 373 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = none, top 0: visible 369 0 69 40; popover 373 44 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = native, top 300: visible 369 300 69 40; popover 373 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = native, top 0: visible 369 0 69 40; popover 373 44 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = none, top 300: visible 407 300 107 40; popover 430 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = none, top 0: visible 407 0 107 40; popover 430 44 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 300: visible 407 300 107 40; popover 430 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 0: visible 407 0 107 40; popover 430 44 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = none, top 300: visible 346 300 46 21; popover 340 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = none, top 0: visible 346 0 46 21; popover 340 25 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 300: visible 346 300 46 21; popover 340 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 0: visible 346 0 46 21; popover 340 25 60 24; below, gap 4; centre offset 0
+(2) native button, closed: Tab from #before button → button → #after → body; Shift+Tab #after → button → button → #before
+(2) native button, source = none, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(2) native button, source = native, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(2) mx-icon-button, closed: Tab from #before mx-icon-button>button → mx-icon-button>button → #after → body; Shift+Tab #after → mx-icon-button>button → mx-icon-button>button → #before
+(2) mx-icon-button, source = none, open: Tab from #before mx-icon-button>button → mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → mx-icon-button>button → #before
+(2) mx-icon-button, source = native, open: Tab from #before mx-icon-button>button → mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → mx-icon-button>button → #before
+(2) mx-button, closed: Tab from #before mx-button>button → mx-button>button → #after → body; Shift+Tab #after → mx-button>button → mx-button>button → #before
+(2) mx-button, source = none, open: Tab from #before mx-button>button → mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → mx-button>button → #before
+(2) mx-button, source = native, open: Tab from #before mx-button>button → mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → mx-button>button → #before
+(2) mx-split-button, closed: Tab from #before mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button; Shift+Tab mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → #before
+(2) mx-split-button, source = none, open: Tab from #before mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button; Shift+Tab mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → #before
+(2) mx-split-button, source = native, open: Tab from #before mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button; Shift+Tab mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → #before
+(2) span display: contents around a button, closed: Tab from #before button → button → #after → body; Shift+Tab #after → button → button → #before
+(2) span display: contents around a button, source = none, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(2) span display: contents around a button, source = native, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(3) native button, source = none, auto, click on the anchor: open after false
+(3) native button, source = native, auto, click on the anchor: open after false
+(3) mx-icon-button, source = none, auto, click on the anchor: open after false
+(3) mx-icon-button, source = native, auto, click on the anchor: open after false
+engine Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+(1) native button, source = none, top 300: visible 348 300 48 23; popover 343 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = none, top 0: visible 348 0 48 23; popover 343 27 60 24; below, gap 4; centre offset 0
+(1) native button, source = native, top 300: visible 348 300 48 23; popover 343 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = native, top 0: visible 348 0 48 23; popover 343 27 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = none, top 300: visible 325 300 25 36; popover 307 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = none, top 0: visible 325 0 25 36; popover 307 40 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 300: visible 325 300 25 36; popover 307 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 0: visible 325 0 25 36; popover 307 40 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = none, top 300: visible 369 300 69 40; popover 373 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = none, top 0: visible 369 0 69 40; popover 373 44 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = native, top 300: visible 369 300 69 40; popover 373 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = native, top 0: visible 369 0 69 40; popover 373 44 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = none, top 300: visible 407 300 107 40; popover 430 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = none, top 0: visible 407 0 107 40; popover 430 44 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 300: visible 407 300 107 40; popover 430 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 0: visible 407 0 107 40; popover 430 44 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = none, top 300: visible 341 300 41 23; popover 332 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = none, top 0: visible 341 0 41 23; popover 332 27 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 300: visible 341 300 41 23; popover 332 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 0: visible 341 0 41 23; popover 332 27 60 24; below, gap 4; centre offset 0
+(2) native button, closed: Tab from #before button → button → #after → body; Shift+Tab #after → button → button → #before
+(2) native button, source = none, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(2) native button, source = native, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(2) mx-icon-button, closed: Tab from #before mx-icon-button>button → mx-icon-button>button → #after → #after; Shift+Tab mx-icon-button>button → mx-icon-button>button → #before → body
+(2) mx-icon-button, source = none, open: Tab from #before mx-icon-button>button → mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → mx-icon-button>button → #before
+(2) mx-icon-button, source = native, open: Tab from #before mx-icon-button>button → mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → mx-icon-button>button → #before
+(2) mx-button, closed: Tab from #before mx-button>button → mx-button>button → #after → #after; Shift+Tab mx-button>button → mx-button>button → #before → body
+(2) mx-button, source = none, open: Tab from #before mx-button>button → mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → mx-button>button → #before
+(2) mx-button, source = native, open: Tab from #before mx-button>button → mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → mx-button>button → #before
+(2) mx-split-button, closed: Tab from #before mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button; Shift+Tab mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → #before
+(2) mx-split-button, source = none, open: Tab from #before mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button; Shift+Tab mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → #before
+(2) mx-split-button, source = native, open: Tab from #before mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → #action → mx-split-button>mx-button>button; Shift+Tab #action → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → #before
+(2) span display: contents around a button, closed: Tab from #before button → button → #after → #after; Shift+Tab button → button → #before → body
+(2) span display: contents around a button, source = none, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(2) span display: contents around a button, source = native, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(3) native button, source = none, auto, click on the anchor: open after false
+(3) native button, source = native, auto, click on the anchor: open after false
+(3) mx-icon-button, source = none, auto, click on the anchor: open after false
+(3) mx-icon-button, source = native, auto, click on the anchor: open after false
+engine Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+(1) native button, source = none, top 300: visible 360 300 60 30; popover 360 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = none, top 0: visible 360 0 60 30; popover 360 34 60 24; below, gap 4; centre offset 0
+(1) native button, source = native, top 300: visible 360 300 60 30; popover 360 272 60 24; above, gap 4; centre offset 0
+(1) native button, source = native, top 0: visible 360 0 60 30; popover 360 34 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = none, top 300: visible 325 300 25 36; popover 307 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = none, top 0: visible 325 0 25 36; popover 307 40 60 24; below, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 300: visible 325 300 25 36; popover 307 272 60 24; above, gap 4; centre offset 0
+(1) mx-icon-button, source = native, top 0: visible 325 0 25 36; popover 307 40 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = none, top 300: visible 369 300 69 40; popover 373 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = none, top 0: visible 369 0 69 40; popover 373 44 60 24; below, gap 4; centre offset 0
+(1) mx-button, source = native, top 300: visible 369 300 69 40; popover 373 272 60 24; above, gap 4; centre offset 0
+(1) mx-button, source = native, top 0: visible 369 0 69 40; popover 373 44 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = none, top 300: visible 407 300 107 40; popover 430 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = none, top 0: visible 407 0 107 40; popover 430 44 60 24; below, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 300: visible 407 300 107 40; popover 430 272 60 24; above, gap 4; centre offset 0
+(1) mx-split-button, source = native, top 0: visible 407 0 107 40; popover 430 44 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = none, top 300: visible 351 300 51 30; popover 347 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = none, top 0: visible 351 0 51 30; popover 347 34 60 24; below, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 300: visible 351 300 51 30; popover 347 272 60 24; above, gap 4; centre offset 0
+(1) span display: contents around a button, source = native, top 0: visible 351 0 51 30; popover 347 34 60 24; below, gap 4; centre offset 0
+(2) native button, closed: Tab from #before button → button → #after → body; Shift+Tab #after → button → button → #before
+(2) native button, source = none, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(2) native button, source = native, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(2) mx-icon-button, closed: Tab from #before mx-icon-button>button → mx-icon-button>button → #after → body; Shift+Tab #after → mx-icon-button>button → mx-icon-button>button → #before
+(2) mx-icon-button, source = none, open: Tab from #before mx-icon-button>button → mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → mx-icon-button>button → #before
+(2) mx-icon-button, source = native, open: Tab from #before mx-icon-button>button → mx-icon-button>button → #action → #after; Shift+Tab #action → mx-icon-button>button → mx-icon-button>button → #before
+(2) mx-button, closed: Tab from #before mx-button>button → mx-button>button → #after → body; Shift+Tab #after → mx-button>button → mx-button>button → #before
+(2) mx-button, source = none, open: Tab from #before mx-button>button → mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → mx-button>button → #before
+(2) mx-button, source = native, open: Tab from #before mx-button>button → mx-button>button → #action → #after; Shift+Tab #action → mx-button>button → mx-button>button → #before
+(2) mx-split-button, closed: Tab from #before mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button; Shift+Tab mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → #before
+(2) mx-split-button, source = none, open: Tab from #before mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button; Shift+Tab mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → #before
+(2) mx-split-button, source = native, open: Tab from #before mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button; Shift+Tab mx-split-button>mx-button>button → mx-split-button>mx-icon-button>button → mx-split-button>mx-button>button → #before
+(2) span display: contents around a button, closed: Tab from #before button → button → #after → body; Shift+Tab #after → button → button → #before
+(2) span display: contents around a button, source = none, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(2) span display: contents around a button, source = native, open: Tab from #before button → button → #action → #after; Shift+Tab #action → button → button → #before
+(3) native button, source = none, auto, click on the anchor: open after false
+(3) native button, source = native, auto, click on the anchor: open after false
+(3) mx-icon-button, source = none, auto, click on the anchor: open after false
+(3) mx-icon-button, source = native, auto, click on the anchor: open after false
+
+== anchor-host-layout
+engine Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+mx-icon-button, wrapper none: row anchor 24 24 25 36 host none container height 36; line anchor 56 76 25 36 host none container height 36; grid anchor 24 128 100 36 host none container height 36; tree below the row: generic "Settings", button "Next"
+mx-icon-button, wrapper contents: row anchor 24 24 25 36 host none container height 36; line anchor 56 76 25 36 host none container height 36; grid anchor 24 128 100 36 host none container height 36; tree below the row: generic "Settings", button "Next"
+mx-icon-button, wrapper inline-flex: row anchor 24 24 25 36 host 24 24 25 36 container height 36; line anchor 56 76 25 36 host 56 76 25 36 container height 36; grid anchor 24 128 25 36 host 24 128 100 36 container height 36; tree below the row: generic "Settings", button "Next"
+mx-icon-button, wrapper inline-grid: row anchor 24 24 25 36 host 24 24 25 36 container height 36; line anchor 56 76 25 36 host 56 76 25 36 container height 36; grid anchor 24 128 100 36 host 24 128 100 36 container height 36; tree below the row: generic "Settings", button "Next"
+mx-icon-button, wrapper inline-block: row anchor 24 24 25 36 host 24 24 25 36 container height 36; line anchor 56 76 25 36 host 56 76 25 36 container height 36; grid anchor 24 128 25 36 host 24 128 100 36 container height 36; tree below the row: generic "", button "Next"
+native button, wrapper none: row anchor 24 24 54 21 host none container height 21; line anchor 56 63 54 21 host none container height 24; grid anchor 24 101 100 21 host none container height 21; tree below the row: button "Native", button "Next"
+native button, wrapper contents: row anchor 24 24 54 21 host none container height 21; line anchor 56 63 54 21 host none container height 24; grid anchor 24 101 100 21 host none container height 21; tree below the row: button "Native", button "Next"
+native button, wrapper inline-flex: row anchor 24 24 54 21 host 24 24 54 21 container height 21; line anchor 56 63 54 21 host 56 63 54 21 container height 24; grid anchor 24 101 54 21 host 24 101 100 21 container height 21; tree below the row: button "Native", button "Next"
+native button, wrapper inline-grid: row anchor 24 24 54 21 host 24 24 54 21 container height 21; line anchor 56 63 54 21 host 56 63 54 21 container height 24; grid anchor 24 101 100 21 host 24 101 100 21 container height 21; tree below the row: button "Native", button "Next"
+native button, wrapper inline-block: row anchor 24 24 54 21 host 24 24 54 21 container height 21; line anchor 56 63 54 21 host 56 61 54 24 container height 24; grid anchor 24 101 54 21 host 24 101 100 21 container height 21; tree below the row: generic "", button "Next"
+engine Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+mx-icon-button, wrapper none: row anchor 24 24 25 36 host none container height 36; line anchor 58 76 25 36 host none container height 36; grid anchor 24 128 100 36 host none container height 36
+mx-icon-button, wrapper contents: row anchor 24 24 25 36 host none container height 36; line anchor 58 76 25 36 host none container height 36; grid anchor 24 128 100 36 host none container height 36
+mx-icon-button, wrapper inline-flex: row anchor 24 24 25 36 host 24 24 25 36 container height 36; line anchor 58 76 25 36 host 58 76 25 36 container height 36; grid anchor 24 128 25 36 host 24 128 100 36 container height 36
+mx-icon-button, wrapper inline-grid: row anchor 24 24 25 36 host 24 24 25 36 container height 36; line anchor 58 76 25 36 host 58 76 25 36 container height 36; grid anchor 24 128 100 36 host 24 128 100 36 container height 36
+mx-icon-button, wrapper inline-block: row anchor 24 24 25 36 host 24 24 25 36 container height 36; line anchor 58 76 25 36 host 58 76 25 36 container height 36; grid anchor 24 128 25 36 host 24 128 100 36 container height 36
+native button, wrapper none: row anchor 24 24 48 23 host none container height 23; line anchor 58 65 48 23 host none container height 25; grid anchor 24 104 100 23 host none container height 23
+native button, wrapper contents: row anchor 24 24 48 23 host none container height 23; line anchor 58 65 48 23 host none container height 25; grid anchor 24 104 100 23 host none container height 23
+native button, wrapper inline-flex: row anchor 24 24 48 23 host 24 24 48 23 container height 23; line anchor 58 65 48 23 host 58 65 48 23 container height 25; grid anchor 24 104 48 23 host 24 104 100 23 container height 23
+native button, wrapper inline-grid: row anchor 24 24 48 23 host 24 24 48 23 container height 23; line anchor 58 65 48 23 host 58 65 48 23 container height 25; grid anchor 24 104 100 23 host 24 104 100 23 container height 23
+native button, wrapper inline-block: row anchor 24 24 48 23 host 24 24 48 23 container height 23; line anchor 58 65 48 23 host 58 63 48 25 container height 25; grid anchor 24 104 48 23 host 24 104 100 23 container height 23
+engine Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+mx-icon-button, wrapper none: row anchor 24 24 25 36 host none container height 36; line anchor 58 76 25 36 host none container height 36; grid anchor 24 128 100 36 host none container height 36
+mx-icon-button, wrapper contents: row anchor 24 24 25 36 host none container height 36; line anchor 58 76 25 36 host none container height 36; grid anchor 24 128 100 36 host none container height 36
+mx-icon-button, wrapper inline-flex: row anchor 24 24 25 36 host 24 24 25 36 container height 36; line anchor 58 76 25 36 host 58 76 25 36 container height 36; grid anchor 24 128 25 36 host 24 128 100 36 container height 36
+mx-icon-button, wrapper inline-grid: row anchor 24 24 25 36 host 24 24 25 36 container height 36; line anchor 58 76 25 36 host 58 76 25 36 container height 36; grid anchor 24 128 100 36 host 24 128 100 36 container height 36
+mx-icon-button, wrapper inline-block: row anchor 24 24 25 36 host 24 24 25 36 container height 36; line anchor 58 76 25 36 host 58 76 25 36 container height 36; grid anchor 24 128 25 36 host 24 128 100 36 container height 36
+native button, wrapper none: row anchor 24 24 60 30 host none container height 30; line anchor 58 70 60 30 host none container height 30; grid anchor 24 116 100 30 host none container height 30
+native button, wrapper contents: row anchor 24 24 60 30 host none container height 30; line anchor 58 70 60 30 host none container height 30; grid anchor 24 116 100 30 host none container height 30
+native button, wrapper inline-flex: row anchor 24 24 60 30 host 24 24 60 30 container height 30; line anchor 58 70 60 30 host 58 70 60 30 container height 30; grid anchor 24 116 60 30 host 24 116 100 30 container height 30
+native button, wrapper inline-grid: row anchor 24 24 60 30 host 24 24 60 30 container height 30; line anchor 58 70 60 30 host 58 70 60 30 container height 30; grid anchor 24 116 100 30 host 24 116 100 30 container height 30
+native button, wrapper inline-block: row anchor 24 24 60 30 host 24 24 60 30 container height 30; line anchor 58 70 60 30 host 58 70 60 30 container height 30; grid anchor 24 116 60 30 host 24 116 100 30 container height 30
+
+== anchor-host-stretch
+engine Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+grid, 100px columns, mx-icon-button, wrapper none: anchor 24 100 100 36
+grid, 100px columns, mx-icon-button, wrapper inline-flex: anchor 24 100 25 36; host 24 100 100 36; popover centre offset from the anchor 38; Tab mx-icon-button>button → #after
+grid, 100px columns, mx-icon-button, wrapper inline-grid: anchor 24 100 100 36; host 24 100 100 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+grid, 100px columns, mx-button, wrapper none: anchor 24 100 100 40
+grid, 100px columns, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 100 40; popover centre offset from the anchor 16; Tab mx-button>button → #after
+grid, 100px columns, mx-button, wrapper inline-grid: anchor 24 100 100 40; host 24 100 100 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+grid, 100px columns, native button, wrapper none: anchor 24 100 100 21
+grid, 100px columns, native button, wrapper inline-flex: anchor 24 100 54 21; host 24 100 100 21; popover centre offset from the anchor 23; Tab button → #after
+grid, 100px columns, native button, wrapper inline-grid: anchor 24 100 100 21; host 24 100 100 21; popover centre offset from the anchor 0; Tab button → #after
+flex column, stretch, mx-icon-button, wrapper none: anchor 24 100 120 36
+flex column, stretch, mx-icon-button, wrapper inline-flex: anchor 24 100 25 36; host 24 100 120 36; popover centre offset from the anchor 48; Tab mx-icon-button>button → #after
+flex column, stretch, mx-icon-button, wrapper inline-grid: anchor 24 100 120 36; host 24 100 120 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex column, stretch, mx-button, wrapper none: anchor 24 100 120 40
+flex column, stretch, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 120 40; popover centre offset from the anchor 26; Tab mx-button>button → #after
+flex column, stretch, mx-button, wrapper inline-grid: anchor 24 100 120 40; host 24 100 120 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex column, stretch, native button, wrapper none: anchor 24 100 120 21
+flex column, stretch, native button, wrapper inline-flex: anchor 24 100 54 21; host 24 100 120 21; popover centre offset from the anchor 33; Tab button → #after
+flex column, stretch, native button, wrapper inline-grid: anchor 24 100 120 21; host 24 100 120 21; popover centre offset from the anchor 0; Tab button → #after
+flex row, stretch, 60px tall, mx-icon-button, wrapper none: anchor 24 100 25 40
+flex row, stretch, 60px tall, mx-icon-button, wrapper inline-flex: anchor 24 100 25 40; host 24 100 25 60; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex row, stretch, 60px tall, mx-icon-button, wrapper inline-grid: anchor 24 100 25 40; host 24 100 25 60; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex row, stretch, 60px tall, mx-button, wrapper none: anchor 24 100 69 40
+flex row, stretch, 60px tall, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 69 60; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex row, stretch, 60px tall, mx-button, wrapper inline-grid: anchor 24 100 69 40; host 24 100 69 60; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex row, stretch, 60px tall, native button, wrapper none: anchor 24 100 54 60
+flex row, stretch, 60px tall, native button, wrapper inline-flex: anchor 24 100 54 60; host 24 100 54 60; popover centre offset from the anchor 0; Tab button → #after
+flex row, stretch, 60px tall, native button, wrapper inline-grid: anchor 24 100 54 60; host 24 100 54 60; popover centre offset from the anchor 0; Tab button → #after
+flex row, gap, flex: 1 on the item, mx-icon-button, wrapper none: anchor 24 100 25 36
+flex row, gap, flex: 1 on the item, mx-icon-button, wrapper inline-flex: anchor 24 100 25 36; host 24 100 265 36; popover centre offset from the anchor 120; Tab mx-icon-button>button → #after
+flex row, gap, flex: 1 on the item, mx-icon-button, wrapper inline-grid: anchor 24 100 265 36; host 24 100 265 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex row, gap, flex: 1 on the item, mx-button, wrapper none: anchor 24 100 69 40
+flex row, gap, flex: 1 on the item, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 265 40; popover centre offset from the anchor 98; Tab mx-button>button → #after
+flex row, gap, flex: 1 on the item, mx-button, wrapper inline-grid: anchor 24 100 265 40; host 24 100 265 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex row, gap, flex: 1 on the item, native button, wrapper none: anchor 24 100 265 21
+flex row, gap, flex: 1 on the item, native button, wrapper inline-flex: anchor 24 100 54 21; host 24 100 265 21; popover centre offset from the anchor 106; Tab button → #after
+flex row, gap, flex: 1 on the item, native button, wrapper inline-grid: anchor 24 100 265 21; host 24 100 265 21; popover centre offset from the anchor 0; Tab button → #after
+line of text, mx-icon-button, wrapper none: anchor 56 116 25 36
+line of text, mx-icon-button, wrapper inline-flex: anchor 56 116 25 36; host 56 116 25 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+line of text, mx-icon-button, wrapper inline-grid: anchor 56 116 25 36; host 56 116 25 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+line of text, mx-button, wrapper none: anchor 56 116 69 40
+line of text, mx-button, wrapper inline-flex: anchor 56 116 69 40; host 56 116 69 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+line of text, mx-button, wrapper inline-grid: anchor 56 116 69 40; host 56 116 69 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+line of text, native button, wrapper none: anchor 56 118 54 21
+line of text, native button, wrapper inline-flex: anchor 56 118 54 21; host 56 118 54 21; popover centre offset from the anchor 0; Tab button → #after
+line of text, native button, wrapper inline-grid: anchor 56 118 54 21; host 56 118 54 21; popover centre offset from the anchor 0; Tab button → #after
+engine Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+grid, 100px columns, mx-icon-button, wrapper none: anchor 24 100 100 36
+grid, 100px columns, mx-icon-button, wrapper inline-flex: anchor 24 100 25 36; host 24 100 100 36; popover centre offset from the anchor 38; Tab mx-icon-button>button → #after
+grid, 100px columns, mx-icon-button, wrapper inline-grid: anchor 24 100 100 36; host 24 100 100 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+grid, 100px columns, mx-button, wrapper none: anchor 24 100 100 40
+grid, 100px columns, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 100 40; popover centre offset from the anchor 16; Tab mx-button>button → #after
+grid, 100px columns, mx-button, wrapper inline-grid: anchor 24 100 100 40; host 24 100 100 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+grid, 100px columns, native button, wrapper none: anchor 24 100 100 23
+grid, 100px columns, native button, wrapper inline-flex: anchor 24 100 48 23; host 24 100 100 23; popover centre offset from the anchor 26; Tab button → #after
+grid, 100px columns, native button, wrapper inline-grid: anchor 24 100 100 23; host 24 100 100 23; popover centre offset from the anchor 0; Tab button → #after
+flex column, stretch, mx-icon-button, wrapper none: anchor 24 100 120 36
+flex column, stretch, mx-icon-button, wrapper inline-flex: anchor 24 100 25 36; host 24 100 120 36; popover centre offset from the anchor 48; Tab mx-icon-button>button → #after
+flex column, stretch, mx-icon-button, wrapper inline-grid: anchor 24 100 120 36; host 24 100 120 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex column, stretch, mx-button, wrapper none: anchor 24 100 120 40
+flex column, stretch, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 120 40; popover centre offset from the anchor 26; Tab mx-button>button → #after
+flex column, stretch, mx-button, wrapper inline-grid: anchor 24 100 120 40; host 24 100 120 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex column, stretch, native button, wrapper none: anchor 24 100 120 23
+flex column, stretch, native button, wrapper inline-flex: anchor 24 100 48 23; host 24 100 120 23; popover centre offset from the anchor 36; Tab button → #after
+flex column, stretch, native button, wrapper inline-grid: anchor 24 100 120 23; host 24 100 120 23; popover centre offset from the anchor 0; Tab button → #after
+flex row, stretch, 60px tall, mx-icon-button, wrapper none: anchor 24 100 25 40
+flex row, stretch, 60px tall, mx-icon-button, wrapper inline-flex: anchor 24 100 25 40; host 24 100 25 60; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex row, stretch, 60px tall, mx-icon-button, wrapper inline-grid: anchor 24 100 25 40; host 24 100 25 60; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex row, stretch, 60px tall, mx-button, wrapper none: anchor 24 100 69 40
+flex row, stretch, 60px tall, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 69 60; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex row, stretch, 60px tall, mx-button, wrapper inline-grid: anchor 24 100 69 40; host 24 100 69 60; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex row, stretch, 60px tall, native button, wrapper none: anchor 24 100 48 60
+flex row, stretch, 60px tall, native button, wrapper inline-flex: anchor 24 100 48 60; host 24 100 48 60; popover centre offset from the anchor 0; Tab button → #after
+flex row, stretch, 60px tall, native button, wrapper inline-grid: anchor 24 100 48 60; host 24 100 48 60; popover centre offset from the anchor 0; Tab button → #after
+flex row, gap, flex: 1 on the item, mx-icon-button, wrapper none: anchor 24 100 25 36
+flex row, gap, flex: 1 on the item, mx-icon-button, wrapper inline-flex: anchor 24 100 25 36; host 24 100 265 36; popover centre offset from the anchor 120; Tab mx-icon-button>button → #after
+flex row, gap, flex: 1 on the item, mx-icon-button, wrapper inline-grid: anchor 24 100 265 36; host 24 100 265 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex row, gap, flex: 1 on the item, mx-button, wrapper none: anchor 24 100 69 40
+flex row, gap, flex: 1 on the item, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 265 40; popover centre offset from the anchor 98; Tab mx-button>button → #after
+flex row, gap, flex: 1 on the item, mx-button, wrapper inline-grid: anchor 24 100 265 40; host 24 100 265 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex row, gap, flex: 1 on the item, native button, wrapper none: anchor 24 100 265 23
+flex row, gap, flex: 1 on the item, native button, wrapper inline-flex: anchor 24 100 48 23; host 24 100 265 23; popover centre offset from the anchor 108; Tab button → #after
+flex row, gap, flex: 1 on the item, native button, wrapper inline-grid: anchor 24 100 265 23; host 24 100 265 23; popover centre offset from the anchor 0; Tab button → #after
+line of text, mx-icon-button, wrapper none: anchor 58 116 25 36
+line of text, mx-icon-button, wrapper inline-flex: anchor 58 116 25 36; host 58 116 25 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+line of text, mx-icon-button, wrapper inline-grid: anchor 58 116 25 36; host 58 116 25 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+line of text, mx-button, wrapper none: anchor 58 116 69 40
+line of text, mx-button, wrapper inline-flex: anchor 58 116 69 40; host 58 116 69 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+line of text, mx-button, wrapper inline-grid: anchor 58 116 69 40; host 58 116 69 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+line of text, native button, wrapper none: anchor 58 118 48 23
+line of text, native button, wrapper inline-flex: anchor 58 118 48 23; host 58 118 48 23; popover centre offset from the anchor 0; Tab button → #after
+line of text, native button, wrapper inline-grid: anchor 58 118 48 23; host 58 118 48 23; popover centre offset from the anchor 0; Tab button → #after
+engine Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+grid, 100px columns, mx-icon-button, wrapper none: anchor 24 100 100 36
+grid, 100px columns, mx-icon-button, wrapper inline-flex: anchor 24 100 25 36; host 24 100 100 36; popover centre offset from the anchor 38; Tab mx-icon-button>button → #after
+grid, 100px columns, mx-icon-button, wrapper inline-grid: anchor 24 100 100 36; host 24 100 100 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+grid, 100px columns, mx-button, wrapper none: anchor 24 100 100 40
+grid, 100px columns, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 100 40; popover centre offset from the anchor 16; Tab mx-button>button → #after
+grid, 100px columns, mx-button, wrapper inline-grid: anchor 24 100 100 40; host 24 100 100 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+grid, 100px columns, native button, wrapper none: anchor 24 100 100 30
+grid, 100px columns, native button, wrapper inline-flex: anchor 24 100 60 30; host 24 100 100 30; popover centre offset from the anchor 20; Tab button → #after
+grid, 100px columns, native button, wrapper inline-grid: anchor 24 100 100 30; host 24 100 100 30; popover centre offset from the anchor 0; Tab button → #after
+flex column, stretch, mx-icon-button, wrapper none: anchor 24 100 120 36
+flex column, stretch, mx-icon-button, wrapper inline-flex: anchor 24 100 25 36; host 24 100 120 36; popover centre offset from the anchor 48; Tab mx-icon-button>button → #after
+flex column, stretch, mx-icon-button, wrapper inline-grid: anchor 24 100 120 36; host 24 100 120 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex column, stretch, mx-button, wrapper none: anchor 24 100 120 40
+flex column, stretch, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 120 40; popover centre offset from the anchor 26; Tab mx-button>button → #after
+flex column, stretch, mx-button, wrapper inline-grid: anchor 24 100 120 40; host 24 100 120 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex column, stretch, native button, wrapper none: anchor 24 100 120 30
+flex column, stretch, native button, wrapper inline-flex: anchor 24 100 60 30; host 24 100 120 30; popover centre offset from the anchor 30; Tab button → #after
+flex column, stretch, native button, wrapper inline-grid: anchor 24 100 120 30; host 24 100 120 30; popover centre offset from the anchor 0; Tab button → #after
+flex row, stretch, 60px tall, mx-icon-button, wrapper none: anchor 24 100 25 40
+flex row, stretch, 60px tall, mx-icon-button, wrapper inline-flex: anchor 24 100 25 40; host 24 100 25 60; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex row, stretch, 60px tall, mx-icon-button, wrapper inline-grid: anchor 24 100 25 40; host 24 100 25 60; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex row, stretch, 60px tall, mx-button, wrapper none: anchor 24 100 69 40
+flex row, stretch, 60px tall, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 69 60; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex row, stretch, 60px tall, mx-button, wrapper inline-grid: anchor 24 100 69 40; host 24 100 69 60; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex row, stretch, 60px tall, native button, wrapper none: anchor 24 100 60 60
+flex row, stretch, 60px tall, native button, wrapper inline-flex: anchor 24 100 60 60; host 24 100 60 60; popover centre offset from the anchor 0; Tab button → #after
+flex row, stretch, 60px tall, native button, wrapper inline-grid: anchor 24 100 60 60; host 24 100 60 60; popover centre offset from the anchor 0; Tab button → #after
+flex row, gap, flex: 1 on the item, mx-icon-button, wrapper none: anchor 24 100 25 36
+flex row, gap, flex: 1 on the item, mx-icon-button, wrapper inline-flex: anchor 24 100 25 36; host 24 100 265 36; popover centre offset from the anchor 120; Tab mx-icon-button>button → #after
+flex row, gap, flex: 1 on the item, mx-icon-button, wrapper inline-grid: anchor 24 100 265 36; host 24 100 265 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+flex row, gap, flex: 1 on the item, mx-button, wrapper none: anchor 24 100 69 40
+flex row, gap, flex: 1 on the item, mx-button, wrapper inline-flex: anchor 24 100 69 40; host 24 100 265 40; popover centre offset from the anchor 98; Tab mx-button>button → #after
+flex row, gap, flex: 1 on the item, mx-button, wrapper inline-grid: anchor 24 100 265 40; host 24 100 265 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+flex row, gap, flex: 1 on the item, native button, wrapper none: anchor 24 100 265 30
+flex row, gap, flex: 1 on the item, native button, wrapper inline-flex: anchor 24 100 60 30; host 24 100 265 30; popover centre offset from the anchor 103; Tab button → #after
+flex row, gap, flex: 1 on the item, native button, wrapper inline-grid: anchor 24 100 265 30; host 24 100 265 30; popover centre offset from the anchor 0; Tab button → #after
+line of text, mx-icon-button, wrapper none: anchor 58 116 25 36
+line of text, mx-icon-button, wrapper inline-flex: anchor 58 116 25 36; host 58 116 25 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+line of text, mx-icon-button, wrapper inline-grid: anchor 58 116 25 36; host 58 116 25 36; popover centre offset from the anchor 0; Tab mx-icon-button>button → #after
+line of text, mx-button, wrapper none: anchor 58 116 69 40
+line of text, mx-button, wrapper inline-flex: anchor 58 116 69 40; host 58 116 69 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+line of text, mx-button, wrapper inline-grid: anchor 58 116 69 40; host 58 116 69 40; popover centre offset from the anchor 0; Tab mx-button>button → #after
+line of text, native button, wrapper none: anchor 58 116 60 30
+line of text, native button, wrapper inline-flex: anchor 58 116 60 30; host 58 116 60 30; popover centre offset from the anchor 0; Tab button → #after
+line of text, native button, wrapper inline-grid: anchor 58 116 60 30; host 58 116 60 30; popover centre offset from the anchor 0; Tab button → #after
+
+== anchor-trap-slots
+engine Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+slot directly: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → body; Shift+Tab #after → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → #before
+slot in a block div: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → body; Shift+Tab #after → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → #before
+slot in a flex div: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → body; Shift+Tab #after → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → #before
+slot in a button: Tab probe-structure-3>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after; Shift+Tab mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → probe-structure-3>button → #before
+slot in a link: Tab probe-structure-4>a → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after; Shift+Tab mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → probe-structure-4>a → #before
+slot in an open non-modal dialog: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → body; Shift+Tab #after → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → #before
+mx-dialog, modal, close, a field and two actions: Tab mx-button[Cancel]>button[Cancel] → mx-button[Save]>button[Save] → #field; Shift+Tab body → mx-button[Save]>button[Save] → mx-button[Cancel]>button[Cancel]
+mx-search-view, modal, lead and two trail buttons: Tab mx-icon-button[Clear]>button[Clear] → mx-icon-button[Voice]>button[Voice] → #result; Shift+Tab mx-icon-button[Voice]>button[Voice] → mx-icon-button[Clear]>button[Clear] → mx-search-view>input
+mx-search-bar, a trail button: Tab mx-search-bar>button → mx-icon-button[Avatar]>button[Avatar] → #after; Shift+Tab mx-icon-button[Avatar]>button[Avatar] → mx-search-bar>button → #before
+mx-button, a slotted mx-icon-button: Tab mx-button[Outer]>button[Outer] → mx-icon-button[Inner]>button[Inner] → #after; Shift+Tab mx-icon-button[Inner]>button[Inner] → mx-button[Outer]>button[Outer] → #before
+engine Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+slot directly: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two]; Shift+Tab mx-icon-button[One]>button[One] → #before → body → #after
+slot in a block div: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two]; Shift+Tab mx-icon-button[One]>button[One] → #before → body → #after
+slot in a flex div: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two]; Shift+Tab mx-icon-button[One]>button[One] → #before → body → #after
+slot in a button: Tab probe-structure-3>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One]; Shift+Tab probe-structure-3>button → #before → body → #after
+slot in a link: Tab probe-structure-4>a → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One]; Shift+Tab probe-structure-4>a → #before → body → #after
+slot in an open non-modal dialog: Tab probe-structure-5>dialog → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One]; Shift+Tab probe-structure-5>dialog → #before → body → #after
+mx-dialog, modal, close, a field and two actions: Tab mx-button[Cancel]>button[Cancel] → mx-button[Save]>button[Save] → mx-button[Save]>button[Save]; Shift+Tab mx-button[Cancel]>button[Cancel] → #field → mx-dialog>dialog
+mx-search-view, modal, lead and two trail buttons: Tab mx-icon-button[Clear]>button[Clear] → mx-icon-button[Voice]>button[Voice] → #result; Shift+Tab mx-icon-button[Voice]>button[Voice] → mx-icon-button[Clear]>button[Clear] → mx-search-view>input
+mx-search-bar, a trail button: Tab mx-search-bar>button → mx-icon-button[Avatar]>button[Avatar] → #after; Shift+Tab mx-icon-button[Avatar]>button[Avatar] → mx-search-bar>button → #before
+mx-button, a slotted mx-icon-button: Tab mx-button[Outer]>button[Outer] → mx-icon-button[Inner]>button[Inner] → #after; Shift+Tab mx-icon-button[Inner]>button[Inner] → mx-button[Outer]>button[Outer] → #before
+engine Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+slot directly: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → body; Shift+Tab #after → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → #before
+slot in a block div: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → body; Shift+Tab #after → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → #before
+slot in a flex div: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → body; Shift+Tab #after → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → #before
+slot in a button: Tab probe-structure-3>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after; Shift+Tab mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → probe-structure-3>button → #before
+slot in a link: Tab probe-structure-4>a → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after; Shift+Tab mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → probe-structure-4>a → #before
+slot in an open non-modal dialog: Tab probe-structure-5>dialog → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after; Shift+Tab mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → probe-structure-5>dialog → #before
+mx-dialog, modal, close, a field and two actions: Tab mx-button[Cancel]>button[Cancel] → mx-button[Save]>button[Save] → body; Shift+Tab mx-button[Save]>button[Save] → mx-button[Cancel]>button[Cancel] → #field
+mx-search-view, modal, lead and two trail buttons: Tab mx-icon-button[Clear]>button[Clear] → mx-icon-button[Voice]>button[Voice] → #result; Shift+Tab mx-icon-button[Voice]>button[Voice] → mx-icon-button[Clear]>button[Clear] → mx-search-view>input
+mx-search-bar, a trail button: Tab mx-search-bar>button → mx-icon-button[Avatar]>button[Avatar] → #after; Shift+Tab mx-icon-button[Avatar]>button[Avatar] → mx-search-bar>button → #before
+mx-button, a slotted mx-icon-button: Tab mx-button[Outer]>button[Outer] → mx-icon-button[Inner]>button[Inner] → #after; Shift+Tab mx-icon-button[Inner]>button[Inner] → mx-button[Outer]>button[Outer] → #before
+
+== anchor-trap-delegates
+engine Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+slot directly, outer delegatesFocus false, 1 slotted: Tab mx-icon-button[One]>button[One] → #after → #last → body
+slot directly, outer delegatesFocus false, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last → body
+slot in a block div, outer delegatesFocus false, 1 slotted: Tab mx-icon-button[One]>button[One] → #after → #last → body
+slot in a block div, outer delegatesFocus false, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last → body
+slot in a button, outer delegatesFocus false, 1 slotted: Tab probe-delegates-2>button → mx-icon-button[One]>button[One] → #after → #last
+slot in a button, outer delegatesFocus false, 2 slotted: Tab probe-delegates-2>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+slot directly, outer delegatesFocus true, 1 slotted: Tab mx-icon-button[One]>button[One] → #after → #last → #before
+slot directly, outer delegatesFocus true, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last → body
+slot in a block div, outer delegatesFocus true, 1 slotted: Tab mx-icon-button[One]>button[One] → #after → #last → body
+slot in a block div, outer delegatesFocus true, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last → body
+slot in a button, outer delegatesFocus true, 1 slotted: Tab probe-delegates-5>button → mx-icon-button[One]>button[One] → #after → #last
+slot in a button, outer delegatesFocus true, 2 slotted: Tab probe-delegates-5>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+light modal dialog, two buttons: Tab #second → body → #first
+light modal dialog, two mx-buttons: Tab mx-button[Second]>button[Second] → mx-button[First]>button[First] → mx-button[Second]>button[Second]
+mx-dialog, a field and two actions: Tab mx-button[Cancel]>button[Cancel] → mx-button[Save]>button[Save] → body → #field
+engine Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+slot directly, outer delegatesFocus false, 1 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One]
+slot directly, outer delegatesFocus false, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One]
+slot in a block div, outer delegatesFocus false, 1 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One]
+slot in a block div, outer delegatesFocus false, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One]
+slot in a button, outer delegatesFocus false, 1 slotted: Tab probe-delegates-2>button → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One]
+slot in a button, outer delegatesFocus false, 2 slotted: Tab probe-delegates-2>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two]
+slot directly, outer delegatesFocus true, 1 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One]
+slot directly, outer delegatesFocus true, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One]
+slot in a block div, outer delegatesFocus true, 1 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One]
+slot in a block div, outer delegatesFocus true, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One]
+slot in a button, outer delegatesFocus true, 1 slotted: Tab probe-delegates-5>button → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One] → mx-icon-button[One]>button[One]
+slot in a button, outer delegatesFocus true, 2 slotted: Tab probe-delegates-5>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two]
+light modal dialog, two buttons: Tab #second → body → dialog
+light modal dialog, two mx-buttons: Tab mx-button[Second]>button[Second] → mx-button[Second]>button[Second] → body
+mx-dialog, a field and two actions: Tab mx-button[Cancel]>button[Cancel] → mx-button[Save]>button[Save] → mx-button[Save]>button[Save] → body
+engine Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+slot directly, outer delegatesFocus false, 1 slotted: Tab mx-icon-button[One]>button[One] → #after → #last → body
+slot directly, outer delegatesFocus false, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last → body
+slot in a block div, outer delegatesFocus false, 1 slotted: Tab mx-icon-button[One]>button[One] → #after → #last → body
+slot in a block div, outer delegatesFocus false, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last → body
+slot in a button, outer delegatesFocus false, 1 slotted: Tab probe-delegates-2>button → mx-icon-button[One]>button[One] → #after → #last
+slot in a button, outer delegatesFocus false, 2 slotted: Tab probe-delegates-2>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+slot directly, outer delegatesFocus true, 1 slotted: Tab mx-icon-button[One]>button[One] → #after → #last → body
+slot directly, outer delegatesFocus true, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last → body
+slot in a block div, outer delegatesFocus true, 1 slotted: Tab mx-icon-button[One]>button[One] → #after → #last → body
+slot in a block div, outer delegatesFocus true, 2 slotted: Tab mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last → body
+slot in a button, outer delegatesFocus true, 1 slotted: Tab probe-delegates-5>button → mx-icon-button[One]>button[One] → #after → #last
+slot in a button, outer delegatesFocus true, 2 slotted: Tab probe-delegates-5>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+light modal dialog, two buttons: Tab #second → body → dialog
+light modal dialog, two mx-buttons: Tab mx-button[Second]>button[Second] → body → dialog
+mx-dialog, a field and two actions: Tab mx-button[Cancel]>button[Cancel] → mx-button[Save]>button[Save] → body → mx-dialog>dialog
+
+== anchor-trap-package
+engine Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+generic button, inline-flex: Tab probe-styled-0>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+generic button, position relative: Tab probe-styled-1>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+generic button, inline-flex and position relative: Tab probe-styled-2>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+mx-search-bar, two trail buttons: Tab mx-search-bar>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+mx-button, two slotted buttons: Tab mx-button[Outer]>button[Outer] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+engine Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+generic button, inline-flex: Tab probe-styled-0>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two]
+generic button, position relative: Tab probe-styled-1>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two]
+generic button, inline-flex and position relative: Tab probe-styled-2>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two]
+mx-search-bar, two trail buttons: Tab mx-search-bar>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+mx-button, two slotted buttons: Tab mx-button[Outer]>button[Outer] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+engine Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+generic button, inline-flex: Tab probe-styled-0>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+generic button, position relative: Tab probe-styled-1>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+generic button, inline-flex and position relative: Tab probe-styled-2>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+mx-search-bar, two trail buttons: Tab mx-search-bar>button → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last
+mx-button, two slotted buttons: Tab mx-button[Outer]>button[Outer] → mx-icon-button[One]>button[One] → mx-icon-button[Two]>button[Two] → #after → #last

@@ -1,0 +1,102 @@
+import { ControlledElement } from '@ydinjs/core/element.js';
+import type { EmptyObject } from 'type-fest';
+import { useCore } from '../core/utils/useCore.ts';
+import sharedStyles from './styles/main.css.ts' with { type: 'css' };
+import plainStyles from './styles/plain/main.css.ts' with { type: 'css' };
+import template from './tooltip.tpl.html' with { type: 'html' };
+import {
+  useTooltipBehavior,
+  type TooltipControl,
+} from './useTooltipBehavior.ts';
+
+export type TooltipProperties = EmptyObject;
+export type TooltipEvents = Readonly<{
+  close: Event;
+}>;
+export type TooltipCSSProperties = EmptyObject;
+
+/**
+ * @tag mx-tooltip
+ *
+ * @summary Plain tooltips briefly describe a UI element: a short text above
+ * the element that a pointer hovers, that takes focus, or that a touch holds.
+ *
+ * @description
+ * The tooltip wraps its anchor: the first element in its default slot is the
+ * element that it describes. The text is in the `supporting-text` slot.
+ *
+ * The tooltip's box is its anchor's, so the anchor keeps its size and place,
+ * and the tooltip is the item of the page's flex or grid container: the page
+ * writes an item's properties, such as `flex`, `grid-area`, `align-self`,
+ * `order` and its margins, on the tooltip, and sizes the tooltip for a
+ * percentage size of the anchor. A page's `anchor-name` goes on the anchor.
+ *
+ * The tooltip shows 250 ms after a mouse or a pen enters the anchor, at once
+ * when the anchor takes focus from the keyboard, and when a touch has held the
+ * anchor for 500 ms. It hides 1500 ms after the pointer and focus have left
+ * the anchor and the tooltip and the touch has ended. Escape and a press
+ * outside close it, and one tooltip is open at a time: opening one closes the
+ * other. An engine without `popover="hint"`, such as Safari before 27.3,
+ * leaves the others open and doesn't close one on Escape or a press outside.
+ *
+ * An anchor shows the tooltip on focus when it takes focus itself, as a
+ * `<button>` does, or is one of this package's buttons, FABs, navigation items
+ * or search bars. Another anchor, such as `mx-split-button` or an element of
+ * `display: contents`, shows it on hover and a long press only.
+ *
+ * The anchor's `ariaDescribedByElements` is the slotted text, so a screen
+ * reader reads the text with the anchor, while the tooltip is closed too. An
+ * anchor that has the page's `aria-describedby` or `ariaDescribedByElements`
+ * keeps it, and the tooltip adds nothing.
+ *
+ * @slot - The anchor: one element, such as an `mx-icon-button`.
+ * @slot supporting-text - The text.
+ *
+ * @csspart impl - The container. A page places it by its `position-area`,
+ * `position-try-fallbacks` and `margin`.
+ *
+ * @event close - Fired each time the tooltip closes, except on its removal
+ * from the document.
+ */
+export default class Tooltip extends ControlledElement {
+  readonly #control: TooltipControl;
+
+  constructor() {
+    super();
+    const root = useCore(this, [template], {}, [sharedStyles, plainStyles]);
+    const [anchorSlot, textSlot] = root.querySelectorAll('slot');
+
+    this.#control = useTooltipBehavior(
+      this,
+      anchorSlot!,
+      root.querySelector<HTMLElement>('[popover]')!,
+      [textSlot!],
+    );
+  }
+
+  /** Whether the tooltip is open. */
+  get open(): boolean {
+    return this.#control.isOpen();
+  }
+
+  /**
+   * Shows the tooltip, without moving focus. Does nothing on an open tooltip
+   * or one without an anchor.
+   */
+  show(): void {
+    this.#control.show();
+  }
+
+  /** Closes the tooltip. Does nothing on a closed tooltip. */
+  close(): void {
+    this.#control.close();
+  }
+}
+
+customElements.define('mx-tooltip', Tooltip);
+
+declare global {
+  interface HTMLElementTagNameMap {
+    'mx-tooltip': Tooltip;
+  }
+}

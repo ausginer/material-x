@@ -1,0 +1,7 @@
+chromium 158, `aube exec just test-behavior` with probes/anchor-box.browser.test.ts.txt copied to tests/tooltip/, at the
+provisional source of the commit that adds this file. Each anchor at 300, 300; the popover read two frames after `show()`,
+partway through its scale from 0.8, so its size is the scaled one. Boxes are x y width height.
+native button: anchor's box 300 300 54 21; open true, popover 311 274 33 20, position-visibility anchor-visible; described nodes, closed: button "Native": "Tip"; roles below the tooltip, closed: button "Tip"
+mx-icon-button: anchor's box 300 300 25 36; open true, popover 4 2 33 20, position-visibility anchor-visible; described nodes, closed: generic "Settings": "Tip"; roles below the tooltip, closed: generic "Tip"
+mx-button: anchor's box 300 300 69 40; open true, popover 4 2 33 20, position-visibility anchor-visible; described nodes, closed: generic "": "Tip"; roles below the tooltip, closed: generic "Tip"
+span display: contents around a button: anchor's box 300 300 46 21; open true, popover 4 2 33 20, position-visibility anchor-visible; described nodes, closed: generic "": "Tip"; roles below the tooltip, closed: generic "Tip"
