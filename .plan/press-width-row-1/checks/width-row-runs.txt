@@ -1,0 +1,30 @@
+# MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project <spec|spec/<engine>> tests/button/press.spec.browser.test.ts -t "property 5", from packages/material-x
+# on material-x/press-width-row-1 at f5845c40f plus the width row, Playwright 1.65.0, Node v26.13.1, on 2026-12-12; timings stripped
+# mutated: standardGroup(), after the group settles, adopts into each member's shadow root a sheet
+# that sets .host { box-sizing: border-box; inline-size: <its resting width>px; }, #134 r1's mutation
+## chromium, mutated: property 5
+     × should widen member 0 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+     × should widen member 1 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+     × should widen member 2 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 12 passed | 55 skipped (70)
+## firefox, mutated: property 5
+     × should widen member 0 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+     × should widen member 1 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+     × should widen member 2 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 12 passed | 55 skipped (70)
+## webkit, mutated: property 5
+     × should widen member 0 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+     × should widen member 1 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+     × should widen member 2 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 12 passed | 55 skipped (70)
+## chromium, unmutated: property 5
+      Tests  15 passed | 55 skipped (70)
+## firefox, unmutated: property 5
+      Tests  15 passed | 55 skipped (70)
+## webkit, unmutated: property 5
+      Tests  15 passed | 55 skipped (70)
+## chromium, unmutated: the whole file (--project spec, no -t)
+      Tests  70 passed (70)
