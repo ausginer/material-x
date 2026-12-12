@@ -1221,6 +1221,47 @@ describe('mx-sortable-list lifted item in a pointer drag', () => {
     ).toContain('--_level');
   });
 
+  it.each(['mx-list-button-item', 'mx-list-link-item'] as const)(
+    "should raise the elevation of an %s with its handle in actions through a running transition with the landing's timing",
+    async (item) => {
+      const [, [a]] = await createList(['A', 'B'], {
+        item,
+        handles: true,
+        tokenLanding: true,
+      });
+
+      await lift(handleOf(a!));
+
+      const level = a!
+        .getAnimations()
+        .find(
+          (animation) =>
+            (animation as CSSTransition).transitionProperty === '--_level',
+        );
+      const effect = level?.effect as KeyframeEffect | undefined;
+      const timing = effect?.getTiming();
+      const [from] = effect?.getKeyframes() ?? [];
+      const easing = (value: string): string =>
+        new KeyframeEffect(null, null, { easing: value }).getTiming().easing!;
+
+      expect({
+        dragged: isDragged(a!),
+        duration: timing?.duration,
+        // An engine puts a transition's timing function on the effect or on
+        // its keyframe, and the other one is linear.
+        easings: [timing?.easing, from?.easing].filter(
+          (value) => value !== 'linear',
+        ),
+      }).toEqual({
+        dragged: true,
+        duration: Number.parseFloat(
+          motionEffects['expressive.slow-spatial.duration'],
+        ),
+        easings: [easing(motionEffects['expressive.slow-spatial'])],
+      });
+    },
+  );
+
   it("should apply a page's background-color and color on an mx-list-item", async () => {
     const style = document.createElement('style');
     style.textContent =
