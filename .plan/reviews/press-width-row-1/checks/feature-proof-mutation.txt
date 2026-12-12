@@ -1,0 +1,59 @@
+ packages/material-x/tests/button/press.spec.browser.test.ts | 6 ++++++
+ 1 file changed, 6 insertions(+)
++  for (const member of group.children) {
++    const width = implementationOf(member).getBoundingClientRect().width;
++    const sheet = new CSSStyleSheet();
++    sheet.replaceSync(`.host { box-sizing: border-box; inline-size: ${width}px; }`);
++    member.shadowRoot!.adoptedStyleSheets = [...member.shadowRoot!.adoptedStyleSheets, sheet];
++  }
+=== chromium, mutated: property 5
+✓ should settle a press on member 0 at the multiplied spaces
+✓ should settle a press on member 1 at the multiplied spaces
+✓ should settle a press on member 2 at the multiplied spaces
+× should widen member 0 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+× should widen member 1 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+× should widen member 2 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+✓ should settle a press by Space at the multiplied spaces
+✓ should take the factor from --md-button-group-interaction-width-multiplier
+✓ should keep the members’ extent at 50 ms of a press
+✓ should keep the members’ extent at 139 ms of a press
+✓ should keep the members’ extent at 250 ms of a press
+✓ should start the neighbours’ springs in the task of the member’s, for a press and for its release
+✓ should keep the members’ extent at 0 ms of a release at 100 ms
+✓ should keep the members’ extent at 50 ms of a release at 100 ms
+✓ should keep the members’ extent at 139 ms of a release at 100 ms
+      Tests  3 failed | 12 passed | 55 skipped (70)
+=== firefox, mutated: property 5
+✓ should settle a press on member 0 at the multiplied spaces
+✓ should settle a press on member 1 at the multiplied spaces
+✓ should settle a press on member 2 at the multiplied spaces
+× should widen member 0 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+× should widen member 1 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+× should widen member 2 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+✓ should settle a press by Space at the multiplied spaces
+✓ should take the factor from --md-button-group-interaction-width-multiplier
+✓ should keep the members’ extent at 50 ms of a press
+✓ should keep the members’ extent at 139 ms of a press
+✓ should keep the members’ extent at 250 ms of a press
+✓ should start the neighbours’ springs in the task of the member’s, for a press and for its release
+✓ should keep the members’ extent at 0 ms of a release at 100 ms
+✓ should keep the members’ extent at 50 ms of a release at 100 ms
+✓ should keep the members’ extent at 139 ms of a release at 100 ms
+      Tests  3 failed | 12 passed | 55 skipped (70)
+=== webkit, mutated: property 5
+✓ should settle a press on member 0 at the multiplied spaces
+✓ should settle a press on member 1 at the multiplied spaces
+✓ should settle a press on member 2 at the multiplied spaces
+× should widen member 0 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+× should widen member 1 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+× should widen member 2 and narrow its neighbours by the multiplied spaces, and restore each width after the release
+✓ should settle a press by Space at the multiplied spaces
+✓ should take the factor from --md-button-group-interaction-width-multiplier
+✓ should keep the members’ extent at 50 ms of a press
+✓ should keep the members’ extent at 139 ms of a press
+✓ should keep the members’ extent at 250 ms of a press
+✓ should start the neighbours’ springs in the task of the member’s, for a press and for its release
+✓ should keep the members’ extent at 0 ms of a release at 100 ms
+✓ should keep the members’ extent at 50 ms of a release at 100 ms
+✓ should keep the members’ extent at 139 ms of a release at 100 ms
+      Tests  3 failed | 12 passed | 55 skipped (70)
