@@ -1,3 +1,11 @@
+/*
+ * The press, which a spring moves (`repo:RD-164` property 2). An animation
+ * sets it, and the declaration keeps an ancestor's value out of the item.
+ */
+:host {
+  --_press: 0;
+}
+
 .host {
   all: unset;
   /* `all: unset` resets the elevation stylesheet's penumbra. */
@@ -11,9 +19,24 @@
   padding-block: var(--_top-space) var(--_bottom-space);
   padding-inline: var(--md-list-item-leading-space, var(--_leading-space))
     var(--md-list-item-trailing-space, var(--_trailing-space));
-  border-radius: var(
+  /*
+   * The corner is a mix of its value at rest and its value pressed, by the
+   * press (`repo:RD-164` property 4). The typed values are declared here, so
+   * that a change of either, by a selection, a hover, a focus or `disabled`,
+   * is a transition on this element. `border-radius` has none.
+   */
+  --_rest-container-shape: var(
     --md-list-item-container-shape,
     var(--_container-expressive-shape)
+  );
+  --_pressed-container-shape: var(
+    --md-list-item-container-shape,
+    var(--_container-expressive-shape-pressed)
+  );
+  border-radius: calc(
+    var(--_rest-container-shape) +
+      (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
+      var(--_press)
   );
   /* The container's opacity reaches the container and none of the content. */
   background: color-mix(
@@ -28,9 +51,9 @@
   font: inherit;
   text-align: start;
   -webkit-tap-highlight-color: transparent;
-  transition: border-radius
-    var(--md-list-item-press-duration, var(--_press-duration))
-    var(--md-list-item-press-easing, var(--_press-easing));
+  transition:
+    --_rest-container-shape var(--_corner-duration) var(--_corner-easing),
+    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing);
 
   /* For shadow */
   &::before,
@@ -59,9 +82,18 @@
   display: flex;
   align-items: center;
   min-block-size: var(--_container-height);
-  border-radius: var(
+  --_rest-container-shape: var(
     --md-list-item-container-shape,
     var(--_container-expressive-shape)
+  );
+  --_pressed-container-shape: var(
+    --md-list-item-container-shape,
+    var(--_container-expressive-shape-pressed)
+  );
+  border-radius: calc(
+    var(--_rest-container-shape) +
+      (var(--_pressed-container-shape) - var(--_rest-container-shape)) *
+      var(--_press)
   );
   background: color-mix(
     in srgb,
@@ -72,9 +104,9 @@
   box-shadow:
     var(--_elevation-umbra), var(--_elevation-penumbra),
     var(--_elevation-ambient);
-  transition: border-radius
-    var(--md-list-item-press-duration, var(--_press-duration))
-    var(--md-list-item-press-easing, var(--_press-easing));
+  transition:
+    --_rest-container-shape var(--_corner-duration) var(--_corner-easing),
+    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing);
   /*
    * A multi-action item isn't one target, so a press in its spaces around
    * `actions`' elements reaches the element under the item, and not the host.
@@ -202,6 +234,8 @@
     --_container-opacity: initial;
     --_forced-content-color: initial;
     --_opacity: initial;
+    --_pressed-container-shape: initial;
+    --_rest-container-shape: initial;
   }
 }
 
