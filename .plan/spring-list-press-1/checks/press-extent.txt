@@ -1,0 +1,3 @@
+press from rest: greatest 1.0948, corner 17.14px
+release at any time: least -0.1038 (released at 139 ms), corner 2.75px
+second press after a release: greatest 1.1046 (released at 138 ms, pressed 140 ms later), corner 17.26px

@@ -75,6 +75,16 @@ export function groupListItemTokens(tokenName: string): GroupResult | null {
     return null;
   }
 
+  // The pressed corner applies at rest, under its pressed name, and the
+  // container mixes it with the corner at rest by the press (`repo:RD-164`
+  // property 4). So no rule sets the corner under `:active`.
+  if (state === 'pressed' && name === 'container.expressive.shape') {
+    return {
+      path: selection ? `${selection}.default` : 'default',
+      tokenName: `${name}.pressed`,
+    };
+  }
+
   return {
     path: selection ? `${selection}.${state}` : state,
     tokenName: name,
@@ -102,6 +112,7 @@ export const listItemAllowedTokensSelector: GroupSelector =
     'container.color',
     'container.elevation',
     'container.expressive.shape',
+    'container.expressive.shape.pressed',
     'container.height',
     'container.opacity',
     'focus.indicator.color',

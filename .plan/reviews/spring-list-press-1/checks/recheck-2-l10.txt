@@ -1,0 +1,56 @@
+# list-item-press.spec.browser.test.ts at 52fad3c55, slot e, unmutated and under W2 (.plan/spring-list-press-1/probes/mutate.py), one engine at a time.
+# L-1, L-2, L-10, L-13 abbreviate the row names as in recheck-claude.md.
+
+== chromium | unmutated
+      Tests  39 passed (39)
+== chromium | W2
+      Tests  16 failed | 23 passed (39)
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > L-2 139 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > L-2 250 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > L-2 50 ms
+mx-list-button-item > repo:RD-164 property 4: the end values > L-1
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-button-item > repo:RD-164 property 5: the transitions > L-13
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-button-item with actions > repo:RD-164 property 5: the transitions > L-13
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > L-2 139 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > L-2 250 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > L-2 50 ms
+mx-list-link-item > repo:RD-164 property 4: the end values > L-1
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-link-item > repo:RD-164 property 5: the transitions > L-13
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-link-item with actions > repo:RD-164 property 5: the transitions > L-13
+== firefox | unmutated
+      Tests  39 passed (39)
+== firefox | W2
+      Tests  8 failed | 31 passed (39)
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-button-item > repo:RD-164 property 5: the transitions > L-13
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-button-item with actions > repo:RD-164 property 5: the transitions > L-13
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-link-item > repo:RD-164 property 5: the transitions > L-13
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-link-item with actions > repo:RD-164 property 5: the transitions > L-13
+== webkit | unmutated
+      Tests  39 passed (39)
+== webkit | W2
+      Tests  16 failed | 23 passed (39)
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > L-2 139 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > L-2 250 ms
+mx-list-button-item > repo:RD-164 properties 2 and 4: the course > L-2 50 ms
+mx-list-button-item > repo:RD-164 property 4: the end values > L-1
+mx-list-button-item > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-button-item > repo:RD-164 property 5: the transitions > L-13
+mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-button-item with actions > repo:RD-164 property 5: the transitions > L-13
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > L-2 139 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > L-2 250 ms
+mx-list-link-item > repo:RD-164 properties 2 and 4: the course > L-2 50 ms
+mx-list-link-item > repo:RD-164 property 4: the end values > L-1
+mx-list-link-item > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-link-item > repo:RD-164 property 5: the transitions > L-13
+mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > L-10
+mx-list-link-item with actions > repo:RD-164 property 5: the transitions > L-13
+done
