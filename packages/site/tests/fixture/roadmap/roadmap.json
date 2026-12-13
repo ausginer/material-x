@@ -1,0 +1,77 @@
+[
+  {
+    "issue": 2,
+    "title": "Carousel",
+    "summary": "A fixture entry in progress for a component without elements.",
+    "page": "components/carousel"
+  },
+  {
+    "issue": 1,
+    "title": "More buttons",
+    "summary": "A fixture entry in progress for an available component.",
+    "page": "components/buttons"
+  },
+  {
+    "issue": 3,
+    "title": "Date pickers",
+    "summary": "A fixture entry with the Status Next.",
+    "page": "components/date-pickers"
+  },
+  {
+    "issue": 4,
+    "title": "A queued task",
+    "summary": "A fixture entry with the Status Queued."
+  },
+  {
+    "issue": 5,
+    "title": "Time pickers",
+    "summary": "A fixture entry with the Status Not urgent.",
+    "page": "components/time-pickers"
+  },
+  {
+    "issue": 6,
+    "title": "A question",
+    "summary": "A fixture entry with the Status Waiting on owner."
+  },
+  {
+    "issue": 11,
+    "title": "Shipped first",
+    "summary": "A fixture entry closed on the first day."
+  },
+  {
+    "issue": 13,
+    "title": "Badges",
+    "summary": "A fixture entry closed on the third day, for a component with elements.",
+    "page": "components/badges"
+  },
+  {
+    "issue": 12,
+    "title": "Shipped second",
+    "summary": "A fixture entry closed on the second day."
+  },
+  {
+    "issue": 17,
+    "title": "Shipped seventh",
+    "summary": "A fixture entry closed on the seventh day."
+  },
+  {
+    "issue": 14,
+    "title": "Shipped fourth",
+    "summary": "A fixture entry closed on the fourth day."
+  },
+  {
+    "issue": 16,
+    "title": "Shipped sixth",
+    "summary": "A fixture entry closed on the sixth day."
+  },
+  {
+    "issue": 15,
+    "title": "Shipped fifth",
+    "summary": "A fixture entry closed on the fifth day."
+  },
+  {
+    "issue": 20,
+    "title": "Not planned",
+    "summary": "A fixture entry closed as not planned."
+  }
+]

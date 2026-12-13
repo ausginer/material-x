@@ -1,5 +1,6 @@
 ---
 import { starCount } from '../github.ts';
+import { readRoadmap } from '../roadmap/roadmap.ts';
 import {
   DESTINATIONS,
   GET_STARTED,
@@ -29,6 +30,33 @@ type Props = {
 
 const { title, section, indexMain = true, mainClass } = Astro.props;
 const schemeScript = `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`;
+// The icons of the chrome, of the spec pages and of the roadmap's cards, in
+// one request that every page shares. Google's API takes the names sorted.
+const { columns, shipped } = await readRoadmap();
+const icons = [
+  ...new Set([
+    'arrow_back',
+    'article',
+    'code',
+    'content_copy',
+    'dark_mode',
+    'data_object',
+    'download',
+    'filter_list',
+    'flag',
+    'home',
+    'menu_book',
+    'open_in_new',
+    'rocket_launch',
+    'search',
+    'smart_toy',
+    'star',
+    'widgets',
+    ...[...columns.now, ...columns.next, ...columns.later, ...shipped].flatMap(
+      ({ icon }) => (icon ? [icon] : []),
+    ),
+  ]),
+].sort();
 const githubLabel =
   starCount === null ? 'GitHub' : `GitHub ${starCount.toLocaleString('en')}`;
 ---
@@ -50,7 +78,7 @@ const githubLabel =
     />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=arrow_back,article,code,content_copy,dark_mode,data_object,download,filter_list,flag,home,menu_book,open_in_new,rocket_launch,search,smart_toy,star,widgets&display=block"
+      href={`https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0..1,0&icon_names=${icons.join(',')}&display=block`}
     />
     <slot name="head" />
   </head>

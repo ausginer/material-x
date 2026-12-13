@@ -1,0 +1,312 @@
+/*
+ * `/roadmap/` (`repo:RD-169` properties 1, 4, 6 and 7): the columns, the
+ * cards and the coverage map. CSS stacks the columns under 840px and puts
+ * them side by side from 840px, before any script runs.
+ */
+
+.roadmap {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-content: start;
+
+  > h1 {
+    margin-block-end: 0;
+  }
+
+  h2 {
+    margin-block: 0 16px;
+    font-size: var(--md-sys-typescale-title-large-size);
+    font-weight: var(--md-sys-typescale-title-large-weight);
+    line-height: var(--md-sys-typescale-title-large-line-height);
+  }
+
+  a {
+    color: var(--md-sys-color-primary);
+  }
+}
+
+.roadmap-intro {
+  max-inline-size: 70ch;
+  margin-block: 0;
+}
+
+.roadmap-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px 24px;
+}
+
+@media (width >= 840px) {
+  .roadmap-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.column-note {
+  margin-inline-start: 8px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-large-size);
+  font-weight: 400;
+}
+
+.roadmap-list {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.roadmap-shipped .roadmap-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+}
+
+.roadmap-empty {
+  margin: 0;
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+/* A card: its icon beside its title, summary and links. */
+.roadmap-card {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  column-gap: 16px;
+  block-size: 100%;
+  box-sizing: border-box;
+  --md-card-padding-block: 16px;
+  --md-card-padding-inline: 16px;
+
+  > :not(.card-icon) {
+    grid-column: 2;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: var(--md-sys-typescale-title-medium-size);
+    font-weight: var(--md-sys-typescale-title-medium-weight);
+    line-height: var(--md-sys-typescale-title-medium-line-height);
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: var(--md-sys-typescale-body-medium-line-height);
+  }
+}
+
+/* The icon, from Material Symbols by its name, in a circle that is filled
+ * for an entry in progress or shipped, and dashed for one that waits. */
+.card-icon {
+  display: grid;
+  grid-row: 1 / span 4;
+  place-items: center;
+  inline-size: 40px;
+  block-size: 40px;
+  box-sizing: border-box;
+  border: 2px dashed var(--md-sys-color-outline);
+  border-radius: 50%;
+  color: var(--md-sys-color-on-surface-variant);
+
+  &::before {
+    content: attr(data-icon);
+    font-family: 'Material Symbols Outlined';
+    font-size: 20px;
+    line-height: 1;
+    font-feature-settings: 'liga';
+  }
+}
+
+.roadmap-card[data-place='now'] .card-icon {
+  border: 0;
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+}
+
+.roadmap-card[data-place='shipped'] .card-icon {
+  border: 0;
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+}
+
+.roadmap-card .card-elements {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+}
+
+.roadmap-card .card-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block-start: 12px;
+}
+
+/* The issue and spec links, with the state layer and focus ring of the
+ * design's States board (`repo:RD-110` property 5). */
+.card-links a {
+  position: relative;
+  padding: 4px 12px;
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: 8px;
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: var(--md-sys-typescale-label-large-line-height);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background-color: currentcolor;
+    opacity: 0;
+  }
+
+  &:hover::after {
+    opacity: 0.08;
+  }
+
+  &:active::after {
+    opacity: 0.1;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--md-sys-color-secondary);
+    outline-offset: 2px;
+  }
+}
+
+.card-issue {
+  font-family: var(--site-code-font);
+}
+
+/* The coverage map */
+
+.coverage {
+  padding: 24px;
+  border-radius: 28px;
+  background-color: var(--md-sys-color-surface-container-low);
+
+  h3 {
+    margin: 0 0 8px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-label-large-size);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+  }
+}
+
+.coverage-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.coverage-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 48px;
+  margin: 16px 0;
+
+  strong {
+    margin-inline-end: 8px;
+    font-family: var(--site-display-font);
+    font-size: var(--md-sys-typescale-display-large-size);
+    font-weight: 1000;
+    line-height: var(--md-sys-typescale-display-large-line-height);
+  }
+}
+
+.coverage-legend,
+.glyphs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coverage-legend {
+  gap: 8px 24px;
+  margin-block-end: 24px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.coverage-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+}
+
+.glyphs {
+  gap: 8px;
+}
+
+/*
+ * A component's glyph. Each pair of statuses differs in its border's style
+ * or its fill's image, so no status is told apart by colour alone: available
+ * is solid and filled, in progress solid and half filled, planned dashed with
+ * a dot, and not started dotted and empty.
+ */
+.glyph {
+  position: relative;
+  display: inline-block;
+  inline-size: 20px;
+  block-size: 20px;
+  box-sizing: border-box;
+  border: 2px solid var(--md-sys-color-primary);
+  border-radius: 50%;
+}
+
+.glyph[data-status='available'] {
+  background-color: var(--md-sys-color-primary);
+}
+
+.glyph[data-status='in-progress'] {
+  background-image: linear-gradient(
+    to top,
+    var(--md-sys-color-primary) 50%,
+    transparent 50%
+  );
+}
+
+.glyph[data-status='planned'] {
+  border-style: dashed;
+  background-image: radial-gradient(
+    circle,
+    var(--md-sys-color-primary) 3px,
+    transparent 3.5px
+  );
+}
+
+.glyph[data-status='not-started'] {
+  border-style: dotted;
+  border-color: var(--md-sys-color-outline);
+}
+
+/* The glyph's component and status, as text for assistive technology. */
+.glyph-text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

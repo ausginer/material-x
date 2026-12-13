@@ -22,6 +22,12 @@ dev:
 preview *ARGS:
     astro preview {{ ARGS }}
 
+# Write `roadmap-reading.json` from the public `Work queue` board, for the
+# entries of `roadmap.json` (`repo:RD-169` property 3). No credential is
+# needed. Commit its diff in a pull request.
+roadmap:
+    node src/roadmap/read-board.ts
+
 # Run the site's rows against a fresh build (`repo:RD-139` property 11)
 test *ARGS:
     vitest run -c vitest.config.ts {{ ARGS }}
