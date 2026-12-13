@@ -1,0 +1,28 @@
+# Read at 89ffa2891 (origin/main f59553231 with #686's records) with `aube exec just debug src/switch/styles/default/main.css.ts`.
+# The handle's size and place: each declaration of a size, and each transition. Line numbers are the compiled sheet's.
+77: :host {    --_pressed-handle-width: 28px;
+78: :host {    --_selected-handle-width: 24px;
+79: :host {    --_with-icon-handle-width: 24px;
+80: :host {    --_unselected-handle-width: 16px;
+81: :host {    --_pressed-handle-height: 28px;
+82: :host {    --_selected-handle-height: 24px;
+83: :host {    --_with-icon-handle-height: 24px;
+84: :host {    --_unselected-handle-height: 16px;
+180: :host {    --_handle-duration: 0.348s;
+184: :host {    --_rest-inline-size: var(--_unselected-handle-width);
+185: :host {    --_rest-block-size: var(--_unselected-handle-height);
+186: :host {    --_handle-inline-size: var(--_rest-inline-size);
+187: :host {    --_handle-block-size: var(--_rest-block-size);
+219: :host:has(.unselected-icon.has-slotted), :host(:state(has-unselected-icon)) {    --_rest-inline-size: var(--_with-icon-handle-width);
+220: :host:has(.unselected-icon.has-slotted), :host(:state(has-unselected-icon)) {    --_rest-block-size: var(--_with-icon-handle-height);
+227: :host(:state(checked)) {    --_handle-inline-size: var(--_selected-handle-width);
+228: :host(:state(checked)) {    --_handle-block-size: var(--_selected-handle-height);
+273: :host(:active:not(:disabled)), :host(:state(pressed):not(:disabled)) {    --_handle-inline-size: var(--_pressed-handle-width);
+274: :host(:active:not(:disabled)), :host(:state(pressed):not(:disabled)) {    --_handle-block-size: var(--_pressed-handle-height);
+341: .handle {    transition: inset-inline-start var(--_handle-duration) var(--_handle-easing);
+348: .handle {    inset-inline-start: calc(var(--_centre) - var(--_state-layer-size) / 2);
+352: .handle {      inline-size: var(--_handle-inline-size);
+353: .handle {      block-size: var(--_handle-block-size);
+356: .handle {      transition-property: inline-size, block-size;
+357: .handle {      transition-duration: var(--_handle-duration);
+358: .handle {      transition-timing-function: var(--_handle-easing);

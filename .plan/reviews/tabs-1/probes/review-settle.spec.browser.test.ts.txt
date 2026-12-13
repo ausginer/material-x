@@ -1,0 +1,74 @@
+/**
+ * Review probe (feature proof of #713): do T9's state rows read the same
+ * value after real time as after `settleAnimations`? Reads the state layer's
+ * painted colour 250ms after hover, Tab focus and press, with no animation
+ * finished, and compares it with the token.
+ */
+import { describe, expect, it } from 'vitest';
+import { commands, userEvent } from 'vitest/browser';
+import { expectedColor, paintedColor, resolveComputed } from '../browser.ts';
+import { focusFirst } from '../focus-indicator.ts';
+import { createTabs, implOf } from './tabs.fixtures.ts';
+import { resolveTab, slotOf } from './tabs.spec.fixtures.ts';
+
+const wait = async (ms: number) =>
+  await new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+function observe(item: HTMLElement): readonly unknown[] {
+  const ripple = item.shadowRoot!.querySelector('.ripple')!;
+  return [
+    getComputedStyle(slotOf(item, 'label')).color,
+    paintedColor(ripple, 'background-color', '::before'),
+  ];
+}
+
+async function expected(selection: string, state: string) {
+  const v = await resolveTab('primary', [
+    `${selection}.${state}.label-text.color`,
+    `${selection}.${state}.state-layer.color`,
+    `${selection}.${state}.state-layer.opacity`,
+  ]);
+  return [
+    resolveComputed('color', String(v[`${selection}.${state}.label-text.color`])),
+    expectedColor(
+      v[`${selection}.${state}.state-layer.color`]!,
+      v[`${selection}.${state}.state-layer.opacity`]!,
+    ),
+  ];
+}
+
+describe.each(['active', 'inactive'] as const)('probe %s', (selection) => {
+  const select = selection === 'active' ? 0 : 1;
+
+  it('hover after 250ms', async () => {
+    const want = await expected(selection, 'hover');
+    const { items } = await createTabs({ selected: select });
+    await userEvent.hover(implOf(items[0]!));
+    await wait(250);
+    expect(observe(items[0]!)).toEqual(want);
+  });
+
+  it('focus with Tab after 250ms', async () => {
+    const want = await expected(selection, 'focus');
+    const { tabs, items } = await createTabs({ selected: select });
+    await focusFirst(tabs);
+    if (selection === 'inactive') {
+      await userEvent.keyboard('{ArrowLeft}');
+    }
+    await wait(250);
+    expect(observe(items[0]!)).toEqual(want);
+  });
+
+  it('press after 250ms', async () => {
+    const want = await expected(selection, 'pressed');
+    const { items } = await createTabs({ selected: select });
+    const { left, top, width, height } = implOf(items[0]!).getBoundingClientRect();
+    await commands.pointerPress(left + width / 2, top + height / 2);
+    await wait(250);
+    const observed = observe(items[0]!);
+    await commands.pointerRelease();
+    expect(observed).toEqual(want);
+  });
+});

@@ -1,0 +1,5 @@
+# Affected files of #713, unmutated, Chromium, on d5c109b93 (detached, slot d). Totals only; the run printed token deprecation notices, omitted.
+# aube exec just test <22 files> --project browser --project spec --project node
+ Test Files  22 passed (22)
+      Tests  1566 passed | 11 skipped (1577)
+   Duration  87.64s (tests 92%, import 6%, worker 2%, setup 1%)

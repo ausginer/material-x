@@ -79,8 +79,15 @@ function createSwitch(selection: Selection, withIcons = true): Switch {
   return element;
 }
 
-/** Finishes the handle's transitions, so its place and size are final. */
+/**
+ * Finishes the handle's transitions and the press's spring on the host, so the
+ * handle's place and size are final.
+ */
 function settle(element: Switch): void {
+  for (const animation of element.getAnimations()) {
+    animation.finish();
+  }
+
   for (const animation of element.shadowRoot!.getAnimations()) {
     if (animation instanceof CSSTransition) {
       animation.finish();
