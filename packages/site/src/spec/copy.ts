@@ -64,6 +64,11 @@ export type CopyComponent = Readonly<{
   address: string;
   /** Whether the copy holds its page. */
   held: boolean;
+  /**
+   * For a component whose page the copy leaves out, the address of the
+   * component that the copy names instead, or `null`.
+   */
+  instead: string | null;
 }>;
 
 export type SpecCopy = Readonly<{
@@ -87,6 +92,8 @@ type ManifestPage = Readonly<{
   tabs: readonly Tab[];
   /** Absent from a page that the copy leaves out. */
   sha256?: string;
+  /** Why the copy leaves the page out, and what it names instead. */
+  leftOut?: string | Readonly<{ replacement?: Readonly<{ address: string }> }>;
 }>;
 
 type Manifest = Readonly<{
@@ -133,6 +140,7 @@ export function readComponents(text: string): CopyComponent[] {
         title: link['title']!,
         address: (link['held'] ?? link['official'])!,
         held: link['held'] !== undefined,
+        instead: null,
       });
     }
   }
@@ -158,6 +166,13 @@ async function readCopy(): Promise<SpecCopy> {
     ({ address }) => address === 'components',
   );
   const components = readComponents(texts[componentsIndex] ?? '');
+  const replacements = new Map(
+    pages.flatMap(({ address, leftOut }) =>
+      typeof leftOut === 'object' && leftOut.replacement
+        ? [[address, leftOut.replacement.address]]
+        : [],
+    ),
+  );
   const componentGroups = new Map(
     components.map(({ address, group }) => [address, group]),
   );
@@ -175,7 +190,10 @@ async function readCopy(): Promise<SpecCopy> {
       tokenTables: texts[index]!.match(TOKEN_TABLE)?.length ?? 0,
       componentGroup: componentGroups.get(address) ?? null,
     })),
-    components,
+    components: components.map((component) => ({
+      ...component,
+      instead: replacements.get(component.address) ?? null,
+    })),
   };
 }
 

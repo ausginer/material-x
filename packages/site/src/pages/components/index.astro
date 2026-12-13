@@ -1,11 +1,80 @@
 ---
+/**
+ * `/components/` (`repo:RD-172` property 3): a tile for each component of
+ * the spec copy's _Components_ page, in its groups and its order, and a
+ * filter by status. The tiles fill the content's width in as many columns as
+ * it holds, which CSS chooses before any script runs.
+ */
+import ComponentTile from '../../components/ComponentTile.astro';
+import { groupId, STATUS_TITLES } from '../../components/labels.ts';
+import { readComponentPages } from '../../components/pages.ts';
+import type { ComponentStatus } from '../../components/status.ts';
 import Page from '../../layouts/Page.astro';
+import { readRoadmap } from '../../roadmap/roadmap.ts';
+import '../../styles/components.styles.css';
+import '../../styles/glyph.styles.css';
+
+const { tiles } = await readComponentPages();
+const { date } = await readRoadmap();
+const readingDate = new Date(`${date}T00:00:00Z`).toLocaleDateString('en', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+const groups = [...Map.groupBy(tiles, ({ group }) => group)];
+const statuses = Object.keys(STATUS_TITLES) as ComponentStatus[];
+const count = (status: ComponentStatus) =>
+  tiles.filter((tile) => tile.status === status).length;
 ---
 
-<Page title="Components" section="components">
-  <p>
-    The catalogue of components is coming. Each component will have its own
-    page, with its element, such as <code>&lt;mx-button&gt;</code>, a live
-    instance and its tokens.
+<Page title="Components" section="components" mainClass="components-index">
+  <p class="components-intro">
+    Each component of Material 3, as the spec copy lists them. An available
+    component shows a live instance and has a page of its own, with its
+    elements, such as <code>&lt;mx-button&gt;</code>; filter by status to read
+    the page as a catalogue or as a roadmap.
   </p>
+  <div class="components-bar">
+    <mx-connected-button-group
+      class="status-filter"
+      value="all"
+      aria-label="Status"
+    >
+      <mx-switch-button value="all" checked="">
+        All <span class="filter-count">{tiles.length}</span>
+      </mx-switch-button>
+      {statuses.map((status) => (
+        <mx-switch-button value={status}>
+          {STATUS_TITLES[status]}{' '}
+          <span class="filter-count">{count(status)}</span>
+        </mx-switch-button>
+      ))}
+    </mx-connected-button-group>
+    <p class="components-sources">
+      From the spec copy, material-x's custom elements manifest and the
+      roadmap's reading of the work queue, read on{' '}
+      <time datetime={date}>{readingDate}</time>.
+    </p>
+  </div>
+  {groups.map(([group, members]) => (
+    <section class="components-group" aria-labelledby={groupId(group)}>
+      <h2 id={groupId(group)}>
+        {group}{' '}
+        <span class="group-count">
+          {members.filter(({ status }) => status === 'available').length} of{' '}
+          {members.length} available
+        </span>
+      </h2>
+      <ul class="tiles">
+        {members.map((tile) => (
+          <li data-status={tile.status}>
+            <ComponentTile tile={tile} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
 </Page>
+
+<script>
+  import '../../components/components-entry.ts';
+</script>

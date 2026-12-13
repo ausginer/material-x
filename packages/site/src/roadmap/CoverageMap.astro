@@ -14,6 +14,7 @@ import {
   type ComponentStatus,
 } from '../components/status.ts';
 import { url } from '../site.ts';
+import '../styles/glyph.styles.css';
 
 const states = await readComponentStates();
 const groups = Map.groupBy(states, ({ group }) => group);

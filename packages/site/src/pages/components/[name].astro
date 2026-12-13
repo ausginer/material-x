@@ -1,0 +1,341 @@
+---
+/**
+ * `/components/<name>/`: the page of each available component whose page
+ * the spec copy holds (`repo:RD-172` properties 6 to 11). Pagefind indexes
+ * the summary, the header card, the section headings, the variants' labels
+ * and the accessibility notes, and not the controls, the code, the instances
+ * or the token tables, which the spec pages already index.
+ */
+import type { GetStaticPaths } from 'astro';
+import ComponentTree from '../../components/ComponentTree.astro';
+import { groupId, STATUS_TITLES } from '../../components/labels.ts';
+import {
+  readComponentPages,
+  type ComponentPage,
+} from '../../components/pages.ts';
+import { ABSENT } from '../../components/playground-values.ts';
+import { formatSize } from '../../components/sizes.ts';
+import { writeStartTag } from '../../components/start-tag.ts';
+import Page from '../../layouts/Page.astro';
+import { url } from '../../site.ts';
+import { markdownPath, pagePath, readSpecCopy } from '../../spec/copy.ts';
+import '../../styles/components.styles.css';
+import '../../styles/spec.styles.css';
+
+export const getStaticPaths: GetStaticPaths = async () =>
+  (await readComponentPages()).pages.map((page) => ({
+    params: { name: page.name },
+    props: { page },
+  }));
+
+type Props = { page: ComponentPage };
+
+const { page } = Astro.props;
+const { storeRelease } = await readSpecCopy();
+const { entry, subject, controls, variants, tokenTables } = page;
+const sections = [
+  { id: 'playground', title: 'Playground' },
+  ...(variants.length > 0 ? [{ id: 'variants', title: 'Variants' }] : []),
+  ...(tokenTables.length > 0 ? [{ id: 'tokens', title: 'Tokens' }] : []),
+  { id: 'accessibility', title: 'Accessibility' },
+];
+const specPage = url(pagePath(page.address));
+const specMarkdown = url(markdownPath(page.address));
+/** The subject's current value of an attribute, or the absence. */
+const valueOf = (attribute: string) =>
+  subject.attributes.find(([name]) => name === attribute)?.[1] ?? null;
+---
+
+<Page
+  title={page.spec.title}
+  section="components"
+  indexMain={false}
+  mainClass="component-page"
+>
+  <ComponentTree slot="lead" current={page.address} />
+  <nav slot="lead" class="breadcrumbs" aria-label="Breadcrumbs">
+    <ol>
+      <li>
+        <a href={url('components/')}>Components</a>
+      </li>
+      <li>
+        <a href={url(`components/#${groupId(page.group)}`)}>{page.group}</a>
+      </li>
+      <li>
+        <a href={url(`components/${page.name}/`)} aria-current="page">
+          {page.title}
+        </a>
+      </li>
+    </ol>
+  </nav>
+  <ul slot="lead" class="stamps" aria-label="Stamps">
+    <li class="stamp-group">{page.group}</li>
+    <li class="stamp-status">{STATUS_TITLES[page.status]}</li>
+  </ul>
+  <div class="component-body" data-pagefind-body>
+    <p class="component-summary">{entry.summary}</p>
+    <p class="spec-status" role="status" data-pagefind-ignore></p>
+    <mx-card class="component-header">
+      <div class="table-scroll">
+        <table class="component-elements">
+          <thead>
+            <tr>
+              <th scope="col">Element</th>
+              <th scope="col">Import</th>
+              <th scope="col">Size · Brotli</th>
+            </tr>
+          </thead>
+          <tbody>
+            {page.elements.map(({ tag, module, size }) => (
+              <tr>
+                <td>
+                  <code>{tag}</code>
+                </td>
+                <td>
+                  <code class="component-import">import '{module}';</code>
+                </td>
+                <td class="component-size">{formatSize(size)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <dl class="component-facts">
+        <div>
+          <dt>Status</dt>
+          <dd>{STATUS_TITLES[page.status]}</dd>
+        </div>
+        <div>
+          <dt>Spec page</dt>
+          <dd>
+            <a class="spec-link" href={specPage}>
+              /spec/{page.address}/
+            </a>
+            <a class="spec-markdown-link" href={specMarkdown}>
+              {page.name}.md
+            </a>
+          </dd>
+        </div>
+      </dl>
+      <div class="component-links" data-pagefind-ignore>
+        <mx-link-button
+          class="storybook-link"
+          color="text"
+          href={page.storybook}
+        >
+          <mx-icon slot="icon">auto_stories</mx-icon>
+          Stories in Storybook
+        </mx-link-button>
+        <mx-link-button class="source-link" color="text" href={page.source}>
+          <mx-icon slot="icon">code</mx-icon>
+          Source
+        </mx-link-button>
+        <mx-link-button
+          class="original-link"
+          color="text"
+          href={page.spec.tabs[0]?.url}
+        >
+          <mx-icon slot="icon">open_in_new</mx-icon>
+          Original on m3.material.io
+        </mx-link-button>
+      </div>
+    </mx-card>
+    <mx-link-tabs class="section-bar" layout="scrollable" aria-label="Sections">
+      {sections.map(({ id, title }, index) => (
+        <mx-link-tab
+          href={`#${id}`}
+          selected={index === 0 ? '' : undefined}
+          aria-current={index === 0 ? 'true' : undefined}
+        >
+          {title}
+        </mx-link-tab>
+      ))}
+    </mx-link-tabs>
+    <section
+      id="playground"
+      class="component-section"
+      aria-labelledby="playground-title"
+    >
+      <h2 id="playground-title">Playground</h2>
+      <div
+        class="playground"
+        data-subject={subject.tag}
+        data-attributes={JSON.stringify(subject.attributes)}
+        data-pagefind-ignore
+      >
+        <div class="playground-instance" set:html={entry.playground.markup} />
+        {page.opener && (
+          <div class="playground-opener">
+            <mx-button class="playground-show" color="tonal">
+              Show
+            </mx-button>
+          </div>
+        )}
+        <div class="playground-code">
+          <pre class="code-block"><code>{subject.before}<span
+            class="playground-tag">{writeStartTag(subject.tag, subject.attributes)}</span>{subject.after}</code></pre>
+          <button
+            type="button"
+            class="copy-token copy-code"
+            aria-label="Copy the code"
+          ></button>
+        </div>
+        {controls.length > 0 && (
+          <div class="playground-controls">
+            {controls.map(({ attribute, label, choices }) =>
+              choices ? (
+                <div class="control">
+                  <span class="control-label" aria-hidden="true">
+                    {label}
+                  </span>
+                  <mx-connected-button-group
+                    data-attribute={attribute}
+                    value={valueOf(attribute) ?? ABSENT}
+                    aria-label={label}
+                  >
+                    {choices.map(({ value, label: choice }) => (
+                      <mx-switch-button
+                        value={value ?? ABSENT}
+                        checked={value === valueOf(attribute) ? '' : undefined}
+                      >
+                        {choice}
+                      </mx-switch-button>
+                    ))}
+                  </mx-connected-button-group>
+                </div>
+              ) : (
+                <label class="control">
+                  <span class="control-label">{label}</span>
+                  <mx-switch
+                    tabindex="0"
+                    data-attribute={attribute}
+                    checked={valueOf(attribute) === null ? undefined : ''}
+                  />
+                </label>
+              ),
+            )}
+          </div>
+        )}
+      </div>
+    </section>
+    {variants.length > 0 && (
+      <section
+        id="variants"
+        class="component-section"
+        aria-labelledby="variants-title"
+      >
+        <h2 id="variants-title">Variants</h2>
+        {variants.map(({ control, instances }) => (
+          <div class="variant">
+            <h3>{control.label}</h3>
+            <ul class="variant-row">
+              {instances.map(({ label, markup }) => (
+                <li>
+                  <div
+                    class="variant-instance"
+                    data-pagefind-ignore
+                    set:html={markup}
+                  />
+                  <span class="variant-label">{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </section>
+    )}
+    {tokenTables.length > 0 && (
+      <section
+        id="tokens"
+        class="component-section"
+        aria-labelledby="tokens-title"
+      >
+        <h2 id="tokens-title">Tokens</h2>
+        <p class="tokens-note">
+          From tproc's store at release {storeRelease}, in the rendered context,
+          as on the <a href={specPage}>spec page</a>. A colour follows this
+          page's theme.
+        </p>
+        {tokenTables.map(({ name, title, rows }) => (
+          <div class="token-set" data-pagefind-ignore>
+            <h3>
+              {title} <code>{name}</code>
+            </h3>
+            <div class="table-scroll">
+              <table class="token-table">
+                <thead>
+                  <tr>
+                    <th scope="col">Token</th>
+                    <th scope="col">Value</th>
+                    <th scope="col">Resolved</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {rows.map(({ name: token, value, resolved }) => (
+                    <tr>
+                      <td>
+                        <code>{token}</code>
+                        <button
+                          type="button"
+                          class="copy-token"
+                          aria-label={`Copy ${token}`}
+                          data-token={token}
+                        />
+                      </td>
+                      <td>
+                        <code>{value}</code>
+                      </td>
+                      <td>
+                        {'role' in resolved ? (
+                          <span class="swatch-cell">
+                            <span
+                              class="swatch"
+                              style={`--swatch: var(${resolved.property})`}
+                            />
+                            <code>{resolved.role}</code>
+                          </span>
+                        ) : (
+                          <code>{resolved.text}</code>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        ))}
+      </section>
+    )}
+    <section
+      id="accessibility"
+      class="component-section"
+      aria-labelledby="accessibility-title"
+    >
+      <h2 id="accessibility-title">Accessibility</h2>
+      <ul class="notes">
+        {entry.accessibility.map(({ icon, title, text }) => (
+          <li>
+            <span class="note-icon" data-icon={icon} aria-hidden="true" />
+            <h3>{title}</h3>
+            <p>{text}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <nav class="neighbours" aria-label="Components" data-pagefind-ignore>
+      <mx-link-card class="previous" href={page.previous.href}>
+        <span class="neighbour-label">Previous</span>
+        <span class="neighbour-title">{page.previous.title}</span>
+      </mx-link-card>
+      <mx-link-card class="next" href={page.next.href}>
+        <span class="neighbour-label">Next</span>
+        <span class="neighbour-title">{page.next.title}</span>
+      </mx-link-card>
+    </nav>
+  </div>
+</Page>
+
+<script>
+  import '../../components/components-entry.ts';
+</script>

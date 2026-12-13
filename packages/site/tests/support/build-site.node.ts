@@ -8,7 +8,8 @@
  * `tests/fixture/dist/`, and the site built from the spec copy's fixture,
  * `tests/fixture/spec-copy/` (`repo:RD-162`), and the site built from the roadmap's
  * fixture, `tests/fixture/roadmap/`, and from a roadmap that the build refuses
- * (`repo:RD-169`).
+ * (`repo:RD-169`), and from content entries that the build refuses
+ * (`repo:RD-172`).
  *
  * The run reads the GitHub star count once, before its first build, and each
  * build inherits it as `MX_STAR_COUNT`, so the builds that the snapshot's rows
@@ -39,6 +40,11 @@ declare module 'vitest' {
      * `null` if that build passed.
      */
     roadmapFailOutput: string | null;
+    /**
+     * The output of the build of the content entries that the build refuses,
+     * or `null` if that build passed.
+     */
+    contentFailOutput: string | null;
   }
 }
 
@@ -49,6 +55,7 @@ type Builds = Readonly<{
   failure: string | null;
   fixtureFailOutput: string | null;
   roadmapFailOutput: string | null;
+  contentFailOutput: string | null;
 }>;
 
 /** Runs `command` in the site, and resolves with its failure, or `null`. */
@@ -114,6 +121,7 @@ async function build(): Promise<Builds> {
       failure: `material-x's build failed\n${materialXFailure}`,
       fixtureFailOutput: null,
       roadmapFailOutput: null,
+      contentFailOutput: null,
     };
   }
 
@@ -125,12 +133,15 @@ async function build(): Promise<Builds> {
     (await run(['aube', 'exec', '--', 'pagefind', '--site', 'dist'])) ??
     (await astroBuild({ outDir: `${FIXTURE}/dist/site-astro` }, OFF)) ??
     // The fixture copy holds none of the roadmap's pages, so that build has
-    // no entries.
+    // no entries, and none of the available components, so it has no content
+    // entries, and its one component has its own icon.
     (await astroBuild(
       { outDir: `${FIXTURE}/dist/spec-copy` },
       {
         SITE_SPEC_COPY: `${FIXTURE}/spec-copy`,
         SITE_ROADMAP: `${FIXTURE}/roadmap-empty`,
+        SITE_COMPONENT_CONTENT: `${FIXTURE}/content-none`,
+        SITE_COMPONENT_ICONS: `${FIXTURE}/spec-copy-icons.ts`,
       },
     )) ??
     (await astroBuild(
@@ -164,6 +175,12 @@ async function build(): Promise<Builds> {
           { outDir: `${FIXTURE}/dist/roadmap-fail` },
           { SITE_ROADMAP: `${FIXTURE}/roadmap-fail`, ...OFF },
         ),
+    contentFailOutput: failure
+      ? null
+      : await astroBuild(
+          { outDir: `${FIXTURE}/dist/content-fail` },
+          { SITE_COMPONENT_CONTENT: `${FIXTURE}/content-fail`, ...OFF },
+        ),
   };
 }
 
@@ -172,8 +189,10 @@ export async function setup(project: TestProject): Promise<void> {
     Partial<Record<typeof BUILD, Promise<Builds>>>;
 
   shared[BUILD] ??= build();
-  const { failure, fixtureFailOutput, roadmapFailOutput } = await shared[BUILD];
+  const { failure, fixtureFailOutput, roadmapFailOutput, contentFailOutput } =
+    await shared[BUILD];
   project.provide('siteBuildFailure', failure);
   project.provide('fixtureFailOutput', fixtureFailOutput);
   project.provide('roadmapFailOutput', roadmapFailOutput);
+  project.provide('contentFailOutput', contentFailOutput);
 }

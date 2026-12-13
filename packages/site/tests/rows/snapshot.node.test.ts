@@ -68,11 +68,17 @@ const NARROW = { width: 412, height: 800 } as const;
 
 /** The site's link elements, by a selector of the instances that it draws. */
 const LINKS = [
-  { name: 'mx-link-button', selector: 'mx-top-app-bar > mx-link-button' },
-  { name: 'mx-link-fab', selector: 'mx-navigation-rail > mx-link-fab' },
+  {
+    name: 'mx-link-button',
+    selector: 'body > mx-top-app-bar > mx-link-button',
+  },
+  {
+    name: 'mx-link-fab',
+    selector: '.frame > mx-navigation-rail > mx-link-fab',
+  },
   {
     name: 'mx-navigation-item',
-    selector: 'mx-navigation-rail > mx-navigation-item',
+    selector: '.frame > mx-navigation-rail > mx-navigation-item',
   },
 ] as const;
 
@@ -191,7 +197,7 @@ describe('PL-1: a link before the upgrade', () => {
     try {
       await expect(
         page
-          .locator('mx-navigation-rail > mx-navigation-item[selected]')
+          .locator('.frame > mx-navigation-rail > mx-navigation-item[selected]')
           .evaluate((element) =>
             element
               .shadowRoot!.querySelector('a')!
@@ -211,7 +217,7 @@ describe('PL-1: a link before the upgrade', () => {
       [
         {
           name: 'mx-navigation-item',
-          selector: 'mx-navigation-bar > mx-navigation-item',
+          selector: 'body > mx-navigation-bar > mx-navigation-item',
         },
         NARROW,
       ],

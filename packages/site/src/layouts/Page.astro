@@ -1,4 +1,5 @@
 ---
+import { readComponentPages } from '../components/pages.ts';
 import { starCount } from '../github.ts';
 import { readRoadmap } from '../roadmap/roadmap.ts';
 import {
@@ -30,13 +31,16 @@ type Props = {
 
 const { title, section, indexMain = true, mainClass } = Astro.props;
 const schemeScript = `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`;
-// The icons of the chrome, of the spec pages and of the roadmap's cards, in
-// one request that every page shares. Google's API takes the names sorted.
+// The icons of the chrome, of the spec pages, of the roadmap's cards and of
+// the components' pages, in one request that every page shares. Google's API
+// takes the names sorted.
 const { columns, shipped } = await readRoadmap();
+const { pages: componentPages, tiles } = await readComponentPages();
 const icons = [
   ...new Set([
     'arrow_back',
     'article',
+    'auto_stories',
     'code',
     'content_copy',
     'dark_mode',
@@ -55,6 +59,17 @@ const icons = [
     ...[...columns.now, ...columns.next, ...columns.later, ...shipped].flatMap(
       ({ icon }) => (icon ? [icon] : []),
     ),
+    ...tiles.map(({ icon }) => icon),
+    ...componentPages.flatMap(({ entry }) => [
+      ...entry.accessibility.map(({ icon }) => icon),
+      // The icons that the previews and the playgrounds draw.
+      ...Array.from(
+        `${entry.preview}${entry.playground.markup}`.matchAll(
+          /<mx-icon\b[^>]*>\s*([a-z0-9_]+)\s*<\/mx-icon>/gu,
+        ),
+        (match) => match[1]!,
+      ),
+    ]),
   ]),
 ].sort();
 const githubLabel =

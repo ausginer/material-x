@@ -1,0 +1,186 @@
+/**
+ * The component pages' content entries (`repo:RD-172` property 12): one
+ * module for each component that has a page, `<name>.ts` in the content
+ * directory, written by hand for a visitor. Its default export is the entry.
+ *
+ * `SITE_COMPONENT_CONTENT` names the content directory, relative to the
+ * site's root, and is `src/components/content` by default.
+ * `SITE_COMPONENT_ICONS` names the module that exports the icons as
+ * `COMPONENT_ICONS`, and is `src/components/icons.ts` by default. The site's
+ * rows build fixture entries and icons through them.
+ */
+import { readdir } from 'node:fs/promises';
+import { relative, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+/** The content directory, relative to the site's root. */
+export const CONTENT_DIR: string =
+  process.env['SITE_COMPONENT_CONTENT'] ?? 'src/components/content';
+
+/** The module of the icons, relative to the site's root. */
+export const ICONS_FILE: string =
+  process.env['SITE_COMPONENT_ICONS'] ?? 'src/components/icons.ts';
+
+/** The icon of each component, by its address, from `file`. */
+export async function readIcons(
+  file: string = ICONS_FILE,
+): Promise<Readonly<Record<string, string>>> {
+  const module = (await import(
+    /* @vite-ignore */ pathToFileURL(resolve(process.cwd(), file)).href
+  )) as { COMPONENT_ICONS: Readonly<Record<string, string>> };
+
+  return module.COMPONENT_ICONS;
+}
+
+/** One accessibility note: an icon, a title and at most two sentences. */
+export type AccessibilityNote = Readonly<{
+  /** A Material Symbols icon, by its name. */
+  icon: string;
+  title: string;
+  text: string;
+}>;
+
+export type ContentEntry = Readonly<{
+  /** One sentence, written for a visitor. */
+  summary: string;
+  /** The tile's preview: material-x elements, which the page makes `inert`. */
+  preview: string;
+  playground: Readonly<{
+    markup: string;
+    /** The tag of the subject, the markup's first element of that tag. */
+    subject: string;
+  }>;
+  /** The subject's attributes that the playground has no control for. */
+  omitted?: readonly string[];
+  /** The name of an attribute's absence, by the attribute, _Default_ if none. */
+  absences?: Readonly<Record<string, string>>;
+  /** The names of the token sets in tproc's store, such as `md.comp.button`. */
+  tokenSets: readonly string[];
+  accessibility: readonly AccessibilityNote[];
+}>;
+
+/** An entry with its file, relative to the site's root. */
+export type ContentFile = Readonly<{ file: string; entry: ContentEntry }>;
+
+/** Each entry of `dir`, by its component's name. */
+export async function readContentEntries(
+  dir: string = CONTENT_DIR,
+): Promise<ReadonlyMap<string, ContentFile>> {
+  const root = resolve(process.cwd(), dir);
+  const names = (await readdir(root)).filter((name) => name.endsWith('.ts'));
+
+  return new Map(
+    await Promise.all(
+      names.map(async (name) => {
+        const path = resolve(root, name);
+        const module = (await import(
+          /* @vite-ignore */ pathToFileURL(path).href
+        )) as { default: ContentEntry };
+
+        return [
+          name.slice(0, -'.ts'.length),
+          { file: relative(process.cwd(), path), entry: module.default },
+        ] as const;
+      }),
+    ),
+  );
+}
+
+/** What the checks of the content read, beside the entries. */
+export type ContentFacts = Readonly<{
+  /** The components with a page: each one's address and elements. */
+  pages: ReadonlyArray<
+    Readonly<{ address: string; elements: readonly string[] }>
+  >;
+  /** Every component's address. */
+  addresses: readonly string[];
+  /** The attributes of each element's declaration, by its tag name. */
+  attributes: ReadonlyMap<string, readonly string[]>;
+  hasTokenSet: (name: string) => boolean;
+  icons: Readonly<Record<string, string>>;
+  /** The content directory, relative to the site's root. */
+  dir: string;
+  /** The module of the icons, relative to the site's root. */
+  iconsFile: string;
+}>;
+
+/** A component's name: the last segment of its address. */
+export function nameOf(address: string): string {
+  return address.slice(address.lastIndexOf('/') + 1);
+}
+
+/**
+ * Throws, naming the component and the file, when a component with a page has
+ * no entry, when an entry names a component without a page, when a subject
+ * isn't one of its component's elements, when an entry names an attribute
+ * that its subject's declaration doesn't have, when a token set isn't in
+ * tproc's store, or when a component has no icon.
+ */
+export function checkContent(
+  entries: ReadonlyMap<string, ContentFile>,
+  {
+    pages,
+    addresses,
+    attributes,
+    hasTokenSet,
+    icons,
+    dir,
+    iconsFile,
+  }: ContentFacts,
+): void {
+  for (const { address } of pages) {
+    if (!entries.has(nameOf(address))) {
+      throw new Error(
+        `${address} has a page and no content entry: write packages/site/${dir}/${nameOf(address)}.ts`,
+      );
+    }
+  }
+
+  for (const [name, { file }] of entries) {
+    const page = pages.find(({ address }) => nameOf(address) === name);
+
+    if (!page) {
+      throw new Error(
+        `components/${name} has no page, and packages/site/${file} is its content entry: remove it`,
+      );
+    }
+
+    const { entry } = entries.get(name)!;
+    const { subject } = entry.playground;
+
+    if (!page.elements.includes(subject)) {
+      throw new Error(
+        `${page.address}'s playground has the subject ${subject}, which isn't one of its elements: change packages/site/${file}`,
+      );
+    }
+
+    const declared = attributes.get(subject) ?? [];
+
+    for (const attribute of [
+      ...(entry.omitted ?? []),
+      ...Object.keys(entry.absences ?? {}),
+    ]) {
+      if (!declared.includes(attribute)) {
+        throw new Error(
+          `${page.address}'s content entry names the attribute ${attribute}, which ${subject} doesn't declare: change packages/site/${file}`,
+        );
+      }
+    }
+
+    for (const set of entry.tokenSets) {
+      if (!hasTokenSet(set)) {
+        throw new Error(
+          `${page.address}'s content entry names the token set ${set}, which tproc's store doesn't hold: change packages/site/${file}`,
+        );
+      }
+    }
+  }
+
+  for (const address of addresses) {
+    if (!icons[address]) {
+      throw new Error(
+        `${address} has no icon: add it in packages/site/${iconsFile}`,
+      );
+    }
+  }
+}

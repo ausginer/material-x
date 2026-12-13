@@ -101,7 +101,7 @@ export function record(name: string): void {
 
 /**
  * Waits, at most `bound` ms, for every element to be defined, the fonts to
- * load and the animations to end, and reports what is still not at rest. It
+ * load and the animations to end, but a sheet's infinite ones, and reports what is still not at rest. It
  * presses, focuses, scrolls and opens nothing.
  */
 export async function checkRest(bound: number): Promise<Unrest> {
@@ -143,8 +143,15 @@ export async function checkRest(bound: number): Promise<Unrest> {
     }),
   ]);
 
+  // A CSS animation that a sheet declares and that never ends, such as a
+  // loading indicator's, is the page's steady state (`repo:RD-175` property
+  // 1). A script's animation, an infinite one included, holds off rest.
   const isRunning = (animation: Animation) =>
-    animation.playState === 'running' || animation.pending;
+    (animation.playState === 'running' || animation.pending) &&
+    !(
+      animation instanceof CSSAnimation &&
+      animation.effect?.getComputedTiming().iterations === Infinity
+    );
 
   while (
     document.getAnimations().some(isRunning) &&

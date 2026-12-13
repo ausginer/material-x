@@ -17,9 +17,10 @@ async function listPages(): Promise<string[]> {
 
 describe('G2: no client runtime', () => {
   it('should build each stub page and 404.html', async () => {
-    // A spec page's routes are SP1's (`repo:RD-162` property 1).
+    // A spec page's routes are SP1's (`repo:RD-162` property 1), and a
+    // component page's CC1's (`repo:RD-172`).
     const pages = (await listPages()).filter(
-      (page) => !/^spec\/.+\/index\.html$/u.test(page),
+      (page) => !/^(?:spec|components)\/.+\/index\.html$/u.test(page),
     );
 
     expect(pages).toEqual([
@@ -32,7 +33,7 @@ describe('G2: no client runtime', () => {
     ]);
   });
 
-  it('should have no island and no script but the inline scheme script, the site entry, and on a spec page the spec entry', async () => {
+  it('should have no island and no script but the inline scheme script, the site entry, and on a spec page or a component page its entry', async () => {
     const entries = new Set<string>();
     const specEntries = new Set<string>();
     const paths = await listPages();
@@ -44,14 +45,16 @@ describe('G2: no client runtime', () => {
         ...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gu),
       ];
       // The spec's pages and `/spec/` also load the spec's own entry
-      // (`repo:RD-162` property 8).
+      // (`repo:RD-162` property 8), and the components' pages theirs
+      // (`repo:RD-172` property 15).
       const isSpec = paths[index]!.startsWith('spec/');
+      const hasEntry = isSpec || paths[index]!.startsWith('components/');
 
       expect(html).not.toContain('astro-island');
       expect(scripts.map(([, attributes]) => attributes)).toEqual([
         '',
         expect.stringMatching(ENTRY),
-        ...(isSpec ? [expect.stringMatching(ENTRY)] : []),
+        ...(hasEntry ? [expect.stringMatching(ENTRY)] : []),
       ]);
       expect(scripts[0]?.[2]).toContain(applyStoredScheme.name);
       expect(scripts[0]?.[2]).toContain(JSON.stringify(SCHEME_KEY));
