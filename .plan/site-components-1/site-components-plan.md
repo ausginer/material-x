@@ -42,6 +42,7 @@ All at `b0e41a563` unless named otherwise.
 6. **The entry's script** of property 15, and Pagefind's section _Components_.
 7. **Rows and witnesses** as below, in the site's suite.
 8. **The rest check of `RD-175`,** with [its rows](#the-snapshot-at-rest-with-an-infinite-animation). _(Added 2026-12-13.)_
+9. **CG3,** a row that no finite animation runs on any built page's first frames, as [its section](#no-finite-animation-on-load) says. _(Added 2026-12-13.)_
 
 ## What S3 doesn't build
 
@@ -84,12 +85,13 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 | CS1 | **The status fact.** `/spec/components/buttons/`'s facts say _available_ and link `/components/buttons/`. The spec page of a component without elements in the real build, such as `components/carousel`, says its status as text with no link |
 | CG1 | **No jump, no flash, no runtime.** On `/components/` and `/components/buttons/`, at 599px and 1280px, `RD-139` property 4 holds for the filter, the tiles and their previews, the header card's links, the section bar, the playground's elements and controls and the variants, as S2's SP16 measures them. The pages carry no Astro runtime and no script but the site's entries (S1's G2) |
 | CG2 | **Search.** A word that is only in `/components/buttons/`'s summary or accessibility notes finds that page, with the section _Components_. A word that is only in its code or its token tables finds no component page |
+| CG3 | **No finite animation on load.** On every page that the build writes, at 1280px, with scripts on and with scripts off, `document.getAnimations()` holds no animation but an infinite CSS animation (`RD-175` property 1) from the first frame that draws the page until two frames after the load event and, with scripts on, after every material-x element that the page draws is defined. A transition, a CSS animation with a finite iteration count and an animation that a script starts all count, and so does one that starts and ends inside that window. _(Added 2026-12-13.)_ |
 
-**Witnesses,** each a mutation that removes a row's mechanism and fails its row: one tile left out, and a group's count from all its components (CP1); Segmented buttons leading to its Material page (CP2); a preview without `inert` (CP3); the filter hiding tiles and not their empty groups, and the choice stored (CP4); the date written in the page (CP5); a page for a component without elements (CC1); the import line without `.js` (CC2); gzip in place of Brotli (CC3); the scroll's selection removed (CC4); controls listed in the entry (CC5); the code not updated on a change (CC6); the absence left out of a variant row (CC7); a swatch drawn from the store's light value (CC8); previous and next in the tree's order reversed (CC9); `aria-current` left out (CC10); each check of property 12 made a no-op, one at a time (CC11); the 840px query removed (CC12); the fact's link on every component (CS1); the previews' elements left out of the serialization (CG1); the page's code outside `data-pagefind-ignore` (CG2).
+**Witnesses,** each a mutation that removes a row's mechanism and fails its row: one tile left out, and a group's count from all its components (CP1); Segmented buttons leading to its Material page (CP2); a preview without `inert` (CP3); the filter hiding tiles and not their empty groups, and the choice stored (CP4); the date written in the page (CP5); a page for a component without elements (CC1); the import line without `.js` (CC2); gzip in place of Brotli (CC3); the scroll's selection removed (CC4); controls listed in the entry (CC5); the code not updated on a change (CC6); the absence left out of a variant row (CC7); a swatch drawn from the store's light value (CC8); previous and next in the tree's order reversed (CC9); `aria-current` left out (CC10); each check of property 12 made a no-op, one at a time (CC11); the 840px query removed (CC12); the fact's link on every component (CS1); the previews' elements left out of the serialization (CG1); the page's code outside `data-pagefind-ignore` (CG2); finding A's fix reverted, which fails CG3 on `/components/` and `/components/checkbox/`, with scripts on and with scripts off (CG3).
 
-**Engines.** CC12 and CG1 read layout and media queries, and CP3 reads `inert`, which engines implement differently. S3 asks for a feature proof, and its rows run in the three engines' jobs.
+**Engines.** CC12 and CG1 read layout and media queries, CP3 reads `inert`, and CG3 reads when an engine starts an element's animations, which engines implement differently. S3 asks for a feature proof, and its rows run in the three engines' jobs.
 
-**Measured and reported, not budgeted:** each page's HTML as Astro writes it and after the snapshot, raw and after gzip; what each page loads as script, raw and after gzip; and the time that measuring the sizes adds to the site's build.
+**Measured and reported, not budgeted:** each page's HTML as Astro writes it and after the snapshot, raw and after gzip; what each page loads as script, raw and after gzip; the time that measuring the sizes adds to the site's build; and the time that CG3 adds to the site's rows in Chromium.
 
 ## The snapshot at rest with an infinite animation
 
@@ -108,6 +110,25 @@ _Added 2026-12-13, with [`repo:RD-175`](../decisions/RD-175.md)._ `mx-loading-in
 
 **Stop for the architect if** CR4 fails unmutated in an engine, or its witness can't make it fail in an engine; CR3 fails with an indicator's page in the build; or a page reaches rest only because an animation that isn't an infinite CSS animation is exempt.
 
+## No finite animation on load
+
+_Added 2026-12-13, on a proposal that Mx Architect Explainer forwarded at the owner's request and that the owner confirmed in chat, relayed by the coordinator._ The checkbox's reveal plays on its first render and again at its upgrade, so the checked boxes of `/components/`'s Checkbox tile and of `/components/checkbox/` draw a check in motion on load. That is finding A, which Mx Architect B registers against material-x. CG1 reads only `/components/` and `/components/buttons/`, and it reads boxes, so it doesn't see the reveal. CG3 reads every page that the build writes.
+
+- **CG3 reads properties that are already decided.** `RD-143` property 3 gives a serialized element, from the first frame that draws it, the drawing that it has after its upgrade, and property 4 lets the upgrade draw no frame that shows it otherwise. `RD-139` property 4 lets a box change after the upgrade only through an element's own transition of a state that a script sets, and the site has no such state (`RD-143` property 3). A finite animation that runs on load draws frames that the page at rest doesn't have, before the upgrade or at it. So CG3 is a row of those properties, which `RD-172` property 15 applies to S3's pages, read over every page of the build. No decision changes.
+- **It is among `RD-172`'s rows, beside CG1, and not under `RD-175`.** `RD-175`'s properties say what rest requires of the snapshot, and its rows read the build's rest check. CG3 reads what a visitor's browser draws on load, which is what CG1 reads on two pages.
+- **One notion of a finite animation.** CG3 exempts what `RD-175` property 1 exempts from rest, an infinite CSS animation that a sheet declares, and nothing else, so a change of that notion changes both. An infinite CSS animation that the upgrade restarts is CR4's to read.
+- **The reading starts with the page.** A reveal can end before the load event, and an instrument that reads only after it misses the reveal. So in each state the reading starts at the page's first frame. With scripts off, the row may read the page with the site's `customElements.define` calls held back, as `packages/site/tests/support/snapshot.ts`'s `held` state holds them: the page then runs a script of the row's own from its first frame and draws its material-x elements as a reader without scripts sees them.
+- **It is cheap.** One width and two loads a page. The time that it adds is measured and reported.
+
+**The order of work against finding A's fix:**
+
+1. S3 writes CG3 at step 5 or earlier, and keeps the checked boxes, as the owner told S3's implementer. Until finding A's fix is on this branch, CG3 fails on `/components/` and `/components/checkbox/`. That failure is the row reading the defect, and S3 records it and doesn't work around it: no page, element or animation is exempted, no checkbox is unchecked, and the rest check doesn't change.
+2. Finding A's fix is material-x's, in its own unit and pull request. S3 changes no material-x file for it.
+3. Once the fix is on `main`, S3 merges `main` into this branch. CG3 then passes unmutated, and the fix reverted in S3's tree fails CG3 on both pages, with scripts on and with scripts off. S3's report holds both readings.
+4. S3's pull request isn't proposed for merging before then: `verify` fails on CG3 until the fix is in, and the owner merges S3 only after the checkbox is fixed.
+
+**Stop for the architect if,** with finding A's fix in, CG3 fails unmutated on a page or through an element other than the checkbox; a page fails it only through a transition of a state that the page's script sets after the upgrade, which `RD-139` property 4 allows; the reading can't start at the page's first frame in an engine; or finding A's fix reverted doesn't fail CG3 in one of the two states.
+
 ## Order of work
 
 S3 reads `RD-169`'s status, mapping and components, which are on #735's branch. Its implementation starts once #735 is on `main`, by merging `main` into this branch. If the owner wants it sooner, the branch merges `origin/repo/site-roadmap-1`, and its pull request's base is that branch, as [_Stacks_](../../.agents/docs/agent-workflow.md#stacks) says.
@@ -120,6 +141,8 @@ S3 reads `RD-169`'s status, mapping and components, which are on #735's branch. 
 
 `RD-175`'s rest check and CR1 to CR4 go in before the first build that holds an indicator's page, at any step. _(Added 2026-12-13.)_
 
+CG3 goes in at step 5 or earlier, and S3 merges only after finding A's fix, in the order that [its section](#no-finite-animation-on-load) gives. _(Added 2026-12-13.)_
+
 ## Stop for the architect if
 
 - a material-x element of a page can't do what a row needs, or a preview or an instance draws differently once the snapshot has serialized it;
@@ -127,6 +150,12 @@ S3 reads `RD-169`'s status, mapping and components, which are on #735's branch. 
 - a page's HTML after the snapshot is more than 150 kB after gzip;
 - a component with a page has a subject that no attribute control fits, so that its playground would need controls of its own;
 - the build needs the network.
+
+**The text field's value.** _(Dated 2026-12-13.)_ The first condition above fired on `mx-text-field`: a field with a `value` draws differently once the snapshot has serialized it. That is finding B, which Mx Architect B registers against material-x. S3's implementer dropped the value from the Text fields entry's preview. The ruling:
+
+- **The stopgap is accepted.** No property of `RD-172` asks an entry for a value. Read in S3's working tree on 2026-12-13, `76d5a5372` and its uncommitted changes: the entry of `/components/text-fields/` (the copy's `components/text-fields`) gives `mx-text-field` no `value`, in its preview or in its playground's markup. `value` is a `string` attribute in material-x's manifest, so the playground has no control for it (property 7), no variant row draws a field with one (property 8), and the code block shows the markup without it. A value that a visitor types into the live playground isn't serialized. So no text field that the build serializes on an S3 page has a value.
+- **Until finding B's fix is on this branch,** no entry gives an `mx-text-field` a `value`, and the feature proof checks it. S3 doesn't wait for the fix.
+- **After the fix,** an entry may give the field a value again, in any unit. That unit's rows show that the serialized field draws as it does after its upgrade.
 
 ## The owner's question
 
