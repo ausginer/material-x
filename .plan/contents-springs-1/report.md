@@ -61,3 +61,19 @@ Brotli, from `size-limit --json` on the head and on b0b7ce0c5's `src`, on the sa
 | `complete`                  | 52198 | 52224 | +26    |
 
 `size-limit` exited 0 on both trees, so no row is over its budget.
+
+## The feature proof's findings
+
+Repairs of [the feature proof](../reviews/contents-springs-1/feature-proof-claude.md) at `7ca30cd15`, in `02a007486`, run in Chromium on 2026-12-13.
+
+- **reviewer-1.** `tests/settle-animations.browser.test.ts` settles an `mx-list-button-item` in an `mx-sortable-list`, whose `:host` rule transitions `--_level` with the list's drag duration (`RD-168` property 6). The row reads the item's style, sets `--_container-elevation: 8` on it, and reads again, so the transition starts after the first style read. The row's comment names that transition. Unmutated, it passes. Under the review's M8, with `settleAnimations` not reading the element's own animations, it fails and finds `--_level` running.
+- **reviewer-2.** `countDrawnSizes` in `tests/support/drawn-sizes.ts` starts counting once `input` resolves. A size delivered while `input` runs isn't counted, and the first count compares with it. The JSDoc says so. #728's three witness rows (`-t 728`) pass in Firefox and Chromium. The change only removes counted frames, so a row that failed under a mutation still fails.
+
+## Merge of `main` at `b0e41a563`
+
+`b63f51a16` merges #727 and #713. #727 makes the switch call `usePress`, and adds its `key` to the press module.
+
+- **`press.ts`, the JSDoc's first paragraph:** main names the switch and `repo:RD-165`, and this unit names `element` as what moves. The paragraph keeps both. This unit's paragraph on why `element` has a box follows it unchanged, and main's `key` lines merged without a conflict.
+- **`switch.ts`:** the switch gives its host as `element`, `usePress(this, this, activator, …)`, because its host has a box (`RD-168` property 6, the plan's work list, item 1). Main's call had the old signature and would not typecheck.
+
+After the merge, 48 browser files of the switch, the buttons, the button group, the FAB, the list items' press, `core/animations`, `settle-animations`, `private-properties` and `reduced-motion` give 1785 passing rows in Chromium, and typecheck passes.
