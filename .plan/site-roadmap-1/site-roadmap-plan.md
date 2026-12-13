@@ -142,6 +142,8 @@ Ruled on 2026-12-13 by the architect, on the coordinator's task, from the implem
 
 **What the implementation owes:** point 1's mapping and its comment, with the report's count and any row that reads the real count; point 2's two messages. Points 3 and 4 stand as built.
 
+**Ruled 2026-12-13 by the architect, on the coordinator's task, after point 1 was implemented at `c431e7bc4`:** point 1's reason holds for the Navigation drawer too, so the drawer is available through `mx-navigation-rail`. The copy's index leaves the drawer out because Material 3 Expressive no longer recommends it, and names instead _"an expanded navigation rail, which has mostly the same functionality of the navigation drawer and adapts better across breakpoints"_ (`m3-spec/index.md`). `mx-navigation-rail` draws the rail collapsed and expanded (`repo:RD-105`). The mapping gives the drawer the rail's two elements, `mx-navigation-rail` and `mx-navigation-item`, as it gives the rail, and the map counts 29 of 36 on the reading of 2026-12-13. The rail's modal expanded form isn't built (`repo:RD-110` property 6), but a component is available when material-x declares one of its elements (`RD-169` property 5), as Segmented buttons are without the baseline's look. Point 1 found this case and ruled on Segmented buttons alone; this ruling completes it. **What the implementation owes:** the drawer's line in the mapping, with a comment that quotes the index's reason, as Segmented buttons' does; the report's count; and any row that reads the real count.
+
 ## Not read
 
 - The board's dark pass and the other boards, which S5's page shares through S1's chrome.
