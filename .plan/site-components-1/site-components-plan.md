@@ -7,7 +7,7 @@ The plan of [`repo:RD-172`](../decisions/RD-172.md), for #736. It holds the read
 - **`/components/` has a tile for each of the copy's 36 components,** in the copy's groups, filtered by status. A tile leads to the component's page, or to its spec page when material-x doesn't have it yet.
 - **Each available component whose page the copy holds has `/components/<name>/`,** 27 on the reading of 2026-12-13. The page has a header card, a section bar of link tabs, a playground whose controls come from the manifest, variants, tokens from tproc's store, accessibility notes, and previous and next.
 - **What a visitor reads is written by hand,** in one content entry per page. What material-x declares is generated: the elements, the imports, the sizes, the controls and the variants.
-- **One question for the owner,** [S3-Q1](#the-owners-question): whether a material-x unit that gives a component its first element writes that component's entry.
+- **One question for the owner,** [S3-Q1](#the-owners-question): whether a material-x unit that gives a component its first element writes that component's entry. **The owner answered (a) on 2026-12-13:** it does, in its own pull request.
 
 ## Inputs
 
@@ -118,11 +118,14 @@ A component becomes available when material-x's build declares its first element
 - **(b)** An available component without an entry has a page generated from the manifest alone: its first element with its default slot's text, the generated controls and no notes. A later site unit writes the entry. A material-x unit touches no site file, but the page is thin until then, and the build can't tell an entry that was forgotten from one that is due.
 - **(c)** An available component without an entry has no page yet, and its tile leads to its spec page with its status _available_. Nothing is thin, but an available component is shown as though it weren't.
 
-Until the owner answers, the plan and `RD-172` property 12 read (a).
+**Answered on 2026-12-13 by the owner,** relayed by the coordinator: **(a).** A material-x unit that gives a component its first element writes that component's content entry in its own pull request, and `RD-172` property 12 cites the answer. Until then, the plan and property 12 read (a) as the recommendation, so no property, row or step of work changes.
+
+- **Enforced in that unit's pull request.** `verify` runs the site's rows on every pull request that changes source, and they build the site, so a missing entry fails that pull request, naming the component and the file (CC11).
+- **Before S3 merges,** `main` has no content directory. S3 writes the entry of each component that is available when it merges, and its build names any component that a merge of `main` makes available, as step 1 of the order of work does for the 27.
 
 ## Issues
 
-- **#736's description** still holds, and its size stays _large_.
+- **#736's description** still holds, and its size stays _large_. _(Dated 2026-12-13, at S3-Q1's answer:)_ except its words _"code tabs"_. S3's playground shows one HTML snippet, and the code card with tabs is S4's ([_What S3 doesn't build_](#what-s3-doesnt-build)). The coordinator corrects the description.
 - **S5's ruling on Segmented buttons applies to the Navigation drawer as well.** The copy leaves the drawer out for the expanded navigation rail, which `mx-navigation-rail` draws (`repo:RD-105`). The coordinator may route it to #735. It changes S5's mapping and the counts, and none of S3's properties.
 
 ## Not read
