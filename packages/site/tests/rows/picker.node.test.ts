@@ -394,6 +394,8 @@ describe('PK3: the popover', () => {
     });
   });
 
+  // Firefox's and WebKit's popovers return focus to the icon themselves, so
+  // without the picker's `palette.focus()` the row fails in Chromium alone.
   it('should close on Escape and return focus to the palette icon', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
@@ -401,9 +403,13 @@ describe('PK3: the popover', () => {
 
       await expect(isOpen(page)).resolves.toBe(false);
       await expect(readFocus(page)).resolves.toBe('mx-icon-button.palette');
-      await expect(
-        page.locator('mx-icon-button.palette').getAttribute('aria-expanded'),
-      ).resolves.toBe('false');
+      // `toggle`, which updates the attribute, is dispatched in a task after
+      // the popover closes.
+      await expect
+        .poll(() =>
+          page.locator('mx-icon-button.palette').getAttribute('aria-expanded'),
+        )
+        .toBe('false');
     });
   });
 
@@ -641,6 +647,19 @@ const BAD_ENTRIES: Readonly<Record<string, (entry: StoredEntry) => object>> = {
       surface: ['red;} body{display:none', '#000000'],
     },
   }),
+  // A comma-joined comparison would take the name for the two roles.
+  'two roles in one name': ({ colors, ...entry }) => {
+    const [[first, pair], [second], ...rest] = Object.entries(colors) as [
+      [string, unknown],
+      [string, unknown],
+      ...Array<[string, unknown]>,
+    ];
+
+    return {
+      ...entry,
+      colors: Object.fromEntries([[`${first},${second}`, pair], ...rest]),
+    };
+  },
   'a name outside the roles': (entry) => ({
     ...entry,
     colors: { ...entry.colors, 'Surface;x': ['#000000', '#000000'] },
@@ -746,6 +765,9 @@ describe('PK10: swatches', () => {
     });
   });
 
+  // Chromium and Firefox match `:focus-visible` on the radio after the arrow
+  // key, and WebKit doesn't, so the picker's `.keyed` draws the ring there:
+  // without it the row fails in WebKit alone.
   it('should draw a focus ring on an element that is not clipped', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
@@ -763,14 +785,14 @@ describe('PK10: swatches', () => {
           };
 
           return {
-            focusVisible: radio.matches(':focus-visible'),
+            focused: document.activeElement === radio,
             label: read(radio.closest('label')!),
             shape: read(radio.parentElement!.querySelector('.shape')!),
           };
         });
 
       expect(ring).toEqual({
-        focusVisible: true,
+        focused: true,
         label: { outlineStyle: 'solid', outlineWidth: '3px', clipPath: 'none' },
         shape: {
           outlineStyle: 'none',
@@ -778,6 +800,23 @@ describe('PK10: swatches', () => {
           clipPath: expect.stringMatching(/^polygon\(/u),
         },
       });
+    });
+  });
+
+  it('should draw no focus ring on a swatch that a pointer chooses after an arrow key', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.keyboard.press('ArrowRight');
+      await chooseSeed(page, 'violet');
+
+      await expect(
+        page
+          .locator('#picker input[value="violet"]')
+          .evaluate((radio) => [
+            document.activeElement === radio,
+            getComputedStyle(radio.closest('label')!).outlineStyle,
+          ]),
+      ).resolves.toEqual([true, 'none']);
     });
   });
 });

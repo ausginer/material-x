@@ -87,3 +87,12 @@ Of each page's 23.7 kB of raw growth, 20.6 kB is the palette icon's shadow root 
 - The rows ran in Chromium only. The plan asks for a feature proof in the three engines, because the rows involve the top layer, light dismiss, focus, storage and `light-dark()`.
 - The probes and the measurement read one build, at one viewport, from a local server.
 - Home's bar, PK12 and `RD-170` property 9 are left to S4.
+
+## Remediation of the feature proof
+
+On the [feature proof](../reviews/site-picker-1/feature-proof-claude.md) at `aaecb81b7`, from `1eb8db7b4`, on 2026-12-13. Evidence: [`checks/remediation-732.txt`](checks/remediation-732.txt).
+
+- **reviewer-1, PK10's ring in WebKit.** The seeds stay a native radio group. WebKit doesn't match `:focus-visible` on a radio that an arrow key focuses, so an arrow key's `keydown` in the group adds `.keyed` to it, and a `pointerdown` removes the class. `.keyed .swatch:has(:focus)` draws the same ring and state layer as `.swatch:has(:focus-visible)`. PK10's ring row reads that the radio has focus and that the label draws the ring, in place of the engine's `:focus-visible`. A new PK10 row reads that a swatch chosen with the pointer after an arrow key has no ring. PK10 passes in the three engines. Without `.keyed` it fails in WebKit alone, and the row says why. Without the removal on `pointerdown`, the new row fails.
+- **reviewer-2, a name that hides two roles.** `applyStoredTheme` compares the entry's names with the build's roles one by one, and their counts. PK8 has an entry whose first two roles share one name, joined by a comma. The comma-joined comparison fails that row in Chromium, Firefox and WebKit. The head script grows by that comparison, and its size isn't measured again here.
+- **reviewer-3, PK3's Escape row.** The row says that Firefox's and WebKit's popovers return focus to the icon themselves, so removing `palette.focus()` fails it in Chromium alone.
+- **PK3's Escape row polls `aria-expanded`.** With the change, it failed in 3 of 8 Chromium runs, because it read the attribute once, before the popover's `toggle` task had run. It now polls, and R3, the attribute not updated on `toggle`, still fails PK3 in the three engines.

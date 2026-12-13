@@ -85,6 +85,19 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
 
   const radios =
     popover.querySelectorAll<HTMLInputElement>('input[name="seed"]');
+  const seeds = popover.querySelector<HTMLElement>('.seeds')!;
+
+  // WebKit doesn't match `:focus-visible` on a radio that an arrow key focuses,
+  // so the group notes that an arrow key moved the focus, until the next press,
+  // and its focused swatch then draws the ring (`repo:RD-170` property 8).
+  seeds.addEventListener('keydown', ({ key }) => {
+    if (key.startsWith('Arrow')) {
+      seeds.classList.add('keyed');
+    }
+  });
+  seeds.addEventListener('pointerdown', () => {
+    seeds.classList.remove('keyed');
+  });
   const group = popover.querySelector('mx-connected-button-group')!;
   const text = popover.querySelector('.selection')!;
 

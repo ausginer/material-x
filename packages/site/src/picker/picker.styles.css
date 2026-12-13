@@ -56,7 +56,10 @@
   border-radius: 50%;
 }
 
-.swatch:has(:focus-visible) {
+/* An arrow key's focus, which `.keyed` notes where WebKit's `:focus-visible`
+ * doesn't. */
+.swatch:has(:focus-visible),
+.keyed .swatch:has(:focus) {
   outline: 3px solid var(--md-sys-color-secondary);
   outline-offset: 2px;
 }
@@ -97,6 +100,7 @@
 }
 
 .swatch:has(:focus-visible) .shape::after,
+.keyed .swatch:has(:focus) .shape::after,
 .swatch:active .shape::after {
   opacity: 0.1;
 }
