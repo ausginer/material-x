@@ -1,19 +1,19 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "issues": [
     {
       "issue": 531,
-      "status": "In progress",
-      "state": "open",
-      "stateReason": null,
-      "closedAt": null
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-13T00:04:00Z"
     },
     {
       "issue": 520,
-      "status": "In progress",
-      "state": "open",
-      "stateReason": null,
-      "closedAt": null
+      "status": "Done",
+      "state": "closed",
+      "stateReason": "completed",
+      "closedAt": "2026-12-13T00:04:02Z"
     },
     {
       "issue": 174,

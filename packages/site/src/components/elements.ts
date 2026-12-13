@@ -51,6 +51,13 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   'components/sliders': ['mx-slider'],
   'components/snackbar': ['mx-snackbar'],
   'components/switch': ['mx-switch'],
+  'components/tabs': [
+    'mx-tabs',
+    'mx-link-tabs',
+    'mx-tab',
+    'mx-link-tab',
+    'mx-tab-panel',
+  ],
   'components/text-fields': ['mx-text-field', 'mx-multiline-text-field'],
   'components/tooltips': ['mx-tooltip', 'mx-rich-tooltip'],
 };
