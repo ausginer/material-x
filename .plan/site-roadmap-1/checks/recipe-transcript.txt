@@ -48,3 +48,23 @@ A scratch roadmap.json with the entries #531 and #999999, in a scratch directory
                  "description":{"raw":"Closed; set only by the project's workflows", ...},"color":"PURPLE"}}]
     its content: content_type Issue, repository_url https://api.github.com/repos/ausginer/material-x,
       state closed, state_reason completed, closed_at 2026-11-18T09:43:20Z
+
+## The second run, 2026-12-13, after merging main
+
+The first attempt, with the address's unauthenticated limit spent:
+
+    $ cd packages/site && node src/roadmap/read-board.ts
+    Error: GET https://api.github.com/orgs/ausginer/projectsV2/1/fields: 403 {"message":"API rate limit exceeded for <address>. ..."}
+    $ curl -s https://api.github.com/rate_limit
+    "core": { "limit": 60, "remaining": 0, "reset": 1797120609, ...   (2026-12-13T00:10:09Z)
+
+After the reset:
+
+    $ aube exec just roadmap
+    node src/roadmap/read-board.ts
+    roadmap: 20 issues read into /workspaces/worktrees/c/packages/site/roadmap-reading.json
+
+The issues whose reading changed:
+
+    #531 Done closed completed 2026-12-13T00:04:00Z
+    #520 Done closed completed 2026-12-13T00:04:02Z

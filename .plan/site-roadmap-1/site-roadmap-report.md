@@ -1,6 +1,6 @@
 # The site's unit S5, the Roadmap page: the implementer's report
 
-Written by the implementer on 2026-12-13, on `repo/site-roadmap-1` from `2c67c7894`, for #729 and [`repo:RD-169`](../decisions/RD-169.md), against the [plan](site-roadmap-plan.md).
+Written by the implementer on 2026-12-13, on `repo/site-roadmap-1` from `2c67c7894` and `origin/main` at `b0e41a563` merged into it, for #729 and [`repo:RD-169`](../decisions/RD-169.md), against the [plan](site-roadmap-plan.md).
 
 ## Done
 
@@ -17,7 +17,7 @@ The plan's five steps, in `53593204a`, with rows RM1 to RM11 in `packages/site/t
 
 The global setup builds two more sites with `MX_SNAPSHOT=off`: the roadmap's fixture, `tests/fixture/roadmap/`, and a roadmap with two entries for one issue, `tests/fixture/roadmap-fail/`, whose build RM4 reads as failed. The build of the spec copy's fixture reads `tests/fixture/roadmap-empty/`, because the fixture copy holds none of the real entries' pages.
 
-The page with the first entries, at 1280px: three cards in _Now_, three in _Next_, five in _Later_, six shipped, and _26/36 available_ and _1 in progress_ (Tabs) on the map.
+The page with the first entries and the reading of 2026-12-13: one card in _Now_, #174; three in _Next_; five in _Later_; six shipped, #531, #520, #680, #190, #681 and #669; and _27/36 available_ and _0 in progress_ on the map. Before #531 and #520 closed, the reading of 2026-12-12 drew three cards in _Now_, and _26/36_ and _1 in progress_, Tabs.
 
 ## The mapping
 
@@ -55,7 +55,7 @@ Which elements belong to which component, as `src/components/elements.ts` holds 
 | Sliders | `mx-slider` |
 | Snackbar | `mx-snackbar` |
 | Switch | `mx-switch` |
-| Tabs | — |
+| Tabs | `mx-tabs`, `mx-link-tabs`, `mx-tab`, `mx-link-tab`, `mx-tab-panel` |
 | Text fields | `mx-text-field`, `mx-multiline-text-field` |
 | Toolbars | — |
 | Tooltips | `mx-tooltip`, `mx-rich-tooltip` |
@@ -64,13 +64,14 @@ The choices where a component had more than one candidate:
 
 - **An element in two components.** `mx-fab` and `mx-link-fab` are the FAB and, with `extended`, the extended FAB, so both components are available. `mx-navigation-item` is the bar's and the rail's item.
 - **`mx-select` and `mx-option` are Menus',** as the plan's entry for #418 names `components/menus`.
-- **Segmented buttons have no elements.** Material 3 Expressive replaces them with connected button groups, and `mx-connected-button-group` is a Button groups element. Giving it to Segmented buttons too would make them available and the count 27/36. This is for the architect, below.
+- **Segmented buttons have no elements.** Material 3 Expressive replaces them with connected button groups, and `mx-connected-button-group` is a Button groups element. Giving it to Segmented buttons too would make them available and the count 28/36. This is for the architect, below.
 
 ## Readings that differ from the plan's
 
-- **material-x's build declares 50 elements, not 55,** on this branch's build at `2c67c7894`. The plan's 55 includes `mx-tab`, `mx-tabs`, `mx-tab-panel`, `mx-link-tab` and `mx-link-tabs`, which slot c's stale manifest from an earlier tabs build also declared, and which `main` doesn't have.
+- **material-x's build declared 50 elements at `2c67c7894`, and declares the plan's 55 since tabs merged** (#713, `88b22f31a`), which this branch merged from `main`. The five tab elements are Tabs', in a commit after the merge.
 - **An item's `Status` is an object,** `{"name": {"raw": "Done", …}, …}`, and not the string that [`public-board-probe.txt`](checks/public-board-probe.txt) summarizes. The recipe reads `value.name.raw`. The rest is as R1 and R3 say: `content_type`, the issue's `repository_url`, `number`, `state`, `state_reason` and `closed_at`.
-- **The columns on 2026-12-12 are the plan's:** #531, #520 and #174 _In progress_; #682, #512 and #57 _Queued_; #251, #685, #111 and #150 _Not urgent_, and #418 _Waiting on owner_. Every listed issue is on the board.
+- **The columns on 2026-12-12 were the plan's:** #531, #520 and #174 _In progress_; #682, #512 and #57 _Queued_; #251, #685, #111 and #150 _Not urgent_, and #418 _Waiting on owner_. Every listed issue is on the board. **On 2026-12-13** #531 and #520 closed as completed, at 00:04 UTC, and the recipe's second run committed that reading.
+- **The unauthenticated limit is shared.** The recipe's second run first got 403, _API rate limit exceeded_, because the address had spent its 60 requests of the hour: other sessions on this machine, and each site build that reads the star count, use the same limit. It ran once the limit reset.
 - **`mx-card` is defined by the site's entry,** `src/chrome/chrome.ts`, and no longer by the spec's entry. The page has no script of its own, as `RD-169` property 1 says, so S1's G2 is unchanged. Each page that isn't a spec page loads 1,790 B more of JavaScript, 393 B after gzip (89,207 B to 90,997 B, 24,104 B to 24,497 B), and a spec page 10 B less, measured on Astro's output from this head with and without the move.
 - **Every page's icon font request names the roadmap's icons.** The chrome's request lists the icons that it loads, and `Page.astro` adds the icons of the entries that `/roadmap/` shows, sorted, as Google's API asks. Every page makes the same request, so the browser loads the font once. Every page's build therefore reads the roadmap, and a roadmap that the build refuses fails each page.
 - **RM4 calls the checks in the row's process for its five causes,** and reads one real build's failure, two entries with one issue. A build per cause would add four builds of the site to each run.
@@ -114,5 +115,5 @@ Collateral failures in the same runs, each from another row's mutation: RM5 with
 ## Left for the architect
 
 - **Segmented buttons,** above: whether `mx-connected-button-group` also makes them available.
-- **The tabs unit (#531) will fail RM6** until it adds `components/tabs` to `src/components/elements.ts`. The build refuses that mapping before tabs' elements exist, so the tabs pull request is the one that adds it. The same holds for any material-x unit that adds an element.
+- **A material-x unit that adds an element fails RM6** until it maps the element in `packages/site/src/components/elements.ts`. The build refuses a mapping before the element exists, so that unit's pull request is the one that adds it. Tabs merged during S5, and this branch maps them.
 - **`work-queue.md`** may name the reading as a published view of the board, as the plan's _Issues_ says, in a documentation unit of its own.
