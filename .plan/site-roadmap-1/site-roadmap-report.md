@@ -17,7 +17,7 @@ The plan's five steps, in `53593204a`, with rows RM1 to RM11 in `packages/site/t
 
 The global setup builds two more sites with `MX_SNAPSHOT=off`: the roadmap's fixture, `tests/fixture/roadmap/`, and a roadmap with two entries for one issue, `tests/fixture/roadmap-fail/`, whose build RM4 reads as failed. The build of the spec copy's fixture reads `tests/fixture/roadmap-empty/`, because the fixture copy holds none of the real entries' pages.
 
-The page with the first entries and the reading of 2026-12-13: one card in _Now_, #174; three in _Next_; five in _Later_; six shipped, #531, #520, #680, #190, #681 and #669; and _28/36 available_ and _0 in progress_ on the map, with Segmented buttons available through `mx-connected-button-group` since the architect's ruling. Before #531 and #520 closed, the reading of 2026-12-12 drew three cards in _Now_, and _26/36_ and _1 in progress_, Tabs, under the mapping without Segmented buttons.
+The page with the first entries and the reading of 2026-12-13: one card in _Now_, #174; three in _Next_; five in _Later_; six shipped, #531, #520, #680, #190, #681 and #669; and _29/36 available_ and _0 in progress_ on the map, with Segmented buttons available through `mx-connected-button-group` and the Navigation drawer through `mx-navigation-rail` since the architect's rulings. Before #531 and #520 closed, the reading of 2026-12-12 drew three cards in _Now_, and _26/36_ and _1 in progress_, Tabs, under the mapping without Segmented buttons and the Navigation drawer.
 
 ## The mapping
 
@@ -37,7 +37,7 @@ Which elements belong to which component, as `src/components/elements.ts` holds 
 | Loading indicator | `mx-loading-indicator` |
 | Progress indicators | `mx-linear-progress-indicator`, `mx-circular-progress-indicator` |
 | Navigation bar | `mx-navigation-bar`, `mx-navigation-item` |
-| Navigation drawer | — |
+| Navigation drawer | `mx-navigation-rail`, `mx-navigation-item` |
 | Navigation rail | `mx-navigation-rail`, `mx-navigation-item` |
 | Bottom sheets, Side sheets | — |
 | App bars | `mx-top-app-bar` |
@@ -64,7 +64,8 @@ The choices where a component had more than one candidate:
 
 - **An element in two components.** `mx-fab` and `mx-link-fab` are the FAB and, with `extended`, the extended FAB, so both components are available. `mx-navigation-item` is the bar's and the rail's item.
 - **`mx-select` and `mx-option` are Menus',** as the plan's entry for #418 names `components/menus`.
-- **`mx-connected-button-group` is Button groups' and Segmented buttons'.** Material 3 Expressive replaces segmented buttons with connected button groups, and the copy's index says so. The architect ruled it ([plan](site-roadmap-plan.md), _Rulings on the implementation's points_, point 1), and the comment beside the mapping quotes the index's reason. The map counts 28/36.
+- **`mx-connected-button-group` is Button groups' and Segmented buttons'.** Material 3 Expressive replaces segmented buttons with connected button groups, and the copy's index says so. The architect ruled it ([plan](site-roadmap-plan.md), _Rulings on the implementation's points_, point 1), and the comment beside the mapping quotes the index's reason.
+- **`mx-navigation-rail` and `mx-navigation-item` are the Navigation rail's and the Navigation drawer's.** The copy's index names the expanded navigation rail instead of the drawer, and `mx-navigation-rail` draws the rail expanded. The architect ruled it in the plan's dated ruling after point 1, and the comment beside the mapping quotes the index's reason. The map counts 29/36.
 
 ## Readings that differ from the plan's
 
@@ -112,6 +113,7 @@ Collateral failures in the same runs, each from another row's mutation: RM5 with
 - `MX_TEST_ENGINES=chromium aube exec just test` in `packages/site`: 12 files, 330 tests passed.
 - Firefox and WebKit: CI's `verify`, which the pull request reports.
 - After the rulings, on 2026-12-13 in slot c: typecheck, `fmt`, `lint-fix`, `fmt` and `lint` clean; `just test` in Chromium, 329 of 330 passed. RM10's 1280px `mx-card #0` image comparison failed, in _held_ on one run and _off_ on the next. It failed in both at `ec1c91868` without the rulings' changes, with the machine's load at 4 to 6 from other slots, so the rulings don't cause it. With `mx-icon` left out of `NO_COMPONENT`, RM6 fails with _Classify each element in packages/site/src/components/elements.ts_.
+- After the Navigation drawer's ruling, on 2026-12-13 in slot c: typecheck, `fmt`, `lint-fix`, `fmt` and `lint` clean; `just test` in Chromium, 330 of 330 passed, RM10 included. The built `/roadmap/` reads _29/36_ and _Navigation drawer: available_.
 
 ## Left for the architect
 

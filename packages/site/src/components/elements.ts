@@ -28,6 +28,11 @@ export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   ],
   'components/navigation-bar': ['mx-navigation-bar', 'mx-navigation-item'],
   'components/navigation-rail': ['mx-navigation-rail', 'mx-navigation-item'],
+  // The copy's index leaves the Navigation drawer out because Material 3
+  // Expressive no longer recommends it, and names "an expanded navigation rail,
+  // which has mostly the same functionality of the navigation drawer and adapts
+  // better across breakpoints".
+  'components/navigation-drawer': ['mx-navigation-rail', 'mx-navigation-item'],
   'components/app-bars': ['mx-top-app-bar'],
   'components/badges': ['mx-badge'],
   'components/cards': ['mx-card', 'mx-link-card', 'mx-button-card'],
