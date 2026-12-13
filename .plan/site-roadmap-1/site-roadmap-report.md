@@ -1,0 +1,118 @@
+# The site's unit S5, the Roadmap page: the implementer's report
+
+Written by the implementer on 2026-12-13, on `repo/site-roadmap-1` from `2c67c7894`, for #729 and [`repo:RD-169`](../decisions/RD-169.md), against the [plan](site-roadmap-plan.md).
+
+## Done
+
+The plan's five steps, in `53593204a`, with rows RM1 to RM11 in `packages/site/tests/rows/roadmap.node.test.ts`:
+
+1. **The two files, the recipe and the build's checks** (RM4).
+   - `packages/site/roadmap.json` holds the plan's twenty first entries, each with a title, a summary of one sentence, an icon and, where the plan names one, a spec page.
+   - The `roadmap` recipe runs `src/roadmap/read-board.ts`. It reads the board's fields and its items, 100 a page, through the REST API with no credential, and writes `roadmap-reading.json` for the entries' issues, in the order of `roadmap.json`. It stops and writes nothing when an entry's issue isn't on the board or has a reading that `RD-169` property 4 doesn't place. Its run and its stop are in [`recipe-transcript.txt`](checks/recipe-transcript.txt).
+   - `src/roadmap/roadmap.ts` reads both files from `SITE_ROADMAP`, the site's root by default, and `joinRoadmap` refuses each of property 3's four mismatches with a message that names the issue. `src/components/status.ts`'s `checkMapping` refuses an element that the manifest doesn't declare.
+2. **The components' status and its mapping** (RM5, RM6). `src/spec/copy.ts`'s `readComponents` reads the 36 components of the copy's _Components_ page, with an address for each, from Material's address for the two whose pages the copy doesn't hold. It replaces `readComponentGroups`, and the spec pages' group comes from it. `src/components/elements.ts` holds the mapping, below, and `readStatuses` gives each component its status in property 5's order.
+3. **The page** (RM1 to RM3, RM7 to RM9, RM11): `src/pages/roadmap/index.astro`, `src/roadmap/RoadmapCard.astro`, `src/roadmap/CoverageMap.astro` and `src/styles/roadmap.styles.css`. Each status's glyph differs from each other one in its border's style or its fill's image: available is solid and filled, in progress solid and half filled, planned dashed with a dot, and not started dotted and empty. A legend shows the four. Each glyph is a list item whose text is _`<component>: <status>`_, clipped to one pixel.
+4. **RM10 and search.** Pagefind indexes `<main>`, with the section _Roadmap_.
+5. **CI** needs no change: the site's rows run in `verify`'s three engines' jobs, as S1 set them up.
+
+The global setup builds two more sites with `MX_SNAPSHOT=off`: the roadmap's fixture, `tests/fixture/roadmap/`, and a roadmap with two entries for one issue, `tests/fixture/roadmap-fail/`, whose build RM4 reads as failed. The build of the spec copy's fixture reads `tests/fixture/roadmap-empty/`, because the fixture copy holds none of the real entries' pages.
+
+The page with the first entries, at 1280px: three cards in _Now_, three in _Next_, five in _Later_, six shipped, and _26/36 available_ and _1 in progress_ (Tabs) on the map.
+
+## The mapping
+
+Which elements belong to which component, as `src/components/elements.ts` holds it. Every element of material-x's manifest is a component's, or `mx-icon`, which is no component of its own.
+
+| Component | Elements |
+| --- | --- |
+| Button groups | `mx-button-group`, `mx-connected-button-group` |
+| Buttons | `mx-button`, `mx-link-button`, `mx-switch-button` |
+| Extended FABs | `mx-fab`, `mx-link-fab` |
+| FAB menu | — |
+| Floating action buttons (FABs) | `mx-fab`, `mx-link-fab` |
+| Icon buttons | `mx-icon-button`, `mx-link-icon-button`, `mx-switch-icon-button` |
+| Segmented buttons | — |
+| Split buttons | `mx-split-button` |
+| Date pickers, Time pickers | — |
+| Loading indicator | `mx-loading-indicator` |
+| Progress indicators | `mx-linear-progress-indicator`, `mx-circular-progress-indicator` |
+| Navigation bar | `mx-navigation-bar`, `mx-navigation-item` |
+| Navigation drawer | — |
+| Navigation rail | `mx-navigation-rail`, `mx-navigation-item` |
+| Bottom sheets, Side sheets | — |
+| App bars | `mx-top-app-bar` |
+| Badges | `mx-badge` |
+| Cards | `mx-card`, `mx-link-card`, `mx-button-card` |
+| Carousel | — |
+| Checkbox | `mx-checkbox` |
+| Chips | `mx-assist-chip`, `mx-filter-chip`, `mx-input-chip`, `mx-suggestion-chip`, `mx-chip-set` |
+| Dialogs | `mx-dialog` |
+| Divider | `mx-divider` |
+| Lists | `mx-list`, `mx-list-item`, `mx-list-button-item`, `mx-list-link-item`, `mx-sortable-list` |
+| Menus | `mx-menu`, `mx-menu-item`, `mx-select`, `mx-option` |
+| Radio button | `mx-radio` |
+| Search | `mx-search-bar`, `mx-search-view` |
+| Sliders | `mx-slider` |
+| Snackbar | `mx-snackbar` |
+| Switch | `mx-switch` |
+| Tabs | — |
+| Text fields | `mx-text-field`, `mx-multiline-text-field` |
+| Toolbars | — |
+| Tooltips | `mx-tooltip`, `mx-rich-tooltip` |
+
+The choices where a component had more than one candidate:
+
+- **An element in two components.** `mx-fab` and `mx-link-fab` are the FAB and, with `extended`, the extended FAB, so both components are available. `mx-navigation-item` is the bar's and the rail's item.
+- **`mx-select` and `mx-option` are Menus',** as the plan's entry for #418 names `components/menus`.
+- **Segmented buttons have no elements.** Material 3 Expressive replaces them with connected button groups, and `mx-connected-button-group` is a Button groups element. Giving it to Segmented buttons too would make them available and the count 27/36. This is for the architect, below.
+
+## Readings that differ from the plan's
+
+- **material-x's build declares 50 elements, not 55,** on this branch's build at `2c67c7894`. The plan's 55 includes `mx-tab`, `mx-tabs`, `mx-tab-panel`, `mx-link-tab` and `mx-link-tabs`, which slot c's stale manifest from an earlier tabs build also declared, and which `main` doesn't have.
+- **An item's `Status` is an object,** `{"name": {"raw": "Done", …}, …}`, and not the string that [`public-board-probe.txt`](checks/public-board-probe.txt) summarizes. The recipe reads `value.name.raw`. The rest is as R1 and R3 say: `content_type`, the issue's `repository_url`, `number`, `state`, `state_reason` and `closed_at`.
+- **The columns on 2026-12-12 are the plan's:** #531, #520 and #174 _In progress_; #682, #512 and #57 _Queued_; #251, #685, #111 and #150 _Not urgent_, and #418 _Waiting on owner_. Every listed issue is on the board.
+- **`mx-card` is defined by the site's entry,** `src/chrome/chrome.ts`, and no longer by the spec's entry. The page has no script of its own, as `RD-169` property 1 says, so S1's G2 is unchanged. Each page that isn't a spec page loads 1,790 B more of JavaScript, 393 B after gzip (89,207 B to 90,997 B, 24,104 B to 24,497 B), and a spec page 10 B less, measured on Astro's output from this head with and without the move.
+- **Every page's icon font request names the roadmap's icons.** The chrome's request lists the icons that it loads, and `Page.astro` adds the icons of the entries that `/roadmap/` shows, sorted, as Google's API asks. Every page makes the same request, so the browser loads the font once. Every page's build therefore reads the roadmap, and a roadmap that the build refuses fails each page.
+- **RM4 calls the checks in the row's process for its five causes,** and reads one real build's failure, two entries with one issue. A build per cause would add four builds of the site to each run.
+- **The manifest is read from `packages/material-x/custom-elements.json`** by its path beside the site, because material-x's `exports` don't include it.
+
+## Witnesses
+
+Each mutation, built and run with `MX_TEST_ENGINES=chromium aube exec just test tests/rows/roadmap.node.test.ts`, failed its row. Independent mutations shared a run, and the tree was restored with `git checkout` after each.
+
+| Row | Mutation | Failed |
+| --- | --- | --- |
+| RM1 | _Queued_ placed in _Later_ | the fixture's places |
+| RM1 | no cut on _Recently shipped_ | the fixture's places, and six shipped cards with the real files |
+| RM2 | the spec link at Material's page | the real and the fixture cards |
+| RM3 | the date written in the page | the fixture's date |
+| RM4 | each check's `throw` made a no-op, in one run | each of the six cases, the real build's failure included |
+| RM5 | _in progress_ before _available_ | the fixture's statuses, and the counts |
+| RM5 | the components that the copy holds, 34 | the 36 components under their groups, and the counts |
+| RM6 | `mx-badge` removed from the mapping | every element classified |
+| RM7 | the glyphs' text removed | the text in the accessibility tree |
+| RM7 | not started dashed with a dot, as planned is, in another colour | a property that isn't a colour |
+| RM8 | the issue link a `<span>` with no `href` | the links with scripts disabled |
+| RM9 | the 840px query's three columns removed | side by side at 840px and 1280px, scripts on and off |
+| RM10 | _Open the map_ left out of the snapshot's serialization | the four comparisons |
+| RM11 | `<main>` outside `data-pagefind-body` | the search |
+
+Collateral failures in the same runs, each from another row's mutation: RM5 with the glyphs' text removed, RM2's elements with `mx-badge` unmapped, RM8 with _Open the map_ unserialized, and RM2 with the issue link a `<span>`.
+
+## Measurement
+
+- `/roadmap/`'s HTML is 21,365 B as Astro writes it, 4,672 B after gzip, and 255,386 B, 20,483 B after gzip, once the snapshot has serialized the shadow roots of its 20 cards and the chrome.
+- Pagefind holds 426 words for the page, in a fragment of 1,512 B.
+
+## Verification
+
+- `aube exec just typecheck` in `packages/site`: `tsrs` and `astro check`, 0 errors.
+- `fmt`, `lint-fix`, `fmt` and `lint` on every changed file: no error. ESLint warns that it ignores the `.astro` files and the stylesheet.
+- `MX_TEST_ENGINES=chromium aube exec just test` in `packages/site`: 12 files, 330 tests passed.
+- Firefox and WebKit: CI's `verify`, which the pull request reports.
+
+## Left for the architect
+
+- **Segmented buttons,** above: whether `mx-connected-button-group` also makes them available.
+- **The tabs unit (#531) will fail RM6** until it adds `components/tabs` to `src/components/elements.ts`. The build refuses that mapping before tabs' elements exist, so the tabs pull request is the one that adds it. The same holds for any material-x unit that adds an element.
+- **`work-queue.md`** may name the reading as a published view of the board, as the plan's _Issues_ says, in a documentation unit of its own.

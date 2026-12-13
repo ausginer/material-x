@@ -1,0 +1,50 @@
+# The `roadmap` recipe against the public Work queue board, for S5, run by the implementer on 2026-12-12 in slot c with no credential
+
+## The first entries (packages/site/roadmap.json at the unit's head)
+
+    $ cd packages/site && aube exec just roadmap
+    node src/roadmap/read-board.ts
+    roadmap: 20 issues read into /workspaces/worktrees/c/packages/site/roadmap-reading.json
+
+The reading that it wrote, one line an issue (issue, Status, state, state reason, closing date):
+
+    #531 In progress open - -
+    #520 In progress open - -
+    #174 In progress open - -
+    #682 Queued open - -
+    #512 Queued open - -
+    #57 Queued open - -
+    #251 Not urgent open - -
+    #685 Not urgent open - -
+    #418 Waiting on owner open - -
+    #111 Not urgent open - -
+    #150 Not urgent open - -
+    #680 Done closed completed 2026-12-12T02:02:17Z
+    #190 Done closed completed 2026-12-12T01:59:56Z
+    #681 Done closed completed 2026-12-11T13:50:14Z
+    #669 Done closed completed 2026-12-10T16:53:38Z
+    #659 Done closed completed 2026-12-10T09:20:06Z
+    #534 Done closed completed 2026-12-06T16:09:24Z
+    #533 Done closed completed 2026-12-05T20:15:51Z
+    #530 Done closed completed 2026-12-06T00:00:27Z
+    #521 Done closed completed 2026-12-05T17:21:48Z
+
+## Its stop on an issue that isn't on the board
+
+A scratch roadmap.json with the entries #531 and #999999, in a scratch directory:
+
+    $ node src/roadmap/read-board.ts <scratch>/roadmap-stop; echo "exit $?"; ls <scratch>/roadmap-stop
+    roadmap: wrote nothing
+    #999999 isn't on the board
+    exit 1
+    roadmap.json
+
+## An item's Status, as the REST API gives it
+
+    GET https://api.github.com/orgs/ausginer/projectsV2/1/items?per_page=2&fields=446219586
+    the first item's fields:
+      [{"id":446219586,"name":"Status","data_type":"single_select",
+        "value":{"id":"98236657","name":{"raw":"Done","html":"Done"},
+                 "description":{"raw":"Closed; set only by the project's workflows", ...},"color":"PURPLE"}}]
+    its content: content_type Issue, repository_url https://api.github.com/repos/ausginer/material-x,
+      state closed, state_reason completed, closed_at 2026-11-18T09:43:20Z
