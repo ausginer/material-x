@@ -1,0 +1,159 @@
+# The site's unit S4: Home and Get started, with every figure read at build time and a code card whose code is the library's
+
+**Status: decided as [`repo:RD-173`](../decisions/RD-173.md), with no question open. Ready for an implementer once #735 and #732 have merged.** Written by the architect on 2026-12-13, on the coordinator's task for #737, on `repo/site-home-1` from `origin/main` at `b0e41a563`. S4 is `repo:RD-139` property 1's fourth unit. S3 was planned at the same time by another architect, and the parts that both units draw were agreed with that architect on the same day ([_S3 and S4_](#s3-and-s4)). The implementer continues on this branch.
+
+## The answer in short
+
+- **Home is the round-3 board, section by section:** the hero with the code card, the recolour bar, the shape row's room, _Why Material X._, coverage, the `/spec/` band, the roadmap teaser, the packages table and the closing band. **Get started** is its board: a banner, five steps with code cards, and _Next_.
+- **No figure is written by hand.** The third-party runtime dependencies (0), the size of every element together (54.5 kB Brotli today), the size chart, the components' counts, the packages' statuses and material-x's version are read at build time from the repository's files and material-x's build (R3 to R5).
+- **The code card is S4's site component:** `mx-tabs` of snippets, one copy button and a _Renders_ well from the same source as the snippet. Its imports, tags and custom properties are checked against material-x's build.
+- **Pre-release copy fails the build once material-x is released,** so the release's pull request updates it.
+- **S4 places Home's recolour bar,** because its pull request merges after #732 (`repo:RD-170` property 9). **The eight tiles on Home are S3's,** and whichever of S3 and S4 merges second puts them there.
+- **The snapshot serializes `mx-tabs`,** and with scripts disabled its first panel is drawn in its box and the others aren't, in the three engines (R1).
+
+## Inputs
+
+- **The task,** from the coordinator: plan S4 (#737) in slot b, on `repo/site-home-1` from `origin/main`, with no pull request.
+- **Records:** `repo:RD-139` and the [site plan](../site-1/site-plan.md#the-sites-units); `repo:RD-108` to `RD-110` and the [landing design plan](../landing-design-1/landing-design-plan.md); `repo:RD-143`; `repo:RD-160` (tabs, #713); `repo:RD-162` (S2); `repo:RD-169` (S5) on `repo/site-roadmap-1` at `ec1c91868`, #735, with its [plan](https://github.com/ausginer/material-x/blob/ec1c91868/.plan/site-roadmap-1/site-roadmap-plan.md); `repo:RD-170` (S6) on `repo/site-picker-1` at `aaecb81b7`, #732, with its [plan](https://github.com/ausginer/material-x/blob/aaecb81b7/.plan/site-picker-1/site-picker-plan.md) and its row PK12; `.agents/docs/releasing.md`.
+- **The design,** in the main checkout's git-ignored `.coordinator/`, read and not copied: the boards `landing-screenshots/sketch-3/home-desktop.png`, `get-started.png` and `phone-whole-flow.png`, the first read in parts at full size; `landing-design-brief.md`, `landing-design-brief-round3.md` and `landing-design-brief-addendum.md`.
+- **S3's architect,** Mx Architect, on 2026-12-13: the agreement under [_S3 and S4_](#s3-and-s4), and `repo:RD-172`'s routes per component, on `repo/site-components-1`, not yet pushed when this plan was written.
+- **Code at `b0e41a563`:** `packages/site`'s layout, pages, `site.ts`, `github.ts`, `spec/view.ts` and the snapshot integration; on #735, `src/components/elements.ts`, `status.ts` and `roadmap/CoverageMap.astro`; on #732, `src/picker/ThemeControls.astro` and `palette.ts`; material-x's `tabs/`, `card/interactive-card.mdx`, `shape/shape.mdx`, `.size-limit.ts`, `package.json` and `react.d.ts`; the `package.json` and `CHANGELOG.md` files of `core`, `box-quad` and `drag`; the root `package.json`; `m3-spec/pages/components.md`.
+
+## What exists
+
+- **S1, S2 and tabs have merged.** `/` and `/get-started/` are stubs. S2's `/spec/` has the site's code block, for its Markdown view, and a status element that its copy buttons announce through.
+- **S5 (#735) and S6 (#732) are implemented and open.** #735 has the components' status, the mapping of elements to components and the coverage map, and the entries and reading of the roadmap. #732 has the picker's controls as a component, which Home's bar reuses, and the row PK12 that the unit placing the bar owes.
+- **Nothing reads material-x's size or its dependencies,** and nothing reads a package's status.
+
+## Readings
+
+- **R1. The snapshot serializes `mx-tabs`** ([`probe-s4.txt`](checks/probe-s4.txt)). A page of the site with an `mx-tabs` of three tabs and three code panels, an `mx-icon-button`, an `mx-button` and an `mx-link-card` holding an inert `mx-button` built with the snapshot. With scripts disabled, in Chromium, Firefox and WebKit, only the selected tab's panel is displayed, and it has the box that it has once defined, as do the `mx-tabs` and the card. A panel's visibility is a custom state, which the snapshot keeps as a marker (`repo:RD-143` property 2).
+- **R2. What a serialized element weighs** (the same probe): the `mx-tabs` 28,257 bytes of HTML, the `mx-icon-button` 20,528, the `mx-button` 15,330, the card with its inert button 36,526. The probe page is 289,893 bytes, 20,252 gzipped; the Get started stub is 189,129, 13,515 gzipped. Home will hold about forty serialized elements, and the report measures it.
+- **R3. The size rows.** `aube exec just size --json` in `packages/material-x` builds the package in about 7 s and gives 56 rows in about 3 s more: one per runtime entry and `complete`, 54,482 bytes on 2026-12-13. The eight rows of the board's chart are between 1,572 (`card/card`) and 11,345 (`text-field/text-field`) bytes. Run with no build, size-limit fails on a missing entry.
+- **R4. The runtime dependencies.** material-x's `package.json` depends on `@ydinjs/core` and `type-fest`. Its built JavaScript imports only `@ydinjs/core/…`, and core's built JavaScript imports only its own relative files, so the count outside `@ydinjs` is 0. `type-fest` holds types only.
+- **R5. The packages' files.** `@ydinjs/drag` is `private: true`. Only `packages/box-quad` has a `CHANGELOG.md`, with a section `## 1.0.0` for its version, and the tag `@ydinjs/box-quad@1.0.0` exists. `core` and `material-x` are 0.1.0 with no changelog. Several of `verify`'s jobs check out one commit, without tags.
+- **R6. What Get started's code needs.** material-x's `exports` have `./react.js` and `./shape/*.css`, and the root's `build` script is `nx run-many -t build --all`, so `aube run build` builds every package, as the board says. material-x depends on core at the same unpublished version, so a project that installs material-x from the repository needs core from it too. aube has `pack`.
+
+## S3 and S4
+
+Agreed with S3's architect on 2026-12-13:
+
+- **The code card is S4's.** S3's playground shows one HTML snippet with no tabs and uses S2's code block, so neither unit waits for the other.
+- **The component tile is S3's** (`repo:RD-172`): one site component, with each available component's preview. Its routes are per component, `/components/<name>/`, which `RD-172` gives in place of `repo:RD-139` property 2's `/components/<element>/`, and it links as `RD-172` says. **Whichever of S3 and S4 merges second puts the eight tiles on Home** (`RD-173` property 6). S4 chooses the eight, and lists them in one place, which S3 reads if it merges second.
+- **The coverage map and the status are S5's,** and Home reuses the map as `/roadmap/` draws it.
+
+## What S4 builds
+
+1. **The code card** of `RD-173` property 4, as one site component.
+2. **Home** of `RD-173` properties 1 to 3 and 5 to 9, in place of the stub: its content, its figures, its checks that fail the build, and the bar's controls with the loading of the picker on their first change. The tiles only if S3 has merged.
+3. **Get started** of `RD-173` property 10, in place of the stub.
+4. **The build's readings:** the size rows from material-x's build, the third-party imports of the built JavaScript, the packages' statuses, the spec excerpt, and a way for the rows to build with fixtures in place of the packages' files, as `SITE_SPEC_COPY` names a fixture copy.
+5. **Rows and witnesses** as below, in the site's suite, and the checks by hand in the report.
+
+## What S4 doesn't build
+
+The component tile and the previews (S3), the coverage map and the status (S5), the picker and its popover (S6), the hero's shape row and page-level motion (`repo:RD-108` property 5), any change to the chrome, and any material-x change. If a material-x element can't do what a row needs, the implementer stops and reports it.
+
+## The text
+
+The implementer writes the boards' text, with `RD-173`'s differences, and the owner changes it at his review (`RD-173` _Not decided_). The parts that the boards don't give:
+
+- each figure's label says what it counts: _third-party runtime dependencies_, and _kB, every element, Brotli_;
+- the hero's paragraph keeps the board's _"Works in any framework"_ and says _no third-party runtime dependencies_;
+- Get started's banner is as `RD-173` property 10 says;
+- each package's line is the board's.
+
+## Rows
+
+A row runs against the built site served at `/material-x/` (`RD-139` property 11). A row that names a fixture builds the site with it through property 4 of _What S4 builds_, or through S5's roadmap fixture and S2's `SITE_SPEC_COPY`.
+
+| Row | Property |
+| --- | --- |
+| HM1 | **Home's sections.** At 1280px and at 599px, Home has `RD-173` property 1's sections in its order, with the shape row's room empty and outside the accessibility tree. At 1280px the `<h1>` takes two lines and the code card is beside the hero's text. At 599px the code card is before the recolour bar |
+| HM2 | **The dependencies and the size.** The dependencies numeral is the count of packages outside `@ydinjs` that the row finds imported by material-x's and core's built JavaScript. The size numeral is the `complete` row of size-limit run on material-x's build with its own `.size-limit.ts`, in kB with one decimal. The chart has the eight rows of `RD-173` property 2 in order, each with its element and its size as text, and the bars' heights are in the ratio of the sizes. Each figure appears once on the page |
+| HM3 | **The counts.** The coverage section's counts of available and in-progress components are `/roadmap/`'s, and the section has `/roadmap/`'s map |
+| HM4 | **Pre-release copy.** With a fixture in which material-x's `CHANGELOG.md` has a section for its version, the build fails and names Home's note, the closing band's heading, Get started's banner and step 1's default. With the real files, Home has the note |
+| HM5 | **The packages.** The table has the four packages in order. With the real files, material-x and core are _pre-release_, box-quad is _on npm_ with `1.0.0`, and drag is _private_, and each _Source_ links its directory. A fixture gives each of the three statuses to a package whose real status is another |
+| HM6 | **The roadmap teaser.** With S5's fixture, each column has its first three entries in `roadmap.json`'s order and no fourth, each with a link `#N` to its issue, and a column with no entry says so. _Full roadmap_ leads to `/roadmap/` |
+| HM7 | **The spec excerpt.** The card's text is the opening lines of the Markdown token section of `components/navigation-rail`'s `.md`, whole lines, with the page's address and release. With a fixture copy that lacks the page, the build fails and names it |
+| HM8 | **The tiles,** owed by the unit that places them. Home has eight tiles, the copy's eight of `RD-173` property 6 in order, between the map and _Open the map_. With a fixture in which one of them isn't available, the build fails and names it |
+| HM9 | **The recolour bar.** `RD-170`'s PK12 holds. Loaded and not changed, Home requests neither the picker's script nor the schemes. The first change of a seed in the bar loads both and recolours the page |
+| HM10 | **Nothing overflows.** At 320px, 599px, 840px and 1280px, no element of Home or Get started is wider than the window, and each band's content is inside the band |
+| HM11 | **Contrast.** In the light and the dark scheme, each band's text, and the _Why_ band's figures, have a contrast ratio of at least 4.5:1 with the band, and the _Why_ band's background differs from the page's |
+| CC1 | **Tabs.** In each code card with tabs, the first tab is selected in the HTML, and with scripts disabled only its panel is displayed. Activating another tab, by a click or by the keyboard, selects it, deselects the other and shows its panel only |
+| CC2 | **Copy.** The copy button copies the shown snippet's text exactly, after a tab change too, and the status says that it copied. The button is named _Copy code_ |
+| CC3 | **What renders.** Each _Renders_ well's markup is the markup of its card's HTML snippet |
+| CC4 | **The code is the library's.** In every code card of Home and Get started, each `@ydinjs/material-x/…` specifier resolves through material-x's `exports` to a built file, each `mx-` tag is in its custom elements manifest, and each `--md-` custom property is read by its built CSS |
+| CC5 | **Long lines.** At 320px no code card is wider than the window, and its longest line wraps inside it |
+| GS1 | **Get started.** The page has its banner, the five steps in order, and _Next_'s four cards as links. Step 1's _From the repository_ tab is selected in the HTML, and step 5 has _React_, _Vue_ and _Angular_. No item of the rail or the bar is selected |
+| SR1 | **Links before the script.** With scripts disabled, the hero's buttons, the releases link, the teaser's issue links, _Open the map_, the bands' buttons and _Next_'s cards are links with their `href`s (`RD-143` property 1) |
+| SR2 | **No jump, no flash, no runtime.** On Home and Get started, `RD-139` property 4 holds for each material-x element of the content, the code cards' tabs included, at 599px and 1280px, as S2's SP16 measures them. The pages carry no script but the site's entries (S1's G2) |
+| SR3 | **Search.** A word that is only in Get started's _pnpm_ tab finds `/get-started/` with the section _Get started_. A word that is only in Home's _Why_ band finds `/` with the section _Home_ |
+
+**Checked by hand, in the report:**
+
+- the commands of step 1's _From the repository_ tab, run as written in an empty scratch directory, and step 2's imports resolving in a scratch project with the result, with the transcript in the record. A command that installs into the project with npm, pnpm or yarn is shown and not run, as `AGENTS.md` asks the repository's agents to install with aube: the check installs the same tarballs there with `aube add`, and the report says so;
+- each framework snippet of step 5 against that framework's documentation for custom elements, with the pages cited;
+- the drawing of both pages at 599px and 1280px, light and dark, as screenshots in the record, for the owner.
+
+**Witnesses,** each a mutation that removes a row's mechanism and fails its row:
+
+- the code card's first tab not selected in the HTML (CC1), and the tab's selection left to the click without deselecting the other (CC1);
+- the copy button copying the first panel's text whatever is shown (CC2);
+- the well's markup written apart from the snippet, with one attribute changed (CC3);
+- a snippet's import changed to `@ydinjs/material-x/button/buttons.js`, and, separately, a token renamed to `--md-sys-color-primaryy` (CC4);
+- `white-space: pre` on the code (CC5);
+- the size numeral read from `button/button` in place of `complete` (HM2), and a third-party import added to a fixture of material-x's build (HM2);
+- the release check removed (HM4);
+- the changelog rule reading only the file's presence, with a fixture whose changelog lacks the current version's section (HM5);
+- the teaser's cut at three removed (HM6);
+- the excerpt written in the page (HM7);
+- the check of the eight tiles' availability removed (HM8);
+- the picker's module imported at the top of Home's entry (HM9);
+- the _Why_ band's surface set to the page's in the dark scheme (HM11);
+- a teaser's issue link drawn by a script (SR1);
+- Get started's code card left out of the snapshot (SR2);
+- `data-pagefind-body` on Home's hero only (SR3).
+
+**Engines.** HM10, CC1, CC2, CC5, SR1 and SR2 read layout, media queries, focus, the clipboard and the declarative roots, which engines implement differently, so S4 asks for a feature proof, and its rows run in the three engines' jobs.
+
+## Measurement
+
+The report gives, gzipped and not: Home's and Get started's HTML, before and after S4, and the client script that each page loads before any interaction. Nothing budgets them (`documentation.md` §7, _report a figure before budgeting it_).
+
+## Documentation
+
+None for users: Home and Get started are the site's own pages. Their modules carry the comments that [CONTRIBUTING.md](../../CONTRIBUTING.md#comments-and-jsdoc) asks for, and cite `RD-173` where a reader needs the reason.
+
+## Order of work
+
+1. #735 and #732 merge, and the branch merges `origin/main`.
+2. The code card, with CC1 to CC5.
+3. The build's readings and Home without the tiles, with HM1 to HM7 and HM9 to HM11.
+4. Get started, with GS1, and the checks by hand.
+5. The tiles with HM8, only if S3 has merged.
+6. SR1 to SR3, CI, and the report: the readings that differ from this plan's, the measurement, the transcripts and screenshots, and `verify` on the head.
+
+## Stop for the architect if
+
+- size-limit can't measure material-x's build from the site's build without an entry in the lockfile that isn't there, an `allowBuilds` entry, or a second Vite or rolldown;
+- the repository's commands can't leave material-x installed in a project, as R6 assumes;
+- a material-x element of the pages can't do what a row needs, or the snapshot can't serialize a page that holds it;
+- #735 or #732 merges with a change to what `RD-169` property 5 or 6, or `RD-170` property 8 or 9, says;
+- a row can't be met without an Astro integration beyond the snapshot, a client island or a script on top of signals (`repo:RD-134` property 2).
+
+## The owner's questions
+
+None. The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
+
+## Issues
+
+- **#737's description** still holds, and its size stays **large**.
+- **#737 waits for #735 and #732,** which the coordinator may record as GitHub's _blocked by_ relation.
+- **S3's issue** gains the eight tiles on Home if S3 merges second (`RD-173` property 6).
+
+## Not read
+
+- The dark passes of the boards, the States board and the motion board. Home's colours come from the tokens, and HM11 reads the contrast.
+- Each framework's documentation, which the implementer cites in the report.
+- Pagefind's sizes for the two pages, which the report gives with the measurement.
