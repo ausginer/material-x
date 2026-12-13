@@ -1,0 +1,132 @@
+# The site's unit S3: the Components page, and a page for each available component
+
+The plan of [`repo:RD-172`](../decisions/RD-172.md), for #736. It holds the readings, the rows, the order of work and the owner's question. The decision holds the properties. Written 2026-12-13 by the architect, on `repo/site-components-1` from `origin/main` at `b0e41a563`.
+
+## The answer in short
+
+- **`/components/` has a tile for each of the copy's 36 components,** in the copy's groups, filtered by status. A tile leads to the component's page, or to its spec page when material-x doesn't have it yet.
+- **Each available component whose page the copy holds has `/components/<name>/`,** 27 on the reading of 2026-12-13. The page has a header card, a section bar of link tabs, a playground whose controls come from the manifest, variants, tokens from tproc's store, accessibility notes, and previous and next.
+- **What a visitor reads is written by hand,** in one content entry per page. What material-x declares is generated: the elements, the imports, the sizes, the controls and the variants.
+- **One question for the owner,** [S3-Q1](#the-owners-question): whether a material-x unit that gives a component its first element writes that component's entry.
+
+## Inputs
+
+- `RD-139` property 1, the [site plan](../site-1/site-plan.md#the-sites-units), `RD-108` to `RD-110` and the [landing design plan](../landing-design-1/landing-design-plan.md).
+- The round-3 boards `components` and `component-page-buttons`, in the main checkout's git-ignored `.coordinator/landing-screenshots/sketch-3/`, read at their full size and not copied.
+- `RD-162` (S2, `/spec/`), `RD-160` (tabs), `RD-143` (the snapshot), `RD-120` (the interactive card) and `RD-134`.
+- `RD-169` (S5) and its code on `repo/site-roadmap-1` at `ec1c91868`, with #735, not yet on `main`: `src/components/elements.ts`, `src/components/status.ts` and `readComponents` in `src/spec/copy.ts`. The S5 plan's [_Rulings on the implementation's points_](../site-roadmap-1/site-roadmap-plan.md), on that branch.
+- `RD-170` (S6) on `repo/site-picker-1` with #732. S3 shares nothing with it except the theme, which its token swatches follow.
+- S1's and S2's code in `packages/site` at `b0e41a563`.
+- Mx Architect B's message of 2026-12-13 on the parts that S3 and S4 share, below.
+
+## Readings
+
+All at `b0e41a563` unless named otherwise.
+
+- **The copy's _Components_ page** lists 36 components in its groups. The copy holds 34 of their pages. It leaves out two, each naming another component instead, in `m3-spec/index.md`'s _Pages left out_: Navigation drawer, instead the expanded navigation rail (`components/navigation-rail`), and Segmented buttons, instead the connected button group (`components/button-groups`).
+- **The statuses.** S5's report reads 27 of 36 available on 2026-12-13. The S5 ruling of the same day gives Segmented buttons `mx-connected-button-group`, so 28. Each of the 27 has a page in the copy.
+- **The manifest.** material-x's build declares 55 elements since tabs merged (#713). Each declaration has its attributes with their types as text. `mx-button`'s `color` is `"outlined"|"elevated"|"text"|"tonal"`, without _filled_, which is the absence of the attribute; `disabled` is `boolean`; `name` is `string`. So the controls need a name for each absence, and only unions of string literals and booleans become controls.
+- **The size check.** `packages/material-x/.size-limit.ts` has one row for each entry of `files.json`'s `runtime` list, named by the entry's path, such as `button/button`, and a `complete` row. Each element's module is such an entry.
+- **Stories.** Each element's stories are beside its module, as `src/button/button.stories.tsx` with the title `Button/Regular`. Storybook derives a docs page's id from the title.
+- **Tokens.** tproc's store holds component sets by name, such as `packages/tproc/tokens/sets/md.comp.button.filled.json`.
+- **No API reference for material-x.** `docs-build` builds the API reference of `core` and `box-quad` only, and Storybook's docs pages render material-x's manifest (`.storybook/docs/ApiTables.tsx`).
+- **Serialized elements are heavy.** S5's report measures `/roadmap/` at 21,365 B as Astro writes it and 255,386 B (20,483 B after gzip) once the snapshot has serialized 20 cards and the chrome. S2's C4 measures one serialized `mx-icon-button` at 19,465 B. The Components page serializes 36 tiles and 28 previews, and the Buttons page about twenty buttons.
+
+## What S3 builds
+
+1. **The content entries and the icons** of `RD-172` property 12: an entry for each of the 27 components with a page, and an icon for each of the 36 components. The implementer chooses the format, a content collection or modules, and the build's checks name each cause.
+2. **The tile** of property 5, as one site component.
+3. **`/components/`** of property 3, in place of the stub, with its filter.
+4. **`/components/<name>/`** of properties 6 to 11: the tree, the header card with the sizes of property 9, the section bar, the playground and its generated controls, the variants, the token tables and the accessibility notes.
+5. **The spec pages' status fact** of property 13, and S2's SP12 changed to match.
+6. **The entry's script** of property 15, and Pagefind's section _Components_.
+7. **Rows and witnesses** as below, in the site's suite.
+
+## What S3 doesn't build
+
+- **The code card** with tabs, which Home and Get started use. It is S4's. The playground shows one HTML snippet, in the site's code block (S2's), with one copy button.
+- **Home's coverage tiles.** Whichever of S3 and S4 merges second puts them on Home, as Mx Architect B proposed and this plan agrees.
+- **Anything of material-x.** A page that finds a material-x element that can't do what a row needs stops the unit.
+- **The status itself and the mapping,** which are S5's.
+
+## Shared with S4
+
+Agreed with Mx Architect B on 2026-12-13, before either plan was committed:
+
+- **The code card is S4's.** S3 doesn't use it, so neither unit waits for the other.
+- **The tile is S3's,** with the previews of S3's entries. Whichever of S3 and S4 merges second puts Home's eight tiles on Home. Which eight is S4's.
+- **The routes are `/components/<name>/`,** not `/components/<element>/`, and S4's plan links to them.
+
+## Rows
+
+A row runs against the built site served at `/material-x/` (`RD-139` property 11), with the real copy, manifest, store and reading, unless it names a fixture. The checks of property 12 are called in the row's process for each cause, and one real build with an entry missing is read as failed, as S5's RM4 does.
+
+| Row | Property |
+| --- | --- |
+| CP1 | **Tiles.** `/components/` has the copy's groups in its order, each with its heading's count of available components over its components, and a tile for each component in the copy's order, 36 in all. Each tile shows its status glyph, its name and its status as text, and an available component's tile shows its first element's tag |
+| CP2 | **Where a tile leads.** Each tile of a component with a page leads to `/components/<name>/`, which exists. Segmented buttons leads to `/components/button-groups/`. Each other tile leads to its `/spec/` page, which exists. With scripts disabled, each tile is a link with its `href` (`RD-143` property 1) |
+| CP3 | **Previews.** Each tile of a component with a page holds its entry's preview, whose elements are `inert`: none is a tab stop, and the tile's accessible name is the component's name and status. A click on a preview follows the tile's link. A tile without a preview has the placeholder with its component's icon |
+| CP4 | **The filter.** _All_ is chosen on load, and each choice's count is its tiles' count. Choosing _Not started_ shows only those tiles and the groups that hold one, and choosing _All_ shows every tile. With scripts disabled, every tile is shown. Reloading after a choice shows _All_ |
+| CP5 | **The sources' line** gives the reading's date. A fixture reading with another date gives that date |
+| CC1 | **Routes.** The build has `/components/<name>/` for each component with a page and no other route under `/components/`. With a fixture mapping that gives a component of the copy no element, that component has no page, and its tile leads to its spec page |
+| CC2 | **The header card.** On `/components/buttons/`, each of the component's elements is listed with its import line and its size, the status is _available_, the spec links lead to `/spec/components/buttons/` and its `.md`, the Storybook link names the docs page of `src/button/button.stories.tsx`'s title, the source link names `packages/material-x/src/button/`, and _Original_ is the copy's first tab's address |
+| CC3 | **Sizes.** Each element's size on each page is, to one decimal in kB, the size that `size-limit --json` gives its row from material-x's build |
+| CC4 | **The section bar.** Its tabs link to the page's sections in order, and a page without variants or tokens has no tab for them. Scrolling to _Tokens_ selects its tab. With scripts disabled, each tab is a link with its `href` |
+| CC5 | **Controls from the manifest.** On `/components/buttons/`, the controls are the subject's attributes whose types are unions of string literals or `boolean`, less the entry's left-out ones, each union with its absence first under the entry's name. With a fixture manifest that adds a value to `color`, the control has that value |
+| CC6 | **A control changes the subject.** Choosing _Tonal_ sets `color="tonal"` on the subject and in the code, choosing the absence removes the attribute from both, and turning _Disabled_ on sets `disabled`. The copy button copies the code as shown. With scripts disabled, the code is the entry's markup |
+| CC7 | **Variants.** On `/components/buttons/`, each controlled attribute with a choice of values has a row with one instance for each choice, its absence included, each labelled |
+| CC8 | **Tokens.** Each table holds its set's tokens as tproc's store gives them, each with its full name, its value and its resolved value. A colour's swatch has the colour of its role's custom property in the page, in the light and the dark scheme. Each row's copy button copies the token's full name |
+| CC9 | **Previous and next.** Each page's previous and next lead to the neighbouring pages in the copy's order, and the first and the last lead to `/components/` |
+| CC10 | **The tree.** On each page, the tree lists the components with a page under their groups, and the current page's link has `aria-current="page"` in an open group. With scripts disabled, each is an `<a>` with its `href` |
+| CC11 | **The build refuses a mismatch.** Each cause of property 12 fails the build with a message that names the component and the file |
+| CC12 | **Columns.** On `/components/buttons/`: at 599px and 700px, one column, with the tree in a closed disclosure above the article; at 840px and 1280px, the tree beside the article. On `/components/`, the tiles are in one column at 360px and in more than one from 600px. The same holds with scripts disabled |
+| CS1 | **The status fact.** `/spec/components/buttons/`'s facts say _available_ and link `/components/buttons/`. The spec page of a component without elements in the real build, such as `components/carousel`, says its status as text with no link |
+| CG1 | **No jump, no flash, no runtime.** On `/components/` and `/components/buttons/`, at 599px and 1280px, `RD-139` property 4 holds for the filter, the tiles and their previews, the header card's links, the section bar, the playground's elements and controls and the variants, as S2's SP16 measures them. The pages carry no Astro runtime and no script but the site's entries (S1's G2) |
+| CG2 | **Search.** A word that is only in `/components/buttons/`'s summary or accessibility notes finds that page, with the section _Components_. A word that is only in its code or its token tables finds no component page |
+
+**Witnesses,** each a mutation that removes a row's mechanism and fails its row: one tile left out, and a group's count from all its components (CP1); Segmented buttons leading to its Material page (CP2); a preview without `inert` (CP3); the filter hiding tiles and not their empty groups, and the choice stored (CP4); the date written in the page (CP5); a page for a component without elements (CC1); the import line without `.js` (CC2); gzip in place of Brotli (CC3); the scroll's selection removed (CC4); controls listed in the entry (CC5); the code not updated on a change (CC6); the absence left out of a variant row (CC7); a swatch drawn from the store's light value (CC8); previous and next in the tree's order reversed (CC9); `aria-current` left out (CC10); each check of property 12 made a no-op, one at a time (CC11); the 840px query removed (CC12); the fact's link on every component (CS1); the previews' elements left out of the serialization (CG1); the page's code outside `data-pagefind-ignore` (CG2).
+
+**Engines.** CC12 and CG1 read layout and media queries, and CP3 reads `inert`, which engines implement differently. S3 asks for a feature proof, and its rows run in the three engines' jobs.
+
+**Measured and reported, not budgeted:** each page's HTML as Astro writes it and after the snapshot, raw and after gzip; what each page loads as script, raw and after gzip; and the time that measuring the sizes adds to the site's build.
+
+## Order of work
+
+S3 reads `RD-169`'s status, mapping and components, which are on #735's branch. Its implementation starts once #735 is on `main`, by merging `main` into this branch. If the owner wants it sooner, the branch merges `origin/repo/site-roadmap-1`, and its pull request's base is that branch, as [_Stacks_](../../.agents/docs/agent-workflow.md#stacks) says.
+
+1. The entries, the icons and the build's checks (CC11), with the entry for Buttons first and the rest after the pages work.
+2. The sizes (CC3), as a build step that reads material-x's build.
+3. The component page and its sections (CC1 to CC10, CC12), on Buttons, then on every component.
+4. The tile and `/components/` (CP1 to CP5).
+5. The status fact (CS1), the entry's script, search and the measurements (CG1, CG2).
+
+## Stop for the architect if
+
+- a material-x element of a page can't do what a row needs, or a preview or an instance draws differently once the snapshot has serialized it;
+- the sizes can't be measured without a new entry in the lockfile, or measuring them adds more than a minute to the site's build;
+- a page's HTML after the snapshot is more than 150 kB after gzip;
+- a component with a page has a subject that no attribute control fits, so that its playground would need controls of its own;
+- the build needs the network.
+
+## The owner's question
+
+### S3-Q1 — Does a material-x unit that gives a component its first element write that component's site entry?
+
+A component becomes available when material-x's build declares its first element (`RD-169` property 5). From then on it has a page, which needs a content entry: a summary, the preview and playground markup, the token sets' names and the accessibility notes.
+
+- **(a) Recommended.** The material-x unit writes the entry in its own pull request, and the site's build fails without it, naming the component and the file. The unit's implementer knows the component best, and its review reads the entry. The component's page is there at the next build. It adds a site file to each such unit, as `RD-169`'s row already adds a line of the mapping, and [_One branch and one pull request per unit_](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit) already puts a feature's component page with the feature.
+- **(b)** An available component without an entry has a page generated from the manifest alone: its first element with its default slot's text, the generated controls and no notes. A later site unit writes the entry. A material-x unit touches no site file, but the page is thin until then, and the build can't tell an entry that was forgotten from one that is due.
+- **(c)** An available component without an entry has no page yet, and its tile leads to its spec page with its status _available_. Nothing is thin, but an available component is shown as though it weren't.
+
+Until the owner answers, the plan and `RD-172` property 12 read (a).
+
+## Issues
+
+- **#736's description** still holds, and its size stays _large_.
+- **S5's ruling on Segmented buttons applies to the Navigation drawer as well.** The copy leaves the drawer out for the expanded navigation rail, which `mx-navigation-rail` draws (`repo:RD-105`). The coordinator may route it to #735. It changes S5's mapping and the counts, and none of S3's properties.
+
+## Not read
+
+- The boards' dark passes, the phone boards and the States board beyond the tile's row.
+- Material's pages beyond the copy.
+- The content of each entry: the implementer writes it, and the review reads it.
