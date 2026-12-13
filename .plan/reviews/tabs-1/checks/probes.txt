@@ -1,0 +1,40 @@
+# Review probes on d5c109b93: the indicator's replay (review-replay) and T9's readings after 250ms of real time (review-settle), one engine at a time.
+== chromium
+{"before":[],"after":["running"],"rest":502.3125,"left":140.5689697265625}
+{"after":["running"],"rest":624,"left":78.764892578125}
+     × container display none, then shown 227ms
+     × secondary tabs in a primary panel, the primary tab left and chosen again 139ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/tabs/review-replay.browser.test.ts:20 > probe: indicator after the container is rendered again > container display none, then shown
+AssertionError: expected { after: [ 'running' ], …(1) } to deeply equal { after: [], left: 502.3125 }
+[32m- Expected[39m
+[31m+ Received[39m
+ FAIL  |browser (chromium)| tests/tabs/review-replay.browser.test.ts:37 > probe: indicator after the container is rendered again > secondary tabs in a primary panel, the primary tab left and chosen again
+AssertionError: expected { after: [ 'running' ], …(1) } to deeply equal { after: [], left: 624 }
+[32m- Expected[39m
+[31m+ Received[39m
+      Tests  2 failed | 6 passed (8)
+== firefox
+{"after":["running"],"rest":624,"left":82.86666870117188}
+     × secondary tabs in a primary panel, the primary tab left and chosen again 305ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/tabs/review-replay.browser.test.ts:37 > probe: indicator after the container is rendered again > secondary tabs in a primary panel, the primary tab left and chosen again
+AssertionError: expected { after: [ 'running' ], …(1) } to deeply equal { after: [], left: 624 }
+[32m- Expected[39m
+[31m+ Received[39m
+      Tests  1 failed | 7 passed (8)
+== webkit
+{"before":[],"after":["running"],"rest":502.3125,"left":142.0977783203125}
+{"after":["running"],"rest":624,"left":74.90869140625}
+     × container display none, then shown 254ms
+     × secondary tabs in a primary panel, the primary tab left and chosen again 137ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/tabs/review-replay.browser.test.ts:20 > probe: indicator after the container is rendered again > container display none, then shown
+AssertionError: expected { after: [ 'running' ], …(1) } to deeply equal { after: [], left: 502.3125 }
+[32m- Expected[39m
+[31m+ Received[39m
+ FAIL  |browser/webkit (webkit)| tests/tabs/review-replay.browser.test.ts:37 > probe: indicator after the container is rendered again > secondary tabs in a primary panel, the primary tab left and chosen again
+AssertionError: expected { after: [ 'running' ], …(1) } to deeply equal { after: [], left: 624 }
+[32m- Expected[39m
+[31m+ Received[39m
+      Tests  2 failed | 6 passed (8)

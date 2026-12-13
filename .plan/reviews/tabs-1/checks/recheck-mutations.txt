@@ -1,0 +1,103 @@
+# Recheck of #713 at 7d4a3ce9d: the remediation's mutations, each engine alone, slot e, 2026-12-12.
+# probes/recheck-mutate.py applies each; probes/run-recheck.sh runs the files that it names and restores the source.
+
+### chromium
+== chromium R1a (packages/material-x/src/tabs/TabCore.ts)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:100 > mx-tabs indicator motion > should draw the indicator in place when its container is shown again after the motion
+AssertionError: expected [ Array(2) ] to deeply equal [ [], 502.3125 ]
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 624 ]
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 624 ]
+      Tests  3 failed | 11 passed (14)
+== chromium R1b (packages/material-x/src/tabs/TabCore.ts)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:100 > mx-tabs indicator motion > should draw the indicator in place when its container is shown again after the motion
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 502.3125 ]
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 624 ]
+      Tests  2 failed | 12 passed (14)
+== chromium R1c (packages/material-x/src/tabs/TabCore.ts)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 624 ]
+      Tests  1 failed | 13 passed (14)
+== chromium R2a (packages/material-x/src/tabs/styles/tab/main.styles.css)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:245 > mx-tabs forced colors > should draw a primary tab’s active indicator over its focus indicator
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:245 > mx-tabs forced colors > should draw a primary link tab’s active indicator over its focus indicator
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary tab’s active indicator over its focus indicator
+ FAIL  |spec (chromium)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary link tab’s active indicator over its focus indicator
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+      Tests  4 failed | 77 passed (81)
+== chromium R2b (packages/material-x/src/tabs/styles/tab/main.styles.css)
+      Tests  81 passed (81)
+== chromium R2c (packages/material-x/src/tabs/styles/tab/main.styles.css)
+ FAIL  |browser (chromium)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], 24 ] to deeply equal [ [], 624 ]
+      Tests  1 failed | 80 passed (81)
+== chromium R3 (packages/material-x/src/tabs/styles/bar/main.styles.css)
+      Tests  67 passed (67)
+
+### firefox
+== firefox R1a (packages/material-x/src/tabs/TabCore.ts)
+ FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:100 > mx-tabs indicator motion > should draw the indicator in place when its container is shown again after the motion
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 502.316650390625 ]
+ FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 624 ]
+ FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 624 ]
+      Tests  3 failed | 11 passed (14)
+== firefox R1b (packages/material-x/src/tabs/TabCore.ts)
+ FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:100 > mx-tabs indicator motion > should draw the indicator in place when its container is shown again after the motion
+AssertionError: expected [ [ CSSAnimation{} ], 138.75 ] to deeply equal [ [], 502.316650390625 ]
+ FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 624 ]
+      Tests  2 failed | 12 passed (14)
+== firefox R1c (packages/material-x/src/tabs/TabCore.ts)
+ FAIL  |browser/firefox (firefox)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 624 ]
+      Tests  1 failed | 13 passed (14)
+== firefox R2a (packages/material-x/src/tabs/styles/tab/main.styles.css)
+ FAIL  |spec/firefox (firefox)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary tab’s active indicator over its focus indicator
+ FAIL  |spec/firefox (firefox)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary link tab’s active indicator over its focus indicator
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+      Tests  2 failed | 79 passed (81)
+== firefox R2b (packages/material-x/src/tabs/styles/tab/main.styles.css)
+      Tests  81 passed (81)
+== firefox R2c (packages/material-x/src/tabs/styles/tab/main.styles.css)
+      Tests  81 passed (81)
+== firefox R3 (packages/material-x/src/tabs/styles/bar/main.styles.css)
+      Tests  67 passed (67)
+
+### webkit
+== webkit R1a (packages/material-x/src/tabs/TabCore.ts)
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:100 > mx-tabs indicator motion > should draw the indicator in place when its container is shown again after the motion
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 502.3125 ]
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 624 ]
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], 74.90869140625 ] to deeply equal [ [], 624 ]
+      Tests  3 failed | 6 passed | 5 skipped (14)
+== webkit R1b (packages/material-x/src/tabs/TabCore.ts)
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:100 > mx-tabs indicator motion > should draw the indicator in place when its container is shown again after the motion
+AssertionError: expected [ [ CSSAnimation{} ], …(1) ] to deeply equal [ [], 502.3125 ]
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, after the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], 74.90869140625 ] to deeply equal [ [], 624 ]
+      Tests  2 failed | 7 passed | 5 skipped (14)
+== webkit R1c (packages/material-x/src/tabs/TabCore.ts)
+ FAIL  |browser/webkit (webkit)| tests/tabs/tabs-reduced-motion.browser.test.ts:123 > mx-tabs indicator motion > secondary tabs in a primary tab’s panel, during the motion > should draw the indicator in place when the primary tab is selected again
+AssertionError: expected [ [ CSSAnimation{} ], 80.8134765625 ] to deeply equal [ [], 624 ]
+      Tests  1 failed | 8 passed | 5 skipped (14)
+== webkit R2a (packages/material-x/src/tabs/styles/tab/main.styles.css)
+ FAIL  |spec/webkit (webkit)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary tab’s active indicator over its focus indicator
+ FAIL  |spec/webkit (webkit)| tests/tabs/tabs.spec.browser.test.ts:598 > mx-tabs focused, selected tab > should draw a primary link tab’s active indicator over its focus indicator
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+      Tests  2 failed | 74 passed | 5 skipped (81)
+== webkit R2b (packages/material-x/src/tabs/styles/tab/main.styles.css)
+      Tests  76 passed | 5 skipped (81)
+== webkit R2c (packages/material-x/src/tabs/styles/tab/main.styles.css)
+      Tests  76 passed | 5 skipped (81)
+== webkit R3 (packages/material-x/src/tabs/styles/bar/main.styles.css)
+ FAIL  |spec/webkit (webkit)| tests/tabs/tabs.spec.browser.test.ts:684 > mx-tabs layouts, ltr > should draw no scrollbar on a scrollable bar
+ FAIL  |spec/webkit (webkit)| tests/tabs/tabs.spec.browser.test.ts:684 > mx-tabs layouts, rtl > should draw no scrollbar on a scrollable bar
+AssertionError: expected [ 60, 48 ] to deeply equal [ 48, 48 ]
+      Tests  2 failed | 65 passed (67)

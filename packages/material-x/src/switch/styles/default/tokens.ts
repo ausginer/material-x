@@ -9,7 +9,9 @@ const SET_NAME = 'md.comp.switch';
 
 /**
  * The switch's tokens, without the deprecated ones, and the handle's motion,
- * Compose's fast spatial scheme. A full shape is half the track's height on
+ * Compose's fast spatial scheme: its place's and its size's at rest, and the
+ * spring of its press. `md.comp.switch` names no spring, so the press takes the
+ * system spatial spring (`repo:RD-165` property 2). A full shape is half the track's height on
  * the track, and a circle on the square handle and state layer.
  */
 export const defaultTokens: ReadonlySignal<TokenPackage> = computed(() =>
@@ -22,6 +24,8 @@ export const defaultTokens: ReadonlySignal<TokenPackage> = computed(() =>
     .append('default', {
       'handle.easing': motionEffects['expressive.fast-spatial'],
       'handle.duration': motionEffects['expressive.fast-spatial.duration'],
+      'press.stiffness': 'md.sys.motion.spring.fast.spatial.stiffness',
+      'press.damping': 'md.sys.motion.spring.fast.spatial.damping',
     })
     .adjustTokens(
       createFullShapeFix(

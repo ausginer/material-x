@@ -1,0 +1,426 @@
+import { describe, expect, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import { nextFrame, slotChanged } from '../browser.ts';
+import { focusFirst, TAB } from '../focus-indicator.ts';
+import {
+  addBadge,
+  barOf,
+  createPanel,
+  createTab,
+  createTabs,
+  findRole,
+  implOf,
+  internalsOf,
+  isRendered,
+  meaningfulChildren,
+  select,
+} from './tabs.fixtures.ts';
+
+describe('mx-tabs tab list', () => {
+  it('should give its part bar the role tablist, and its host none', async () => {
+    const { tabs } = await createTabs();
+
+    expect([barOf(tabs).getAttribute('role'), internalsOf(tabs).role]).toEqual([
+      'tablist',
+      null,
+    ]);
+  });
+
+  it("should name its tab list by the host's aria-label", async () => {
+    const { tabs } = await createTabs();
+
+    expect(barOf(tabs).getAttribute('aria-label')).toBe('Sections');
+  });
+
+  it('should give each tab a button with the role tab and aria-selected', async () => {
+    const { items } = await createTabs({ selected: 1 });
+
+    expect(
+      items.map((item) => [
+        implOf(item).localName,
+        implOf(item).getAttribute('role'),
+        implOf(item).getAttribute('aria-selected'),
+      ]),
+    ).toEqual([
+      ['button', 'tab', 'false'],
+      ['button', 'tab', 'true'],
+      ['button', 'tab', 'false'],
+      ['button', 'tab', 'false'],
+    ]);
+  });
+
+  it("should make each tab's button control the panel of its position", async () => {
+    const { items, panels } = await createTabs();
+
+    expect(items.map((item) => implOf(item).ariaControlsElements?.[0])).toEqual(
+      panels,
+    );
+  });
+
+  it('should give each panel the role tabpanel, labelled by the tab of its position', async () => {
+    const { items, panels } = await createTabs();
+
+    expect(
+      panels.map((panel) => [
+        internalsOf(panel).role,
+        internalsOf(panel).ariaLabelledByElements?.[0],
+      ]),
+    ).toEqual(items.map((item) => ['tabpanel', item]));
+  });
+
+  // The tree is read through CDP, which Playwright opens only in Chromium.
+  describe.runIf(server.browser === 'chromium')(
+    "Chromium's accessibility tree",
+    () => {
+      it('should have a tab list of named tabs, the selected one selected, each controlling its panel', async () => {
+        const { tabs } = await createTabs({ selected: 1 });
+        tabs.id = 'tabs';
+
+        const tree = await commands.readAccessibilityTree('#tabs');
+        const list = meaningfulChildren(tree).find(
+          (node) => node.role === 'tablist',
+        )!;
+
+        expect({
+          name: list.name,
+          tabs: meaningfulChildren(list).map((tab) => [
+            tab.role,
+            tab.name,
+            tab.properties['selected'],
+            'controls' in tab.properties,
+          ]),
+        }).toEqual({
+          name: 'Sections',
+          // Chromium keeps a relation only to a node in its tree, which a
+          // panel that isn't rendered isn't.
+          tabs: [
+            ['tab', 'Flights', false, false],
+            ['tab', 'Trips', true, true],
+            ['tab', 'Explore', false, false],
+            ['tab', 'More', false, false],
+          ],
+        });
+      });
+
+      it('should have the shown panel as a tabpanel named by its tab, and no other panel', async () => {
+        const { tabs } = await createTabs({ selected: 2 });
+        tabs.id = 'tabs';
+
+        const tree = await commands.readAccessibilityTree('#tabs');
+
+        expect(
+          meaningfulChildren(tree)
+            .filter((node) => node.role === 'tabpanel')
+            .map((node) => node.name),
+        ).toEqual(['Explore']);
+      });
+
+      it('should name the tab list by a heading that a host aria-labelledby references', async () => {
+        const heading = document.createElement('h2');
+        heading.id = 'heading';
+        heading.textContent = 'Package manager';
+        document.body.append(heading);
+        const { tabs } = await createTabs();
+        tabs.removeAttribute('aria-label');
+        tabs.setAttribute('aria-labelledby', 'heading');
+        tabs.id = 'tabs';
+        await nextFrame();
+
+        const tree = await commands.readAccessibilityTree('#tabs');
+
+        expect(
+          meaningfulChildren(tree).find((node) => node.role === 'tablist')
+            ?.name,
+        ).toBe('Package manager');
+      });
+
+      it("should name a tab that shows only an icon by the host's aria-label", async () => {
+        const { tabs, items } = await createTabs({
+          labels: ['', 'Trips'],
+          icon: 'flight',
+        });
+        items[0]!.setAttribute('aria-label', 'Flights');
+        tabs.id = 'tabs';
+        await nextFrame();
+
+        const tree = await commands.readAccessibilityTree('#tabs');
+        const tab = findRole(findRole(tree, 'tablist')!, 'tab');
+
+        expect(tab?.name).toBe('Flights');
+      });
+
+      it("should read a tab's badge after its label", async () => {
+        const { tabs, items } = await createTabs();
+        const badge = addBadge(items[0]!, '3');
+        badge.setAttribute('label', '3 new');
+        tabs.id = 'tabs';
+        await nextFrame();
+
+        const tree = await commands.readAccessibilityTree('#tabs');
+
+        expect(findRole(findRole(tree, 'tablist')!, 'tab')?.name).toBe(
+          'Flights 3 new',
+        );
+      });
+    },
+  );
+
+  it("should give an icon-only tab's button the host's aria-label", async () => {
+    const { items } = await createTabs({
+      labels: ['', 'Trips'],
+      icon: 'flight',
+    });
+    items[0]!.setAttribute('aria-label', 'Flights');
+    await nextFrame();
+
+    expect(implOf(items[0]!).getAttribute('aria-label')).toBe('Flights');
+  });
+});
+
+describe('mx-tabs selection', () => {
+  it.each([
+    [
+      'a click',
+      async (item: HTMLElement) => await userEvent.click(implOf(item)),
+    ],
+    [
+      'Enter',
+      async (item: HTMLElement) => {
+        item.focus();
+        await userEvent.keyboard('{Enter}');
+      },
+    ],
+    [
+      'Space',
+      async (item: HTMLElement) => {
+        item.focus();
+        await userEvent.keyboard(' ');
+      },
+    ],
+  ])(
+    'should fire one click and change no selection on %s',
+    async (_, activate) => {
+      const { tabs, items, panels } = await createTabs({ selected: 0 });
+      const clicks: EventTarget[] = [];
+      tabs.addEventListener('click', (event) => {
+        clicks.push(event.target!);
+      });
+
+      await activate(items[2]!);
+      await nextFrame();
+
+      expect({
+        clicks,
+        selected: items.map((item) => item.hasAttribute('selected')),
+        ariaSelected: items.map((item) =>
+          implOf(item).getAttribute('aria-selected'),
+        ),
+        shown: panels.map(isRendered),
+      }).toEqual({
+        clicks: [items[2]],
+        selected: [true, false, false, false],
+        ariaSelected: ['true', 'false', 'false', 'false'],
+        shown: [true, false, false, false],
+      });
+    },
+  );
+
+  it('should move aria-selected and the shown panel when the page selects another tab', async () => {
+    const { items, panels } = await createTabs({ selected: 0 });
+
+    select(items, items[3]!);
+    await nextFrame();
+
+    expect({
+      ariaSelected: items.map((item) =>
+        implOf(item).getAttribute('aria-selected'),
+      ),
+      shown: panels.map(isRendered),
+    }).toEqual({
+      ariaSelected: ['false', 'false', 'false', 'true'],
+      shown: [false, false, false, true],
+    });
+  });
+});
+
+describe('mx-tabs panels', () => {
+  it("should render only the selected tab's panel", async () => {
+    const { panels } = await createTabs({
+      labels: ['A', 'B', 'C'],
+      selected: 1,
+    });
+
+    expect(panels.map(isRendered)).toEqual([false, true, false]);
+  });
+
+  it('should make a tab without a panel control nothing', async () => {
+    const { items } = await createTabs({
+      labels: ['A', 'B', 'C'],
+      panels: 2,
+      selected: 2,
+    });
+
+    expect(implOf(items[2]!).ariaControlsElements ?? []).toEqual([]);
+  });
+
+  it('should never render a panel without a tab', async () => {
+    const { panels } = await createTabs({
+      labels: ['A', 'B'],
+      panels: 3,
+      selected: 1,
+    });
+
+    expect(panels.map(isRendered)).toEqual([false, true, false]);
+  });
+
+  it('should pair the tabs and the panels again by order when a panel moves first', async () => {
+    const { tabs, items, panels } = await createTabs({
+      labels: ['A', 'B', 'C'],
+      selected: 0,
+    });
+
+    tabs.prepend(panels[2]!);
+    await slotChanged();
+
+    expect({
+      controls: items.map((item) => implOf(item).ariaControlsElements?.[0]),
+      shown: panels.map(isRendered),
+    }).toEqual({
+      controls: [panels[2], panels[0], panels[1]],
+      shown: [false, false, true],
+    });
+  });
+
+  it('should pair a tab and a panel added at the end', async () => {
+    const { tabs, items } = await createTabs({
+      labels: ['A', 'B'],
+      selected: 0,
+    });
+    const tab = createTab('tabs', 'C');
+    const panel = createPanel('Panel 3');
+
+    tabs.append(tab, panel);
+    await slotChanged();
+
+    expect([
+      implOf(tab).ariaControlsElements?.[0],
+      internalsOf(panel).ariaLabelledByElements?.[0],
+      items.length,
+    ]).toEqual([panel, tab, 2]);
+  });
+
+  it('should take back its pairing from a tab and a panel that it removes', async () => {
+    const { items, panels } = await createTabs({
+      labels: ['A', 'B'],
+      selected: 1,
+    });
+
+    items[1]!.remove();
+    panels[1]!.remove();
+    await slotChanged();
+
+    expect([
+      implOf(items[1]!).ariaControlsElements ?? [],
+      internalsOf(panels[1]!).ariaLabelledByElements ?? [],
+      isRendered(panels[1]!),
+    ]).toEqual([[], [], false]);
+  });
+
+  it("should reach with Tab, from the selected tab, a panel whose page gave it tabindex='0'", async () => {
+    const { tabs, items, panels } = await createTabs({ selected: 1 });
+    panels[1]!.tabIndex = 0;
+
+    await focusFirst(tabs);
+    const first = document.activeElement;
+    await userEvent.keyboard(TAB);
+
+    expect([first, document.activeElement]).toEqual([items[1], panels[1]]);
+  });
+});
+
+describe.each(['tabs', 'link-tabs'] as const)('mx-%s keys', (kind) => {
+  it('should be one tab stop, the selected tab', async () => {
+    const { tabs, items } = await createTabs({ kind, selected: 2 });
+    const after = document.createElement('button');
+    document.body.append(after);
+
+    await focusFirst(tabs);
+    const first = document.activeElement;
+    await userEvent.keyboard(TAB);
+
+    expect([first, document.activeElement]).toEqual([items[2], after]);
+  });
+
+  it('should move focus with ArrowRight and wrap, and change no selection', async () => {
+    const { tabs, items } = await createTabs({ kind, selected: 2 });
+    const focused: Array<Element | null> = [];
+
+    await focusFirst(tabs);
+
+    for (let index = 0; index < 2; index += 1) {
+      // oxlint-disable-next-line no-await-in-loop
+      await userEvent.keyboard('{ArrowRight}');
+      focused.push(document.activeElement);
+    }
+
+    expect({
+      focused,
+      selected: items.map((item) => item.hasAttribute('selected')),
+    }).toEqual({
+      focused: [items[3], items[0]],
+      selected: [false, false, true, false],
+    });
+  });
+
+  it('should move focus with ArrowLeft and wrap', async () => {
+    const { tabs, items } = await createTabs({ kind, selected: 0 });
+
+    await focusFirst(tabs);
+    await userEvent.keyboard('{ArrowLeft}');
+
+    expect(document.activeElement).toBe(items[3]);
+  });
+
+  it('should mirror the arrows in right-to-left text', async () => {
+    const { tabs, items } = await createTabs({ kind, selected: 1, dir: 'rtl' });
+
+    await focusFirst(tabs);
+    await userEvent.keyboard('{ArrowLeft}');
+
+    expect(document.activeElement).toBe(items[2]);
+  });
+
+  it('should move focus to the ends with Home and End', async () => {
+    const { tabs, items } = await createTabs({ kind, selected: 1 });
+    const focused: Array<Element | null> = [];
+
+    await focusFirst(tabs);
+    await userEvent.keyboard('{End}');
+    focused.push(document.activeElement);
+    await userEvent.keyboard('{Home}');
+    focused.push(document.activeElement);
+
+    expect(focused).toEqual([items[3], items[0]]);
+  });
+
+  it('should skip a hidden tab', async () => {
+    const { tabs, items } = await createTabs({ kind, selected: 0 });
+    items[1]!.hidden = true;
+
+    await focusFirst(tabs);
+    await userEvent.keyboard('{ArrowRight}');
+
+    expect(document.activeElement).toBe(items[2]);
+  });
+
+  it('should give the tab stop back to the selected tab once focus leaves', async () => {
+    const { tabs, items } = await createTabs({ kind, selected: 0 });
+
+    await focusFirst(tabs);
+    await userEvent.keyboard('{ArrowRight}');
+    await userEvent.keyboard(`{Shift>}${TAB}{/Shift}`);
+    await focusFirst(tabs);
+
+    expect(document.activeElement).toBe(items[0]);
+  });
+});

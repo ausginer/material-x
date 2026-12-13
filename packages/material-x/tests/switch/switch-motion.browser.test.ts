@@ -1,5 +1,9 @@
 /**
- * The transitions of the switch's handle, with and without reduced motion.
+ * The transitions of the switch's handle, with and without reduced motion. A
+ * change of `checked` transitions the handle's place, on `.handle`, and its
+ * size at rest, on its `::before`. A press moves the handle's size by the press
+ * value's spring, which `switch-press.spec.browser.test.ts` reads, and runs no
+ * transition of the handle (`repo:RD-165` properties 4 to 6).
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server } from 'vitest/browser';
@@ -84,7 +88,7 @@ afterEach(() => {
 });
 
 describe('mx-switch motion', () => {
-  // The handle's place and its two sizes. An engine may name a logical
+  // The handle's place and its two sizes at rest. An engine may name a logical
   // property by its physical one, so the rows read the durations.
   it('should move and resize the handle on the fast spatial duration when checked changes', async () => {
     const ms = await fastSpatialMs();
@@ -94,12 +98,8 @@ describe('mx-switch motion', () => {
     );
   });
 
-  it('should resize the handle on the fast spatial duration when pressed', async () => {
-    const ms = await fastSpatialMs();
-
-    expect(await durationsOnPress(await createRendered())).toStrictEqual(
-      Array(2).fill(ms),
-    );
+  it('should run no transition of the handle when pressed', async () => {
+    expect(await durationsOnPress(await createRendered())).toStrictEqual([]);
   });
 
   describe.skipIf(server.provider !== 'playwright')(
@@ -112,11 +112,17 @@ describe('mx-switch motion', () => {
         expect(await durationsOnChange(element)).toStrictEqual([]);
       });
 
-      it('should run no transition of the handle when pressed', async () => {
+      it('should set the press value at once, with no running animation, when pressed', async () => {
         const element = await createRendered();
         await reduceMotion();
+        await durationsOnPress(element);
 
-        expect(await durationsOnPress(element)).toStrictEqual([]);
+        expect([
+          getComputedStyle(element).getPropertyValue('--_press'),
+          element
+            .getAnimations()
+            .filter(({ playState }) => playState === 'running'),
+        ]).toStrictEqual(['1', []]);
       });
 
       // #401's sequence: a switch is drawn without reduced motion and removed,
