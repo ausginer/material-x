@@ -1,0 +1,114 @@
+# #734's feature proof: mutations of the row "mx-assist-chip menu" at 7ce807e1d, in slot f, one engine at a time with nothing else running, on 2026-12-13.
+# From packages/material-x: MX_TEST_ENGINES=<engine> aube exec just test tests/chip/chip.browser.test.ts -t menu
+# Each mutation is the head with one edit, applied alone and restored after its run.
+
+## N1: the row's page rule removed, both lines; the listener keeps the chip's host as source
+
+diff --git a/packages/material-x/tests/chip/chip.browser.test.ts b/packages/material-x/tests/chip/chip.browser.test.ts
+index 23f7dbeed..dd1f4f63e 100644
+--- a/packages/material-x/tests/chip/chip.browser.test.ts
++++ b/packages/material-x/tests/chip/chip.browser.test.ts
+@@ -882,8 +882,6 @@ describe('mx-assist-chip menu', () => {
+   // anchor opens in Firefox and WebKit.
+   it("should open the menu at the lower edge of the chip's part impl, at its inline start", async () => {
+     const fixture = mount(`<style>
+-        #remind-me::part(impl) { anchor-name: --remind-me; }
+-        #remind-me-menu { position-anchor: --remind-me; }
+       </style>
+       <mx-chip-set aria-label="Event actions" style="position: absolute; top: 100px; left: 200px">
+         <mx-assist-chip id="remind-me">Remind me</mx-assist-chip>
+
+### N1 chromium: Test Files  1 failed (1); Tests  1 failed | 101 skipped (102)
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:883 > mx-assist-chip menu > should open the menu at the lower edge of the chip's part impl, at its inline start
+AssertionError: expected { top: +0, left: +0 } to deeply equal { top: 132, left: 200 }
+
+### N1 firefox: Test Files  1 failed (1); Tests  1 failed | 101 skipped (102)
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:883 > mx-assist-chip menu > should open the menu at the lower edge of the chip's part impl, at its inline start
+AssertionError: expected { top: 24, left: 24 } to deeply equal { top: 132, left: 200 }
+
+### N1 webkit: Test Files  1 failed (1); Tests  1 failed | 101 skipped (102)
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:883 > mx-assist-chip menu > should open the menu at the lower edge of the chip's part impl, at its inline start
+AssertionError: expected { top: 24, left: 24 } to deeply equal { top: 132, left: 200 }
+
+## N2: the anchor-name on the chip's host, #remind-me, instead of #remind-me::part(impl)
+
+diff --git a/packages/material-x/tests/chip/chip.browser.test.ts b/packages/material-x/tests/chip/chip.browser.test.ts
+index 23f7dbeed..e9ec803be 100644
+--- a/packages/material-x/tests/chip/chip.browser.test.ts
++++ b/packages/material-x/tests/chip/chip.browser.test.ts
+@@ -882,7 +882,7 @@ describe('mx-assist-chip menu', () => {
+   // anchor opens in Firefox and WebKit.
+   it("should open the menu at the lower edge of the chip's part impl, at its inline start", async () => {
+     const fixture = mount(`<style>
+-        #remind-me::part(impl) { anchor-name: --remind-me; }
++        #remind-me { anchor-name: --remind-me; }
+         #remind-me-menu { position-anchor: --remind-me; }
+       </style>
+       <mx-chip-set aria-label="Event actions" style="position: absolute; top: 100px; left: 200px">
+
+### N2 chromium: Test Files  1 failed (1); Tests  1 failed | 101 skipped (102)
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:883 > mx-assist-chip menu > should open the menu at the lower edge of the chip's part impl, at its inline start
+AssertionError: expected { top: +0, left: +0 } to deeply equal { top: 132, left: 200 }
+
+### N2 firefox: Test Files  1 failed (1); Tests  1 failed | 101 skipped (102)
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:883 > mx-assist-chip menu > should open the menu at the lower edge of the chip's part impl, at its inline start
+AssertionError: expected { top: 24, left: 24 } to deeply equal { top: 132, left: 200 }
+
+### N2 webkit: Test Files  1 failed (1); Tests  1 failed | 101 skipped (102)
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:883 > mx-assist-chip menu > should open the menu at the lower edge of the chip's part impl, at its inline start
+AssertionError: expected { top: 24, left: 24 } to deeply equal { top: 132, left: 200 }
+
+## N3: the menu's position-anchor removed; the anchor-name on ::part(impl) stays
+
+diff --git a/packages/material-x/tests/chip/chip.browser.test.ts b/packages/material-x/tests/chip/chip.browser.test.ts
+index 23f7dbeed..a44296b4d 100644
+--- a/packages/material-x/tests/chip/chip.browser.test.ts
++++ b/packages/material-x/tests/chip/chip.browser.test.ts
+@@ -883,7 +883,6 @@ describe('mx-assist-chip menu', () => {
+   it("should open the menu at the lower edge of the chip's part impl, at its inline start", async () => {
+     const fixture = mount(`<style>
+         #remind-me::part(impl) { anchor-name: --remind-me; }
+-        #remind-me-menu { position-anchor: --remind-me; }
+       </style>
+       <mx-chip-set aria-label="Event actions" style="position: absolute; top: 100px; left: 200px">
+         <mx-assist-chip id="remind-me">Remind me</mx-assist-chip>
+
+### N3 chromium: Test Files  1 failed (1); Tests  1 failed | 101 skipped (102)
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:883 > mx-assist-chip menu > should open the menu at the lower edge of the chip's part impl, at its inline start
+AssertionError: expected { top: +0, left: +0 } to deeply equal { top: 132, left: 200 }
+
+### N3 firefox: Test Files  1 failed (1); Tests  1 failed | 101 skipped (102)
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:883 > mx-assist-chip menu > should open the menu at the lower edge of the chip's part impl, at its inline start
+AssertionError: expected { top: 24, left: 24 } to deeply equal { top: 132, left: 200 }
+
+### N3 webkit: Test Files  1 failed (1); Tests  1 failed | 101 skipped (102)
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:883 > mx-assist-chip menu > should open the menu at the lower edge of the chip's part impl, at its inline start
+AssertionError: expected { top: 24, left: 24 } to deeply equal { top: 132, left: 200 }
+
+## N4: showPopover() with no source; the page rule stays
+
+diff --git a/packages/material-x/tests/chip/chip.browser.test.ts b/packages/material-x/tests/chip/chip.browser.test.ts
+index 23f7dbeed..bcf3fb1a9 100644
+--- a/packages/material-x/tests/chip/chip.browser.test.ts
++++ b/packages/material-x/tests/chip/chip.browser.test.ts
+@@ -897,7 +897,7 @@ describe('mx-assist-chip menu', () => {
+     chip.addEventListener(
+       'click',
+       () => {
+-        menu.showPopover({ source: chip });
++        menu.showPopover();
+       },
+       { signal: listeners.signal },
+     );
+
+### N4 chromium: Test Files  1 passed (1); Tests  1 passed | 101 skipped (102)
+(no row fails)
+
+
+### N4 firefox: Test Files  1 passed (1); Tests  1 passed | 101 skipped (102)
+(no row fails)
+
+
+### N4 webkit: Test Files  1 passed (1); Tests  1 passed | 101 skipped (102)
+(no row fails)
+
