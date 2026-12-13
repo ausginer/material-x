@@ -23,9 +23,15 @@ export type Press = Readonly<{
 
 /**
  * Tracks the press of a button, an interactive list item or a switch and moves
- * the host's `--_press`, 0 at rest and 1 pressed, with a spring (`repo:RD-156`
- * properties 2 and 3, `repo:RD-164` properties 2 and 3, `repo:RD-165`
- * properties 2 and 3, `repo:RD-166`).
+ * `element`'s `--_press`, 0 at rest and 1 pressed, with a spring
+ * (`repo:RD-156` properties 2 and 3, `repo:RD-164` properties 2 and 3,
+ * `repo:RD-165` properties 2 and 3, `repo:RD-166`).
+ *
+ * `element` has a box, because Firefox doesn't update, at each frame, an
+ * animation of an element without one, and the descendants that draw the
+ * press would see it in a few steps (`repo:RD-168` property 1). A
+ * `display: contents` host gives its native element, and a host with a box
+ * gives itself.
  *
  * A press is held while any of its sources holds it:
  * - a primary pointer, with the primary button of a mouse or a pen, from its
@@ -51,7 +57,9 @@ export type Press = Readonly<{
  * `onChange` runs when the press starts and when it ends, in the same task as
  * the spring.
  *
- * @param host - The host whose `--_press` moves.
+ * @param host - The host whose connection the press follows.
+ * @param element - The element whose `--_press` moves: the host, or an
+ *   element of its shadow tree that has a box.
  * @param target - The control's native element.
  * @param isDisabled - Whether the control is disabled.
  * @param onChange - Takes `true` when the press starts and `false` when it
@@ -59,12 +67,13 @@ export type Press = Readonly<{
  */
 export function usePress(
   host: ControlledElement,
+  element: Element,
   target: HTMLElement,
   isDisabled: () => boolean,
   onChange?: (pressed: boolean) => void,
 ): Press {
   const spring = new Spring(
-    host,
+    element,
     '--_press',
     '--_press-stiffness',
     '--_press-damping',

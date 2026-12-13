@@ -148,7 +148,7 @@ function shadowRootsUnder(node: Node): ShadowRoot[] {
  * A shadow root lists only the animations whose target is in its own tree, and
  * a host is in the tree that holds it. So the element's own read is what
  * reaches the transitions of its host and of its light subtree, such as the
- * `--_level` transition that a FAB's `:host` rule declares.
+ * `--_level` transition that a list item's `:host` rule declares.
  *
  * It reads again until a read finds nothing. No material-x element starts an
  * animation when another finishes. The re-read keeps the result settled when
