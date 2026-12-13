@@ -1,0 +1,24 @@
+# P-1, slot c, 2026-12-11, on 9c565d5e0. The probe: probes/tabs-platform.browser.test.ts.txt, copied to packages/material-x/tests/ and run once per engine (MX_TEST_ENGINES).
+# The buttons carry flex: 1 1 0 with min-inline-size: 0 and overflow: hidden, so a long label can't widen its button past its share.
+
+READ chromium | 1 axe violations | []
+READ chromium | 1 axe passes (aria rules) | ["aria-required-attr","aria-required-children","aria-required-parent"]
+READ chromium | 1-3 tree | {"role":"none","name":"","children":[{"role":"tablist","name":"Package manager","properties":["multiselectable","orientation"],"children":[{"role":"tab","name":"npm","properties":["controls","focusable","invalid","selected"]},{"role":"tab","name":"pnpm","properties":["controls","focusable","invalid","selected"]}]},{"role":"tabpanel","name":"npm","properties":["labelledby"],"children":[{"role":"paragraph","name":""}]},{"role":"tabpanel","name":"pnpm","properties":["labelledby"],"children":[{"role":"paragraph","name":""}]}]}
+READ chromium | 2 ariaControlsElements returns the panel | [true,true]
+READ chromium | 3 internals.ariaLabelledByElements returns the tab | [true,true]
+READ chromium | 4 button widths, short | [200,200,200,200]
+READ chromium | 4 button widths, long | [200,200,200,200]
+READ firefox | 1 axe violations | []
+READ firefox | 1 axe passes (aria rules) | ["aria-required-attr","aria-required-children","aria-required-parent"]
+READ firefox | 1-3 tree | "Chromium only"
+READ firefox | 2 ariaControlsElements returns the panel | [true,true]
+READ firefox | 3 internals.ariaLabelledByElements returns the tab | [true,true]
+READ firefox | 4 button widths, short | [200,200,200,200]
+READ firefox | 4 button widths, long | [200,200,200,200]
+READ webkit | 1 axe violations | []
+READ webkit | 1 axe passes (aria rules) | ["aria-required-attr","aria-required-children","aria-required-parent"]
+READ webkit | 1-3 tree | "Chromium only"
+READ webkit | 2 ariaControlsElements returns the panel | [true,true]
+READ webkit | 3 internals.ariaLabelledByElements returns the tab | [true,true]
+READ webkit | 4 button widths, short | [200,200,200,200]
+READ webkit | 4 button widths, long | [200,200,200,200]

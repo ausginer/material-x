@@ -38,6 +38,8 @@
   mx-link-card,
   mx-link-fab,
   mx-link-icon-button,
+  mx-link-tab,
+  mx-link-tabs,
   mx-list,
   mx-list-button-item,
   mx-list-item,
@@ -62,7 +64,12 @@
   mx-switch,
   mx-switch-button,
   mx-switch-icon-button,
+  mx-tab,
+  mx-tab-panel,
+  mx-tabs,
   mx-text-field,
+  mx-rich-tooltip,
+  mx-tooltip,
   mx-top-app-bar
 ),
 :where(
@@ -88,6 +95,8 @@
   mx-link-card,
   mx-link-fab,
   mx-link-icon-button,
+  mx-link-tab,
+  mx-link-tabs,
   mx-list,
   mx-list-button-item,
   mx-list-item,
@@ -112,7 +121,12 @@
   mx-switch,
   mx-switch-button,
   mx-switch-icon-button,
+  mx-tab,
+  mx-tab-panel,
+  mx-tabs,
   mx-text-field,
+  mx-rich-tooltip,
+  mx-tooltip,
   mx-top-app-bar
 )::before,
 :where(
@@ -138,6 +152,8 @@
   mx-link-card,
   mx-link-fab,
   mx-link-icon-button,
+  mx-link-tab,
+  mx-link-tabs,
   mx-list,
   mx-list-button-item,
   mx-list-item,
@@ -162,7 +178,12 @@
   mx-switch,
   mx-switch-button,
   mx-switch-icon-button,
+  mx-tab,
+  mx-tab-panel,
+  mx-tabs,
   mx-text-field,
+  mx-rich-tooltip,
+  mx-tooltip,
   mx-top-app-bar
 )::after {
   all: revert-layer;

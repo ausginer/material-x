@@ -66,9 +66,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": true,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -180,9 +182,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -359,9 +363,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -507,9 +513,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -679,9 +687,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -808,9 +818,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1004,9 +1016,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1178,9 +1192,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1293,9 +1309,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1465,9 +1483,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1628,9 +1648,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": true,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1774,9 +1796,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -1941,9 +1965,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2108,9 +2134,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": true,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2213,9 +2241,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2379,9 +2409,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2561,9 +2593,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": true,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -2714,9 +2748,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -2903,9 +2939,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -3076,9 +3114,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -3280,9 +3320,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -3533,9 +3575,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -3643,6 +3687,279 @@
     ]
   },
   {
+    "tag": "mx-link-tab",
+    "className": "LinkTab",
+    "observedAttributes": [
+      "href",
+      "target",
+      "selected"
+    ],
+    "reflection": [
+      {
+        "name": "href",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "target",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "selected",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": true,
+      "Nameable": false,
+      "Selectable": true,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "LinkTab"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "LinkTab",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "href",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "selected",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Linkable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Selectable",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "target",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-link-tabs",
+    "className": "LinkTabs",
+    "observedAttributes": [
+      "variant",
+      "layout"
+    ],
+    "reflection": [
+      {
+        "name": "variant",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "layout",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": true,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "LinkTabs"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "LinkTabs",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "layout",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:TabsLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "variant",
+            "kind": "get+set",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-list",
     "className": "List",
     "observedAttributes": [],
@@ -3673,9 +3990,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3771,9 +4090,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3856,9 +4177,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -3988,9 +4311,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4107,9 +4432,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4201,9 +4528,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4295,9 +4624,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4525,9 +4856,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4735,9 +5068,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -4873,9 +5208,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -4992,9 +5329,11 @@
       "NavigationRailLike": true,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5113,9 +5452,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5302,9 +5643,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -5436,6 +5779,117 @@
     ]
   },
   {
+    "tag": "mx-rich-tooltip",
+    "className": "RichTooltip",
+    "observedAttributes": [
+      "persistent"
+    ],
+    "reflection": [
+      {
+        "name": "persistent",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": true,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "RichTooltip"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "RichTooltip",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "persistent",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "show",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:RichTooltipLike",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-search-bar",
     "className": "SearchBar",
     "observedAttributes": [],
@@ -5466,9 +5920,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -5574,9 +6030,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": true,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -5800,9 +6258,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6163,9 +6623,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6383,9 +6845,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": true,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6478,9 +6942,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6644,9 +7110,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -6794,9 +7262,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": true,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -6993,9 +7463,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -7295,9 +7767,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -7634,9 +8108,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": true
     },
     "statics": [
@@ -7791,6 +8267,294 @@
           {
             "key": "willValidate",
             "kind": "get",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-tab",
+    "className": "Tab",
+    "observedAttributes": [
+      "selected"
+    ],
+    "reflection": [
+      {
+        "name": "selected",
+        "property": {
+          "1": "",
+          "true": "",
+          "false": null,
+          "\"x\"": "",
+          "null": null
+        },
+        "attribute": {
+          "null": false,
+          "\"\"": true,
+          "\"x\"": true,
+          "\"1\"": true
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": true,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": true
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Tab"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Tab",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "focus",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "selected",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:FocusForwarding",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:Selectable",
+            "kind": "value",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-tab-panel",
+    "className": "TabPanel",
+    "observedAttributes": [],
+    "reflection": [],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "TabPanel"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "TabPanel",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "tag": "mx-tabs",
+    "className": "Tabs",
+    "observedAttributes": [
+      "variant",
+      "layout"
+    ],
+    "reflection": [
+      {
+        "name": "variant",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      },
+      {
+        "name": "layout",
+        "property": {
+          "1": "1",
+          "true": "true",
+          "false": "false",
+          "\"x\"": "x",
+          "null": null
+        },
+        "attribute": {
+          "null": null,
+          "\"\"": "",
+          "\"x\"": "x",
+          "\"1\"": "1"
+        }
+      }
+    ],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": true,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Tabs"
+      },
+      {
+        "key": "observedAttributes"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Tabs",
+        "keys": [
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "layout",
+            "kind": "get+set",
+            "enumerable": false
+          },
+          {
+            "key": "symbol:TabsLike",
+            "kind": "value",
+            "enumerable": false
+          },
+          {
+            "key": "variant",
+            "kind": "get+set",
             "enumerable": false
           }
         ]
@@ -7983,9 +8747,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [
@@ -8144,6 +8910,85 @@
     ]
   },
   {
+    "tag": "mx-tooltip",
+    "className": "Tooltip",
+    "observedAttributes": [],
+    "reflection": [],
+    "instanceOf": {
+      "Checkable": false,
+      "Disableable": false,
+      "Linkable": false,
+      "Nameable": false,
+      "Selectable": false,
+      "Typeable": false,
+      "Valuable": false,
+      "ButtonLike": false,
+      "IconButtonLike": false,
+      "FABLike": false,
+      "SelectLike": false,
+      "SliderLike": false,
+      "SplitButtonLike": false,
+      "ButtonGroupLike": false,
+      "CardLike": false,
+      "BadgeLike": false,
+      "Indeterminable": false,
+      "DividerLike": false,
+      "LoadingIndicatorLike": false,
+      "ProgressIndicatorLike": false,
+      "TextFieldLike": false,
+      "NavigationBarLike": false,
+      "NavigationRailLike": false,
+      "SearchViewLike": false,
+      "DialogLike": false,
+      "RichTooltipLike": false,
+      "ChipLike": false,
+      "InputChipLike": false,
+      "SnackbarLike": false,
+      "TabsLike": false,
+      "FocusForwarding": false
+    },
+    "statics": [
+      {
+        "key": "length",
+        "value": 0
+      },
+      {
+        "key": "name",
+        "value": "Tooltip"
+      },
+      {
+        "key": "prototype"
+      }
+    ],
+    "prototype": [
+      {
+        "constructor": "Tooltip",
+        "keys": [
+          {
+            "key": "close",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "constructor",
+            "kind": "function",
+            "enumerable": false
+          },
+          {
+            "key": "open",
+            "kind": "get",
+            "enumerable": false
+          },
+          {
+            "key": "show",
+            "kind": "function",
+            "enumerable": false
+          }
+        ]
+      }
+    ]
+  },
+  {
     "tag": "mx-top-app-bar",
     "className": "TopAppBar",
     "observedAttributes": [],
@@ -8174,9 +9019,11 @@
       "NavigationRailLike": false,
       "SearchViewLike": false,
       "DialogLike": false,
+      "RichTooltipLike": false,
       "ChipLike": false,
       "InputChipLike": false,
       "SnackbarLike": false,
+      "TabsLike": false,
       "FocusForwarding": false
     },
     "statics": [

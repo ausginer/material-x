@@ -1,0 +1,26 @@
+=== unmutated, to leave the cache
+ ✓ |rows| SP6: images > should draw each image of the copy in its place, with its attributes
+ ✓ |rows| SP6: images > should leave out the copy’s note after each image
+ ✓ |rows| SP6: images > should keep each video a line of text with its link
+ ✓ |rows| SP6: images > in the browser > should draw no image wider than the article at 599px, each keeping its ratio
+ ✓ |rows| SP6: images > in the browser > should draw each image on a light surface in the dark theme
+ Test Files  1 passed (1)
+      Tests  5 passed | 10 skipped (15)
+ packages/site/src/spec/markdown.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+=== SP6: images should draw each image, the cache as the last run left it: data-store.json vite-sync 
+ × |rows| SP6: images > should draw each image of the copy in its place, with its attributes
+ ✓ |rows| SP6: images > should leave out the copy’s note after each image
+ ✓ |rows| SP6: images > should keep each video a line of text with its link
+ ✓ |rows| SP6: images > in the browser > should draw no image wider than the article at 599px, each keeping its ratio
+ ✓ |rows| SP6: images > in the browser > should draw each image on a light surface in the dark theme
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 10 skipped (15)
+=== SP6: images should draw each image, the cache removed
+ × |rows| SP6: images > should draw each image of the copy in its place, with its attributes
+ ✓ |rows| SP6: images > should leave out the copy’s note after each image
+ ✓ |rows| SP6: images > should keep each video a line of text with its link
+ ✓ |rows| SP6: images > in the browser > should draw no image wider than the article at 599px, each keeping its ratio
+ ✓ |rows| SP6: images > in the browser > should draw each image on a light surface in the dark theme
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed | 10 skipped (15)

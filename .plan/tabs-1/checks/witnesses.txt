@@ -1,0 +1,44 @@
+# Witnesses of .plan/tabs-1/tabs-plan.md, in Chromium, each a mutation of the working tree on 718b495f9 (material-x/tabs-1 with origin/main merged), restored after its run.
+# vitest run --project <project> <file> [-t filter]; the failing rows and the totals
+
+## w1-aria-controls
+     × should make each tab's button control the panel of its position 160ms
+       × should have a tab list of named tabs, the selected one selected, each controlling its panel 94ms
+     × should pair the tabs and the panels again by order when a panel moves first 75ms
+     × should pair a tab and a panel added at the end 82ms
+      Tests  4 failed | 32 passed (36)
+
+## w2-tab-selects-itself
+     × should fire one click and change no selection on a click 290ms
+     × should fire one click and change no selection on Enter 122ms
+     × should fire one click and change no selection on Space 112ms
+      Tests  3 failed | 33 passed (36)
+
+## w3-onkeyfocus-selects
+     × should move focus with ArrowRight and wrap, and change no selection 293ms
+     × should move focus with ArrowRight and wrap, and change no selection 141ms
+      Tests  2 failed | 34 passed (36)
+
+## w4-element-animate
+       × should take no time 196ms
+      Tests  1 failed | 7 passed (8)
+
+## w5-scroll-into-view
+     × should scroll the bar until the selected tab is in view, and no outer scroll container or the window 196ms
+     × should scroll the bar until the selected tab is in view, and no outer scroll container or the window 117ms
+      Tests  2 failed | 6 passed (8)
+
+## w6-no-forced-colors-rule
+     × should draw the selected indicator and the divider in CanvasText 145ms
+      Tests  1 failed | 7 passed (8)
+
+## w7-primary-indicator-tab-wide
+       × should make the indicator as wide as the content, less the inset at each end, centred, with a long label 200ms
+       × should make the indicator as wide as the content, less the inset at each end, centred, with a label and a badge 94ms
+       × should make the indicator as wide as the content, less the inset at each end, centred, with an icon and a label 83ms
+       × should keep the indicator at its minimum length, centred, under a one-letter label 80ms
+       × should make the indicator as wide as the content, less the inset at each end, centred, with a long label 79ms
+       × should make the indicator as wide as the content, less the inset at each end, centred, with a label and a badge 85ms
+       × should make the indicator as wide as the content, less the inset at each end, centred, with an icon and a label 82ms
+       × should keep the indicator at its minimum length, centred, under a one-letter label 67ms
+      Tests  8 failed | 10 passed | 44 skipped (62)

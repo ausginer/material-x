@@ -1,0 +1,90 @@
+=== table-scroll
+ packages/site/src/styles/spec.styles.css | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-    overflow-x: auto;
++    overflow-x: visible;
+ × |rows| tests/rows/spec-page.node.test.ts:720 > SP17: a token table’s own scroll container > should scroll each table wider than the article in its own container, on components/navigation-rail at 599px
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:720 > SP17: a token table’s own scroll container > should scroll each table wider than the article in its own container, on components/navigation-rail at 599px
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:720 > SP17: a token table’s own scroll container > should scroll each table wider than the article in its own container, on components/navigation-rail at 599px
+ Test Files  3 failed (3)
+      Tests  3 failed | 114 skipped (117)
+=== scheme-rule-off
+ packages/site/src/spec/markdown.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-  return protocol === 'http:' || protocol === 'https:';
++  return protocol !== undefined || true;
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ × |rows| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should draw a link or an image only at an http or https address
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:138 > SP3: the copy’s text is data > should leave out the copy’s comments
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ × |rows/firefox| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows/firefox| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should draw a link or an image only at an http or https address
+ ✓ |rows/firefox| tests/rows/spec-rendering.node.test.ts:138 > SP3: the copy’s text is data > should leave out the copy’s comments
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ × |rows/webkit| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows/webkit| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should draw a link or an image only at an http or https address
+ ✓ |rows/webkit| tests/rows/spec-rendering.node.test.ts:138 > SP3: the copy’s text is data > should leave out the copy’s comments
+ Test Files  3 failed (3)
+      Tests  6 failed | 6 passed | 36 skipped (48)
+=== scheme-denylist
+ packages/site/src/spec/markdown.ts | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
+-  const { protocol } = URL.parse(String(address), page) ?? {};
+-  return protocol === 'http:' || protocol === 'https:';
++  void page;
++  return !/^(?:javascript|vbscript|data):/u.test(String(address));
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ × |rows| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should draw a link or an image only at an http or https address
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:138 > SP3: the copy’s text is data > should leave out the copy’s comments
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed | 12 skipped (16)
+=== images-unfiltered
+ packages/site/src/spec/markdown.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-          if (!isWebAddress(node.properties.src, page)) {
++          if (false) {
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ × |rows| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should draw a link or an image only at an http or https address
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:138 > SP3: the copy’s text is data > should leave out the copy’s comments
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed | 12 skipped (16)
+=== no-base
+ packages/site/src/spec/markdown.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+-  const { protocol } = URL.parse(String(address), page) ?? {};
++  const { protocol } = URL.parse(String(address)) ?? {};
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:66 > SP3: the copy’s text is data > should show each tag of the copy’s raw HTML as text
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:72 > SP3: the copy’s text is data > should draw no element from it but its line break
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:98 > SP3: the copy’s text is data > should draw a link or an image only at an http or https address
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:138 > SP3: the copy’s text is data > should leave out the copy’s comments
+ × |rows| tests/rows/spec-rendering.node.test.ts:163 > SP4: links > should lead each link between pages to a rendered page and an id on it
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:200 > SP4: links > should resolve each relative link of each Markdown file to a served Markdown file
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:225 > SP4: links > should link each tab to the copy’s official address
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:247 > SP5: attribution > should open each article with the copy’s head
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:282 > SP5: attribution > should show what the copy left out in a closed disclosure
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:316 > SP5: attribution > should link each tab’s official page beside its section’s heading
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:346 > SP5: attribution > should draw the copy’s title once, as the page’s h1
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:358 > SP6: images > should draw each image of the copy in its place, with its attributes
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:394 > SP6: images > should leave out the copy’s note after each image
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:402 > SP6: images > should keep each video a line of text with its link
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:472 > SP6: images > in the browser > should draw no image wider than the article at 599px, each keeping its ratio
+ ✓ |rows| tests/rows/spec-rendering.node.test.ts:482 > SP6: images > in the browser > should draw each image on a light surface in the dark theme
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+=== spec-extra-file
+?? src/pages/spec/x.txt.ts
+ × |rows| tests/rows/spec-files.node.test.ts:72 > SP1: routes > should write a rendered page and a Markdown file for each page, /spec/, its manifest, and nothing else under /spec/
+ ✓ |rows| tests/rows/spec-files.node.test.ts:78 > SP1: routes > should write /llms.txt
+ × |rows| tests/rows/spec-files.node.test.ts:84 > SP1: routes > should write the routes of the fixture copy's two pages and no others
+ ✓ |rows| tests/rows/spec-files.node.test.ts:140 > SP14: llms.txt > should have one title and a summary that names Google and CC BY 4.0
+ ✓ |rows| tests/rows/spec-files.node.test.ts:151 > SP14: llms.txt > should list each group's pages by title and the absolute address of their Markdown
+ ✓ |rows| tests/rows/spec-files.node.test.ts:177 > SP14: llms.txt > should list addresses that resolve in the build
+ ✓ |rows| tests/rows/spec-files.node.test.ts:214 > SP15: manifest.json > should give the format's version, the store's release, and the notice with its licence
+ ✓ |rows| tests/rows/spec-files.node.test.ts:225 > SP15: manifest.json > should list each page once in the index's order, with its fields
+ ✓ |rows| tests/rows/spec-files.node.test.ts:241 > SP15: manifest.json > should give the SHA-256 of each served Markdown file
+ ✓ |rows| tests/rows/spec-files.node.test.ts:254 > SP15: manifest.json > should give addresses that resolve in the build
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed | 2 skipped (12)

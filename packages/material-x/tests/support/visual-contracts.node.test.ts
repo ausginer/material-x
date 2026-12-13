@@ -147,6 +147,8 @@ describe('resolveTokenContract', () => {
   it.each([
     ['dialog', 'container.elevation', '6'],
     ['full-screen-dialog', 'header.container.height', '56px'],
+    ['plain-tooltip', 'gap.trigger-tooltip', '4px'],
+    ['rich-tooltip', 'container.elevation', '3'],
     ['snackbar', 'with-two-lines.container.height', '68px'],
   ])("should resolve the %s's %s", async (contract, token, value) => {
     const result = await resolveTokenContract({
@@ -157,6 +159,43 @@ describe('resolveTokenContract', () => {
 
     expect(result.values[token]).toBe(value);
   });
+
+  it.each([
+    ['tabs.primary', 'tab', 'icon-and-label.container.height', '64px'],
+    ['tabs.primary', 'tab', 'active-indicator.height', '3px'],
+    ['tabs.secondary', 'tab', 'active-indicator.height', '2px'],
+    [
+      'tabs.primary',
+      'bar',
+      'container.color',
+      'var(--md-sys-color-surface, #F9FAEF)',
+    ],
+    ['tabs.divider', 'bar', 'divider.thickness', '1px'],
+  ])(
+    "should resolve the %s package's %s %s",
+    async (contract, state, token, value) => {
+      const result = await resolveTokenContract({
+        contract,
+        state,
+        tokens: [token],
+      });
+
+      expect(result.values[token]).toBe(value);
+    },
+  );
+
+  it.each(['tabs.primary', 'tabs.secondary'])(
+    "should leave the %s package's deprecated divider out",
+    async (contract) => {
+      await expect(
+        resolveTokenContract({
+          contract,
+          state: 'tab',
+          tokens: ['divider.color'],
+        }),
+      ).rejects.toThrow('Missing token "divider.color"');
+    },
+  );
 
   it("should resolve the navigation rail's state layer opacities for any item", async () => {
     const result = await resolveTokenContract({

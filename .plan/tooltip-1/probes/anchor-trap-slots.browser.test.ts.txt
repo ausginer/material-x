@@ -1,0 +1,99 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-trap-slots.browser.test.ts.txt`:
+// whether Firefox's Tab trap reaches the package's hosts of `display: contents`
+// that slot an element whose shadow root takes focus, and which structure of a
+// host's shadow tree around the slot keeps it out. Tab forward from the page's
+// first button, and Shift+Tab back.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextFrame } from '../browser.ts';
+
+const icon = (label: string, slot = '') =>
+  `<mx-icon-button aria-label="${label}"${slot ? ` slot="${slot}"` : ''}>${label}</mx-icon-button>`;
+
+// Hosts of `display: contents` whose slot sits in each structure.
+const STRUCTURES: Readonly<Record<string, string>> = {
+  'slot directly': '<slot></slot>',
+  'slot in a block div': '<div><slot></slot></div>',
+  'slot in a flex div': '<div style="display: flex"><slot></slot></div>',
+  'slot in a button': '<button>B<slot></slot></button>',
+  'slot in a link': '<a href="#l">L<slot></slot></a>',
+  'slot in an open non-modal dialog': '<dialog open><slot></slot></dialog>',
+};
+let n = 0;
+const tags = Object.fromEntries(
+  Object.entries(STRUCTURES).map(([name, html]) => {
+    const tag = `probe-structure-${n++}`;
+    customElements.define(
+      tag,
+      class extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open' }).innerHTML = `<style>:host { display: contents; }</style>${html}`;
+        }
+      },
+    );
+    return [name, tag];
+  }),
+);
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.id ? `#${active.id}` : active.getAttribute('aria-label') ? `${active.localName}[${active.getAttribute('aria-label')}]` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+const walk = async (from: HTMLElement, steps: number) => {
+  from.focus();
+  const forward: string[] = [];
+  for (let i = 0; i < steps; i++) {
+    await userEvent.keyboard('{Tab}');
+    forward.push(deepActive());
+  }
+  const back: string[] = [];
+  for (let i = 0; i < steps; i++) {
+    await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+    back.push(deepActive());
+  }
+  return `Tab ${forward.join(' → ')}; Shift+Tab ${back.join(' → ')}`;
+};
+
+it('should read Tab past focusable shadow hosts slotted into display: contents hosts', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+
+  for (const [name, tag] of Object.entries(tags)) {
+    document.body.innerHTML = `<button id="before">Before</button><${tag}>${icon('One')}${icon('Two')}</${tag}><button id="after">After</button>`;
+    await nextFrame();
+    lines.push(`${name}: ${await walk(document.querySelector('#before')!, 4)}`);
+  }
+
+  document.body.innerHTML = `<mx-dialog><span slot="headline">H</span>${icon('Close', 'close')}<button id="field">Field</button><mx-button slot="actions" aria-label="Cancel">Cancel</mx-button><mx-button slot="actions" aria-label="Save">Save</mx-button></mx-dialog>`;
+  await nextFrame();
+  document.querySelector<HTMLElement & { showModal(): void }>('mx-dialog')!.showModal();
+  await nextFrame();
+  lines.push(`mx-dialog, modal, close, a field and two actions: ${await walk(document.querySelector('#field')!, 3)}`);
+
+  document.body.innerHTML = `<mx-search-view>${icon('Back', 'lead')}${icon('Clear', 'trail')}${icon('Voice', 'trail')}<button id="result">Result</button></mx-search-view>`;
+  await nextFrame();
+  document.querySelector<HTMLElement & { showModal(): void }>('mx-search-view')!.showModal();
+  await nextFrame();
+  lines.push(`mx-search-view, modal, lead and two trail buttons: ${await walk(document.querySelector('mx-search-view')!.shadowRoot!.querySelector('input')!, 3)}`);
+
+  document.body.innerHTML = `<button id="before">Before</button><mx-search-bar>Search${icon('Avatar', 'trail')}</mx-search-bar><button id="after">After</button>`;
+  await nextFrame();
+  lines.push(`mx-search-bar, a trail button: ${await walk(document.querySelector('#before')!, 3)}`);
+
+  document.body.innerHTML = `<button id="before">Before</button><mx-button aria-label="Outer">Outer${icon('Inner')}</mx-button><button id="after">After</button>`;
+  await nextFrame();
+  lines.push(`mx-button, a slotted mx-icon-button: ${await walk(document.querySelector('#before')!, 3)}`);
+
+  throw new Error(`\n${lines.join('\n')}`);
+});

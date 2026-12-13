@@ -247,6 +247,32 @@ import type {
   SwitchEvents,
   SwitchProperties,
 } from './switch/switch.ts';
+import type LinkTab from './tabs/link-tab.ts';
+import type {
+  LinkTabCSSProperties,
+  LinkTabEvents,
+  LinkTabProperties,
+} from './tabs/link-tab.ts';
+import type LinkTabs from './tabs/link-tabs.ts';
+import type {
+  LinkTabsCSSProperties,
+  LinkTabsEvents,
+  LinkTabsProperties,
+} from './tabs/link-tabs.ts';
+import type TabPanel from './tabs/tab-panel.ts';
+import type {
+  TabPanelCSSProperties,
+  TabPanelEvents,
+  TabPanelProperties,
+} from './tabs/tab-panel.ts';
+import type Tab from './tabs/tab.ts';
+import type { TabCSSProperties, TabEvents, TabProperties } from './tabs/tab.ts';
+import type Tabs from './tabs/tabs.ts';
+import type {
+  TabsCSSProperties,
+  TabsEvents,
+  TabsProperties,
+} from './tabs/tabs.ts';
 import type MultilineTextField from './text-field/multiline-text-field.ts';
 import type TextField from './text-field/text-field.ts';
 import type {
@@ -254,6 +280,18 @@ import type {
   TextFieldEvents,
   TextFieldProperties,
 } from './text-field/TextFieldCore.ts';
+import type RichTooltip from './tooltip/rich-tooltip.ts';
+import type {
+  RichTooltipCSSProperties,
+  RichTooltipEvents,
+  RichTooltipProperties,
+} from './tooltip/rich-tooltip.ts';
+import type Tooltip from './tooltip/tooltip.ts';
+import type {
+  TooltipCSSProperties,
+  TooltipEvents,
+  TooltipProperties,
+} from './tooltip/tooltip.ts';
 import type TopAppBar from './top-app-bar/top-app-bar.ts';
 import type {
   TopAppBarCSSProperties,
@@ -445,6 +483,23 @@ type NavigationRailJSX = JSXWrapper<
   NavigationRailEvents
 >;
 
+type TabsJSX = JSXWrapper<Tabs, TabsProperties, TabsEvents>;
+
+type TabJSX = JSXWrapper<Tab, TabProperties, TabEvents>;
+
+type TabPanelJSX = JSXWrapper<TabPanel, TabPanelProperties, TabPanelEvents>;
+
+type LinkTabsJSX = JSXWrapper<LinkTabs, LinkTabsProperties, LinkTabsEvents>;
+
+type LinkTabJSX = JSXWrapper<LinkTab, LinkTabProperties, LinkTabEvents>;
+
+type TooltipJSX = JSXWrapper<Tooltip, TooltipProperties, TooltipEvents>;
+type RichTooltipJSX = JSXWrapper<
+  RichTooltip,
+  RichTooltipProperties,
+  RichTooltipEvents
+>;
+
 type TopAppBarJSX = JSXWrapper<TopAppBar, TopAppBarProperties, TopAppBarEvents>;
 
 declare module 'react' {
@@ -495,8 +550,15 @@ declare module 'react' {
       'mx-navigation-rail': NavigationRailJSX;
       'mx-linear-progress-indicator': LinearProgressIndicatorJSX;
       'mx-circular-progress-indicator': CircularProgressIndicatorJSX;
+      'mx-tabs': TabsJSX;
+      'mx-tab': TabJSX;
+      'mx-tab-panel': TabPanelJSX;
+      'mx-link-tabs': LinkTabsJSX;
+      'mx-link-tab': LinkTabJSX;
       'mx-text-field': TextFieldJSX;
       'mx-multiline-text-field': MultilineTextFieldJSX;
+      'mx-tooltip': TooltipJSX;
+      'mx-rich-tooltip': RichTooltipJSX;
       'mx-top-app-bar': TopAppBarJSX;
     }
   }
@@ -538,6 +600,13 @@ declare module 'react' {
       OptionCSSProperties,
       SliderCSSProperties,
       SwitchCSSProperties,
+      TabsCSSProperties,
+      TabCSSProperties,
+      TabPanelCSSProperties,
+      LinkTabsCSSProperties,
+      LinkTabCSSProperties,
       TextFieldCSSProperties,
+      TooltipCSSProperties,
+      RichTooltipCSSProperties,
       TopAppBarCSSProperties {}
 }

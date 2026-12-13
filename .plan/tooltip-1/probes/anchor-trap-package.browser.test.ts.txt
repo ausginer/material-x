@@ -1,0 +1,67 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-trap-package.browser.test.ts.txt`:
+// Tab past two focusable shadow hosts slotted into the package's hosts of
+// `display: contents`, against a generic host whose slot is in a `<button>`
+// styled as the package's native element is: `display: inline-flex` and
+// `position: relative`.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/search/search-bar.ts';
+import { nextFrame } from '../browser.ts';
+
+const STYLES: Readonly<Record<string, string>> = {
+  'button, inline-flex': 'display: inline-flex',
+  'button, position relative': 'position: relative',
+  'button, inline-flex and position relative': 'display: inline-flex; position: relative',
+};
+let n = 0;
+const generic = Object.entries(STYLES).map(([name, style]) => {
+  const tag = `probe-styled-${n++}`;
+  customElements.define(
+    tag,
+    class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open', delegatesFocus: true }).innerHTML =
+          `<style>:host { display: contents; } button { ${style} }</style><button>B<slot></slot></button>`;
+      }
+    },
+  );
+  return [name, tag] as const;
+});
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    const label = active.getAttribute('aria-label');
+    path.push(active.id ? `#${active.id}` : label ? `${active.localName}[${label}]` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+const icons = (slot = '') =>
+  ['One', 'Two'].map((label) => `<mx-icon-button aria-label="${label}"${slot ? ` slot="${slot}"` : ''}>${label}</mx-icon-button>`).join('');
+
+it('should read Tab past two slotted focusable shadow hosts', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+  const cases: [string, string][] = [
+    ...generic.map(([name, tag]) => [`generic ${name}`, `<${tag}>${icons()}</${tag}>`] as [string, string]),
+    ['mx-search-bar, two trail buttons', `<mx-search-bar>Search${icons('trail')}</mx-search-bar>`],
+    ['mx-button, two slotted buttons', `<mx-button aria-label="Outer">Outer${icons()}</mx-button>`],
+  ];
+  for (const [name, html] of cases) {
+    document.body.innerHTML = `<button id="before">Before</button>${html}<button id="after">After</button><button id="last">Last</button>`;
+    await nextFrame();
+    document.querySelector<HTMLElement>('#before')!.focus();
+    const forward: string[] = [];
+    for (let i = 0; i < 5; i++) {
+      await userEvent.keyboard('{Tab}');
+      forward.push(deepActive());
+    }
+    lines.push(`${name}: Tab ${forward.join(' → ')}`);
+  }
+  throw new Error(`\n${lines.join('\n')}`);
+});

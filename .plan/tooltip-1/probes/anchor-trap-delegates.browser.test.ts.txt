@@ -1,0 +1,85 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-trap-delegates.browser.test.ts.txt`:
+// whether `delegatesFocus` on the outer host of `display: contents` decides
+// Firefox's Tab trap, for each structure around its slot; and where Tab goes
+// past the last button of a modal dialog, light-DOM and `mx-dialog`.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/dialog/dialog.ts';
+import { nextFrame } from '../browser.ts';
+
+const STRUCTURES: Readonly<Record<string, string>> = {
+  'slot directly': '<slot></slot>',
+  'slot in a block div': '<div><slot></slot></div>',
+  'slot in a button': '<button>B<slot></slot></button>',
+};
+let n = 0;
+const tags: [string, string][] = [];
+for (const delegates of [false, true]) {
+  for (const [name, html] of Object.entries(STRUCTURES)) {
+    const tag = `probe-delegates-${n++}`;
+    customElements.define(
+      tag,
+      class extends HTMLElement {
+        constructor() {
+          super();
+          this.attachShadow({ mode: 'open', delegatesFocus: delegates }).innerHTML =
+            `<style>:host { display: contents; }</style>${html}`;
+        }
+      },
+    );
+    tags.push([`${name}, outer delegatesFocus ${delegates}`, tag]);
+  }
+}
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    const label = active.getAttribute('aria-label');
+    path.push(active.id ? `#${active.id}` : label ? `${active.localName}[${label}]` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+const tabs = async (from: HTMLElement, steps: number) => {
+  from.focus();
+  const forward: string[] = [];
+  for (let i = 0; i < steps; i++) {
+    await userEvent.keyboard('{Tab}');
+    forward.push(deepActive());
+  }
+  return forward.join(' → ');
+};
+
+it('should read Tab past a slotted focusable shadow host by the outer host', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+  for (const [name, tag] of tags) {
+    for (const count of [1, 2]) {
+      const icons = ['One', 'Two'].slice(0, count).map((label) => `<mx-icon-button aria-label="${label}">${label}</mx-icon-button>`).join('');
+      document.body.innerHTML = `<button id="before">Before</button><${tag}>${icons}</${tag}><button id="after">After</button><button id="last">Last</button>`;
+      await nextFrame();
+      lines.push(`${name}, ${count} slotted: Tab ${await tabs(document.querySelector('#before')!, count + 3)}`);
+    }
+  }
+
+  document.body.innerHTML = `<dialog><button id="first">First</button><button id="second">Second</button></dialog>`;
+  document.querySelector('dialog')!.showModal();
+  await nextFrame();
+  lines.push(`light modal dialog, two buttons: Tab ${await tabs(document.querySelector('#first')!, 3)}`);
+
+  document.body.innerHTML = `<dialog><mx-button aria-label="First">First</mx-button><mx-button aria-label="Second">Second</mx-button></dialog>`;
+  document.querySelector('dialog')!.showModal();
+  await nextFrame();
+  lines.push(`light modal dialog, two mx-buttons: Tab ${await tabs(document.querySelector<HTMLElement>('mx-button')!, 3)}`);
+
+  document.body.innerHTML = `<mx-dialog><span slot="headline">H</span><button id="field">Field</button><mx-button slot="actions" aria-label="Cancel">Cancel</mx-button><mx-button slot="actions" aria-label="Save">Save</mx-button></mx-dialog>`;
+  await nextFrame();
+  document.querySelector<HTMLElement & { showModal(): void }>('mx-dialog')!.showModal();
+  await nextFrame();
+  lines.push(`mx-dialog, a field and two actions: Tab ${await tabs(document.querySelector('#field')!, 4)}`);
+
+  throw new Error(`\n${lines.join('\n')}`);
+});

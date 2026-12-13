@@ -1,0 +1,118 @@
+// The architect's probe for RD-155's fifth amendment: where the tooltips are
+// placed in a part of the page whose direction differs from the root's, as
+// shipped and with each repair considered. Each variant is a sheet added to
+// the shadow root, a box moved around the popover, or both. Copied into
+// packages/material-x/tests/tooltip/ for the run and removed; it fails on
+// purpose, with its readings as the message. Run one engine at a time:
+// MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <file>
+import '../../src/button/icon-button.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import { settleAnimations } from '../browser.ts';
+
+type Variant = Readonly<{ name: string; css?: string; box?: string }>;
+
+const VARIANTS: readonly Variant[] = [
+  { name: 'shipped' },
+  {
+    name: 'anchor() insets',
+    css: '.host { position-area: none; bottom: anchor(top); justify-self: anchor-center; }',
+  },
+  {
+    name: 'ltr host, direction given back by :dir()',
+    css: ':host { direction: ltr; } slot:dir(rtl), .host:dir(rtl) { direction: rtl; }',
+  },
+  {
+    name: 'ltr box around the popover, its direction given back by :dir()',
+    box: 'position: absolute; direction: ltr;',
+    css: '.host:dir(rtl) { direction: rtl; }',
+  },
+  {
+    // The root's direction reaches the box through a custom property set on
+    // the root, as a document sheet's `:root:dir(rtl)` rule would set it.
+    name: "box of the root's direction, the popover's given back by :dir()",
+    box: 'position: absolute; direction: var(--probe-root-direction);',
+    css: '.host:dir(ltr) { direction: ltr; } .host:dir(rtl) { direction: rtl; }',
+  },
+];
+
+const PLACES = [
+  { top: 200, start: 400, page: false },
+  { top: 0, start: 400, page: false },
+  { top: 200, start: 0, page: false },
+  { top: 200, start: 400, page: true },
+] as const;
+
+async function read(
+  tag: string,
+  root: 'ltr' | 'rtl',
+  part: 'ltr' | 'rtl',
+  variant: Variant,
+  place: (typeof PLACES)[number],
+): Promise<string> {
+  document.documentElement.dir = root;
+  document.documentElement.style.setProperty('--probe-root-direction', root);
+  const frame = document.createElement('div');
+  frame.dir = part;
+  frame.style.cssText = `position: fixed; top: ${place.top}px; inset-inline-start: ${place.start}px;`;
+  frame.innerHTML = `<${tag}><mx-icon-button aria-label="Settings">s</mx-icon-button><span slot="supporting-text">Settings</span></${tag}>`;
+  document.body.append(frame);
+  const page = document.createElement('style');
+  page.textContent = place.page
+    ? `${tag}::part(impl) { position-area: bottom; }`
+    : '';
+  document.head.append(page);
+  const host = frame.firstElementChild as HTMLElement & { show(): void };
+  await customElements.whenDefined(tag);
+  const shadow = host.shadowRoot!;
+  const popover = shadow.querySelector<HTMLElement>('.host')!;
+  if (variant.css) {
+    const sheet = document.createElement('style');
+    sheet.textContent = variant.css;
+    shadow.append(sheet);
+  }
+  if (variant.box) {
+    const box = document.createElement('span');
+    box.style.cssText = variant.box;
+    popover.before(box);
+    box.append(popover);
+  }
+  host.show();
+  await settleAnimations(host);
+  const a = host.getBoundingClientRect();
+  const p = popover.getBoundingClientRect();
+  const anchor = host.querySelector('mx-icon-button')!;
+  const line = [
+    server.browser,
+    tag,
+    `root ${root}`,
+    `part ${part}`,
+    `top ${place.top} start ${place.start}${place.page ? ' ::part(impl) position-area bottom' : ''}`,
+    variant.name,
+    `| anchor ${a.left.toFixed(1)}..${a.right.toFixed(1)}, popover ${p.left.toFixed(1)}..${p.right.toFixed(1)} top ${p.top.toFixed(1)}`,
+    `in window ${p.left >= 0 && p.right <= innerWidth}`,
+    `direction: host ${getComputedStyle(host).direction}, anchor ${getComputedStyle(anchor).direction}, popover ${getComputedStyle(popover).direction}`,
+  ].join(', ');
+  frame.remove();
+  page.remove();
+  document.documentElement.dir = '';
+  document.documentElement.style.removeProperty('--probe-root-direction');
+
+  return line;
+}
+
+it('reads', async () => {
+  const lines: string[] = [];
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip'])
+    for (const root of ['ltr', 'rtl'] as const)
+      for (const part of ['ltr', 'rtl'] as const)
+        for (const variant of VARIANTS)
+          for (const place of PLACES) {
+            if (tag === 'mx-rich-tooltip' && variant.name === 'anchor() insets')
+              continue;
+            lines.push(await read(tag, root, part, variant, place));
+          }
+  throw new Error(`READINGS\n${lines.join('\n')}`);
+});

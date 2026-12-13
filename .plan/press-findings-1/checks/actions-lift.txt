@@ -1,0 +1,17 @@
+# MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project <browser|browser/<engine>> tests/list/sortable-list.browser.test.ts -t PROBE, from packages/material-x,
+# with probes/actions-lift.browser.test.ts.txt appended to tests/list/sortable-list.browser.test.ts,
+# Playwright 2.10.0, Node v26.13.1, on 2026-12-12. --_level: before the lift -> in the next frame; without a transition, the next frame reads the lifted value itself.
+## #721's head 49256110c
+chromium: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.694003 running=[--_level,]
+chromium: PROBE actions=true dragged=true transition-property=[--_rest-container-shape, --_pressed-container-shape] --_level 0 -> 8 running=[--_pressed-container-shape,--_rest-container-shape,]
+firefox: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.692238 running=[--_level,]
+firefox: PROBE actions=true dragged=true transition-property=[--_rest-container-shape, --_pressed-container-shape] --_level 0 -> 8 running=[--_rest-container-shape,]
+webkit: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.162968 running=[--_level,]
+webkit: PROBE actions=true dragged=true transition-property=[--_rest-container-shape, --_pressed-container-shape] --_level 0 -> 8 running=[--_pressed-container-shape,--_rest-container-shape,]
+## origin/main f59553231
+chromium: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.696766 running=[--_level]
+chromium: PROBE actions=true dragged=true transition-property=[border-radius] --_level 0 -> 8 running=[]
+firefox: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.674609 running=[--_level]
+firefox: PROBE actions=true dragged=true transition-property=[border-radius] --_level 0 -> 8 running=[]
+webkit: PROBE actions=false dragged=true transition-property=[--_level] --_level 0 -> 0.183707 running=[--_level]
+webkit: PROBE actions=true dragged=true transition-property=[border-radius] --_level 0 -> 8 running=[]

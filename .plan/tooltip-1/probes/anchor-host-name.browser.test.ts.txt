@@ -1,0 +1,124 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-host-name.browser.test.ts.txt`:
+// a wrapping host of `display: inline-flex` that names itself with
+// `anchor-name` on `:host` and shows a popover of its shadow tree, which takes
+// that name as its `position-anchor`, with no `source`, against `source` set
+// to the anchor's native element: the popover's place beside a second such
+// host, Tab and Shift+Tab with the popover closed and open with a slotted
+// action, and a press on the anchor while an `auto` popover is open.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/split-button.ts';
+import { nextFrame } from '../browser.ts';
+
+customElements.define(
+  'probe-tip',
+  class extends HTMLElement {
+    constructor() {
+      super();
+      this.attachShadow({ mode: 'open' }).innerHTML = `<style>
+        :host { display: inline-flex; anchor-name: --tip; }
+        [popover] { margin: 0 0 4px; padding: 0; border: 0; inline-size: 60px; block-size: 24px; position-anchor: --tip; position-area: top; position-try-fallbacks: flip-block; }
+      </style><slot></slot><div popover="hint">Tip<slot name="action"></slot></div>`;
+    }
+  },
+);
+
+const ANCHORS: Readonly<Record<string, string>> = {
+  'native button': '<button>Native</button>',
+  'mx-icon-button': '<mx-icon-button aria-label="S">S</mx-icon-button>',
+  'mx-button': '<mx-button>Share</mx-button>',
+  'mx-split-button': '<mx-split-button>Split</mx-split-button>',
+  'span display: contents around a button': '<span style="display: contents"><button>Inner</button></span>',
+};
+
+const visibleOf = (anchor: Element): HTMLElement =>
+  (anchor.getClientRects().length
+    ? anchor
+    : (anchor.shadowRoot?.querySelector('.host') ??
+      [...anchor.children].find((child) => child.getClientRects().length)!)) as HTMLElement;
+
+const round = (rect: DOMRect) => [rect.x, rect.y, rect.width, rect.height].map(Math.round).join(' ');
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.id ? `#${active.id}` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+type Source = 'none' | 'native';
+
+// Two tooltips side by side, each with the anchor; the second is the one read.
+const mount = async (html: string, top: number) => {
+  document.body.innerHTML = `<button id="before">Before</button><div style="position: absolute; top: ${top}px; left: 200px; display: flex; gap: 100px"><probe-tip id="first">${html}</probe-tip><probe-tip>${html}<button id="action" slot="action">Act</button></probe-tip></div><button id="after" style="position: absolute; top: 500px">After</button>`;
+  await nextFrame();
+  const tip = document.querySelectorAll('probe-tip')[1]!;
+  const popover = tip.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+  const visible = visibleOf(tip.firstElementChild!);
+  const show = (source: Source) => popover.showPopover(source === 'none' ? undefined : { source: visible });
+  return { tip, popover, visible, show };
+};
+
+it('should read the placement, the focus order and the press for anchor-name on the host', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+
+  for (const [name, html] of Object.entries(ANCHORS)) {
+    for (const source of ['none', 'native'] as const) {
+      for (const top of [300, 0]) {
+        const { popover, visible, show } = await mount(html, top);
+        show(source);
+        await nextFrame();
+        const a = visible.getBoundingClientRect();
+        const p = popover.getBoundingClientRect();
+        const gap = p.bottom <= a.top ? `above, gap ${Math.round(a.top - p.bottom)}` : `below, gap ${Math.round(p.top - a.bottom)}`;
+        const centre = Math.round(p.x + p.width / 2 - (a.x + a.width / 2));
+        lines.push(`(1) ${name}, source = ${source}, top ${top}: visible ${round(a)}; popover ${round(p)}; ${gap}; centre offset ${centre}`);
+        popover.hidePopover();
+      }
+    }
+  }
+
+  for (const [name, html] of Object.entries(ANCHORS)) {
+    for (const state of ['closed', 'none', 'native'] as const) {
+      const { popover, show } = await mount(html, 300);
+      if (state !== 'closed') {
+        show(state);
+        await nextFrame();
+      }
+      document.querySelector<HTMLElement>('#before')!.focus();
+      const forward: string[] = [];
+      for (let i = 0; i < 4; i++) {
+        await userEvent.keyboard('{Tab}');
+        forward.push(deepActive());
+      }
+      const back: string[] = [];
+      for (let i = 0; i < 4; i++) {
+        await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+        back.push(deepActive());
+      }
+      lines.push(
+        `(2) ${name}, ${state === 'closed' ? 'closed' : `source = ${state}, open`}: Tab from #before ${forward.join(' → ')}; Shift+Tab ${back.join(' → ')}`,
+      );
+      if (popover.matches(':popover-open')) popover.hidePopover();
+    }
+  }
+
+  for (const name of ['native button', 'mx-icon-button']) {
+    for (const source of ['none', 'native'] as const) {
+      const { popover, visible, show } = await mount(ANCHORS[name]!, 300);
+      popover.popover = 'auto';
+      show(source);
+      await nextFrame();
+      await userEvent.click(visible);
+      await nextFrame();
+      lines.push(`(3) ${name}, source = ${source}, auto, click on the anchor: open after ${popover.matches(':popover-open')}`);
+    }
+  }
+
+  throw new Error(`\n${lines.join('\n')}`);
+});

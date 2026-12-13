@@ -1,0 +1,8 @@
+{"engine":"chromium","width":1280,"height":1800,"path":"spec/","round":0,"boxes":[],"images":[],"linkButtons":[["mx-link-button #0 a #0",[967,12,96,40]],["mx-link-button #1 a #0",[1063,12,55,40]],["mx-link-button #2 a #0",[1158,12,118,40]]]}
+{"engine":"chromium","width":1280,"height":1800,"path":"spec/","round":1,"boxes":[],"images":[]}
+{"engine":"chromium","width":1280,"height":1800,"path":"spec/","round":2,"boxes":[],"images":[]}
+{"engine":"chromium","width":1280,"height":1800,"path":"spec/","round":3,"boxes":[],"images":[]}
+{"engine":"chromium","width":1280,"height":1800,"path":"spec/","round":4,"boxes":[],"images":[]}
+{"engine":"chromium","width":1280,"height":1800,"path":"spec/","round":5,"boxes":[],"images":[]}
+{"engine":"chromium","width":1280,"height":1800,"path":"spec/","round":6,"boxes":[],"images":[]}
+{"engine":"chromium","width":1280,"height":1800,"path":"spec/","round":7,"boxes":[],"images":[]}

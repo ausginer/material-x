@@ -1,0 +1,71 @@
+---
+/**
+ * The spec's page tree (`repo:RD-162` property 4): a filter field, each
+ * group of the copy as a disclosure with its count and its pages as links in
+ * the index's order, and the files for tools. Below 840px the whole tree is a
+ * closed disclosure; from 840px it is a column of its own, which CSS opens.
+ */
+import { url } from '../site.ts';
+import { GROUP_TITLES, GROUPS, pagePath, readSpecCopy } from './copy.ts';
+
+type Props = {
+  /** The current page's address. */
+  current: string;
+};
+
+const { current } = Astro.props;
+const { pages } = await readSpecCopy();
+// A copy may hold no page of a group, as the rows' fixture holds none of two.
+const groups = GROUPS.map((group) => ({
+  group,
+  title: GROUP_TITLES[group],
+  pages: pages.filter((page) => page.group === group),
+})).filter(({ pages: items }) => items.length > 0);
+---
+
+<details class="spec-tree">
+  <summary>Pages</summary>
+  <nav aria-label="Spec pages">
+    <mx-text-field class="tree-filter">
+      <mx-icon slot="lead">filter_list</mx-icon>
+      <span slot="label">Filter pages</span>
+    </mx-text-field>
+    <p class="tree-status" role="status"></p>
+    {groups.map(({ group, title, pages: items }) => (
+      <details
+        class="tree-group"
+        data-group={group}
+        open={items.some(({ address }) => address === current)}
+      >
+        <summary>
+          <span class="tree-group-title">{title}</span>
+          <span class="tree-count">{items.length}</span>
+        </summary>
+        <ul>
+          {items.map(({ address, title: pageTitle }) => (
+            <li>
+              <a
+                href={url(pagePath(address))}
+                aria-current={address === current ? 'page' : undefined}
+              >
+                {pageTitle}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </details>
+    ))}
+    <ul class="tree-files">
+      <li>
+        <a href={url('llms.txt')} data-icon="smart_toy">
+          llms.txt
+        </a>
+      </li>
+      <li>
+        <a href={url('spec/manifest.json')} data-icon="data_object">
+          manifest.json
+        </a>
+      </li>
+    </ul>
+  </nav>
+</details>

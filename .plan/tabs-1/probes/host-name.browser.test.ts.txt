@@ -1,0 +1,65 @@
+// The architect's probe for the ruling on the host's name in the tree, in
+// .plan/tabs-1/tabs-plan.md. Copy to
+// packages/material-x/tests/zz-probe-host-name.browser.test.ts and run in
+// Chromium: aube exec vitest run -c vitest.config.ts --project browser
+// --silent=false tests/zz-probe-host-name.browser.test.ts
+import { describe, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/tabs/tabs.ts';
+import '../src/tabs/tab.ts';
+import '../src/tabs/link-tabs.ts';
+import '../src/tabs/link-tab.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/button.ts';
+import '../src/list/list.ts';
+import '../src/list/list-button-item.ts';
+import '../src/navigation/navigation-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/icon/icon.ts';
+import { nextFrame } from './browser.ts';
+
+const I = '<mx-icon slot="icon" aria-hidden="true">check</mx-icon>';
+const CASES: Record<string, string> = {
+  tabsIconOnly: `<mx-tabs aria-label="Sections"><mx-tab selected aria-label="Flights">${I}</mx-tab><mx-tab>B</mx-tab></mx-tabs>`,
+  tabsLabelText: `<mx-tabs aria-label="Sections"><mx-tab selected>A</mx-tab><mx-tab>B</mx-tab></mx-tabs>`,
+  tabsDescribed: `<mx-tabs aria-label="Sections"><mx-tab selected aria-description="d">A</mx-tab><mx-tab>B</mx-tab></mx-tabs>`,
+  linkTabsIconOnly: `<mx-link-tabs aria-label="Sections"><mx-link-tab href="#a" selected aria-label="Flights">${I}</mx-link-tab><mx-link-tab href="#b">B</mx-link-tab></mx-link-tabs>`,
+  iconButton: `<mx-icon-button aria-label="Close"><mx-icon aria-hidden="true">check</mx-icon></mx-icon-button>`,
+  button: `<mx-button aria-label="Save">S</mx-button>`,
+  listButtonItem: `<mx-list><mx-list-button-item aria-label="Item A">A</mx-list-button-item><mx-list-button-item>B</mx-list-button-item></mx-list>`,
+  navItem: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected aria-label="Home">${I}</mx-navigation-item><mx-navigation-item href="#b">B</mx-navigation-item></mx-navigation-bar>`,
+};
+
+type N = Readonly<{
+  role: string;
+  name: string;
+  children: readonly N[];
+}>;
+
+function print(node: N, depth = 0): string {
+  const line = `${'  '.repeat(depth)}${node.role}${node.name ? ` "${node.name}"` : ''}`;
+  return [line, ...node.children.map((c) => print(c, depth + 1))].join('\n');
+}
+
+describe.runIf(server.browser === 'chromium')('probe', () => {
+  it.each(Object.entries(CASES))('%s', async (key, html) => {
+    const fixture = document.createElement('div');
+    fixture.id = `p-${key}`;
+    fixture.innerHTML = html;
+    document.body.append(fixture);
+    await nextFrame();
+    await nextFrame();
+    const tree = (await commands.readAccessibilityTree(
+      `#p-${key}`,
+    )) as unknown as N;
+    const { default: axe } = await import('axe-core');
+    const { violations } = await axe.run(fixture, {
+      rules: { 'color-contrast': { enabled: false } },
+    });
+    // oxlint-disable-next-line no-console
+    console.log(
+      `### ${key}\n${print(tree)}\naxe: ${JSON.stringify(violations.flatMap((v) => v.nodes.map((n) => `${v.id} at ${n.target.flat().join(' > ')}`)))}`,
+    );
+    fixture.remove();
+  });
+});

@@ -1,0 +1,54 @@
+// Probe for #680, saved as `.plan/tooltip-1/probes/anchor-host-box.browser.test.ts.txt`:
+// a wrapping host of `display: inline-flex` around `mx-icon-button`: whether
+// Firefox's Tab passes it, and the anchor's box against the same anchor
+// unwrapped, in a flex row with a gap and in a line of text.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/icon-button.ts';
+import { nextFrame } from '../browser.ts';
+
+for (const display of ['contents', 'inline-flex']) {
+  customElements.define(
+    `probe-host-${display}`,
+    class extends HTMLElement {
+      constructor() {
+        super();
+        this.attachShadow({ mode: 'open' }).innerHTML = `<style>:host { display: ${display}; }</style><slot></slot>`;
+      }
+    },
+  );
+}
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.id ? `#${active.id}` : active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>');
+};
+const round = (rect: DOMRect) => [rect.x, rect.y, rect.width, rect.height].map(Math.round).join(' ');
+const icon = '<mx-icon-button aria-label="S">S</mx-icon-button>';
+
+it('should read Tab and layout for a boxed host', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`];
+  for (const display of ['none', 'contents', 'inline-flex']) {
+    const wrap = (html: string) => (display === 'none' ? html : `<probe-host-${display}>${html}</probe-host-${display}>`);
+    document.body.innerHTML = `<button id="before">Before</button><div id="row" style="display: flex; gap: 8px; align-items: flex-start">${wrap(icon)}${wrap(icon)}<button id="after">After</button></div><p id="line" style="font: 16px/24px serif">Text ${wrap(icon)} text</p>`;
+    await nextFrame();
+    const [first, second] = document.querySelectorAll('#row mx-icon-button');
+    const boxOf = (el: Element) => el.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+    const inLine = document.querySelector('#line mx-icon-button')!;
+    document.querySelector<HTMLElement>('#before')!.focus();
+    const forward: string[] = [];
+    for (let i = 0; i < 3; i++) {
+      await userEvent.keyboard('{Tab}');
+      forward.push(deepActive());
+    }
+    lines.push(
+      `wrapper ${display}: row ${round(boxOf(first!))} | ${round(boxOf(second!))}, row height ${Math.round(document.querySelector('#row')!.getBoundingClientRect().height)}; line ${round(boxOf(inLine))}, p height ${Math.round(document.querySelector('#line')!.getBoundingClientRect().height)}; Tab ${forward.join(' → ')}`,
+    );
+  }
+  throw new Error(`\n${lines.join('\n')}`);
+});

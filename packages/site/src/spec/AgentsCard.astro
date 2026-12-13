@@ -1,0 +1,26 @@
+---
+/**
+ * The _For agents_ card (`repo:RD-162` property 4): each page is Markdown at
+ * a stable address, and the start of `/llms.txt` shows where to begin.
+ */
+import { url } from '../site.ts';
+import { llmsText } from './llms.ts';
+
+/** The lines of `/llms.txt` that the card shows. */
+const SHOWN_LINES = 8;
+
+const lines = (await llmsText(Astro.site)).split('\n');
+const start = [...lines.slice(0, SHOWN_LINES), '…'].join('\n');
+---
+
+<mx-card class="agents-card" data-pagefind-ignore="all">
+  <h2 data-icon="smart_toy">For agents</h2>
+  <p>
+    Every page is plain Markdown at a stable address. Start from
+    <a href={url('llms.txt')}>llms.txt</a>.
+  </p>
+  <pre><code>{start}</code></pre>
+  <p class="agents-format">
+    <a href="https://llmstxt.org/">llms.txt format: proposal</a>
+  </p>
+</mx-card>

@@ -1,0 +1,45 @@
+=== no-optimizer
+ packages/macros/src/vite.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ × |node| tests/plugin.node.test.ts:443 > the dev server's dependency optimizer > should serve the expansion of an allowed dependency's decorator macro
+ × |node| tests/plugin.node.test.ts:458 > the dev server's dependency optimizer > should serve the expansion of @bind from @ydinjs/macros under node_modules with allow empty
+ × |node| tests/plugin.node.test.ts:475 > the dev server's dependency optimizer > should serve the replacement of an allowed dependency's call macro
+ × |node| tests/plugin.node.test.ts:487 > the dev server's dependency optimizer > should refuse a decorator macro of a dependency that allow doesn't name
+ × |node| tests/plugin.node.test.ts:498 > the dev server's dependency optimizer > should refuse a call of a name that the macro module of a dependency that allow doesn't name exports
+ × |node| tests/plugin.node.test.ts:510 > the dev server's dependency optimizer > should serve the expansion with the cache directory outside node_modules
+ × |node| tests/plugin.node.test.ts:523 > the dev server's dependency optimizer > should be macro-unresolved for a copy whose source the optimizer doesn't name
+ × |node| tests/plugin.node.test.ts:556 > the dev server's dependency optimizer > should give the expansion to a dev server's plugin that calls the api with its own context
+ Test Files  1 failed (1)
+      Tests  8 failed | 30 passed (38)
+=== discovered-only
+ packages/macros/src/vite.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ × |node| tests/plugin.node.test.ts:523 > the dev server's dependency optimizer > should be macro-unresolved for a copy whose source the optimizer doesn't name
+ Test Files  1 failed (1)
+      Tests  1 failed | 37 passed (38)
+=== optimized-only
+ packages/macros/src/vite.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ × |node| tests/plugin.node.test.ts:443 > the dev server's dependency optimizer > should serve the expansion of an allowed dependency's decorator macro
+ × |node| tests/plugin.node.test.ts:458 > the dev server's dependency optimizer > should serve the expansion of @bind from @ydinjs/macros under node_modules with allow empty
+ × |node| tests/plugin.node.test.ts:475 > the dev server's dependency optimizer > should serve the replacement of an allowed dependency's call macro
+ × |node| tests/plugin.node.test.ts:487 > the dev server's dependency optimizer > should refuse a decorator macro of a dependency that allow doesn't name
+ × |node| tests/plugin.node.test.ts:498 > the dev server's dependency optimizer > should refuse a call of a name that the macro module of a dependency that allow doesn't name exports
+ × |node| tests/plugin.node.test.ts:510 > the dev server's dependency optimizer > should serve the expansion with the cache directory outside node_modules
+ × |node| tests/plugin.node.test.ts:523 > the dev server's dependency optimizer > should be macro-unresolved for a copy whose source the optimizer doesn't name
+ × |node| tests/plugin.node.test.ts:556 > the dev server's dependency optimizer > should give the expansion to a dev server's plugin that calls the api with its own context
+ Test Files  1 failed (1)
+      Tests  8 failed | 30 passed (38)
+=== by-path
+ packages/macros/src/vite.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+ × |node| tests/plugin.node.test.ts:510 > the dev server's dependency optimizer > should serve the expansion with the cache directory outside node_modules
+ × |node| tests/plugin.node.test.ts:523 > the dev server's dependency optimizer > should be macro-unresolved for a copy whose source the optimizer doesn't name
+ Test Files  1 failed (1)
+      Tests  2 failed | 36 passed (38)
+=== no-source-no-macro
+ packages/macros/src/vite.ts | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+ × |node| tests/plugin.node.test.ts:523 > the dev server's dependency optimizer > should be macro-unresolved for a copy whose source the optimizer doesn't name
+ Test Files  1 failed (1)
+      Tests  1 failed | 37 passed (38)

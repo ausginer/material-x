@@ -1,0 +1,20 @@
+/**
+ * Review probe (feature proof of #713): does the engine keep a fractional
+ * scroll position on a scrollable bar, and does it draw a scrollbar that
+ * takes block size when both of the bar's scrollbar rules are gone?
+ */
+import { expect, it } from 'vitest';
+import { createTabs, barOf } from './tabs.fixtures.ts';
+
+it('probe: fractional scrollLeft', async () => {
+  const { tabs } = await createTabs({
+    layout: 'scrollable',
+    labels: ['First destination', 'Second destination', 'Third destination', 'Fourth destination'],
+    width: 300,
+  });
+  const bar = barOf(tabs);
+  bar.scrollLeft = 10.4;
+  const read = bar.scrollLeft;
+  console.log(JSON.stringify({ read, offsetHeight: bar.offsetHeight, clientHeight: bar.clientHeight }));
+  expect(typeof read).toBe('number');
+});

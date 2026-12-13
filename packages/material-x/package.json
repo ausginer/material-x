@@ -38,7 +38,9 @@
     "slider",
     "snackbar",
     "switch",
+    "tabs",
     "text-field",
+    "tooltip",
     "top-app-bar"
   ],
   "type": "module",
@@ -223,6 +225,26 @@
       "types": "./switch/switch.d.ts",
       "default": "./switch/switch.js"
     },
+    "./tabs/tabs.js": {
+      "types": "./tabs/tabs.d.ts",
+      "default": "./tabs/tabs.js"
+    },
+    "./tabs/tab.js": {
+      "types": "./tabs/tab.d.ts",
+      "default": "./tabs/tab.js"
+    },
+    "./tabs/tab-panel.js": {
+      "types": "./tabs/tab-panel.d.ts",
+      "default": "./tabs/tab-panel.js"
+    },
+    "./tabs/link-tabs.js": {
+      "types": "./tabs/link-tabs.d.ts",
+      "default": "./tabs/link-tabs.js"
+    },
+    "./tabs/link-tab.js": {
+      "types": "./tabs/link-tab.d.ts",
+      "default": "./tabs/link-tab.js"
+    },
     "./text-field/multiline-text-field.js": {
       "types": "./text-field/multiline-text-field.d.ts",
       "default": "./text-field/multiline-text-field.js"
@@ -230,6 +252,14 @@
     "./text-field/text-field.js": {
       "types": "./text-field/text-field.d.ts",
       "default": "./text-field/text-field.js"
+    },
+    "./tooltip/rich-tooltip.js": {
+      "types": "./tooltip/rich-tooltip.d.ts",
+      "default": "./tooltip/rich-tooltip.js"
+    },
+    "./tooltip/tooltip.js": {
+      "types": "./tooltip/tooltip.d.ts",
+      "default": "./tooltip/tooltip.js"
     },
     "./top-app-bar/top-app-bar.js": {
       "types": "./top-app-bar/top-app-bar.d.ts",
