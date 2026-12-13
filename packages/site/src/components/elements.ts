@@ -7,6 +7,10 @@
  */
 export const COMPONENT_ELEMENTS: Readonly<Record<string, readonly string[]>> = {
   'components/button-groups': ['mx-button-group', 'mx-connected-button-group'],
+  // The copy's index leaves Segmented buttons out because Material 3
+  // Expressive no longer recommends them, and names the connected button group,
+  // "which has mostly the same functionality but with an updated visual design".
+  'components/segmented-buttons': ['mx-connected-button-group'],
   'components/buttons': ['mx-button', 'mx-link-button', 'mx-switch-button'],
   // The FAB's `extended` attribute makes it an extended FAB.
   'components/extended-fab': ['mx-fab', 'mx-link-fab'],

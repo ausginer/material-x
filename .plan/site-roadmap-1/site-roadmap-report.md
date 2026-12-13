@@ -17,7 +17,7 @@ The plan's five steps, in `53593204a`, with rows RM1 to RM11 in `packages/site/t
 
 The global setup builds two more sites with `MX_SNAPSHOT=off`: the roadmap's fixture, `tests/fixture/roadmap/`, and a roadmap with two entries for one issue, `tests/fixture/roadmap-fail/`, whose build RM4 reads as failed. The build of the spec copy's fixture reads `tests/fixture/roadmap-empty/`, because the fixture copy holds none of the real entries' pages.
 
-The page with the first entries and the reading of 2026-12-13: one card in _Now_, #174; three in _Next_; five in _Later_; six shipped, #531, #520, #680, #190, #681 and #669; and _27/36 available_ and _0 in progress_ on the map. Before #531 and #520 closed, the reading of 2026-12-12 drew three cards in _Now_, and _26/36_ and _1 in progress_, Tabs.
+The page with the first entries and the reading of 2026-12-13: one card in _Now_, #174; three in _Next_; five in _Later_; six shipped, #531, #520, #680, #190, #681 and #669; and _28/36 available_ and _0 in progress_ on the map, with Segmented buttons available through `mx-connected-button-group` since the architect's ruling. Before #531 and #520 closed, the reading of 2026-12-12 drew three cards in _Now_, and _26/36_ and _1 in progress_, Tabs, under the mapping without Segmented buttons.
 
 ## The mapping
 
@@ -31,7 +31,7 @@ Which elements belong to which component, as `src/components/elements.ts` holds 
 | FAB menu | — |
 | Floating action buttons (FABs) | `mx-fab`, `mx-link-fab` |
 | Icon buttons | `mx-icon-button`, `mx-link-icon-button`, `mx-switch-icon-button` |
-| Segmented buttons | — |
+| Segmented buttons | `mx-connected-button-group` |
 | Split buttons | `mx-split-button` |
 | Date pickers, Time pickers | — |
 | Loading indicator | `mx-loading-indicator` |
@@ -64,7 +64,7 @@ The choices where a component had more than one candidate:
 
 - **An element in two components.** `mx-fab` and `mx-link-fab` are the FAB and, with `extended`, the extended FAB, so both components are available. `mx-navigation-item` is the bar's and the rail's item.
 - **`mx-select` and `mx-option` are Menus',** as the plan's entry for #418 names `components/menus`.
-- **Segmented buttons have no elements.** Material 3 Expressive replaces them with connected button groups, and `mx-connected-button-group` is a Button groups element. Giving it to Segmented buttons too would make them available and the count 28/36. This is for the architect, below.
+- **`mx-connected-button-group` is Button groups' and Segmented buttons'.** Material 3 Expressive replaces segmented buttons with connected button groups, and the copy's index says so. The architect ruled it ([plan](site-roadmap-plan.md), _Rulings on the implementation's points_, point 1), and the comment beside the mapping quotes the index's reason. The map counts 28/36.
 
 ## Readings that differ from the plan's
 
@@ -111,9 +111,12 @@ Collateral failures in the same runs, each from another row's mutation: RM5 with
 - `fmt`, `lint-fix`, `fmt` and `lint` on every changed file: no error. ESLint warns that it ignores the `.astro` files and the stylesheet.
 - `MX_TEST_ENGINES=chromium aube exec just test` in `packages/site`: 12 files, 330 tests passed.
 - Firefox and WebKit: CI's `verify`, which the pull request reports.
+- After the rulings, on 2026-12-13 in slot c: typecheck, `fmt`, `lint-fix`, `fmt` and `lint` clean; `just test` in Chromium, 329 of 330 passed. RM10's 1280px `mx-card #0` image comparison failed, in _held_ on one run and _off_ on the next. It failed in both at `ec1c91868` without the rulings' changes, with the machine's load at 4 to 6 from other slots, so the rulings don't cause it. With `mx-icon` left out of `NO_COMPONENT`, RM6 fails with _Classify each element in packages/site/src/components/elements.ts_.
 
 ## Left for the architect
 
-- **Segmented buttons,** above: whether `mx-connected-button-group` also makes them available.
-- **A material-x unit that adds an element fails RM6** until it maps the element in `packages/site/src/components/elements.ts`. The build refuses a mapping before the element exists, so that unit's pull request is the one that adds it. Tabs merged during S5, and this branch maps them.
+The architect ruled on the first two points in the plan's _Rulings on the implementation's points_, and on `mx-card` and the roadmap's icons there too. Points 3 and 4 stand as built.
+
+- **Segmented buttons** are available through `mx-connected-button-group`, above.
+- **A material-x unit that adds an element fails RM6** until it maps the element in `packages/site/src/components/elements.ts`. The build refuses a mapping before the element exists, so that unit's pull request is the one that adds it. Tabs merged during S5, and this branch maps them. RM6's failure and `checkMapping`'s refusal each name that file.
 - **`work-queue.md`** may name the reading as a published view of the board, as the plan's _Issues_ says, in a documentation unit of its own.

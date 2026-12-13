@@ -279,7 +279,7 @@ describe('RM4: the build refuses a mismatch', () => {
     expect(() =>
       checkMapping({ 'components/tabs': ['mx-not-an-element'] }, declared),
     ).toThrow(
-      "components/tabs names mx-not-an-element, which material-x's custom elements manifest doesn't declare",
+      "components/tabs names mx-not-an-element, which material-x's custom elements manifest doesn't declare: change it in packages/site/src/components/elements.ts",
     );
   });
 });
@@ -365,7 +365,10 @@ describe('RM6: every element is classified', () => {
       ...NO_COMPONENT,
     ]);
 
-    expect([...declared].filter((tag) => !classified.has(tag))).toEqual([]);
+    expect(
+      [...declared].filter((tag) => !classified.has(tag)),
+      'Classify each element in packages/site/src/components/elements.ts',
+    ).toEqual([]);
   });
 });
 

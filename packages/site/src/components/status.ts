@@ -67,7 +67,7 @@ export function checkMapping(
     for (const element of elements) {
       if (!declared.has(element)) {
         throw new Error(
-          `${address} names ${element}, which material-x's custom elements manifest doesn't declare`,
+          `${address} names ${element}, which material-x's custom elements manifest doesn't declare: change it in packages/site/src/components/elements.ts`,
         );
       }
     }
