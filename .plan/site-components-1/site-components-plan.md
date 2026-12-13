@@ -13,7 +13,7 @@ The plan of [`repo:RD-172`](../decisions/RD-172.md), for #736. It holds the read
 
 - `RD-139` property 1, the [site plan](../site-1/site-plan.md#the-sites-units), `RD-108` to `RD-110` and the [landing design plan](../landing-design-1/landing-design-plan.md).
 - The round-3 boards `components` and `component-page-buttons`, in the main checkout's git-ignored `.coordinator/landing-screenshots/sketch-3/`, read at their full size and not copied.
-- `RD-162` (S2, `/spec/`), `RD-160` (tabs), `RD-143` (the snapshot), `RD-120` (the interactive card) and `RD-134`.
+- `RD-162` (S2, `/spec/`), `RD-160` (tabs), `RD-143` (the snapshot) and `RD-175`, which supersedes its rest state's clause on animations (added 2026-12-13), `RD-120` (the interactive card) and `RD-134`.
 - `RD-169` (S5) and its code on `repo/site-roadmap-1` at `ec1c91868`, with #735, not yet on `main`: `src/components/elements.ts`, `src/components/status.ts` and `readComponents` in `src/spec/copy.ts`. The S5 plan's [_Rulings on the implementation's points_](../site-roadmap-1/site-roadmap-plan.md), on that branch.
 - `RD-170` (S6) on `repo/site-picker-1` with #732. S3 shares nothing with it except the theme, which its token swatches follow.
 - S1's and S2's code in `packages/site` at `b0e41a563`.
@@ -41,6 +41,7 @@ All at `b0e41a563` unless named otherwise.
 5. **The spec pages' status fact** of property 13, and S2's SP12 changed to match.
 6. **The entry's script** of property 15, and Pagefind's section _Components_.
 7. **Rows and witnesses** as below, in the site's suite.
+8. **The rest check of `RD-175`,** with [its rows](#the-snapshot-at-rest-with-an-infinite-animation). _(Added 2026-12-13.)_
 
 ## What S3 doesn't build
 
@@ -90,6 +91,23 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 
 **Measured and reported, not budgeted:** each page's HTML as Astro writes it and after the snapshot, raw and after gzip; what each page loads as script, raw and after gzip; and the time that measuring the sizes adds to the site's build.
 
+## The snapshot at rest with an infinite animation
+
+_Added 2026-12-13, with [`repo:RD-175`](../decisions/RD-175.md)._ `mx-loading-indicator` runs infinite CSS animations, and so do the two progress indicators in their indeterminate and wavy forms. `RD-143` property 2's rest check waited for every running animation, so it waited out its bound on `/components/`, `/components/loading-indicator/` and `/components/progress-indicators/`, and the build failed. `RD-175` supersedes that clause. S3 implements it in the rest check (`packages/site/src/snapshot/page.ts`'s `checkRest`), with these rows. The rows name no engine. CR1 to CR3 read the snapshot, which runs where the build runs (`RD-143` property 2). CR4 reads how each engine upgrades an animated element, and it runs in the three engines' jobs with S3's other rows.
+
+| Row | Property |
+| --- | --- |
+| CR1 | **Rest with an infinite CSS animation.** In the real build, the rest check on `/components/`, `/components/loading-indicator/` and `/components/progress-indicators/` reports no running animation, and returns before its bound |
+| CR2 | **Every other animation still holds off rest.** On a fixture page, the rest check reports rest only once a finite CSS transition and a finite CSS animation that run at load have ended. On a fixture page where a script starts an infinite animation with `animate()`, it waits out its bound and reports that animation as running |
+| CR3 | **The same bytes.** The snapshot's rows _"should serialize the site to the same bytes a second time"_ and _"… with the network available"_ pass with CR1's pages in the build |
+| CR4 | **The upgrade doesn't restart the animation.** On `/components/loading-indicator/`, loaded with material-x's definitions held back until the page has drawn, as the site's rows of `RD-143` property 4 hold them back, each CSS animation that the indicator's host runs before the definitions load is the same animation after the upgrade, still running, and its current time hasn't gone back. The same holds for an indeterminate circular and an indeterminate linear indicator on `/components/progress-indicators/` |
+
+**Witnesses,** each a mutation that removes a row's mechanism and fails its row: the exemption removed, so that every running animation holds off rest, which fails the build on `/components/loading-indicator/` (CR1); every running animation exempted, for the transition and the finite animation, and the exemption by iteration count alone, without the condition that a sheet declared the animation, for the script's animation (CR2); a recomputation of the host's style between the emptying of its root and the adoption of its sheets, such as a read of its computed `animation-name` there, which cancels the animation (CR4). CR3 has no witness of its own: it is an existing row, and S3's pages are its new input.
+
+**CG1 measures an animated element by its box.** The indicators' animations draw inside their hosts and don't change their boxes, and CR4 reads the animations themselves.
+
+**Stop for the architect if** CR4 fails unmutated in an engine, or its witness can't make it fail in an engine; CR3 fails with an indicator's page in the build; or a page reaches rest only because an animation that isn't an infinite CSS animation is exempt.
+
 ## Order of work
 
 S3 reads `RD-169`'s status, mapping and components, which are on #735's branch. Its implementation starts once #735 is on `main`, by merging `main` into this branch. If the owner wants it sooner, the branch merges `origin/repo/site-roadmap-1`, and its pull request's base is that branch, as [_Stacks_](../../.agents/docs/agent-workflow.md#stacks) says.
@@ -99,6 +117,8 @@ S3 reads `RD-169`'s status, mapping and components, which are on #735's branch. 
 3. The component page and its sections (CC1 to CC10, CC12), on Buttons, then on every component.
 4. The tile and `/components/` (CP1 to CP5).
 5. The status fact (CS1), the entry's script, search and the measurements (CG1, CG2).
+
+`RD-175`'s rest check and CR1 to CR4 go in before the first build that holds an indicator's page, at any step. _(Added 2026-12-13.)_
 
 ## Stop for the architect if
 
