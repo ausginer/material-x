@@ -145,12 +145,15 @@
 }
 
 /* The issue and spec links, with the state layer and focus ring of the
- * design's States board (`repo:RD-110` property 5). */
+ * design's States board (`repo:RD-110` property 5). The 1px outline is an
+ * inset shadow in the padding, which Chromium antialiases at the corners the
+ * same way on every load. It does not do that for a rounded `border`, which
+ * changed RM10's image of the card between loads (#735). */
 .card-links a {
   position: relative;
-  padding: 4px 12px;
-  border: 1px solid var(--md-sys-color-outline-variant);
+  padding: 5px 13px;
   border-radius: 8px;
+  box-shadow: inset 0 0 0 1px var(--md-sys-color-outline-variant);
   font-size: var(--md-sys-typescale-label-large-size);
   font-weight: var(--md-sys-typescale-label-large-weight);
   line-height: var(--md-sys-typescale-label-large-line-height);

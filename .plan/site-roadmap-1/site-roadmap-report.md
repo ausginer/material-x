@@ -122,3 +122,10 @@ The architect ruled on the first two points in the plan's _Rulings on the implem
 - **Segmented buttons** are available through `mx-connected-button-group`, above.
 - **A material-x unit that adds an element fails RM6** until it maps the element in `packages/site/src/components/elements.ts`. The build refuses a mapping before the element exists, so that unit's pull request is the one that adds it. Tabs merged during S5, and this branch maps them. RM6's failure and `checkMapping`'s refusal each name that file.
 - **`work-queue.md`** may name the reading as a published view of the board, as the plan's _Issues_ says, in a documentation unit of its own.
+
+## Remediation of the feature proof
+
+On the [feature proof](../reviews/site-roadmap-1/feature-proof-claude.md) at `4757ea74f`, from `8248c014f`, on 2026-12-13. Evidence: [`checks/remediation-735.txt`](checks/remediation-735.txt) and the probe's source, [`checks/rm10-border-probe.node.test.ts.txt`](checks/rm10-border-probe.node.test.ts.txt).
+
+- **reviewer-1, RM10 in Chromium.** The #174 link's rect is integral and the same on every load. Its 1px rounded `border` is antialiased differently between loads at its lower corners, and square corners remove the difference. `.card-links a` now draws the same outline as an inset 1px `box-shadow` in a padding 1px larger, so its box keeps its size. Then 0 of 24 probe pairs differ (11 and 9 of 12 before), RM10 passes in 8 of 8 runs, and it still fails its witness, _Open the map_ left out of the serialization, at both widths and in both states. RM10's measurement and `tests/support/snapshot.ts` are unchanged.
+- **reviewer-2, RM4.** RM4's mapping case calls `readStatuses`, which the build calls through `readComponentStates`, rather than `checkMapping` alone. With `checkMapping`'s call removed from `readStatuses`, that case fails in Chromium, Firefox and WebKit.
