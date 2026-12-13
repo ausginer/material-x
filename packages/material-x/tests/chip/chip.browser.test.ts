@@ -2,8 +2,8 @@
  * The chips' behaviour outside a set (`repo:RD-154`): the filter chip's
  * `aria-pressed`, disabled chips, the press targets, activation, the input
  * chip's removal, its buttons' tab stops and arrows, a change of `selected`,
- * reduced motion and the remove-only input chip. The set's rows are in
- * `chip-set.browser.test.ts`.
+ * reduced motion and the remove-only input chip, and the assist chip's menu
+ * as its page opens it. The set's rows are in `chip-set.browser.test.ts`.
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
@@ -14,6 +14,8 @@ import type FilterChip from '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
 import type InputChip from '../../src/chip/input-chip.ts';
 import '../../src/chip/suggestion-chip.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/menu/menu.ts';
 import {
   nextFrame,
   setReducedMotion,
@@ -870,6 +872,47 @@ describe('mx-input-chip removeonly', () => {
     const chip = await createRemoveOnly('A');
 
     expect(chip.getBoundingClientRect().width).toBeLessThan(88);
+  });
+});
+
+describe('mx-assist-chip menu', () => {
+  // The page's rule and listener of the chip page's section "Opening a menu"
+  // (#733): the chip's host has no box, so the anchor is its part `impl`. The
+  // set is away from the menu's place in the flow, where a menu without an
+  // anchor opens in Firefox and WebKit.
+  it("should open the menu at the lower edge of the chip's part impl, at its inline start", async () => {
+    const fixture = mount(`<style>
+        #remind-me::part(impl) { anchor-name: --remind-me; }
+        #remind-me-menu { position-anchor: --remind-me; }
+      </style>
+      <mx-chip-set aria-label="Event actions" style="position: absolute; top: 100px; left: 200px">
+        <mx-assist-chip id="remind-me">Remind me</mx-assist-chip>
+      </mx-chip-set>
+      <mx-menu id="remind-me-menu" aria-label="Remind me">
+        <mx-menu-item>In 1 hour</mx-menu-item>
+        <mx-menu-item>Tomorrow</mx-menu-item>
+      </mx-menu>`);
+    const chip = fixture.querySelector<HTMLElement>('#remind-me')!;
+    const menu = fixture.querySelector<HTMLElement>('#remind-me-menu')!;
+    chip.addEventListener(
+      'click',
+      () => {
+        menu.showPopover({ source: chip });
+      },
+      { signal: listeners.signal },
+    );
+    await slotChanged();
+    await nextFrame();
+
+    await userEvent.click(buttonOf(chip));
+    await nextFrame();
+
+    const anchor = buttonOf(chip).getBoundingClientRect();
+    const { top, left } = menu.getBoundingClientRect();
+    expect({ top: Math.round(top), left: Math.round(left) }).toEqual({
+      top: Math.round(anchor.bottom),
+      left: Math.round(anchor.left),
+    });
   });
 });
 
