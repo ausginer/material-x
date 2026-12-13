@@ -25,7 +25,7 @@ export type Press = Readonly<{
  * Tracks the press of a button, an interactive list item or a switch and moves
  * `element`'s `--_press`, 0 at rest and 1 pressed, with a spring
  * (`repo:RD-156` properties 2 and 3, `repo:RD-164` properties 2 and 3,
- * `repo:RD-165` properties 2 and 3).
+ * `repo:RD-165` properties 2 and 3, `repo:RD-166`).
  *
  * `element` has a box, because Firefox doesn't update, at each frame, an
  * animation of an element without one, and the descendants that draw the
@@ -39,7 +39,10 @@ export type Press = Readonly<{
  *   the pointer is then. Until that press ends, the press listens for that
  *   pointer's release on the host's document, in the capture phase, because a
  *   release off `target` reaches neither the host nor its shadow tree
- *   (`repo:RD-164` property 9);
+ *   (`repo:RD-164` property 9). The pointer's press also ends, as at its
+ *   `pointercancel`, when the browser starts a drag from `target`: a
+ *   `dragstart` that no listener cancels. WebKit dispatches no
+ *   `pointercancel` then;
  * - a touch, from the ripple's touch delay after its `pointerdown`, or from
  *   its release if that comes first, to its release. A touch that the browser
  *   cancels during the delay presses nothing;
@@ -170,6 +173,23 @@ export function usePress(
     } else {
       start('pointer');
     }
+  });
+
+  // A listener that cancels the drag may run after this one, so the press reads
+  // `defaultPrevented` in a task after the dispatch.
+  target.addEventListener('dragstart', (event) => {
+    const id = pointerId;
+
+    if (id === undefined) {
+      return;
+    }
+
+    setTimeout(() => {
+      if (!event.defaultPrevented && pointerId === id) {
+        forget();
+        stop('pointer');
+      }
+    });
   });
 
   if (target instanceof HTMLButtonElement) {
