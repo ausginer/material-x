@@ -8,7 +8,8 @@
  * frames couldn't see a value drawn in steps (#728).
  *
  * `input`, such as a real mouse press, runs once the observer has delivered
- * each element's size at rest.
+ * each element's size at rest. A size delivered while `input` runs isn't
+ * counted, and the first count compares with it.
  *
  * @returns For each element, the deliveries whose size differs from the one
  *   before it, in its order.
@@ -41,8 +42,8 @@ export async function countDrawnSizes(
 
   // The observer delivers each element's size at rest in the next frames.
   await awaitFrames(2);
-  isRecording = true;
   await input();
+  isRecording = true;
   await awaitFrames(frames);
   observer.disconnect();
 
