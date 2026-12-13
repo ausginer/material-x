@@ -1,0 +1,148 @@
+# #730's recheck: mutations at cdce16588, in slot f, one engine at a time with nothing else running, on 2026-12-13.
+# From packages/material-x: MX_TEST_ENGINES=<engine> aube exec just test <files>. Each mutation is the head with one edit, restored after its run.
+# M1, M2, M3 and M8 are the edits of checks/mutations.txt. S1 is below.
+
+### M8, chromium
+# files: tests/settle-animations.browser.test.ts
+Test Files  1 failed (1); Tests  1 failed (1)
+FAIL  |browser (chromium)| tests/settle-animations.browser.test.ts:20 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+AssertionError: expected [ '--_level' ] to deeply equal []
+
+### M8, firefox
+# files: tests/settle-animations.browser.test.ts
+Test Files  1 failed (1); Tests  1 failed (1)
+FAIL  |browser/firefox (firefox)| tests/settle-animations.browser.test.ts:20 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+AssertionError: expected [ '--_level' ] to deeply equal []
+
+### M8, webkit
+# files: tests/settle-animations.browser.test.ts
+Test Files  1 failed (1); Tests  1 failed (1)
+FAIL  |browser/webkit (webkit)| tests/settle-animations.browser.test.ts:20 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+AssertionError: expected [ '--_level' ] to deeply equal []
+
+### M1, #728's three witness files with -t 728, firefox
+# files: tests/button/press.browser.test.ts tests/button-group/button-group.browser.test.ts tests/fab/fab-hover.browser.test.ts
+Test Files  1 failed | 2 passed (3); Tests  2 failed | 3 passed | 63 skipped (68)
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-button in at least 20 of 40 frames
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-link-button in at least 20 of 40 frames
+AssertionError: expected 0 to be greater than or equal to 20
+AssertionError: expected 2 to be greater than or equal to 20
+
+### M2, #728's three witness files with -t 728, firefox
+# files: tests/button/press.browser.test.ts tests/button-group/button-group.browser.test.ts tests/fab/fab-hover.browser.test.ts
+Test Files  1 failed | 2 passed (3); Tests  1 failed | 4 passed | 63 skipped (68)
+FAIL  |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+AssertionError: expected [ false, false ] to deeply equal [ true, true ]
+
+### M3, #728's three witness files with -t 728, firefox
+# files: tests/button/press.browser.test.ts tests/button-group/button-group.browser.test.ts tests/fab/fab-hover.browser.test.ts
+Test Files  1 failed | 2 passed (3); Tests  2 failed | 3 passed | 63 skipped (68)
+FAIL  |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+FAIL  |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-link-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+AssertionError: expected 2 to be greater than or equal to 20
+
+## S1: the switch's press on its activator instead of its host
+
+diff --git a/packages/material-x/src/switch/switch.ts b/packages/material-x/src/switch/switch.ts
+index 2bb98587f..0cc130c19 100644
+--- a/packages/material-x/src/switch/switch.ts
++++ b/packages/material-x/src/switch/switch.ts
+@@ -108,7 +108,7 @@ export default class Switch extends SwitchConstructor {
+     // The handle's size follows a press of the activator or `Space` held on
+     // the host, and the press ends when the switch is disabled
+     // (`repo:RD-165`). The activator is disabled with the switch.
+-    const press = usePress(this, this, activator, () => activator.disabled);
++    const press = usePress(this, activator, activator, () => activator.disabled);
+     useCheckableBehavior(this, activator, handle, ['Enter'], true, {
+       space: press.key,
+       disabled(disabled) {
+
+### S1, chromium
+# files: tests/switch/press-registration.browser.test.ts tests/switch/press.node.test.ts tests/switch/switch-motion.browser.test.ts tests/switch/switch-press.browser.test.ts tests/switch/switch-press.spec.browser.test.ts
+Test Files  3 failed | 2 passed (5); Tests  22 failed | 14 passed (36)
+FAIL  |browser (chromium)| tests/switch/switch-motion.browser.test.ts:115 > mx-switch motion > under reduced motion > should set the press value at once, with no running animation, when pressed
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:41 > repo:RD-165 property 3: a pointer > should keep pressing while the pointer is off the switch, and end at its release there
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:54 > repo:RD-165 property 3: a pointer > should press the switch from its press target above the track
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:64 > repo:RD-165 property 3: keys > should press while Space is held, and end at its release
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:76 > repo:RD-165 property 3: keys > should end the press when the switch loses focus while Space is held
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:88 > repo:RD-165 property 3: keys > should end the press when the switch is disabled while Space is held
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:130 > repo:RD-165 property 3: a touch > should press at the ripple’s delay of a held touch, and end at its release
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:147 > repo:RD-165 property 3: a touch > should start and end the press at once for a touch released before the delay
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:215 > repo:RD-165 property 3: disabled and disconnected > should end the press when the switch is disabled by its own disabled while a pointer presses it
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:215 > repo:RD-165 property 3: disabled and disconnected > should end the press when the switch is disabled by a fieldset’s while a pointer presses it
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:245 > repo:RD-165 property 3: forced colours > should press under forced colours
+FAIL  |browser (chromium)| tests/switch/switch-press.browser.test.ts:259 > repo:RD-165 property 7: reduced motion > should set the press at once, with no running animation
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected handle at rest at press 0 and pressed at press 1
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected with an icon handle at rest at press 0 and pressed at press 1
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the selected handle at rest at press 0 and pressed at press 1
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 50 ms
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 139 ms
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 250 ms
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:145 > repo:RD-165 property 3: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous size
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:174 > repo:RD-165 properties 5 and 6: a press and a change of selection > should mix the size at rest’s transition with the press, with no transition of the size
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:217 > repo:RD-165 property 2: the spring > should take 348 ms on the system fast spatial spring
+FAIL  |spec (chromium)| tests/switch/switch-press.spec.browser.test.ts:221 > repo:RD-165 property 2: the spring > should take the duration of a private stiffness that the switch’s sheet gives
+AssertionError: expected [ '0', [] ] to strictly equal [ '1', [] ]
+AssertionError: expected null to be 1 // Object.is equality
+AssertionError: expected null to be +0 // Object.is equality
+AssertionError: expected [ +0, [] ] to deeply equal [ 1, [] ]
+
+### S1, firefox
+# files: tests/switch/press-registration.browser.test.ts tests/switch/press.node.test.ts tests/switch/switch-motion.browser.test.ts tests/switch/switch-press.browser.test.ts tests/switch/switch-press.spec.browser.test.ts
+Test Files  3 failed | 2 passed (5); Tests  22 failed | 14 passed (36)
+FAIL  |browser/firefox (firefox)| tests/switch/switch-motion.browser.test.ts:115 > mx-switch motion > under reduced motion > should set the press value at once, with no running animation, when pressed
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:41 > repo:RD-165 property 3: a pointer > should keep pressing while the pointer is off the switch, and end at its release there
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:54 > repo:RD-165 property 3: a pointer > should press the switch from its press target above the track
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:64 > repo:RD-165 property 3: keys > should press while Space is held, and end at its release
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:76 > repo:RD-165 property 3: keys > should end the press when the switch loses focus while Space is held
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:88 > repo:RD-165 property 3: keys > should end the press when the switch is disabled while Space is held
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:130 > repo:RD-165 property 3: a touch > should press at the ripple’s delay of a held touch, and end at its release
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:147 > repo:RD-165 property 3: a touch > should start and end the press at once for a touch released before the delay
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:215 > repo:RD-165 property 3: disabled and disconnected > should end the press when the switch is disabled by its own disabled while a pointer presses it
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:215 > repo:RD-165 property 3: disabled and disconnected > should end the press when the switch is disabled by a fieldset’s while a pointer presses it
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:245 > repo:RD-165 property 3: forced colours > should press under forced colours
+FAIL  |browser/firefox (firefox)| tests/switch/switch-press.browser.test.ts:259 > repo:RD-165 property 7: reduced motion > should set the press at once, with no running animation
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected handle at rest at press 0 and pressed at press 1
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected with an icon handle at rest at press 0 and pressed at press 1
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the selected handle at rest at press 0 and pressed at press 1
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 50 ms
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 139 ms
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 250 ms
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:145 > repo:RD-165 property 3: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous size
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:174 > repo:RD-165 properties 5 and 6: a press and a change of selection > should mix the size at rest’s transition with the press, with no transition of the size
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:217 > repo:RD-165 property 2: the spring > should take 348 ms on the system fast spatial spring
+FAIL  |spec/firefox (firefox)| tests/switch/switch-press.spec.browser.test.ts:221 > repo:RD-165 property 2: the spring > should take the duration of a private stiffness that the switch’s sheet gives
+AssertionError: expected [ '0', [] ] to strictly equal [ '1', [] ]
+AssertionError: expected null to be 1 // Object.is equality
+AssertionError: expected null to be +0 // Object.is equality
+AssertionError: expected [ +0, [] ] to deeply equal [ 1, [] ]
+
+### S1, webkit
+# files: tests/switch/press-registration.browser.test.ts tests/switch/press.node.test.ts tests/switch/switch-motion.browser.test.ts tests/switch/switch-press.browser.test.ts tests/switch/switch-press.spec.browser.test.ts
+Test Files  3 failed | 2 passed (5); Tests  22 failed | 14 passed (36)
+FAIL  |browser/webkit (webkit)| tests/switch/switch-motion.browser.test.ts:115 > mx-switch motion > under reduced motion > should set the press value at once, with no running animation, when pressed
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:41 > repo:RD-165 property 3: a pointer > should keep pressing while the pointer is off the switch, and end at its release there
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:54 > repo:RD-165 property 3: a pointer > should press the switch from its press target above the track
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:64 > repo:RD-165 property 3: keys > should press while Space is held, and end at its release
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:76 > repo:RD-165 property 3: keys > should end the press when the switch loses focus while Space is held
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:88 > repo:RD-165 property 3: keys > should end the press when the switch is disabled while Space is held
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:130 > repo:RD-165 property 3: a touch > should press at the ripple’s delay of a held touch, and end at its release
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:147 > repo:RD-165 property 3: a touch > should start and end the press at once for a touch released before the delay
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:215 > repo:RD-165 property 3: disabled and disconnected > should end the press when the switch is disabled by its own disabled while a pointer presses it
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:215 > repo:RD-165 property 3: disabled and disconnected > should end the press when the switch is disabled by a fieldset’s while a pointer presses it
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:245 > repo:RD-165 property 3: forced colours > should press under forced colours
+FAIL  |browser/webkit (webkit)| tests/switch/switch-press.browser.test.ts:259 > repo:RD-165 property 7: reduced motion > should set the press at once, with no running animation
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected handle at rest at press 0 and pressed at press 1
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the unselected with an icon handle at rest at press 0 and pressed at press 1
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:102 > repo:RD-165 property 4: the end values > should draw the selected handle at rest at press 0 and pressed at press 1
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 50 ms
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 139 ms
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:125 > repo:RD-165 properties 2 and 4: the course > should be on the spring, mix the handle’s size by it and keep its centre, at 250 ms
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:145 > repo:RD-165 property 3: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous size
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:174 > repo:RD-165 properties 5 and 6: a press and a change of selection > should mix the size at rest’s transition with the press, with no transition of the size
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:217 > repo:RD-165 property 2: the spring > should take 348 ms on the system fast spatial spring
+FAIL  |spec/webkit (webkit)| tests/switch/switch-press.spec.browser.test.ts:221 > repo:RD-165 property 2: the spring > should take the duration of a private stiffness that the switch’s sheet gives
+AssertionError: expected [ '0', [] ] to strictly equal [ '1', [] ]
+AssertionError: expected null to be 1 // Object.is equality
+AssertionError: expected null to be +0 // Object.is equality
+AssertionError: expected [ +0, [] ] to deeply equal [ 1, [] ]

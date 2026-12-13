@@ -74,9 +74,13 @@ function partOf(split: Element, part: 'lead' | 'tail'): HTMLElement {
   return split.shadowRoot!.querySelector<HTMLElement>(`.${part}`)!;
 }
 
-/** The animations of the host's value `name`, oldest first. */
+/**
+ * The animations of the button's value `name`, oldest first. The press and
+ * the squeezes move on the button's `.host` (`repo:RD-168` properties 2 and
+ * 3).
+ */
 function springsOf(host: Element, name: string): Animation[] {
-  return host
+  return implementationOf(host)
     .getAnimations()
     .filter((animation) =>
       (animation.effect as KeyframeEffect)
@@ -85,7 +89,7 @@ function springsOf(host: Element, name: string): Animation[] {
     );
 }
 
-/** The newest animation of the host's press value. */
+/** The newest animation of the button's press value. */
 function pressOf(host: Element, name = '--_press'): Animation {
   const animation = springsOf(host, name).at(-1);
 
@@ -161,7 +165,7 @@ function closeTo(actual: readonly number[], expected: readonly number[]) {
 }
 
 type Corners = Readonly<{
-  /** The element whose `--_press` moves. */
+  /** The button, whose `.host`'s `--_press` moves. */
   host: HTMLElement;
   rest: readonly number[];
   pressed: readonly number[];
@@ -304,7 +308,7 @@ describe('repo:RD-156 property 4: the end values', () => {
         closeTo(cornersOf(implementationOf(host)), rest);
 
         seek(press, Number(press.effect!.getComputedTiming().endTime));
-        expect(valueOf(host, '--_press')).toBe(1);
+        expect(valueOf(implementationOf(host), '--_press')).toBe(1);
         closeTo(cornersOf(implementationOf(host)), pressed);
       },
     );
@@ -329,7 +333,7 @@ describe('repo:RD-156 properties 2 and 4: the course', () => {
         finishTransitions(implementationOf(host));
         const press = pressOf(host);
         seek(press, ms);
-        const value = valueOf(host, '--_press');
+        const value = valueOf(implementationOf(host), '--_press');
 
         expect(Math.abs(value - oracle(0, 0, 1, ms))).toBeLessThan(BOUND);
         cornersOf(implementationOf(host)).forEach((corner, index) => {
@@ -345,7 +349,9 @@ describe('repo:RD-156 properties 2 and 4: the course', () => {
       await pointerPress(implementationOf(host));
       seek(pressOf(host), 139);
 
-      expect(Math.abs(valueOf(host, '--_press') - 1.0948)).toBeLessThan(BOUND);
+      expect(
+        Math.abs(valueOf(implementationOf(host), '--_press') - 1.0948),
+      ).toBeLessThan(BOUND);
     });
   });
 });
@@ -359,7 +365,7 @@ describe('repo:RD-156 property 2: a release mid-flight', () => {
     const press = pressOf(host);
     seek(press, 100);
     const before = cornersOf(implementation);
-    const at = valueOf(host, '--_press');
+    const at = valueOf(implementationOf(host), '--_press');
 
     expect(Math.abs(at - 1.0111)).toBeLessThan(BOUND);
 
@@ -368,7 +374,9 @@ describe('repo:RD-156 property 2: a release mid-flight', () => {
 
     expect(release).not.toBe(press);
     seek(release, 0);
-    expect(Math.abs(valueOf(host, '--_press') - at)).toBeLessThan(BOUND);
+    expect(
+      Math.abs(valueOf(implementationOf(host), '--_press') - at),
+    ).toBeLessThan(BOUND);
     cornersOf(implementation).forEach((corner, index) => {
       expect(Math.abs(corner - before[index]!)).toBeLessThan(PIXEL);
     });
@@ -378,7 +386,10 @@ describe('repo:RD-156 property 2: a release mid-flight', () => {
     for (const ms of [5, 20, 60]) {
       seek(release, ms);
       expect(
-        Math.abs(valueOf(host, '--_press') - oracle(1.0111, 4.988, 0, ms)),
+        Math.abs(
+          valueOf(implementationOf(host), '--_press') -
+            oracle(1.0111, 4.988, 0, ms),
+        ),
         `${ms} ms`,
       ).toBeLessThan(BOUND);
     }
@@ -420,7 +431,7 @@ async function checkChangeWhilePressed(
   transition!.currentTime =
     Number(transition!.effect!.getComputedTiming().duration) / 2;
 
-  const value = valueOf(host, '--_press');
+  const value = valueOf(implementationOf(host), '--_press');
   const style = getComputedStyle(implementation);
   const outer = mix(
     pixels(style.getPropertyValue('--_rest-outer-corner')),

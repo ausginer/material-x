@@ -1,0 +1,263 @@
+// The architect's probe for #728: does an engine draw, at frame rate and
+// without a style flush, a registered inheriting custom property that an
+// animation moves on an element without a box (`display: contents`)?
+//
+// Every reading goes through a ResizeObserver on a descendant whose size is a
+// function of the animated value. Nothing between the start and the end of a
+// recording reads style or layout from script: a frame is awaited with
+// requestAnimationFrame alone. Each line counts the frames recorded and the
+// ResizeObserver deliveries, with the sizes delivered. A final getComputedStyle,
+// which flushes style, shows the value that a flush finds.
+//
+// It fails on purpose, so the reading is printed.
+import { Spring } from '@ydinjs/core/utils/spring.js';
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button-group/button-group.ts';
+import '../../src/button/button.ts';
+import '../../src/fab/fab.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+CSS.registerProperty({
+  name: '--probe-x',
+  syntax: '<number>',
+  inherits: true,
+  initialValue: '0',
+});
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  document.body.replaceChildren();
+});
+
+const engine = navigator.userAgent.includes('Firefox')
+  ? 'firefox'
+  : navigator.userAgent.includes('Chrome')
+    ? 'chromium'
+    : 'webkit';
+
+type Watch = { sizes: number[]; stop: () => void };
+
+function watch(element: Element): Watch {
+  const sizes: number[] = [];
+  const observer = new ResizeObserver((entries) => {
+    for (const entry of entries) {
+      sizes.push(Math.round(entry.borderBoxSize[0]!.inlineSize * 100) / 100);
+    }
+  });
+  observer.observe(element, { box: "border-box" });
+
+  return { sizes, stop: () => observer.disconnect() };
+}
+
+async function frames(count: number): Promise<void> {
+  for (let i = 0; i < count; i += 1) {
+    await nextFrame();
+  }
+}
+
+function summary(sizes: readonly number[]): string {
+  const shown =
+    sizes.length > 12
+      ? [...sizes.slice(0, 6), '…', ...sizes.slice(-4)]
+      : sizes;
+
+  return `deliveries=${sizes.length} [${shown.join(' ')}]`;
+}
+
+const kinds = ['animate', 'transition', 'spring'] as const;
+const displays = ['contents', 'block'] as const;
+
+it.each(kinds.flatMap((kind) => displays.map((display) => [kind, display])))(
+  'PROBE control %s on display: %s',
+  async (kind, display) => {
+    const outer = document.createElement('div');
+    outer.style.cssText = `display: ${display}; --probe-x: 0; --probe-k: 4; --probe-d: 1`;
+    const inner = document.createElement('div');
+    inner.style.cssText =
+      'width: calc(var(--probe-x) * 200px); height: 10px; background: red';
+    outer.append(inner);
+    document.body.append(outer);
+    await frames(2);
+
+    const recording = watch(inner);
+    await frames(2);
+    const before = recording.sizes.length;
+
+    if (kind === 'animate') {
+      outer.animate([{ '--probe-x': 0 }, { '--probe-x': 1 }], {
+        duration: 4000,
+        fill: 'forwards',
+      });
+    } else if (kind === 'transition') {
+      outer.style.transition = '--probe-x 4000ms linear';
+      // The style that the transition starts from.
+      getComputedStyle(inner).width;
+      outer.style.setProperty('--probe-x', '1');
+    } else {
+      // Stiffness 4, damping 1: about 4.6 s to settle.
+      new Spring(outer, '--probe-x', '--probe-k', '--probe-d').to(1);
+    }
+
+    await frames(40);
+    recording.stop();
+    const flushed = getComputedStyle(inner).width;
+
+    expect(
+      `${engine}: PROBE control ${kind} display=${display}: frames=40 ${summary(recording.sizes.slice(before))} flushedWidth=${flushed}`,
+    ).toBe('');
+  },
+);
+
+function implementationOf(button: Element): HTMLElement {
+  return button.shadowRoot!.querySelector<HTMLElement>('.host')!;
+}
+
+function centerOf(element: Element): readonly [number, number] {
+  const rect = element.getBoundingClientRect();
+
+  return [rect.left + rect.width / 2, rect.top + rect.height / 2];
+}
+
+/** A slotted descendant whose width is 100px per unit of `property`. */
+function meter(property: string, scale = 100): HTMLSpanElement {
+  const span = document.createElement('span');
+  span.style.cssText = `display: inline-block; height: 1px; width: calc(var(${property}) * ${scale}px)`;
+
+  return span;
+}
+
+it.each(['contents', 'inline-flex'])(
+  'PROBE mx-button press, host display: %s',
+  async (display) => {
+    const host = document.createElement('mx-button');
+    host.textContent = 'Label';
+    const span = meter('--_press');
+    host.append(span);
+    if (display !== 'contents') {
+      host.style.display = display;
+    }
+    document.body.append(host);
+    await frames(2);
+    await settleAnimations(host);
+    const [x, y] = centerOf(implementationOf(host));
+
+    const recording = watch(span);
+    await frames(2);
+    const before = recording.sizes.length;
+    await commands.pointerPress(x, y);
+    await frames(30);
+    const pressed = recording.sizes.slice(before);
+    const atRelease = recording.sizes.length;
+    await commands.pointerRelease();
+    await frames(30);
+    const released = recording.sizes.slice(atRelease);
+    recording.stop();
+
+    expect(
+      `${engine}: PROBE mx-button display=${display}: press frames=30 ${summary(pressed)} | release frames=30 ${summary(released)} flushedWidth=${getComputedStyle(span).width}`,
+    ).toBe('');
+  },
+);
+
+it('PROBE standard group squeeze', async () => {
+  const group = document.createElement('mx-button-group');
+  group.innerHTML =
+    '<mx-button>Alpha</mx-button><mx-button>Bravo</mx-button><mx-button>Charlie</mx-button>';
+  document.body.append(group);
+  await frames(2);
+  const members = [...group.children] as HTMLElement[];
+  for (const member of members) {
+    await settleAnimations(member);
+  }
+  const [x, y] = centerOf(implementationOf(members[1]!));
+
+  const recordings = members.map((member) => watch(implementationOf(member)));
+  await frames(2);
+  const before = recordings.map((recording) => recording.sizes.length);
+  await commands.pointerPress(x, y);
+  await frames(30);
+  const pressed = recordings.map((recording, i) =>
+    recording.sizes.slice(before[i]),
+  );
+  const atRelease = recordings.map((recording) => recording.sizes.length);
+  await commands.pointerRelease();
+  await frames(30);
+  const released = recordings.map((recording, i) =>
+    recording.sizes.slice(atRelease[i]),
+  );
+  for (const recording of recordings) {
+    recording.stop();
+  }
+
+  expect(
+    `${engine}: PROBE group: press frames=30 ${pressed.map((sizes, i) => `m${i} ${summary(sizes)}`).join(' ; ')} | release frames=30 ${released.map((sizes, i) => `m${i} ${summary(sizes)}`).join(' ; ')}`,
+  ).toBe('');
+});
+
+it.each(['contents', 'inline-flex'])(
+  'PROBE mx-fab hover elevation, host display: %s',
+  async (display) => {
+    const host = document.createElement('mx-fab');
+    host.setAttribute('aria-label', 'Add');
+    // The level is 0 to 5: 40px per level.
+    const span = meter('--_level', 40);
+    host.append(span);
+    if (display !== 'contents') {
+      host.style.display = display;
+    }
+    document.body.append(host);
+    await frames(2);
+    await settleAnimations(host);
+    const [x, y] = centerOf(implementationOf(host));
+
+    const recording = watch(span);
+    await frames(2);
+    const before = recording.sizes.length;
+    await commands.pointerMove(x, y, 1);
+    await frames(40);
+    recording.stop();
+
+    expect(
+      `${engine}: PROBE mx-fab hover display=${display}: frames=40 ${summary(recording.sizes.slice(before))} flushedWidth=${getComputedStyle(span).width}`,
+    ).toBe('');
+  },
+);
+
+// The repair's shape on the real button: the same spring, on the host or on
+// its native `.host`, with the host `display: contents` as it ships.
+it.each(['host', 'native'])(
+  'PROBE mx-button Spring on its %s',
+  async (where) => {
+    const host = document.createElement('mx-button');
+    host.textContent = 'Label';
+    const span = meter('--_press');
+    host.append(span);
+    document.body.append(host);
+    await frames(2);
+    await settleAnimations(host);
+    const element = where === 'host' ? host : implementationOf(host);
+    const spring = new Spring(
+      element,
+      '--_press',
+      '--_press-stiffness',
+      '--_press-damping',
+    );
+
+    const recording = watch(span);
+    await frames(2);
+    const before = recording.sizes.length;
+    spring.to(1);
+    await frames(30);
+    const pressed = recording.sizes.slice(before);
+    const atRelease = recording.sizes.length;
+    spring.to(0);
+    await frames(30);
+    const released = recording.sizes.slice(atRelease);
+    recording.stop();
+
+    expect(
+      `${engine}: PROBE mx-button Spring on ${where}: to(1) frames=30 ${summary(pressed)} | to(0) frames=30 ${summary(released)}`,
+    ).toBe('');
+  },
+);

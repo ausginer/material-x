@@ -42,8 +42,10 @@
       2
   );
   --_focus-z-index: auto;
-  /* The press, which a spring moves, and the presses of a standard group's
-   * members on either side (`repo:RD-156`). An animation sets them. */
+  /* The press, and the presses of a standard group's members on either side
+   * (`repo:RD-156`). Their springs move them on `.host`, because the host
+   * has no box (`repo:RD-168`), and these declarations keep an ancestor's
+   * values out of the shadow tree (#217). */
   --_press: 0;
   --_squeeze-before: 0;
   --_squeeze-after: 0;

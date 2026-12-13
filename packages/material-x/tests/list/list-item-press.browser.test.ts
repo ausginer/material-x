@@ -218,14 +218,21 @@ describe('repo:RD-164 property 3: an action’s press', () => {
     const item = await mountItem('mx-list-button-item', { actions: true });
     await pointerPress(implementationOf(actionOf(item)));
 
-    expect([pressesOf(item), targetOf(actionOf(item))]).toEqual([[], 1]);
+    // The action's press moves on its `.host` (`repo:RD-168` property 2).
+    expect([
+      pressesOf(item),
+      targetOf(implementationOf(actionOf(item))),
+    ]).toEqual([[], 1]);
   });
 
   it('should not press the action for a press on the item', async () => {
     const item = await mountItem('mx-list-button-item', { actions: true });
     await pointerPress(implementationOf(item));
 
-    expect([targetOf(item), pressesOf(actionOf(item))]).toEqual([1, []]);
+    expect([
+      targetOf(item),
+      pressesOf(implementationOf(actionOf(item))),
+    ]).toEqual([1, []]);
   });
 });
 

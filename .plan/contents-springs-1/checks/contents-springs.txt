@@ -1,0 +1,46 @@
+# MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project <browser|browser/<engine>> tests/probe/contents-springs.browser.test.ts, from packages/material-x,
+# with probes/contents-springs.browser.test.ts.txt copied to tests/probe/contents-springs.browser.test.ts, at origin/main 5b774957c,
+# Playwright 2.10.0, Node v26.13.1, headless, on 2026-12-12. Each line: the frames recorded, the ResizeObserver deliveries in them and the sizes
+# delivered (the first six and the last four when there are more than 12), in px; flushedWidth is a getComputedStyle read after the recording.
+## chromium
+chromium: PROBE control animate display=block: frames=40 deliveries=39 [0.83 1.66 2.48 3.33 4.16 5 … 29.98 30.83 31.66 32.5] flushedWidth=33.3281px
+chromium: PROBE control animate display=contents: frames=40 deliveries=39 [0.83 1.66 2.5 3.33 4.16 4.98 … 29.98 30.83 31.66 32.48] flushedWidth=33.3281px
+chromium: PROBE control spring display=block: frames=40 deliveries=39 [0.2 0.42 1.02 1.63 2.56 3.5 … 67.36 69.77 72.17 74.58] flushedWidth=76.9375px
+chromium: PROBE control spring display=contents: frames=40 deliveries=39 [0.2 0.42 1.02 1.63 2.56 3.5 … 67.36 69.77 72.17 74.59] flushedWidth=76.9531px
+chromium: PROBE control transition display=block: frames=40 deliveries=39 [0.83 1.66 2.5 3.33 4.16 5 … 29.98 30.83 31.66 32.5] flushedWidth=33.3281px
+chromium: PROBE control transition display=contents: frames=40 deliveries=39 [0.83 1.66 2.5 3.33 4.16 5 … 30 30.83 31.66 32.5] flushedWidth=33.3281px
+chromium: PROBE group: press frames=30 m0 deliveries=15 [68.31 67.83 67.28 66.77 66.38 66.11 … 66.11 66.14 66.16 66.14] ; m1 deliveries=15 [68.72 69.69 70.78 71.81 72.59 73.13 … 73.13 73.06 73.03 73.06] ; m2 deliveries=15 [76.53 76.05 75.5 74.98 74.59 74.33 … 74.33 74.36 74.38 74.36] | release frames=30 m0 deliveries=18 [66.36 66.84 67.41 67.91 68.3 68.56 … 68.53 68.52 68.53 68.55] ; m1 deliveries=17 [72.63 71.66 70.53 69.53 68.75 68.22 … 68.25 68.28 68.31 68.28] ; m2 deliveries=18 [74.58 75.06 75.63 76.13 76.52 76.78 … 76.75 76.73 76.75 76.77]
+chromium: PROBE mx-button Spring on host: to(1) frames=30 deliveries=21 [9.16 29.55 52.7 73.83 90.09 101.05 … 99.25 99.48 99.75 100] | to(0) frames=30 deliveries=13 [90.92 70.58 47.41 26.28 9.89 0 … 0.73 0.5 0.23 0]
+chromium: PROBE mx-button Spring on native: to(1) frames=30 deliveries=21 [9.06 29.27 52.58 73.59 90.02 100.98 … 99.25 99.48 99.75 100] | to(0) frames=30 deliveries=13 [90.83 70.44 47.14 26.16 9.81 0 … 0.73 0.5 0.23 0]
+chromium: PROBE mx-button display=contents: press frames=30 deliveries=21 [9.16 29.36 52.66 73.78 90.14 101.06 … 99.25 99.48 99.75 100] | release frames=30 deliveries=13 [90.84 70.55 47.25 26.25 9.88 0 … 0.73 0.5 0.23 0] flushedWidth=0px
+chromium: PROBE mx-button display=inline-flex: press frames=30 deliveries=21 [9.17 29.42 52.72 73.84 90.11 101.05 … 99.25 99.48 99.75 100] | release frames=30 deliveries=13 [90.86 70.48 47.33 26.2 9.92 0 … 0.73 0.5 0.23 0] flushedWidth=0px
+chromium: PROBE mx-fab hover display=contents: frames=40 deliveries=21 [247.33 263.5 282.14 299.03 312.11 320.81 … 319.39 319.58 319.8 320] flushedWidth=320px
+chromium: PROBE mx-fab hover display=inline-flex: frames=40 deliveries=21 [247.28 263.56 282.09 299.09 312.09 320.84 … 319.39 319.58 319.8 320] flushedWidth=320px
+## firefox
+firefox: PROBE control animate display=block: frames=40 deliveries=39 [0.85 1.67 2.48 3.35 4.17 5.02 … 30.02 30.83 31.68 32.52] flushedWidth=33.3333px
+firefox: PROBE control animate display=contents: frames=40 deliveries=2 [21.67 22.53] flushedWidth=33.35px
+firefox: PROBE control spring display=block: frames=40 deliveries=39 [0.2 0.43 1.02 1.6 2.55 3.47 … 67.3 69.78 72.15 74.52] flushedWidth=76.95px
+firefox: PROBE control spring display=contents: frames=40 deliveries=2 [0.42 1.02] flushedWidth=76.9333px
+firefox: PROBE control transition display=block: frames=40 deliveries=39 [0.82 1.63 2.5 3.32 4.17 4.98 … 30 30.82 31.63 32.5] flushedWidth=33.3px
+firefox: PROBE control transition display=contents: frames=40 deliveries=4 [200 0 2.5 3.32] flushedWidth=33.3167px
+firefox: PROBE group: press frames=30 m0 deliveries=3 [68.32 67.83 66.15] ; m1 deliveries=3 [68.75 69.72 73.08] ; m2 deliveries=3 [76.52 76.03 74.35] | release frames=30 m0 deliveries=4 [68.73 68.68 68.63 68.55] ; m1 deliveries=4 [67.92 68.02 68.12 68.28] ; m2 deliveries=4 [76.93 76.88 76.83 76.75]
+firefox: PROBE mx-button Spring on host: to(1) frames=30 deliveries=3 [73.1 90.13 100] | to(0) frames=30 deliveries=1 [0]
+firefox: PROBE mx-button Spring on native: to(1) frames=30 deliveries=21 [9.6 30.63 53.43 73.93 90.62 101.15 … 99.25 99.5 99.77 100] | to(0) frames=30 deliveries=13 [91.25 70.53 47.73 27.02 10.08 0 … 0.75 0.52 0.23 0]
+firefox: PROBE mx-button display=contents: press frames=30 deliveries=3 [8.8 29.78 100] | release frames=30 deliveries=1 [0] flushedWidth=0px
+firefox: PROBE mx-button display=inline-flex: press frames=30 deliveries=21 [9.73 30.28 53 74.45 90.22 101.3 … 99.25 99.5 99.77 100] | release frames=30 deliveries=13 [90.25 70.08 47.45 25.62 9.88 0 … 0.75 0.5 0.23 0] flushedWidth=0px
+firefox: PROBE mx-fab hover display=contents: frames=40 deliveries=3 [247.73 263.62 320] flushedWidth=320px
+firefox: PROBE mx-fab hover display=inline-flex: frames=40 deliveries=21 [247.68 264.57 282.62 299.82 312.42 321.18 … 319.4 319.6 319.82 320] flushedWidth=320px
+## webkit
+webkit: PROBE control animate display=block: frames=40 deliveries=39 [0.84 1.64 2.5 3.3 4.09 4.89 … 29.19 30.05 30.84 31.64] flushedWidth=32.4375px
+webkit: PROBE control animate display=contents: frames=40 deliveries=39 [0.8 1.55 2.34 3.19 4 4.8 … 29.09 29.89 30.69 31.5] flushedWidth=32.296875px
+webkit: PROBE control spring display=block: frames=40 deliveries=39 [0.19 0.39 0.95 1.52 2.38 3.27 … 64.77 67.08 69.39 71.7] flushedWidth=74.15625px
+webkit: PROBE control spring display=contents: frames=40 deliveries=39 [0.19 0.41 0.98 1.55 2.42 3.33 … 64.77 67.08 69.39 71.7] flushedWidth=74.015625px
+webkit: PROBE control transition display=block: frames=40 deliveries=39 [0.8 1.59 2.39 3.19 4.05 4.84 … 29.19 30 30.75 31.59] flushedWidth=32.390625px
+webkit: PROBE control transition display=contents: frames=40 deliveries=39 [0.8 1.64 2.44 3.25 4.05 4.89 … 29.14 29.94 30.8 31.59] flushedWidth=32.390625px
+webkit: PROBE group: press frames=30 m0 deliveries=14 [68.28 67.81 67.28 66.78 66.41 66.14 … 66.11 66.14 66.16 66.14] ; m1 deliveries=14 [68.78 69.72 70.78 71.78 72.53 73.06 … 73.13 73.06 73.03 73.06] ; m2 deliveries=14 [76.5 76.03 75.5 75 74.63 74.36 … 74.33 74.36 74.38 74.36] | release frames=30 m0 deliveries=18 [66.34 66.8 67.34 67.84 68.23 68.53 … 68.53 68.52 68.53 68.55] ; m1 deliveries=17 [72.66 71.75 70.66 69.66 68.88 68.28 … 68.22 68.28 68.31 68.28] ; m2 deliveries=18 [74.56 75.02 75.56 76.06 76.45 76.75 … 76.75 76.73 76.75 76.77]
+webkit: PROBE mx-button Spring on host: to(1) frames=30 deliveries=22 [8.48 27.63 49.97 71.91 88.19 99.48 … 99.33 99.58 99.84 100] | to(0) frames=30 deliveries=15 [91.5 72.36 48.63 28.08 11.8 0.5 … 0.66 0.39 0.13 0]
+webkit: PROBE mx-button Spring on native: to(1) frames=30 deliveries=22 [8.48 27.63 51.36 71.91 88.19 99.48 … 99.34 99.59 99.88 100] | to(0) frames=30 deliveries=14 [90.52 71 47.28 26.94 10.94 0 … 0.63 0.38 0.11 0]
+webkit: PROBE mx-button display=contents: press frames=30 deliveries=21 [12.61 27.63 49.97 70.7 87.28 98.91 … 99.31 99.56 99.84 100] | release frames=30 deliveries=15 [91.5 72.36 50.02 28.08 11.8 0.5 … 0.66 0.41 0.14 0] flushedWidth=0px
+webkit: PROBE mx-button display=inline-flex: press frames=30 deliveries=21 [8.48 30.39 49.97 71.91 87.28 99.48 … 99.31 99.56 99.83 100] | release frames=30 deliveries=15 [90.52 71 48.63 28.08 11.8 0.5 … 0.63 0.38 0.11 0] flushedWidth=0px
+webkit: PROBE mx-fab hover display=contents: frames=40 deliveries=22 [246.78 265.42 279.97 297.52 309.83 319.11 … 319.44 319.64 319.84 320] flushedWidth=320px
+webkit: PROBE mx-fab hover display=inline-flex: frames=40 deliveries=22 [247.56 262.11 279.97 296.55 310.55 319.59 … 319.44 319.66 319.86 320] flushedWidth=320px
