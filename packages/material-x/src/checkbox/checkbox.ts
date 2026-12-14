@@ -58,7 +58,8 @@ const CheckboxConstructor: Composed<
  * **The mark animates in only on a change.** The check and the dash play their
  * reveal when the mark changes on a checkbox that has been drawn. A checkbox
  * that is drawn for the first time, or connected again, draws its mark at
- * rest.
+ * rest. So does a checkbox whose mark changes while it or an ancestor has
+ * `display: none`, when it shows again.
  *
  * **The element is the checkbox.** It takes focus and is announced as a
  * checkbox. Name it with a `<label for>`, a wrapping `<label>`, `aria-label` or
@@ -167,6 +168,27 @@ export default class Checkbox extends CheckboxConstructor {
       if (isDrawn) {
         toggleState(innards, CHECK_REVEAL, mark === CHECKED_ICON);
         toggleState(innards, INDETERMINATE_REVEAL, mark === INDETERMINATE_ICON);
+
+        if (mark) {
+          requestAnimationFrame(dropHiddenReveal);
+        }
+      }
+    };
+
+    const clearReveals = () => {
+      toggleState(innards, CHECK_REVEAL, false);
+      toggleState(innards, INDETERMINATE_REVEAL, false);
+    };
+
+    // A box under `display: none`, its own or an ancestor's, starts no
+    // animation, and would start the reveal whose state it still has when its
+    // box returns. The frame after a change drops the state from such a box,
+    // so that it draws the new mark at rest when it shows again. The check
+    // waits for the frame because a read in the change's task would style the
+    // box there, once for each box that a script changes in one task.
+    const dropHiddenReveal = () => {
+      if (!this.checkVisibility()) {
+        clearReveals();
       }
     };
 
@@ -190,8 +212,7 @@ export default class Checkbox extends CheckboxConstructor {
       disconnected() {
         cancelAnimationFrame(frame);
         isDrawn = false;
-        toggleState(innards, CHECK_REVEAL, false);
-        toggleState(innards, INDETERMINATE_REVEAL, false);
+        clearReveals();
       },
     });
 

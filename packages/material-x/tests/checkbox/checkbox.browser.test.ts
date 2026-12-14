@@ -362,22 +362,25 @@ describe('#741: the mark at rest when the box is first drawn', () => {
   }
 });
 
-describe('#741: the reveal of a change of the mark', () => {
-  /** A box with `attributes` set, connected and drawn. */
-  async function drawnCheckbox(...attributes: string[]): Promise<Checkbox> {
-    const element = document.createElement('mx-checkbox');
+/** A box with `attributes` set, connected to `parent` and drawn. */
+async function drawnCheckbox(
+  attributes: readonly string[] = [],
+  parent: HTMLElement = document.body,
+): Promise<Checkbox> {
+  const element = document.createElement('mx-checkbox');
 
-    for (const attribute of attributes) {
-      element.toggleAttribute(attribute, true);
-    }
-
-    document.body.append(element);
-    await nextFrame();
-    await nextFrame();
-
-    return element;
+  for (const attribute of attributes) {
+    element.toggleAttribute(attribute, true);
   }
 
+  parent.append(element);
+  await nextFrame();
+  await nextFrame();
+
+  return element;
+}
+
+describe('#741: the reveal of a change of the mark', () => {
   /** The names of the running animations of the box's mark. */
   function runningReveals(element: Checkbox): string[] {
     return getIcon(element)
@@ -395,7 +398,7 @@ describe('#741: the reveal of a change of the mark', () => {
   });
 
   it('should play the indeterminate reveal when a drawn checked box becomes indeterminate', async () => {
-    const element = await drawnCheckbox('checked');
+    const element = await drawnCheckbox(['checked']);
 
     element.indeterminate = true;
 
@@ -403,10 +406,64 @@ describe('#741: the reveal of a change of the mark', () => {
   });
 
   it('should play the check reveal when a drawn checked box stops being indeterminate', async () => {
-    const element = await drawnCheckbox('checked', 'indeterminate');
+    const element = await drawnCheckbox(['checked', 'indeterminate']);
 
     element.indeterminate = false;
 
     expect(runningReveals(element)).toEqual(['check-reveal']);
+  });
+});
+
+describe('#741: the mark at rest when a hidden box returns', () => {
+  /**
+   * The animations of `element`'s root from the frame where `hidden` has no
+   * `display: none` again, after `change` ran while it had one.
+   */
+  async function animationsOnReturn(
+    element: Checkbox,
+    hidden: HTMLElement,
+    change: () => void,
+  ): Promise<string[]> {
+    hidden.style.display = 'none';
+    await nextFrame();
+    change();
+    await nextFrame();
+    await nextFrame();
+
+    return await animationsAfter(element, () => {
+      hidden.style.removeProperty('display');
+    });
+  }
+
+  for (const attribute of ['checked', 'indeterminate']) {
+    it(`should run no animation on a box set ${attribute} under its own display: none when it shows again`, async () => {
+      const element = await drawnCheckbox();
+
+      await expect(
+        animationsOnReturn(element, element, () => {
+          element.toggleAttribute(attribute, true);
+        }),
+      ).resolves.toEqual([]);
+    });
+
+    it(`should run no animation on a box set ${attribute} under its parent's display: none when it shows again`, async () => {
+      const parent = document.createElement('div');
+      document.body.append(parent);
+      const element = await drawnCheckbox([], parent);
+
+      await expect(
+        animationsOnReturn(element, parent, () => {
+          element.toggleAttribute(attribute, true);
+        }),
+      ).resolves.toEqual([]);
+    });
+  }
+
+  it('should run no animation on a drawn checked box that is hidden and shown again', async () => {
+    const element = await drawnCheckbox(['checked']);
+
+    await expect(
+      animationsOnReturn(element, element, () => {}),
+    ).resolves.toEqual([]);
   });
 });

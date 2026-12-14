@@ -47,3 +47,19 @@ error: recipe `test` failed on line 73 with exit code 1
 The one failure is "tests/tooltip/tooltip.browser.test.ts:251", a tooltip row that renders no checkbox. Run alone, the file passes:
 
 Tests  54 passed (54)
+
+## r1 head, unmutated, Chromium
+
+packages/material-x: tests/checkbox/checkbox.browser.test.ts
+      Tests  34 passed (34)
+
+packages/material-x: tests/reduced-motion.browser.test.ts
+      Tests  95 passed (95)
+
+packages/material-x: --project browser --project spec tests/checkbox tests/core/elements
+ Test Files  5 passed (5)
+      Tests  214 passed (214)
+
+packages/site: tests/rows/snapshot-fixture.node.test.ts
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
