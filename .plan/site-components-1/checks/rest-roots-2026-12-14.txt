@@ -1,0 +1,62 @@
+Read on 2026-12-14 in Chromium, packages/site, MX_TEST_ENGINES=chromium aube exec just test,
+on repo/site-components-1 at b771a692a with origin/repo/site-roadmap-1 (bc1f83301) merged and this pass's changes.
+
+== CR2's witness: checkRest's animations() read document.getAnimations() alone
+× should report rest only once a finite transition and a finite CSS animation on a shadow root's nodes have ended 142ms
+     × should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade 317ms
+     × should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade 299ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:174 > CR2: every other animation still holds off rest > should report rest only once a finite transition and a finite CSS animation on a shadow root's nodes have ended
+ FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+ FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+      Tests  3 failed | 7 passed (10)
+[stderr]
+
+Shell cwd was reset to /workspaces/worktrees/b
+
+== CR4's witness: getComputedStyle(host).animationName read in packages/core/src/controllers/useShadowDOM.ts
+== between attachShadow and the adoption of the sheets, core and material-x rebuilt (-t CR4)
+× should keep .playground-instance mx-loading-indicator's animations on /components/loading-indicator/ across the upgrade 579ms
+     × should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade 453ms
+     × should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade 446ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-loading-indicator's animations on /components/loading-indicator/ across the upgrade
+ FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+AssertionError: expected +0 to be 4 // Object.is equality
+ FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade
+AssertionError: expected +0 to be 3 // Object.is equality
+      Tests  3 failed | 7 skipped (10)
+[stderr]
+
+Shell cwd was reset to /workspaces/worktrees/b
+
+== CR4 unmutated: each animation's part and name, and its current time in ms, before and after the upgrade
+PROBE {"before":[["0 ::before rotation",16.69499998395331],["0 ::before turn",16.69499998395331],["0 ::before morph",16.69499998395331],["0 ::before pulse",16.69499998395331]],"after":[["0 ::before rotation",49.994999983953306,"running"],["0 ::before turn",49.994999983953306,"running"],["0 ::before morph",49.994999983953306,"running"],["0 ::before pulse",49.994999983953306,"running"]]}
+PROBE {"before":[["0 root 0 rotation",83.3],["0 root 0 arc-head",83.3],["0 root 0.0 spins",83.3]],"after":[["0 root 0 rotation",16.699999999999992,"running"],["0 root 0 arc-head",16.699999999999992,"running"],["0 root 0.0 spins",16.699999999999992,"running"]]}
+PROBE {"before":[["0 root 0 head1",100],["0 root 0 tail1",100],["0 root 0 head2",100],["0 root 0 tail2",100]],"after":[["0 root 0 head1",16.63400000000001,"running"],["0 root 0 tail1",16.63400000000001,"running"],["0 root 0 head2",16.63400000000001,"running"],["0 root 0 tail2",16.63400000000001,"running"]]}
+
+== PL-7, "should serialize the site to the same bytes with the network available": the notched outline's
+== style in the build without the network (-) and with it (+), on /components/ and /components/text-fields/
+- --mx-abj: 44.6875px;
++ --mx-abj: 44px;
+- --mx-abj: 42.515625px;
++ --mx-abj: 42.5px;
+The same two differences with checkRest reading document.getAnimations() alone.
+Serialized hosts with the notched outline's style, in the build without the network:
+dist/components/text-fields/index.html:notched-outline" style="--mx-abj: 42.515625px;"
+dist/components/index.html:notched-outline" style="--mx-abj: 0px;"
+dist/components/index.html:notched-outline" style="--mx-abj: 44.6875px;"
+/components/: mx-select (data-snapshot-state="populated has-default") 0px, mx-text-field (data-snapshot-state="has-label") 44.6875px
+/components/menus/: three mx-select, 34.5px, the same in both builds
+/components/text-fields/: mx-text-field (data-snapshot-state="has-label") 42.515625px
+
+== The full suite, unmutated
+× should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade 561ms
+     × should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade 1240ms
+     × should run no animation but a sheet's infinite one on any page's load, scripts off 24265ms
+     × should run no animation but a sheet's infinite one on any page's load, scripts on 17125ms
+     × should serialize the site to the same bytes with the network available 55639ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  3 failed | 11 passed (14)
+      Tests  5 failed | 403 passed (408)
+   Duration  279.54s (tests 97%, import 3%)

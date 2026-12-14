@@ -93,29 +93,15 @@ export async function settle(page: Page): Promise<void> {
     return !isUndefined(document);
   });
   await waitForFonts(page);
+  // `readAnimations` leaves out a sheet's infinite CSS animation, such as a
+  // loading indicator's, which is the page's steady state (`repo:RD-175`
+  // property 1). The predicate polls on each frame.
+  await page.waitForFunction(`(${readAnimations.toString()})().length === 0`);
   await page.evaluate(async () => {
     const frame = () =>
       new Promise((resolve) => {
         requestAnimationFrame(resolve);
       });
-
-    // A sheet's infinite CSS animation, such as a loading indicator's, is the
-    // page's steady state (`repo:RD-175` property 1).
-    while (
-      document
-        .getAnimations()
-        .some(
-          (animation) =>
-            animation.playState === 'running' &&
-            !(
-              animation instanceof CSSAnimation &&
-              animation.effect?.getComputedTiming().iterations === Infinity
-            ),
-        )
-    ) {
-      // oxlint-disable-next-line no-await-in-loop -- each frame reads again
-      await frame();
-    }
 
     await frame();
     await frame();

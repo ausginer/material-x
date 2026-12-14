@@ -101,7 +101,8 @@ export function record(name: string): void {
 
 /**
  * Waits, at most `bound` ms, for every element to be defined, the fonts to
- * load and the animations to end, but a sheet's infinite ones, and reports what is still not at rest. It
+ * load and the animations of the document and of every shadow root to end,
+ * but a sheet's infinite ones, and reports what is still not at rest. It
  * presses, focuses, scrolls and opens nothing.
  */
 export async function checkRest(bound: number): Promise<Unrest> {
@@ -110,19 +111,24 @@ export async function checkRest(bound: number): Promise<Unrest> {
     const classes = [...element.classList].map((name) => `.${name}`).join('');
     return `${element.localName}${id}${classes}`;
   };
-  const all = (): Element[] => {
-    const found: Element[] = [];
-    const walk = (root: Document | ShadowRoot) => {
+  const roots = (): Array<Document | ShadowRoot> => {
+    const found: Array<Document | ShadowRoot> = [document];
+
+    for (const root of found) {
       for (const element of root.querySelectorAll('*')) {
-        found.push(element);
         if (element.shadowRoot) {
-          walk(element.shadowRoot);
+          found.push(element.shadowRoot);
         }
       }
-    };
-    walk(document);
+    }
+
     return found;
   };
+  const all = (): Element[] =>
+    roots().flatMap((root) => [...root.querySelectorAll('*')]);
+  // `document.getAnimations()` lists none of a shadow root's nodes.
+  const animations = (): Animation[] =>
+    roots().flatMap((root) => root.getAnimations());
   const isUndefined = (element: Element) =>
     element.localName.includes('-') && !element.matches(':defined');
   const frame = () =>
@@ -153,10 +159,7 @@ export async function checkRest(bound: number): Promise<Unrest> {
       animation.effect?.getComputedTiming().iterations === Infinity
     );
 
-  while (
-    document.getAnimations().some(isRunning) &&
-    performance.now() < deadline
-  ) {
+  while (animations().some(isRunning) && performance.now() < deadline) {
     // oxlint-disable-next-line no-await-in-loop -- each frame reads again
     await frame();
   }
@@ -173,8 +176,7 @@ export async function checkRest(bound: number): Promise<Unrest> {
   return {
     undefinedElements: all().filter(isUndefined).map(describe),
     focused: active && active !== document.body ? describe(active) : null,
-    runningAnimations: document
-      .getAnimations()
+    runningAnimations: animations()
       .filter(isRunning)
       .map((animation) => {
         const target = (animation.effect as KeyframeEffect | null)?.target;

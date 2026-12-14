@@ -137,6 +137,73 @@ ${body}`);
     }
   });
 
+  /**
+   * A page whose element's shadow root runs `body`'s nodes, with the same
+   * classes in the root's own sheet as the document's.
+   */
+  async function openShadowFixture(body: string): Promise<Page> {
+    const page = await openPage(browser);
+    await page.setContent(`<div class="host"></div>
+<script>
+  document.querySelector('.host').attachShadow({ mode: 'open' }).innerHTML = \`<style>
+  @keyframes turn { to { rotate: 1turn; } }
+  @keyframes fade { from { opacity: 0; } }
+  .endless { animation: turn 1s linear infinite; }
+  .finite { animation: fade 800ms; }
+  .moved {
+    transition: translate 800ms;
+    @starting-style { translate: 40px; }
+  }
+</style>
+${body}\`;
+</script>`);
+
+    return page;
+  }
+
+  /** The class names of the constructors of the shadow root's animations. */
+  function readShadowAnimations(page: Page): Promise<string[]> {
+    return page.evaluate(() =>
+      document
+        .querySelector('.host')!
+        .shadowRoot!.getAnimations()
+        .map((animation) => animation.constructor.name),
+    );
+  }
+
+  it("should report rest only once a finite transition and a finite CSS animation on a shadow root's nodes have ended", async () => {
+    const page = await openShadowFixture(
+      '<div class="endless">endless</div><div class="finite">finite</div><div class="moved">moved</div>',
+    );
+
+    try {
+      const rest = await readRest(page, BOUND);
+
+      expect(rest.runningAnimations).toEqual([]);
+      await expect(readShadowAnimations(page)).resolves.toEqual([
+        'CSSAnimation',
+      ]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should report rest before its bound while an infinite CSS animation runs on a shadow root's node", async () => {
+    const page = await openShadowFixture('<div class="endless">endless</div>');
+
+    try {
+      const rest = await readRest(page, BOUND);
+
+      await expect(readShadowAnimations(page)).resolves.toEqual([
+        'CSSAnimation',
+      ]);
+      expect(rest.runningAnimations).toEqual([]);
+      expect(rest.took).toBeLessThan(BOUND);
+    } finally {
+      await page.context().close();
+    }
+  });
+
   it("should wait out its bound for a script's infinite animate(), and report it", async () => {
     const page = await openFixture(`<div class="script">script</div>
 <script>
@@ -164,10 +231,13 @@ describe("CR4: the upgrade doesn't restart the animation", () => {
   type Kept = Readonly<{ before: number; kept: number }>;
 
   /**
-   * Reads each sheet's infinite CSS animation of the hosts that `selector`
-   * finds, defines the held elements, and counts the animations that are the
-   * same after the upgrade, still running, with a current time that hasn't
-   * gone back.
+   * Reads each sheet's infinite CSS animation that the hosts that `selector`
+   * finds run, on a host, a pseudo-element of it or a node of its root,
+   * defines the held elements, and counts the animations that after the
+   * upgrade have an animation of the same name on the same part, still
+   * running, whose current time hasn't gone back. A node's part is its place
+   * in the root: the upgrade replaces the root's nodes with the template's,
+   * and the declarative root's `<style>`s with adopted sheets.
    */
   async function readKept(path: string, selector: string): Promise<Kept> {
     const page = await openState(browser, `${server.url}${path}`, 'held', {
@@ -178,19 +248,46 @@ describe("CR4: the upgrade doesn't restart the animation", () => {
     try {
       return await page.evaluate(async (chosen) => {
         const hosts = [...document.querySelectorAll(chosen)];
+        const placeOf = (host: Element, node: Element): string => {
+          const steps: number[] = [];
+
+          for (
+            let current: Element | null = node;
+            current && current !== host;
+            current = current.parentElement
+          ) {
+            steps.unshift(
+              [...(current.parentElement ?? current.parentNode!).children]
+                .filter((sibling) => sibling.localName !== 'style')
+                .indexOf(current),
+            );
+          }
+
+          return `${node.getRootNode() === host.shadowRoot ? 'root ' : ''}${steps.join('.')}`;
+        };
         const read = () =>
-          hosts.flatMap((host) =>
+          hosts.flatMap((host, index) =>
             [
               ...host.getAnimations({ subtree: true }),
               ...(host.shadowRoot?.getAnimations() ?? []),
-            ].filter(
-              (animation) =>
-                animation instanceof CSSAnimation &&
-                animation.effect?.getComputedTiming().iterations === Infinity,
-            ),
+            ]
+              .filter(
+                (animation): animation is CSSAnimation =>
+                  animation instanceof CSSAnimation &&
+                  animation.effect?.getComputedTiming().iterations === Infinity,
+              )
+              .map((animation) => {
+                const { target, pseudoElement } =
+                  animation.effect as KeyframeEffect;
+
+                return {
+                  animation,
+                  key: `${index} ${placeOf(host, target!)}${pseudoElement ?? ''} ${animation.animationName}`,
+                };
+              }),
           );
         const before = read().map(
-          (animation) => [animation, Number(animation.currentTime)] as const,
+          ({ animation, key }) => [key, Number(animation.currentTime)] as const,
         );
         const frame = () =>
           new Promise((resolve) => {
@@ -211,11 +308,13 @@ describe("CR4: the upgrade doesn't restart the animation", () => {
 
         return {
           before: before.length,
-          kept: before.filter(
-            ([animation, time]) =>
-              after.includes(animation) &&
-              animation.playState === 'running' &&
-              Number(animation.currentTime) >= time,
+          kept: before.filter(([key, time]) =>
+            after.some(
+              ({ animation, key: afterKey }) =>
+                afterKey === key &&
+                animation.playState === 'running' &&
+                Number(animation.currentTime) >= time,
+            ),
           ).length,
         };
       }, selector);

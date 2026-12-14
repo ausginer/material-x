@@ -94,3 +94,53 @@ Each component route's HTML in bytes, as Astro writes it and after the snapshot,
 - **Script:** each page loads the site's entry, `Page.astro`'s, 35,625 B (9,456 B after gzip), and a components page also loads `components-entry.js`, 179,350 B (39,292 B after gzip), with the chunks that it shares with the site's entry.
 - **Build:** 48.2 s for 112 pages, 44.4 s of it the snapshot's. Measuring the sizes adds 1172 ms.
 - **CG3** adds 28 s to the site's rows in Chromium: 12.8 s scripts off and 15.3 s scripts on, for 112 pages each.
+
+## The rest check over every shadow root, and the amended CR2 and CR4
+
+_Added 2026-12-14 by the implementer,_ on `repo/site-components-1` from `b771a692a`, with `origin/repo/site-roadmap-1` (#735) at `bc1f83301` merged into it. It implements what the plan's records add after the implementation at `fd4a0e18e`: `2d6071bf4` (`repo:RD-175`), `883f161a3` (CG3, and the text field's value) and `b771a692a` (the ruling on the progress indicators). The transcripts are in [`checks/rest-roots-2026-12-14.txt`](checks/rest-roots-2026-12-14.txt).
+
+### Done
+
+- **The rest check reads the animations of the document and of every shadow root,** nested ones included (`src/snapshot/page.ts`'s `checkRest`). The rows' `settle` in `tests/support/snapshot.ts` waits on `readAnimations`, which reads the same set with the same exemption.
+- **The build still passes.** With the new rest check, every page of the build reaches rest before the bound, so no page has a finite animation or a script's animation running at rest inside an element, and the ruling's stop doesn't fire.
+- **CR2's shadow root cases** are two rows in `tests/rows/snapshot-rest.node.test.ts`: a finite transition and a finite CSS animation on a shadow root's nodes hold off rest until they end, and an infinite CSS animation on a shadow root's node doesn't hold it off.
+- **CR4 reads the amended row.** Each infinite CSS animation on an indicator's host, on a pseudo-element of the host or on a node of its root must have, after the upgrade, an animation of the same name on the same part, still running, whose current time hasn't gone back. A node's part is its place in the root, counted among the elements that aren't the declarative root's `<style>`s, as `@ydinjs/core`'s `useShadowDOM` counts the focused element's place.
+- **CG3** already read the document and every shadow root at `fd4a0e18e`, and is unchanged.
+- **The text field's value.** No entry gives an `mx-text-field` a `value`: `src/components/content/text-fields.ts` has none.
+
+### Verification, in Chromium
+
+The site's full suite: 403 of 408 passed. The five failures:
+
+- **CG3, scripts off and scripts on, through the checkbox alone** (#741): `mx-checkbox > mx-icon`'s `check-reveal` and `indeterminate-reveal` on `/components/`, and `check-reveal` on `/components/checkbox/`. No other page or element fails.
+- **CR4 for `mx-circular-progress-indicator` and `mx-linear-progress-indicator`** (#744). Each animation has its counterpart after the upgrade, with the same part and name, and its current time has gone back: from 83.3 ms to 16.7 ms on the circular indicator's `rotation`, `arc-head` and `spins`, and from 100 ms to 16.6 ms on the linear indicator's `head1`, `tail1`, `head2` and `tail2`. `mx-loading-indicator`'s four animations on `::before` kept their time.
+- **PL-7, the snapshot's row of the same bytes with the network available,** which is CR3: a stop for the architect, below.
+
+typecheck (`tsrs`, `astro check`), `fmt`, `lint-fix`, `fmt` and `lint` on the changed files: no error.
+
+Firefox and WebKit: CI's `verify`.
+
+### Witnesses
+
+- **CR2's shadow root cases:** with the rest check reading `document.getAnimations()` alone, the row of the finite transition and the finite animation on a shadow root's nodes fails, and CR2's other rows pass.
+- **CR4:** with a read of the host's computed `animation-name` in `useShadowDOM` between `attachShadow` and the adoption of the sheets, and core and material-x rebuilt, CR4 fails for `mx-loading-indicator` too.
+
+### Stop for the architect: PL-7 fails through the filled text field's notch
+
+**PL-7 fails unmutated in Chromium,** and so CR3 fails with the indicators' pages in the build, which is one of the plan's stops. A filled `mx-text-field` writes its notched outline's measured width into its root as an outlined one does. Without the network and with it, the build writes `--mx-abj: 44.6875px` and `44px` on `/components/`, and `42.515625px` and `42.5px` on `/components/text-fields/`. Both fields are filled: their markers are `has-label` alone.
+
+- **This pass didn't cause it.** PL-7 fails the same way with the rest check reading `document.getAnimations()` alone.
+- **The plan's ruling on the outlined field's notch reads otherwise.** It accepts a filled preview as the stopgap, on this report's statement that a filled field has no notch. That statement wasn't read by a run of PL-7: after the change at `fd4a0e18e`, only `search`, `snapshot-rest` and `components` ran again.
+- **`mx-select` writes the width too:** `0px` on `/components/` and `34.5px` on `/components/menus/`, the same in both builds.
+
+Nothing works around it: no field is left out or changed, and the snapshot doesn't change.
+
+### Pending
+
+- **After #741 and #744 are on `main`,** and #735 has merged, S3 merges `main`. Then CG3 is read unmutated, and with #741's fix reverted on `/components/` and `/components/checkbox/`, in both states. CR4 is read for the three indicators.
+- **The witnesses of `RD-172`'s rows,** one mutation at a time, are still owed before the unit is proposed for merging.
+- **PL-7** waits for the architect's ruling above.
+
+### Measurements
+
+- **CG3** took 24.3 s with scripts off and 17.1 s with scripts on, 41.4 s in all for 112 pages in each state, in this run of the full suite. Both runs failed, so the figure includes the failure's report.
