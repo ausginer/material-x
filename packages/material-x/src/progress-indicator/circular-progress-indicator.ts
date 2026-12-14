@@ -14,6 +14,8 @@ import type {
   ProgressIndicatorLikeProps,
 } from './progress-indicator-like.ts';
 import {
+  readLoopTimes,
+  restoreLoopTimes,
   useProgressIndicatorBehavior,
   useProgressIndicatorCore,
 } from './ProgressIndicatorCore.ts';
@@ -26,6 +28,9 @@ export type CircularProgressIndicatorCSSProperties = Readonly<{
   '--md-progress-indicator-color'?: string;
   '--md-progress-indicator-track-color'?: string;
 }>;
+
+/** The nodes of the root that run the infinite animations. */
+const LOOPING_PARTS = ['.indicator', 'g', '.arc'];
 
 const CircularProgressIndicatorConstructor: Composed<
   ControlledElementConstructor,
@@ -76,7 +81,17 @@ const CircularProgressIndicatorConstructor: Composed<
 export default class CircularProgressIndicator extends CircularProgressIndicatorConstructor {
   constructor() {
     super();
+    // A prerendered element's declarative root, whose loops carry on in the
+    // root that replaces it.
+    const declarative = this.shadowRoot;
+    const loops = readLoopTimes(
+      LOOPING_PARTS.map((selector) => declarative?.querySelector(selector)),
+    );
     const root = useProgressIndicatorCore(this, template, [circularStyles]);
+    restoreLoopTimes(
+      loops,
+      LOOPING_PARTS.map((selector) => root.querySelector(selector)!),
+    );
     useProgressIndicatorBehavior(
       this,
       root.querySelector<HTMLElement>('.indicator')!,
