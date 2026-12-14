@@ -1,0 +1,17 @@
+The card links' edge in forced colors, on repo/site-roadmap-1 from d7d9f9a8c, slot f, 2026-12-14.
+Commands from packages/site: MX_TEST_ENGINES=chromium aube exec just test <file> [-t <row>]. The mutation was applied by hand and restored.
+
+The probe, forced-colors-probe.node.test.ts.txt: /roadmap/ at 1280px with scripts off, in a context with forcedColors 'none' and then 'active'; the first .card-links a's computed border, box-shadow, padding and rect, and three pixels of its screenshot on its vertical middle: 2px outside its left edge, its left edge, and 3px inside it. The edge is drawn when its pixel differs from both.
+
+1. With the change (.card-links a takes padding 4px 12px and a 1px solid border under @media (forced-colors: active)):
+PROBE forced-colors none: border 0px none rgb(76, 102, 43); box-shadow rgb(197, 200, 186) 0px 0px 0px 1px inset; padding 5px 13px; rect 192,454,61.609375,30; left edge pixel 197,200,186, outside 226,227,216, inside 226,227,216; edge drawn: true
+PROBE forced-colors active: border 1px solid rgb(0, 0, 159); box-shadow none; padding 4px 12px; rect 192,454,61.609375,30; left edge pixel 0,0,159, outside 255,255,255, inside 255,255,255; edge drawn: true
+2. Witness, the @media (forced-colors: active) rule removed:
+PROBE forced-colors none: border 0px none rgb(76, 102, 43); box-shadow rgb(197, 200, 186) 0px 0px 0px 1px inset; padding 5px 13px; rect 192,454,61.609375,30; left edge pixel 197,200,186, outside 226,227,216, inside 226,227,216; edge drawn: true
+PROBE forced-colors active: border 0px none rgb(0, 0, 159); box-shadow none; padding 5px 13px; rect 192,454,61.609375,30; left edge pixel 255,255,255, outside 255,255,255, inside 255,255,255; edge drawn: false
+   The rect is the same in the four readings, so the border takes the padding's 1px and the box keeps its size.
+
+RM10 stays stable (normal colours, where the new rule doesn't apply):
+   rm10-border-probe.node.test.ts.txt, 24 rounds:   PROBE none: 0/24 pairs differ; link rect 192,454,56,30
+   RM10 alone, 10 runs:                             4 passed | 30 skipped (34) in each. An eleventh invocation printed "Tests  no tests"; its output wasn't kept, and the three runs after it passed.
+   roadmap.node.test.ts, whole file:                Test Files 1 passed (1), Tests 34 passed (34)
