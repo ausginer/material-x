@@ -122,3 +122,19 @@ The architect ruled on the first two points in the plan's _Rulings on the implem
 - **Segmented buttons** are available through `mx-connected-button-group`, above.
 - **A material-x unit that adds an element fails RM6** until it maps the element in `packages/site/src/components/elements.ts`. The build refuses a mapping before the element exists, so that unit's pull request is the one that adds it. Tabs merged during S5, and this branch maps them. RM6's failure and `checkMapping`'s refusal each name that file.
 - **`work-queue.md`** may name the reading as a published view of the board, as the plan's _Issues_ says, in a documentation unit of its own.
+
+## Remediation of the feature proof
+
+On the [feature proof](../reviews/site-roadmap-1/feature-proof-claude.md) at `4757ea74f`, from `8248c014f`, on 2026-12-13. Evidence: [`checks/remediation-735.txt`](checks/remediation-735.txt) and the probe's source, [`checks/rm10-border-probe.node.test.ts.txt`](checks/rm10-border-probe.node.test.ts.txt).
+
+- **reviewer-1, RM10 in Chromium.** The #174 link's rect is integral and the same on every load. Its 1px rounded `border` is antialiased differently between loads at its lower corners, and square corners remove the difference. `.card-links a` now draws the same outline as an inset 1px `box-shadow` in a padding 1px larger, so its box keeps its size. Then 0 of 24 probe pairs differ (11 and 9 of 12 before), RM10 passes in 8 of 8 runs, and it still fails its witness, _Open the map_ left out of the serialization, at both widths and in both states. RM10's measurement and `tests/support/snapshot.ts` are unchanged.
+- **reviewer-2, RM4.** RM4's mapping case calls `readStatuses`, which the build calls through `readComponentStates`, rather than `checkMapping` alone. With `checkMapping`'s call removed from `readStatuses`, that case fails in Chromium, Firefox and WebKit.
+
+## Forced colors
+
+On the recheck's [observation](../reviews/site-roadmap-1/recheck-claude.md#observation-forced-colors) at `8cc3e02fd` and the owner's choice, relayed by the coordinator, from `d7d9f9a8c`, on 2026-12-14: the card links keep an edge in forced colors. Evidence: [`checks/forced-colors-735.txt`](checks/forced-colors-735.txt) and the probe's source, [`checks/forced-colors-probe.node.test.ts.txt`](checks/forced-colors-probe.node.test.ts.txt).
+
+- **The change.** Forced colors drop the inset `box-shadow`, so under `@media (forced-colors: active)` `.card-links a` draws a 1px solid `border` in a padding 1px smaller, `4px 12px`. The browser gives the border its system colour, and the link keeps its size.
+- **The witness, in Chromium.** With forced colors emulated, the link's left edge is drawn in the system colour, `0,0,159`, against `255,255,255` on both sides of it. With the rule removed, the edge's pixel is the page's, and the border is `0px none`. Without forced colors, the link draws its inset shadow as before, with the same rect.
+- **RM10 stays stable.** The rule doesn't apply to RM10's pages, which don't emulate forced colors. The border probe reads 0 of 24 pairs differing, RM10 alone passes in 10 runs, and `roadmap.node.test.ts` passes, 34 of 34. One more RM10 invocation printed _no tests_; its output wasn't kept, and the three runs after it passed.
+- **No row.** No record requires the edge, so no row checks it and the probe is a check by hand. A row for it would be the architect's.

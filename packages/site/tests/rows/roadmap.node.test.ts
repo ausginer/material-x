@@ -14,8 +14,8 @@ import {
   NO_COMPONENT,
 } from '../../src/components/elements.ts';
 import {
-  checkMapping,
   readDeclaredElements,
+  readStatuses,
 } from '../../src/components/status.ts';
 import {
   joinRoadmap,
@@ -273,11 +273,21 @@ describe('RM4: the build refuses a mismatch', () => {
     );
   });
 
+  // `readStatuses` is what the build calls, through `readComponentStates`,
+  // to give each component its status, so the row reads the build's refusal
+  // and not only the check's.
   it("should refuse a mapping that names an element the manifest doesn't declare", async () => {
     const declared = await readDeclaredElements(MANIFEST);
+    const roadmap = {
+      date: '2025-03-04',
+      columns: { now: [], next: [], later: [] },
+      shipped: [],
+    };
 
     expect(() =>
-      checkMapping({ 'components/tabs': ['mx-not-an-element'] }, declared),
+      readStatuses([], roadmap, declared, {
+        'components/tabs': ['mx-not-an-element'],
+      }),
     ).toThrow(
       "components/tabs names mx-not-an-element, which material-x's custom elements manifest doesn't declare: change it in packages/site/src/components/elements.ts",
     );
