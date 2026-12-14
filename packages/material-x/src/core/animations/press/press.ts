@@ -23,9 +23,15 @@ export type Press = Readonly<{
 
 /**
  * Tracks the press of a button, an interactive list item or a switch and moves
- * the host's `--_press`, 0 at rest and 1 pressed, with a spring (`repo:RD-156`
- * properties 2 and 3, `repo:RD-164` properties 2 and 3, `repo:RD-165`
- * properties 2 and 3).
+ * `element`'s `--_press`, 0 at rest and 1 pressed, with a spring
+ * (`repo:RD-156` properties 2 and 3, `repo:RD-164` properties 2 and 3,
+ * `repo:RD-165` properties 2 and 3, `repo:RD-166`).
+ *
+ * `element` has a box, because Firefox doesn't update, at each frame, an
+ * animation of an element without one, and the descendants that draw the
+ * press would see it in a few steps (`repo:RD-168` property 1). A
+ * `display: contents` host gives its native element, and a host with a box
+ * gives itself.
  *
  * A press is held while any of its sources holds it:
  * - a primary pointer, with the primary button of a mouse or a pen, from its
@@ -33,7 +39,10 @@ export type Press = Readonly<{
  *   the pointer is then. Until that press ends, the press listens for that
  *   pointer's release on the host's document, in the capture phase, because a
  *   release off `target` reaches neither the host nor its shadow tree
- *   (`repo:RD-164` property 9);
+ *   (`repo:RD-164` property 9). The pointer's press also ends, as at its
+ *   `pointercancel`, when the browser starts a drag from `target`: a
+ *   `dragstart` that no listener cancels. WebKit dispatches no
+ *   `pointercancel` then;
  * - a touch, from the ripple's touch delay after its `pointerdown`, or from
  *   its release if that comes first, to its release. A touch that the browser
  *   cancels during the delay presses nothing;
@@ -48,7 +57,9 @@ export type Press = Readonly<{
  * `onChange` runs when the press starts and when it ends, in the same task as
  * the spring.
  *
- * @param host - The host whose `--_press` moves.
+ * @param host - The host whose connection the press follows.
+ * @param element - The element whose `--_press` moves: the host, or an
+ *   element of its shadow tree that has a box.
  * @param target - The control's native element.
  * @param isDisabled - Whether the control is disabled.
  * @param onChange - Takes `true` when the press starts and `false` when it
@@ -56,12 +67,13 @@ export type Press = Readonly<{
  */
 export function usePress(
   host: ControlledElement,
+  element: Element,
   target: HTMLElement,
   isDisabled: () => boolean,
   onChange?: (pressed: boolean) => void,
 ): Press {
   const spring = new Spring(
-    host,
+    element,
     '--_press',
     '--_press-stiffness',
     '--_press-damping',
@@ -161,6 +173,23 @@ export function usePress(
     } else {
       start('pointer');
     }
+  });
+
+  // A listener that cancels the drag may run after this one, so the press reads
+  // `defaultPrevented` in a task after the dispatch.
+  target.addEventListener('dragstart', (event) => {
+    const id = pointerId;
+
+    if (id === undefined) {
+      return;
+    }
+
+    setTimeout(() => {
+      if (!event.defaultPrevented && pointerId === id) {
+        forget();
+        stop('pointer');
+      }
+    });
   });
 
   if (target instanceof HTMLButtonElement) {

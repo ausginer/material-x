@@ -1,0 +1,19 @@
+# The form of #728's witness 2, in Firefox, from packages/material-x, on 2026-12-12, two runs of each state:
+# MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project browser/firefox tests/probe/witness2-form.browser.test.ts -t <variant>
+# with probes/witness-2-form.browser.test.ts.txt copied to tests/probe/witness2-form.browser.test.ts.
+# head: material-x/contents-springs-1 at ded204d76. M2: the same, with each member's squeeze springs on its host.
+# counts: the new sizes that the ResizeObserver delivers in 40 frames, for the first, the middle and the last member.
+# runningAtStart: the running animations of the three members and their shadow roots when the count starts,
+# as <target>:<property>, without duplicates.
+## head, run 1
+slow-all counts=[35,35,35]
+fast-middle-wait waitedFrames=25 ms=417 runningAtStart=["button.host:--_squeeze-after","button.host:--_squeeze-before"] counts=[40,0,40]
+## head, run 2
+slow-all counts=[35,35,35]
+fast-middle-wait waitedFrames=25 ms=412 runningAtStart=["button.host:--_squeeze-after","button.host:--_squeeze-before"] counts=[40,0,40]
+## M2, run 1
+slow-all counts=[33,34,33]
+fast-middle-wait waitedFrames=25 ms=413 runningAtStart=["mx-button:--_squeeze-after","mx-button:--_squeeze-before"] counts=[0,0,0]
+## M2, run 2
+slow-all counts=[34,35,34]
+fast-middle-wait waitedFrames=25 ms=414 runningAtStart=["mx-button:--_squeeze-after","mx-button:--_squeeze-before"] counts=[0,0,0]

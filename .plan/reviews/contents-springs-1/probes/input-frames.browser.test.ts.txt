@@ -1,0 +1,33 @@
+/**
+ * #730's feature proof, a probe kept as text so that no check reads it as source. Copy it to
+ * packages/material-x/tests/review-730-input-frames.browser.test.ts to run it. It asks how many frames pass while the witness's input,
+ * `commands.pointerPress`, runs. `countDrawnSizes` records from before the
+ * input, so deliveries in these frames count toward the 40.
+ */
+import { expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../src/button/button.ts';
+import { nextFrame } from './browser.ts';
+
+it('frames during the input', async () => {
+  document.body.innerHTML = '<mx-button>Label</mx-button>';
+  const host = document.body.firstElementChild as HTMLElement;
+  await nextFrame();
+  const rect = host.shadowRoot!.querySelector('.host')!.getBoundingClientRect();
+  const counts: number[] = [];
+  for (let run = 0; run < 5; run += 1) {
+    let frames = 0;
+    let on = true;
+    const tick = () => { if (on) { frames += 1; requestAnimationFrame(tick); } };
+    requestAnimationFrame(tick);
+    // oxlint-disable-next-line no-await-in-loop
+    await commands.pointerPress(rect.left + rect.width / 2, rect.top + rect.height / 2);
+    on = false;
+    counts.push(frames);
+    // oxlint-disable-next-line no-await-in-loop
+    await commands.pointerRelease();
+    // oxlint-disable-next-line no-await-in-loop
+    await nextFrame();
+  }
+  expect(counts).toEqual([]);
+});

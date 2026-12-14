@@ -1,0 +1,64 @@
+# verify on ff4e0a834: run 49053890992 (pull_request), conclusion success. Jobs: scope, static, system-deps x3, firefox, webkit, chromium, measurements, docs, verify success; records and deploy skipped.
+# The affected browser files' lines, and each job's totals, from the firefox (150889338443) and webkit (150889338437) jobs' logs. The three node files run in neither job.
+## job 150889338443
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-actions.browser.test.ts (22 tests) 2373ms
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests) 35318ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-press.browser.test.ts (37 tests) 3728ms
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item-press.spec.browser.test.ts (39 tests) 4075ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item-selected.browser.test.ts (12 tests) 623ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-item.browser.test.ts (23 tests) 2305ms
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item.spec.browser.test.ts (135 tests) 17065ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped) 5134ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/press-registration.browser.test.ts (1 test) 102ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list-item-order.browser.test.ts (1 test) 114ms
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list.browser.test.ts (236 tests | 14 skipped) 45476ms
+ ✓  spec/material-x/firefox (firefox)  tests/list/sortable-list.spec.browser.test.ts (41 tests) 8217ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/press.browser.test.ts (29 tests) 4215ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/press.spec.browser.test.ts (70 tests) 7131ms
+ ✓  spec/material-x/firefox (firefox)  tests/button/press-wave.spec.browser.test.ts (10 tests) 1024ms
+ ✓  browser/material-x/firefox (firefox)  tests/button/button-disabled-press.browser.test.ts (192 tests) 22350ms
+ ✓  browser/material-x/firefox (firefox)  tests/press-target.browser.test.ts (350 tests | 11 skipped) 30797ms
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (95 tests) 12312ms
+ ✓  browser/material-x/firefox (firefox)  tests/private-properties.browser.test.ts (63 tests) 3438ms
+ ✓  browser/material-x/firefox (firefox)  tests/switch/switch-press.browser.test.ts (18 tests) 1997ms
+ ✓  spec/material-x/firefox (firefox)  tests/switch/switch-press.spec.browser.test.ts (11 tests) 1315ms
+ ✓  browser/material-x/firefox (firefox)  tests/switch/press-registration.browser.test.ts (1 test) 113ms
+ ✓  browser/material-x/firefox (firefox)  tests/button-group/button-group.browser.test.ts (40 tests) 4086ms
+ ✓  browser/material-x/firefox (firefox)  tests/core/animations/ripple.browser.test.ts (30 tests) 18069ms
+ ✓  browser/material-x/firefox (firefox)  tests/fab/fab-extended-transition.browser.test.ts (8 tests) 558ms
+ ✓  browser/material-x/firefox (firefox)  tests/fab/fab-hover.browser.test.ts (2 tests) 1662ms
+ ✓  browser/material-x/firefox (firefox)  tests/settle-animations.browser.test.ts (1 test) 87ms
+ ✓  browser/material-x/firefox (firefox)  tests/chip/chip.browser.test.ts (102 tests | 6 skipped) 8419ms
+ Test Files  265 passed | 1 skipped (266)
+      Tests  10141 passed | 12 expected fail | 446 skipped (10599)
+## job 150889338437
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-actions.browser.test.ts (22 tests) 2288ms
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests) 35065ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-press.browser.test.ts (37 tests) 3397ms
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item-press.spec.browser.test.ts (39 tests) 4289ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item-selected.browser.test.ts (12 tests) 619ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-item.browser.test.ts (23 tests) 2265ms
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item.spec.browser.test.ts (135 tests) 17604ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped) 3962ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/press-registration.browser.test.ts (1 test) 108ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list-item-order.browser.test.ts (1 test) 148ms
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list.browser.test.ts (236 tests | 14 skipped) 42178ms
+ ✓  spec/material-x/webkit (webkit)  tests/list/sortable-list.spec.browser.test.ts (41 tests) 9468ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/press.browser.test.ts (29 tests) 3991ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/press.spec.browser.test.ts (70 tests) 6499ms
+ ✓  spec/material-x/webkit (webkit)  tests/button/press-wave.spec.browser.test.ts (10 tests) 1170ms
+ ✓  browser/material-x/webkit (webkit)  tests/button/button-disabled-press.browser.test.ts (192 tests) 22576ms
+ ✓  browser/material-x/webkit (webkit)  tests/press-target.browser.test.ts (350 tests | 11 skipped) 30486ms
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (95 tests) 17396ms
+ ✓  browser/material-x/webkit (webkit)  tests/private-properties.browser.test.ts (63 tests) 3361ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/switch-press.browser.test.ts (18 tests) 2023ms
+ ✓  spec/material-x/webkit (webkit)  tests/switch/switch-press.spec.browser.test.ts (11 tests) 1303ms
+ ✓  browser/material-x/webkit (webkit)  tests/switch/press-registration.browser.test.ts (1 test) 153ms
+ ✓  browser/material-x/webkit (webkit)  tests/button-group/button-group.browser.test.ts (40 tests) 4038ms
+ ✓  browser/material-x/webkit (webkit)  tests/core/animations/ripple.browser.test.ts (30 tests) 18377ms
+ ✓  browser/material-x/webkit (webkit)  tests/fab/fab-extended-transition.browser.test.ts (8 tests) 573ms
+ ✓  browser/material-x/webkit (webkit)  tests/fab/fab-hover.browser.test.ts (2 tests) 1614ms
+ ✓  browser/material-x/webkit (webkit)  tests/settle-animations.browser.test.ts (1 test) 105ms
+ ✓  browser/material-x/webkit (webkit)  tests/chip/chip.browser.test.ts (102 tests | 6 skipped) 9272ms
+ Test Files  264 passed | 2 skipped (266)
+      Tests  9893 passed | 3 expected fail | 703 skipped (10599)

@@ -1,4 +1,5 @@
-import { use, type ControlledElement } from '@ydinjs/core/element.js';
+import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
+import type { ControlledElement } from '@ydinjs/core/element.js';
 import { CHILD_CONNECTED } from './useConnectionAnnouncement.ts';
 
 /** What a parent does with its children, each with its receiver. */
@@ -10,7 +11,12 @@ export type ChildrenCallbacks<
   join?: (child: C, receiver: T) => void;
   /** Takes back the parent's values from an element that stopped being one. */
   leave?: (child: C, receiver: T) => void;
-  /** Runs after each read, with the children in their slot's order. */
+  /**
+   * Runs after each read, with the children in their slot's order. The array
+   * is the parent's own: until the next read or release replaces it, each join
+   * by announcement appends the joined child to it. A holder that compares it
+   * with a later array, or gives it to code that needs it unchanged, copies it.
+   */
   update?: (children: readonly C[]) => void;
   /**
    * Runs after a child that announced its connection joins after the last
@@ -57,7 +63,8 @@ export type Held = { release?: (() => void) | undefined };
  * elements it holds.
  *
  * @internal
- * @returns The children, in their slot's order.
+ * @returns The children, in their slot's order. The array is the parent's
+ * own, as `update` receives it.
  */
 export function useChildren<
   T extends Held,
@@ -71,10 +78,6 @@ export function useChildren<
   let children: C[] = [];
   // The children as a set, so a join and a read find a child in constant time.
   let held = new Set<C>();
-  // Whether `children` was given to a callback or a caller. A join by
-  // announcement then copies it before it appends, because a holder of the
-  // array may compare it with the next one.
-  let shared = false;
   // Whether a join queued a read that no read has run since.
   let queued = false;
 
@@ -85,7 +88,6 @@ export function useChildren<
     held.delete(child);
     children = children.filter((element) => element !== child);
     leave?.(child, part);
-    shared = true;
     update?.(children);
   };
 
@@ -122,7 +124,6 @@ export function useChildren<
 
     children = next;
     held = kept;
-    shared = true;
     update?.(children);
   };
 
@@ -152,12 +153,6 @@ export function useChildren<
       }
 
       hold(child, part);
-
-      if (shared) {
-        children = [...children];
-        shared = false;
-      }
-
       children.push(child);
       held.add(child);
       append?.(child);
@@ -175,10 +170,7 @@ export function useChildren<
   );
 
   slot.addEventListener('slotchange', read);
-  use(host, { connected: read });
+  useConnected(host, read);
 
-  return () => {
-    shared = true;
-    return children;
-  };
+  return () => children;
 }

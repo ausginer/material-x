@@ -1,0 +1,48 @@
+# W-1 and W-2 at 1c74edfaf, unmutated, Chromium, after the root's just _package-builds (exit 0).
+# MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts tests/button-group/button-group-first-frame.browser.test.ts tests/button tests/button-group tests/list tests/select tests/navigation tests/tabs tests/chip
+# The 42 files:
+#   tests/button-group/button-group-disabled.browser.test.ts
+#   tests/button-group/button-group-first-frame.browser.test.ts
+#   tests/button-group/button-group-late-switch.browser.test.ts
+#   tests/button-group/button-group-leave.browser.test.ts
+#   tests/button-group/button-group-order.browser.test.ts
+#   tests/button-group/button-group-rtl.browser.test.ts
+#   tests/button-group/button-group-switch-order.browser.test.ts
+#   tests/button-group/button-group-target.browser.test.ts
+#   tests/button-group/button-group.browser.test.ts
+#   tests/button/SwitchCore.browser.test.ts
+#   tests/button/button-disabled-press.browser.test.ts
+#   tests/button/button-label-breaks.browser.test.ts
+#   tests/button/button.browser.test.ts
+#   tests/button/link-icon-button.browser.test.ts
+#   tests/button/press.browser.test.ts
+#   tests/button/split-button.browser.test.ts
+#   tests/chip/chip-set.browser.test.ts
+#   tests/chip/chip.browser.test.ts
+#   tests/list/list-item-actions.browser.test.ts
+#   tests/list/list-item-press.browser.test.ts
+#   tests/list/list-item-selected.browser.test.ts
+#   tests/list/list-item.browser.test.ts
+#   tests/list/list-roles.browser.test.ts
+#   tests/list/press-registration.browser.test.ts
+#   tests/list/sortable-list-item-order.browser.test.ts
+#   tests/list/sortable-list.browser.test.ts
+#   tests/navigation/navigation-bar.browser.test.ts
+#   tests/navigation/navigation-item-order.browser.test.ts
+#   tests/navigation/navigation-item-reduced-motion.browser.test.ts
+#   tests/navigation/navigation-item.browser.test.ts
+#   tests/navigation/navigation-rail-reduced-motion.browser.test.ts
+#   tests/navigation/navigation-rail.browser.test.ts
+#   tests/parent-child-sequences.browser.test.ts
+#   tests/parent-child.browser.test.ts
+#   tests/select/option.browser.test.ts
+#   tests/select/select-a11y.browser.test.ts
+#   tests/select/select-motion.browser.test.ts
+#   tests/select/select-option-order.browser.test.ts
+#   tests/select/select.browser.test.ts
+#   tests/tabs/link-tabs.browser.test.ts
+#   tests/tabs/tabs-reduced-motion.browser.test.ts
+#   tests/tabs/tabs.browser.test.ts
+ Test Files  42 passed (42)
+      Tests  1412 passed | 1 skipped (1413)
+   Duration  100.76s (tests 95%, import 3%, worker 2%)
