@@ -3,6 +3,7 @@ import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import {
   ControlledElement,
   internals,
+  use,
   type ControlledElementConstructor,
 } from '@ydinjs/core/element.js';
 import { withParts } from '@ydinjs/core/parts.js';
@@ -26,6 +27,9 @@ import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
 
 const CHECKED_ICON = 'check_small';
 const INDETERMINATE_ICON = 'check_indeterminate_small';
+// The states that play the reveals, each named after its keyframes.
+const CHECK_REVEAL = 'check-reveal';
+const INDETERMINATE_REVEAL = 'indeterminate-reveal';
 
 export type CheckboxProperties = CheckableCoreProps & IndeterminableProps;
 export type CheckboxEvents = Readonly<{
@@ -50,6 +54,11 @@ const CheckboxConstructor: Composed<
  * is set, the indeterminate icon is shown regardless of the `checked` value.
  * To reflect a definite checked/unchecked state, the controller must first
  * clear `indeterminate`. While it is set, the checkbox is announced as mixed.
+ *
+ * **The mark animates in only on a change.** The check and the dash play their
+ * reveal when the mark changes on a checkbox that has been drawn. A checkbox
+ * that is drawn for the first time, or connected again, draws its mark at
+ * rest.
  *
  * **The element is the checkbox.** It takes focus and is announced as a
  * checkbox. Name it with a `<label for>`, a wrapping `<label>`, `aria-label` or
@@ -134,21 +143,65 @@ export default class Checkbox extends CheckboxConstructor {
       innards.ariaChecked = this.indeterminate ? 'mixed' : String(this.checked);
     };
 
-    useAttributes(this, {
-      checked: via(Bool, (_, value) => {
-        if (!this.indeterminate) {
-          icon.textContent = value ? CHECKED_ICON : '';
-        }
+    // The mark plays its reveal only when it changes on a box that has been
+    // drawn. A box draws at rest the mark that it has when it connects,
+    // whether the mark comes from the page's markup, a script or a
+    // declarative root. The box counts as drawn from the first frame after
+    // each connection.
+    let isDrawn = false;
+    let frame = 0;
 
+    const showMark = () => {
+      const mark = this.indeterminate
+        ? INDETERMINATE_ICON
+        : this.checked
+          ? CHECKED_ICON
+          : '';
+
+      if (icon.textContent === mark) {
+        return;
+      }
+
+      icon.textContent = mark;
+
+      if (isDrawn) {
+        toggleState(innards, CHECK_REVEAL, mark === CHECKED_ICON);
+        toggleState(innards, INDETERMINATE_REVEAL, mark === INDETERMINATE_ICON);
+      }
+    };
+
+    // A reveal's state leaves when its animation ends or is cancelled. An
+    // element whose box returns after `display: none` starts its CSS
+    // animations again, so a state that stayed would play the reveal again.
+    const endReveal = ({ animationName }: AnimationEvent) => {
+      toggleState(innards, animationName, false);
+    };
+    icon.addEventListener('animationend', endReveal);
+    icon.addEventListener('animationcancel', endReveal);
+
+    use(this, {
+      connected() {
+        frame = requestAnimationFrame(() => {
+          isDrawn = true;
+        });
+      },
+      // A box taken out during a reveal doesn't play it again when it
+      // connects again.
+      disconnected() {
+        cancelAnimationFrame(frame);
+        isDrawn = false;
+        toggleState(innards, CHECK_REVEAL, false);
+        toggleState(innards, INDETERMINATE_REVEAL, false);
+      },
+    });
+
+    useAttributes(this, {
+      checked: via(Bool, () => {
+        showMark();
         updateAriaChecked();
       }),
       indeterminate: via(Bool, (_, value) => {
-        icon.textContent = value
-          ? INDETERMINATE_ICON
-          : this.checked
-            ? CHECKED_ICON
-            : '';
-
+        showMark();
         toggleState(innards, 'indeterminate', value);
         updateAriaChecked();
       }),
