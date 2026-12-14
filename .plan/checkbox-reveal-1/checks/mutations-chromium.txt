@@ -66,3 +66,45 @@ AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
      × should run no animation on a drawn checked box that is hidden and shown again 412ms
 ⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
       Tests  15 failed | 19 passed (34)
+
+## r2: M5, checkbox.ts without the animationend and animationcancel listeners — tests/checkbox/checkbox.browser.test.ts (35 rows)
+
+exit 1
+     × should run no animation on a box whose reveal of checked has ended when it is hidden and shown again 833ms
+     × should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again 624ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+      Tests  2 failed | 33 passed (35)
+
+## r2: M1 at the r2 head — tests/checkbox/checkbox.browser.test.ts (35 rows)
+
+exit 1
+     × should run no animation on a box checked in the page's markup 692ms
+     × should run no animation on a box that a script creates checked before connecting it 484ms
+     × should run no animation on a box checked that is taken out during its reveal and connected again 361ms
+     × should run no animation on a box that a script sets checked in the task that connects it 396ms
+     × should run no animation on a box checked that upgrades with a declarative root 363ms
+     × should run no animation on a box indeterminate in the page's markup 344ms
+     × should run no animation on a box that a script creates indeterminate before connecting it 329ms
+     × should run no animation on a box indeterminate that is taken out during its reveal and connected again 360ms
+     × should run no animation on a box that a script sets indeterminate in the task that connects it 343ms
+     × should run no animation on a box indeterminate that upgrades with a declarative root 340ms
+     × should run no animation on a box set checked under its own display: none when it shows again 419ms
+     × should run no animation on a box set checked under its parent's display: none when it shows again 420ms
+     × should run no animation on a box set indeterminate under its own display: none when it shows again 482ms
+     × should run no animation on a box set indeterminate under its parent's display: none when it shows again 406ms
+     × should run no animation on a box whose reveal of checked has ended when it is hidden and shown again 623ms
+     × should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again 612ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+      Tests  16 failed | 19 passed (35)

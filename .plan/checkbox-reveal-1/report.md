@@ -1,6 +1,6 @@
 # A checkbox's mark animates in only on a change — report
 
-Implements #741 r1, with `repo:RD-139` and `repo:RD-143` read at `e1be99747` and the architect's [ruling](ruling.md) at `1bc072378`, on `material-x/checkbox-reveal-1` from `origin/main` at `e1be99747`. Written by the implementer on 2026-12-14: the work of r0 at `65dd94e6f`, and property 5 of r1 after it. The checkbox's sources at `e1be99747` are as at `2488572dd`. Every reading below is Chromium's. Firefox and WebKit are CI's `verify`.
+Implements #741 r2, with `repo:RD-139` and `repo:RD-143` read at `e1be99747` and the architect's [ruling](ruling.md) at `1bc072378`, on `material-x/checkbox-reveal-1` from `origin/main` at `e1be99747`. Written by the implementer on 2026-12-14: the work of r0 at `65dd94e6f`, property 5 of r1 after it, and r2's no-change rows of property 5. The checkbox's sources at `e1be99747` are as at `2488572dd`. Every reading below is Chromium's. Firefox and WebKit are CI's `verify`.
 
 ## The change
 
@@ -19,11 +19,12 @@ Implements #741 r1, with `repo:RD-139` and `repo:RD-143` read at `e1be99747` and
 | 3 | _"should play the check reveal when a drawn box is checked"_, _"… indeterminate reveal when a drawn checked box becomes indeterminate"_, _"… check reveal when a drawn checked box stops being indeterminate"_ | pass | M1 passes all three |
 | 3, reduced motion | The sweep's three checkbox rows, as changed above, and _"checks a checkbox"_ of its properties 1 and 2 | pass | — |
 | 4 | `tests/checkbox`'s spec rows, unchanged | pass | — |
-| 5 | _"should run no animation on a box set %s under its own display: none when it shows again"_, _"… under its parent's display: none …"_, both states, and _"should run no animation on a drawn checked box that is hidden and shown again"_ | pass | M1 fails all five. At `65dd94e6f`'s sources the four change rows fail and the third row passes |
+| 5 | _"should run no animation on a box set %s under its own display: none when it shows again"_, _"… under its parent's display: none …"_ and _"should run no animation on a box whose reveal of %s has ended when it is hidden and shown again"_, each for both states | pass | M1 fails all six. At `65dd94e6f`'s sources the four change rows fail. M5 fails the two reveal-ended rows |
 | The fixture's | _"should run no animation in either box's root before the definitions load"_, _"… from the upgrade until the page rests"_ | pass | M1 fails both |
 
 - **M1** puts back `main.styles.css` as at `2488572dd`, the finding's mutation witness, and keeps the head's script. At the r1 head it fails the 15 rows of properties 1, 2 and 5 and passes the 19 others, property 3's included.
 - **M2** removes the disconnection's two `toggleState` calls. It fails the two _"taken out during its reveal"_ rows, so in Chromium no `animationcancel` clears the state when a box is taken out.
+- **M5** removes the reveal's `animationend` and `animationcancel` listeners, so a reveal state stays after its reveal. It fails the two rows whose box has played the reveal of a change before it is hidden and shown, and passes the 33 others. Those rows replace r1's row of a box checked when it connects, which never had a reveal state and passed under M5, as the feature proof's `reviewer-1` found.
 - **M3** sets `isDrawn` in the connected callback instead of a frame after it. It fails the two rows of the case below.
 
 [`checks/mutations-chromium.txt`](checks/mutations-chromium.txt) holds the mutation runs and [`checks/suites-chromium.txt`](checks/suites-chromium.txt) the runs at the head. At `65dd94e6f`, the whole `browser` project of material-x had one failure, a tooltip row that renders no checkbox. Its file passes when it runs alone. The site's whole suite passed: 298 rows. At the r1 head, the runs are the checkbox's file, the reduced-motion sweep, `tests/checkbox` and `tests/core/elements` in the browser and spec projects, and the site's fixture rows. The visual rows compare on CI's runner only, so property 4's visual reading is CI's.

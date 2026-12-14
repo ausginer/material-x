@@ -63,3 +63,9 @@ packages/material-x: --project browser --project spec tests/checkbox tests/core/
 packages/site: tests/rows/snapshot-fixture.node.test.ts
  Test Files  1 passed (1)
       Tests  36 passed (36)
+
+## r2 head, unmutated, Chromium
+
+packages/material-x: tests/checkbox/checkbox.browser.test.ts
+exit 0
+      Tests  35 passed (35)

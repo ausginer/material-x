@@ -459,11 +459,20 @@ describe('#741: the mark at rest when a hidden box returns', () => {
     });
   }
 
-  it('should run no animation on a drawn checked box that is hidden and shown again', async () => {
-    const element = await drawnCheckbox(['checked']);
+  for (const attribute of ['checked', 'indeterminate']) {
+    it(`should run no animation on a box whose reveal of ${attribute} has ended when it is hidden and shown again`, async () => {
+      const element = await drawnCheckbox();
+      const revealEnded = new Promise((resolve) => {
+        getIcon(element).addEventListener('animationend', resolve, {
+          once: true,
+        });
+      });
+      element.toggleAttribute(attribute, true);
+      await revealEnded;
 
-    await expect(
-      animationsOnReturn(element, element, () => {}),
-    ).resolves.toEqual([]);
-  });
+      await expect(
+        animationsOnReturn(element, element, () => {}),
+      ).resolves.toEqual([]);
+    });
+  }
 });
