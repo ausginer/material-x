@@ -1,0 +1,30 @@
+#735's remediation of the feature proof's reviewer-1 and reviewer-2, on repo/site-roadmap-1 from 8248c014f, slot b (detached, because slot f has the branch checked out), 2026-12-13.
+Commands from packages/site: MX_TEST_ENGINES=<engine> aube exec just test tests/rows/roadmap.node.test.ts -t <row>. Each mutation was applied by hand and restored with git checkout.
+
+reviewer-1, RM10 in Chromium
+1. The cause, by the probe rm10-border-probe.node.test.ts.txt (RM10's 1280px comparison of /roadmap/, off and held in turn, each variant's CSS injected into both pages through openState's style option, a pair counted when an mx-card key differs):
+   before the change, 12 rounds each:
+     none 11/12, then 9/12 pairs differ.  The #174 link's rect is 192,454,56,30 on every load: integral and the same.
+     border-radius: 0 on the links          0/12   (diagnostic only)
+     ::after removed                        7/12
+     will-change: transform                10/12
+     isolation: isolate                    11/12
+     contain: paint                         3/12
+     outline 1px, offset -1px              12/12
+     inset 0 0 0 1px box-shadow, padding +1px, no border   0/12
+   So Chromium's antialiasing of the link's 1px rounded border varies between loads, and an inset shadow of the same colour, drawn in a padding 1px larger so that the box keeps its size, doesn't.
+2. After the change (roadmap.styles.css: .card-links a draws its outline as that inset shadow):
+   the probe, 24 rounds:                 0/24 pairs differ
+   RM10 alone, 8 runs:                   4 passed in each run (599px and 1280px, off and held)
+   the site's whole suite:               Test Files 12 passed (12), Tests 330 passed (330)
+   witness, Open the map left out of the build's serialization (src/snapshot/snapshot.ts's splice skips the mx-link-button whose href ends in /components/):
+                                         RM10 fails at 599px and 1280px, off and held: images "mx-link-button #3 a #0"
+   RM10's comparison and tests/support/snapshot.ts are unchanged.
+
+reviewer-2, RM4
+   RM4's mapping case now calls readStatuses, which the build calls through readComponentStates, with a mapping that names mx-not-an-element, in place of checkMapping directly.
+   unmutated:   Tests 6 passed | 28 skipped (34) in chromium, firefox and webkit
+   checkcall (the line checkMapping(mapping, declared); removed from readStatuses, checkMapping unchanged):
+     chromium   1 failed | 5 passed: RM4 > should refuse a mapping that names an element the manifest doesn't declare: expected [Function] to throw an error
+     firefox    1 failed | 5 passed: the same test, the same message
+     webkit     1 failed | 5 passed: the same test, the same message

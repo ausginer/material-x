@@ -6,7 +6,9 @@
  * also read the site's pages as Astro writes them without the snapshot, and
  * the snapshot's fixture, built as the site is (`repo:RD-143`), under
  * `tests/fixture/dist/`, and the site built from the spec copy's fixture,
- * `tests/fixture/spec-copy/` (`repo:RD-162`).
+ * `tests/fixture/spec-copy/` (`repo:RD-162`), and the site built from the roadmap's
+ * fixture, `tests/fixture/roadmap/`, and from a roadmap that the build refuses
+ * (`repo:RD-169`).
  *
  * The run reads the GitHub star count once, before its first build, and each
  * build inherits it as `MX_STAR_COUNT`, so the builds that the snapshot's rows
@@ -32,6 +34,11 @@ declare module 'vitest' {
      * that build passed.
      */
     fixtureFailOutput: string | null;
+    /**
+     * The output of the build of the roadmap that the build refuses, or
+     * `null` if that build passed.
+     */
+    roadmapFailOutput: string | null;
   }
 }
 
@@ -41,6 +48,7 @@ const BUILD = Symbol.for('@ydinjs/site: the build of this run');
 type Builds = Readonly<{
   failure: string | null;
   fixtureFailOutput: string | null;
+  roadmapFailOutput: string | null;
 }>;
 
 /** Runs `command` in the site, and resolves with its failure, or `null`. */
@@ -105,6 +113,7 @@ async function build(): Promise<Builds> {
     return {
       failure: `material-x's build failed\n${materialXFailure}`,
       fixtureFailOutput: null,
+      roadmapFailOutput: null,
     };
   }
 
@@ -115,9 +124,18 @@ async function build(): Promise<Builds> {
     (await astroBuild({})) ??
     (await run(['aube', 'exec', '--', 'pagefind', '--site', 'dist'])) ??
     (await astroBuild({ outDir: `${FIXTURE}/dist/site-astro` }, OFF)) ??
+    // The fixture copy holds none of the roadmap's pages, so that build has
+    // no entries.
     (await astroBuild(
       { outDir: `${FIXTURE}/dist/spec-copy` },
-      { SITE_SPEC_COPY: `${FIXTURE}/spec-copy` },
+      {
+        SITE_SPEC_COPY: `${FIXTURE}/spec-copy`,
+        SITE_ROADMAP: `${FIXTURE}/roadmap-empty`,
+      },
+    )) ??
+    (await astroBuild(
+      { outDir: `${FIXTURE}/dist/roadmap` },
+      { SITE_ROADMAP: `${FIXTURE}/roadmap`, ...OFF },
     )) ??
     (await astroBuild(
       { root: FIXTURE, outDir: 'dist/pass' },
@@ -140,6 +158,12 @@ async function build(): Promise<Builds> {
           { root: FIXTURE, outDir: 'dist/fail' },
           { SNAPSHOT_FIXTURE: 'fail' },
         ),
+    roadmapFailOutput: failure
+      ? null
+      : await astroBuild(
+          { outDir: `${FIXTURE}/dist/roadmap-fail` },
+          { SITE_ROADMAP: `${FIXTURE}/roadmap-fail`, ...OFF },
+        ),
   };
 }
 
@@ -148,7 +172,8 @@ export async function setup(project: TestProject): Promise<void> {
     Partial<Record<typeof BUILD, Promise<Builds>>>;
 
   shared[BUILD] ??= build();
-  const { failure, fixtureFailOutput } = await shared[BUILD];
+  const { failure, fixtureFailOutput, roadmapFailOutput } = await shared[BUILD];
   project.provide('siteBuildFailure', failure);
   project.provide('fixtureFailOutput', fixtureFailOutput);
+  project.provide('roadmapFailOutput', roadmapFailOutput);
 }

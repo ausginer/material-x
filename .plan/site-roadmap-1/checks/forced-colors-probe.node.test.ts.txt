@@ -1,0 +1,41 @@
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, it } from 'vitest';
+import '../support/require-build.ts';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, launchBrowser, openPage, waitForFonts } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+});
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+it('probe', async () => {
+  const lines: string[] = [];
+  for (const forcedColors of ['none', 'active'] as const) {
+    const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, forcedColors, javaScriptEnabled: false });
+    await page.goto(`${server.url}roadmap/`);
+    await waitForFonts(page);
+    const link = page.locator('.card-links a').first();
+    const read = await link.evaluate((a) => {
+      const s = getComputedStyle(a);
+      const r = a.getBoundingClientRect();
+      return { border: `${s.borderTopWidth} ${s.borderTopStyle} ${s.borderTopColor}`, shadow: s.boxShadow, padding: s.padding, rect: [r.x, r.y, r.width, r.height].join(',') };
+    });
+    const box = (await link.boundingBox())!;
+    const shot = await page.screenshot({ clip: { x: box.x - 2, y: box.y - 2, width: box.width + 4, height: box.height + 4 } });
+    const { PNG } = await import('pngjs');
+    const png = PNG.sync.read(shot);
+    const px = (x: number, y: number) => { const i = (y * png.width + x) * 4; return [png.data[i], png.data[i + 1], png.data[i + 2]].join(','); };
+    const midY = Math.round(png.height / 2);
+    // Outside the link, its left edge, and inside its padding.
+    const outside = px(0, midY), edge = px(2, midY), inside = px(5, midY);
+    lines.push(`PROBE forced-colors ${forcedColors}: border ${read.border}; box-shadow ${read.shadow}; padding ${read.padding}; rect ${read.rect}; left edge pixel ${edge}, outside ${outside}, inside ${inside}; edge drawn: ${edge !== outside && edge !== inside}`);
+    await page.context().close();
+  }
+  console.log(lines.join('\n'));
+  throw new Error(lines.join('\n'));
+}, 300_000);
