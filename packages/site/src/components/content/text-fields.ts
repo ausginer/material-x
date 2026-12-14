@@ -3,7 +3,7 @@ import type { ContentEntry } from '../content.ts';
 const entry: ContentEntry = {
   summary:
     'Text fields let people enter and edit text, in a filled or an outlined style.',
-  preview: `<mx-text-field>
+  preview: `<mx-text-field outlined>
   <span slot="label">Name</span>
 </mx-text-field>`,
   playground: {

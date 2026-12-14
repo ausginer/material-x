@@ -144,3 +144,29 @@ Nothing works around it: no field is left out or changed, and the snapshot doesn
 ### Measurements
 
 - **CG3** took 24.3 s with scripts off and 17.1 s with scripts on, 41.4 s in all for 112 pages in each state, in this run of the full suite. Both runs failed, so the figure includes the failure's report.
+
+## The outlined preview again, on the ruling of 2026-12-14
+
+_Added 2026-12-14 by the implementer,_ on `repo/site-components-1` at `904a04a5a`, which holds the plan's ruling on the text fields' notch. The transcripts are in [`checks/outlined-preview-2026-12-14.txt`](checks/outlined-preview-2026-12-14.txt).
+
+- **The Text fields entry's preview is outlined again,** `<mx-text-field outlined>` with its label, as the ruling withdraws the filled stopgap. The playground's markup and the token sets don't change. No material-x file changes, and nothing works around the width.
+- **PL-7 and CR3 wait for #748.** PL-7's row of the same bytes with the network available fails, so CR3 fails. The build writes `44.6875px` for the outlined preview on `/components/` and `42.515625px` for the filled field on `/components/text-fields/`.
+
+### Verification, in Chromium
+
+The site's full suite: 399 of 408 passed. CG3 in both states (#741), CR4 for the two progress indicators (#744 is on `main` and not merged in this task) and PL-7 fail as before. Four rows fail that passed with the filled preview.
+
+### Stop for the architect: PL-4 fails through the outlined preview's notch at the upgrade
+
+**PL-4's four rows of `/components/`'s layout fail,** at 800px and 1280px, with the containers or the items defined first: `mx-text-field #0`, the Text fields tile's outlined preview, changes its box at the microtask checkpoint after the definitions and in the next frame. Read with the definitions held back at 800px: the host is 58.515625px wide before the upgrade, 33px after the microtasks, and 58.515625px again two frames later. The upgrade replaces the root's notched outline with the template's, which has no `style` until the `ResizeObserver` writes the width. The tile's field takes its width from its content, so the empty notch narrows the host. That is `RD-143` property 4.
+
+- **It is the hook that #748 names,** `useNotchedOutline`'s write of the measured width. #748's witnesses read the width from one build to the next (property 2), and the notch before the definitions load against the notch after they have loaded (property 3). Neither reads the frames of the upgrade itself, so a repair could pass them and still fail PL-4. The ruling of 2026-12-14 names PL-7 and CR3 as waiting for #748, and not PL-4.
+- **It is the tile's field, not the page's.** Vitest reports the four failures with one difference, in which only `mx-text-field #0` on `/components/` changes, and the probe read the same field at 800px and 1280px. PL-4 reads no other component page.
+
+Nothing works around it: the preview stays outlined as the ruling directs.
+
+### Pending
+
+- **#748:** PL-7 and CR3, and PL-4 on `/components/` if the architect puts it under #748.
+- **#741 and #744:** as in the previous section. #744 is on `main` at `6459073c5`, and this task doesn't merge `main`.
+- **The witnesses of `RD-172`'s rows** are still owed before the unit is proposed for merging.
