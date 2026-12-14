@@ -394,8 +394,9 @@ describe('PK3: the popover', () => {
     });
   });
 
-  // Firefox's and WebKit's popovers return focus to the icon themselves, so
-  // without the picker's `palette.focus()` the row fails in Chromium alone.
+  // The icon has focus when the popover opens, so each engine's popover
+  // returns focus to it on Escape, with or without the picker's
+  // `palette.focus()`. The next row is the one that needs the call.
   it('should close on Escape and return focus to the palette icon', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
@@ -410,6 +411,29 @@ describe('PK3: the popover', () => {
           page.locator('mx-icon-button.palette').getAttribute('aria-expanded'),
         )
         .toBe('false');
+    });
+  });
+
+  // An activation that doesn't focus the icon, as a press doesn't in Safari,
+  // leaves the popover no element to return focus to, so the picker's
+  // `palette.focus()` returns it to the icon.
+  it('should return focus to the palette icon on Escape when the icon had no focus at the opening', async () => {
+    await withPage(await open(), async (page) => {
+      await page
+        .locator('mx-icon-button.palette')
+        .evaluate((palette: HTMLElement) => {
+          palette.click();
+        });
+      await page.waitForFunction(() =>
+        document.querySelector('#picker')!.matches(':popover-open'),
+      );
+      await expect(readFocus(page)).resolves.toBe(`input.${STARTING_SEED}`);
+      await page.keyboard.press('Escape');
+
+      await expect(isOpen(page)).resolves.toBe(false);
+      // The picker returns focus in `toggle`, which is dispatched in a task
+      // after the popover closes.
+      await expect.poll(() => readFocus(page)).toBe('mx-icon-button.palette');
     });
   });
 
@@ -640,6 +664,12 @@ const BAD_ENTRIES: Readonly<Record<string, (entry: StoredEntry) => object>> = {
     ...entry,
     colors,
   }),
+  // The names that remain are the build's roles in order, so only the count
+  // of names refuses it.
+  'a missing last role': ({ colors, ...entry }) => ({
+    ...entry,
+    colors: Object.fromEntries(Object.entries(colors).slice(0, -1)),
+  }),
   'a value that is CSS': (entry) => ({
     ...entry,
     colors: {
@@ -799,6 +829,33 @@ describe('PK10: swatches', () => {
           outlineWidth: expect.any(String),
           clipPath: expect.stringMatching(/^polygon\(/u),
         },
+      });
+    });
+  });
+
+  // After a press outside and a press of the palette icon, the swatch that the
+  // opening focuses has the engine's ring alone: an arrow key in the earlier
+  // opening doesn't give it one.
+  it('should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.keyboard.press('ArrowRight');
+      await page.mouse.click(400, 600);
+      await expect(isOpen(page)).resolves.toBe(false);
+      await openPicker(page);
+
+      const swatch = await page
+        .locator('#picker input[value="blue"]')
+        .evaluate((radio) => ({
+          focused: document.activeElement === radio,
+          focusVisible: radio.matches(':focus-visible'),
+          outlineStyle: getComputedStyle(radio.closest('label')!).outlineStyle,
+        }));
+
+      expect(swatch).toEqual({
+        focused: true,
+        focusVisible: swatch.focusVisible,
+        outlineStyle: swatch.focusVisible ? 'solid' : 'none',
       });
     });
   });

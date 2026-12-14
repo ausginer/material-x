@@ -88,16 +88,21 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
   const seeds = popover.querySelector<HTMLElement>('.seeds')!;
 
   // WebKit doesn't match `:focus-visible` on a radio that an arrow key focuses,
-  // so the group notes that an arrow key moved the focus, until the next press,
-  // and its focused swatch then draws the ring (`repo:RD-170` property 8).
+  // so the group notes that an arrow key moved the focus, until the next press
+  // in the group or until the popover closes, and its focused swatch then draws
+  // the ring (`repo:RD-170` property 8). A press outside or of the palette icon
+  // closes the popover, so a swatch that the next opening focuses has a ring
+  // only where the engine matches `:focus-visible`.
+  const unkey = () => {
+    seeds.classList.remove('keyed');
+  };
   seeds.addEventListener('keydown', ({ key }) => {
     if (key.startsWith('Arrow')) {
       seeds.classList.add('keyed');
     }
   });
-  seeds.addEventListener('pointerdown', () => {
-    seeds.classList.remove('keyed');
-  });
+  seeds.addEventListener('pointerdown', unkey);
+  popover.addEventListener('toggle', unkey);
   const group = popover.querySelector('mx-connected-button-group')!;
   const text = popover.querySelector('.selection')!;
 
