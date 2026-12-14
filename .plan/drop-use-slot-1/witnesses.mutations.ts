@@ -98,7 +98,18 @@ const file: MutationFile = {
             CORE_ROVING_TESTS,
             'should choose the tab stop in a host that was built while out',
           ),
-          ...rows(SLOTTED, 'should have one tab stop when the content'),
+          ...rows(
+            CORE_ROVING_TESTS,
+            'cloned before the first connect',
+            'cloned while the host is out',
+          ),
+          // The group's other three tab-stop rows expect its first button,
+          // which Tab reaches whether or not the controller read the slot.
+          ...rows(
+            SLOTTED,
+            // Vitest cuts the interpolated name short.
+            'first button is remo… should have one tab stop when the content changes while it is out of the document',
+          ),
         ],
       },
     },
