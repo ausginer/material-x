@@ -1,0 +1,66 @@
+/*
+ * The feature proof's probe P2 for #741 (review at e776904e0): a drawn box
+ * whose mark changes, which plays its reveal; past the reveal, or during it,
+ * the box gets display: none and shows again with no change. Copied into
+ * packages/material-x/tests/checkbox/ as review-probe.browser.test.ts, run in
+ * one engine at the head and under M5, and removed. The assertion fails on
+ * purpose, to show the reading.
+ */
+import { afterEach, expect, it } from 'vitest';
+import type Checkbox from '../../src/checkbox/checkbox.ts';
+import '../../src/checkbox/checkbox.ts';
+import { nextFrame } from '../browser.ts';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+async function frames(count: number): Promise<void> {
+  for (let frame = 0; frame < count; frame += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+    await nextFrame();
+  }
+}
+
+function names(element: Checkbox): string[] {
+  return element.shadowRoot!.getAnimations().map((animation) =>
+    animation instanceof CSSAnimation ? animation.animationName : animation.constructor.name,
+  );
+}
+
+async function wait(ms: number): Promise<void> {
+  const end = performance.now() + ms;
+  while (performance.now() < end) {
+    // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+    await nextFrame();
+  }
+}
+
+it('P2', async () => {
+  const readings: Record<string, unknown> = {};
+
+  for (const attribute of ['checked', 'indeterminate']) {
+    for (const when of ['after the reveal', 'during the reveal']) {
+      const element = document.createElement('mx-checkbox') as Checkbox;
+      document.body.append(element);
+      await frames(2);
+      element.toggleAttribute(attribute, true);
+      await (when === 'after the reveal' ? wait(600) : frames(2));
+      const states = ['check-reveal', 'indeterminate-reveal'].filter((state) => element.matches(`:state(${state})`));
+      element.style.display = 'none';
+      await frames(3);
+      element.style.removeProperty('display');
+      const found = new Set<string>(names(element));
+      const end = performance.now() + 450;
+      while (performance.now() < end) {
+        // oxlint-disable-next-line no-await-in-loop -- one read a frame
+        await nextFrame();
+        for (const name of names(element)) found.add(name);
+      }
+      readings[`${attribute}, ${when}`] = { statesBeforeHiding: states, afterReturn: [...found] };
+      element.remove();
+    }
+  }
+
+  expect(JSON.stringify(readings)).toBe('show');
+}, 60_000);
