@@ -1,79 +1,160 @@
-# `@ydinjs/core` without `useSlot` — plan
+# `@ydinjs/core` without `useEvents`, `useSlot` and `useKeyboard` — plan
 
-**Status: decided as [`repo:RD-174`](../decisions/RD-174.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-13, on the coordinator's task for #739, on `core/drop-use-slot-1` from `origin/main` at `ee813207c`. Where `RD-174` and this plan differ, the decision governs. Size: _large_ by the work queue's table, because it spans `@ydinjs/core` and `@ydinjs/material-x` and a decision came first. The work itself is mechanical. The plan and its implementation share this branch.
+**Status: decided as [`repo:RD-176`](../decisions/RD-176.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-13 for [`repo:RD-174`](../decisions/RD-174.md), and revised on 2026-12-14, on the coordinator's task, after the owner widened #739 to remove `useEvents` as well. `RD-176` supersedes `RD-174`, and this plan replaces the one for `RD-174` alone, which is at `6e13eb868`. The branch is `core/drop-use-slot-1`, from `origin/main` at `ee813207c`, with `origin/main` at `e1be99747` merged as `535fc62f7`. Where `RD-176` and this plan differ, the decision governs. Size: _large_ by the work queue's table, because it spans `@ydinjs/core` and `@ydinjs/material-x` and a decision came first. The plan and its implementation share this branch.
 
 ## Input
 
-- **#739:** core's `useSlot` only adds a permanent `slotchange` listener, though its name suggests that it follows the host's lifecycle, and most of its callers discard the nodes that it reads for them.
-- **The proposal** of Mx Architect Explainer, which the owner approved, relayed by the coordinator: delete `useSlot` and its exports, `files.json` entry, README row and two tests; `useRovingTabindex` resolves its slot and listens directly; the material-x callers listen directly and read `assignedNodes()` where they need it. Its witnesses: `RF-131`'s rows unchanged, a mutation of one caller's listener through `useEvents`, the wide suites and a size reading. Considered and not proposed: a lazy `useSlot`, and the owner's `'nodes' | 'elements'` option. `RD-174` adopts the proposal, and rules on both alternatives.
-- **#738** (`material-x/use-children-1`) keeps `useChildren`'s plain `slotchange` listener, which never went through `useSlot`. The two units don't depend on each other.
+- **#739:** core's `useSlot` and `useEvents` tie a component's listeners on its own host and shadow root to its connection, so events that arrive while the host is out are lost, and its listeners run after the page's once the element has been moved. #746, the documentation of when a listener uses `useEvents`, is closed as superseded by #739.
+- **The owner's scope,** from a proposal that he approved, relayed by the coordinator, and how this plan answers each item:
+  - _About 30 `useEvents` calls in about 24 files, and core's `useKeyboard`, `useClickActivation`, `useFormActivation` and `useRovingTabindex`:_ 32 calls in 23 files, in [the first table](#the-calls-of-useevents). `useKeyboard` is removed rather than converted (`RD-176`, _Rejected_).
+  - _Listeners added at construction and kept for the element's lifetime:_ `RD-176` property 2.
+  - _An audit of handlers that misbehave while the host is out:_ [the first table's _While out_ and _Ruling_](#the-calls-of-useevents), and `RD-176` property 5.
+  - _An audit of listener order:_ [below](#the-order-of-the-listeners), and `RD-176` properties 3 and 4.
+  - _The rule documented in `architecture.md`, and in `CONTRIBUTING.md` if it is a source convention:_ it is one. `RD-176` property 7, and a documentation unit of its own ([_Not in this unit_](#not-in-this-unit)).
+  - _Witnesses: `RF-131`'s 29 rows, a move row, a disconnected click row for `mx-checkbox`, a mutation, a size reading:_ W-1, W-2, W-4 and W-8, each with its mutation, and W-3, W-5 to W-7 besides.
+- **`RD-174`'s input** stands for `useSlot`: the proposal of Mx Architect Explainer that the owner approved, its rows, and the alternatives that `RD-174` rejected.
 
 ## Readings
 
-All at `ee813207c`.
+At `e1be99747`, unless a line says otherwise.
 
-- **`useSlot`** (`packages/core/src/controllers/useSlot.ts`) resolves a selector in `host.shadowRoot` when it is called, or takes the slot, and adds `slot.addEventListener('slotchange', () => callback(slot, slot.assignedNodes()))`. It calls no `use`, and reads nothing else of `host`.
-- **`@ydinjs/core` is unpublished:** `npm view @ydinjs/core version` answers 404, and the manifest is at 0.1.0.
-- **The references,** with `rg -n useSlot` outside `node_modules` and `.plan/`:
-  - core: `package.json:71–74` (the export), `files.json:19`, `README.md:168`, the two test files, `src/controllers/useRovingTabindex.ts:5` and `:444`;
-  - material-x: nine of the ten calls below. The proposal counted ten in material-x; the table has every call that `rg` finds;
-  - `.agents/docs/accessibility.md:183` names `packages/core/src/controllers/useSlot.ts` among the text field's sources. It is project documentation, so it isn't in this unit (_Not in this unit_).
-- **The calls,** and whether each reads the nodes:
+- **`useEvents`** (`packages/core/src/controllers/useEvents.ts`) adds each listener at each connection with an `AbortController`'s signal, and aborts it at the disconnection.
+- **Every target of a `useEvents` call is the host or a node of its shadow root.** Each target other than the host is found with `root.querySelector` in the component's own root, or is a hook's parameter that its callers find there (the tooltip's `popover` in `tooltip.ts:72` and `rich-tooltip.ts:112`).
+- **The listeners that components add directly,** with `addEventListener` in `src`: `mx-chip-set`'s capture `remove` on the host (`chip/chip-set.ts:99`), `mx-navigation-rail`'s `transitionend` and `transitioncancel` on the host, `TabCore`'s `animationend` and `animationcancel` on its indicator, `usePress`'s `pointerdown`, `dragstart`, `keydown`, `keyup` and `focusout` on its target, `useChildren`'s two listeners on its slot, the tooltip's `slotchange` listeners, and `useDisableableLinkable`'s `click` on its anchor while disabled. **None shares a target, an event and a phase with a `useEvents` call,** so moving the `useEvents` listeners to construction changes no order between a component's own listeners. The document's listeners of `usePress`, held for one press, are the only listeners on a node outside a component's tree.
+- **The platform while a control is out of the document** ([reading](checks/disconnected.txt), [probe](probes/disconnected.mjs)), the same in Chromium, Firefox and WebKit unless said:
+  - a checkbox's `click()` changes its checkedness and fires `click`, and no `input` or `change`;
+  - a button with a command on itself, in a shadow tree whose host is out, fires `command` at `click()` in two of the three engines, Chromium and WebKit. In the document it fires it in each, also with `type` `submit` or `reset` and no form owner;
+  - a submit button of a form that is out submits nothing, and `requestSubmit()` submits nothing. A reset button resets the form in two engines and does nothing in Firefox;
+  - a popover shown in an earlier task and removed with its host fires neither `beforetoggle` nor `toggle`. Shown in the task of the removal, it fires its `toggle` with `newState` `open` after the removal;
+  - `showPopover()` throws `InvalidStateError`, and `hidePopover()` of a hidden popover throws nothing;
+  - a dialog that is open and out fires `close` at `close()`;
+  - at its target, a capture listener runs before a bubbling one that was added earlier.
+- **`useFormActivation`'s submitter** ([the same reading](checks/disconnected.txt), section 9): after a `requestSubmit()` that an invalid form refuses, the capture listener for one `submit` stays, and the form's next submission by a native button names the host as its submitter, in each engine.
+- **Core's row** _"should not submit the form for a click that a consumer cancelled first"_ (`tests/controllers/useFormActivation.browser.test.ts:77`) adds the consumer's listener before the host connects. Its fixture says so: _"a listener that it adds runs before the host's own"_.
+- **`useSlot`'s calls** are as `RD-174`'s plan read them at `ee813207c`, at the same lines.
 
-  | Call | Slot | Uses the nodes |
-  | --- | --- | --- |
-  | `core/src/controllers/useRovingTabindex.ts:444` | its `slot` option, a selector | yes, as `assigned`, and keeps the slot in `slot` |
-  | `material-x/src/core/polyfills/has-slotted.ts:30` | each slot given | yes, their count |
-  | `material-x/src/select/option.ts:90` | its default slot | yes, it observes each |
-  | `material-x/src/list/ListItemCore.ts:107` | `lead` | yes, for `lead-large` |
-  | `material-x/src/list/ListItemCore.ts:116`, `:117` | `trail`, `actions` | no |
-  | `material-x/src/text-field/TextFieldCore.ts:168` | each slot of each ARIA parameter, in a loop | no |
-  | `material-x/src/select/select.ts:377`, `:378` | `label`, `support` | no, `sync` takes no parameter |
-  | `material-x/src/slider/slider.ts:321` | `label` | no, `resolveReferences` takes no parameter |
+### The calls of `useEvents`
 
-- **The rows that reach a call's listener while the host is out:**
-  - core's `useRovingTabindex.browser.test.ts`, _"should choose the tab stop in a host that was built while out"_: the items are appended to a host that is out, so only a listener present then hears the slot;
-  - material-x's `tests/slotted-content.browser.test.ts`, `RF-131`'s 29 rows: the text field's label, the support and counter of both text fields, the connected group's buttons, which come through `useRovingTabindex`, and the list item's large leading image. Each failed in each engine with `useSlot`'s listener through `useEvents` ([reading](../slot-listener-1/checks/witnesses.txt), [the large image's](../slot-listener-1/checks/witnesses-large-image.txt)).
-  - `mx-select`'s, `mx-slider`'s and `mx-option`'s slots, and `ListItemCore`'s trail and actions, have no such row. `RF-131`'s closing note ruled that none was owed, because the hook's rows in core held them. Those rows go with the hook.
+32 calls in 23 files. _While out_ names how an event can reach the listener while the host is out of the document, other than an event that the page creates and dispatches itself: _click_, a `click()` on the host or on an element of its light tree, a `<label>`'s activation included; _toggle_, a popover's `toggle` after a removal; _method_, a method of the component. The rulings are `RD-176` property 5.
+
+| Call | Target | Events | While out | Ruling |
+| --- | --- | --- | --- | --- |
+| `core/…/useClickActivation.ts:19` | host | `click`, capture | click: replaced by the target's `click` | as in the document |
+| `core/…/useFormActivation.ts:27` | host | `click` | click: submits or resets | at the target's command, and nothing while out (property 4, 5.1) |
+| `core/…/useKeyboard.ts:32` | host or target | `keydown`, `keyup` | — | removed with the hook |
+| `core/…/useRovingTabindex.ts:450` | host | `keydown`, `focusin`, `focusout` | — | as in the document |
+| `button-group/connected-button-group.ts:124` | host | `focusin`, `keydown` | — | as in the document |
+| `button/ButtonCore.ts:323` | host | `focusin`, `focusout`, `keydown` | — | as in the document |
+| `button/SwitchCore.ts:115` | target | `command` | click, in the engines whose button fires its command while out | no `input` or `change` while out (5.1) |
+| `button/split-button.ts:95` | trailing button | `click` | — | as in the document |
+| `chip/chip-set.ts:62` | host | `keydown` | — | as in the document, and before `useRovingTabindex`'s, as now |
+| `chip/chip-set.ts:111` | host | `focusout` | the `focusout` at a focused chip's removal, as now | as in the document |
+| `chip/filter-chip.ts:96` | target | `command` | click, as `SwitchCore`'s | no `input` or `change` while out (5.1) |
+| `chip/input-chip.ts:174` | remove button | `click` | — | as in the document |
+| `chip/input-chip.ts:230` | host | `click` capture, `keydown`, `focusin`, `focusout` | click: replaced by the primary button's | as in the document |
+| `chip/input-chip.ts:260` | each of the two buttons | `focus` | — | as in the document |
+| `core/animations/ripple/ripple.ts:356` | host | `click`, `contextmenu`, `pointerdown`, `pointerleave`, `pointerup`, `pointercancel` | click: starts and ends a ripple on an element without a box | as in the document |
+| `core/elements/CheckableCore.ts:201` | host | `keydown`, `keyup`, `blur`, `click` capture | click: replaced by the activator's | as in the document |
+| `core/elements/CheckableCore.ts:255` | activator | `focusin` | — | as in the document |
+| `core/elements/CheckableCore.ts:269` | activator | `command` | click, as `SwitchCore`'s | no `input` or `change` while out (5.1) |
+| `dialog/dialog.ts:169` | dialog | `cancel`, `close` | method: `close()` fires the dialog's `close`, as a native dialog's | as in the document |
+| `dialog/dialog.ts:193` | content slot | `scroll` | — | as in the document |
+| `menu/menu-item.ts:88` | host | `click`, capture | click: stops a disabled item's | as in the document |
+| `menu/menu.ts:167` | host | `click`, `toggle`, `keydown`, `focusout`, `focusin` | click: an item's, which hides only an open popover, a task later; toggle: `open`, whose `focus()` does nothing while out | as in the document |
+| `search/search-bar.ts:70` | target | `focus` | — | as in the document |
+| `search/search-view.ts:175` | field | `keydown` | — | as in the document |
+| `search/search-view.ts:207` | dialog | `close` | method, as the dialog's | as in the document |
+| `select/select.ts:408` | menu | `beforetoggle` | — (none at a removal) | as in the document |
+| `select/select.ts:425` | host | `keydown`, `pointerdown`, `click`, `focusout` | click: on an option, chooses it; on an element of the `lead`, `label` or `support` slot, opens the menu, whose `showPopover()` throws | opens nothing while out (5.2); chooses as in the document |
+| `slider/slider.ts:323` | input | `focus`, `input`, `change`, `keydown`, `pointerdown`, `pointermove`, `pointerup`, `pointercancel` | — | as in the document |
+| `snackbar/snackbar.ts:104` | popover | `focusin`, `keydown` | — | as in the document |
+| `text-field/TextFieldCore.ts:268` | field | `input`, `change` | — | as in the document |
+| `tooltip/useTooltipBehavior.ts:175` | host | `pointerover`, `pointerout`, `focusin`, `focusout`, `pointerdown`, `pointerup`, `pointercancel`, `touchend`, `click` | click: on the anchor of a persistent tooltip, shows it, and `showPopover()` throws | shows nothing while out (5.2) |
+| `tooltip/useTooltipBehavior.ts:266` | popover | `beforetoggle`, `toggle` | toggle: its listener already reads `host.isConnected` | as in the document |
+
+### The calls of `useSlot`
+
+As in `RD-174`'s plan, at the same lines at `e1be99747`:
+
+| Call | Slot | Uses the nodes |
+| --- | --- | --- |
+| `core/src/controllers/useRovingTabindex.ts:444` | its `slot` option, a selector | yes, as `assigned`, and keeps the slot in `slot` |
+| `material-x/src/core/polyfills/has-slotted.ts:30` | each slot given | yes, their count |
+| `material-x/src/select/option.ts:90` | its default slot | yes, it observes each |
+| `material-x/src/list/ListItemCore.ts:107` | `lead` | yes, for `lead-large` |
+| `material-x/src/list/ListItemCore.ts:116`, `:117` | `trail`, `actions` | no |
+| `material-x/src/text-field/TextFieldCore.ts:168` | each slot of each ARIA parameter, in a loop | no |
+| `material-x/src/select/select.ts:377`, `:378` | `label`, `support` | no, `sync` takes no parameter |
+| `material-x/src/slider/slider.ts:321` | `label` | no, `resolveReferences` takes no parameter |
+
+## The order of the listeners
+
+The owner's four, and the others whose order a page can see. _Today_ is with `useEvents`. _After_ is with `RD-176` property 2 alone, before property 4.
+
+| Listener | Today | After | Ruling |
+| --- | --- | --- | --- |
+| `useCheckableBehavior`'s, `useSwitchBehavior`'s and `mx-filter-chip`'s `command` on the activator | runs as the button's activation behaviour, after the `click`'s dispatch, whatever the order of the listeners | the same | unchanged |
+| `useClickActivation`'s and `useCheckableBehavior`'s capture `click` on the host | after each capture listener that the page added to the host before the connection, or before a move. That listener sees the `click` aimed at the host and then its replacement | before every listener that the page adds to the host. A listener on the host sees the replacement once | after, as `useCheckableBehavior`'s JSDoc says: every listener sees one `click`. W-2 |
+| `useFormActivation`'s `click` on the host | reads `defaultPrevented`, which shows only the cancellations of the listeners that ran before it | no listener that the page adds to the host runs before it, and core's row of a consumer's cancellation fails | moves to the native button's command (property 4). W-3 |
+| the ripple's `click` on the host | reads forced colours, the host's disabled state and its own state, none of which a page's `click` listener changes | the same | unchanged |
+| `useRovingTabindex`'s `keydown` on the host, which skips a key whose default was prevented | after a bubbling listener that the page added to the host before the connection | before it. The page cancels the controller's move from the item, as core's row _"should leave an arrow that an item prevented to the item"_ does, or in the capture phase | after |
+| `mx-menu`'s `click` on the host | decides a task later whether to hide the menu (`RD-147`), so the order doesn't matter. Its comment says that its listener runs before the page's on the host, which holds only after a connection that came before the page's listener | the comment holds always | unchanged |
+| a component's own listeners among themselves | in the order of their calls, the direct listeners before the `useEvents` ones | in the order of their calls | unchanged, by [the readings](#readings): no direct listener shares a target, an event and a phase with a `useEvents` call |
 
 ## The work
 
-1. **Core.** Delete `src/controllers/useSlot.ts`, both test files, the export, the `files.json` entry and the README row. In `useRovingTabindex`, the slot is found once, when the hook is called, from its `slot` option in `host.shadowRoot`, and its listener reads `assignedNodes()` into `assigned` and reads. The `let slot!` that the callback filled goes, because the slot is known from the start.
-2. **material-x.** Each call in the table becomes a `slotchange` listener added to its slot where the call was. A listener passed by name, such as `sync` or `resolveReferences`, takes no parameter, so the event that it receives changes nothing. The four calls that use the nodes read `slot.assignedNodes()` in the listener. The imports of `useSlot` go.
-3. **JSDoc and comments.** Core's README keeps no row for a slot hook. A comment that names `useSlot`, if one is found, names the listener instead. `useRovingTabindex`'s JSDoc says when its slot is read, if it says so through `useSlot` today.
-4. **Nothing else changes:** no caller's callback, no other hook, and no behaviour. A caller doesn't gain a check for a missing slot (`CONTRIBUTING.md` §1.1).
+1. **Core removes `useEvents`, `useSlot` and `useKeyboard`.** The three modules, their `exports` entries, their `files.json` entries, their README rows, and `tests/controllers/useEvents.browser.test.ts`, `useSlot.browser.test.ts`, `useSlot.declaration.test.ts` and `useKeyboard.browser.test.ts`.
+2. **Core's hooks.**
+   - `useClickActivation` adds its capture `click` listener to the host directly.
+   - `useRovingTabindex` finds its slot when it is called, from its `slot` option in `host.shadowRoot`, and adds its `slotchange` listener, which reads `assignedNodes()` into `assigned` and calls `read`. The `let slot!` that the callback filled goes. Its `keydown`, `focusin` and `focusout` listeners go on the host directly.
+   - `useFormActivation(host, target)` takes the host's native button. It gives the button a command on itself, as `useSwitchBehavior` does (`target.commandForElement = target`, `target.command = '--activate'`), and submits or resets the host's form in the button's `command` listener, as its `click` listener does now, and only while the host is in the document. Its listener for the submitter is on the form only while `requestSubmit()` runs, so nothing stays when the form refuses the submission. A `click` aimed at the host reaches the button through `useClickActivation`, which the component calls. The JSDoc says both.
+3. **material-x's components.** Each call of [the first table](#the-calls-of-useevents) becomes one `addEventListener` per event on its target, where the call was, with its options. Each call of [the second table](#the-calls-of-useslot) becomes a `slotchange` listener on its slot, and the four that use the nodes read `slot.assignedNodes()` in it. The imports of the removed hooks go. Besides:
+   - `useCheckableBehavior`'s, `useSwitchBehavior`'s and `mx-filter-chip`'s `command` listeners fire `input` and `change` only while the host is in the document.
+   - `mx-select`'s `click` listener opens the menu only while the host is in the document.
+   - The tooltip's `click` listener shows the tooltip only while the host is in the document.
+   - `mx-button` and `mx-icon-button` call `useClickActivation(this, target)` and `useFormActivation(this, target)` with their `.host` button.
+4. **JSDoc, comments and the README.** Core's README says that a component calls its hooks in its constructor, where it says that every controller is registered with `use`. A comment or a JSDoc that names a removed hook, or says that a listener is added at a connection, says what the code does now. `useRovingTabindex`'s JSDoc says when its slot is read, if it says so through `useSlot` today.
+5. **Nothing else changes:** no other handler, no other hook, no other behaviour. A listener gains no check other than those of item 3 (`CONTRIBUTING.md` §1.1).
 
 ## Rows and witnesses
 
-The rows name no engine. W-1 and W-2 are owed in Chromium, Firefox and WebKit: the implementer runs Chromium, and CI's `verify` runs the other two ([rule](../../.agents/docs/test-architecture.md#engines-in-development-and-in-review)).
+The rows name no engine. Each is owed in Chromium, Firefox and WebKit: the implementer runs Chromium, and CI's `verify` runs the other two ([rule](../../.agents/docs/test-architecture.md#engines-in-development-and-in-review)). A mutation is read in each engine, and the report says in which it fails.
 
 | # | Property | Row | Witness |
 | --- | --- | --- | --- |
-| W-1 | `RD-174` property 2, for the calls that rows reach | `RF-131`'s 29 rows in `tests/slotted-content.browser.test.ts`, and core's `useRovingTabindex.browser.test.ts`, pass with no change to any row | **One mutation per call that a row reaches,** each the call's listener added through `useEvents` on the host instead of on the slot directly: `useRovingTabindex` fails core's _"built while out"_ row and the connected group's rows; `TextFieldCore` fails the label rows and the support and counter description rows; `ListItemCore`'s lead fails the two large-image rows. `useHasSlottedPolyfill` fails the _"content is shown"_ rows in each engine where the polyfill is active, and the report says in which. Each failure is read in each engine |
-| W-2 | `RD-174` properties 2 to 4: no behaviour changes | Core's whole suite, and material-x's whole browser suite without the visual project, pass with no change to any row. `useHasSlottedPolyfill` alone is used by seventeen of material-x's modules, so the whole suite is the narrowest one that reaches every changed call | They pass at `ee813207c` |
-| W-3 | `RD-174` property 1 | `rg -n useSlot packages --glob '!**/node_modules/**'` finds nothing in source, tests, manifests or READMEs. `aube exec just typecheck`, `typecheck-declarations` and the docs build pass, so nothing imports the removed subpath | A reading in the report |
-| W-4 | The size | `aube exec just size` in `packages/core` and in `packages/material-x`, at the head and at its merge base with `origin/main` in one run. The report gives each row that moves, in Brotli bytes, with the reason: `useSlot`'s module gone from an entry, a call site written out, an `assignedNodes()` no longer read | A reading with no ceiling. The joint figure is booked (`CONTRIBUTING.md` §15) |
+| W-1 | `RD-176` property 2, for the `slotchange` listeners that rows reach | `RF-131`'s 29 rows in `tests/slotted-content.browser.test.ts`, and core's `useRovingTabindex` row _"should choose the tab stop in a host that was built while out"_, pass with no change | **One mutation per call that a row reaches,** each the call's listener added at each connection and removed at the disconnection: `useRovingTabindex` fails core's row and the connected group's rows; `TextFieldCore` the label rows and the support and counter rows; `ListItemCore`'s lead the two large-image rows; `useHasSlottedPolyfill` the _"content is shown"_ rows where the polyfill is active |
+| W-2 | `RD-176` property 3: the move | **New, in material-x:** a capture `click` listener that the page adds to an `mx-checkbox`'s host sees one `click` for each `click()` of the host, when the page added it before the host's first connection, when it added it after, and after the element has been removed and appended again | **Mutation:** `useCheckableBehavior`'s host listeners added at each connection and removed at the disconnection. The row fails for the listener added before the first connection and after the move, in each engine |
+| W-3 | `RD-176` property 4 | **Core:** the row _"should not submit the form for a click that a consumer cancelled first"_ passes, its fixture with a native button; **new:** the consumer's listener added after the host connects, and after a move, cancels the submission, for a `click` of the host and for a `click` of the button; **new:** after an activation that an invalid form refused, the form's next submission by another button names that button as its submitter. **material-x, new:** a `click` listener that the page adds to an `mx-button` of type `submit` after it connects, and that cancels the click, prevents the submission | **Mutations:** the submission and the reset in a `click` listener on the host, as now, fail the rows of a listener added after the connection and after a move; the listener for one `submit`, as now, fails the refused submission's row |
+| W-4 | `RD-176` property 5.1 | **New, in material-x:** a `click()` of an `mx-checkbox` that is out of the document fires one `click` at a listener on it, and no `input` or `change`. The same for an `mx-switch-button` and an `mx-filter-chip`. An `mx-button` of type `submit` in a form that is out submits nothing at `click()`, and once the form is in the document, its `requestSubmit()` has no submitter; one of type `reset` leaves the form's values | **Mutation per check:** each check of item 3 removed fails its rows in each engine whose button fires its command while out of the document ([reading](checks/disconnected.txt)). `mx-radio` and `mx-switch` share `mx-checkbox`'s check, in `useCheckableBehavior` |
+| W-5 | `RD-176` property 5.2 | **New, in material-x:** a `click()` of an element in an `mx-select`'s `label` slot while the select is out, and a `click()` of a persistent tooltip's anchor while the tooltip is out, report no error | **Mutation per check:** each removed, the row fails in each engine |
+| W-6 | `RD-176` properties 2 to 6: nothing else changes | Core's whole suite, and material-x's whole browser suite without the visual project, pass. The only rows that change are those that this table names and the four removed files | They pass at `e1be99747` |
+| W-7 | `RD-176` property 1 | `rg -n 'useEvents\|useSlot\|useKeyboard' packages --glob '!**/node_modules/**'` finds nothing in source, tests, manifests or READMEs. `aube exec just typecheck`, `typecheck-declarations` and the docs build pass | A reading in the report |
+| W-8 | The size | `aube exec just size` in `packages/core` and in `packages/material-x`, at the head and at its merge base with `origin/main`, in one run. The report gives each row that moves, in Brotli bytes, with its reason | A reading with no ceiling. The joint figure is booked (`CONTRIBUTING.md` §15) |
 
-**No row is owed for the calls that no row reaches,** `mx-select`'s two, `mx-slider`'s, `mx-option`'s and `ListItemCore`'s trail and actions. `RF-131` found nothing observable at them that the hook's rows didn't hold. After this unit each one is a single `addEventListener` at the call, read in review. A row for each would test the platform's listener.
+**No row is owed for a listener that the first table rules _as in the document_.** Each becomes an `addEventListener` at its call, read in review, and W-6 holds what it does in the document. `RD-174`'s ruling on the `slotchange` listeners that no row reaches stands.
 
 ## Stopping boundary
 
 The implementer stops and returns to the architect, with the reading, if:
 
-- a row of W-1 or W-2 that passes at `ee813207c` fails at the head;
-- a mutation of W-1 fails none of the rows named for it in an engine where it should, `useHasSlottedPolyfill`'s where the polyfill is inactive excepted;
-- a caller of `useSlot` that the table doesn't have is on `main` when the implementation starts, and it needs something other than the listener at its call.
+- a row that passes at `e1be99747` fails at the head, other than the four removed files and the fixture of W-3. A row of `mx-button` or `mx-icon-button` that reads the `click` of a host that is disabled, or what a capture listener above the host sees, is such a row;
+- a mutation fails none of its rows in an engine where the table says that it should;
+- a caller of a removed hook that the tables don't have is on `main` when the implementation starts, and it needs something other than a listener at its call.
 
-The unit ends when W-1 to W-3 hold at the head in Chromium and in CI's `verify`, W-1's mutations fail their rows, W-4 is in the report, `RD-174`'s status sentence names the pull request, and the pull request is open with `Closes #739`.
+The unit ends when W-1 to W-7 hold at the head in Chromium and in CI's `verify`, the mutations fail their rows, W-8 is in the report, `RD-176`'s status sentence names the pull request, and the pull request is open with `Closes #739`.
 
 ## Not in this unit
 
-- **`.agents/docs/accessibility.md:183`,** which lists `packages/core/src/controllers/useSlot.ts` among the text field's sources. After this unit the path names a file that doesn't exist. It is project documentation, which has a unit of its own ([rule](../../.agents/docs/agent-workflow.md#one-branch-and-one-pull-request-per-unit)). The fix removes the path from that list, and it is small enough to go with another documentation unit.
-- `useChildren`'s listener, which is #738's and never used `useSlot`.
-- Any change to `useEvents`, `useConnected` or another hook.
+- **The documentation unit** of `RD-176` property 7, with its own pull request, which merges with or after this unit's:
+  - `CONTRIBUTING.md` Part I gains a section on a component's listeners, after _Component encapsulation_. It states `RD-176` properties 2 to 5 as source conventions: where each listener goes and how long it lives; that the component's listeners on its host come first, so a page cancels a component's handling from the event's target or in the capture phase; that work in place of a native control's activation behaviour runs at a native button's command; and what a listener does while the host is out. It names `RD-176`, and the change record gains an entry.
+  - `.agents/docs/architecture.md`'s _Controllers_ names no controller for events, slots or keys, and points to that section.
+  - `.agents/docs/accessibility.md:183` no longer lists `packages/core/src/controllers/useSlot.ts` among the text field's sources.
+- `useConnected`, the observers' hooks and `use` itself, which aren't listeners.
+- An event that the page creates and dispatches itself at a host that is out of the document (`RD-176` property 5).
 
 ## Not read
 
-- Safari.
-- A page's code that calls `useSlot`: the package was never published.
-- The size before the implementation. W-4 reads it.
+- Safari, and screen readers.
+- Whether a ripple that a `click()` starts while the host is out shows any part of itself when the host is appended soon after. The ripple's element has no box while out.
+- Whether an `mx-select` removed while open keeps `:state(open)`: a removal fires no `beforetoggle` ([reading](checks/disconnected.txt)), and the select sets the state there. It is the same with `useEvents`, and this unit doesn't change it.
+- The size before the implementation. W-8 reads it.
