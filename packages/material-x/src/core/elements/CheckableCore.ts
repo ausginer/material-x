@@ -1,7 +1,6 @@
 import { Bool } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import {
   internals,
@@ -198,53 +197,52 @@ export function useCheckableBehavior(
     claims.set({ tabindex: '0' });
   });
 
-  useEvents(host, {
-    keydown(event) {
-      if (event.key === ' ') {
-        // The page doesn't scroll.
-        event.preventDefault();
+  host.addEventListener('keydown', (event) => {
+    if (event.key === ' ') {
+      // The page doesn't scroll.
+      event.preventDefault();
 
-        if (!isSpaceDown) {
-          isSpaceDown = true;
-          reports?.space?.(true);
-        }
-
-        toggleState(innards, 'pressed', true);
-      } else if (keys.includes(event.key)) {
-        // The activator's own key activation doesn't run beside it.
-        event.preventDefault();
-        activator.click();
+      if (!isSpaceDown) {
+        isSpaceDown = true;
+        reports?.space?.(true);
       }
-    },
-    keyup(event) {
-      if (event.key === ' ') {
-        event.preventDefault();
 
-        if (isSpaceDown) {
-          releaseSpace();
-          activator.click();
-        }
-      }
-    },
-    blur: releaseSpace,
-    // A `click` aimed at the host has no activation target: nothing is an
-    // ancestor of the host in its shadow tree. It is replaced by the
-    // activator's, unless a listener has cancelled it.
-    click: [
-      (event) => {
-        if (event.composedPath()[0] !== host || event.defaultPrevented) {
-          return;
-        }
-
-        // `preventDefault` keeps a form-associated host from submitting its
-        // form beside the activator's click.
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        activator.click();
-      },
-      { capture: true },
-    ],
+      toggleState(innards, 'pressed', true);
+    } else if (keys.includes(event.key)) {
+      // The activator's own key activation doesn't run beside it.
+      event.preventDefault();
+      activator.click();
+    }
   });
+  host.addEventListener('keyup', (event) => {
+    if (event.key === ' ') {
+      event.preventDefault();
+
+      if (isSpaceDown) {
+        releaseSpace();
+        activator.click();
+      }
+    }
+  });
+  host.addEventListener('blur', releaseSpace);
+  // A `click` aimed at the host has no activation target: nothing is an
+  // ancestor of the host in its shadow tree. It is replaced by the
+  // activator's, unless a listener has cancelled it.
+  host.addEventListener(
+    'click',
+    (event) => {
+      if (event.composedPath()[0] !== host || event.defaultPrevented) {
+        return;
+      }
+
+      // `preventDefault` keeps a form-associated host from submitting its
+      // form beside the activator's click.
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      activator.click();
+    },
+    { capture: true },
+  );
 
   // A press that focuses the activator, as a press focuses a button, focuses
   // the host instead. A pointer moved the focus, so the host draws no ring.
@@ -252,32 +250,19 @@ export function useCheckableBehavior(
   // that lost focus during its `focus`. Outside the shadow tree, the host is
   // then the target of the press's `focus` and `focusin`, and the move from
   // the activator to the host fires nothing there.
-  useEvents(
-    host,
-    {
-      focusin() {
-        host.focus();
-      },
-    },
-    activator,
-  );
+  activator.addEventListener('focusin', () => {
+    host.focus();
+  });
 
   // The activator's command runs as a native button's activation behaviour:
   // once its `click` has finished dispatching, whatever stopped its
   // propagation, and only if no listener cancelled it. So `input` and `change`
-  // fire where a native checkbox fires them.
-  useEvents(
-    host,
-    {
-      command() {
-        if (firesWhenChecked || !host.checked) {
-          host.dispatchEvent(
-            new Event('input', { bubbles: true, composed: true }),
-          );
-          host.dispatchEvent(new Event('change', { bubbles: true }));
-        }
-      },
-    },
-    activator,
-  );
+  // fire where a native checkbox fires them, and not while the host is out of
+  // the document, where a native checkbox fires neither.
+  activator.addEventListener('command', () => {
+    if (host.isConnected && (firesWhenChecked || !host.checked)) {
+      host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      host.dispatchEvent(new Event('change', { bubbles: true }));
+    }
+  });
 }

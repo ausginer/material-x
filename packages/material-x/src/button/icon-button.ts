@@ -1,3 +1,4 @@
+import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
 import { useFormActivation } from '@ydinjs/core/controllers/useFormActivation.js';
 import {
   ControlledElement,
@@ -70,7 +71,8 @@ export default class IconButton extends IconButtonConstructor {
       root.querySelector<HTMLElement>('.ripple')!,
     );
     useIconButtonCore(this);
-    useFormActivation(this);
+    useClickActivation(this, target);
+    useFormActivation(this, target);
   }
 }
 

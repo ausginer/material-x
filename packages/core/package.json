@@ -28,10 +28,6 @@
       "types": "./controllers/useCSSProps.d.ts",
       "default": "./controllers/useCSSProps.js"
     },
-    "./controllers/useEvents.js": {
-      "types": "./controllers/useEvents.d.ts",
-      "default": "./controllers/useEvents.js"
-    },
     "./controllers/useFormActivation.js": {
       "types": "./controllers/useFormActivation.d.ts",
       "default": "./controllers/useFormActivation.js"
@@ -48,10 +44,6 @@
       "types": "./controllers/useIntersectionObserver.d.ts",
       "default": "./controllers/useIntersectionObserver.js"
     },
-    "./controllers/useKeyboard.js": {
-      "types": "./controllers/useKeyboard.d.ts",
-      "default": "./controllers/useKeyboard.js"
-    },
     "./controllers/useMutationObserver.js": {
       "types": "./controllers/useMutationObserver.d.ts",
       "default": "./controllers/useMutationObserver.js"
@@ -67,10 +59,6 @@
     "./controllers/useShadowDOM.js": {
       "types": "./controllers/useShadowDOM.d.ts",
       "default": "./controllers/useShadowDOM.js"
-    },
-    "./controllers/useSlot.js": {
-      "types": "./controllers/useSlot.d.ts",
-      "default": "./controllers/useSlot.js"
     },
     "./element.js": {
       "types": "./element.d.ts",

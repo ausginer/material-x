@@ -1,10 +1,8 @@
 import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
-import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
@@ -374,8 +372,8 @@ export default class Select extends SelectConstructor {
       sync();
     });
     useMutationObserver(this, sync, OBSERVED);
-    useSlot(this, labelSlot, sync);
-    useSlot(this, supportSlot, sync);
+    labelSlot.addEventListener('slotchange', sync);
+    supportSlot.addEventListener('slotchange', sync);
 
     useAttributes(this, {
       value: update,
@@ -405,119 +403,113 @@ export default class Select extends SelectConstructor {
       }
     });
 
-    useEvents(
-      this,
-      {
-        beforetoggle: (event) => {
-          const willOpen = event.newState === 'open';
+    menu.addEventListener('beforetoggle', (event) => {
+      const willOpen = event.newState === 'open';
 
-          toggleState(innards, 'open', willOpen);
-          innards.ariaExpanded = String(willOpen);
+      toggleState(innards, 'open', willOpen);
+      innards.ariaExpanded = String(willOpen);
 
-          if (!willOpen) {
-            active.set(null);
-          }
-        },
-      },
-      menu,
-    );
+      if (!willOpen) {
+        active.set(null);
+      }
+    });
 
-    useEvents(this, {
-      keydown: (event) => {
-        if (event.ctrlKey || event.metaKey) {
-          return;
-        }
+    this.addEventListener('keydown', (event) => {
+      if (event.ctrlKey || event.metaKey) {
+        return;
+      }
 
-        const { key, altKey } = event;
-        const enabled = getEnabled();
+      const { key, altKey } = event;
+      const enabled = getEnabled();
 
-        if (!isOpen()) {
-          if (
-            altKey
-              ? key === 'ArrowDown'
-              : ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(key)
-          ) {
-            open();
-          } else if (!altKey && (key === 'Home' || key === 'End')) {
-            open(enabled.at(key === 'Home' ? 0 : -1));
-          } else if (isCharacter(event)) {
-            open(typeahead.find(key, event.timeStamp, enabled, selected));
-          } else {
-            return;
-          }
-
-          event.preventDefault();
-          return;
-        }
-
-        if (key === 'Tab') {
-          // Focus moves on, as the default action of the key.
-          choose(active.active);
-          return;
-        }
-
-        if (altKey ? key === 'ArrowUp' : key === 'Enter') {
-          choose(active.active);
-        } else if (key === ' ' && !typeahead.isTyping(event.timeStamp)) {
-          choose(active.active);
-        } else if (altKey) {
-          return;
-        } else if (Object.hasOwn(MOVES, key)) {
-          active.move(enabled, MOVES[key]!);
+      if (!isOpen()) {
+        if (
+          altKey
+            ? key === 'ArrowDown'
+            : ['ArrowDown', 'ArrowUp', 'Enter', ' '].includes(key)
+        ) {
+          open();
+        } else if (!altKey && (key === 'Home' || key === 'End')) {
+          open(enabled.at(key === 'Home' ? 0 : -1));
         } else if (isCharacter(event)) {
-          const match = typeahead.find(
-            key,
-            event.timeStamp,
-            enabled,
-            active.active ?? undefined,
-          );
-
-          if (match) {
-            active.set(match);
-          }
+          open(typeahead.find(key, event.timeStamp, enabled, selected));
         } else {
-          // `Escape` is the popover's close request.
           return;
         }
 
         event.preventDefault();
-      },
-      pointerdown: () => {
-        wasOpen = isOpen();
-      },
-      click: (event) => {
-        const path = event.composedPath();
-        const option = path.find(
-          (node): node is Option =>
-            node instanceof Option && options.includes(node),
+        return;
+      }
+
+      if (key === 'Tab') {
+        // Focus moves on, as the default action of the key.
+        choose(active.active);
+        return;
+      }
+
+      if (altKey ? key === 'ArrowUp' : key === 'Enter') {
+        choose(active.active);
+      } else if (key === ' ' && !typeahead.isTyping(event.timeStamp)) {
+        choose(active.active);
+      } else if (altKey) {
+        return;
+      } else if (Object.hasOwn(MOVES, key)) {
+        active.move(enabled, MOVES[key]!);
+      } else if (isCharacter(event)) {
+        const match = typeahead.find(
+          key,
+          event.timeStamp,
+          enabled,
+          active.active ?? undefined,
         );
-        const pressedOpen = wasOpen;
 
-        wasOpen = false;
+        if (match) {
+          active.set(match);
+        }
+      } else {
+        // `Escape` is the popover's close request.
+        return;
+      }
 
-        if (option) {
-          if (isEnabled(option)) {
-            choose(option);
-          }
-        } else if (
-          // A label's activation has the host as its target, and a press on
-          // the menu's own box isn't a press on the field.
-          path[0] !== this &&
-          !path.includes(menu) &&
-          !pressedOpen
-        ) {
-          open();
+      event.preventDefault();
+    });
+    this.addEventListener('pointerdown', () => {
+      wasOpen = isOpen();
+    });
+    this.addEventListener('click', (event) => {
+      const path = event.composedPath();
+      const option = path.find(
+        (node): node is Option =>
+          node instanceof Option && options.includes(node),
+      );
+      const pressedOpen = wasOpen;
+
+      wasOpen = false;
+
+      if (option) {
+        if (isEnabled(option)) {
+          choose(option);
         }
-      },
-      focusout: (event) => {
-        if (
-          isOpen() &&
-          // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-          !this.contains(event.relatedTarget as Node | null)
-        ) {
-          menu.hidePopover();
-        }
-      },
+      } else if (
+        // A label's activation has the host as its target, and a press on
+        // the menu's own box isn't a press on the field. A menu that is out
+        // of the document can't be shown.
+        this.isConnected &&
+        path[0] !== this &&
+        !path.includes(menu) &&
+        !pressedOpen
+      ) {
+        open();
+      }
+    });
+    this.addEventListener('focusout', (event) => {
+      if (
+        isOpen() &&
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+        !this.contains(event.relatedTarget as Node | null)
+      ) {
+        menu.hidePopover();
+      }
     });
 
     // TODO: Remove when :has-slotted and :host:has() are baseline.

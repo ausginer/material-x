@@ -563,3 +563,34 @@ describe('mx-tooltip describes its anchor (T19)', () => {
     },
   );
 });
+
+/** Records the errors that listeners report while `run` runs. */
+function recordErrors(run: () => void): unknown[] {
+  const errors: unknown[] = [];
+  const onError = (event: ErrorEvent) => {
+    errors.push(event.error);
+  };
+
+  window.addEventListener('error', onError);
+  try {
+    run();
+  } finally {
+    window.removeEventListener('error', onError);
+  }
+
+  return errors;
+}
+
+describe('a persistent rich tooltip out of the document', () => {
+  it('should report no error at a click() of its anchor', async () => {
+    const host = await createRichTooltip({ persistent: true });
+    host.remove();
+    const anchor = anchorOf(host);
+
+    expect(
+      recordErrors(() => {
+        anchor.click();
+      }),
+    ).toStrictEqual([]);
+  });
+});

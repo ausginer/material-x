@@ -1,3 +1,4 @@
+import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
 import { useFormActivation } from '@ydinjs/core/controllers/useFormActivation.js';
 import {
   ControlledElement,
@@ -85,7 +86,8 @@ export default class Button extends ButtonConstructor {
     );
     useNameable(this, target);
     useTypeable(this, target);
-    useFormActivation(this);
+    useClickActivation(this, target);
+    useFormActivation(this, target);
   }
 }
 

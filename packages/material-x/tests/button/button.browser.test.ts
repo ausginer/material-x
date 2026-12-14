@@ -360,3 +360,104 @@ describe.runIf(server.browser === 'chromium')(
     });
   },
 );
+
+type FormFixture = Readonly<{
+  button: HTMLElementTagNameMap['mx-button'];
+  form: HTMLFormElement;
+  input: HTMLInputElement;
+  /** The submitter of each `submit` event that the form receives. */
+  submitters: Array<HTMLElement | null>;
+}>;
+
+/** An `mx-button` of `type` in a form with a changed input, not connected. */
+function createFormButton(type: 'submit' | 'reset'): FormFixture {
+  const form = document.createElement('form');
+  const input = document.createElement('input');
+  const button = document.createElement('mx-button');
+  const submitters: Array<HTMLElement | null> = [];
+
+  button.setAttribute('type', type);
+  input.defaultValue = 'initial';
+  input.value = 'changed';
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    submitters.push(event.submitter);
+  });
+  form.append(input, button);
+
+  return { button, form, input, submitters };
+}
+
+describe("mx-button's form activation", () => {
+  it('should not submit the form for a click that a listener added after the connection cancelled', () => {
+    const { button, form, submitters } = createFormButton('submit');
+    document.body.append(form);
+    button.addEventListener('click', (event) => {
+      event.preventDefault();
+    });
+
+    button.click();
+
+    expect(submitters).toStrictEqual([]);
+  });
+
+  it('should submit nothing at a click() while its form is out of the document', () => {
+    const { button, submitters } = createFormButton('submit');
+
+    button.click();
+
+    expect(submitters).toStrictEqual([]);
+  });
+
+  it("should leave no submitter for the form's requestSubmit() after a click() while out of the document", () => {
+    const { button, form, submitters } = createFormButton('submit');
+    button.click();
+    document.body.append(form);
+
+    form.requestSubmit();
+
+    expect(submitters).toStrictEqual([null]);
+  });
+
+  it("should leave the form's values at a click() of type reset while out of the document", () => {
+    const { button, input } = createFormButton('reset');
+
+    button.click();
+
+    expect(input.value).toBe('changed');
+  });
+});
+
+/** Records the errors that listeners report while `run` runs. */
+function recordErrors(run: () => void): unknown[] {
+  const errors: unknown[] = [];
+  const onError = (event: ErrorEvent) => {
+    errors.push(event.error);
+  };
+
+  window.addEventListener('error', onError);
+  try {
+    run();
+  } finally {
+    window.removeEventListener('error', onError);
+  }
+
+  return errors;
+}
+
+describe.each(['mx-button', 'mx-icon-button'] as const)(
+  '%s out of the document',
+  (tag) => {
+    it('should report no error at a click()', () => {
+      const element = document.createElement(tag);
+      document.body.append(element);
+      element.remove();
+
+      expect(
+        recordErrors(() => {
+          element.click();
+        }),
+      ).toStrictEqual([]);
+    });
+  },
+);
