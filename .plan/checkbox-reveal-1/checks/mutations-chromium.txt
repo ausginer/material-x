@@ -1,0 +1,38 @@
+#741 mutation runs, Chromium, in packages/material-x and packages/site of material-x/checkbox-reveal-1.
+Each mutation was applied by hand to the working tree and reverted. Only the failing rows and the counts are kept.
+
+## M1: main.styles.css as at 2488572dd (the state-bound reveals with forwards), checkbox.ts at the head — tests/checkbox/checkbox.browser.test.ts. The run had 27 rows: the same-task row was added after it
+
+× should run no animation on a box checked in the page's markup 743ms
+     × should run no animation on a box that a script creates checked before connecting it 565ms
+     × should run no animation on a box checked that is taken out during its reveal and connected again 410ms
+     × should run no animation on a box checked that upgrades with a declarative root 364ms
+     × should run no animation on a box indeterminate in the page's markup 330ms
+     × should run no animation on a box that a script creates indeterminate before connecting it 342ms
+     × should run no animation on a box indeterminate that is taken out during its reveal and connected again 373ms
+     × should run no animation on a box indeterminate that upgrades with a declarative root 348ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  8 failed | 19 passed (27)
+
+## M1: the same sheet — packages/site tests/rows/snapshot-fixture.node.test.ts
+
+× should run no animation in either box's root before the definitions load 766ms
+     × should run no animation in either box's root from the upgrade until the page rests 755ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:338 > #741: the marks of a checked and an indeterminate checkbox, on the fixture > should run no animation in either box's root before the definitions load
+ FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:355 > #741: the marks of a checked and an indeterminate checkbox, on the fixture > should run no animation in either box's root from the upgrade until the page rests
+      Tests  2 failed | 34 passed (36)
+
+## M2: checkbox.ts at the head without the disconnected callback's two toggleState calls — tests/checkbox/checkbox.browser.test.ts (27 rows)
+
+× should run no animation on a box checked that is taken out during its reveal and connected again 504ms
+     × should run no animation on a box indeterminate that is taken out during its reveal and connected again 365ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 25 passed (27)
+
+## M3: checkbox.ts at the head with isDrawn set in the connected callback instead of a frame after it — tests/checkbox/checkbox.browser.test.ts (29 rows)
+
+× should run no animation on a box that a script sets checked in the task that connects it 438ms
+     × should run no animation on a box that a script sets indeterminate in the task that connects it 333ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 27 passed (29)
