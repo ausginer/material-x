@@ -1,17 +1,39 @@
 # The docked search view stays in the window — implementation report
 
-**Implemented on 2026-12-15 by the implementer,** on `material-x/search-view-window-1`, for [#770](https://github.com/ausginer/material-x/issues/770) r2, from the [plan](search-view-window-plan.md) and [`repo:RD-113`](../decisions/RD-113.md) property 6 at `d7be3ac4b`.
+**Implemented on 2026-12-15 by the implementer,** on `material-x/search-view-window-1`, for [#770](https://github.com/ausginer/material-x/issues/770) r2, from the [plan](search-view-window-plan.md) and [`repo:RD-113`](../decisions/RD-113.md) property 6 at `d7be3ac4b`. **Changed the same day** for #770 r4 and the plan's [_The feature proof's findings_](search-view-window-plan.md#the-feature-proofs-findings) at `6a95926b0`.
+
+**One point is open: the docked visual row doesn't match its committed image with the fixture that the plan rules.** See [_The stop on the docked visual row_](#the-stop-on-the-docked-visual-row).
 
 ## What is implemented
 
 - **The placement,** as the plan's Design has it, in `src/search/search-view.ts`, `search-view.tpl.html` and `styles/view/main.styles.css`. The view reads the anchor's top and centre from `.anchor`, an element of its template that is `hidden` but during a read.
-- **The rows:** 37 in `tests/search/search-view-window.browser.test.ts`, for each witness of the issue. The row for a removed view watches `.anchor`.
+- **The rows:** 45 in `tests/search/search-view-window.browser.test.ts`, for each witness of the issue. The row for a removed view watches `.anchor`.
 - **The documentation:** `src/search/search.mdx`, section _Layouts_, and the view's JSDoc.
 
 Choices that the plan didn't name:
 
-- **The `resize` listener is on the window of the host's document,** while the host is connected. It reads only while a docked view is open.
-- **A row that the issue doesn't name:** the page scrolls and `layout` docks the view again in one task. It is the only row that fails when `.anchor` keeps its box between reads. The plan says that the box only during a read is what makes the read fresh in Chromium. With the box kept, the [probe](probes/kept-box.browser.test.ts.txt) reads the right place once a frame has passed since the scroll, and the old place in one task with the scroll, in the three engines ([readings](checks/kept-box.txt)). The row fails in Chromium and Firefox with that mutation, and passes in WebKit. Why WebKit passes it wasn't read.
+- **The `resize` listener is on the window of the host's document,** while the host is connected. It reads only while a docked view is open, in the two frames after the event.
+
+## The feature proof's findings
+
+- **The merge of `origin/main`** at `325b52aae` is `39a29e7ae`. Its one conflict was the imports of `search-view.ts`. The `keydown` and `close` listeners are `main`'s, added once at construction, and the window's `resize` listener follows the connection.
+- **proof-1:** the docked rows' page has no padding above and below the frame. The header is over its bar, at the same place as in the committed images, and the docked row's image still differs. That is the stop below.
+- **proof-2:** the lengths that the view reads are divided by the dialog's zoom, which is the measured element's width over 100px. The height's bound is `200%`. Four rows.
+- **proof-3:** the place is read in the next frame and in the one after, after an opening, a docking and a `resize` event. An opening and a docking also read it at once. Four rows.
+- **proof-4:** the row that docks the view in the task that scrolled the page reads the header in that task. Its comment says why WebKit passes it when the element keeps its box.
+
+## The stop on the docked visual row
+
+**`search-view-docked.png` can't match the ruled fixture.** In the committed image the page is scrolled by 24px, because the screenshot scrolled it, so the top app bar is in its state `scrolled` and has that state's colour. The ruled fixture has nothing to scroll, so the app bar has its colour at rest. The plan's reading _V_ is of places, and not of colours. The plan has the implementer stop here, and no baseline was changed. The fixture on the branch is the ruled one.
+
+Read on this machine, with each unequal pixel counted ([readings](checks/docked-visual-rows.txt), [probe](probes/docked-visual-rows.browser.test.ts.txt)):
+
+| Fixture | `search-view-docked.png` | `search-view-docked-forced-colors.png` |
+| --- | --- | --- |
+| as ruled | 53874, in rows 0 to 264 | 1743, in rows 4 to 268 |
+| the body's padding kept, and the page scrolled to its end before the view opens | 1587, in rows 22 to 41 | 1713, in rows 22 to 41 |
+
+Rows 22 to 41 are the line of text in the bar, where this machine may draw the glyphs unlike GitHub's runner. That cause wasn't read. The second fixture is a candidate for the architect and isn't on the branch. It keeps the app bar's state `scrolled`, and the screenshot has nothing left to scroll. In the forced colors row the two fixtures differ by 30 pixels outside those rows, and why wasn't read. Only `verify` can say whether either passes.
 
 ## The stop at `28dbbc0e1`
 
@@ -19,32 +41,46 @@ The first implementation measured the dialog, as the plan then said. Once the pa
 
 ## Verification
 
-- **The final source and rows,** `tests/search`, `tests/core/hidden.browser.test.ts` and `tests/private-properties.browser.test.ts`, without the visual rows: Chromium 680 passed; Firefox 674 passed, 6 skipped; WebKit 673 passed, 7 skipped. The docked rows of `search-view.spec.browser.test.ts` are unchanged.
+At the final source and rows, in Chromium:
+
+- **`tests/search`, `tests/core/hidden.browser.test.ts` and `tests/private-properties.browser.test.ts`,** without the visual rows: 688 passed. The docked rows of `search-view.spec.browser.test.ts` are unchanged.
 - **Format, lint and typecheck:** no error. ESLint ignores the CSS and HTML files. `search.mdx` has no formatter.
-- **Witnesses** ([readings](checks/witnesses.txt)), as the number of rows that fail:
+- **Witnesses** ([readings](checks/findings-witnesses.txt)), as the number that fail of the 163 rows of the window file and the view's spec file:
 
-| Source                                  | Chromium | Firefox | WebKit |
-| --------------------------------------- | -------- | ------- | ------ |
-| as at 07cf6d937                         | 25       | 25      | 27     |
-| as at 28dbbc0e1, which reads the dialog | 4        | 1       | 1      |
-| the element keeps its box between reads | 1        | 1       | 0      |
-| the insets without bounds               | 18       | 18      | 18     |
-| the place never read                    | 6        | 12      | 6      |
-| the height not limited by the room      | 3        | 3       | 3      |
-| no read at a resize                     | 2        | 3       | 2      |
-| no read when layout docks               | 1        | 2       | 1      |
-| an open view read again by showModal()  | 1        | 1       | 1      |
-| the listener kept after a removal       | 1        | 1       | 1      |
-| a view without a box read               | 1        | 1       | 1      |
+| Source                                                | Rows that fail |
+| ----------------------------------------------------- | -------------- |
+| as at f8ff7ca4f, with main merged                     | 8              |
+| unmutated                                             | 0              |
+| resize read once in the next frame                    | 1              |
+| no later reads: the place is read in the event        | 4              |
+| no read in the next frames at an opening or a docking | 2              |
+| no read at once at an opening or a docking            | 1              |
+| no listener for the resize                            | 4              |
+| the lengths not divided by the zoom                   | 3              |
+| 200dvh for 200%                                       | 1              |
+| the element keeps its box between reads               | 1              |
+| an open view read again by showModal()                | 1              |
+| the listener kept after a removal                     | 1              |
+| a view without a box read                             | 1              |
 
-The first three lines were read with the 37 rows, the unmutated source's included, which fails none. The others were read with 36, before the last row was added. Each mutation but the one above fails a row in each engine.
+At `f8ff7ca4f`, each of the eight rows for proof-2 and proof-3 fails. The row for a frame callback is the one that fails when a resize reads only in the next frame, as #770 asks.
+
+**Before the findings,** the three engines ran the first 37 rows, with the mutations of the sheet's bounds and height ([readings](checks/witnesses.txt)). The feature proof repeated them.
 
 ## Size
 
-`search/search-view` is 224 bytes larger after Brotli than before the unit, 4234 to 4458, and `complete` 186 bytes, 54717 to 54903. The architect's scratch patch read 4467 and 54857. The unit has no ceiling.
+After Brotli, in bytes, at `origin/main` at `325b52aae` and with this branch's `src/search`:
+
+| Row                  | `main` | This branch | Difference |
+| -------------------- | ------ | ----------- | ---------- |
+| `search/search-view` | 4120   | 4418        | 298        |
+| `complete`           | 54648  | 54936       | 288        |
+
+Before the findings the two differences were 224 and 186. Rows whose source didn't change differ by up to 54 bytes between the two builds, so a part of `complete`'s difference may be that. The unit has no ceiling.
 
 ## Not run
 
-- The visual rows, which run only in CI. None is expected to change.
+- The visual rows as such, which run only in CI. The stop above has what was read of the docked ones here.
+- Firefox and WebKit after the findings, which CI runs.
 - The suites outside the files above, which CI runs.
-- Safari, a window with classic scrollbars, page zoom and pinch zoom.
+- Safari, a window with classic scrollbars, the browser's page zoom and pinch zoom.
