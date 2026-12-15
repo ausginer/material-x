@@ -1,0 +1,3 @@
+ Test Files  12 passed (12)
+      Tests  1071 passed | 18 skipped (1089)
+   Duration  139.54s (tests 97%, import 2%, worker 2%)

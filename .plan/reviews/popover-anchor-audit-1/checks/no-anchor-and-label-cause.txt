@@ -1,0 +1,139 @@
+An mx-menu with no anchor at several places of the page, and #768's cause taken apart.
+Read 2026-12-15 at 8c8f00802, whose source is e148763e1's. The probe is ../probes/no-anchor-and-label-cause.browser.test.ts.txt, copied to packages/material-x/tests/menu/ and run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Boxes are x y width height.
+
+== chromium
+# proof-d Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+tester body padding 24px, margin 0px, display block
+no anchor, body padding as the tester has, no rule, a child of the body after an absolute box: menu 0 0 114.72 92
+no anchor, body padding as the tester has, no rule, a child of the body after a 300px block: menu 0 0 114.72 92
+no anchor, body padding as the tester has, no rule, in an absolute box at 400 200: menu 0 0 114.72 92
+no anchor, body padding as the tester has, no rule, in a block padded 150px: menu 0 0 114.72 92
+no anchor, body padding as the tester has, no rule, in a flex row after a 200px item: menu 0 0 114.72 92
+no anchor, body padding as the tester has, center, a child of the body after an absolute box: menu 0 0 114.72 92
+no anchor, body padding as the tester has, center, a child of the body after a 300px block: menu 0 0 114.72 92
+no anchor, body padding as the tester has, center, in an absolute box at 400 200: menu 0 0 114.72 92
+no anchor, body padding as the tester has, center, in a block padded 150px: menu 0 0 114.72 92
+no anchor, body padding as the tester has, center, in a flex row after a 200px item: menu 0 0 114.72 92
+no anchor, body padding as the tester has, bottom right, a child of the body after an absolute box: menu 0 0 114.72 92
+no anchor, body padding as the tester has, bottom right, a child of the body after a 300px block: menu 0 0 114.72 92
+no anchor, body padding as the tester has, bottom right, in an absolute box at 400 200: menu 0 0 114.72 92
+no anchor, body padding as the tester has, bottom right, in a block padded 150px: menu 0 0 114.72 92
+no anchor, body padding as the tester has, bottom right, in a flex row after a 200px item: menu 0 0 114.72 92
+no anchor, body padding 0, no rule, a child of the body after an absolute box: menu 0 0 114.72 92
+no anchor, body padding 0, no rule, a child of the body after a 300px block: menu 0 0 114.72 92
+no anchor, body padding 0, no rule, in an absolute box at 400 200: menu 0 0 114.72 92
+no anchor, body padding 0, no rule, in a block padded 150px: menu 0 0 114.72 92
+no anchor, body padding 0, no rule, in a flex row after a 200px item: menu 0 0 114.72 92
+no anchor, body padding 0, center, a child of the body after an absolute box: menu 0 0 114.72 92
+no anchor, body padding 0, center, a child of the body after a 300px block: menu 0 0 114.72 92
+no anchor, body padding 0, center, in an absolute box at 400 200: menu 0 0 114.72 92
+no anchor, body padding 0, center, in a block padded 150px: menu 0 0 114.72 92
+no anchor, body padding 0, center, in a flex row after a 200px item: menu 0 0 114.72 92
+no anchor, body padding 0, bottom right, a child of the body after an absolute box: menu 0 0 114.72 92
+no anchor, body padding 0, bottom right, a child of the body after a 300px block: menu 0 0 114.72 92
+no anchor, body padding 0, bottom right, in an absolute box at 400 200: menu 0 0 114.72 92
+no anchor, body padding 0, bottom right, in a block padded 150px: menu 0 0 114.72 92
+no anchor, body padding 0, bottom right, in a flex row after a 200px item: menu 0 0 114.72 92
+source = chip host, menu beside the chip at 400 200: menu 0 0 114.72 92
+768 menu, as shipped: button 1229.63 200 46.38 21; menu 1229.63 221 50.38 92
+768 select, as shipped: field 1070 200 200 56; menu 1070 256 210 48
+768 menu, the label not clipped: button 1229.63 200 46.38 21; menu 1229.63 221 50.38 92
+768 select, the label not clipped: field 1070 200 200 56; menu 1070 256 210 48
+768 menu, the column minimum auto: button 1229.63 200 46.38 21; menu 1229.63 221 50.38 92
+768 select, the column minimum auto: field 1070 200 200 56; menu 1070 256 210 48
+768 menu, both: button 1229.63 200 46.38 21; menu 1161.28 221 114.72 92
+768 select, both: field 1070 200 200 56; menu 927.48 256 342.52 48
+768 menu, the column minimum max-content, the label clipped: button 1229.63 200 46.38 21; menu 1161.28 221 114.72 92
+768 select, the column minimum max-content, the label clipped: field 1070 200 200 56; menu 927.48 256 342.52 48
+
+== firefox
+# proof-d Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+tester body padding 24px, margin 0px, display block
+no anchor, body padding as the tester has, no rule, a child of the body after an absolute box: menu 24 24 114.72 92
+no anchor, body padding as the tester has, no rule, a child of the body after a 300px block: menu 24 324 114.72 92
+no anchor, body padding as the tester has, no rule, in an absolute box at 400 200: menu 400 200 114.72 92
+no anchor, body padding as the tester has, no rule, in a block padded 150px: menu 174 174 114.72 92
+no anchor, body padding as the tester has, no rule, in a flex row after a 200px item: menu 24 24 114.72 92
+no anchor, body padding as the tester has, center, a child of the body after an absolute box: menu 24 24 114.72 92
+no anchor, body padding as the tester has, center, a child of the body after a 300px block: menu 24 324 114.72 92
+no anchor, body padding as the tester has, center, in an absolute box at 400 200: menu 400 200 114.72 92
+no anchor, body padding as the tester has, center, in a block padded 150px: menu 174 174 114.72 92
+no anchor, body padding as the tester has, center, in a flex row after a 200px item: menu 24 24 114.72 92
+no anchor, body padding as the tester has, bottom right, a child of the body after an absolute box: menu 24 24 114.72 92
+no anchor, body padding as the tester has, bottom right, a child of the body after a 300px block: menu 24 324 114.72 92
+no anchor, body padding as the tester has, bottom right, in an absolute box at 400 200: menu 400 200 114.72 92
+no anchor, body padding as the tester has, bottom right, in a block padded 150px: menu 174 174 114.72 92
+no anchor, body padding as the tester has, bottom right, in a flex row after a 200px item: menu 24 24 114.72 92
+no anchor, body padding 0, no rule, a child of the body after an absolute box: menu 0 0 114.72 92
+no anchor, body padding 0, no rule, a child of the body after a 300px block: menu 0 300 114.72 92
+no anchor, body padding 0, no rule, in an absolute box at 400 200: menu 400 200 114.72 92
+no anchor, body padding 0, no rule, in a block padded 150px: menu 150 150 114.72 92
+no anchor, body padding 0, no rule, in a flex row after a 200px item: menu 0 0 114.72 92
+no anchor, body padding 0, center, a child of the body after an absolute box: menu 0 0 114.72 92
+no anchor, body padding 0, center, a child of the body after a 300px block: menu 0 300 114.72 92
+no anchor, body padding 0, center, in an absolute box at 400 200: menu 400 200 114.72 92
+no anchor, body padding 0, center, in a block padded 150px: menu 150 150 114.72 92
+no anchor, body padding 0, center, in a flex row after a 200px item: menu 0 0 114.72 92
+no anchor, body padding 0, bottom right, a child of the body after an absolute box: menu 0 0 114.72 92
+no anchor, body padding 0, bottom right, a child of the body after a 300px block: menu 0 300 114.72 92
+no anchor, body padding 0, bottom right, in an absolute box at 400 200: menu 400 200 114.72 92
+no anchor, body padding 0, bottom right, in a block padded 150px: menu 150 150 114.72 92
+no anchor, body padding 0, bottom right, in a flex row after a 200px item: menu 0 0 114.72 92
+source = chip host, menu beside the chip at 400 200: menu 400 232 114.72 92
+768 menu, as shipped: button 1234.47 200 41.53 23; menu 1234.47 223 45.53 92
+768 select, as shipped: field 1070 200 200 56; menu 1070 256 210 48
+768 menu, the label not clipped: button 1234.47 200 41.53 23; menu 1234.47 223 45.53 92
+768 select, the label not clipped: field 1070 200 200 56; menu 1070 256 210 48
+768 menu, the column minimum auto: button 1234.47 200 41.53 23; menu 1234.47 223 45.53 92
+768 select, the column minimum auto: field 1070 200 200 56; menu 1070 256 210 48
+768 menu, both: button 1234.47 200 41.53 23; menu 1161.28 223 114.72 92
+768 select, both: field 1070 200 200 56; menu 927.4 256 342.6 48
+768 menu, the column minimum max-content, the label clipped: button 1234.47 200 41.53 23; menu 1161.28 223 114.72 92
+768 select, the column minimum max-content, the label clipped: field 1070 200 200 56; menu 927.4 256 342.6 48
+
+== webkit
+# proof-d Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+tester body padding 24px, margin 0px, display block
+no anchor, body padding as the tester has, no rule, a child of the body after an absolute box: menu 24 24 114.72 91.86
+no anchor, body padding as the tester has, no rule, a child of the body after a 300px block: menu 0 0 114.72 91.86
+no anchor, body padding as the tester has, no rule, in an absolute box at 400 200: menu 400 200 114.72 91.86
+no anchor, body padding as the tester has, no rule, in a block padded 150px: menu 174 174 114.72 91.86
+no anchor, body padding as the tester has, no rule, in a flex row after a 200px item: menu 24 24 114.72 91.86
+no anchor, body padding as the tester has, center, a child of the body after an absolute box: menu 0 0 114.72 91.9
+no anchor, body padding as the tester has, center, a child of the body after a 300px block: menu 0 0 114.72 91.93
+no anchor, body padding as the tester has, center, in an absolute box at 400 200: menu 400 200 114.72 91.87
+no anchor, body padding as the tester has, center, in a block padded 150px: menu 174 174 114.72 91.87
+no anchor, body padding as the tester has, center, in a flex row after a 200px item: menu 24 24 114.72 91.86
+no anchor, body padding as the tester has, bottom right, a child of the body after an absolute box: menu 0 0 114.72 91.87
+no anchor, body padding as the tester has, bottom right, a child of the body after a 300px block: menu 0 0 114.72 91.87
+no anchor, body padding as the tester has, bottom right, in an absolute box at 400 200: menu 400 200 114.72 91.86
+no anchor, body padding as the tester has, bottom right, in a block padded 150px: menu 174 174 114.72 91.86
+no anchor, body padding as the tester has, bottom right, in a flex row after a 200px item: menu 24 24 114.72 91.88
+no anchor, body padding 0, no rule, a child of the body after an absolute box: menu 0 0 114.72 91.86
+no anchor, body padding 0, no rule, a child of the body after a 300px block: menu 0 0 114.72 91.88
+no anchor, body padding 0, no rule, in an absolute box at 400 200: menu 400 200 114.72 91.88
+no anchor, body padding 0, no rule, in a block padded 150px: menu 150 150 114.72 91.86
+no anchor, body padding 0, no rule, in a flex row after a 200px item: menu 0 0 114.72 91.87
+no anchor, body padding 0, center, a child of the body after an absolute box: menu 0 0 114.72 91.86
+no anchor, body padding 0, center, a child of the body after a 300px block: menu 0 0 114.72 91.87
+no anchor, body padding 0, center, in an absolute box at 400 200: menu 400 200 114.72 91.88
+no anchor, body padding 0, center, in a block padded 150px: menu 150 150 114.72 91.87
+no anchor, body padding 0, center, in a flex row after a 200px item: menu 0 0 114.72 91.88
+no anchor, body padding 0, bottom right, a child of the body after an absolute box: menu 0 0 114.72 91.86
+no anchor, body padding 0, bottom right, a child of the body after a 300px block: menu 0 0 114.72 91.91
+no anchor, body padding 0, bottom right, in an absolute box at 400 200: menu 400 200 114.72 91.86
+no anchor, body padding 0, bottom right, in a block padded 150px: menu 150 150 114.72 91.97
+no anchor, body padding 0, bottom right, in a flex row after a 200px item: menu 0 0 114.72 91.88
+source = chip host, menu beside the chip at 400 200: menu 400 232 114.72 91.9
+768 menu, as shipped: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 92.01
+768 select, as shipped: field 1070 200 200 56; menu 1070 256 210 48
+768 menu, the label not clipped: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 92.01
+768 select, the label not clipped: field 1070 200 200 56; menu 1070 256 210 48
+768 menu, the column minimum auto: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 92.01
+768 select, the column minimum auto: field 1070 200 200 56; menu 1070 256 210 48
+768 menu, both: button 1224.53 200 51.47 30; menu 1161.28 230 114.72 92.01
+768 select, both: field 1070 200 200 56; menu 927.47 256 342.53 48
+768 menu, the column minimum max-content, the label clipped: button 1224.53 200 51.47 30; menu 1161.28 230 114.72 92.01
+768 select, the column minimum max-content, the label clipped: field 1070 200 200 56; menu 927.47 256 342.53 48

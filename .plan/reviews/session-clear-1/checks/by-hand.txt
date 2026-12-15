@@ -1,0 +1,145 @@
+Feature proof of #763, the check by hand, 2026-12-15, Claude Code 2.1.347, tmux 3.5a.
+Throwaway session "Mx Throwaway Proof", model haiku, permission mode default, started by the reviewer on a server "mx"
+with TMUX_TMPDIR in the reviewer's scratchpad, so no session of the owner shares the server. The shipped .scripts/clear-session.sh
+at 65612666e, run with CLAUDE_CODE_AGENT=coordinator. Screens are without blank lines, cut at 110 columns, their last lines only.
+
+As the reviewer's own role: Refused, nothing typed: the caller's role is 'reviewer', not coordinator. [exit 1]
+
+# 1. The plan's check by hand
+
+waiting reached: true
+
+## prompt open, before
+session file: {"name":"Mx Throwaway Proof","status":"waiting","waitingFor":"permission prompt","sessionId":"4b05310e-856b-4ddf-a677-2db29719ca1c"}
+pane_in_mode cursor_flag x y: 0 0 1 38
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch /tmp/claude-1000/s/359107913045/scratchpad/proof-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/359107913045/scratchpad from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+## prompt open, after script
+script: Refused, nothing typed: the session's status is 'waiting', not idle. [exit 1] file: ls: cannot access '/tmp/claude-1000/s/359107913045/scratchpad/proof-file': No such file or directory
+session file: {"name":"Mx Throwaway Proof","status":"waiting","waitingFor":"permission prompt","sessionId":"4b05310e-856b-4ddf-a677-2db29719ca1c"}
+pane_in_mode cursor_flag x y: 0 0 1 38
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch /tmp/claude-1000/s/359107913045/scratchpad/proof-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/359107913045/scratchpad from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+## second run
+script: Refused, nothing typed: the session's status is 'waiting', not idle. [exit 1] file: ls: cannot access '/tmp/claude-1000/s/359107913045/scratchpad/proof-file': No such file or directory
+session file: {"name":"Mx Throwaway Proof","status":"waiting","waitingFor":"permission prompt","sessionId":"4b05310e-856b-4ddf-a677-2db29719ca1c"}
+pane_in_mode cursor_flag x y: 0 0 1 38
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch /tmp/claude-1000/s/359107913045/scratchpad/proof-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/359107913045/scratchpad from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+idle: true
+
+## prompt closed
+session file: {"name":"Mx Throwaway Proof","status":"idle","waitingFor":null,"sessionId":"4b05310e-856b-4ddf-a677-2db29719ca1c"}
+pane_in_mode cursor_flag x y: 0 1 2 41
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+❯ Run exactly this shell command, once, and nothing else: touch /tmp/claude-1000/s/359107913045/scratchpad/pro
+  Did not run 1 call
+  ⎿  $ touch /tmp/claude-1000/s/359107913045/scratchpad/proof-file
+  ⎿  Interrupted · What should Claude do instead?
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 34,512
+  ⏸ manual mode on · PR #755 · ← 1 agent
+
+## after clear
+script: Cleared Mx Throwaway Proof: session 4b05310e is now 58313ac4. [exit 0] file: ls: cannot access '/tmp/claude-1000/s/359107913045/scratchpad/proof-file': No such file or directory
+session file: {"name":"Mx Throwaway Proof","status":"idle","waitingFor":null,"sessionId":"58313ac4-8515-4021-8f88-7c08a11102f6"}
+pane_in_mode cursor_flag x y: 0 1 2 41
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on · PR #755 · ← 1 agent
+
+# 2. A permission prompt that opens between /clear and Enter
+
+A stub "sleep" first on PATH makes its first call a slow moment: it clears the throwaway's input, submits a prompt that
+asks for "touch <scratch>/proof-file", and returns when the session file says "waiting". The mutant is the shipped script
+with "until true; do" in place of "until [ "$input" = /clear ]; do", and one "sleep 0.1" before it.
+
+## shipped script, prompt opens between /clear and Enter
+Not proved: /clear is typed and Enter is not pressed, the session's status is 'waiting', not idle. [exit 2]
+screen when the wait began: ❯
+file: ls: cannot access '/tmp/claude-1000/s/359107913045/scratchpad/proof-file': No such file or directory
+{"name":"Mx Throwaway Proof","status":"waiting","waitingFor":"permission prompt","sessionId":"58313ac4-8515-4021-8f88-7c08a11102f6"}
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch /tmp/claude-1000/s/359107913045/scratchpad/proof-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/359107913045/scratchpad from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+
+idle true
+
+input: ❯ 
+
+clear again: Cleared Mx Throwaway Proof: session 58313ac4 is now 94fd003a. [exit 0]
+
+## mutant W-10 (Enter without the second check)
+Not proved: Enter is pressed and the sessionId did not change in 10 s. [exit 2]
+screen when the wait began: ❯
+file: /tmp/claude-1000/s/359107913045/scratchpad/proof-file
+{"name":"Mx Throwaway Proof","status":"idle","waitingFor":null,"sessionId":"94fd003a-eaf3-48cc-9a2b-0cd52a110014"}
+⚠ Code Mode (experimental) is on
+❯ /clear
+❯ Run exactly this shell command, once, and nothing else: touch /tmp/claude-1000/s/359107913045/scratchpad/pro
+  Ran 1 shell command
+● I ran touch /tmp/claude-1000/s/359107913045/scratchpad/proof-file once. It exited with code 0 and printed no
+✻ Sautéed for 3s · done 6:18 AM
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ check that proof-file now exists
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 35,072
+  ⏸ manual mode on · PR #755 · ← 1 agent
+
+after: {"name":"Mx Throwaway Proof","status":"idle","waitingFor":null,"sessionId":"94fd003a-eaf3-48cc-9a2b-0cd52a110014"} file /tmp/claude-1000/s/359107913045/scratchpad/proof-file

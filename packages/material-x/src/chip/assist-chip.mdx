@@ -26,7 +26,15 @@ export const usageSnippet = `<mx-chip-set aria-label="Trip actions">
   </mx-assist-chip>
   <mx-assist-chip>Get directions</mx-assist-chip>
 </mx-chip-set>`;
-export const menuSnippet = `chip.addEventListener('click', () => {
+export const menuStyleSnippet = `#remind-me::part(impl) {
+  anchor-name: --remind-me;
+}
+#remind-me-menu {
+  position-anchor: --remind-me;
+}`;
+export const menuSnippet = `const chip = document.getElementById('remind-me');
+const menu = document.getElementById('remind-me-menu');
+chip.addEventListener('click', () => {
   menu.showPopover({ source: chip });
 });`;
 
@@ -81,9 +89,17 @@ Use `elevated` only on an image or a dynamic background, where a flat chip's out
 
 ## Opening a menu
 
-The chip has nothing of its own for a popover. A `click` listener opens one, such as `mx-menu`, with the chip as its source:
+The chip has nothing of its own for a popover. The page anchors one, such as `mx-menu`, to the chip, and opens it from a `click` listener.
+
+The chip's host has no box, so `source` alone doesn't place the menu at the chip: the menu opens at the window's corner. A rule of the page gives the chip's `impl` part an `anchor-name`, and gives the menu the same name as its `position-anchor`:
+
+<Source code={menuStyleSnippet} language="css" />
+
+The listener opens the menu with the chip as its source:
 
 <Source code={menuSnippet} language="js" />
+
+The menu then opens at the chip's lower edge. Each chip with a menu has its own anchor name, or the page puts `anchor-scope` on an element that contains the chip and its menu, so that each menu takes its own chip.
 
 <Canvas of={Stories.WithMenu} />
 

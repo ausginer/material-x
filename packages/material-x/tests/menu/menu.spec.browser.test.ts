@@ -81,8 +81,19 @@ async function createMenu(
   menu.showPopover();
   await toggled;
 
-  for (const animation of menu.getAnimations()) {
-    animation.finish();
+  // In WebKit, when a rendering update ran between `showPopover()` and here,
+  // finishing the entry starts transitions of `scale` and `opacity` from the
+  // entry's values at the next style change, which `getAnimations()` makes.
+  // The loop finishes those as well, so each row reads the menu at its full
+  // scale (#754).
+  for (
+    let animations = menu.getAnimations();
+    animations.length > 0;
+    animations = menu.getAnimations()
+  ) {
+    for (const animation of animations) {
+      animation.finish();
+    }
   }
 
   // Opening focuses the first item. The rows give each item its state.

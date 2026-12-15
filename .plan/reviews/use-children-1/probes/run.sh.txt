@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# #738 feature proof: W-3's mutations (4 runs each) and W-1's r1 and upgrade, in one engine.
+# run.sh <engine>, from slot d at 1c74edfaf. Restores the sources after each mutation.
+set -uo pipefail
+e=${1:?engine}
+W=/workspaces/worktrees/d
+pkg="${W:?}/packages/material-x"
+uc="${pkg:?}/src/core/utils/useChildren.ts"
+us="${pkg:?}/src/list/useSortable.ts"
+cd "${pkg:?}"
+restore() { git -C "${W:?}" checkout -q -- "${uc:?}" "${us:?}"; }
+trap restore EXIT
+replace() { python3 -I -c 'import sys
+p, a, b = sys.argv[1:]
+s = open(p).read()
+assert s.count(a) == 1, (p, a)
+open(p, "w").write(s.replace(a, b))' "$@"; }
+w3() {
+  for i in 1 2 3 4; do
+    MX_TEST_ENGINES=$e aube exec vitest run -c vitest.config.ts --project 'browser*' tests/list/sortable-list.browser.test.ts -t 'appended during a pointer drag' 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | grep -E '^ +Tests |^\+ +"animations"|^- +"animations"' | tr '\n' ' '; echo
+  done
+}
+w1() {
+  MX_TEST_ENGINES=$e aube exec vitest run -c vitest.config.ts --project 'browser*' --reporter=verbose tests/button-group/button-group-first-frame.browser.test.ts tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | grep -E '^ +Test Files |^ +Tests |^ +× ' | sed -E 's/ [0-9]+ms$//; s/^ +× \|[^|]*\| /  × /'
+}
+echo "### $e W-3 head unmutated"; w3
+echo "### $e W-3 head, useSortable stores current without a copy"
+replace "$us" '        items = [...current];' '        items = current;'; w3; restore
+echo "### $e W-3 base sources (useChildren.ts, useSortable.ts at 3a8f000fd), unmutated"
+git -C "$W" show 3a8f000fd:packages/material-x/src/core/utils/useChildren.ts > "$uc"
+git -C "$W" show 3a8f000fd:packages/material-x/src/list/useSortable.ts > "$us"; w3
+echo "### $e W-3 base sources, nocopy"
+replace "$uc" '      if (shared) {
+        children = [...children];' '      if (shared && !shared) {
+        children = [...children];'; w3; restore
+echo "### $e W-1 head unmutated"; w1
+echo "### $e W-1 head, r1 (useChildren.ts as at 33341b195)"
+git -C "$W" show 33341b195:packages/material-x/src/core/utils/useChildren.ts > "$uc"; w1; restore
+echo "### $e W-1 head, upgrade (the read's customElements.upgrade() loop put back)"
+replace "$uc" '    // Only an element of class `C` registers in `receivers`.
+' '    for (const element of slot.assignedElements()) {
+      if (!element.matches(":defined")) {
+        customElements.upgrade(element);
+      }
+    }
+
+    // Only an element of class `C` registers in `receivers`.
+'; w1; restore
+git -C "$W" status --short

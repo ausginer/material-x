@@ -1,0 +1,356 @@
+/*
+ * The feature proof's probes of the seed picker (review of #732 at aaecb81b7).
+ * Copied into packages/site/tests/rows/ as review-probe.node.test.ts, run in
+ * one engine with MX_TEST_ENGINES and PROBE_OUT, and removed. Each test
+ * appends what it reads to the file that PROBE_OUT names.
+ */
+import { appendFileSync } from 'node:fs';
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import type { Schemes } from '../../src/theme/schemes.ts';
+import { schemeKey, THEME_KEY } from '../../src/theme/seeds.ts';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import {
+  DIST,
+  ENGINE,
+  launchBrowser,
+  openPage,
+  readBuiltFile,
+  waitForChrome,
+} from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+let data: Schemes;
+
+beforeAll(async () => {
+  [browser, server, data] = await Promise.all([
+    launchBrowser(),
+    serveSite(DIST),
+    readBuiltFile('schemes.json').then((text) => JSON.parse(text) as Schemes),
+  ]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+function entryOf(seed: string, variant: string): Record<string, unknown> {
+  const pairs = data.schemes[schemeKey(seed, variant)]!;
+
+  return {
+    version: data.version,
+    seed,
+    variant,
+    colors: Object.fromEntries(data.roles.map((role, index) => [role, pairs[index]])),
+  };
+}
+
+async function open(
+  width = 1280,
+  entry?: string,
+): Promise<Page> {
+  const page = await openPage(browser, {
+    viewport: { width, height: 800 },
+    colorScheme: 'light',
+  });
+
+  if (entry !== undefined) {
+    await page.addInitScript(
+      ([key, value]) => {
+        if (!sessionStorage.getItem('stored')) {
+          sessionStorage.setItem('stored', '1');
+          localStorage.setItem(key, value);
+        }
+      },
+      [THEME_KEY, entry] as const,
+    );
+  }
+
+  await page.goto(`${server.url}components/`);
+  await waitForChrome(page);
+  return page;
+}
+
+async function openPicker(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() =>
+    document.querySelector('#picker')!.matches(':popover-open'),
+  );
+}
+
+function log(name: string, value: unknown): void {
+  appendFileSync(process.env['PROBE_OUT']!, `PROBE [${ENGINE}] ${name}: ${JSON.stringify(value)}\n`);
+}
+
+describe('review probes', () => {
+  it('P1: an entry whose keys join to the role list with two roles merged by a comma', async () => {
+    const entry = entryOf('blue', 'vibrant');
+    const colors = entry['colors'] as Record<string, unknown>;
+    const [first, second] = data.roles;
+    const { [first!]: pair, [second!]: _, ...rest } = colors;
+    const merged = {
+      ...entry,
+      colors: { [`${first},${second}`]: pair, ...rest },
+    };
+    const page = await open(1280, JSON.stringify(merged));
+
+    try {
+      const read = await page.evaluate(
+        ([key, roles]) => {
+          const style = document.documentElement.style;
+          const set = [...style].filter((name) => name.startsWith('--md-sys-color-'));
+
+          return {
+            keysJoinEqualsRoles: Object.keys(
+              JSON.parse(localStorage.getItem(key) ?? '{"colors":{}}').colors,
+            ).join() === roles.join(),
+            entryKept: localStorage.getItem(key) !== null,
+            rolesSetOnRoot: set.length,
+            rolesInBuild: roles.length,
+            missing: roles.filter((role) => !set.includes(`--md-sys-color-${role}`)),
+            oddNames: set.filter((name) => name.includes(',')),
+          };
+        },
+        [THEME_KEY, data.roles] as const,
+      );
+
+      log('P1', read);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('P2: the variant group shows its value on its members when the popover opens', async () => {
+    for (const entry of [undefined, JSON.stringify(entryOf('violet', 'vibrant'))]) {
+      // oxlint-disable-next-line no-await-in-loop
+      const page = await open(1280, entry);
+
+      try {
+        // oxlint-disable-next-line no-await-in-loop
+        await openPicker(page);
+        // oxlint-disable-next-line no-await-in-loop
+        const read = await page.evaluate(() => {
+          const group = document.querySelector('#picker mx-connected-button-group')!;
+
+          return {
+            value: group.value,
+            members: [...group.querySelectorAll('mx-switch-button')].map((member) => ({
+              value: member.value,
+              checked: member.checked,
+              pressed: member.matches(':state(checked)'),
+            })),
+          };
+        });
+
+        log(`P2 ${entry ? 'stored violet/vibrant' : 'no entry'}`, read);
+      } finally {
+        // oxlint-disable-next-line no-await-in-loop
+        await page.context().close();
+      }
+    }
+  });
+
+  it("P3: the top bar's trailing controls at narrow widths", async () => {
+    for (const width of [320, 360, 412]) {
+      // oxlint-disable-next-line no-await-in-loop
+      const page = await open(width);
+
+      try {
+        // oxlint-disable-next-line no-await-in-loop
+        const read = await page.evaluate(() => {
+          const box = (element: Element) => {
+            const drawn =
+              getComputedStyle(element).display === 'contents'
+                ? [...element.shadowRoot!.children].find(({ localName }) => localName !== 'style')!
+                : element;
+            const { left, right, top, bottom } = drawn.getBoundingClientRect();
+
+            return [left, right, top, bottom].map(Math.round);
+          };
+          const bar = document.querySelector('mx-top-app-bar')!;
+          const shown = [...bar.children].filter(
+            (child) => getComputedStyle(child).display !== 'none' && child.getBoundingClientRect().width + child.getBoundingClientRect().height > 0 || getComputedStyle(child).display === 'contents',
+          );
+
+          return {
+            innerWidth,
+            scrollWidth: document.documentElement.scrollWidth,
+            items: shown.map((child) => ({
+              tag: child.localName,
+              cls: child.getAttribute('class'),
+              slot: child.getAttribute('slot'),
+              box: box(child),
+            })),
+          };
+        });
+
+        log(`P3 ${width}px`, read);
+      } finally {
+        // oxlint-disable-next-line no-await-in-loop
+        await page.context().close();
+      }
+    }
+  });
+
+  it('P4: the names of the dialog and the controls', async () => {
+    const page = await open();
+
+    try {
+      await openPicker(page);
+
+      const count = (locator: ReturnType<Page['getByRole']>) => locator.count();
+      const read = {
+        dialog: await count(page.getByRole('dialog', { name: 'Recolour this page' })),
+        group: await count(page.getByRole('group', { name: 'Scheme' })),
+        switchDark: await count(page.getByRole('switch', { name: 'Dark' })),
+        radiogroup: await count(page.getByRole('radiogroup', { name: 'Seed colour' })),
+        variants: await page.locator('#picker mx-switch-button').evaluateAll((members) =>
+          members.map((member) => member.textContent?.trim()),
+        ),
+      };
+
+      log('P4', read);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('P5: the palette icon by keyboard: Enter opens, Escape closes, Enter opens again', async () => {
+    const page = await open();
+
+    try {
+      await page.locator('mx-icon-button.palette').focus();
+      log('P5 focus before Enter', await page.evaluate(() => { const f = document.activeElement!; return `${f.localName}.${f.getAttribute('class') ?? ''} inner=${f.shadowRoot?.activeElement?.localName ?? ''}`; }));
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(1000);
+      const focus = () =>
+        page.evaluate(() => {
+          const focused = document.activeElement!;
+
+          return `${focused.localName}.${focused.getAttribute('value') ?? focused.getAttribute('class') ?? ''}`;
+        });
+      const isOpen = () => page.evaluate(() => document.querySelector('#picker')!.matches(':popover-open'));
+      const steps: unknown[] = [['enter', await isOpen(), await focus()]];
+
+      await page.keyboard.press('Escape');
+      steps.push(['escape', await isOpen(), await focus()]);
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
+      steps.push(['enter again', await isOpen(), await focus()]);
+      // Shift+Tab out of the popover to the icon, then Enter: the icon closes it.
+      await page.locator('mx-icon-button.palette').focus();
+      await page.waitForTimeout(100);
+      steps.push(['focus icon while open', await isOpen(), await focus()]);
+      await page.keyboard.press('Enter');
+      await page.waitForTimeout(300);
+      steps.push(['enter on icon while open', await isOpen(), await focus()]);
+      log('P5', steps);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('P6: a press outside the popover, where focus goes', async () => {
+    const page = await open();
+
+    try {
+      await openPicker(page);
+      await page.mouse.click(400, 600);
+      await page.waitForTimeout(200);
+      log(
+        'P6',
+        await page.evaluate(() => ({
+          open: document.querySelector('#picker')!.matches(':popover-open'),
+          focus: document.activeElement?.localName,
+          expanded: document.querySelector('mx-icon-button.palette')!.getAttribute('aria-expanded'),
+        })),
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+
+
+  it('P7: the swatch focus ring after an arrow key, opened by pointer and by keyboard', async () => {
+    const readRing = (page: Page) =>
+      page.evaluate(() => {
+        const focused = document.activeElement as HTMLInputElement;
+        const label = focused.closest('label');
+
+        return {
+          focused: `${focused.localName}.${focused.getAttribute('value') ?? focused.getAttribute('class') ?? ''}`,
+          checked: (document.querySelector('#picker input:checked') as HTMLInputElement | null)?.value,
+          focusVisible: focused.matches(':focus-visible'),
+          labelOutline: label ? getComputedStyle(label).outlineStyle : null,
+        };
+      });
+    const steps: unknown[] = [];
+    const byPointer = await open();
+
+    try {
+      await openPicker(byPointer);
+      steps.push(['pointer: opened', await readRing(byPointer)]);
+      await byPointer.keyboard.press('ArrowRight');
+      await byPointer.waitForTimeout(100);
+      steps.push(['pointer: ArrowRight', await readRing(byPointer)]);
+      await byPointer.keyboard.press('Tab');
+      await byPointer.keyboard.press('Shift+Tab');
+      await byPointer.waitForTimeout(100);
+      steps.push(['pointer: Tab, Shift+Tab', await readRing(byPointer)]);
+    } finally {
+      await byPointer.context().close();
+    }
+
+    const byKeyboard = await open();
+
+    try {
+      await byKeyboard.locator('mx-icon-button.palette').focus();
+      await byKeyboard.keyboard.press('Enter');
+      await byKeyboard.waitForTimeout(1000);
+      steps.push(['keyboard: opened', await readRing(byKeyboard)]);
+      await byKeyboard.keyboard.press('ArrowRight');
+      await byKeyboard.waitForTimeout(100);
+      steps.push(['keyboard: ArrowRight', await readRing(byKeyboard)]);
+    } finally {
+      await byKeyboard.context().close();
+    }
+
+    log('P7', steps);
+  });
+
+
+  it("P8: does the engine's popover return focus on Escape to the element focused when it was shown", async () => {
+    const page = await open();
+
+    try {
+      await page.evaluate(() => {
+        const popover = document.createElement('div');
+        popover.id = 'probe-popover';
+        popover.popover = 'auto';
+        popover.innerHTML = '<button id="probe-inner">x</button>';
+        document.body.append(popover);
+        (document.querySelector('mx-icon-button.palette') as HTMLElement).focus();
+        popover.showPopover();
+        document.querySelector<HTMLElement>('#probe-inner')!.focus();
+      });
+      const before = await page.evaluate(() => document.activeElement?.id || document.activeElement?.localName);
+      await page.keyboard.press('Escape');
+      await page.waitForTimeout(100);
+      log('P8', {
+        before,
+        open: await page.evaluate(() => document.querySelector('#probe-popover')!.matches(':popover-open')),
+        after: await page.evaluate(() => {
+          const focused = document.activeElement!;
+          return `${focused.localName}.${focused.getAttribute('class') ?? ''}`;
+        }),
+      });
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('done', () => {
+    expect(true).toBe(true);
+  });
+});

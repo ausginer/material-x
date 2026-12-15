@@ -1,0 +1,67 @@
+# #754 witnesses, read 2026-12-14 on material-x/menu-divider-row-1 from e1be99747, slot h, Playwright's WebKit and Chromium
+
+All runs: from packages/material-x, MX_TEST_ENGINES=<engine> aube exec just test tests/menu/menu.spec.browser.test.ts,
+one run at a time, exit code read from the test command itself.
+
+## Property 1: the probe (probes/spec-entry-timing.browser.test.ts.txt appended to the spec file, -t 'probe 754'), WebKit
+
+repaired 1: exit 0; Tests  2 passed | 54 skipped (56)
+e1be99747 1: exit 1; Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | × should read full scale: busyBeforeShow 328ms | AssertionError: expected [ '1 0.863588', 1.7271804809570312 ] to deeply equal [ 'none', 2 ]
+repaired 2: exit 0; Tests  2 passed | 54 skipped (56)
+e1be99747 2: exit 1; Tests 2 ⎯⎯⎯⎯⎯⎯⎯ | × should read full scale: busyAfterShow 502ms | × should read full scale: busyBeforeShow 192ms | AssertionError: expected [ '1 0.874918', 1.7498397827148438 ] to deeply equal [ 'none', 2 ] | AssertionError: expected [ '1 0.869186', 1.7439727783203125 ] to deeply equal [ 'none', 2 ]
+repaired 3: exit 0; Tests  2 passed | 54 skipped (56)
+e1be99747 3: exit 1; Tests 1 ⎯⎯⎯⎯⎯⎯⎯ | × should read full scale: busyBeforeShow 296ms | AssertionError: expected [ '1 0.880382', 1.7607650756835938 ] to deeply equal [ 'none', 2 ]
+
+First reading, before the repeats: repaired, both pass; e1be99747, busyBeforeShow fails with [ '1 0.88598', 1.4896697998046875 ].
+
+## Property 2: 20 consecutive whole-file runs in WebKit at the repaired head
+
+run 1: exit 0; Tests  54 passed (54)
+run 2: exit 0; Tests  54 passed (54)
+run 3: exit 0; Tests  54 passed (54)
+run 4: exit 0; Tests  54 passed (54)
+run 5: exit 0; Tests  54 passed (54)
+run 6: exit 0; Tests  54 passed (54)
+run 7: exit 0; Tests  54 passed (54)
+run 8: exit 0; Tests  54 passed (54)
+run 9: exit 0; Tests  54 passed (54)
+run 10: exit 0; Tests  54 passed (54)
+run 11: exit 0; Tests  54 passed (54)
+run 12: exit 0; Tests  54 passed (54)
+run 13: exit 0; Tests  54 passed (54)
+run 14: exit 0; Tests  54 passed (54)
+run 15: exit 0; Tests  54 passed (54)
+run 16: exit 0; Tests  54 passed (54)
+run 17: exit 0; Tests  54 passed (54)
+run 18: exit 0; Tests  54 passed (54)
+run 19: exit 0; Tests  54 passed (54)
+run 20: exit 0; Tests  54 passed (54)
+Load average at the end: 15:17:18 up 5 days, 21:07,  0 users,  load average: 6.02, 12.04, 18.00
+
+Whole file, Chromium: Tests  54 passed (54)
+
+## Property 2: the divider's block space changed
+
+src/menu/styles/default/main.styles.css, ::slotted(mx-divider)'s margin block set to calc(var(--_menu-divider-space-block) + 1px), reverted after.
+webkit:
+     × should space the line from the item above 272ms
+     × should space the line from the item below 94ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 3 to be 2 // Object.is equality
+AssertionError: expected 3 to be 2 // Object.is equality
+      Tests  2 failed | 52 passed (54)
+chromium:
+     × should space the line from the item above 390ms
+     × should space the line from the item below 82ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 3 to be 2 // Object.is equality
+AssertionError: expected 3 to be 2 // Object.is equality
+      Tests  2 failed | 52 passed (54)
+
+## Runs under load that are not the witness
+
+A first series of 20 WebKit runs read its exit code from a sed pipe, so it isn't counted. With the machine's load average
+between 23 and 31, from other slots' builds and browser tests, four of those runs and two of four more had a failed row:
+"should colour a hovered item's leading icon" (standard or vibrant), timing out in userEvent.hover after 15 s, once a hook
+at 30 s. No divider row failed. Once the load average fell to about 10, five runs of the file at e1be99747 and five at
+the repaired head, interleaved, all passed 54 rows, and so did the 20 runs above.

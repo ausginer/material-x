@@ -1,7 +1,6 @@
 import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import {
@@ -197,9 +196,9 @@ export function useButtonCore(
  * The `focus-visible` custom state follows the target's `:focus-visible`,
  * which the host never matches, so that a group's styles can read it.
  *
- * The button's press moves the host's `--_press` (`repo:RD-156`). It ends
- * when the button is disabled, and the button's group takes it through the
- * button's receiver.
+ * The button's press moves the target's `--_press`, because the host has no
+ * box (`repo:RD-156`, `repo:RD-168` property 2). It ends when the button is
+ * disabled, and the button's group takes it through the button's receiver.
  */
 export function useButtonBehavior(
   host: ButtonCore,
@@ -225,6 +224,7 @@ export function useButtonBehavior(
 
   const press = usePress(
     host,
+    target,
     target,
     () => isDisabled,
     (pressed) => groupMembers.get(host)!.press?.(pressed),
@@ -319,9 +319,7 @@ export function useButtonBehavior(
     toggleState(innards, 'focus-visible', target.matches(':focus-visible'));
   };
 
-  useEvents(host, {
-    focusin: updateFocusVisible,
-    focusout: updateFocusVisible,
-    keydown: updateFocusVisible,
-  });
+  host.addEventListener('focusin', updateFocusVisible);
+  host.addEventListener('focusout', updateFocusVisible);
+  host.addEventListener('keydown', updateFocusVisible);
 }

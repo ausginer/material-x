@@ -1,0 +1,89 @@
+/*
+ * The feature proof's second probes (review of #732 at aaecb81b7): what
+ * overflows the page at 320px, and WebKit's :focus-visible on a native radio
+ * group's arrow keys outside the site's code. Copied into
+ * packages/site/tests/rows/ as review-probe-2.node.test.ts, run in one engine,
+ * and removed.
+ */
+import { appendFileSync } from 'node:fs';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+function log(name: string, value: unknown): void {
+  appendFileSync(process.env['PROBE_OUT']!, `PROBE [${ENGINE}] ${name}: ${JSON.stringify(value)}\n`);
+}
+
+describe('review probes 2', () => {
+  it('P9: the elements whose box passes the window at 320px', async () => {
+    for (const path of ['components/', '']) {
+      // oxlint-disable-next-line no-await-in-loop
+      const page = await openPage(browser, { viewport: { width: 320, height: 800 } });
+
+      try {
+        // oxlint-disable-next-line no-await-in-loop
+        await page.goto(`${server.url}${path}`);
+        // oxlint-disable-next-line no-await-in-loop
+        await waitForChrome(page);
+        // oxlint-disable-next-line no-await-in-loop
+        const read = await page.evaluate(() => {
+          const wide: string[] = [];
+          const walk = (root: Document | ShadowRoot, prefix: string) => {
+            for (const element of root.querySelectorAll('*')) {
+              const { right, width } = element.getBoundingClientRect();
+              if (right > innerWidth + 0.5 && width > 0) {
+                wide.push(`${prefix}${element.localName}.${element.getAttribute('class') ?? ''}#${element.id} r=${Math.round(right)} w=${Math.round(width)}`);
+              }
+              if (element.shadowRoot) walk(element.shadowRoot, `${prefix}${element.localName}>`);
+            }
+          };
+          walk(document, '');
+          return { scrollWidth: document.documentElement.scrollWidth, wide: wide.slice(0, 15) };
+        });
+        log(`P9 /${path}`, read);
+      } finally {
+        // oxlint-disable-next-line no-await-in-loop
+        await page.context().close();
+      }
+    }
+  });
+
+  it("P10: a native radio group's arrow key and :focus-visible, outside the site's code", async () => {
+    const page = await openPage(browser, { viewport: { width: 800, height: 600 } });
+
+    try {
+      await page.setContent(
+        '<button id="before">before</button><div role="radiogroup"><input type="radio" name="r" value="a" checked><input type="radio" name="r" value="b"><input type="radio" name="r" value="c"></div>',
+      );
+      const read = () =>
+        page.evaluate(() => {
+          const focused = document.activeElement as HTMLInputElement;
+          return { focused: focused.value || focused.id, focusVisible: focused.matches(':focus-visible') };
+        });
+      await page.locator('#before').focus();
+      await page.keyboard.press('Tab');
+      const steps: unknown[] = [['Tab to the group', await read()]];
+      await page.keyboard.press('ArrowRight');
+      steps.push(['ArrowRight', await read()]);
+      await page.keyboard.press('ArrowRight');
+      steps.push(['ArrowRight', await read()]);
+      log('P10', steps);
+    } finally {
+      await page.context().close();
+    }
+
+    expect(true).toBe(true);
+  });
+});

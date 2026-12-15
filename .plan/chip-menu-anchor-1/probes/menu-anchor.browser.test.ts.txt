@@ -1,0 +1,115 @@
+// Probe for the assist chip's menu, saved as
+// `.plan/chip-menu-anchor-1/probes/menu-anchor.browser.test.ts.txt`: where an
+// `mx-menu` opened by a real click lands against the visible box of the
+// element that the click listener names, for an anchor whose host is
+// `display: contents`, in each candidate way of anchoring it; and where
+// Escape returns focus.
+import { it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/chip/assist-chip.ts';
+import '../../src/chip/chip-set.ts';
+import '../../src/menu/menu.ts';
+import '../../src/menu/menu-item.ts';
+import { nextFrame } from '../browser.ts';
+
+const ANCHORS: Readonly<Record<string, string>> = {
+  'native button': '<button class="a">Native</button>',
+  'mx-assist-chip': '<mx-assist-chip class="a">Remind me</mx-assist-chip>',
+  'mx-button': '<mx-button class="a">Share</mx-button>',
+  'mx-icon-button': '<mx-icon-button class="a" aria-label="More">M</mx-icon-button>',
+};
+
+type Way = 'source = host' | 'source = part impl' | 'anchor-name on ::part(impl), source = host' | 'anchor-name on ::part(impl), no source' | 'source = inline-grid wrapper';
+const WAYS: readonly Way[] = ['source = host', 'source = part impl', 'anchor-name on ::part(impl), source = host', 'anchor-name on ::part(impl), no source', 'source = inline-grid wrapper'];
+
+const MENU = '<mx-menu aria-label="Menu"><mx-menu-item>One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>';
+
+const visibleOf = (anchor: Element): HTMLElement =>
+  (anchor.getClientRects().length ? anchor : anchor.shadowRoot!.querySelector('[part~="impl"]')!) as HTMLElement;
+
+const round = (rect: DOMRect) => [rect.x, rect.y, rect.width, rect.height].map(Math.round).join(' ');
+
+const deepActive = (): string => {
+  let active: Element | null = document.activeElement;
+  const path: string[] = [];
+  while (active) {
+    path.push(active.localName + (active.getAttribute('part') ? `[${active.getAttribute('part')}]` : ''));
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>') || 'none';
+};
+
+const place = (a: DOMRect, p: DOMRect): string =>
+  `menu top - anchor bottom ${Math.round(p.top - a.bottom)}, menu left - anchor left ${Math.round(p.left - a.left)}`;
+
+it('should read where the menu lands for each way of anchoring it', async () => {
+  const lines: string[] = [`engine ${navigator.userAgent}`, `window ${innerWidth}x${innerHeight}`];
+
+  for (const [name, html] of Object.entries(ANCHORS)) {
+    for (const way of WAYS) {
+      const named = way.startsWith('anchor-name');
+      const wrapped = way === 'source = inline-grid wrapper';
+      document.body.innerHTML = `<style>
+        ${named ? '.a::part(impl) { anchor-name: --probe; } .a.native-named { anchor-name: --probe; } mx-menu { position-anchor: --probe; }' : ''}
+      </style><div style="position: absolute; top: 100px; left: 200px">${wrapped ? `<span class="w" style="display: inline-grid">${html}</span>` : html}</div>${MENU}`;
+      const anchor = document.querySelector('.a')!;
+      if (named && name === 'native button') anchor.classList.add('native-named');
+      const menu = document.querySelector('mx-menu') as HTMLElement;
+      const visible = visibleOf(anchor);
+      const source =
+        way === 'source = host' || way === 'anchor-name on ::part(impl), source = host'
+          ? (anchor as HTMLElement)
+          : way === 'source = part impl'
+            ? visible
+            : wrapped
+              ? (document.querySelector('.w') as HTMLElement)
+              : undefined;
+      anchor.addEventListener('click', () => {
+        menu.showPopover(source ? { source } : undefined);
+      });
+      await nextFrame();
+      await userEvent.click(visible);
+      await nextFrame();
+      await nextFrame();
+      const a = visible.getBoundingClientRect();
+      const p = menu.getBoundingClientRect();
+      const open = menu.matches(':popover-open');
+      await userEvent.keyboard('{Escape}');
+      await nextFrame();
+      lines.push(
+        `${name}, ${way}: open ${open}; anchor ${round(a)}; host has box ${anchor.getClientRects().length > 0}; menu ${round(p)}; ${place(a, p)}; after Escape ${deepActive()}`,
+      );
+    }
+  }
+
+  // Two chips with a menu each, under the same anchor name, each pair in an
+  // element with anchor-scope.
+  document.body.innerHTML = `<style>
+    .a::part(impl) { anchor-name: --chip; } mx-menu { position-anchor: --chip; }
+    .pair { anchor-scope: --chip; position: absolute; left: 200px; }
+  </style>
+  <div class="pair" style="top: 100px"><mx-assist-chip class="a">First</mx-assist-chip>${MENU}</div>
+  <div class="pair" style="top: 300px"><mx-assist-chip class="a">Second</mx-assist-chip>${MENU}</div>`;
+  const chips = [...document.querySelectorAll('mx-assist-chip')];
+  const menus = [...document.querySelectorAll('mx-menu')] as HTMLElement[];
+  for (const [i, chip] of chips.entries()) {
+    chip.addEventListener('click', () => menus[i]!.showPopover({ source: chip as HTMLElement }));
+  }
+  await nextFrame();
+  for (const [i, chip] of chips.entries()) {
+    const visible = visibleOf(chip);
+    await userEvent.click(visible);
+    await nextFrame();
+    await nextFrame();
+    const a = visible.getBoundingClientRect();
+    const p = menus[i]!.getBoundingClientRect();
+    lines.push(`anchor-scope, chip ${i + 1}: anchor ${round(a)}; menu ${round(p)}; ${place(a, p)}`);
+    await userEvent.keyboard('{Escape}');
+    await nextFrame();
+  }
+  lines.push(`anchor-scope supported: ${CSS.supports('anchor-scope: --chip')}`);
+
+  console.log(lines.join('\n'));
+});

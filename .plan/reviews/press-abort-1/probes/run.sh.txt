@@ -1,0 +1,58 @@
+#!/usr/bin/env bash
+# #751 feature proof: the mutations of press.ts and the reviewer's probes, in one engine.
+# run.sh <engine>, from slot e at c245198bd. Restores press.ts after each mutation.
+set -uo pipefail
+e=${1:?engine}
+W=/workspaces/worktrees/e
+pkg="${W:?}/packages/material-x"
+src="${pkg:?}/src/core/animations/press/press.ts"
+probe="${pkg:?}/tests/button/press-probe.browser.test.ts"
+cd "${pkg:?}"
+restore() { git -C "${W:?}" checkout -q -- "${src:?}"; }
+trap 'restore; rm -f "${probe:?}"' EXIT
+replace() { python3 -I -c 'import sys
+p, a, b = sys.argv[1:]
+s = open(p).read()
+assert s.count(a) == 1, (p, a, s.count(a))
+open(p, "w").write(s.replace(a, b))' "$src" "$1" "$2"; }
+base() { git -C "${W:?}" show e1be99747:packages/material-x/src/core/animations/press/press.ts > "$src"; }
+run() { MX_TEST_ENGINES=$e aube exec vitest run -c vitest.config.ts --project 'browser*' --reporter=verbose "$@" 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | grep -E '^ +Test Files |^ +Tests |^ +Errors |^ +× |^AssertionError|^TypeError|Unhandled' | sed -E 's/ [0-9]+ms$//'; }
+rows() { run tests/button/press.browser.test.ts tests/list/list-item-press.browser.test.ts tests/switch/switch-press.browser.test.ts; restore; }
+echo "### $e head, unmutated"; rows
+echo "### $e M0: press.ts at e1be99747"; base; rows
+echo "### $e M1 (property 1): listeners without a signal, removed from host.ownerDocument read at the press's end"
+replace '    const options = { capture: true, signal: pointerPress.signal };' '    const options = { capture: true };
+    pointerPress.signal.addEventListener("abort", () => {
+      host.ownerDocument.removeEventListener("pointerup", onPointerEnd, options);
+      host.ownerDocument.removeEventListener("pointercancel", onPointerEnd, options);
+    });'; rows
+echo "### $e M2 (property 2): the listeners are added without the signal"
+replace 'capture: true, signal: pointerPress.signal' 'capture: true'; rows
+echo "### $e M3 (property 2): the reset doesn't abort the controller"
+replace '    pointerPress?.abort();
+' ''; rows
+echo "### $e M4 (property 3): the dragstart check doesn't compare the controller"
+replace 'pointerPress === press' 'pointerPress'; rows
+echo "### $e M5 (property 3): the dragstart doesn't reset"
+replace '        resetPointer();
+        stop' '        stop'; rows
+echo "### $e M6 (property 3): the disconnection doesn't reset"
+replace '    disconnected() {
+      resetPointer();
+' '    disconnected() {
+'; rows
+echo "### $e M7 (property 3): end doesn't reset"
+replace '  const end = () => {
+    resetPointer();
+' '  const end = () => {
+'; rows
+cp "${W:?}/.plan/reviews/press-abort-1/probes/press-probe.browser.test.ts.txt" "$probe"
+echo "### $e probes, head"; run tests/button/press-probe.browser.test.ts
+echo "### $e probes, M0"; base; run tests/button/press-probe.browser.test.ts; restore
+echo "### $e probes, M4"; replace 'pointerPress === press' 'pointerPress'; run tests/button/press-probe.browser.test.ts; restore
+echo "### $e probes, M7"; replace '  const end = () => {
+    resetPointer();
+' '  const end = () => {
+'; run tests/button/press-probe.browser.test.ts; restore
+rm -f "${probe:?}"
+git -C "${W:?}" status --short

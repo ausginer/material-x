@@ -20,7 +20,13 @@ After reading an architect's report and its governing records, summarize the mai
 
 Explain the chosen mechanism and its reason, changes to the owner's requirements, added complexity or constraints, and the main costs and tradeoffs. Make consequential choices explicit, such as custom tooling instead of native tool options, new allocations, or changes to ownership and public APIs. Distinguish measured results from estimates and unresolved assumptions. Decision IDs, conformance labels and next-role instructions do not replace this explanation.
 
-Put the summary before the next task prompt so the owner can spot an unwanted direction before implementation starts. Under manual relay the summary adds no approval checkpoint to already authorized work, because the owner reads it before transferring the next prompt. A coordinator that sends prompts directly stops after the summary and waits for the owner. Either way, route an actual conflict with the owner's requirements before dependent implementation proceeds.
+Put the summary before the next task prompt so the owner can spot an unwanted direction early, and put what a user of the packages will see change first. **The summary is no approval checkpoint.** Under manual relay the owner reads it before transferring the next prompt. A coordinator that sends prompts directly writes the summary and sends the next task without waiting, and the owner says so when he wants the work stopped.
+
+Wait for his answer only in these cases:
+
+- the report has a question that is his: goals, scope, priorities or a product tradeoff;
+- the decision conflicts with his requirements or with something that he said earlier;
+- the work touches permissions, his own files or settings, or something that can't be undone.
 
 ## Route one bounded task
 
@@ -53,7 +59,7 @@ Keep durable results in their owning repository records, using qualified address
 1. it isn't a draft;
 2. the unit's feature proof, or its last recheck, accepted it with no blocking finding at a head _A_, and the head is _A_ or every commit after _A_ is a merge of `main` without a conflict;
 3. `verify` passed on the head;
-4. no question of the owner's is open on the unit, and the owner has had your [architect summary](#explain-architectural-decisions-before-implementation) of the unit, when the unit had an architect report;
+4. no question of the owner's is open on the unit, and the owner has had your [architect summary](#explain-architectural-decisions-before-implementation) of the unit, when the unit had an architect report. Having written it to him is enough: don't wait for an answer, also when the change is visible to users;
 5. it isn't owner-reserved;
 6. when its unit uses `record-baselines`, no pull request whose base is the unit's branch is open, and no run of `baselines.yml` for the branch is queued or in progress;
 7. no release freeze is in force.
@@ -61,7 +67,7 @@ Keep durable results in their owning repository records, using qualified address
 **Owner-reserved pull requests.** The owner merges these, and you never arm or enqueue one:
 
 1. a baselines proposal, a pull request whose head is `baselines/*` (`repo:RD-13`, `repo:RD-77`);
-2. a pull request that changes what agents are told, what they may do or where they run: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.scripts/cl.sh`, or anything under `.agents/docs/`, `.claude/`, `.codex/` or `.devcontainer/`;
+2. a pull request that changes what agents are told, what they may do or where they run: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.scripts/cl.sh`, `.scripts/clear-session.sh`, or anything under `.agents/docs/`, `.claude/`, `.codex/` or `.devcontainer/`;
 3. a pull request that changes anything under `.github/`, or `.npmrc`;
 4. a release pull request, one that changes the `version` of a package's `package.json` or a package's `CHANGELOG.md`;
 5. a pull request with the label `hold`.
@@ -72,7 +78,7 @@ Decide 2 to 4 from what is pushed, as `repo:RD-77` property 5 decides `.github/`
 git fetch origin main <head> &&
   paths="$(git diff --name-only origin/main...origin/<head>)" &&
   versions="$(git diff origin/main...origin/<head> -- 'packages/*/package.json')" &&
-  ! grep -qE '^(AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|\.npmrc|\.scripts/cl\.sh|packages/[^/]+/CHANGELOG\.md)$|^(\.agents/docs|\.claude|\.codex|\.devcontainer|\.github)/' <<< "$paths" &&
+  ! grep -qE '^(AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|\.npmrc|\.scripts/(cl|clear-session)\.sh|packages/[^/]+/CHANGELOG\.md)$|^(\.agents/docs|\.claude|\.codex|\.devcontainer|\.github)/' <<< "$paths" &&
   ! grep -qE '^[-+][[:space:]]*"version":' <<< "$versions"
 ```
 

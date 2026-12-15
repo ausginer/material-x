@@ -1,0 +1,65 @@
+/*
+ * The feature proof's probe P1 for #741 (review at e776904e0): a drawn box
+ * whose reveal is running when it, or its parent, gets display: none, and
+ * shows again with no change of its mark. Copied into
+ * packages/material-x/tests/checkbox/ as review-probe.browser.test.ts, run in
+ * one engine, and removed. The assertion fails on purpose, to show the reading.
+ */
+import { afterEach, expect, it } from 'vitest';
+import type Checkbox from '../../src/checkbox/checkbox.ts';
+import '../../src/checkbox/checkbox.ts';
+import { nextFrame } from '../browser.ts';
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+async function frames(count: number): Promise<void> {
+  for (let frame = 0; frame < count; frame += 1) {
+    // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+    await nextFrame();
+  }
+}
+
+function names(element: Checkbox): string[] {
+  return element.shadowRoot!.getAnimations().map((animation) =>
+    animation instanceof CSSAnimation ? animation.animationName : animation.constructor.name,
+  );
+}
+
+it('P1', async () => {
+  const readings: Record<string, unknown> = {};
+
+  for (const attribute of ['checked', 'indeterminate']) {
+    for (const where of ['own', 'parent']) {
+      const parent = document.createElement('div');
+      document.body.append(parent);
+      const element = document.createElement('mx-checkbox') as Checkbox;
+      parent.append(element);
+      await frames(2);
+      const events: string[] = [];
+      element.shadowRoot!.addEventListener('animationcancel', (event) => events.push('cancel:' + (event as AnimationEvent).animationName));
+      element.shadowRoot!.addEventListener('animationend', (event) => events.push('end:' + (event as AnimationEvent).animationName));
+      element.toggleAttribute(attribute, true);
+      await frames(2);
+      const during = names(element);
+      const hidden = where === 'own' ? element : parent;
+      hidden.style.display = 'none';
+      await frames(3);
+      const stateWhileHidden = element.matches(':state(check-reveal)') || element.matches(':state(indeterminate-reveal)');
+      hidden.style.removeProperty('display');
+      const found = new Set<string>();
+      for (const name of names(element)) found.add(name);
+      const end = performance.now() + 450;
+      while (performance.now() < end) {
+        // oxlint-disable-next-line no-await-in-loop -- one read a frame
+        await nextFrame();
+        for (const name of names(element)) found.add(name);
+      }
+      readings[`${attribute} ${where}`] = { during, stateWhileHidden, events, afterReturn: [...found] };
+      parent.remove();
+    }
+  }
+
+  expect(JSON.stringify(readings)).toBe('show');
+});

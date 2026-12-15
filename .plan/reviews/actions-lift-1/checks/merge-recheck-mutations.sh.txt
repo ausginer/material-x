@@ -1,0 +1,50 @@
+#!/usr/bin/env bash
+# #725's recheck at c15fdd80d: #725's M1 and M2, and #721's W2, in Chromium, Firefox and WebKit, one run at a time.
+# Run as: bash merge-recheck-mutations.sh.txt <output>
+set -u
+PKG=/workspaces/worktrees/e/packages/material-x
+OUT="${1:?}"
+CSS="${PKG:?}/src/list/styles/item/interactive-box.styles.css"
+LEVEL='    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease),'
+PRESSED='    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing);'
+cd "${PKG:?}" || exit 1
+: > "${OUT:?}"
+
+# Replaces every occurrence of $2 with $3 and requires exactly $4 of them.
+mutate() {
+  local name="$1" from="$2" to="$3" count="$4"
+  git checkout -- "${CSS:?}"
+  node -e '
+    const fs = require("node:fs");
+    const [file, from, to, count] = process.argv.slice(1);
+    const text = fs.readFileSync(file, "utf8");
+    const found = text.split(from).length - 1;
+    if (found !== Number(count)) { console.error(`${found} occurrences`); process.exit(1); }
+    fs.writeFileSync(file, text.replaceAll(from, to));
+  ' "${CSS:?}" "${from}" "${to}" "${count}" || exit 1
+  echo "== ${name}: $(git diff --unified=0 -- "${CSS:?}" | grep '^[-+] ' | tr '\n' ' ')" >> "${OUT:?}"
+}
+
+run() {
+  local engine="$1"; shift
+  echo "-- ${engine}: $*" >> "${OUT:?}"
+  MX_TEST_ENGINES="${engine}" aube exec just test "$@" 2>&1 \
+    | sed 's/\x1b\[[0-9;]*m//g' | grep -E 'Tests +[0-9]|FAIL .*>' \
+    | sed 's/^.*| tests\/list\///' | sort -u >> "${OUT:?}"
+}
+
+WITNESS=(tests/list/sortable-list.browser.test.ts -t 'handle in actions through')
+PRESS=(tests/list/list-item-press.spec.browser.test.ts)
+
+for engine in chromium firefox webkit; do
+  mutate M1-no-level "${LEVEL}" '' 1
+  run "${engine}" "${WITNESS[@]}"
+  mutate M2-no-fallbacks "${LEVEL}" '    --_level var(--_drag-duration) var(--_drag-easing),' 1
+  run "${engine}" "${PRESS[@]}"
+  mutate W2-border-radius-kept "${PRESSED}" "${PRESSED%;},
+    border-radius var(--_corner-duration) var(--_corner-easing);" 2
+  run "${engine}" "${PRESS[@]}"
+done
+git checkout -- "${CSS:?}"
+git status --short >> "${OUT:?}"
+echo done >> "${OUT:?}"

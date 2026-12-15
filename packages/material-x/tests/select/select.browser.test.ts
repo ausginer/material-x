@@ -1448,3 +1448,34 @@ describe('mx-select notched outline part', () => {
     ]).toEqual(['notched-outline', ['div', 'div', 'div'], 3]);
   });
 });
+
+/** Records the errors that listeners report while `run` runs. */
+function recordErrors(run: () => void): unknown[] {
+  const errors: unknown[] = [];
+  const onError = (event: ErrorEvent) => {
+    errors.push(event.error);
+  };
+
+  window.addEventListener('error', onError);
+  try {
+    run();
+  } finally {
+    window.removeEventListener('error', onError);
+  }
+
+  return errors;
+}
+
+describe('mx-select out of the document', () => {
+  it("should report no error at a click() of its label's element", () => {
+    const select = createSelect();
+    select.remove();
+    const label = select.querySelector<HTMLElement>('[slot=label]')!;
+
+    expect(
+      recordErrors(() => {
+        label.click();
+      }),
+    ).toStrictEqual([]);
+  });
+});

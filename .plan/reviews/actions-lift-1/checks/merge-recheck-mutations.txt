@@ -1,0 +1,97 @@
+== M1-no-level: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), 
+-- chromium: tests/list/sortable-list.browser.test.ts -t handle in actions through
+      Tests  2 failed | 94 passed | 801 skipped (897)
+sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+== M2-no-fallbacks: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_drag-duration) var(--_drag-easing), 
+-- chromium: tests/list/list-item-press.spec.browser.test.ts
+      Tests  4 failed | 35 passed (39)
+list-item-press.spec.browser.test.ts:147 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+== W2-border-radius-kept: -    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing); +    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing), +    border-radius var(--_corner-duration) var(--_corner-easing); -    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing); +    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing), +    border-radius var(--_corner-duration) var(--_corner-easing); 
+-- chromium: tests/list/list-item-press.spec.browser.test.ts
+      Tests  16 failed | 23 passed (39)
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list-item-press.spec.browser.test.ts:147 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:95 > mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+== M1-no-level: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), 
+-- firefox: tests/list/sortable-list.browser.test.ts -t handle in actions through
+      Tests  2 failed | 92 passed | 803 skipped (897)
+sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+== M2-no-fallbacks: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_drag-duration) var(--_drag-easing), 
+-- firefox: tests/list/list-item-press.spec.browser.test.ts
+      Tests  4 failed | 35 passed (39)
+list-item-press.spec.browser.test.ts:147 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+== W2-border-radius-kept: -    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing); +    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing), +    border-radius var(--_corner-duration) var(--_corner-easing); -    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing); +    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing), +    border-radius var(--_corner-duration) var(--_corner-easing); 
+-- firefox: tests/list/list-item-press.spec.browser.test.ts
+      Tests  8 failed | 31 passed (39)
+list-item-press.spec.browser.test.ts:147 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+== M1-no-level: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), 
+-- webkit: tests/list/sortable-list.browser.test.ts -t handle in actions through
+      Tests  2 failed | 92 passed | 803 skipped (897)
+sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+== M2-no-fallbacks: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_drag-duration) var(--_drag-easing), 
+-- webkit: tests/list/list-item-press.spec.browser.test.ts
+      Tests  4 failed | 35 passed (39)
+list-item-press.spec.browser.test.ts:147 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+== W2-border-radius-kept: -    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing); +    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing), +    border-radius var(--_corner-duration) var(--_corner-easing); -    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing); +    --_pressed-container-shape var(--_corner-duration) var(--_corner-easing), +    border-radius var(--_corner-duration) var(--_corner-easing); 
+-- webkit: tests/list/list-item-press.spec.browser.test.ts
+      Tests  16 failed | 23 passed (39)
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-button-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 139 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 250 ms
+list-item-press.spec.browser.test.ts:127 > mx-list-link-item > repo:RD-164 properties 2 and 4: the course > should be on the spring, and mix the corners by it, at 50 ms
+list-item-press.spec.browser.test.ts:147 > mx-list-button-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-link-item > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:147 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-button-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-link-item > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:238 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+list-item-press.spec.browser.test.ts:95 > mx-list-button-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+list-item-press.spec.browser.test.ts:95 > mx-list-link-item > repo:RD-164 property 4: the end values > should draw the corner at rest at press 0 and the pressed one at press 1, unselected
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+?? ../../.plan/reviews/actions-lift-1/checks/merge-recheck-mutations.sh.txt
+?? ../../.plan/reviews/actions-lift-1/checks/merge-recheck-mutations.txt
+done

@@ -1,0 +1,4 @@
+# #734's feature proof: tests/chip unmutated, in Chromium, at 7ce807e1d in slot f, on 2026-12-13.
+# From packages/material-x: aube exec just test tests/chip
+Test Files  3 passed (3)
+Tests  381 passed (381)

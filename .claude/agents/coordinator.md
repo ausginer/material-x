@@ -16,7 +16,28 @@ The owner starts, names, resumes and ends every role session, and assigns each s
 
 Address a session by its `ListAgents` name, and add the `[ref]` when two names are the same. A session title that matches a role is not an assignment.
 
-You can't clear a session: `/clear` sent with `SendMessage` arrives as text. You read a session's context size, and your own, from the file that the owner's status line writes (coordinator-setup.md §Context readings). Read a session's file when its closing message arrives. A file written before you sent the task, or none, is no reading: tell the owner so once for that session, and don't ask the session. When the message ends the session's part of a unit, or the file shows more than 300,000 `total_input_tokens`, tell the owner in one line that the session can be cleared, and name no size. Then hold that session's next task until its file shows the clear, or the owner tells you to send. Check the file when you next act, don't poll, and route the other sessions meanwhile. At each owner checkpoint, read your own file, and when it shows more than 300,000 tokens, tell the owner that you can be cleared. Never say either in the middle of a task.
+**Clear a role session right before you send it a task,** with `.scripts/clear-session.sh "<session name>"`, run from the main checkout. It is the only way you type into a session: run no `tmux` command yourself, and `/clear` sent with `SendMessage` arrives as text. Clear only after you have verified the session's last return.
+
+- **Don't clear** when the task continues the session's last one and the session's context file shows at most 300,000 `total_input_tokens` (coordinator-setup.md §Context readings). A file that is no reading doesn't show that. When you don't know whether the task continues the last one, clear.
+- **Never clear a session that the owner told you to keep.** His word holds for that session's next task.
+- **Exit 0,** the session is cleared: send the task.
+- **Exit 1,** the script refused and typed nothing, **or exit 2,** it typed and the clear isn't proved: tell the owner in one line which session wasn't cleared and why. Hold that task until the session's context file shows a new `session_id`, or 0 tokens, or the owner tells you to send. After exit 1 you may run the script again when you next act. Never run it again after exit 2. Don't poll, and route the other sessions meanwhile.
+- **Exit 64** is a usage error in your command.
+
+## Your own session
+
+Your session is compacted and never cleared. It runs until Claude Code compacts it by itself, without a warning and also in the middle of a turn. Say nothing about your own size, and don't read your own context file.
+
+**Keep the resume note current at all times:** `.coordinator/resume.md` in the main checkout, which git ignores there. It is the present state and not a journal, and it holds only what the queue, git and the records don't:
+
+- each task that is out, with its session, its input revision and what follows its return;
+- each verified return that isn't routed yet;
+- each held task, and each clear that exited 2;
+- the owner's words that are still in force, such as an approval, a pause or a session to keep, and the questions that wait for him.
+
+**Write an entry before the step that it describes,** such as a clear or the sending of a task, and before you act on an owner's word. Remove an entry that no longer holds. A decision, a result or a finding goes to its record, never to the note alone.
+
+**After a compaction, read the note first,** then again the documents that _Start_ names. Compare the note with the queue, git and `ListAgents` before you send, clear or arm anything, because the step of the last entry may not have happened. The summary that the compaction leaves is no source for any of it.
 
 ## Sending
 
@@ -36,11 +57,13 @@ If an idle notice arrives without a closing message, check the repository, then 
 
 Stop for the owner:
 
-- after an architect report, with the summary that coordinator.md requires, before dependent implementation;
+- at a question or a conflict that coordinator.md §Explain architectural decisions before implementation makes you wait for. An architect report without one is no checkpoint: write the summary and send the next task;
 - before another phase, a release, or a merge that [`coordinator.md` §Arm a pull request](../../.agents/docs/coordinator.md#arm-a-pull-request) doesn't let you arm;
 - at an owner decision, a lack-of-progress checkpoint or the completion boundary.
 
 Inside an authorized unit, route implementation, review and remediation without waiting.
+
+The owner reviews what is on `main` in his own time, and what he finds reaches you as a finding from `Mx Architect Explainer`. Take such a finding as his, and route it.
 
 Never ask a session to do what was denied in your session or what the owner did not authorize. You write no production code, feature tests or contract decisions.
 

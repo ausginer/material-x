@@ -1,0 +1,71 @@
+#741 unmutated runs at the head's sources, Chromium.
+
+## packages/material-x: tests/checkbox/checkbox.browser.test.ts
+
+Tests  29 passed (29)
+
+## packages/material-x: tests/reduced-motion.browser.test.ts
+
+RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  95 passed (95)
+   Start at  13:18:34
+   Duration  23.98s (tests 76%, import 17%, worker 5%, setup 2%)
+
+## packages/material-x: --project browser --project spec tests/checkbox tests/core/elements
+
+Test Files  5 passed (5)
+      Tests  207 passed (207)
+
+## packages/site: tests/rows/snapshot-fixture.node.test.ts
+
+vitest run -c vitest.config.ts tests/rows/snapshot-fixture.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+   Start at  13:23:41
+   Duration  98.56s (tests 97%, import 2%, transform 1%)
+
+## packages/site: just test, the whole suite
+
+Test Files  11 passed (11)
+      Tests  298 passed (298)
+
+## packages/material-x: --project browser, the whole project, run alone
+
+Tests  1 failed | 4298 passed | 16 skipped (4315)
+   Start at  13:33:55
+   Duration  456.79s (tests 95%, import 3%, worker 2%)
+
+error: recipe `test` failed on line 73 with exit code 1
+
+The one failure is "tests/tooltip/tooltip.browser.test.ts:251", a tooltip row that renders no checkbox. Run alone, the file passes:
+
+Tests  54 passed (54)
+
+## r1 head, unmutated, Chromium
+
+packages/material-x: tests/checkbox/checkbox.browser.test.ts
+      Tests  34 passed (34)
+
+packages/material-x: tests/reduced-motion.browser.test.ts
+      Tests  95 passed (95)
+
+packages/material-x: --project browser --project spec tests/checkbox tests/core/elements
+ Test Files  5 passed (5)
+      Tests  214 passed (214)
+
+packages/site: tests/rows/snapshot-fixture.node.test.ts
+ Test Files  1 passed (1)
+      Tests  36 passed (36)
+
+## r2 head, unmutated, Chromium
+
+packages/material-x: tests/checkbox/checkbox.browser.test.ts
+exit 0
+      Tests  35 passed (35)

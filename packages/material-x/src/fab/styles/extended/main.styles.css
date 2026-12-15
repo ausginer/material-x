@@ -15,9 +15,11 @@
     transition: var(--md-fab-unfold-duration, var(--_unfold-duration))
       var(--md-fab-unfold-easing, var(--_unfold-easing));
     /* WebKit runs no transition of the `padding-inline` shorthand, so the
-     * longhands. */
+     * longhands. The level's transition, which the default sheet declares on
+     * this element, stays in the list. */
     transition-property:
-      grid-template-columns, gap, padding-inline-start, padding-inline-end;
+      --_level, grid-template-columns, gap, padding-inline-start,
+      padding-inline-end;
   }
 
   .icon {

@@ -7,6 +7,7 @@
     "WORKSPACE_DIR": "/workspaces/material-x",
     "ZED_FILE_WATCHER_MODE": "poll",
     "CLAUDE_CODE_EXPERIMENTAL_AGENT_TEAMS": "1",
+    "CLAUDE_CODE_EXPERIMENTAL_CODE_MODE": "1",
     "CLAUDE_CONFIG_DIR": "/agents/claude",
     "CODEX_HOME": "/agents/codex",
     "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1",

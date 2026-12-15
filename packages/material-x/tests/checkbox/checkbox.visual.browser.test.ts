@@ -31,9 +31,8 @@ function appendCheckbox(
 }
 
 /**
- * The checked and indeterminate glyphs are revealed by a `forwards` keyframe
- * animation, so every raster settles the shadow animations first; otherwise the
- * capture races the reveal and the glyph appears partially clipped.
+ * Every raster settles the shadow animations first, so that it captures no
+ * frame of a transition that an interaction starts, such as the hover's.
  */
 async function settleFixture(fixture: HTMLElement): Promise<void> {
   await whenFontsReady();

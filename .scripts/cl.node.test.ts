@@ -8,10 +8,11 @@ import {
   readFile,
   readdir,
   rm,
+  symlink,
   writeFile,
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const CL = join(import.meta.dirname, 'cl.sh');
@@ -22,16 +23,37 @@ for arg do printf '%s\\n' "$arg"; done
 printf 'cwd=%s\\n' "$PWD"
 `;
 
+/**
+ * Writes each argument on its own line to `tmux-args` beside itself, then runs
+ * the command after `--`, as tmux does in a new pane.
+ */
+const STUB_TMUX = `#!/usr/bin/env sh
+printf '%s\\n' "$@" > "$(dirname "$0")/tmux-args"
+while [ "$1" != -- ]; do shift; done
+shift
+exec "$@"
+`;
+
+/** The commands that `cl` needs, without tmux and the real `claude`. */
+const TOOLS = ['awk', 'dirname', 'env', 'git', 'readlink', 'sh', 'tr'];
+
 /** Answers that every directory is a mount point. */
 const STUB_MOUNTPOINT = '#!/usr/bin/env sh\nexit 0\n';
 
 type Run = Readonly<{ code: number; stdout: string; stderr: string }>;
+
+/** `tmux` has the arguments of the stub `tmux`, and is absent without a call. */
+type ClRun = Run & Readonly<{ tmux?: readonly string[] }>;
 
 let scratch: string;
 /** The clone `cl` runs from; its `origin` is a sibling repository. */
 let checkout: string;
 /** Holds the stub `claude`. */
 let bin: string;
+/** Holds the stub `tmux`, on `PATH` unless a case leaves it out. */
+let tmuxBin: string;
+/** Holds links to `TOOLS`: the `PATH` of a machine without tmux. */
+let toolsBin: string;
 /** Holds the stub `mountpoint`, on `PATH` only where a case puts it. */
 let mountBin: string;
 /** The slot root that `CL_SLOT_ROOT` gives `cl`. */
@@ -74,18 +96,30 @@ async function define(
   );
 }
 
-/** Runs the checkout's `cl.sh` with the stub `claude` first on `PATH`. */
+/** Runs the checkout's `cl.sh` with the stubs first on `PATH`. */
 async function cl(
   args: readonly string[],
-  options: Readonly<{ mounted?: boolean; effortLevel?: string }> = {},
-): Promise<Run> {
-  const path = [bin, ...(options.mounted === false ? [] : [mountBin])];
-  return await exec(join(checkout, '.scripts/cl.sh'), args, tmpdir(), {
+  options: Readonly<{
+    mounted?: boolean;
+    effortLevel?: string;
+    tmux?: boolean;
+  }> = {},
+): Promise<ClRun> {
+  const path = [
+    bin,
+    ...(options.mounted === false ? [] : [mountBin]),
+    ...(options.tmux === false ? [toolsBin] : [tmuxBin, process.env['PATH']]),
+  ];
+  const run = await exec(join(checkout, '.scripts/cl.sh'), args, tmpdir(), {
     ...process.env,
     CLAUDE_CODE_EFFORT_LEVEL: options.effortLevel,
     CL_SLOT_ROOT: slots,
-    PATH: `${path.join(':')}:${process.env['PATH']}`,
+    PATH: path.join(':'),
   });
+  const log = join(tmuxBin, 'tmux-args');
+  return (await exists(log))
+    ? { ...run, tmux: (await readFile(log, 'utf8')).trimEnd().split('\n') }
+    : run;
 }
 
 async function exists(path: string): Promise<boolean> {
@@ -102,6 +136,8 @@ beforeEach(async () => {
   const origin = join(scratch, 'origin');
   checkout = join(scratch, 'checkout');
   bin = join(scratch, 'bin');
+  tmuxBin = join(scratch, 'tmux-bin');
+  toolsBin = join(scratch, 'tools-bin');
   mountBin = join(scratch, 'mount-bin');
   slots = join(scratch, 'slots');
   await Promise.all(
@@ -109,6 +145,8 @@ beforeEach(async () => {
       join(origin, '.scripts'),
       join(origin, '.claude/agents'),
       bin,
+      tmuxBin,
+      toolsBin,
       mountBin,
       slots,
     ].map(async (dir) => await mkdir(dir, { recursive: true })),
@@ -123,6 +161,14 @@ beforeEach(async () => {
   await git(scratch, 'clone', '-q', origin, checkout);
   await writeFile(join(bin, 'claude'), STUB_CLAUDE);
   await chmod(join(bin, 'claude'), 0o755);
+  await writeFile(join(tmuxBin, 'tmux'), STUB_TMUX);
+  await chmod(join(tmuxBin, 'tmux'), 0o755);
+  await Promise.all(
+    TOOLS.map(async (tool) => {
+      const found = await exec('sh', ['-c', `command -v ${tool}`], scratch);
+      await symlink(found.stdout.trim(), join(toolsBin, tool));
+    }),
+  );
   await writeFile(join(mountBin, 'mountpoint'), STUB_MOUNTPOINT);
   await chmod(join(mountBin, 'mountpoint'), 0o755);
 });
@@ -157,6 +203,7 @@ describe('cl', () => {
       const run = await cl(['implementer']);
       expect(run.code).toBe(78);
       expect(run.stdout).toBe('');
+      expect(run.tmux).toBeUndefined();
     });
 
     it('should refuse a missing definition', async () => {
@@ -164,12 +211,14 @@ describe('cl', () => {
       const run = await cl(['implementer']);
       expect(run.code).toBe(78);
       expect(run.stdout).toBe('');
+      expect(run.tmux).toBeUndefined();
     });
 
     it('should refuse a set CLAUDE_CODE_EFFORT_LEVEL', async () => {
       const run = await cl(['architect'], { effortLevel: 'low' });
       expect(run.code).toBe(78);
       expect(run.stdout).toBe('');
+      expect(run.tmux).toBeUndefined();
     });
 
     it('should read the repository definitions at their declared levels', async () => {
@@ -192,6 +241,12 @@ describe('cl', () => {
       expect(run.stdout).not.toContain('--resume');
     });
 
+    it('should resume the explainer as an architect', async () => {
+      const run = await cl(['explainer']);
+      expect(run.stdout).toContain('--agent\narchitect\n');
+      expect(run.stdout).toContain('--resume\nMx Architect Explainer\n');
+    });
+
     it('should keep the coordinator in the main checkout', async () => {
       const run = await cl(['coordinator']);
       expect(run.stdout).toBe(
@@ -200,7 +255,74 @@ describe('cl', () => {
     });
 
     it('should exit 64 for an unknown profile', async () => {
-      expect((await cl(['nobody'])).code).toBe(64);
+      const run = await cl(['nobody']);
+      expect(run.code).toBe(64);
+      expect(run.tmux).toBeUndefined();
+    });
+  });
+
+  describe('tmux', () => {
+    it('should attach to or create the main-slot session on a resume', async () => {
+      const run = await cl(['architect']);
+      expect(run.tmux?.slice(0, 11)).toEqual([
+        '-L',
+        'mx',
+        '-f',
+        join(checkout, '.devcontainer/tmux.conf'),
+        'new-session',
+        '-A',
+        '-s',
+        'Mx Architect',
+        '-c',
+        checkout,
+        '--',
+      ]);
+    });
+
+    it("should use the slot's root and the main checkout's configuration", async () => {
+      const run = await cl(['implementer', 'b']);
+      expect(run.tmux?.slice(0, 11)).toEqual([
+        '-L',
+        'mx',
+        '-f',
+        join(checkout, '.devcontainer/tmux.conf'),
+        'new-session',
+        '-A',
+        '-s',
+        'Mx Implementer B',
+        '-c',
+        join(slots, 'b'),
+        '--',
+      ]);
+    });
+
+    it('should not attach to a running session with --init', async () => {
+      const run = await cl(['--init', 'architect']);
+      expect(run.tmux).toContain('new-session');
+      expect(run.tmux).not.toContain('-A');
+    });
+
+    it('should refuse to start without tmux', async () => {
+      const run = await cl(['architect'], { tmux: false });
+      expect(run.code).toBe(78);
+      expect(run.stdout).toBe('');
+      expect(run.stderr).toContain('.devcontainer/post-create/tmux.sh');
+    });
+
+    it('should name a command that runs as it is shown', async () => {
+      const script = join(checkout, '.devcontainer/post-create/tmux.sh');
+      await mkdir(dirname(script), { recursive: true });
+      // Not executable, as the repository's own.
+      await writeFile(script, 'echo installed\n', { mode: 0o644 });
+      const { stderr } = await cl(['architect'], { tmux: false });
+      const command = stderr.trim().replace(/^.* Run: /u, '');
+      const run = await exec('sh', ['-c', command], tmpdir());
+      expect(run).toEqual({ code: 0, stdout: 'installed\n', stderr: '' });
+    });
+
+    it('should create no slot without tmux', async () => {
+      await cl(['implementer', 'b'], { tmux: false });
+      expect(await readdir(slots)).toEqual([]);
     });
   });
 
@@ -246,21 +368,28 @@ describe('cl', () => {
     });
 
     it('should exit 64 for an upper-case slot', async () => {
-      expect((await cl(['implementer', 'B'])).code).toBe(64);
+      const run = await cl(['implementer', 'B']);
+      expect(run.code).toBe(64);
+      expect(run.tmux).toBeUndefined();
     });
 
     it('should exit 64 for a two-letter slot', async () => {
-      expect((await cl(['implementer', 'bb'])).code).toBe(64);
+      const run = await cl(['implementer', 'bb']);
+      expect(run.code).toBe(64);
+      expect(run.tmux).toBeUndefined();
     });
 
     it('should exit 64 for the main slot letter', async () => {
-      expect((await cl(['implementer', 'a'])).code).toBe(64);
+      const run = await cl(['implementer', 'a']);
+      expect(run.code).toBe(64);
+      expect(run.tmux).toBeUndefined();
     });
 
     it('should refuse a slot root that is not a mount point and create nothing', async () => {
       const run = await cl(['implementer', 'b'], { mounted: false });
       expect(run.code).not.toBe(0);
       expect(run.stdout).toBe('');
+      expect(run.tmux).toBeUndefined();
       expect(run.stderr).toContain(`${slots} is not a mount point`);
       expect(run.stderr).toContain('_worktrees volume');
       expect(await readdir(slots)).toEqual([]);

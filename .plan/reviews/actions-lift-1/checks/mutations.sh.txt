@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+# Mutations of #725's sheet, each in Chromium, Firefox and WebKit, one run at a time.
+set -u
+PKG=/workspaces/worktrees/e/packages/material-x
+OUT="${1:?}"
+CSS="${PKG:?}/src/list/styles/item/interactive-box.styles.css"
+LINE='    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease),'
+cd "${PKG:?}" || exit 1
+: > "${OUT:?}"
+
+mutate() {
+  local name="$1" replacement="$2"
+  git checkout -- "${CSS:?}"
+  node -e '
+    const fs = require("node:fs");
+    const [file, from, to] = process.argv.slice(1);
+    const text = fs.readFileSync(file, "utf8");
+    if (!text.includes(from)) { console.error("line not found"); process.exit(1); }
+    fs.writeFileSync(file, text.replace(from, to));
+  ' "${CSS:?}" "${LINE}" "${replacement}" || exit 1
+  echo "== ${name}: $(git diff --unified=0 -- "${CSS:?}" | grep '^[-+] ' | tr '\n' ' ')" >> "${OUT:?}"
+}
+
+run() {
+  local engine="$1"; shift
+  echo "-- ${engine}: $*" >> "${OUT:?}"
+  MX_TEST_ENGINES="${engine}" aube exec just test "$@" 2>&1 \
+    | grep -E 'Tests +[0-9]|✗|×|FAIL|AssertionError' | sed 's/\x1b\[[0-9;]*m//g' | head -20 >> "${OUT:?}"
+}
+
+WITNESS=(tests/list/sortable-list.browser.test.ts -t 'handle in actions through')
+PRESS=(tests/list/list-item-press.spec.browser.test.ts -t 'should transition the corner at rest and pressed')
+
+for engine in chromium firefox webkit; do
+  mutate M1-no-level ''
+  run "${engine}" "${WITNESS[@]}"
+  mutate M2-no-fallbacks '    --_level var(--_drag-duration) var(--_drag-easing),'
+  run "${engine}" "${PRESS[@]}"
+  mutate M3-easing-ease '    --_level var(--_drag-duration, 0s) ease,'
+  run "${engine}" "${WITNESS[@]}"
+  mutate M4-corner-duration '    --_level var(--_corner-duration) var(--_drag-easing, ease),'
+  run "${engine}" "${WITNESS[@]}"
+done
+git checkout -- "${CSS:?}"
+git status --short >> "${OUT:?}"
+echo done >> "${OUT:?}"

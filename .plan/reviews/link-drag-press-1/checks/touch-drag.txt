@@ -1,0 +1,17 @@
+== chromium none:  Tests 1 passed (1) 
+== chromium M5-touch-delay-kept: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ - Expected + Received  Tests 1 failed (1) 
+== webkit none:  Tests 1 passed (1) 
+== webkit M5-touch-delay-kept: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯ - Expected + Received  Tests 1 failed (1) 
+AssertionError: expected [ 1, 1 ] to deeply equal [ null, null ]
+
+- Expected
++ Received
+
+  [
+-   null,
+-   null,
++   1,
++   1,
+  ]
+
+ ❯ tests/list/zz-review-touch-drag.browser.test.ts:26:40

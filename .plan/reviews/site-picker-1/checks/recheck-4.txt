@@ -1,0 +1,162 @@
+#732 fourth recheck at 9983bb839, slot b, by the reviewer on 2026-12-15.
+In each engine: probes/recheck-3-remediation-mutations.ts.txt of .plan/site-picker-1, unchanged, then
+probes/recheck-4-mutations.ts.txt, then probes/recheck-4-p21.node.test.ts.txt. Chromium and WebKit ran without the "exact" and
+"long" runs. "|rows|" is Chromium's project. The lines after WebKit's "p21 exit 0" are
+probes/recheck-3-remediation-widths.ts.txt of .plan/site-picker-1, unchanged: [step, width, left, right].
+
+Tue Dec 15 08:53:11 UTC 2026
+#### chromium
+== [chromium] the whole file, unmutated
+exit 0
+Tests  39 passed (39)
+== [chromium] unmutated, 100 times
+exit 0; Tests  1 passed | 38 skipped (39)
+== [chromium] width: the popover 328.9px wide
+exit 0; Tests  1 passed | 38 skipped (39)
+== [chromium] width, exact: the same, with the comparison of 8dd7f0be2
+exit 0; Tests  1 passed | 38 skipped (39)
+== [chromium] M-17: 17px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1263 to be close to 1264, received difference is 1, but expected 0.05
+== [chromium] M-15: 15px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1265 to be close to 1264, received difference is 1, but expected 0.05
+== [chromium] M-start: at the inline start
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 344.96875 to be close to 1264, received difference is 919.03125, but expected 0.05
+== [chromium] M-none: no inset-inline
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 328.96875 to be close to 1264, received difference is 935.03125, but expected 0.05
+== [chromium] M-16.1: 16.1px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1263.90625 to be close to 1264, received difference is 0.09375, but expected 0.05
+p21 exit 0
+#### firefox
+== [firefox] unmutated, 100 times
+exit 0; Tests  1 passed | 38 skipped (39)
+== [firefox] exact: the comparison of 8dd7f0be2, 100 times
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px (17th repeat, 31st repeat, 41st repeat, 61st repeat, 67th repeat)
+1 x AssertionError: expected 1263.9999694824219 to be 1264 // Object.is equality
+== [firefox] width: the popover 328.9px wide
+exit 0; Tests  1 passed | 38 skipped (39)
+== [firefox] width, exact: the same, with the comparison of 8dd7f0be2
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1263.9999694824219 to be 1264 // Object.is equality
+== [firefox] M-17: 17px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1263 to be close to 1264, received difference is 1, but expected 0.05
+== [firefox] M-15: 15px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1265 to be close to 1264, received difference is 1, but expected 0.05
+== [firefox] M-start: at the inline start
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 344.95001220703125 to be close to 1264, received difference is 919.0499877929688, but expected 0.05
+== [firefox] long 1: each row of PK3 and PK10 20 times
+exit 0; Tests  13 passed | 26 skipped (39)
+== [firefox] long 2: each row of PK3 and PK10 20 times
+exit 0; Tests  13 passed | 26 skipped (39)
+== [firefox] long 3: each row of PK3 and PK10 20 times
+exit 0; Tests  13 passed | 26 skipped (39)
+== [firefox] long 4: each row of PK3 and PK10 20 times
+exit 0; Tests  13 passed | 26 skipped (39)
+== [firefox] M-none: no inset-inline
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 328.8999938964844 to be close to 1264, received difference is 935.1000061035156, but expected 0.05
+== [firefox] M-16.1: 16.1px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1263.9000244140625 to be close to 1264, received difference is 0.0999755859375, but expected 0.05
+p21 exit 0
+#### webkit
+== [webkit] unmutated, 100 times
+exit 0; Tests  1 passed | 38 skipped (39)
+== [webkit] width: the popover 328.9px wide
+exit 0; Tests  1 passed | 38 skipped (39)
+== [webkit] width, exact: the same, with the comparison of 8dd7f0be2
+exit 0; Tests  1 passed | 38 skipped (39)
+== [webkit] M-17: 17px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/webkit| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1263 to be close to 1264, received difference is 1, but expected 0.05
+== [webkit] M-15: 15px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/webkit| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1265 to be close to 1264, received difference is 1, but expected 0.05
+== [webkit] M-start: at the inline start
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/webkit| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 344.96875 to be close to 1264, received difference is 919.03125, but expected 0.05
+== [webkit] M-none: no inset-inline
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/webkit| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 328.96875 to be close to 1264, received difference is 935.03125, but expected 0.05
+== [webkit] M-16.1: 16.1px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/webkit| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1263.90625 to be close to 1264, received difference is 0.09375, but expected 0.05
+p21 exit 0
+firefox odd 64 of 241 max diff 0.000030517578125 [[111,328.8500061035156,935.1500244140625,1264.0000305175781],[112,328.8666687011719,935.13330078125,1263.9999694824219],[113,328.8833312988281,935.11669921875,1264.0000305175781],[114,328.8999938964844,935.0999755859375,1263.9999694824219],[126,329.1000061035156,934.9000244140625,1264.0000305175781],[127,329.1166687011719,934.88330078125,1263.9999694824219],[128,329.1333312988281,934.86669921875,1264.0000305175781],[129,329.1499938964844,934.8499755859375,1263.9999694824219]]
+chromium odd 0 of 241 max diff 0 []
+webkit odd 0 of 241 max diff 0 []
+Tue Dec 15 10:12:32 UTC 2026
+DONE
+
+== P21
+PROBE [chromium] P21 1280px {"natural":{"left":935.03125,"top":64,"right":1264,"size":328.96875,"innerWidth":1280},"sizes":1201,"inexact":0,"max":0,"topsNot64":0}
+PROBE [chromium] P21 599px {"natural":{"left":0,"top":64,"right":599,"size":599,"innerWidth":599}}
+PROBE [firefox] P21 1280px {"natural":{"left":935.0499877929688,"top":64,"right":1264,"size":328.95001220703125,"innerWidth":1280},"sizes":1201,"inexact":320,"max":0.000030517578125,"topsNot64":0}
+PROBE [firefox] P21 599px {"natural":{"left":0,"top":64,"right":599,"size":599,"innerWidth":599}}
+PROBE [webkit] P21 1280px {"natural":{"left":935.03125,"top":64,"right":1264,"size":328.96875,"innerWidth":1280},"sizes":1201,"inexact":0,"max":0,"topsNot64":0}
+PROBE [webkit] P21 599px {"natural":{"left":0,"top":64,"right":599,"size":599,"innerWidth":599}}
+
+== CI: verify run 49501625523 on 9983bb839db7f70b3d9b9db0c7cf769db3217b29, success. records and deploy were skipped.
+chromium:
+✓ rows/site tests/rows/picker.node.test.ts (39 tests) 21030ms
+✓ rows/site tests/rows/spec-page.node.test.ts (39 tests) 49736ms
+✓ rows/site tests/rows/roadmap.node.test.ts (34 tests) 11847ms
+✓ rows/site tests/rows/spec-rendering.node.test.ts (16 tests) 1757ms
+✓ rows/site tests/rows/snapshot.node.test.ts (63 tests) 27173ms
+✓ rows/site tests/rows/chrome.node.test.ts (76 tests) 18458ms
+✓ rows/site tests/rows/search.node.test.ts (12 tests) 7919ms
+✓ rows/site tests/rows/spec-files.node.test.ts (12 tests) 174ms
+✓ rows/site tests/rows/snapshot-fixture.node.test.ts (36 tests) 21657ms
+✓ rows/site tests/rows/scheme.node.test.ts (7 tests) 3911ms
+✓ rows/site tests/rows/output.node.test.ts (2 tests) 77ms
+Test Files 378 passed (378)
+firefox:
+✓ rows/site/firefox tests/rows/picker.node.test.ts (39 tests) 34793ms
+✓ rows/site/firefox tests/rows/spec-page.node.test.ts (39 tests) 45139ms
+✓ rows/site/firefox tests/rows/spec-rendering.node.test.ts (16 tests) 4300ms
+✓ rows/site/firefox tests/rows/roadmap.node.test.ts (34 tests) 18887ms
+✓ rows/site/firefox tests/rows/chrome.node.test.ts (76 tests) 34891ms
+✓ rows/site/firefox tests/rows/snapshot.node.test.ts (63 tests) 56469ms
+✓ rows/site/firefox tests/rows/search.node.test.ts (12 tests) 12802ms
+✓ rows/site/firefox tests/rows/spec-files.node.test.ts (12 tests) 145ms
+✓ rows/site/firefox tests/rows/snapshot-fixture.node.test.ts (36 tests) 36883ms
+✓ rows/site/firefox tests/rows/output.node.test.ts (2 tests) 157ms
+✓ rows/site/firefox tests/rows/scheme.node.test.ts (7 tests) 5381ms
+Test Files 268 passed | 1 skipped (269)
+webkit:
+✓ rows/site/webkit tests/rows/picker.node.test.ts (39 tests) 19497ms
+✓ rows/site/webkit tests/rows/roadmap.node.test.ts (34 tests) 11283ms
+✓ rows/site/webkit tests/rows/spec-page.node.test.ts (39 tests) 31618ms
+✓ rows/site/webkit tests/rows/spec-rendering.node.test.ts (16 tests) 1951ms
+✓ rows/site/webkit tests/rows/chrome.node.test.ts (76 tests) 19316ms
+✓ rows/site/webkit tests/rows/snapshot.node.test.ts (63 tests) 27686ms
+✓ rows/site/webkit tests/rows/search.node.test.ts (12 tests) 8387ms
+✓ rows/site/webkit tests/rows/spec-files.node.test.ts (12 tests) 76ms
+✓ rows/site/webkit tests/rows/scheme.node.test.ts (7 tests) 2917ms
+✓ rows/site/webkit tests/rows/output.node.test.ts (2 tests) 90ms
+✓ rows/site/webkit tests/rows/snapshot-fixture.node.test.ts (36 tests) 20571ms
+Test Files 267 passed | 2 skipped (269)

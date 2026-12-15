@@ -1,0 +1,54 @@
+/*
+ * The third recheck's two mutations, in the harness of
+ * .plan/site-picker-1/probes/recheck-2-remediation-mutations.ts.txt, whose
+ * four runs the recheck ran unchanged. Run from the repository's root, on a
+ * clean tree: node recheck-3-mutations.ts <engines>
+ */
+import { execFile } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
+const SITE = 'packages/site';
+const PICKER = 'src/picker/picker.ts';
+const ROWS = 'tests/rows/picker.node.test.ts';
+
+type Edit = readonly [file: string, old: string, next: string];
+type Run = Readonly<{ name: string; rows: string; edits: readonly Edit[] }>;
+
+const RUNS: readonly Run[] = [
+  {
+    name: "M-expanded: the popover's toggle doesn't set aria-expanded",
+    rows: 'PK3:',
+    edits: [['src/picker/palette.ts', "  palette.setAttribute('aria-expanded', String(open));\n", '']],
+  },
+  {
+    name: 'M-keyed: an arrow key adds no .keyed',
+    rows: 'PK10:',
+    edits: [[PICKER, "      seeds.classList.add('keyed');\n", '']],
+  },
+];
+
+const [, , ENGINES, ONLY = ''] = process.argv;
+for (const { name, rows, edits } of RUNS) {
+  if (!name.startsWith(ONLY)) continue;
+  const originals = new Map<string, string>();
+  for (const [file, old, next] of edits) {
+    const path = `${SITE}/${file}`;
+    const current = await readFile(path, 'utf8');
+    if (!originals.has(path)) originals.set(path, current);
+    if (current.split(old).length !== 2) throw new Error(`${file}: anchor not once: ${old}`);
+    await writeFile(path, current.replace(old, () => next));
+  }
+  try {
+    const { code, output } = await run('aube', ['exec', 'just', 'test', ROWS, '-t', `'${rows}'`], {
+      cwd: SITE, env: { ...process.env, MX_TEST_ENGINES: ENGINES }, maxBuffer: 64 * 1024 * 1024,
+    }).then(({ stdout }) => ({ code: 0, output: stdout }),
+      (error: { code: number; stdout: string; stderr: string }) => ({ code: error.code, output: error.stdout + error.stderr }));
+    const failed = new Set([...output.matchAll(/^ FAIL .*$|^\w*Error: .*$/gmu)].map(([line]) => line.trim()));
+    console.log(`== [${ENGINES}] ${name}\nexit ${code}; ${output.match(/^\s+Tests\s+.*$/mu)?.[0].trim() ?? output.slice(-3000)}`);
+    console.log([...failed].join('\n'));
+  } finally {
+    await Promise.all([...originals].map(([path, text]) => writeFile(path, text)));
+  }
+}

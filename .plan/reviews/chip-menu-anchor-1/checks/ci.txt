@@ -1,0 +1,26 @@
+# verify run 49044183034 on 7ce807e1d (https://github.com/ausginer/material-x/actions/runs/49044183034), read on 2026-12-13.
+# Conclusion: success. Jobs: scope, static, docs, measurements, chromium, firefox and webkit succeeded; records and deploy skipped.
+
+## chromium, job 150857859021
+Test Files  373 passed (373)
+Tests  12921 passed | 30 skipped (12951)
+✓  browser/material-x (chromium)  tests/chip/chip.browser.test.ts (102 tests)
+✓  browser/material-x (chromium)  tests/chip/chip-set.browser.test.ts (29 tests)
+✓  spec/material-x (chromium)  tests/chip/chip.spec.browser.test.ts (250 tests)
+✓  visual/material-x (chromium)  tests/chip/chip.visual.browser.test.ts (11 tests)
+
+## webkit, job 150857859036
+Test Files  263 passed | 2 skipped (265)
+Tests  9878 passed | 3 expected fail | 703 skipped (10584)
+✓  browser/material-x/webkit (webkit)  tests/chip/chip.browser.test.ts (102 tests | 6 skipped)
+✓  browser/material-x/webkit (webkit)  tests/chip/chip-set.browser.test.ts (29 tests | 1 skipped)
+✓  spec/material-x/webkit (webkit)  tests/chip/chip.spec.browser.test.ts (250 tests | 18 skipped)
+not run in this job: tests/chip/chip.visual.browser.test.ts
+
+## firefox, job 150857859040
+Test Files  264 passed | 1 skipped (265)
+Tests  10126 passed | 12 expected fail | 446 skipped (10584)
+✓  browser/material-x/firefox (firefox)  tests/chip/chip.browser.test.ts (102 tests | 6 skipped)
+✓  browser/material-x/firefox (firefox)  tests/chip/chip-set.browser.test.ts (29 tests | 1 skipped)
+✓  spec/material-x/firefox (firefox)  tests/chip/chip.spec.browser.test.ts (250 tests)
+not run in this job: tests/chip/chip.visual.browser.test.ts

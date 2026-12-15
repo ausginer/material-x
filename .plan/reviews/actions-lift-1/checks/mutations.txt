@@ -1,0 +1,124 @@
+== M1-no-level: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), 
+-- chromium: tests/list/sortable-list.browser.test.ts -t handle in actions through
+     × should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing 226ms
+     × should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing 180ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+ FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+AssertionError: expected { dragged: true, …(2) } to deeply equal { dragged: true, duration: 568, …(1) }
+      Tests  2 failed | 94 passed | 801 skipped (897)
+== M2-no-fallbacks: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_drag-duration) var(--_drag-easing), 
+-- chromium: tests/list/list-item-press.spec.browser.test.ts -t should transition the corner at rest and pressed
+       × should mix the selection’s transition at rest with the press, with no transition of the corner 204ms
+       × should transition the corner at rest and pressed on the fast spatial row, and not the corner 88ms
+       × should mix the selection’s transition at rest with the press, with no transition of the corner 152ms
+       × should transition the corner at rest and pressed on the fast spatial row, and not the corner 87ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec (chromium)| tests/list/list-item-press.spec.browser.test.ts:145 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+ FAIL  |spec (chromium)| tests/list/list-item-press.spec.browser.test.ts:145 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+AssertionError: the corner’s transition at rest: expected undefined to be defined
+ FAIL  |spec (chromium)| tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+ FAIL  |spec (chromium)| tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+AssertionError: expected [ [ 'all', '0s', 'ease' ] ] to deeply equal [ [ …(3) ], [ …(3) ] ]
+      Tests  4 failed | 862 passed (866)
+== M3-easing-ease: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_drag-duration, 0s) ease, 
+-- chromium: tests/list/sortable-list.browser.test.ts -t handle in actions through
+     × should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing 237ms
+     × should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing 183ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+ FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+AssertionError: expected { dragged: true, duration: 568, …(1) } to deeply equal { dragged: true, duration: 568, …(1) }
+      Tests  2 failed | 94 passed | 801 skipped (897)
+== M4-corner-duration: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_corner-duration) var(--_drag-easing, ease), 
+-- chromium: tests/list/sortable-list.browser.test.ts -t handle in actions through
+     × should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing 220ms
+     × should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing 200ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+ FAIL  |browser (chromium)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+AssertionError: expected { dragged: true, duration: 348, …(1) } to deeply equal { dragged: true, duration: 568, …(1) }
+      Tests  2 failed | 94 passed | 801 skipped (897)
+== M1-no-level: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), 
+-- firefox: tests/list/sortable-list.browser.test.ts -t handle in actions through
+     × should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing 255ms
+     × should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing 351ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+ FAIL  |browser/firefox (firefox)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+AssertionError: expected { dragged: true, …(2) } to deeply equal { dragged: true, duration: 568, …(1) }
+      Tests  2 failed | 92 passed | 803 skipped (897)
+== M2-no-fallbacks: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_drag-duration) var(--_drag-easing), 
+-- firefox: tests/list/list-item-press.spec.browser.test.ts -t should transition the corner at rest and pressed
+       × should mix the selection’s transition at rest with the press, with no transition of the corner 203ms
+       × should transition the corner at rest and pressed on the fast spatial row, and not the corner 84ms
+       × should mix the selection’s transition at rest with the press, with no transition of the corner 144ms
+       × should transition the corner at rest and pressed on the fast spatial row, and not the corner 84ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/firefox (firefox)| tests/list/list-item-press.spec.browser.test.ts:145 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+ FAIL  |spec/firefox (firefox)| tests/list/list-item-press.spec.browser.test.ts:145 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+AssertionError: the corner’s transition at rest: expected undefined to be defined
+ FAIL  |spec/firefox (firefox)| tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+ FAIL  |spec/firefox (firefox)| tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+AssertionError: expected [ [ 'all', '0s', 'ease' ] ] to deeply equal [ [ …(3) ], [ …(3) ] ]
+      Tests  4 failed | 844 passed | 18 skipped (866)
+== M3-easing-ease: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_drag-duration, 0s) ease, 
+-- firefox: tests/list/sortable-list.browser.test.ts -t handle in actions through
+     × should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing 277ms
+     × should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing 269ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+ FAIL  |browser/firefox (firefox)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+AssertionError: expected { dragged: true, duration: 568, …(1) } to deeply equal { dragged: true, duration: 568, …(1) }
+      Tests  2 failed | 92 passed | 803 skipped (897)
+== M4-corner-duration: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_corner-duration) var(--_drag-easing, ease), 
+-- firefox: tests/list/sortable-list.browser.test.ts -t handle in actions through
+     × should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing 218ms
+     × should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing 295ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+ FAIL  |browser/firefox (firefox)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+AssertionError: expected { dragged: true, duration: 348, …(1) } to deeply equal { dragged: true, duration: 568, …(1) }
+      Tests  2 failed | 92 passed | 803 skipped (897)
+== M1-no-level: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), 
+-- webkit: tests/list/sortable-list.browser.test.ts -t handle in actions through
+     × should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing 250ms
+     × should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing 175ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+AssertionError: expected { dragged: true, …(2) } to deeply equal { dragged: true, duration: 568, …(1) }
+      Tests  2 failed | 92 passed | 803 skipped (897)
+== M2-no-fallbacks: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_drag-duration) var(--_drag-easing), 
+-- webkit: tests/list/list-item-press.spec.browser.test.ts -t should transition the corner at rest and pressed
+       × should mix the selection’s transition at rest with the press, with no transition of the corner 200ms
+       × should transition the corner at rest and pressed on the fast spatial row, and not the corner 77ms
+       × should mix the selection’s transition at rest with the press, with no transition of the corner 129ms
+       × should transition the corner at rest and pressed on the fast spatial row, and not the corner 77ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |spec/webkit (webkit)| tests/list/list-item-press.spec.browser.test.ts:145 > mx-list-button-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+ FAIL  |spec/webkit (webkit)| tests/list/list-item-press.spec.browser.test.ts:145 > mx-list-link-item with actions > repo:RD-164 property 5: a press and a change of state > should mix the selection’s transition at rest with the press, with no transition of the corner
+AssertionError: the corner’s transition at rest: expected undefined to be defined
+ FAIL  |spec/webkit (webkit)| tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-button-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+ FAIL  |spec/webkit (webkit)| tests/list/list-item-press.spec.browser.test.ts:197 > mx-list-link-item with actions > repo:RD-164 property 5: the transitions > should transition the corner at rest and pressed on the fast spatial row, and not the corner
+AssertionError: expected [ [ 'all', '0s', 'ease' ] ] to deeply equal [ [ …(3) ], [ …(3) ] ]
+      Tests  4 failed | 837 passed | 25 skipped (866)
+== M3-easing-ease: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_drag-duration, 0s) ease, 
+-- webkit: tests/list/sortable-list.browser.test.ts -t handle in actions through
+     × should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing 266ms
+     × should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing 158ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+AssertionError: expected { dragged: true, duration: 568, …(1) } to deeply equal { dragged: true, duration: 568, …(1) }
+      Tests  2 failed | 92 passed | 803 skipped (897)
+== M4-corner-duration: -    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease), +    --_level var(--_corner-duration) var(--_drag-easing, ease), 
+-- webkit: tests/list/sortable-list.browser.test.ts -t handle in actions through
+     × should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing 326ms
+     × should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing 239ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-button-item with its handle in actions through a running transition with the landing's timing
+ FAIL  |browser/webkit (webkit)| tests/list/sortable-list.browser.test.ts:1225 > mx-sortable-list lifted item in a pointer drag > should raise the elevation of an mx-list-link-item with its handle in actions through a running transition with the landing's timing
+AssertionError: expected { dragged: true, duration: 348, …(1) } to deeply equal { dragged: true, duration: 568, …(1) }
+      Tests  2 failed | 92 passed | 803 skipped (897)
+done

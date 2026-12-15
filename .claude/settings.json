@@ -10,7 +10,8 @@
       "Bash(gh pr create *)",
       "Bash(gh pr edit *)",
       "Bash(gh pr comment *)",
-      "Bash(gh issue lock *)"
+      "Bash(gh issue lock *)",
+      "Bash(.scripts/clear-session.sh *)"
     ]
   }
 }

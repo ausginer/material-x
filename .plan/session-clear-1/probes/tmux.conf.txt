@@ -1,0 +1,11 @@
+# Probe config
+set -g status off
+set -g prefix None
+set -g mouse on
+set -g focus-events on
+set -g allow-passthrough on
+set -g set-clipboard on
+set -g extended-keys on
+set -g default-terminal tmux-256color
+set -as terminal-features ',xterm-256color:RGB:extkeys:clipboard:focus'
+set-environment -g CLAUDE_CODE_TMUX_TRUECOLOR 1

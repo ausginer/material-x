@@ -1,0 +1,48 @@
+vitest run -c vitest.config.ts tests/rows/picker.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+
+ ❯ |rows/webkit| tests/rows/picker.node.test.ts (33 tests | 1 failed) 18260ms
+   ❯ PK10: swatches (3)
+     × should draw a focus ring on an element that is not clipped 505ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows/webkit| tests/rows/picker.node.test.ts:749 > PK10: swatches > should draw a focus ring on an element that is not clipped
+AssertionError: expected { focusVisible: false, …(2) } to deeply equal { focusVisible: true, …(2) }
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  {
+-   "focusVisible": true,
++   "focusVisible": false,
+    "label": {
+      "clipPath": "none",
+-     "outlineStyle": "solid",
++     "outlineStyle": "none",
+      "outlineWidth": "3px",
+    },
+    "shape": {
+      "outlineStyle": "none",
+
+ ❯ tests/rows/picker.node.test.ts:772:20
+    770|         });
+    771|
+    772|       expect(ring).toEqual({
+       |                    ^
+    773|         focusVisible: true,
+    774|         label: { outlineStyle: 'solid', outlineWidth: '3px', clipPath:…
+ ❯ withPage tests/rows/picker.node.test.ts:232:5
+ ❯ tests/rows/picker.node.test.ts:750:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 passed (33)
+   Start at  01:00:18
+   Duration  96.69s (tests 99%, import 1%)
+
+error: recipe `test` failed on line 27 with exit code 1

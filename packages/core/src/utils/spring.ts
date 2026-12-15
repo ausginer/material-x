@@ -252,6 +252,12 @@ const REDUCED_MOTION = '(prefers-reduced-motion: reduce)';
  * The spring's stiffness and damping are read from two custom properties of the
  * element, at each {@link Spring.to}, so the element is connected then. Under
  * `prefers-reduced-motion: reduce` the value moves to its target at once.
+ *
+ * Firefox doesn't update, at each frame, an animation whose element has no
+ * box, such as a `display: contents` element: its descendants see the value
+ * only when something else updates the page's style, and when the animation
+ * finishes. So a value that descendants inherit and draw is moved on an
+ * element that has a box.
  */
 export class Spring {
   readonly #element: Element;

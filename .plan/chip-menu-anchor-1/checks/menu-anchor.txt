@@ -1,0 +1,90 @@
+Readings of the architect's probe for the assist chip's menu, 2026-12-12, at 315654595 on origin/main.
+The probe was copied from ../probes/menu-anchor.browser.test.ts.txt to packages/material-x/tests/chip/ and run once per engine with
+`MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/chip/probe-menu-anchor.browser.test.ts`.
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. Each anchor is at top 100px, left 200px.
+A real click on the anchor's visible box runs a listener that calls showPopover() on an mx-menu, then Escape closes it.
+"anchor" is the visible box: the element itself when it has a box, else its shadow tree's part impl. Boxes are x y width height.
+"host has box" is whether the host has a client rect. "after Escape" is the focused element, through open shadow roots.
+The last lines put two chips, each with its menu, in two elements with `anchor-scope: --chip`, under one rule that names
+`--chip` on `.a::part(impl)` and as `position-anchor` on every mx-menu.
+
+== chromium
+engine Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+window 1280x720
+native button, source = host: open true; anchor 200 100 54 21; host has box true; menu 200 121 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, source = part impl: open true; anchor 200 100 54 21; host has box true; menu 200 121 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, anchor-name on ::part(impl), source = host: open true; anchor 200 100 54 21; host has box true; menu 200 121 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, anchor-name on ::part(impl), no source: open true; anchor 200 100 54 21; host has box true; menu 200 121 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, source = inline-grid wrapper: open true; anchor 200 100 54 21; host has box true; menu 200 121 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+mx-assist-chip, source = host: open true; anchor 200 100 104 32; host has box false; menu 0 0 59 79; menu top - anchor bottom -132, menu left - anchor left -200; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, source = part impl: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, anchor-name on ::part(impl), source = host: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, anchor-name on ::part(impl), no source: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, source = inline-grid wrapper: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-button, source = host: open true; anchor 200 100 69 40; host has box false; menu 0 0 59 79; menu top - anchor bottom -140, menu left - anchor left -200; after Escape mx-button>button[impl]
+mx-button, source = part impl: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-button, anchor-name on ::part(impl), source = host: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-button, anchor-name on ::part(impl), no source: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-button, source = inline-grid wrapper: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-icon-button, source = host: open true; anchor 200 100 28 36; host has box false; menu 0 0 59 79; menu top - anchor bottom -136, menu left - anchor left -200; after Escape mx-icon-button>button[impl]
+mx-icon-button, source = part impl: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+mx-icon-button, anchor-name on ::part(impl), source = host: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+mx-icon-button, anchor-name on ::part(impl), no source: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+mx-icon-button, source = inline-grid wrapper: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+anchor-scope, chip 1: anchor 200 100 61 32; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0
+anchor-scope, chip 2: anchor 200 300 80 32; menu 200 332 59 79; menu top - anchor bottom 0, menu left - anchor left 0
+anchor-scope supported: true
+
+== firefox
+engine Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+window 1280x720
+native button, source = host: open true; anchor 200 100 48 23; host has box true; menu 200 123 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, source = part impl: open true; anchor 200 100 48 23; host has box true; menu 200 123 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, anchor-name on ::part(impl), source = host: open true; anchor 200 100 48 23; host has box true; menu 200 123 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, anchor-name on ::part(impl), no source: open true; anchor 200 100 48 23; host has box true; menu 200 123 59 81; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, source = inline-grid wrapper: open true; anchor 200 100 48 23; host has box true; menu 200 123 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+mx-assist-chip, source = host: open true; anchor 200 100 104 32; host has box false; menu 24 24 59 79; menu top - anchor bottom -108, menu left - anchor left -176; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, source = part impl: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, anchor-name on ::part(impl), source = host: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, anchor-name on ::part(impl), no source: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, source = inline-grid wrapper: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 82; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-button, source = host: open true; anchor 200 100 69 40; host has box false; menu 24 24 59 79; menu top - anchor bottom -116, menu left - anchor left -176; after Escape mx-button>button[impl]
+mx-button, source = part impl: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-button, anchor-name on ::part(impl), source = host: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-button, anchor-name on ::part(impl), no source: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-button, source = inline-grid wrapper: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-icon-button, source = host: open true; anchor 200 100 28 36; host has box false; menu 24 24 59 82; menu top - anchor bottom -112, menu left - anchor left -176; after Escape mx-icon-button>button[impl]
+mx-icon-button, source = part impl: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+mx-icon-button, anchor-name on ::part(impl), source = host: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+mx-icon-button, anchor-name on ::part(impl), no source: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 81; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+mx-icon-button, source = inline-grid wrapper: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 79; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+anchor-scope, chip 1: anchor 200 100 61 32; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0
+anchor-scope, chip 2: anchor 200 300 80 32; menu 200 332 59 79; menu top - anchor bottom 0, menu left - anchor left 0
+anchor-scope supported: true
+
+== webkit
+engine Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+window 1280x720
+native button, source = host: open true; anchor 200 100 60 30; host has box true; menu 200 130 59 87; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, source = part impl: open true; anchor 200 100 60 30; host has box true; menu 200 130 59 76; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, anchor-name on ::part(impl), source = host: open true; anchor 200 100 60 30; host has box true; menu 200 130 59 76; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, anchor-name on ::part(impl), no source: open true; anchor 200 100 60 30; host has box true; menu 200 130 59 80; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+native button, source = inline-grid wrapper: open true; anchor 200 100 60 30; host has box true; menu 200 130 59 76; menu top - anchor bottom 0, menu left - anchor left 0; after Escape button
+mx-assist-chip, source = host: open true; anchor 200 100 104 32; host has box false; menu 24 24 59 76; menu top - anchor bottom -108, menu left - anchor left -176; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, source = part impl: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 78; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, anchor-name on ::part(impl), source = host: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 81; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, anchor-name on ::part(impl), no source: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 82; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-assist-chip, source = inline-grid wrapper: open true; anchor 200 100 104 32; host has box false; menu 200 132 59 80; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-assist-chip>button[impl]
+mx-button, source = host: open true; anchor 200 100 69 40; host has box false; menu 24 24 59 84; menu top - anchor bottom -116, menu left - anchor left -176; after Escape mx-button>button[impl]
+mx-button, source = part impl: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 81; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-button, anchor-name on ::part(impl), source = host: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 82; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-button, anchor-name on ::part(impl), no source: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 76; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-button, source = inline-grid wrapper: open true; anchor 200 100 69 40; host has box false; menu 200 140 59 81; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-button>button[impl]
+mx-icon-button, source = host: open true; anchor 200 100 28 36; host has box false; menu 24 24 59 76; menu top - anchor bottom -112, menu left - anchor left -176; after Escape mx-icon-button>button[impl]
+mx-icon-button, source = part impl: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 76; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+mx-icon-button, anchor-name on ::part(impl), source = host: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 76; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+mx-icon-button, anchor-name on ::part(impl), no source: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 82; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+mx-icon-button, source = inline-grid wrapper: open true; anchor 200 100 28 36; host has box false; menu 200 136 59 76; menu top - anchor bottom 0, menu left - anchor left 0; after Escape mx-icon-button>button[impl]
+anchor-scope, chip 1: anchor 200 100 61 32; menu 200 132 59 79; menu top - anchor bottom 0, menu left - anchor left 0
+anchor-scope, chip 2: anchor 200 300 80 32; menu 200 332 59 76; menu top - anchor bottom 0, menu left - anchor left 0
+anchor-scope supported: true

@@ -22,11 +22,11 @@ A Claude `coordinator` session sends prompts to live role sessions with `SendMes
    The paragraph names a session name, not one session. Started in the main slot, as step 1 says, `cl coordinator` gives every coordinator session that name, after `--init` as after a resume, and a cross-session message carries its sender's name. So a restarted coordinator changes nothing for the role sessions.
 
 4. Tell the coordinator which session holds which role.
-5. Clear a session whenever you choose. The coordinator can't clear one, and reads each session's context size from the file that your status line writes ([Context readings](#context-readings)). When a session's part of a unit ends, or a task ends with the session past 300,000 tokens, the coordinator tells you that the session can be cleared. It then holds that session's next task until the file shows the clear or you tell it to send. A cleared session keeps its role definition, which says whose prompts it takes and how it returns a closing message.
+5. The coordinator clears a session right before it sends the session a task, with [`.scripts/clear-session.sh`](../../.scripts/clear-session.sh). The script types `/clear` and Enter into an idle session with an empty input, and nothing else. A task that continues the session's last one, in a session of at most 300,000 tokens, is sent without a clear. Tell the coordinator to keep a session when you want its context: your word holds for that session's next task. When a session can't be cleared, such as one with your unsent text or an open prompt, or one outside tmux, the coordinator tells you which and why, and holds the task until you clear the session or tell it to send. You can clear a session yourself at any time. The script never clears `Mx Coordinator` or `Mx Architect Explainer`. The coordinator's own session is compacted and never cleared, and its definition says how it resumes. A cleared session keeps its role definition, which says whose prompts it takes and how it returns a closing message.
 
 ## Context readings
 
-The coordinator reads a role session's context size, and its own, from a file that the owner's status line writes. No hook carries the size, and a transcript's format is internal. The readings and the reasons are `repo:RD-67` and its [plan](../../.plan/session-context-1/session-context-plan.md).
+The coordinator reads a role session's context size from a file that the owner's status line writes, and doesn't read its own. No hook carries the size, and a transcript's format is internal. The rules are `repo:RD-177`, which keeps the file, its writer and its limits from `repo:RD-67`. The readings are in `RD-67`'s [plan](../../.plan/session-context-1/session-context-plan.md).
 
 - **The file is `${CLAUDE_CONFIG_DIR:-$HOME/.claude}/ctx/<session name>.json`,** with a `/` in the name written as `_`. Each status line run of a named session replaces it. It holds the payload's `session_name`, `session_id`, `transcript_path` and `cwd`, `written_at` in seconds since the epoch, and `context_window`'s `total_input_tokens`, `context_window_size` and `used_percentage`.
 - **The owner's status line script writes it,** with these lines after its `input=$(cat)`. A run that Claude Code cancels leaves the previous file whole, because the lines write a temporary file and rename it:
@@ -55,7 +55,7 @@ The coordinator reads a role session's context size, and its own, from a file th
   ```
 
 - **A reading is valid when it was written after the coordinator sent the task.** It may be one reply behind the closing message. An older file, or none, is no reading: the session has no name, hasn't run its status line since the lines were added, or runs on another machine.
-- **A clear shows at once.** The status line runs when `/clear` is done, and the file then has a new `session_id` and a `total_input_tokens` of 0. `/clear` keeps the session's name, so the file keeps its name.
+- **A clear of a session that had a conversation shows at once.** The status line runs when `/clear` is done, and the file then has a new `session_id` and a `total_input_tokens` of 0. After a clear of a session without a conversation, the file can keep the old `session_id`, so `clear-session.sh` takes its proof from Claude Code's own session file. `/clear` keeps the session's name, so the file keeps its name.
 - **Limits.** A Claude Code upgrade that renames a payload field writes `null`, and nothing checks the format. A cancelled run can leave a `.tmp.*` file in `ctx/`, which nothing reads. **The file is keyed by the session's name alone,** across every project that the owner's Claude Code runs: any named session writes one, and a session of another project with the same name replaces an `Mx …` file. Its `cwd` and `session_id` show the replacement.
 
 ## Start a role session
@@ -66,10 +66,24 @@ Start every role session with [`cl`](../../.scripts/cl.sh), the owner's link to 
 cl --init architect      # creates `Mx Architect` in the main checkout
 cl architect             # resumes it
 cl --init implementer b  # creates `Mx Implementer B` in slot b
-cl implementer b         # resumes it
+cl implementer b         # resumes it, or attaches to it when it runs
 ```
 
-`cl [--init] <profile> [<slot>]` maps the profile to an agent and a session name, and starts `claude --agent <agent> --effort <level>` with `--name <name>` under `--init` and `--resume <name>` otherwise. It reads the level from the `effort:` field of the session root's `.claude/agents/<agent>.md`, because `--agent` alone applies the definition's model and not its effort. It refuses to start when that field is missing or empty, and when `CLAUDE_CODE_EFFORT_LEVEL` is set, which would override every subagent's declared level. Its profiles are reviewer, architect, challenger, implementer, consolidator, integrity, cleanup and coordinator.
+`cl [--init] <profile> [<slot>]` maps the profile to an agent and a session name, and starts `claude --agent <agent> --effort <level>` in tmux, with `--name <name>` under `--init` and `--resume <name>` otherwise. It reads the level from the `effort:` field of the session root's `.claude/agents/<agent>.md`, because `--agent` alone applies the definition's model and not its effort. It refuses to start when that field is missing or empty, and when `CLAUDE_CODE_EFFORT_LEVEL` is set, which would override every subagent's declared level. Its profiles are reviewer, architect, challenger, explainer, implementer, consolidator, integrity, cleanup and coordinator. `challenger` and `explainer` are second main-slot sessions of the architect, `Mx Architect Challenger` and `Mx Architect Explainer`.
+
+### tmux
+
+Every session runs in the tmux server `mx`, which lets the coordinator clear it (`repo:RD-177`). [`.devcontainer/tmux.conf`](../../.devcontainer/tmux.conf) is the server's configuration: it has no status bar and no prefix key, so every key but Ctrl+Z reaches Claude Code.
+
+- **A closed terminal tab doesn't end the session.** It runs on in tmux, and the same `cl <profile> [<slot>]` attaches to it again. A second terminal can attach to it too.
+- **`/exit` ends a session.**
+- **A role session can't move to the background.** The server sets `CLAUDE_CODE_DISABLE_AGENT_VIEW=1`, because a session that leaves its pane for a background process can't be cleared safely. The left arrow on an empty input does nothing, `/background` is an unknown command, `/fork` starts a subagent, and the footer counts no background sessions. Background subagents and commands work. `claude agents` and `claude --bg` work in a terminal outside `mx`.
+- **Ctrl+Z does nothing.** It would suspend Claude Code in a pane that has no shell to resume it.
+- **When the left arrow on an empty input of a role session opens a list of sessions,** the switch no longer holds, such as after a Claude Code upgrade. Tell the coordinator to stop using `clear-session.sh` until it is repaired, and clear sessions by hand.
+- **The server reads its configuration only when it starts.** After a change of `tmux.conf`, end every `mx` session with `/exit` before you start the first one again.
+- **`cl --init` refuses the name of a running session,** because tmux does.
+- **Without tmux, `cl` refuses to start** and prints the command that runs [`.devcontainer/post-create/tmux.sh`](../../.devcontainer/post-create/tmux.sh), which installs it. A rebuild of the container runs that script.
+- **A session started without `cl`,** or before `cl` used tmux, can't be cleared by the coordinator. Type `/exit` in it, and resume it with `cl`.
 
 ### Slots
 
@@ -82,8 +96,8 @@ A slot is a lowercase letter from `b` to `z`. No letter is the main slot, which 
 
 ### Session names
 
-- **A session is named by its slot, never by its task:** `Mx <Role>` in the main slot and `Mx <Role> <S>` in slot _s_. Each live session's name is unique, so `SendMessage` reaches it.
-- **When a unit ends, clear the session with `/clear`,** and the slot takes the next unit. No session is renamed.
+- **A session is named by its slot, never by its task:** `Mx <Role>` in the main slot and `Mx <Role> <S>` in slot _s_. A second main-slot session of a role has a profile of its own, as `challenger` and `explainer` are. Each live session's name is unique, so `SendMessage` reaches it.
+- **When a unit ends, the slot takes the next unit in the same session.** The coordinator clears the session before that unit's first task, or you do with `/clear`. No session is renamed.
 - **Run `--init` once per slot and profile.** `--resume <name>` resumes the one session whose title is exactly that name, case-insensitively, among the sessions of every worktree of the repository. When more than one session has the title, it opens the resume picker with the name as its search text. The picker lists the matches newest first, and the newest is the session `cl` means. A second `--init` with the same name makes that choice necessary, and `/clear` gives the new session the cleared one's title. `cl` can't tell in advance, because the CLI offers no query for session titles. The reading is [`session-names.txt`](../../.plan/harness-1/checks/session-names.txt).
 
 ### Slot limits

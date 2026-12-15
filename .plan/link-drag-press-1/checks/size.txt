@@ -1,0 +1,15 @@
+# aube exec just size --json in packages/material-x, Brotli bytes, on 2026-12-12, same machine:
+# the head's module against 49256110c's module (press.ts swapped back), everything else equal. Rows that moved:
+button/button: 7444 -> 7442 (-2 B)
+button/icon-button: 7703 -> 7753 (+50 B)
+button/link-button: 7417 -> 7451 (+34 B)
+button/link-icon-button: 7821 -> 7903 (+82 B)
+button/switch-button: 7969 -> 8021 (+52 B)
+button/switch-icon-button: 8428 -> 8414 (-14 B)
+button/split-button: 11072 -> 11082 (+10 B)
+list/list-button-item: 7366 -> 7413 (+47 B)
+list/list-link-item: 7633 -> 7613 (-20 B)
+text-field/text-field: 11317 -> 11385 (+68 B)
+complete: 51030 -> 50984 (-46 B)
+rows 49, changed 11, max 82 B
+# A second run on the head gave the same figures. Every row that moved imports the press module (text-field through icon-button). A few shrink, because Brotli deltas don't follow source bytes.

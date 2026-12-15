@@ -1,0 +1,15 @@
+#741: aube exec just size --json in packages/material-x, one session.
+Head: the sources of material-x/checkbox-reveal-1. Base: the same tree with src/checkbox/checkbox.ts and
+src/checkbox/styles/default/main.styles.css checked out at e1be99747, then restored. size-limit's default
+compression, Brotli bytes. Rows that differ; the other 54 of 56 rows are equal.
+
+row                    base    head   delta
+checkbox/checkbox      5452    5560    +108
+complete              54477   54516     +39
+
+r1: aube exec just size --json in packages/material-x, one session. Head: the r1 sources. Base: the same tree
+with src/checkbox/checkbox.ts checked out at 65dd94e6f, then restored. Rows that differ; the other 54 of 56 are equal.
+
+row                    base    head   delta
+checkbox/checkbox      5560    5579     +19
+complete              54516   54553     +37

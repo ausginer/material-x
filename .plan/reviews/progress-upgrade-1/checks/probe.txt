@@ -1,0 +1,5 @@
+# P1: whether Element.getAnimations() without subtree returns an animation of the element's ::before, slot h at bc684ae7e
+# probes/review-probe.browser.test.ts.txt, copied into packages/material-x/tests/progress-indicator/, run in one engine with the reading as the failing assertion's received value, and removed.
+chromium: "{"host":0,"subtree":1,"root":0,"ua":"Chrome/158.0.0.0"}"
+firefox: "{"host":0,"subtree":1,"root":0,"ua":"Firefox/159.0"}"
+webkit: "{"host":0,"subtree":1,"root":0,"ua":"Version/27.2"}"

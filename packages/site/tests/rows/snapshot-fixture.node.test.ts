@@ -16,6 +16,7 @@ import {
   FIXTURE_BASE,
   openState,
   readArrivalAnimations,
+  settle,
   type Difference,
   type LoadState,
 } from '../support/snapshot.ts';
@@ -314,6 +315,60 @@ describe('PL-4: the upgrade, on the fixture', () => {
       const { before, microtasks } = await defineAndRead(page, 'containers');
 
       expect(compareBoxes(before, microtasks)).toEqual(['x-late #0']);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('#741: the marks of a checked and an indeterminate checkbox, on the fixture', () => {
+  /** The animations recorded so far, after `frames` more frames. */
+  const recordedAfter = (page: Page, frames: number) =>
+    page.evaluate(async (count) => {
+      for (let frame = 0; frame < count; frame += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one frame a turn
+        await new Promise((resolve) => {
+          requestAnimationFrame(resolve);
+        });
+      }
+
+      return [...window.__recorded!].sort();
+    }, frames);
+
+  it("should run no animation in either box's root before the definitions load", async () => {
+    const page = await openState(
+      browser,
+      `${server.url}checkbox/`,
+      'held',
+      VIEWPORT,
+      { isRecording: true },
+    );
+
+    try {
+      // Past the reveal's duration, at 60 frames a second.
+      await expect(recordedAfter(page, 30)).resolves.toEqual([]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should run no animation in either box's root from the upgrade until the page rests", async () => {
+    const page = await openState(
+      browser,
+      `${server.url}checkbox/`,
+      'held',
+      VIEWPORT,
+      { isRecording: true },
+    );
+
+    try {
+      await page.evaluate(() => {
+        window.__recorded!.clear();
+        window.__release!('containers');
+      });
+      await settle(page);
+
+      await expect(recordedAfter(page, 30)).resolves.toEqual([]);
     } finally {
       await page.context().close();
     }

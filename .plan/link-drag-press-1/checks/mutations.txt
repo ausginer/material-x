@@ -1,0 +1,19 @@
+# The RD-166 rows (-t "RD-166") of tests/button/press.browser.test.ts and tests/list/list-item-press.browser.test.ts,
+# with packages/material-x/src/core/animations/press/press.ts mutated as each heading says, one engine at a time, on 2026-12-12.
+# Unmutated, the 7 rows pass in each engine.
+## M0: the module at 49256110c
+chromium:       Tests  7 passed | 56 skipped (63);
+firefox:       Tests  7 passed | 56 skipped (63);
+webkit: FAIL should end the press of <mx-link-button href="#press">Label</mx-link-button> when the browser starts the drag of its link;FAIL should end the press of <mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button> when the browser starts the drag of its link;FAIL should end the press of mx-list-link-item when the browser starts the drag of its link;FAIL should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts; Tests  4 failed | 3 passed | 56 skipped (63);
+## M1: the press ends at dragend
+chromium:       Tests  7 passed | 56 skipped (63);
+firefox:       Tests  7 passed | 56 skipped (63);
+webkit: FAIL should end the press of <mx-link-button href="#press">Label</mx-link-button> when the browser starts the drag of its link;FAIL should end the press of <mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button> when the browser starts the drag of its link;FAIL should end the press of mx-list-link-item when the browser starts the drag of its link;FAIL should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts; Tests  4 failed | 3 passed | 56 skipped (63);
+## M2: the press ends at every dragstart, read in its own listener
+chromium: FAIL should keep the press of mx-link-button until the release when a listener cancels the drag;FAIL should keep the press of mx-list-link-item until the release when a listener cancels the drag; Tests  2 failed | 5 passed | 56 skipped (63);
+firefox: FAIL should keep the press of mx-list-link-item until the release when a listener cancels the drag;FAIL should keep the press of mx-link-button until the release when a listener cancels the drag; Tests  2 failed | 5 passed | 56 skipped (63);
+webkit: FAIL should keep the press of mx-link-button until the release when a listener cancels the drag;FAIL should keep the press of mx-list-link-item until the release when a listener cancels the drag; Tests  2 failed | 5 passed | 56 skipped (63);
+## M3: the press listens for dragstart on the document
+chromium: FAIL should add no dragstart listener to the document for a press of mx-list-link-item and the drag of its link; Tests  1 failed | 6 passed | 56 skipped (63);
+firefox: FAIL should add no dragstart listener to the document for a press of mx-list-link-item and the drag of its link; Tests  1 failed | 6 passed | 56 skipped (63);
+webkit: FAIL should add no dragstart listener to the document for a press of mx-list-link-item and the drag of its link; Tests  1 failed | 6 passed | 56 skipped (63);

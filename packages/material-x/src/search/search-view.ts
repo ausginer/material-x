@@ -4,7 +4,6 @@ import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import {
   ControlledElement,
@@ -172,48 +171,36 @@ export default class SearchView extends SearchViewConstructor {
 
     // ArrowDown in the field doesn't come from an item, so the view moves
     // focus to the first item itself, which makes it the tab stop.
-    useEvents(
-      this,
-      {
-        keydown: (event) => {
-          if (
-            event.key !== 'ArrowDown' ||
-            event.defaultPrevented ||
-            event.altKey ||
-            event.ctrlKey ||
-            event.metaKey ||
-            event.shiftKey
-          ) {
-            return;
-          }
+    field.addEventListener('keydown', (event) => {
+      if (
+        event.key !== 'ArrowDown' ||
+        event.defaultPrevented ||
+        event.altKey ||
+        event.ctrlKey ||
+        event.metaKey ||
+        event.shiftKey
+      ) {
+        return;
+      }
 
-          const first = results
-            .assignedElements()
-            .flatMap((element) => [element, ...element.querySelectorAll('*')])
-            .find(
-              (element): element is HTMLElement =>
-                isResultItem(element) && canTakeFocus(element),
-            );
+      const first = results
+        .assignedElements()
+        .flatMap((element) => [element, ...element.querySelectorAll('*')])
+        .find(
+          (element): element is HTMLElement =>
+            isResultItem(element) && canTakeFocus(element),
+        );
 
-          if (first) {
-            event.preventDefault();
-            first.focus();
-          }
-        },
-      },
-      field,
-    );
+      if (first) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
 
-    useEvents(
-      this,
-      {
-        // A dialog's `close` isn't composed, so the host fires its own.
-        close: () => {
-          this.dispatchEvent(new Event('close'));
-        },
-      },
-      dialog,
-    );
+    // A dialog's `close` isn't composed, so the host fires its own.
+    dialog.addEventListener('close', () => {
+      this.dispatchEvent(new Event('close'));
+    });
   }
 
   /** The field's text. */

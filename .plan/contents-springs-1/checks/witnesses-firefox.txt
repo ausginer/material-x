@@ -1,0 +1,105 @@
+# #728's witnesses in Firefox, one run per state, on 2026-12-12, from packages/material-x:
+# MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project browser/firefox --reporter=verbose \
+#   tests/button/press.browser.test.ts tests/button-group/button-group.browser.test.ts tests/fab/fab-hover.browser.test.ts -t '#728'
+# Each state is the head's source with one change, applied alone and restored after its run. The test files are the head's.
+# Chromium passes the five rows unmutated, as the report says. A failure line gives the observer's count of new sizes in 40 frames.
+
+## head
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:665 > #728: a standard group’s widths drawn at each frame > should draw each member’s width in at least 20 of 40 frames of a press of the middle member
+ ✓ |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-button in at least 20 of 40 frames
+ ✓ |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-link-button in at least 20 of 40 frames
+ ✓ |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+ ✓ |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-link-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+ Test Files  3 passed (3)
+      Tests  5 passed | 63 skipped (68)
+
+## M0: packages/material-x/src and packages/core/src at 5b774957c
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:665 > #728: a standard group’s widths drawn at each frame > should draw each member’s width in at least 20 of 40 frames of a press of the middle member
+ × |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-button in at least 20 of 40 frames
+   → expected 0 to be greater than or equal to 20
+ × |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-link-button in at least 20 of 40 frames
+   → expected 2 to be greater than or equal to 20
+ × |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+   → expected 2 to be greater than or equal to 20
+ × |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-link-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+   → expected 4 to be greater than or equal to 20
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 0 to be greater than or equal to 20
+AssertionError: expected 2 to be greater than or equal to 20
+ Test Files  3 failed (3)
+      Tests  5 failed | 63 skipped (68)
+
+## M1: the button's press spring on the host (useButtonBehavior gives usePress the host as its element)
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:665 > #728: a standard group’s widths drawn at each frame > should draw each member’s width in at least 20 of 40 frames of a press of the middle member
+ × |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-button in at least 20 of 40 frames
+   → expected 0 to be greater than or equal to 20
+ × |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-link-button in at least 20 of 40 frames
+   → expected 2 to be greater than or equal to 20
+ ✓ |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+ ✓ |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-link-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 0 to be greater than or equal to 20
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 3 passed | 63 skipped (68)
+
+## M2: a standard group's squeeze springs on each member's host, the press on the native element
+ ✓ |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-button in at least 20 of 40 frames
+ ✓ |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-link-button in at least 20 of 40 frames
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:665 > #728: a standard group’s widths drawn at each frame > should draw each member’s width in at least 20 of 40 frames of a press of the middle member
+ ✓ |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+ ✓ |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-link-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+ Test Files  3 passed (3)
+      Tests  5 passed | 63 skipped (68)
+
+## M3: the FAB's level and its transition on the host, the hover's level on :host(:hover), the layers still computed on .host
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:665 > #728: a standard group’s widths drawn at each frame > should draw each member’s width in at least 20 of 40 frames of a press of the middle member
+ ✓ |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-button in at least 20 of 40 frames
+ ✓ |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-link-button in at least 20 of 40 frames
+ × |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+   → expected 2 to be greater than or equal to 20
+ × |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-link-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+   → expected 4 to be greater than or equal to 20
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected 2 to be greater than or equal to 20
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 3 passed | 63 skipped (68)
+
+## The group row's counts, with its assertion replaced by toEqual([]) to print them: first, middle, last member
+head: [ 34, 34, 34 ]
+M2:   [ 33, 34, 33 ]
+
+## Witness 2 in #728 r2's form, on 2026-12-12, at f105ce5b9 with the rewritten row, two runs of each state
+# MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project browser/firefox --reporter=verbose tests/button-group/button-group.browser.test.ts -t '#728'
+# The counts are the first and the last members', from a second run with the counts' assertion replaced by toEqual([]) to print them.
+### head, run 1
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+      Tests  1 passed | 39 skipped (40)
+counts: [ 40, 40 ]
+### head, run 2
+ ✓ |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+      Tests  1 passed | 39 skipped (40)
+counts: [ 40, 40 ]
+### M0, run 1
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+   → expected [ false, false ] to deeply equal [ true, true ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 39 skipped (40)
+counts: [ +0, +0 ]
+### M0, run 2
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+   → expected [ false, false ] to deeply equal [ true, true ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 39 skipped (40)
+counts: [ +0, +0 ]
+### M2, run 1
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+   → expected [ false, false ] to deeply equal [ true, true ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 39 skipped (40)
+counts: [ +0, +0 ]
+### M2, run 2
+ × |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+   → expected [ false, false ] to deeply equal [ true, true ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 39 skipped (40)
+counts: [ +0, +0 ]

@@ -1,0 +1,19 @@
+#744 at the head's sources, Chromium, packages/material-x.
+
+## tests/progress-indicator/progress-indicator-upgrade.browser.test.ts
+
+oxfmt -c ../../.oxfmtrc.json tests/progress-indicator/progress-indicator-upgrade.browser.test.ts
+vitest run -c vitest.config.ts --project browser tests/progress-indicator/progress-indicator-upgrade.browser.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/h/packages/material-x
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  13:48:51
+   Duration  3.76s (import 37%, worker 33%, tests 29%, setup 1%)
+
+## --project browser --project spec, the whole of both
+
+Test Files  154 passed (154)
+      Tests  8259 passed | 17 skipped (8276)

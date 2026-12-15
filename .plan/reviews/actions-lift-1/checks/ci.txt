@@ -1,0 +1,27 @@
+verify, run 48914016299, on PR #725's head 79c834b86 (merged into 49256110c as b50b9ba): verify pass, chromium pass, firefox pass, webkit pass.
+
+== firefox job
+HEAD is now at b50b9ba Merge 79c834b866bf0f08e30e993abb9f0ae4678bde47 into 49256110c27fc46e829733343a2a9f95e4554935
+ Test Files  248 passed | 1 skipped (249)
+      Tests  9683 passed | 1 expected fail | 415 skipped (10099)
+ ✓  browser/material-x/firefox (firefox)  tests/list/sortable-list.browser.test.ts (236 tests | 14 skipped)
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (92 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/private-properties.browser.test.ts (56 tests)
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test)
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test)
+ ✓  spec/material-x/firefox (firefox)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/core/elevation.spec.browser.test.ts (26 tests)
+ ✓  spec/material-x/firefox (firefox)  tests/list/list-item-press.spec.browser.test.ts (35 tests)
+
+== webkit job
+HEAD is now at b50b9ba Merge 79c834b866bf0f08e30e993abb9f0ae4678bde47 into 49256110c27fc46e829733343a2a9f95e4554935
+ Test Files  247 passed | 2 skipped (249)
+      Tests  9431 passed | 3 expected fail | 665 skipped (10099)
+ ✓  browser/material-x/webkit (webkit)  tests/list/sortable-list.browser.test.ts (236 tests | 14 skipped)
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (92 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/private-properties.browser.test.ts (56 tests)
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test)
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test)
+ ↓  spec/material-x/webkit (webkit)  tests/forced-colors/forced-colors.spec.browser.test.ts (213 tests | 213 skipped)
+ ✓  spec/material-x/webkit (webkit)  tests/core/elevation.spec.browser.test.ts (26 tests)
+ ✓  spec/material-x/webkit (webkit)  tests/list/list-item-press.spec.browser.test.ts (35 tests)

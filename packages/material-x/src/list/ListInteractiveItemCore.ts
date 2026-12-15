@@ -78,7 +78,7 @@ export function useInteractiveListItemBehavior(
   useARIA(host, target, withoutReferences);
   useARIAReferences(host, [target], [target]);
   useRipple(host, ripple, target, target);
-  const press = usePress(host, target, () => host.disabled);
+  const press = usePress(host, host, target, () => host.disabled);
   useAttributes(host, {
     selected: via(Bool, (_, newValue) => {
       toggleState(internals(host), 'selected', newValue);

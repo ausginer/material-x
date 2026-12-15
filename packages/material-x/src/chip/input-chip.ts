@@ -5,7 +5,6 @@ import {
   useAttributes,
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
   internals,
@@ -171,16 +170,10 @@ export default class InputChip extends InputChipConstructor {
 
     // The remove button's `click` would reach the host retargeted, where the
     // page listens for the primary action's.
-    useEvents(
-      this,
-      {
-        click(event) {
-          event.stopPropagation();
-          dispatchRemove();
-        },
-      },
-      remove,
-    );
+    remove.addEventListener('click', (event) => {
+      event.stopPropagation();
+      dispatchRemove();
+    });
 
     // A key from either button: Backspace and Delete remove the chip, and the
     // inline arrows move between the buttons. A key whose default is prevented
@@ -227,47 +220,40 @@ export default class InputChip extends InputChipConstructor {
       toggleState(innards, 'focus-visible', remove.matches(':focus-visible'));
     };
 
-    useEvents(this, {
-      // A `click` aimed at the host, such as the page's `click()` or a press
-      // outside both buttons, is the primary button's activation. With
-      // `removeonly`, it is also a press on the inert primary button, which
-      // does nothing.
-      click: [
-        (event) => {
-          if (event.composedPath()[0] !== this) {
-            return;
-          }
+    // A `click` aimed at the host, such as the page's `click()` or a press
+    // outside both buttons, is the primary button's activation. With
+    // `removeonly`, it is also a press on the inert primary button, which
+    // does nothing.
+    this.addEventListener(
+      'click',
+      (event) => {
+        if (event.composedPath()[0] !== this) {
+          return;
+        }
 
-          event.stopImmediatePropagation();
+        event.stopImmediatePropagation();
 
-          if (!this.removeonly) {
-            primary.click();
-          }
-        },
-        { capture: true },
-      ],
-      keydown(event) {
-        onKeyDown(event);
-        updateFocusVisible();
+        if (!this.removeonly) {
+          primary.click();
+        }
       },
-      focusin: updateFocusVisible,
-      focusout: updateFocusVisible,
+      { capture: true },
+    );
+    this.addEventListener('keydown', (event) => {
+      onKeyDown(event);
+      updateFocusVisible();
     });
+    this.addEventListener('focusin', updateFocusVisible);
+    this.addEventListener('focusout', updateFocusVisible);
 
     // Focus that moves between the two buttons fires no `focusin` at the
     // host, so each button reports its own focus.
     const trackFocus = (button: HTMLButtonElement) => {
-      useEvents(
-        this,
-        {
-          focus() {
-            last = button;
-            updateTabStops();
-            updateFocusVisible();
-          },
-        },
-        button,
-      );
+      button.addEventListener('focus', () => {
+        last = button;
+        updateTabStops();
+        updateFocusVisible();
+      });
     };
 
     trackFocus(primary);

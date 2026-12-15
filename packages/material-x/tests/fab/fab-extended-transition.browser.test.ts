@@ -59,7 +59,7 @@ function readTransitions(element: HTMLElement): string[] {
 describe.each(['mx-fab', 'mx-link-fab'] as const)(
   'extended %s transitions',
   (tag) => {
-    it('should transition only the columns, the gap and the inline padding of its anchor, with the unfold duration and easing', async () => {
+    it('should transition only the level, the columns, the gap and the inline padding of its anchor, with the unfold duration and easing', async () => {
       const element = create(tag, 'open');
       element.style.setProperty('--md-fab-unfold-duration', '123ms');
       element.style.setProperty('--md-fab-unfold-easing', 'linear');
@@ -75,7 +75,7 @@ describe.each(['mx-fab', 'mx-link-fab'] as const)(
         transitionDuration,
         transitionTimingFunction,
       ]).toEqual([
-        'grid-template-columns, gap, padding-inline-start, padding-inline-end',
+        '--_level, grid-template-columns, gap, padding-inline-start, padding-inline-end',
         '0.123s',
         'linear',
       ]);

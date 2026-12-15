@@ -1,0 +1,21 @@
+#732's remediation of the feature proof's reviewer-1, reviewer-2 and reviewer-3, on repo/site-picker-1 from 1eb8db7b4, slot b (detached), 2026-12-13.
+Commands from packages/site: MX_TEST_ENGINES=<engine> aube exec just test tests/rows/picker.node.test.ts [-t <row>]. Each mutation was written into the source and restored after its run.
+
+Unmutated:
+  chromium  Tests 35 passed (35); the site's whole suite: Test Files 12 passed (12), Tests 331 passed (331)
+  firefox   Tests 35 passed (35)
+  webkit    Tests 35 passed (35)   (PK10 failed here at aaecb81b7)
+  PK3 alone in chromium, 5 runs after the poll: 6 passed each
+
+One group, in each engine (the mutations' rows don't overlap):
+  M-keyed:    the arrow key's keydown doesn't add .keyed
+  M-compare:  the head script compares names.join() with the roles joined, as at aaecb81b7
+  R3:         aria-expanded not updated on toggle (the review's R3, repeated against the polled row)
+  M-pointer:  the press doesn't remove .keyed (read alone below, because M-keyed hides it)
+  chromium  2 failed | 33 passed: PK3 "should open ... set aria-expanded ..." (R3); PK8 "two roles in one name" (M-compare: 48 roles on the root)
+  firefox   2 failed | 33 passed: the same two
+  webkit    3 failed | 32 passed: the same two, and PK10 "should draw a focus ring on an element that is not clipped" (M-keyed)
+  M-keyed fails PK10 in WebKit alone, because Chromium and Firefox match :focus-visible on the radio after the arrow key. The row says so.
+M-pointer alone, chromium, PK10: 1 failed | 3 passed: "should draw no focus ring on a swatch that a pointer chooses after an arrow key": [true, 'solid'] for [true, 'none'].
+
+PK3's Escape row, before the poll: with the change, it failed in 3 of 8 Chromium runs, as aria-expanded 'true' read right after Escape. With picker.ts as at 1eb8db7b4 it passed in 3 of 3. The attribute follows the popover's toggle event, which is dispatched in a task after the popover closes, so the row now polls it. Under R3 the open row fails, as above.

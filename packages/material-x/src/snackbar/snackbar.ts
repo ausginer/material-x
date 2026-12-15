@@ -1,5 +1,4 @@
 import { Num, Str, type ConverterOf } from '@ydinjs/core/attribute.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -101,29 +100,23 @@ export default class Snackbar extends SnackbarConstructor {
 
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
 
-    useEvents(
-      this,
-      {
-        // Focus that moves inside the snackbar keeps the element that it
-        // came from (`repo:RD-152` property 14).
-        focusin: (event) => {
-          const from = event.relatedTarget;
+    // Focus that moves inside the snackbar keeps the element that it
+    // came from (`repo:RD-152` property 14).
+    popover.addEventListener('focusin', (event) => {
+      const from = event.relatedTarget;
 
-          if (!(from instanceof Node && this.contains(from))) {
-            // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-            this.#returnTo = from as HTMLElement | null;
-          }
-        },
-        // A modal dialog that holds the snackbar stays open.
-        keydown: (event) => {
-          if (event.key === 'Escape') {
-            event.preventDefault();
-            this.close();
-          }
-        },
-      },
-      popover,
-    );
+      if (!(from instanceof Node && this.contains(from))) {
+        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+        this.#returnTo = from as HTMLElement | null;
+      }
+    });
+    // A modal dialog that holds the snackbar stays open.
+    popover.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        this.close();
+      }
+    });
   }
 
   /** Whether the snackbar is open. */

@@ -117,12 +117,25 @@ export const Disabled = (): JSX.Element => (
   </mx-chip-set>
 );
 
-/** A chip that opens a menu from its `click`, with the chip as its source. */
+/*
+ * The page's rule that anchors the menu on the chip's part `impl`: the chip's
+ * host has no box, so the menu's `source` alone doesn't anchor it.
+ */
+const MENU_STYLE = `
+  .assist-chip-menu-story mx-assist-chip::part(impl) { anchor-name: --remind-me; }
+  .assist-chip-menu-story mx-menu { position-anchor: --remind-me; }
+`;
+
+/**
+ * A chip that opens a menu from its `click`, with the chip as its source, at
+ * the anchor that the page's rule names on the chip's part `impl`.
+ */
 export const WithMenu = (): JSX.Element => {
   const menu = useRef<Menu>(null);
 
   return (
-    <>
+    <div className="assist-chip-menu-story">
+      <style>{MENU_STYLE}</style>
       <mx-chip-set aria-label="Event actions">
         <mx-assist-chip
           onClick={(event) => {
@@ -140,6 +153,6 @@ export const WithMenu = (): JSX.Element => {
         <mx-menu-item>Tomorrow</mx-menu-item>
         <mx-menu-item>Next week</mx-menu-item>
       </mx-menu>
-    </>
+    </div>
   );
 };

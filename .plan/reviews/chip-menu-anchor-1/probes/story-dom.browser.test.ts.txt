@@ -1,0 +1,47 @@
+/**
+ * #734's feature proof, a probe kept as text so that no check reads it as
+ * source. Copy it to packages/material-x/tests/chip/review-734-story.browser.test.ts
+ * to run it. It mounts the DOM that assist-chip.stories.tsx's WithMenu renders,
+ * with its class-scoped rule and its listener, the icon included, with the set
+ * placed away from the menu's place in the flow, and reads the menu's place.
+ */
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/chip/assist-chip.ts';
+import '../../src/chip/chip-set.ts';
+import '../../src/icon/icon.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+
+it('opens the story menu at the chip', async () => {
+  document.body.innerHTML = `<div class="assist-chip-menu-story">
+    <style>
+      .assist-chip-menu-story mx-assist-chip::part(impl) { anchor-name: --remind-me; }
+      .assist-chip-menu-story mx-menu { position-anchor: --remind-me; }
+    </style>
+    <mx-chip-set aria-label="Event actions" style="position: absolute; top: 100px; left: 200px">
+      <mx-assist-chip><mx-icon slot="icon" aria-hidden="true">schedule</mx-icon>Remind me</mx-assist-chip>
+    </mx-chip-set>
+    <mx-menu aria-label="Remind me">
+      <mx-menu-item>In 1 hour</mx-menu-item>
+      <mx-menu-item>Tomorrow</mx-menu-item>
+      <mx-menu-item>Next week</mx-menu-item>
+    </mx-menu>
+  </div>`;
+  const chip = document.querySelector<HTMLElement>('mx-assist-chip')!;
+  const menu = document.querySelector<HTMLElement>('mx-menu')!;
+  chip.addEventListener('click', (event) => {
+    menu.showPopover({ source: event.currentTarget as HTMLElement });
+  });
+  await nextFrame();
+  await nextFrame();
+  const impl = chip.shadowRoot!.querySelector<HTMLElement>('[part="impl"]')!;
+  await userEvent.click(impl);
+  await nextFrame();
+  const anchor = impl.getBoundingClientRect();
+  const { top, left } = menu.getBoundingClientRect();
+  const read = { top: Math.round(top), left: Math.round(left), anchorBottom: Math.round(anchor.bottom), anchorLeft: Math.round(anchor.left) };
+  document.body.replaceChildren();
+  expect(read.top === read.anchorBottom && read.left === read.anchorLeft, JSON.stringify(read)).toBe(true);
+});

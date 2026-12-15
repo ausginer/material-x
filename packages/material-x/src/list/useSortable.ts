@@ -360,7 +360,9 @@ export function useSortable(
         current.length !== items.length ||
         current.some((item, index) => item !== items[index])
       ) {
-        items = current;
+        // Drag holds the items until the drop, and a join by announcement
+        // appends to the parent's array in place, so the list keeps a copy.
+        items = [...current];
         controller?.invalidate();
       }
 

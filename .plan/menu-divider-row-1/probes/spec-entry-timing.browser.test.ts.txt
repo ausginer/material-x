@@ -1,0 +1,54 @@
+// #754's probe. Append it to packages/material-x/tests/menu/menu.spec.browser.test.ts,
+// which defines createMenu and nextFrame, and run that file with
+// MX_TEST_ENGINES=webkit aube exec just test tests/menu/menu.spec.browser.test.ts -t 'probe 754'
+// from packages/material-x. Each variant lets a rendering update run between
+// showPopover() and the file's createMenu finishing the entry, then reads the
+// menu's scale and the divider's space below, as the divider row does.
+
+const busy = (ms: number) => {
+  const end = performance.now() + ms;
+  while (performance.now() < end) {
+    // spin
+  }
+};
+
+const VARIANTS: Record<string, (show: () => void) => void> = {
+  // A rendering update is due when showPopover()'s task ends.
+  busyAfterShow: (show) => {
+    show();
+    busy(60);
+  },
+  // A rendering update is due before showPopover() runs, and its task ends.
+  busyBeforeShow: (show) => {
+    busy(60);
+    show();
+  },
+};
+
+describe('probe 754', () => {
+  it.each(Object.keys(VARIANTS))('should read full scale: %s', async (name) => {
+    await import('../../src/divider/divider.ts');
+    const original = HTMLElement.prototype.showPopover;
+    HTMLElement.prototype.showPopover = function (this: HTMLElement) {
+      VARIANTS[name]!(() => {
+        original.call(this);
+      });
+    };
+
+    try {
+      const { menu, items } = await createMenu();
+      const divider = document.createElement('mx-divider');
+      divider.setAttribute('role', 'separator');
+      items[1]!.after(divider);
+      await nextFrame();
+
+      expect([
+        getComputedStyle(menu).scale,
+        items[2]!.getBoundingClientRect().top -
+          divider.getBoundingClientRect().bottom,
+      ]).toEqual(['none', 2]);
+    } finally {
+      HTMLElement.prototype.showPopover = original;
+    }
+  });
+});

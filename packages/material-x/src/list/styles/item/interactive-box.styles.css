@@ -104,7 +104,14 @@
   box-shadow:
     var(--_elevation-umbra), var(--_elevation-penumbra),
     var(--_elevation-ambient);
+  /*
+   * This rule outranks the host's elevation transition in the main sheet, so
+   * its list holds that transition too. Only a sortable list sets the drag's
+   * pair, and the fallbacks keep the corners' transitions valid in a list
+   * without it.
+   */
   transition:
+    --_level var(--_drag-duration, 0s) var(--_drag-easing, ease),
     --_rest-container-shape var(--_corner-duration) var(--_corner-easing),
     --_pressed-container-shape var(--_corner-duration) var(--_corner-easing);
   /*

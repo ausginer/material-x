@@ -1,0 +1,60 @@
+// The architect's probe of the form of #728's witness 2, run in Firefox at ded204d76 and with
+// the mutation M2 of the implementer's report: in src/button-group/button-group.ts, each member's
+// squeeze springs built on the member itself (its host) rather than on nativeElements.get(member).
+// Copy it to packages/material-x/tests/probe/witness2-form.browser.test.ts and run, from packages/material-x:
+//   MX_TEST_ENGINES=firefox aube exec vitest run -c vitest.config.ts --project browser/firefox \
+//     tests/probe/witness2-form.browser.test.ts -t <variant>
+// Each variant throws its reading, so the run reports it as the error's message.
+//   slow-all:         every member's spring slowed, the three members counted for 40 frames from the press.
+//   fast-middle-wait: the first and the last members' springs slowed, the middle member's as it ships; the
+//                     count starts once no animation of the middle member or its shadow tree runs.
+import { describe, it, onTestFinished } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button-group/button-group.ts';
+import '../../src/button/button.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+import { countDrawnSizes } from '../support/drawn-sizes.ts';
+
+function running(root: Element): Animation[] {
+  const sr = (root as HTMLElement).shadowRoot!;
+  return [...root.getAnimations(), ...sr.getAnimations()].filter((a) => a.playState === 'running');
+}
+function describeAnim(a: Animation): string {
+  const effect = a.effect as KeyframeEffect;
+  const t = effect.target as Element;
+  const props = Object.keys(effect.getKeyframes()[0] ?? {}).filter((k) => !['offset', 'easing', 'composite', 'computedOffset'].includes(k));
+  return (t.localName + (t.className ? '.' + String(t.className).split(' ')[0] : '') + ':' + (props.join(',') || (a as any).transitionProperty || (a as any).animationName || '?'));
+}
+
+describe('PROBE witness 2 form', () => {
+  for (const variant of ['slow-all', 'fast-middle-wait']) {
+    it(variant, async () => {
+      const group = document.createElement('mx-button-group');
+      for (let i = 0; i < 3; i++) { const b = document.createElement('mx-button'); b.textContent = 'Button ' + i; group.append(b); }
+      document.body.append(group);
+      const members = [...group.querySelectorAll<HTMLElement>('mx-button')];
+      members.forEach((m, i) => {
+        if (variant === 'slow-all' || i !== 1) { m.style.setProperty('--_press-stiffness', '4'); m.style.setProperty('--_press-damping', '1'); }
+      });
+      await nextFrame();
+      await settleAnimations(group);
+      const boxes = members.map((m) => m.shadowRoot!.querySelector<HTMLElement>('.host')!);
+      const rect = boxes[1]!.getBoundingClientRect();
+      onTestFinished(async () => { await commands.pointerRelease(); group.remove(); });
+      let waited = 0; let info = '';
+      let input = async () => { await commands.pointerPress(rect.left + rect.width / 2, rect.top + rect.height / 2); };
+      if (variant === 'fast-middle-wait') {
+        await input();
+        const t0 = performance.now();
+        while (running(members[1]!).length > 0) { await nextFrame(); waited++; }
+        const ms = Math.round(performance.now() - t0);
+        const all = members.flatMap((m) => running(m).map(describeAnim));
+        info += ('PROBE ' + variant + ' waitedFrames=' + waited + ' ms=' + ms + ' runningAtStart=' + JSON.stringify(all));
+        input = async () => {};
+      }
+      const counts = await countDrawnSizes(boxes, input, 40);
+      info += (' PROBE ' + variant + ' counts=' + JSON.stringify(counts));
+      throw new Error(info);
+    });
+  }
+});

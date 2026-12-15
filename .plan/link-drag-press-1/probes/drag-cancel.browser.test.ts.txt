@@ -1,0 +1,49 @@
+// The architect's probe for `repo:RD-166`: a press of `mx-link-button` by a
+// real mouse, then a move of 400px in 5 steps that starts the browser's drag
+// of the link, then the release. Once the drag runs, and once with a listener
+// on the document that cancels `dragstart`. It reads the target of the host's
+// press value after the move and after the release, the `dragstart`'s
+// `defaultPrevented` in a task after its dispatch, and the pointer and drag
+// events that reach the window in the capture phase, with each run of one type
+// written once. It fails on purpose, so the reading is printed.
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/link-button.ts';
+import { nextFrame } from '../browser.ts';
+import { centerOf, implementationOf, targetOf } from './list-item-press.fixtures.ts';
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  document.body.replaceChildren();
+});
+
+it.each([false, true])('PROBE2 cancelled=%s', async (cancelled) => {
+  const host = document.createElement('mx-link-button');
+  host.setAttribute('href', '#press');
+  host.textContent = 'Link';
+  host.addEventListener('click', (event) => event.preventDefault());
+  document.body.append(host);
+  await nextFrame();
+  const native = implementationOf(host);
+  const log: string[] = [];
+  const types = ['pointerdown', 'dragstart', 'drag', 'dragend', 'pointercancel', 'pointerup'];
+  const listen = (event: Event) => {
+    if (log.at(-1) !== event.type) log.push(event.type);
+  };
+  for (const type of types) addEventListener(type, listen, true);
+  if (cancelled) document.addEventListener('dragstart', (event) => event.preventDefault());
+  let afterDispatch = '';
+  native.addEventListener('dragstart', (event) => {
+    setTimeout(() => { afterDispatch = `defaultPrevented-after-dispatch=${event.defaultPrevented}`; });
+  });
+  const [x, y] = centerOf(native);
+  await commands.pointerPress(x, y);
+  await commands.pointerMove(x, y + 400, 5);
+  await nextFrame();
+  const moved = targetOf(host);
+  await commands.pointerRelease();
+  await nextFrame();
+  const released = targetOf(host);
+  for (const type of types) removeEventListener(type, listen, true);
+  expect(`PROBE2 cancelled=${cancelled}: moved=${moved} released=${released} ${afterDispatch} events=[${log.join(',')}]`).toBe('');
+});

@@ -1,0 +1,233 @@
+Mutations of RD-177's witnesses, run 2026-12-15 on scratch copies of the two scripts against the stubs.
+Each names its row of the plan. "proof" is a row beyond the plan.
+
+control cl.sh: unchanged
+  passed 24, failed 0
+
+control clear-session.sh: unchanged
+  passed 31, failed 0
+
+W-1 cl.sh: -A dropped on a resume
+  passed 22, failed 2
+  - cl tmux should attach to or create the main-slot session on a resume
+      AssertionError: expected [ '-L', 'mx', '-f', …(8) ] to deeply equal [ '-L', 'mx', '-f', …(8) ]
+  - cl tmux should use the slot's root and the main checkout's configuration
+      AssertionError: expected [ '-L', 'mx', '-f', …(8) ] to deeply equal [ '-L', 'mx', '-f', …(8) ]
+
+W-1 cl.sh: -L mx dropped
+  passed 22, failed 2
+  - cl tmux should attach to or create the main-slot session on a resume
+      AssertionError: expected [ '-f', …(10) ] to deeply equal [ '-L', 'mx', '-f', …(8) ]
+  - cl tmux should use the slot's root and the main checkout's configuration
+      AssertionError: expected [ '-f', …(10) ] to deeply equal [ '-L', 'mx', '-f', …(8) ]
+
+W-1 cl.sh: -f dropped
+  passed 22, failed 2
+  - cl tmux should attach to or create the main-slot session on a resume
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(8) ] to deeply equal [ '-L', 'mx', '-f', …(8) ]
+  - cl tmux should use the slot's root and the main checkout's configuration
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(8) ] to deeply equal [ '-L', 'mx', '-f', …(8) ]
+
+W-1 cl.sh: -c dropped
+  passed 22, failed 2
+  - cl tmux should attach to or create the main-slot session on a resume
+      AssertionError: expected [ '-L', 'mx', '-f', …(8) ] to deeply equal [ '-L', 'mx', '-f', …(8) ]
+  - cl tmux should use the slot's root and the main checkout's configuration
+      AssertionError: expected [ '-L', 'mx', '-f', …(8) ] to deeply equal [ '-L', 'mx', '-f', …(8) ]
+
+W-2 cl.sh: -A always passed
+  passed 23, failed 1
+  - cl tmux should not attach to a running session with --init
+      AssertionError: expected [ '-L', 'mx', '-f', …(15) ] to not include '-A'
+
+W-3 cl.sh: tmux runs before every check
+  passed 15, failed 9
+  - cl effort should refuse a definition without effort
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+  - cl effort should refuse a missing definition
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+  - cl effort should refuse a set CLAUDE_CODE_EFFORT_LEVEL
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+  - cl sessions should exit 64 for an unknown profile
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+  - cl tmux should refuse to start without tmux
+      AssertionError: expected 127 to be 78 // Object.is equality
+  - cl slots should exit 64 for an upper-case slot
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+  - cl slots should exit 64 for a two-letter slot
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+  - cl slots should exit 64 for the main slot letter
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+  - cl slots should refuse a slot root that is not a mount point and create nothing
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+
+W-3 cl.sh: tmux runs before the effort of the definition is checked
+  passed 22, failed 2
+  - cl effort should refuse a definition without effort
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+  - cl effort should refuse a missing definition
+      AssertionError: expected [ '-L', 'mx', 'new-session', …(2) ] to be undefined
+
+W-4 cl.sh: without tmux, falls back to claude
+  passed 22, failed 2
+  - cl tmux should refuse to start without tmux
+      AssertionError: expected +0 to be 78 // Object.is equality
+  - cl tmux should create no slot without tmux
+      AssertionError: expected [ 'b' ] to deeply equal []
+
+W-5 cl.sh: the profile explainer is missing
+  passed 23, failed 1
+  - cl sessions should resume the explainer as an architect
+      AssertionError: expected '' to contain '--agent\narchitect\n'
+
+W-6 clear-session.sh: faint text counts as text
+  passed 30, failed 1
+  - clear-session a ready session should type /clear and Enter on the placeholder screen
+      AssertionError: expected [] to deeply equal [ '-l -t %1 /clear', '-t %1 Enter' ]
+
+W-6 clear-session.sh: Ctrl+U is sent first
+  passed 22, failed 9
+  - clear-session a ready session should type /clear and Enter on the empty screen
+      AssertionError: expected [ '-t %1 C-u', '-l -t %1 /clear' ] to deeply equal [ '-l -t %1 /clear', '-t %1 Enter' ]
+  - clear-session a ready session should type /clear and Enter on the placeholder screen
+      AssertionError: expected [ '-t %1 C-u', '-l -t %1 /clear' ] to deeply equal [ '-l -t %1 /clear', '-t %1 Enter' ]
+  - clear-session the check before Enter should not press Enter on a permission prompt
+      AssertionError: expected [ '-t %1 C-u', '-l -t %1 /clear' ] to deeply equal [ '-l -t %1 /clear' ]
+  - clear-session the check before Enter should not press Enter in a waiting session
+      AssertionError: expected [ '-t %1 C-u', '-l -t %1 /clear' ] to deeply equal [ '-l -t %1 /clear' ]
+  - clear-session the check before Enter should read again after one inconsistent screen
+      AssertionError: expected [ '-t %1 C-u', '-l -t %1 /clear' ] to deeply equal [ '-l -t %1 /clear', '-t %1 Enter' ]
+  - clear-session the proof should exit 2 when the sessionId stays
+      AssertionError: expected [ '-t %1 C-u', '-l -t %1 /clear' ] to deeply equal [ '-l -t %1 /clear', '-t %1 Enter' ]
+  - clear-session the proof should not take an unreadable session file for a new sessionId
+      AssertionError: expected 1 to be 2 // Object.is equality
+  - clear-session the limits should accept the coordinator as the caller
+      AssertionError: expected 1 to be +0 // Object.is equality
+  - clear-session a renamed session should be found by its current name
+      AssertionError: expected [ '-t %1 C-u', '-l -t %1 /clear' ] to deeply equal [ '-l -t %1 /clear', '-t %1 Enter' ]
+
+W-7 clear-session.sh: /clear is typed when the input has it
+  passed 30, failed 1
+  - clear-session a ready session should press only Enter when the input has /clear
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal [ '-t %1 Enter' ]
+
+W-8 clear-session.sh: the status is not read
+  passed 25, failed 6
+  - clear-session a session that is not ready should refuse the status busy with an empty input
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a session that is not ready should refuse the status waiting with an empty input
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a session that is not ready should refuse the status shell with an empty input
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a session that is not ready should refuse the status resting with an empty input
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a session that is not ready should refuse the status undefined with an empty input
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session the check before Enter should not press Enter in a waiting session
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal [ '-l -t %1 /clear' ]
+
+W-8 clear-session.sh: the bad states are listed
+  passed 29, failed 2
+  - clear-session a session that is not ready should refuse the status resting with an empty input
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a session that is not ready should refuse the status undefined with an empty input
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+
+W-9 clear-session.sh: the screen is not read before typing
+  passed 25, failed 6
+  - clear-session a ready session should press only Enter when the input has /clear
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal [ '-t %1 Enter' ]
+  - clear-session a session that is not ready should refuse the draft screen with the status idle
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a session that is not ready should refuse the two-line-draft screen with the status idle
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a session that is not ready should refuse the shell-mode screen with the status idle
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a session that is not ready should refuse the permission-prompt screen with the status idle
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a session that is not ready should refuse a pane in copy mode
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+
+W-9 clear-session.sh: pane_in_mode is ignored
+  passed 30, failed 1
+  - clear-session a session that is not ready should refuse a pane in copy mode
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+
+W-10 clear-session.sh: Enter without the second check
+  passed 29, failed 2
+  - clear-session the check before Enter should not press Enter on a permission prompt
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal [ '-l -t %1 /clear' ]
+  - clear-session the check before Enter should not press Enter in a waiting session
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal [ '-l -t %1 /clear' ]
+
+W-10 clear-session.sh: the second check reads the screen alone
+  passed 30, failed 1
+  - clear-session the check before Enter should not press Enter in a waiting session
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal [ '-l -t %1 /clear' ]
+
+W-10 clear-session.sh: the second check reads the session file alone
+  passed 30, failed 1
+  - clear-session the check before Enter should not press Enter on a permission prompt
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal [ '-l -t %1 /clear' ]
+
+W-11 clear-session.sh: one bad reading ends the run
+  passed 30, failed 1
+  - clear-session the check before Enter should read again after one inconsistent screen
+      AssertionError: expected [ '-l -t %1 /clear' ] to deeply equal [ '-l -t %1 /clear', '-t %1 Enter' ]
+
+W-12 clear-session.sh: a sent key counts as a clear
+  passed 27, failed 4
+  - clear-session a ready session should type /clear and Enter on the empty screen
+      AssertionError: expected 'Cleared Mx Implementer B: session bef…' to be 'Cleared Mx Implementer B: session bef…' // Object.is equality
+  - clear-session a ready session should type /clear and Enter on the placeholder screen
+      AssertionError: expected 'Cleared Mx Implementer B: session bef…' to be 'Cleared Mx Implementer B: session bef…' // Object.is equality
+  - clear-session the proof should exit 2 when the sessionId stays
+      AssertionError: expected +0 to be 2 // Object.is equality
+  - clear-session the proof should not take an unreadable session file for a new sessionId
+      AssertionError: expected +0 to be 2 // Object.is equality
+
+proof clear-session.sh: an unreadable file counts as a new sessionId
+  passed 30, failed 1
+  - clear-session the proof should not take an unreadable session file for a new sessionId
+      AssertionError: expected +0 to be 2 // Object.is equality
+
+W-13 clear-session.sh: Mx Coordinator is allowed
+  passed 30, failed 1
+  - clear-session the limits should refuse the ready session Mx Coordinator
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+
+W-13 clear-session.sh: Mx Architect Explainer is allowed
+  passed 30, failed 1
+  - clear-session the limits should refuse the ready session Mx Architect Explainer
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+
+W-13 clear-session.sh: a name outside Mx is allowed
+  passed 30, failed 1
+  - clear-session the limits should refuse the ready session RM Dev
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+
+W-13 clear-session.sh: the first of two panes is taken
+  passed 30, failed 1
+  - clear-session the limits should refuse a name that two panes have
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+
+W-13 clear-session.sh: no pane is not a refusal
+  passed 29, failed 2
+  - clear-session the limits should refuse a name that no pane has
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a renamed session should not be found by its tmux session's name
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+
+W-13 clear-session.sh: the caller is not checked
+  passed 30, failed 1
+  - clear-session the limits should refuse a caller of another role
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+
+W-14 clear-session.sh: the pane is found by its tmux name
+  passed 28, failed 3
+  - clear-session the limits should refuse a name that two panes have
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []
+  - clear-session a renamed session should be found by its current name
+      AssertionError: expected [] to deeply equal [ '-l -t %1 /clear', '-t %1 Enter' ]
+  - clear-session a renamed session should not be found by its tmux session's name
+      AssertionError: expected [ '-l -t %1 /clear', '-t %1 Enter' ] to deeply equal []

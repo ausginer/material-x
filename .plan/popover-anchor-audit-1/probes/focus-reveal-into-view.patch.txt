@@ -1,0 +1,24 @@
+diff --git a/packages/material-x/src/menu/menu.ts b/packages/material-x/src/menu/menu.ts
+index 11cc6c972..d0f77ae9e 100644
+--- a/packages/material-x/src/menu/menu.ts
++++ b/packages/material-x/src/menu/menu.ts
+@@ -211,6 +211,7 @@ export default class Menu extends MenuConstructor {
+ 
+         event.preventDefault();
+         next?.focus();
++        next?.scrollIntoView({ block: 'nearest' });
+       },
+       // Focus that moves to an element of the menu's flat tree, at any depth
+       // and through a composing element's slot, fires `focusin` at the host
+diff --git a/packages/material-x/src/search/search-view.ts b/packages/material-x/src/search/search-view.ts
+index d832217c9..8badbc3b9 100644
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -160,6 +160,7 @@ export default class SearchView extends SearchViewConstructor {
+       nested: true,
+       getAxis: () => 'vertical',
+       stopAtEnds: true,
++      onKeyFocus: (item) => item.scrollIntoView({ block: 'nearest' }),
+       onEnd: (end, event) => {
+         if (end === 'first') {
+           event.preventDefault();

@@ -1,0 +1,18 @@
+# The recheck's mutations in webkit, slot b at 100a421e6: node mutations-recheck.ts webkit (probes/recheck-mutations.ts.txt), from the repository's root
+
+== [webkit] M-keyed (PK10): the arrow key's keydown doesn't add .keyed
+exit 1; Tests  1 failed | 3 passed | 31 skipped (35)
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:771 > PK10: swatches > should draw a focus ring on an element that is not clipped
+== [webkit] M-pointer (PK10): the press doesn't remove .keyed
+exit 1; Tests  1 failed | 3 passed | 31 skipped (35)
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:806 > PK10: swatches > should draw no focus ring on a swatch that a pointer chooses after an arrow key
+== [webkit] M-compare (PK8): the names compared joined by commas, as at aaecb81b7
+exit 1; Tests  1 failed | 5 passed | 29 skipped (35)
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:671 > PK8: the entry is checked > should refuse and remove an entry with two roles in one name
+== [webkit] R5 (PK8): the count of names not compared
+exit 0; Tests  6 passed | 29 skipped (35)
+== [webkit] R1 (PK3): Escape returns no focus to the palette icon
+exit 0; Tests  6 passed | 29 skipped (35)
+== [webkit] R3 (PK3): aria-expanded not updated on toggle
+exit 1; Tests  1 failed | 5 passed | 29 skipped (35)
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:384 > PK3: the popover > should open in the top layer, set aria-expanded and focus the selected swatch

@@ -1,0 +1,67 @@
+#738 W-3, the architect's probe for the first stop, read on material-x/use-children-1 at 502414e62
+(useChildren.ts and useSortable.ts as at 3a8f000fd), Chromium only, on 2026-12-13.
+The row was a temporary row in tests/list/sortable-list.browser.test.ts's "motion" block, reverted
+after the reading; nothing of it is committed but this file.
+
+Run: MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*'
+tests/list/sortable-list.browser.test.ts -t PROBE, from packages/material-x.
+nocopy: `if (shared && !shared)` before the copy in useChildren's join by announcement, as in
+w3-nocopy.txt.
+
+The row, as run (the log lines were diagnostics, read once in each variant):
+
+    it('PROBE should displace an item appended after the drag rebased', async () => {
+      const [list, [a, b, c], [, slotB]] = await createSlow();
+      commitOnReorder(list);
+      const log: unknown[] = [];
+      const [x] = await lift(visualOf(a!));
+      log.push(['lifted', isDragged(a!), placeholderOf(list) !== null]);
+      c!.remove();
+      await nextFrame();
+      await nextFrame();
+      log.push(['removed', isDragged(a!), placeholderOf(list) !== null]);
+      await commands.pointerMove(x, centerOf(visualOf(a!))[1] + 4, 2);
+      await nextFrame();
+      await nextFrame();
+      log.push(['nudged', isDragged(a!), readRow(b!, slotB!)]);
+      const d = createItem('mx-list-item', 'D', false);
+      list.append(d);
+      await nextFrame();
+      await nextFrame();
+      const slotD = topOf(d);
+      await commands.pointerMove(x, centerOf(visualOf(d))[1] + 10, 4);
+      await nextFrame();
+      const moving = readRow(d, slotD);
+      log.push(['overD', isDragged(a!), moving, readRow(b!, slotB!)]);
+      await commands.pointerRelease();
+      await whenSettled(list, a!);
+      void slotB;
+      expect({ moving, order: order(list) }).toEqual({ moving: MOVING, order: ['B', 'D', 'A'] });
+    });
+
+Results, 4 runs each:
+  unmutated   4 passed          D's row MOVING ({animations: 1, off: 0}), drop B,D,A
+  nocopy      4 failed          D's row {animations: 0, off: 0}, drop B,D,A
+
+Diagnostics, one run each (isDragged(A) at each step, B's row while the gap is A's and over D):
+  unmutated   lifted true, removed true, nudged true (B placed), over D true, D moving, B moving
+  nocopy      lifted true, removed true, nudged true (B placed), over D true, D placed, B moving
+
+Reading:
+- The drop is right in both variants, as #614's second recheck found, because the request is built
+  from the array that drag holds, which has D in it either way. Only D's displacement discriminates.
+- Removing C during the drag makes the read find a change, so useSortable stores the parent's own
+  array and calls invalidate(). The nudge lets drag measure that array at the new collection version.
+  Under nocopy, D's append then reaches that array in place, the queued read and the slotchange read
+  find no change, and nothing calls invalidate(). The version that the axis's cache is keyed by
+  (rect-index.ts collect, linear-shift.ts refresh and moved) stays the same, so the cache keeps its
+  slots without D, and the move below D displaces nothing.
+- The plan's prediction named operation.ts:217's #rows. #rows is read only at the drop and the
+  placeholder's return (#relocate, #returnPlaceholder), not during the drag, so it isn't what the
+  row observes.
+- A variant read once, unmutated: the pointer moved over B before D's append, so the gap was the
+  list's end. D's append then ended the drag (isDragged(A) false over D, order A,B,D). A row keeps the
+  gap at A's home, as above.
+
+Not read: Firefox and WebKit; the head mutation (useSortable storing `current` without a copy),
+which needs the change; whether a shorter wait than two frames at each step still discriminates.

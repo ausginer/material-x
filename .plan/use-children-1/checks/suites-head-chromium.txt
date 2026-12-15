@@ -1,0 +1,4 @@
+W-1 and W-2 at the head's sources (the change applied), Chromium:
+MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*' tests/parent-child.browser.test.ts tests/parent-child-sequences.browser.test.ts tests/button-group/button-group-first-frame.browser.test.ts tests/button tests/button-group tests/list tests/select tests/navigation tests/tabs tests/chip
+ Test Files  42 passed (42)
+      Tests  1412 passed | 1 skipped (1413)

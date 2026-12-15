@@ -25,6 +25,68 @@ export function useProgressIndicatorCore(
   return useCore(host, [template], { role: 'progressbar' }, styles);
 }
 
+/** An infinite CSS animation's part, by its index in a list of parts, its name and its current time. */
+export type LoopTime = readonly [
+  part: number,
+  name: string,
+  time: CSSNumberish | null,
+];
+
+/**
+ * The current time of each infinite CSS animation that `parts` run, the
+ * nodes of a declarative root that the element's root is about to replace.
+ * Read before the element attaches its root: the attachment removes the
+ * nodes, and their animations with them.
+ */
+export function readLoopTimes(
+  parts: ReadonlyArray<Element | null | undefined>,
+): LoopTime[] {
+  return parts.flatMap(
+    (part, index) =>
+      part
+        ?.getAnimations()
+        .filter(
+          (animation): animation is CSSAnimation =>
+            animation instanceof CSSAnimation &&
+            animation.effect!.getTiming().iterations === Infinity,
+        )
+        .map(({ animationName, currentTime }): LoopTime => [
+          index,
+          animationName,
+          currentTime,
+        ]) ?? [],
+  );
+}
+
+/**
+ * Gives each animation of `loops` its time again, on the animation of the
+ * same name that the node taking its part's place runs, so that an upgrade
+ * doesn't start the loops again from 0 (`repo:RD-175` property 3). It waits
+ * for a microtask: the upgrade's attribute and connection callbacks run after
+ * the constructor and set the states that start the animations.
+ */
+export function restoreLoopTimes(
+  loops: readonly LoopTime[],
+  parts: readonly Element[],
+): void {
+  if (loops.length === 0) {
+    return;
+  }
+
+  queueMicrotask(() => {
+    for (const [part, name, time] of loops) {
+      for (const animation of parts[part]!.getAnimations()) {
+        if (
+          animation instanceof CSSAnimation &&
+          animation.animationName === name
+        ) {
+          animation.currentTime = time;
+        }
+      }
+    }
+  });
+}
+
 /**
  * Connects a progress indicator's `value`, `max` and `wavy` to its role's
  * values, its states, and the progress that its drawing reads.

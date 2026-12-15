@@ -1,0 +1,9 @@
+# The static steps that `verify`'s `static` job didn't reach, run locally at `850f1126e`
+
+Root recipes, in slot c, `NX_TUI=false`, exit codes read with `pipefail`.
+
+- `aube exec just fmt-check`: **exit 1**, the same two files as CI's job: `.plan/drop-use-slot-1/checks/witness-roving-chromium.json` and `.plan/drop-use-slot-1/checks/witnesses-chromium.json`.
+- `aube exec just lint`: exit 1. 19 of 20 tasks succeed. `@ydinjs/site:lint` reports 39 parsing errors, each in `packages/site/tests/fixture/dist/roadmap-fail/`, a build output that `.gitignore:18` ignores and that a clean checkout doesn't have. No error is in a tracked file.
+- `aube exec just typecheck`: exit 0.
+- `aube exec just typecheck-declarations`: exit 0 at the third run. The first two were killed by signal 9: the container's cgroup reached its 16 GiB limit while other slots' sessions ran (`memory.events`: `oom_kill 79`, unchanged by the third run).
+- `aube exec just m3-spec-check`: exit 0, _"The copy matches the store."_

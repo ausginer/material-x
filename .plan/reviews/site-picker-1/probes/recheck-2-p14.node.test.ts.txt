@@ -1,0 +1,63 @@
+import { appendFileSync } from 'node:fs';
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => { [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]); });
+afterAll(async () => { await Promise.all([browser.close(), server.close()]); });
+
+const record = () => {
+  const w = window as unknown as { events: string[] };
+  w.events = [];
+  const popover = document.querySelector('#picker')!;
+  document.addEventListener('keydown', (e) => w.events.push('keydown ' + e.key), true);
+  popover.addEventListener('toggle', (e) => w.events.push('toggle ' + (e as ToggleEvent).newState));
+};
+const read = (page: Page) => page.evaluate(() => {
+  const w = window as unknown as { events: string[] };
+  const blue = document.querySelector<HTMLInputElement>('#picker input[value="blue"]')!;
+  const r = { events: w.events.join(','), focused: document.activeElement === blue, keyed: document.querySelector('#picker .seeds')!.classList.contains('keyed'), outline: getComputedStyle(blue.closest('label')!).outlineStyle };
+  w.events = [];
+  return r;
+});
+
+it('P14', async () => {
+  const counts: Record<string, number> = {};
+  const add = (k: string) => { counts[k] = (counts[k] ?? 0) + 1; };
+  // Fresh pages, as PK10's rows open them.
+  for (let i = 0; i < 12; i++) {
+    const page = await openPage(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+    await page.goto(server.url + 'components/');
+    await waitForChrome(page);
+    await page.evaluate(record);
+    await page.locator('mx-icon-button.palette').click();
+    await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+    await page.keyboard.press('ArrowRight');
+    const r = await read(page);
+    add('fresh | ' + JSON.stringify(r));
+    await page.context().close();
+  }
+  // Reopenings on one page: press, ArrowRight, Escape.
+  const page = await openPage(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+  await page.goto(server.url + 'components/');
+  await waitForChrome(page);
+  await page.evaluate(record);
+  for (let i = 0; i < 20; i++) {
+    await page.locator('mx-icon-button.palette').click();
+    await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+    await page.evaluate(() => { const b = document.querySelector<HTMLInputElement>('#picker input[value="green"]')!; b.checked = true; b.focus(); });
+    await page.keyboard.press('ArrowRight');
+    const r = await read(page);
+    add('reopen | ' + JSON.stringify({ ...r, events: r.events }));
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('#picker')!.matches(':popover-open'));
+    await page.waitForTimeout(50);
+    await page.evaluate(() => { (window as unknown as { events: string[] }).events = []; });
+  }
+  await page.context().close();
+  appendFileSync(process.env['PROBE_OUT']!, Object.entries(counts).map(([k, n]) => 'PROBE [' + ENGINE + '] P14 ' + n + 'x ' + k).join('\n') + '\n');
+  expect(true).toBe(true);
+}, 400_000);

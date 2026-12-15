@@ -1,0 +1,45 @@
+#744 mutation witness, Chromium, packages/material-x on material-x/progress-upgrade-1.
+Mutation: packages/material-x/src/progress-indicator checked out at e1be99747 (as at b0e41a563: git diff b0e41a563 e1be99747 on that directory is empty),
+the head's rows kept; then restored. Only the failing rows and the first diff are kept. The row titles then read "an wavy", fixed after.
+
+× should carry each loop of an indeterminate mx-circular-progress-indicator on from the time that it had reached 703ms
+     × should carry each loop of an wavy determinate mx-circular-progress-indicator on from the time that it had reached 132ms
+     × should carry each loop of an indeterminate wavy mx-circular-progress-indicator on from the time that it had reached 59ms
+     × should carry each loop of an indeterminate mx-linear-progress-indicator on from the time that it had reached 99ms
+     × should carry each loop of an wavy determinate mx-linear-progress-indicator on from the time that it had reached 87ms
+     × should carry each loop of an indeterminate wavy mx-linear-progress-indicator on from the time that it had reached 64ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ [ …(3) ], [ …(3) ], [ …(3) ], …(2) ] to deeply equal [ …(5) ]
+AssertionError: expected [ …(5) ] to deeply equal [ [ '0/0/1 phase: carried' ], …(4) ]
+AssertionError: expected [ [ …(4) ], [ …(4) ], [ …(4) ], …(2) ] to deeply equal [ …(5) ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |browser (chromium)| tests/progress-indicator/progress-indicator-upgrade.browser.test.ts:170 > #744: the loops of a prerendered progress indicator across its upgrade > should carry each loop of an indeterminate mx-circular-progress-indicator on from the time that it had reached
+AssertionError: expected [ [ …(3) ], [ …(3) ], [ …(3) ], …(2) ] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "0 rotation: carried",
+-     "0 arc-head: carried",
+-     "0/0 spins: carried",
++     "0 rotation: 16.69999999999994 < 333.29999999999995",
++     "0 arc-head: 16.69999999999994 < 333.29999999999995",
++     "0/0 spins: 16.69999999999994 < 333.29999999999995",
+    ],
+    [
+-     "0 rotation: carried",
+-     "0 arc-head: carried",
+-     "0/0 spins: carried",
++     "0 rotation: 33.4000000000001 < 333.29999999999995",
++     "0 arc-head: 33.4000000000001 < 333.29999999999995",
++     "0/0 spins: 33.4000000000001 < 333.29999999999995",
+    ],
+    [
+-     "0 rotation: carried",
+-     "0 arc-head: carried",
+-     "0/0 spins: carried",
++     "0 rotation: 50.00000000000004 < 333.29999999999995",
++     "0 arc-head: 50.00000000000004 < 333.29999999999995",

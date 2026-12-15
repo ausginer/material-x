@@ -1,0 +1,28 @@
+// #756's feature proof, the order "frames": the whole file runs with each
+// menu's `toggle` held for two frames, so a rendering update always runs
+// between `showPopover()` and `createMenu` finishing the entry. Append it to
+// packages/material-x/tests/menu/menu.spec.browser.test.ts.
+{
+  const original = HTMLElement.prototype.showPopover;
+
+  HTMLElement.prototype.showPopover = function (this: HTMLElement) {
+    const hold = (event: Event) => {
+      if (event.target !== this) {
+        return;
+      }
+
+      document.removeEventListener('toggle', hold, true);
+      event.stopImmediatePropagation();
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => {
+          this.dispatchEvent(
+            new ToggleEvent('toggle', { oldState: 'closed', newState: 'open' }),
+          );
+        });
+      });
+    };
+
+    document.addEventListener('toggle', hold, true);
+    original.call(this);
+  };
+}

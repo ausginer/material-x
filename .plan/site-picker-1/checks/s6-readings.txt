@@ -1,0 +1,67 @@
+S6 readings — the seed picker (repo:RD-170)
+Taken by the architect on 2026-12-12, on repo/site-picker-1 from origin/main at 315654595.
+
+== 1. The round-3 design's data for the recolour bar ==
+
+Source: the owner's untracked .coordinator/ydinjs-landing-3.html in the main checkout. Its pages are packed in a
+"__bundler/manifest" script as base64, some gzipped. A scratch Node script decoded the manifest and searched the decoded
+pages as text; nothing of the bundle was run. The same lines are in each page of the bundle.
+
+const seeds = [{"id": "green", "hex": "#63A002", "label": "Green seed #63A002"}, {"id": "blue", "hex": "#2F6BFF", "label": "Blue seed #2F6BFF"}, {"id": "coral", "hex": "#F0553C", "label": "Coral seed #F0553C"}, {"id": "violet", "hex": "#8A4DFF", "label": "Violet seed #8A4DFF"}]
+const schemesList = [["tonal", "Tonal spot"], ["vibrant", "Vibrant"], ["expressive", "Expressive"]]
+const scheme = this.state.scheme ?? this.props.scheme ?? 'vibrant';
+
+The bar's markup in the same page: a radiogroup "Seed colour" of four buttons with role="radio", each an SVG path of
+108 points filled with the seed, rotated by 40deg when selected, with a white "check" icon; a radiogroup "Scheme" of
+three segments; a role="switch" labelled "Dark". The top bar has a button aria-label="Recolour" with the "palette" icon,
+before the "Dark scheme" button.
+
+The board's own colour table begins:
+"green-tonal-light": {"primary": "#4C662B", "onPrimary": "#FFFFFF", "primaryContainer": "#CDEDA3", "onPrimaryContainer": "#354E16", "secondary": "#586249", "onSecondary": "#FFFFFF", "secondaryContainer": "#DCE7C8", "onSecondaryContainer": "#404A33", "tertiary": "#386663", "onTertiary": "#FFFFFF", "tertiaryContainer": "#BCECE7", "onTertiaryContainer": "#1F4E4B", "error": "#BA1A1A", "onError": "#FFFFFF", "errorContainer": "#FFDAD6", "onErrorContainer": "#93
+These are the export's light values (packages/site/material-theme.json: primary #4C662B, primaryContainer #CDEDA3,
+...). It is the designer's table, not the library's output.
+
+== 2. The swatch's outline ==
+
+The path's distance from the centre (50, 50), computed over its 108 points: 9 local maxima, radius 43.8 to 50.0.
+Nine lobes: the shape library's cookie-9-sided (packages/material-x/src/shape). 40deg is one lobe of nine.
+
+== 3. @material/material-color-utilities on the npm registry, read 2026-12-12 ==
+
+dist-tags: latest 0.4.0
+0.3.0 2024-06-24T14:16:05Z
+0.4.0 2026-01-21T18:35:58Z
+licence Apache-2.0; no dependencies; unpacked size 1,064,332 bytes.
+0.4.0 is older than the repository's minimumReleaseAge of 7 days.
+
+== 4. 0.4.0 in plain Node ==
+
+Installed with aube into a scratch package (scratchpad/mcu-pkg, the repository's .npmrc copied). A scratch script
+imported the package's index.js with Node 26.13.1 and no loader:
+
+node:internal/modules/esm/resolve:241
+    throw new ERR_MODULE_NOT_FOUND(
+          ^
+
+Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/tmp/claude-1000/s/756643088726/scratchpad/mcu-pkg/node_modules/@material/material-color-utilities/dynamiccolor/dynamic_color' imported from /tmp/claude-1000/s/756643088726/scratchpad/mcu-pkg/node_modules/@material/material-color-utilities/dynamiccolor/color_spec_2025.js
+    at finalizeResolution (node:internal/modules/esm/resolve:241:11)
+    at moduleResolve (node:internal/modules/esm/resolve:846:10)
+    at defaultResolve (node:internal/modules/esm/resolve:973:11)
+    at #cachedDefaultResolve (node:internal/modules/esm/loader:708:20)
+    at #resolveAndMaybeBlockOnLoaderThread (node:internal/modules/esm/loader:728:38)
+    at ModuleLoader.resolveSync (node:internal/modules/esm/loader:766:56)
+    at #resolve (node:internal/modules/esm/loader:690:17)
+    at ModuleLoader.getOrCreateModuleJob (node:internal/modules/esm/loader:610:35)
+    at ModuleJob.syncLink (node:internal/modules/esm/module_job:277:33)
+    at ModuleJob.link (node:internal/modules/esm/module_job:389:17) {
+  code: 'ERR_MODULE_NOT_FOUND',
+
+The package's dynamiccolor/color_spec_2025.js imports './dynamic_color' with no extension, which Node's ESM resolver
+refuses. A bundler that resolves extensionless specifiers, as Vite does, loads it. So the site's build has to bundle the
+library rather than leave it external to Node.
+
+== 5. Not run ==
+
+Which variant reproduces the export was not measured. A second run of the same script, with a Node resolution hook that
+adds '.js', was refused by the session's permission classifier, and it was not retried another way. RD-49 property 4's
+witness, which RD-170 property 3 keeps, establishes it in the unit.

@@ -29,9 +29,16 @@ const config: AstroUserConfig = defineConfig({
   },
   vite: {
     // tproc's store reads its files beside its own module, so the build
-    // imports it from the package rather than bundling it.
+    // imports it from the package rather than bundling it. The colour library
+    // imports a module without its extension, which Node refuses, so the
+    // build bundles it (`repo:RD-170` property 2).
     environments: {
-      prerender: { resolve: { external: ['@ydinjs/tproc'] } },
+      prerender: {
+        resolve: {
+          external: ['@ydinjs/tproc'],
+          noExternal: ['@material/material-color-utilities'],
+        },
+      },
     },
   },
 });

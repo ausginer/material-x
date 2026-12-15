@@ -1,0 +1,57 @@
+import { writeFile } from 'node:fs/promises';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, it } from 'vitest';
+import '../support/require-build.ts';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome, waitForFonts } from '../support/site.ts';
+
+const OUT = "/tmp/claude-1000/s/071564125729/scratchpad/fc735";
+const LABEL = process.env['PROBE_LABEL'] ?? 'x';
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => { [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]); });
+afterAll(async () => { await Promise.all([browser.close(), server.close()]); });
+
+it('probe', async () => {
+  const { PNG } = await import('pngjs');
+  const lines: string[] = [];
+  for (const width of [599, 1280]) for (const js of [false, true]) for (const forcedColors of ['none', 'active'] as const) {
+    const tag = LABEL + '-' + ENGINE + '-' + width + '-' + (js ? 'js' : 'nojs') + '-' + forcedColors;
+    const page = await openPage(browser, { viewport: { width, height: 900 }, forcedColors, javaScriptEnabled: js });
+    await page.goto(server.url + 'roadmap/');
+    if (js) await waitForChrome(page); else await waitForFonts(page);
+    const mq = await page.evaluate(() => matchMedia('(forced-colors: active)').matches);
+    const loc = page.locator('.card-links a');
+    const n = await loc.count();
+    let all4 = 0; const misses: string[] = []; const edgeColours = new Set<string>();
+    const shots: Buffer[] = [];
+    for (let k = 0; k < n; k++) {
+      const a = loc.nth(k);
+      await a.scrollIntoViewIfNeeded();
+      const b = (await a.boundingBox())!;
+      const shot = await page.screenshot({ clip: { x: Math.floor(b.x) - 4, y: Math.floor(b.y) - 4, width: Math.ceil(b.width) + 9, height: Math.ceil(b.height) + 9 } });
+      shots.push(shot);
+      const png = PNG.sync.read(shot);
+      const px = (x: number, y: number) => { const i = (Math.round(y) * png.width + Math.round(x)) * 4; return [png.data[i], png.data[i + 1], png.data[i + 2]].join(','); };
+      const ox = b.x - (Math.floor(b.x) - 4), oy = b.y - (Math.floor(b.y) - 4);
+      const x0 = Math.floor(ox), x1 = Math.ceil(ox + b.width) - 1, y0 = Math.floor(oy), y1 = Math.ceil(oy + b.height) - 1;
+      const mx = ox + b.width / 2, my = oy + b.height / 2;
+      const sides: Record<string, [string[], string, string]> = {
+        left: [[px(x0, my), px(x0 + 1, my)], px(x0 - 2, my), px(x0 + 4, my)],
+        right: [[px(x1, my), px(x1 - 1, my)], px(x1 + 2, my), px(x1 - 4, my)],
+        top: [[px(mx, y0), px(mx, y0 + 1)], px(mx, y0 - 2), px(mx, y0 + 4)],
+        bottom: [[px(mx, y1), px(mx, y1 - 1)], px(mx, y1 + 2), px(mx, y1 - 4)],
+      };
+      const drawn = Object.entries(sides).filter(([, [es, o, i]]) => es.some((e) => e !== o && e !== i)).map(([s]) => s);
+      if (k === 0) edgeColours.add('first link: left edge ' + px(x0, my) + ', outside ' + px(x0 - 2, my) + ', inside ' + px(x0 + 4, my));
+      if (drawn.length === 4) all4++; else misses.push('#' + k + ':' + (drawn.join('+') || 'none'));
+    }
+    await writeFile(OUT + '/' + tag + '-first.png', shots[0]!);
+    await writeFile(OUT + '/' + tag + '-shots.bin', Buffer.concat(shots.map((s) => Buffer.concat([Buffer.from(String(s.length).padStart(10, '0')), s]))));
+    const f = await loc.first().evaluate((a) => { const s = getComputedStyle(a); const r = a.getBoundingClientRect(); return { border: s.borderTopWidth + ' ' + s.borderTopStyle + ' ' + s.borderTopColor, shadow: s.boxShadow, padding: s.padding, rect: [r.width, r.height].join('x') }; });
+    lines.push('PROBE ' + ENGINE + ' ' + width + 'px js=' + js + ' forced=' + forcedColors + ' (mq ' + mq + '): ' + n + ' links, all four edges drawn on ' + all4 + (misses.length ? ' (others: ' + misses.join(', ') + ')' : '') + '; ' + [...edgeColours].join('') + '; first computed: border ' + f.border + ', box-shadow ' + f.shadow + ', padding ' + f.padding + ', size ' + f.rect);
+    await page.context().close();
+  }
+  await writeFile(OUT + '/' + LABEL + '-' + ENGINE + '.txt', lines.join('\n') + '\n');
+  console.log(lines.join('\n'));
+}, 600_000);

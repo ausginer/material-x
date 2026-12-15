@@ -10,6 +10,8 @@ import type {
   ProgressIndicatorLikeProps,
 } from './progress-indicator-like.ts';
 import {
+  readLoopTimes,
+  restoreLoopTimes,
   useProgressIndicatorBehavior,
   useProgressIndicatorCore,
 } from './ProgressIndicatorCore.ts';
@@ -70,11 +72,13 @@ const LinearProgressIndicatorConstructor: Composed<
 export default class LinearProgressIndicator extends LinearProgressIndicatorConstructor {
   constructor() {
     super();
+    // A prerendered element's declarative root, whose loops carry on in the
+    // root that replaces it.
+    const loops = readLoopTimes([this.shadowRoot?.querySelector('.indicator')]);
     const root = useProgressIndicatorCore(this, template, [linearStyles]);
-    useProgressIndicatorBehavior(
-      this,
-      root.querySelector<HTMLElement>('.indicator')!,
-    );
+    const indicator = root.querySelector<HTMLElement>('.indicator')!;
+    restoreLoopTimes(loops, [indicator]);
+    useProgressIndicatorBehavior(this, indicator);
   }
 }
 

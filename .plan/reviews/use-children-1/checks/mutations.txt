@@ -1,0 +1,105 @@
+# #738's witnesses at 1c74edfaf, one engine at a time, the sources restored after each mutation (probes/run.sh.txt). git status was clean after each engine.
+# W-3: the row, -t 'appended during a pointer drag', 4 runs each. A failing run prints D's row's animation count: expected 1, read 0.
+# W-1: the three W-1 files, failing rows listed.
+### chromium W-3 head unmutated
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+### chromium W-3 head, useSortable stores current without a copy
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+### chromium W-3 base sources (useChildren.ts, useSortable.ts at 3a8f000fd), unmutated
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+### chromium W-3 base sources, nocopy
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+### chromium W-1 head unmutated
+ Test Files  3 passed (3)
+      Tests  40 passed (40)
+### chromium W-1 head, r1 (useChildren.ts as at 33341b195)
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-select as often for 200 children as for 50
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-sortable-list as often for 200 children as for 50
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-navigation-rail as often for 200 children as for 50
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-connected-button-group as often for 200 children as for 50
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 36 passed (40)
+### chromium W-1 head, upgrade (the read's customElements.upgrade() loop put back)
+  × tests/button-group/button-group-first-frame.browser.test.ts:157 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 39 passed (40)
+### firefox W-3 head unmutated
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+### firefox W-3 head, useSortable stores current without a copy
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+### firefox W-3 base sources (useChildren.ts, useSortable.ts at 3a8f000fd), unmutated
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+### firefox W-3 base sources, nocopy
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+### firefox W-1 head unmutated
+ Test Files  3 passed (3)
+      Tests  40 passed (40)
+### firefox W-1 head, r1 (useChildren.ts as at 33341b195)
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-select as often for 200 children as for 50
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-sortable-list as often for 200 children as for 50
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-navigation-rail as often for 200 children as for 50
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-connected-button-group as often for 200 children as for 50
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 36 passed (40)
+### firefox W-1 head, upgrade (the read's customElements.upgrade() loop put back)
+  × tests/button-group/button-group-first-frame.browser.test.ts:157 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 39 passed (40)
+### webkit W-3 head unmutated
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+### webkit W-3 head, useSortable stores current without a copy
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+### webkit W-3 base sources (useChildren.ts, useSortable.ts at 3a8f000fd), unmutated
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+      Tests  1 passed | 236 skipped (237) 
+### webkit W-3 base sources, nocopy
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+-     "animations": 1, +     "animations": 0,       Tests  1 failed | 236 skipped (237) 
+### webkit W-1 head unmutated
+ Test Files  3 passed (3)
+      Tests  40 passed (40)
+### webkit W-1 head, r1 (useChildren.ts as at 33341b195)
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-select as often for 200 children as for 50
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-sortable-list as often for 200 children as for 50
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-navigation-rail as often for 200 children as for 50
+  × tests/parent-child.browser.test.ts:545 > an insertion of children into a connected parent (#611) > should read the slot of mx-connected-button-group as often for 200 children as for 50
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 36 passed (40)
+### webkit W-1 head, upgrade (the read's customElements.upgrade() loop put back)
+  × tests/button-group/button-group-first-frame.browser.test.ts:157 > mx-connected-button-group slot read > should construct and connect no page element nested in slotted content while it reads its slot (#611)
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 39 passed (40)

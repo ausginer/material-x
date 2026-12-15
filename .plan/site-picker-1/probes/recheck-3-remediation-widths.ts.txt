@@ -1,0 +1,18 @@
+/*
+ * The right edge that each engine gives a fixed box 16px from the inline end of
+ * a 1280px viewport, at 241 widths from 327px to 331px in steps of 1/60 px,
+ * Firefox's layout unit. Prints the widths between 328.8px and 329.2px whose
+ * edge isn't exactly 1264. Run from the repository's root: node recheck-3-remediation-widths.ts
+ */
+import { createRequire } from 'node:module';
+const require = createRequire(`${process.cwd()}/packages/site/package.json`);
+const pw = require('playwright');
+for (const e of ['firefox','chromium','webkit']) {
+  const b = await pw[e].launch(); const p = await b.newPage({viewport:{width:1280,height:800}});
+  await p.setContent('<div id=a style="position:fixed;box-sizing:border-box;inset:64px 16px auto auto;height:50px"></div>');
+  const r = await p.evaluate(() => { const a=document.querySelector('#a'); const out=[];
+    for (let i=0;i<=240;i++){ a.style.width=(327+i/60)+'px'; const q=a.getBoundingClientRect(); out.push([i,q.width,q.left,q.right]); } return out; });
+  const odd=r.filter(x=>x[3]!==1264);
+  console.log(e, 'odd', odd.length, 'of', r.length, 'max diff', Math.max(...r.map(x=>Math.abs(x[3]-1264))), JSON.stringify(odd.filter(x=>x[1]>328.8&&x[1]<329.2)));
+  await b.close();
+}

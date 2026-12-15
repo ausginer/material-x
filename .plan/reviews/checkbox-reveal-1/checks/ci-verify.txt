@@ -1,0 +1,48 @@
+# verify on the reviewed head
+
+run 49306310447 on e776904e0a0f28332daae06457af6d4b5395d1f6: success
+  scope, static, system-deps (chromium, firefox, webkit), chromium, firefox, webkit, measurements, docs: success
+  records, deploy: skipped
+
+The checkbox's files, the reduced-motion sweep and the site's fixture rows in each job's log, with the terminal escapes removed:
+
+chromium:
+ ✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (95 tests) 16991ms
+ ✓  browser/material-x (chromium)  tests/checkbox/checkbox.browser.test.ts (34 tests) 6434ms
+     ✓ mx-checkbox (4)
+ ✓  browser/material-x (chromium)  tests/tabs/tabs-reduced-motion.browser.test.ts (14 tests) 1941ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 144ms
+ ✓  browser/material-x (chromium)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 88ms
+ ✓  spec/material-x (chromium)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 3092ms
+ ✓  spec/material-x (chromium)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 397ms
+ ✓  visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts (5 tests) 906ms
+ ✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (36 tests) 26706ms
+   ✓ #741: the marks of a checked and an indeterminate checkbox, on the fixture (2)
+
+firefox:
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (95 tests) 13023ms
+ ✓  browser/material-x/firefox (firefox)  tests/checkbox/checkbox.browser.test.ts (34 tests) 6372ms
+     ✓ mx-checkbox (4)
+ ✓  browser/material-x/firefox (firefox)  tests/tabs/tabs-reduced-motion.browser.test.ts (14 tests) 1781ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 101ms
+ ✓  browser/material-x/firefox (firefox)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 96ms
+ ✓  spec/material-x/firefox (firefox)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2790ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 348ms
+ ✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (36 tests) 35754ms
+   ✓ #741: the marks of a checked and an indeterminate checkbox, on the fixture (2)
+ Test Files  265 passed | 1 skipped (266)
+      Tests  10162 passed | 12 expected fail | 446 skipped (10620)
+
+webkit:
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (95 tests) 17350ms
+ ✓  browser/material-x/webkit (webkit)  tests/checkbox/checkbox.browser.test.ts (34 tests) 6576ms
+     ✓ mx-checkbox (4)
+ ✓  browser/material-x/webkit (webkit)  tests/tabs/tabs-reduced-motion.browser.test.ts (14 tests | 5 skipped) 1153ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-rail-reduced-motion.browser.test.ts (1 test) 129ms
+ ✓  browser/material-x/webkit (webkit)  tests/navigation/navigation-item-reduced-motion.browser.test.ts (1 test) 110ms
+ ✓  spec/material-x/webkit (webkit)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2387ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 366ms
+ ✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (36 tests) 29799ms
+   ✓ #741: the marks of a checked and an indeterminate checkbox, on the fixture (2)
+ Test Files  264 passed | 2 skipped (266)
+      Tests  9914 passed | 3 expected fail | 703 skipped (10620)

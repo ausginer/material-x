@@ -162,10 +162,21 @@ function touch(
   );
 }
 
+/**
+ * The ripple's animations: those of the element's `.ripple`. The shadow root
+ * also lists a button's press spring, which moves on its `.host`
+ * (`repo:RD-168` property 2).
+ */
 function rippleAnimations(element: HTMLElement): readonly Animation[] {
   return element
     .shadowRoot!.getAnimations()
-    .filter((animation) => !(animation instanceof CSSTransition));
+    .filter(
+      (animation) =>
+        !(animation instanceof CSSTransition) &&
+        (animation.effect as KeyframeEffect).target!.classList.contains(
+          'ripple',
+        ),
+    );
 }
 
 function isFade(animation: Animation): boolean {

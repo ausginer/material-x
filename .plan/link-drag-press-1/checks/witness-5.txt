@@ -1,0 +1,10 @@
+# Witness 5 (#722 r2), tests/list/list-item-press.browser.test.ts and tests/button/press.browser.test.ts in the browser project, one engine at a time, on 2026-12-12,
+# on the merge of #721's head 8544a03b6 into this branch. M5 is #726's feature proof's mutation: releasePointer() in place of forget() at the drag's start.
+## unmutated
+chromium:       Tests  64 passed (64);
+firefox:       Tests  64 passed (64);
+webkit:       Tests  64 passed (64);
+## M5: the drag's start leaves the touch's delay running (releasePointer() in place of forget())
+chromium:       Tests  1 failed | 63 passed (64);FAIL repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel;
+firefox:       Tests  1 failed | 63 passed (64);FAIL repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel;
+webkit:       Tests  1 failed | 63 passed (64);FAIL repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel;

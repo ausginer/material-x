@@ -1,0 +1,38 @@
+#738 W-3, read at c6ad06a51 (useChildren.ts and useSortable.ts as at 3a8f000fd), Chromium only.
+Stop under the plan's "Stopping boundary", first bullet: W-3 can't be made to fail under the
+recheck's nocopy mutation (`if (shared && !shared)` before the copy in the join by announcement).
+
+Runs: MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project 'browser*'
+tests/list/sortable-list.browser.test.ts -t 'appended during a pointer drag', in the "motion" block,
+with createSlow, readRow, MOVING and commitOnReorder.
+
+Setup                                                     unmutated  nocopy
+1. as the plan: lift A of A,B,C; append D; move below D     pass       pass   (drop B,C,D,A; D's row MOVING)
+2. C removed before the lift; lift A; append D               pass       pass   (drop B,D,A)
+3. lift A; C removed during the drag; append D               pass       pass   (drop B,D,A)
+
+Probes (temporary, reverted): a push to a global array in useSortable's update, of whether
+`current === items`, and in useChildren of which announcement path ran.
+- Setup 1: the join of D took the append path. update ran with [A,B,C], ann-append, then [A,B,C,D]
+  *with a change found*, so useSortable called invalidate() even under nocopy. The array that
+  useSortable held wasn't the one that D was appended to.
+- Setup 3: update's `current` was never `items` (every call "diff"). After C's removal useSortable
+  stored that read's array, D was appended to it in place under nocopy, and the queued read found
+  no change, so no invalidate() ran. D's row was still MOVING and the drop was right.
+
+Reading:
+- Each slotchange read replaces `children` with a new array. When the comparison finds no change,
+  useSortable keeps its older array, so `items` and `children` part. The lift's placeholder enters
+  the slot, so a read follows each lift, and its slotchange read parts the two arrays too. In
+  setups 1 and 2 the in-place append therefore never reaches the array that drag holds.
+- In setup 3 the append does reach it, and drag still displaces D. So the displacement doesn't
+  depend on invalidate() here, which is the opposite of the plan's prediction from
+  operation.ts:217 and its `#rows` filtered at activation. The plan lists that reading under
+  "Not read". material-x resolves @ydinjs/drag through its built package, and a probe in
+  packages/drag/src/sortable/operation.ts recorded nothing.
+- Not read: which path of drag displaces D under setup 3, and whether another observable (the
+  reorder event's indices, the announcement's count) fails under nocopy.
+
+For the architect: whether a row is owed for useSortable's copy, and if so what it observes.
+useSortable's copy then rests on SortableConfig.items's contract alone, as the plan's first stop
+bullet says.

@@ -10,7 +10,6 @@ import {
   useCSSProps,
   type CSSPropDescription,
 } from '@ydinjs/core/controllers/useCSSProps.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   internals,
   use,
@@ -353,117 +352,118 @@ export function useRipple(
   const isOutside = (event: Event): boolean =>
     !!pressArea && !event.composedPath().includes(pressArea);
 
-  useEvents(host, {
-    click(event: MouseEvent) {
-      if (
-        shouldIgnoreForForcedColors() ||
-        // Click is a MouseEvent in Firefox and Safari, so we cannot use
-        // `shouldReactToEvent`
-        isHostDisabled(host)
-      ) {
-        return;
-      }
+  // A host out of the document has no computed style to start a ripple
+  // from.
+  host.addEventListener('click', (event: MouseEvent) => {
+    if (
+      !host.isConnected ||
+      shouldIgnoreForForcedColors() ||
+      // Click is a MouseEvent in Firefox and Safari, so we cannot use
+      // `shouldReactToEvent`
+      isHostDisabled(host)
+    ) {
+      return;
+    }
 
-      if (state === WAITING_FOR_CLICK) {
-        void endAnimation();
-        return;
-      }
-
-      if (state === INACTIVE && !isOutside(event)) {
-        // keyboard synthesized click event
-        startAnimation();
-        void endAnimation();
-      }
-    },
-    contextmenu() {
-      if (shouldIgnoreForForcedColors() || isHostDisabled(host)) {
-        return;
-      }
-
-      checkBoundsAfterContextMenu = true;
+    if (state === WAITING_FOR_CLICK) {
       void endAnimation();
-    },
-    pointerdown(event: PointerEvent) {
-      if (
-        shouldIgnoreForForcedColors() ||
-        isOutside(event) ||
-        !shouldReactToEvent(event, host, startEvent)
-      ) {
-        return;
-      }
+      return;
+    }
 
-      startEvent = event;
-
-      if (!isTouch(event)) {
-        state = WAITING_FOR_CLICK;
-        startAnimation();
-        return;
-      }
-
-      // after a longpress contextmenu event, an extra `pointerdown` can be
-      // dispatched to the pressed element. Check that the down is within
-      // bounds of the element in this case.
-      if (checkBoundsAfterContextMenu && !inBounds(event, rippleHost)) {
-        return;
-      }
-
-      checkBoundsAfterContextMenu = false;
-
-      // Wait for a hold after touch delay
-      state = TOUCH_DELAY;
-
-      // An earlier touch's timer would start this one early.
-      clearTimeout(touchDelayTimer);
-      touchDelayTimer = setTimeout(() => {
-        // State may have changed while waiting for the timeout.
-        if (state !== TOUCH_DELAY) {
-          return;
-        }
-
-        state = HOLDING;
-        startAnimation();
-      }, TOUCH_DELAY_MS);
-    },
-    pointerleave(event: PointerEvent) {
-      if (
-        shouldIgnoreForForcedColors() ||
-        !shouldReactToEvent(event, host, startEvent)
-      ) {
-        return;
-      }
-
-      // release a held mouse or pen press that moves outside the element
-      if (state !== INACTIVE) {
-        void endAnimation();
-      }
-    },
-    pointerup(event: PointerEvent) {
-      if (
-        shouldIgnoreForForcedColors() ||
-        !shouldReactToEvent(event, host, startEvent)
-      ) {
-        return;
-      }
-
-      if (state === HOLDING) {
-        state = WAITING_FOR_CLICK;
-        return;
-      }
-
-      if (state === TOUCH_DELAY) {
-        state = WAITING_FOR_CLICK;
-        startAnimation();
-      }
-    },
-    pointercancel(event: PointerEvent) {
-      if (
-        shouldIgnoreForForcedColors() ||
-        !shouldReactToEvent(event, host, startEvent)
-      ) {
-        return;
-      }
-
+    if (state === INACTIVE && !isOutside(event)) {
+      // keyboard synthesized click event
+      startAnimation();
       void endAnimation();
-    },
+    }
+  });
+  host.addEventListener('contextmenu', () => {
+    if (shouldIgnoreForForcedColors() || isHostDisabled(host)) {
+      return;
+    }
+
+    checkBoundsAfterContextMenu = true;
+    void endAnimation();
+  });
+  host.addEventListener('pointerdown', (event: PointerEvent) => {
+    if (
+      shouldIgnoreForForcedColors() ||
+      isOutside(event) ||
+      !shouldReactToEvent(event, host, startEvent)
+    ) {
+      return;
+    }
+
+    startEvent = event;
+
+    if (!isTouch(event)) {
+      state = WAITING_FOR_CLICK;
+      startAnimation();
+      return;
+    }
+
+    // after a longpress contextmenu event, an extra `pointerdown` can be
+    // dispatched to the pressed element. Check that the down is within
+    // bounds of the element in this case.
+    if (checkBoundsAfterContextMenu && !inBounds(event, rippleHost)) {
+      return;
+    }
+
+    checkBoundsAfterContextMenu = false;
+
+    // Wait for a hold after touch delay
+    state = TOUCH_DELAY;
+
+    // An earlier touch's timer would start this one early.
+    clearTimeout(touchDelayTimer);
+    touchDelayTimer = setTimeout(() => {
+      // State may have changed while waiting for the timeout.
+      if (state !== TOUCH_DELAY) {
+        return;
+      }
+
+      state = HOLDING;
+      startAnimation();
+    }, TOUCH_DELAY_MS);
+  });
+  host.addEventListener('pointerleave', (event: PointerEvent) => {
+    if (
+      shouldIgnoreForForcedColors() ||
+      !shouldReactToEvent(event, host, startEvent)
+    ) {
+      return;
+    }
+
+    // release a held mouse or pen press that moves outside the element
+    if (state !== INACTIVE) {
+      void endAnimation();
+    }
+  });
+  host.addEventListener('pointerup', (event: PointerEvent) => {
+    if (
+      shouldIgnoreForForcedColors() ||
+      !shouldReactToEvent(event, host, startEvent)
+    ) {
+      return;
+    }
+
+    if (state === HOLDING) {
+      state = WAITING_FOR_CLICK;
+      return;
+    }
+
+    if (state === TOUCH_DELAY) {
+      state = WAITING_FOR_CLICK;
+      startAnimation();
+    }
+  });
+  host.addEventListener('pointercancel', (event: PointerEvent) => {
+    if (
+      shouldIgnoreForForcedColors() ||
+      !shouldReactToEvent(event, host, startEvent)
+    ) {
+      return;
+    }
+
+    void endAnimation();
   });
 }

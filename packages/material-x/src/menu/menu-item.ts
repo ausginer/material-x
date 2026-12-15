@@ -1,7 +1,6 @@
 import { Bool } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
   internals,
@@ -85,17 +84,16 @@ export default class MenuItem extends MenuItemConstructor {
 
     // A disabled item's `click` stops at the item: a capturing listener at the
     // target runs before every bubbling one.
-    useEvents(this, {
-      click: [
-        (event) => {
-          if (this.disabled) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-          }
-        },
-        { capture: true },
-      ],
-    });
+    this.addEventListener(
+      'click',
+      (event) => {
+        if (this.disabled) {
+          event.preventDefault();
+          event.stopImmediatePropagation();
+        }
+      },
+      { capture: true },
+    );
 
     // TODO: Remove when :has-slotted is baseline.
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));

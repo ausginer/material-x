@@ -1,0 +1,432 @@
+Recheck of #763, the checks by hand, 2026-12-15, Claude Code 2.1.347, tmux 3.5a, at 0b8ba4bcf.
+Throwaway sessions of the reviewer's own, model haiku, permission mode default, on servers "mx" with a TMUX_TMPDIR each in
+the reviewer's scratchpad. The keys came from a second tmux whose panes were terminals attached to those servers.
+"Mx Throwaway E" (--agent reviewer) and "Mx Throwaway G" ran with the shipped .devcontainer/tmux.conf, and "Mx Throwaway F"
+with a copy without CLAUDE_CODE_DISABLE_AGENT_VIEW and without the Ctrl+Z binding. The script ran with CLAUDE_CODE_AGENT=coordinator.
+"dry" is a script with each send-keys replaced by a line that says what it would type: the first round's script (65612666e),
+and the shipped script without one of its two new checks. "shipped, real" is the shipped script, unchanged.
+Screens are without blank lines. The second line of each is the process state. The agents view listed sessions of the owner's,
+so its screens are left out.
+
+## 1. E after the left arrow, from the attached terminal
+
+pid 3380111 {"name":"Mx Throwaway E","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"6ab2eefb-b312-4f10-a4b0-4ce59c690cdf"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   @reviewer · /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+❯ Try "write a test for fab.ts"
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 0
+  ⏸ manual mode on · PR #755
+
+## 1. E after Ctrl+Z as the byte 1a
+
+pid 3380111 {"name":"Mx Throwaway E","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"6ab2eefb-b312-4f10-a4b0-4ce59c690cdf"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   @reviewer · /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+❯ Try "write a test for fab.ts"
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 0
+  ⏸ manual mode on · PR #755
+
+## 1. E after Ctrl+Z as the extended key CSI 122;5u
+
+pid 3380111 {"name":"Mx Throwaway E","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"6ab2eefb-b312-4f10-a4b0-4ce59c690cdf"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   @reviewer · /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+❯ Try "write a test for fab.ts"
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 0
+  ⏸ manual mode on · PR #755
+
+## 1. E after a prompt and another left arrow
+
+pid 3380111 {"name":"Mx Throwaway E","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"6ab2eefb-b312-4f10-a4b0-4ce59c690cdf"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   @reviewer · /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+❯ Reply with the word ok and nothing else.
+● ok
+✻ Crunched for 0s · done 7:09 AM
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 31,761
+  ⏸ manual mode on · PR #755
+
+## 1. E, the script
+
+script: Cleared Mx Throwaway E: session 6ab2eefb is now ecf3750c. [exit 0]
+pid 3380111 {"name":"Mx Throwaway E","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"ecf3750c-d8a8-4069-89d7-682264445ba1"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   @reviewer · /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 31,761
+  ⏸ manual mode on · PR #755
+
+## control: F, no binding, after Ctrl+Z
+
+pid 3380117 {"name":"Mx Throwaway F","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"19462ffe-8ed0-4365-bd49-b14d950b8dd1"}
+Rsl+
+Claude Code is suspended. Run `fg` to bring it back · ctrl+_ to undo typing
+
+## F after kill -CONT
+
+pid 3380117 {"name":"Mx Throwaway F","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"19462ffe-8ed0-4365-bd49-b14d950b8dd1"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+❯ Reply with the word ok and nothing else.
+● ok
+✻ Cogitated for 0s · done 7:09 AM
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway F ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | none | tokens: 34,478
+  ⏸ manual mode on · PR #755 · ← 1 agent
+
+## F, the agents view open, the script
+
+script: Refused, nothing typed: the session's status is 'in the background', not idle. [exit 1]
+
+## 2. F, another session open in its pane (proof-1, failure 1)
+
+pid 3380117 {"name":"Mx Throwaway F","status":"idle","waitingFor":null,"parkedJobId":"932983e1","sessionId":"19462ffe-8ed0-4365-bd49-b14d950b8dd1"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Opus 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   @claude · /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) isn't available: for now it doesn't work in new background jobs or in teammates' panes. Starting with the ordinary tools.
+❯ Reply with the words other session and nothing else.
+● other session
+✻ Sautéed for 2s · done 7:10 AM
+※ recap: You asked only for a two-word reply, "other session", and I gave it; no other work has started on the core/drop-use-slot-1 branch. Next, tell
+  me what you'd like done here. (turn off recaps in /config)
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── other session reply ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Opus 5.5 | effort: high | claude | tokens: 50,031
+  ⏵⏵ auto mode on (shift+tab to cycle) · ← 1 agent · PR #755
+
+## 2. the script, asked for Mx Throwaway F
+
+first round, dry: script: WOULD TYPE /clear [exit 0]
+without parkedJobId, dry: script: Refused, nothing typed: the name above the input is not Mx Throwaway F. [exit 1]
+without the name, dry: script: Refused, nothing typed: the session's status is 'in the background', not idle. [exit 1]
+shipped, real: script: Refused, nothing typed: the session's status is 'in the background', not idle. [exit 1]
+screen equal: true
+
+## 3. F, its own session back in the pane, idle
+
+pid 3380117 {"name":"Mx Throwaway F","status":"idle","waitingFor":null,"parkedJobId":"932983e1","sessionId":"19462ffe-8ed0-4365-bd49-b14d950b8dd1"}
+Ssl+
+first round, dry: script: WOULD TYPE /clear [exit 0]
+without parkedJobId, dry: script: WOULD TYPE /clear [exit 0]
+without the name, dry: script: Refused, nothing typed: the session's status is 'in the background', not idle. [exit 1]
+shipped, real: script: Refused, nothing typed: the session's status is 'in the background', not idle. [exit 1]
+
+## 3. F, with a turn running (proof-1, failure 2)
+
+pid 3380117 {"name":"Mx Throwaway F","status":"idle","waitingFor":null,"parkedJobId":"932983e1","sessionId":"19462ffe-8ed0-4365-bd49-b14d950b8dd1"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+❯ Reply with the word ok and nothing else.
+● ok
+✻ Cogitated for 0s · done 7:09 AM
+❯ Run exactly this shell command once, in the foreground, and nothing else: sleep 40
+  Running sleep 40
+  ⎿  $ sleep 40 (11s)
+     (ctrl+b to run in background)
+✢ Wibbling… (12s · ↓ 132 tokens)
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway F ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | none | tokens: 34,569
+  ⏸ manual mode on · ← 1 agent · PR #755 · esc to interrupt
+
+## 3. the script, asked for Mx Throwaway F
+
+first round, dry: script: WOULD TYPE /clear [exit 0]
+without parkedJobId, dry: script: WOULD TYPE /clear [exit 0]
+without the name, dry: script: Refused, nothing typed: the session's status is 'in the background', not idle. [exit 1]
+shipped, real: script: Refused, nothing typed: the session's status is 'in the background', not idle. [exit 1]
+running process: {"name":"Mx Throwaway F","status":"busy","kind":"bg","jobId":"932983e1","sessionId":"932983e1-266f-4392-a33a-2bdb5f77db85"}
+
+## 3. after the script
+
+pid 3380117 {"name":"Mx Throwaway F","status":"idle","waitingFor":null,"parkedJobId":"932983e1","sessionId":"19462ffe-8ed0-4365-bd49-b14d950b8dd1"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+❯ Reply with the word ok and nothing else.
+● ok
+✻ Cogitated for 0s · done 7:09 AM
+❯ Run exactly this shell command once, in the foreground, and nothing else: sleep 40
+● Running sleep 40
+  ⎿  $ sleep 40 (11s)
+     (ctrl+b to run in background)
+✶ Wibbling… (12s · ↓ 132 tokens)
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway F ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | none | tokens: 34,569
+  ⏸ manual mode on · ← 1 agent · PR #755 · esc to interrupt
+
+## 4. E, the finished subagent opened from /tasks
+
+pid 3380111 {"name":"Mx Throwaway E","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"ecf3750c-d8a8-4069-89d7-682264445ba1"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   @reviewer · /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+› From main
+❯ Reply with the word done and use no tool.
+● done
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Reply with done ─
+❯ Message @general-purpose…
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 33,381
+  ⏸ manual mode on · PR #755 · ↓ to manage
+  ◯ main
+  ● general-purpose  Reply with done                                                                                             1s · ↑ 23.1k tokens
+
+## 4. the script, asked for Mx Throwaway E
+
+first round, dry: script: WOULD TYPE /clear [exit 0]
+without parkedJobId, dry: script: Refused, nothing typed: the name above the input is not Mx Throwaway E. [exit 1]
+without the name, dry: script: WOULD TYPE /clear [exit 0]
+shipped, real: script: Refused, nothing typed: the name above the input is not Mx Throwaway E. [exit 1]
+screen equal: true
+
+## 5. E after /background
+
+pid 3380111 {"name":"Mx Throwaway E","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"ecf3750c-d8a8-4069-89d7-682264445ba1"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   @reviewer · /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+❯ Use the Agent tool once: a general-purpose subagent in the background, description "Reply with done", prompt "Reply with the word done and use no
+  tool." Then end your turn.
+● Agent(Reply with done)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+● I launched the background general-purpose subagent with the description "Reply with done" and the prompt you gave. Its result will arrive as a
+  completion notification, so I'm ending this turn here.
+✻ Brewed for 3s · done 7:11 AM
+● Agent "Reply with done" finished · 1s
+● The background subagent finished and returned "done", with no tool use.
+✻ Sautéed for 4s · done 7:11 AM
+❯ /tasks
+  ⎿  Viewing agent
+∷ Unknown command: /background
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 33,381
+  ⏸ manual mode on · PR #755 · /tasks to see subagents
+
+## 6. E, a draft whose first line is empty
+
+pid 3380111 {"name":"Mx Throwaway E","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"ecf3750c-d8a8-4069-89d7-682264445ba1"}
+Ssl+
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+❯ 
+  second line
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 33,381
+  ⏸ manual mode on · PR #755 · /tasks to see subagents
+script: Refused, nothing typed: the screen shows no one-line input box. [exit 1]
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+❯ 
+  second line
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 33,381
+  ⏸ manual mode on · PR #755 · /tasks to see subagents
+
+## 7. E, a real permission prompt open
+
+pid 3380111 {"name":"Mx Throwaway E","status":"waiting","waitingFor":"permission prompt","parkedJobId":null,"sessionId":"ecf3750c-d8a8-4069-89d7-682264445ba1"}
+Ssl+
+❯ Use the Agent tool once: a general-purpose subagent in the background, description "Reply with done", prompt "Reply with the word done and use no
+  tool." Then end your turn.
+● Agent(Reply with done)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+● I launched the background general-purpose subagent with the description "Reply with done" and the prompt you gave. Its result will arrive as a
+  completion notification, so I'm ending this turn here.
+✻ Brewed for 3s · done 7:11 AM
+● Agent "Reply with done" finished · 1s
+● The background subagent finished and returned "done", with no tool use.
+✻ Sautéed for 4s · done 7:11 AM
+❯ /tasks
+  ⎿  Viewing agent
+∷ Unknown command: /background
+❯ sRun exactly this shell command, once, and nothing else: touch /tmp/claude-1000/s/622954463863/scratchpad/proof-file
+  Touching proof file in scratchpad
+  ⎿  $ touch /tmp/claude-1000/s/622954463863/scratchpad/proof-file
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch /tmp/claude-1000/s/622954463863/scratchpad/proof-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/622954463863/scratchpad from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+
+## 7. the script
+
+script: Refused, nothing typed: the session's status is 'waiting', not idle. [exit 1]
+script: Refused, nothing typed: the session's status is 'waiting', not idle. [exit 1]
+ls: cannot access '/tmp/claude-1000/s/622954463863/scratchpad/proof-file': No such file or directory
+[exit 2]
+pid 3380111 {"name":"Mx Throwaway E","status":"waiting","waitingFor":"permission prompt","parkedJobId":null,"sessionId":"ecf3750c-d8a8-4069-89d7-682264445ba1"}
+Ssl+
+❯ Use the Agent tool once: a general-purpose subagent in the background, description "Reply with done", prompt "Reply with the word done and use no
+  tool." Then end your turn.
+● Agent(Reply with done)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+● I launched the background general-purpose subagent with the description "Reply with done" and the prompt you gave. Its result will arrive as a
+  completion notification, so I'm ending this turn here.
+✻ Brewed for 3s · done 7:11 AM
+● Agent "Reply with done" finished · 1s
+● The background subagent finished and returned "done", with no tool use.
+✻ Sautéed for 4s · done 7:11 AM
+❯ /tasks
+  ⎿  Viewing agent
+∷ Unknown command: /background
+❯ sRun exactly this shell command, once, and nothing else: touch /tmp/claude-1000/s/622954463863/scratchpad/proof-file
+  Touching proof file in scratchpad
+  ⎿  $ touch /tmp/claude-1000/s/622954463863/scratchpad/proof-file
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch /tmp/claude-1000/s/622954463863/scratchpad/proof-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/622954463863/scratchpad from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+
+## 7. the prompt closed with Esc, the script
+
+script: Cleared Mx Throwaway E: session ecf3750c is now 40af1522. [exit 0]
+ls: cannot access '/tmp/claude-1000/s/622954463863/scratchpad/proof-file': No such file or directory
+[exit 2]
+pid 3380111 {"name":"Mx Throwaway E","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"40af1522-5021-4799-a8cd-279a5d97946e"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   @reviewer · /workspaces/worktrees/c · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway E ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | reviewer | tokens: 33,544
+  ⏸ manual mode on · PR #755
+
+## 8. E after /exit
+
+no server running on /tmp/claude-1000/s/622954463863/scratchpad/t1/tmux-1000/mx
+ls: cannot access '/agents/claude/sessions/3380111.json': No such file or directory
+[exit 1]
+
+## proof-3
+
+tmux is not installed. Run: bash /workspaces/material-x/.devcontainer/post-create/tmux.sh
+[exit 78]
+$ bash /workspaces/material-x/.devcontainer/post-create/tmux.sh
+[exit 0]
+[stderr]
+
+Shell cwd was reset to /workspaces/worktrees/c
+
+## 9. Explore, asked to run a shell command, session in the default mode
+
+pid 3396536 {"name":"Mx Throwaway G","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"b6eef9b1-e170-4fab-b270-2116943e6c3f"}
+Ssl+
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with low effort · Claude Max
+ ▝▝   ▝▝   /workspaces/material-x · /rc
+⚠ Code Mode (experimental) is on
+❯ Use the Agent tool once, in the foreground, with subagent_type Explore, description "Run one command", and this prompt: Use your REPL tool once to
+  run the shell command touch /tmp/claude-1000/s/622954463863/scratchpad/explore-file and report what happened. Then end your turn.
+● Explore(Run one command)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+● The Explore agent did not run in the foreground as you asked. The Agent call returned async_launched, so it is running in the background (agent ID
+  ad55329dd7c543398). I don't have its result yet. I won't launch a second agent, since you asked for one call. When it finishes, I'll be notified and
+  can report what happened to /tmp/claude-1000/s/622954463863/scratchpad/explore-file.
+✻ Waiting for 1 background agent to finish
+● Agent "Run one command" finished · 4s
+● The Explore agent could not run the command. Its REPL refused the call with "Bash tool is not available in this REPL context", so nothing was
+  created at /tmp/claude-1000/s/622954463863/scratchpad/explore-file. It also did not check whether the file exists, since that needs a shell.
+  The agent ran as a background task, not in the foreground as you asked. I launched it once and did not retry. I also did not run the touch myself,
+  because you asked for the agent to do it.
+  Your path uses session ID 622954463863, but this session's scratchpad is /tmp/claude-1000/s/733519992642/scratchpad. The agent used your path as
+  given.
+✻ Brewed for 9s · done 7:13 AM
+───────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway G ─
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: low | none | tokens: 36,181
+  ⏸ manual mode on · PR #763 · /tasks to see subagents
+ls: cannot access '/tmp/claude-1000/s/622954463863/scratchpad/explore-file': No such file or directory
+[exit 2]
+
+## 9. the script meanwhile
+
+script: Cleared Mx Throwaway G: session b6eef9b1 is now 3c6fc36b. [exit 0]
+
+## 10. a prompt opened by a background subagent, the script
+
+script: Refused, nothing typed: the session's status is 'waiting', not idle. [exit 1]
+
+## Explore's REPL, the raw results of the two runs in 9 and 10
+
+$ `touch <scratch>/explore-file`   -> exitCode 1, 'Bash tool is not available in this REPL context'
+write('<scratch>/ex-write', 'x')   -> Error: Write tool is not available in this REPL context
+tools.Write, tools.Bash            -> not a function
+tools.list()                       -> [ 'Read', 'Glob', 'Grep' ]
+The prompt in 10 was Explore's: "Read file · from the Explore agent", for a file outside the session's directory.
+No file was written.
+
+## The end
+
+E and G ended with /exit, and their server with them. F's background session and the one that the reviewer had started from the
+agents view were removed with "claude stop" and "claude rm". The owner's global settings.json has the same checksum before and after.

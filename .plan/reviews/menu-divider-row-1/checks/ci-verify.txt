@@ -1,0 +1,24 @@
+# verify on the reviewed head
+
+run 49319775180, attempt 1, on f3565ca1b04ce1be81744b938018bf399da904d8: success
+  scope, static, system-deps (chromium, firefox, webkit), chromium, firefox, webkit, measurements, docs, verify: success
+  records, deploy: skipped
+
+The menu's files and the totals in each job's log, with the timestamps and terminal escapes removed:
+
+chromium:
+ ✓  browser/material-x (chromium)  tests/menu/menu.browser.test.ts (44 tests) 4941ms
+ ✓  spec/material-x (chromium)  tests/menu/menu.spec.browser.test.ts (54 tests) 4000ms
+ ✓  visual/material-x (chromium)  tests/menu/menu.visual.browser.test.ts (2 tests) 307ms
+ Test Files  374 passed (374)
+      Tests  12937 passed | 30 skipped (12967)
+firefox:
+ ✓  browser/material-x/firefox (firefox)  tests/menu/menu.browser.test.ts (44 tests) 4749ms
+ ✓  spec/material-x/firefox (firefox)  tests/menu/menu.spec.browser.test.ts (54 tests) 4060ms
+ Test Files  265 passed | 1 skipped (266)
+      Tests  10142 passed | 12 expected fail | 446 skipped (10600)
+webkit:
+ ✓  browser/material-x/webkit (webkit)  tests/menu/menu.browser.test.ts (44 tests) 4798ms
+ ✓  spec/material-x/webkit (webkit)  tests/menu/menu.spec.browser.test.ts (54 tests) 4164ms
+ Test Files  264 passed | 2 skipped (266)
+      Tests  9894 passed | 3 expected fail | 703 skipped (10600)

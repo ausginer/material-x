@@ -1,0 +1,5 @@
+# The probe probes/input-frames.browser.test.ts.txt at f11ff24ce, on 2026-12-12, from packages/material-x:
+# MX_TEST_ENGINES=<engine> aube exec just test tests/review-730-input-frames.browser.test.ts
+# The row fails on purpose, to print the frames that passed during each of five commands.pointerPress calls.
+chromium: expected [ 2, 2, 2, 2, 2 ] to deeply equal []
+firefox:  expected [ 2, 1, 1, 1, 1 ] to deeply equal []

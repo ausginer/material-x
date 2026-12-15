@@ -1,0 +1,40 @@
+# CI: `verify` run 49319017517 on `850f1126e`
+
+Read with `gh run view 49319017517` and `gh api repos/{owner}/{repo}/actions/jobs/<id>/logs` after the run completed. Conclusion: **failure**.
+
+| Job | Conclusion |
+| --- | --- |
+| scope | success |
+| static | **failure** |
+| system-deps (chromium, firefox, webkit) | success |
+| records | skipped |
+| chromium | success |
+| firefox | success |
+| webkit | success |
+| measurements | success |
+| docs | success |
+| deploy | skipped |
+
+## `static` (job 151757361713)
+
+Its steps are `aube ci`, `fmt-check`, `lint`, `typecheck`, `typecheck-declarations` and `m3-spec-check`. It stopped at `fmt-check`, so the later four didn't run:
+
+```
+oxfmt --check . '!packages/**'
+Checking formatting...
+
+.plan/drop-use-slot-1/checks/witness-roving-chromium.json (0ms)
+.plan/drop-use-slot-1/checks/witnesses-chromium.json (1ms)
+
+Format issues found in above 2 files. Run without `--check` to fix.
+Finished in 376ms on 2012 files using 4 threads.
+error: recipe `fmt-check` failed on line 179 with exit code 1
+```
+
+## The engine jobs, full runs (`vitest run --project */<engine> --tags-filter !measurement`)
+
+- **chromium** (151757646326): `Test Files  370 passed (370)`, `Tests  12929 passed | 30 skipped (12959)`
+- **firefox** (151757646450): `Test Files  262 passed | 1 skipped (263)`, `Tests  10138 passed | 12 expected fail | 446 skipped (10596)`
+- **webkit** (151757646270): `Test Files  261 passed | 2 skipped (263)`, `Tests  9890 passed | 3 expected fail | 703 skipped (10596)`
+
+Each of the files that the unit adds rows to or changes has a `✓` line in the firefox and webkit jobs: `useFormActivation`, `useRovingTabindex`, `slotted-content`, `checkbox/checkbox`, `button/button`, `button/SwitchCore`, `chip/chip`, `select/select` and `tooltip/rich-tooltip`. Both jobs are full runs with no failing file, so the other files that test the changed source pass there too.

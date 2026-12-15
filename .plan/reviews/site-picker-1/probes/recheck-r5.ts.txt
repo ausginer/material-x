@@ -1,0 +1,16 @@
+// P12. ast-unmutated.ts is packages/site/src/theme/apply-stored-theme.ts at 100a421e6, and ast-r5.ts
+// the same file without the line `names.length !== expected.length ||`. Run with node r5.ts.
+
+import { applyStoredTheme as unmutated } from './ast-unmutated.ts';
+import { applyStoredTheme as r5 } from './ast-r5.ts';
+const roles = ['primary','surface-tint','surface'];
+const full = Object.fromEntries(roles.map(r=>[r,['#000000','#ffffff']]));
+const { surface: _, ...lastMissing } = full;
+for (const [name, f] of Object.entries({ unmutated, r5 })) {
+  const store = new Map([['k', JSON.stringify({version:'v', colors:lastMissing})]]);
+  const set: string[] = [];
+  (globalThis as any).localStorage = { getItem: (k: string)=>store.get(k) ?? null, removeItem: (k: string)=>store.delete(k) };
+  (globalThis as any).document = { documentElement: { style: { setProperty: (p: string)=>set.push(p) } } };
+  f('k','v',roles.join());
+  console.log(name, JSON.stringify({ rolesInBuild: roles.length, entryKept: store.has('k'), set }));
+}

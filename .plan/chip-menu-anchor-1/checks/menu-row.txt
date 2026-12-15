@@ -1,0 +1,17 @@
+Readings of the row "mx-assist-chip menu" in packages/material-x/tests/chip/chip.browser.test.ts, 2026-12-13,
+on material-x/chip-menu-anchor-1 from 97602a4fe with the unit's changes. Each engine ran
+`MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/chip/chip.browser.test.ts -t "mx-assist-chip menu"`.
+Playwright's Chromium, Firefox and WebKit, headless, on Linux. The chip set is at top 100px, left 200px.
+"Without the page's rule" removes the two lines of the fixture's <style> and keeps the listener with the chip's host as source.
+The failing value is the menu's top, against the bottom edge of the chip's part impl at 132.
+
+with the page's rule:    chromium pass; firefox pass; webkit pass
+without the page's rule: chromium fail, menu top 0; firefox fail, menu top 24; webkit fail, menu top 24
+
+A first draft of the row left the chip set in the fixture's flow, with the menu after it. Without the page's rule
+it failed in Chromium and WebKit and passed in Firefox: Firefox opened the menu without an anchor at its static
+position, 24 56, which was the chip's lower edge, at 24 24 56 (x, y, bottom). WebKit opened it at 0 0 there, and
+Chromium at 0 0. The row places the set at 200 100, away from the menu's place in the flow, so that no engine opens
+an unanchored menu at the chip.
+
+The whole of tests/chip/ in Chromium: 3 files, 381 tests passed.

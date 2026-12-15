@@ -1,0 +1,50 @@
+/*
+ * The fourth recheck's two mutations of #732, in the harness of
+ * .plan/site-picker-1/probes/recheck-3-remediation-mutations.ts.txt, whose runs
+ * the recheck ran unchanged. M-none removes the mechanism, and M-16.1 moves
+ * the popover by a tenth of a pixel, twice the row's tolerance. Run from the
+ * repository's root, on a clean tree: node recheck-4-mutations.ts <engines> [name prefix]
+ */
+import { execFile } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
+const SITE = 'packages/site';
+const STYLES = 'src/picker/picker.styles.css';
+const ROWS = 'tests/rows/picker.node.test.ts';
+const TITLE = 'should be below the top app bar at the inline end at 1280px';
+const INSET = '  inset-inline: auto 16px;\n';
+
+type Edit = readonly [file: string, old: string, next: string];
+type Run = Readonly<{ name: string; rows?: string; edits: readonly Edit[] }>;
+
+const RUNS: readonly Run[] = [
+  { name: 'M-none: no inset-inline', edits: [[STYLES, INSET, '']] },
+  { name: 'M-16.1: 16.1px from the inline end', edits: [[STYLES, INSET, INSET.replace('16px', '16.1px')]] },
+];
+
+const [, , ENGINES, ONLY = ''] = process.argv;
+for (const { name, rows = TITLE, edits } of RUNS) {
+  if (!name.startsWith(ONLY)) continue;
+  const originals = new Map<string, string>();
+  try {
+    for (const [file, old, next] of edits) {
+      const path = `${SITE}/${file}`;
+      const current = await readFile(path, 'utf8');
+      if (current.split(old).length !== 2) throw new Error(`${file}: anchor not once: ${old}`);
+      if (!originals.has(path)) originals.set(path, current);
+      await writeFile(path, current.replace(old, () => next));
+    }
+    const { code, output } = await run('aube', ['exec', 'just', 'test', ROWS, '-t', `'${rows}'`], {
+      cwd: SITE, env: { ...process.env, MX_TEST_ENGINES: ENGINES }, maxBuffer: 64 * 1024 * 1024,
+    }).then(({ stdout }) => ({ code: 0, output: stdout }),
+      (error: { code: number; stdout: string; stderr: string }) => ({ code: error.code, output: error.stdout + error.stderr }));
+    const lines = new Map<string, number>();
+    for (const [line] of output.matchAll(/^ FAIL .*$|^\w*Error: .*$/gmu)) lines.set(line.trim(), (lines.get(line.trim()) ?? 0) + 1);
+    console.log(`== [${ENGINES}] ${name}\nexit ${code}; ${output.match(/^\s+Tests\s+.*$/mu)?.[0].trim() ?? output.slice(-3000)}`);
+    for (const [line, count] of lines) console.log(`${count} x ${line}`);
+  } finally {
+    await Promise.all([...originals].map(([path, text]) => writeFile(path, text)));
+  }
+}

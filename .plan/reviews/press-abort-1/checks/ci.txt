@@ -1,0 +1,100 @@
+# verify on c245198bd: run 49321530648 (pull_request), conclusion success. Every job succeeded; records and deploy were skipped.
+# The files of tests/button, tests/list, tests/switch and tests/button-group, and each job's totals.
+## firefox, job 151766364967
+✓  browser/material-x/firefox (firefox)  tests/list/sortable-list.browser.test.ts (237 tests | 14 skipped) 45579ms
+✓  browser/material-x/firefox (firefox)  tests/switch/switch.browser.test.ts (58 tests) 3894ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group.browser.test.ts (40 tests) 4073ms
+✓  browser/material-x/firefox (firefox)  tests/button/split-button.browser.test.ts (63 tests | 4 skipped) 5098ms
+✓  browser/material-x/firefox (firefox)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped) 4903ms
+✓  browser/material-x/firefox (firefox)  tests/button/press.browser.test.ts (30 tests) 4135ms
+✓  browser/material-x/firefox (firefox)  tests/list/list-item-press.browser.test.ts (37 tests) 3549ms
+✓  browser/material-x/firefox (firefox)  tests/button/SwitchCore.browser.test.ts (46 tests) 2495ms
+✓  browser/material-x/firefox (firefox)  tests/button/button.browser.test.ts (29 tests | 2 skipped) 1540ms
+✓  browser/material-x/firefox (firefox)  tests/list/list-item-actions.browser.test.ts (22 tests) 2222ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-leave.browser.test.ts (36 tests) 2664ms
+✓  browser/material-x/firefox (firefox)  tests/switch/switch-press.browser.test.ts (18 tests) 2061ms
+✓  browser/material-x/firefox (firefox)  tests/list/list-item.browser.test.ts (23 tests) 2263ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-disabled.browser.test.ts (68 tests) 3458ms
+✓  browser/material-x/firefox (firefox)  tests/switch/switch-a11y.browser.test.ts (15 tests | 11 skipped) 234ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-first-frame.browser.test.ts (5 tests) 355ms
+✓  browser/material-x/firefox (firefox)  tests/switch/switch-motion.browser.test.ts (5 tests) 687ms
+✓  browser/material-x/firefox (firefox)  tests/button/button-label-breaks.browser.test.ts (15 tests) 1204ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-target.browser.test.ts (27 tests) 2734ms
+✓  browser/material-x/firefox (firefox)  tests/button/button-disabled-press.browser.test.ts (192 tests) 22481ms
+✓  browser/material-x/firefox (firefox)  tests/button/link-icon-button.browser.test.ts (33 tests | 3 skipped) 1902ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-late-switch.browser.test.ts (3 tests) 322ms
+✓  browser/material-x/firefox (firefox)  tests/list/list-item-selected.browser.test.ts (12 tests) 618ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-rtl.browser.test.ts (8 tests) 604ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-order.browser.test.ts (2 tests) 155ms
+✓  browser/material-x/firefox (firefox)  tests/list/sortable-list-item-order.browser.test.ts (1 test) 107ms
+✓  browser/material-x/firefox (firefox)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 100ms
+✓  browser/material-x/firefox (firefox)  tests/list/press-registration.browser.test.ts (1 test) 117ms
+✓  browser/material-x/firefox (firefox)  tests/switch/press-registration.browser.test.ts (1 test) 123ms
+✓  spec/material-x/firefox (firefox)  tests/button/press.spec.browser.test.ts (70 tests) 7096ms
+✓  spec/material-x/firefox (firefox)  tests/list/list-item.spec.browser.test.ts (135 tests) 17119ms
+✓  spec/material-x/firefox (firefox)  tests/switch/switch.spec.browser.test.ts (72 tests) 6495ms
+✓  spec/material-x/firefox (firefox)  tests/button/split-button.spec.browser.test.ts (127 tests) 13886ms
+✓  spec/material-x/firefox (firefox)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests) 35311ms
+✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests) 7301ms
+✓  spec/material-x/firefox (firefox)  tests/button-group/button-group.spec.browser.test.ts (57 tests) 4735ms
+✓  spec/material-x/firefox (firefox)  tests/list/list-item-press.spec.browser.test.ts (39 tests) 4041ms
+✓  spec/material-x/firefox (firefox)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests) 6535ms
+✓  spec/material-x/firefox (firefox)  tests/switch/switch-press.spec.browser.test.ts (11 tests) 1328ms
+✓  spec/material-x/firefox (firefox)  tests/list/sortable-list.spec.browser.test.ts (41 tests) 8197ms
+✓  spec/material-x/firefox (firefox)  tests/button/button.color.spec.browser.test.ts (21 tests) 1122ms
+✓  spec/material-x/firefox (firefox)  tests/button/button.spec.browser.test.ts (55 tests) 2811ms
+✓  spec/material-x/firefox (firefox)  tests/button/button.override.spec.browser.test.ts (19 tests) 1209ms
+✓  spec/material-x/firefox (firefox)  tests/button/outline-width.spec.browser.test.ts (55 tests) 2944ms
+✓  spec/material-x/firefox (firefox)  tests/button/press-wave.spec.browser.test.ts (10 tests) 1034ms
+✓  spec/material-x/firefox (firefox)  tests/button/link-icon-button.spec.browser.test.ts (60 tests) 9554ms
+Test Files  266 passed | 1 skipped (267)
+Tests  10149 passed | 12 expected fail | 446 skipped (10607)
+## webkit, job 151766364816
+✓  browser/material-x/webkit (webkit)  tests/list/sortable-list.browser.test.ts (237 tests | 14 skipped) 38515ms
+✓  browser/material-x/webkit (webkit)  tests/switch/switch.browser.test.ts (58 tests) 4019ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group.browser.test.ts (40 tests) 4100ms
+✓  browser/material-x/webkit (webkit)  tests/button/split-button.browser.test.ts (63 tests | 4 skipped) 5084ms
+✓  browser/material-x/webkit (webkit)  tests/list/list-roles.browser.test.ts (47 tests | 4 skipped) 3713ms
+✓  browser/material-x/webkit (webkit)  tests/button/press.browser.test.ts (30 tests) 4181ms
+✓  browser/material-x/webkit (webkit)  tests/list/list-item-press.browser.test.ts (37 tests) 3322ms
+✓  browser/material-x/webkit (webkit)  tests/button/SwitchCore.browser.test.ts (46 tests) 2386ms
+✓  browser/material-x/webkit (webkit)  tests/button/button.browser.test.ts (29 tests | 2 skipped) 1477ms
+✓  browser/material-x/webkit (webkit)  tests/list/list-item-actions.browser.test.ts (22 tests) 2334ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-leave.browser.test.ts (36 tests) 2478ms
+✓  browser/material-x/webkit (webkit)  tests/switch/switch-press.browser.test.ts (18 tests) 1916ms
+✓  browser/material-x/webkit (webkit)  tests/list/list-item.browser.test.ts (23 tests) 2240ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-disabled.browser.test.ts (68 tests) 3389ms
+✓  browser/material-x/webkit (webkit)  tests/switch/switch-a11y.browser.test.ts (15 tests | 11 skipped) 237ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-first-frame.browser.test.ts (5 tests) 376ms
+✓  browser/material-x/webkit (webkit)  tests/switch/switch-motion.browser.test.ts (5 tests) 670ms
+✓  browser/material-x/webkit (webkit)  tests/button/button-label-breaks.browser.test.ts (15 tests) 1130ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-target.browser.test.ts (27 tests) 3055ms
+✓  browser/material-x/webkit (webkit)  tests/button/link-icon-button.browser.test.ts (33 tests | 3 skipped) 1808ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-late-switch.browser.test.ts (3 tests) 289ms
+✓  browser/material-x/webkit (webkit)  tests/list/list-item-selected.browser.test.ts (12 tests) 613ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-rtl.browser.test.ts (8 tests) 570ms
+✓  browser/material-x/webkit (webkit)  tests/button/button-disabled-press.browser.test.ts (192 tests) 22000ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-order.browser.test.ts (2 tests) 163ms
+✓  browser/material-x/webkit (webkit)  tests/list/sortable-list-item-order.browser.test.ts (1 test) 99ms
+✓  browser/material-x/webkit (webkit)  tests/button-group/button-group-switch-order.browser.test.ts (1 test) 107ms
+✓  browser/material-x/webkit (webkit)  tests/list/press-registration.browser.test.ts (1 test) 90ms
+✓  browser/material-x/webkit (webkit)  tests/switch/press-registration.browser.test.ts (1 test) 111ms
+✓  spec/material-x/webkit (webkit)  tests/button/press.spec.browser.test.ts (70 tests) 6042ms
+✓  spec/material-x/webkit (webkit)  tests/list/list-item.spec.browser.test.ts (135 tests) 16788ms
+✓  spec/material-x/webkit (webkit)  tests/switch/switch.spec.browser.test.ts (72 tests | 1 skipped) 6380ms
+✓  spec/material-x/webkit (webkit)  tests/button/split-button.spec.browser.test.ts (127 tests) 12685ms
+✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-focus.spec.browser.test.ts (50 tests) 6884ms
+✓  spec/material-x/webkit (webkit)  tests/button-group/button-group.spec.browser.test.ts (57 tests) 4739ms
+✓  spec/material-x/webkit (webkit)  tests/list/list-item-press.spec.browser.test.ts (39 tests) 4207ms
+✓  spec/material-x/webkit (webkit)  tests/list/list-item-overflow.spec.browser.test.ts (504 tests) 34285ms
+✓  spec/material-x/webkit (webkit)  tests/switch/switch-press.spec.browser.test.ts (11 tests) 1259ms
+✓  spec/material-x/webkit (webkit)  tests/button-group/button-group-rtl.spec.browser.test.ts (68 tests) 6773ms
+✓  spec/material-x/webkit (webkit)  tests/button/button.color.spec.browser.test.ts (21 tests) 1281ms
+✓  spec/material-x/webkit (webkit)  tests/button/button.spec.browser.test.ts (55 tests) 3088ms
+✓  spec/material-x/webkit (webkit)  tests/list/sortable-list.spec.browser.test.ts (41 tests) 8939ms
+✓  spec/material-x/webkit (webkit)  tests/button/button.override.spec.browser.test.ts (19 tests) 1168ms
+✓  spec/material-x/webkit (webkit)  tests/button/outline-width.spec.browser.test.ts (55 tests) 2943ms
+✓  spec/material-x/webkit (webkit)  tests/button/press-wave.spec.browser.test.ts (10 tests) 1137ms
+✓  spec/material-x/webkit (webkit)  tests/button/link-icon-button.spec.browser.test.ts (60 tests) 9268ms
+Test Files  265 passed | 2 skipped (267)
+Tests  9901 passed | 3 expected fail | 703 skipped (10607)

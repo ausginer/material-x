@@ -1,0 +1,44 @@
+// node cause.ts <engine> <refuse|hidden> <runs> <hold ms> <anchor: auto|none>
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+const pw = createRequire(resolve('packages/site/package.json'))('playwright');
+const [engine, mode, runs, hold, anchor] = process.argv.slice(2);
+const BUTTON = '[data-token="md.comp.nav-rail.collapsed.container.color"]';
+const server = await serveSite(resolve('packages/site/dist'));
+const { origin } = new URL(server.url);
+const tally: Record<string, number> = {};
+for (let i = 0; i < Number(runs); i += 1) {
+  const browser = await pw[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+  const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 }, permissions: engine === 'webkit' ? ['clipboard-read'] : engine === 'chromium' ? ['clipboard-read','clipboard-write'] : [] });
+  const page = await context.newPage();
+  await context.route('**/*', (r: any) => new URL(r.request().url()).origin === origin ? r.continue() : r.abort('blockedbyclient'));
+  await page.addInitScript(([sel, anchor]: string[]) => {
+    const log: any[] = []; (window as any).__l = log;
+    const t = () => Math.round(performance.now());
+    const size = (e: Element) => { const b = e.getBoundingClientRect(); return Math.round(b.width) + 'x' + Math.round(b.height); };
+    const before = new Map();
+    addEventListener('DOMContentLoaded', () => { if (anchor === 'none') document.documentElement.style.setProperty('overflow-anchor', 'none'); });
+    for (const k of ['mousedown', 'mouseup', 'click']) addEventListener(k, (e: any) => log.push([k, t(), e.target.localName, e.target.className]), true);
+    addEventListener('error', (e: any) => { if (e.target.localName === 'img') { const img = e.target; const was = before.get(img); requestAnimationFrame(() => log.push(['img', t(), was, size(img), img.compareDocumentPosition(document.querySelector(sel!)!) & 4 ? 'before the button' : 'after it'])); } }, true);
+    let last = '';
+    const f = () => { for (const img of document.images) if (!img.complete) before.set(img, size(img));
+      const b = document.querySelector(sel!)?.getBoundingClientRect(); const p = b && Math.round(b.top + scrollY) + '/' + Math.round(b.top);
+      if (p && p !== last && scrollY > 0) { last = p; log.push(['place doc/viewport', t(), p]); } requestAnimationFrame(f); };
+    requestAnimationFrame(f);
+  }, [BUTTON, anchor]);
+  await page.goto(server.url + 'spec/components/navigation-rail/');
+  await page.waitForFunction(() => ['mx-connected-button-group','mx-switch-button','mx-button','mx-text-field'].every((n) => customElements.get(n)));
+  if (mode === 'hidden') await page.addStyleTag({ content: '.spec-article img { display: none !important }' });
+  await page.locator(BUTTON).click(Number(hold) ? { delay: Number(hold) } : {});
+  await page.waitForTimeout(1000);
+  const { l, status, supports } = await page.evaluate(() => ({ l: (window as any).__l, status: document.querySelector('.spec-status')!.textContent, supports: CSS.supports('overflow-anchor', 'none') }));
+  const up = l.find((e: any) => e[0] === 'mouseup'), down = l.find((e: any) => e[0] === 'mousedown');
+  const errBetween = l.some((e: any) => e[0] === 'img' && e[1] >= down[1] && e[1] <= up[1] + 20);
+  const key = JSON.stringify({ empty: !status, up: up[2], moved: l.filter((e: any) => e[0].startsWith('place')).length > 1, errBetween, supports });
+  tally[key] = (tally[key] ?? 0) + 1;
+  if (!status || i === 0) console.log(JSON.stringify(l));
+  await browser.close();
+}
+console.log(engine, mode, 'hold', hold, anchor, JSON.stringify(tally, null, 1));
+await server.close();

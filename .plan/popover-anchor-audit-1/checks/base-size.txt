@@ -1,0 +1,85 @@
+The select's menu and mx-menu sized on their base place, with five fallbacks (RD-178, property 2).
+Read 2026-12-15 at 01a16cfb4, whose source is e148763e1's. The probe is ../probes/base-size.browser.test.ts.txt, copied to packages/material-x/tests/menu/ and run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Boxes are x y width height. The select's list as shipped has nine fallbacks, with --shrunk flip-block the sixth and --fit the eighth.
+
+== chromium
+# base-size Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+select, field top 580, 60 options, sized on the base place: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 14 options, sized on the base place: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 12 options, sized on the base place: menu 20 48 200 532; min/max-block 136px/100%; open true
+select, field top 500, 60 options, sized on the base place: menu 20 556 200 164; min/max-block 136px/100%; open true
+select, field top 500, 8 options, sized on the base place: menu 20 556 200 164; min/max-block 136px/100%; open true
+select, field top 624, 60 options, sized on the base place: menu 20 0 200 624; min/max-block 136px/100%; open true
+select, field top 100, 60 options, sized on the base place: menu 20 156 200 564; min/max-block 136px/100%; open true
+select, field top 100, 8 options, sized on the base place: menu 20 156 200 356; min/max-block 136px/100%; open true
+menu, button 40px from the bottom, 8 items, sized on the base place: button 200 656 46.38 24; menu 200 300 72.36 356; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, sized on the base place: button 200 656 46.38 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 350px from the bottom, 30 items, sized on the base place: button 200 346 46.38 24; menu 200 370 80.42 350; min/max-block 136px/100%
+menu, button 200px from the bottom, 8 items, sized on the base place: button 200 496 46.38 24; menu 200 520 72.36 200; min/max-block 136px/100%
+menu, button 600px from the bottom, 30 items, sized on the base place: button 200 96 46.38 24; menu 200 120 80.42 600; min/max-block 136px/100%
+select at the window's inline end, 400px from the bottom, 5 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 224
+select at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 400
+select at the window's inline end, 40px from the bottom, 5 items, sized on the base place: anchor 1070 624 200 56; menu 970 400 300 224
+select at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1070 624 200 56; menu 970 0 300 624
+menu at the window's inline end, 400px from the bottom, 5 items, sized on the base place: anchor 1210 296 60 24; menu 970 320 300 224
+menu at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1210 296 60 24; menu 970 320 300 400
+menu at the window's inline end, 40px from the bottom, 5 items, sized on the base place: anchor 1210 656 60 24; menu 970 432 300 224
+menu at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1210 656 60 24; menu 970 0 300 656
+select, field top 332, 60 options, as shipped, after End: menu 20 388 200 332; scroll position 2312 of 2312
+select, field top 332, 60 options, sized on the base place, after End: menu 20 388 200 332; scroll position 2312 of 2312
+select, field top 100, 60 options, sized on the base place, in a window 260px high: menu 20 156 200 104; min/max-block 0px/100%; open true
+
+== firefox
+# base-size Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+select, field top 580, 60 options, sized on the base place: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 14 options, sized on the base place: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 12 options, sized on the base place: menu 20 48 200 532; min/max-block 136px/100%; open true
+select, field top 500, 60 options, sized on the base place: menu 20 556 200 164; min/max-block 136px/100%; open true
+select, field top 500, 8 options, sized on the base place: menu 20 556 200 164; min/max-block 136px/100%; open true
+select, field top 624, 60 options, sized on the base place: menu 20 0 200 624; min/max-block 136px/100%; open true
+select, field top 100, 60 options, sized on the base place: menu 20 156 200 564; min/max-block 136px/100%; open true
+select, field top 100, 8 options, sized on the base place: menu 20 156 200 356; min/max-block 136px/100%; open true
+menu, button 40px from the bottom, 8 items, sized on the base place: button 200 656 41.53 24; menu 200 300 72.37 356; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, sized on the base place: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 350px from the bottom, 30 items, sized on the base place: button 200 346 41.53 24; menu 200 370 80.42 350; min/max-block 136px/100%
+menu, button 200px from the bottom, 8 items, sized on the base place: button 200 496 41.53 24; menu 200 520 72.37 200; min/max-block 136px/100%
+menu, button 600px from the bottom, 30 items, sized on the base place: button 200 96 41.53 24; menu 200 120 80.42 600; min/max-block 136px/100%
+select at the window's inline end, 400px from the bottom, 5 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 224
+select at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 400
+select at the window's inline end, 40px from the bottom, 5 items, sized on the base place: anchor 1070 624 200 56; menu 970 400 300 224
+select at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1070 624 200 56; menu 970 0 300 624
+menu at the window's inline end, 400px from the bottom, 5 items, sized on the base place: anchor 1210 296 60 24; menu 970 320 300 224
+menu at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1210 296 60 24; menu 970 320 300 400
+menu at the window's inline end, 40px from the bottom, 5 items, sized on the base place: anchor 1210 656 60 24; menu 970 432 300 224
+menu at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1210 656 60 24; menu 970 0 300 656
+select, field top 332, 60 options, as shipped, after End: menu 20 388 200 332; scroll position 2312 of 2312
+select, field top 332, 60 options, sized on the base place, after End: menu 20 388 200 332; scroll position 2312 of 2312
+select, field top 100, 60 options, sized on the base place, in a window 260px high: menu 20 156 200 104; min/max-block 0px/100%; open true
+
+== webkit
+# base-size Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+select, field top 580, 60 options, sized on the base place: menu 20 0 200 579.79; min/max-block 136px/100%; open true
+select, field top 580, 14 options, sized on the base place: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 12 options, sized on the base place: menu 20 48 200 531.99; min/max-block 136px/100%; open true
+select, field top 500, 60 options, sized on the base place: menu 20 556 200 163.98; min/max-block 136px/100%; open true
+select, field top 500, 8 options, sized on the base place: menu 20 556 200 163.95; min/max-block 136px/100%; open true
+select, field top 624, 60 options, sized on the base place: menu 20 0 200 624; min/max-block 136px/100%; open true
+select, field top 100, 60 options, sized on the base place: menu 20 156 200 563.99; min/max-block 136px/100%; open true
+select, field top 100, 8 options, sized on the base place: menu 20 156 200 355.66; min/max-block 136px/100%; open true
+menu, button 40px from the bottom, 8 items, sized on the base place: button 200 656 51.47 24; menu 200 300 72.36 360.03; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, sized on the base place: button 200 656 51.47 24; menu 200 0 80.42 658.71; min/max-block 136px/100%
+menu, button 350px from the bottom, 30 items, sized on the base place: button 200 346 51.47 24; menu 200 370 80.42 349.97; min/max-block 136px/100%
+menu, button 200px from the bottom, 8 items, sized on the base place: button 200 496 51.47 24; menu 200 520 72.36 200.77; min/max-block 136px/100%
+menu, button 600px from the bottom, 30 items, sized on the base place: button 200 96 51.47 24; menu 200 120 80.42 599.99; min/max-block 136px/100%
+select at the window's inline end, 400px from the bottom, 5 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 224
+select at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 400
+select at the window's inline end, 40px from the bottom, 5 items, sized on the base place: anchor 1070 624 200 56; menu 970 400 300 224
+select at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1070 624 200 56; menu 970 0 300 623.93
+menu at the window's inline end, 400px from the bottom, 5 items, sized on the base place: anchor 1210 296 60 24; menu 970 320 300 224
+menu at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1210 296 60 24; menu 970 320 300 400.55
+menu at the window's inline end, 40px from the bottom, 5 items, sized on the base place: anchor 1210 656 60 24; menu 970 432 300 225.29
+menu at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1210 656 60 24; menu 970 0 300 658.11
+select, field top 332, 60 options, as shipped, after End: menu 20 388 200 332; scroll position 0 of 2312
+select, field top 332, 60 options, sized on the base place, after End: menu 20 388 200 332; scroll position 2311 of 2312
+select, field top 100, 60 options, sized on the base place, in a window 260px high: menu 20 156 200 103.94; min/max-block 0px/100%; open true

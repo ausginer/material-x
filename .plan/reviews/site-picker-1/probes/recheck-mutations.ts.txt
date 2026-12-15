@@ -1,0 +1,87 @@
+/*
+ * The recheck's mutations of #732's remediation (1eb8db7b4..100a421e6), in one
+ * engine: the remediation's M-keyed, M-pointer and M-compare, the review's R1
+ * and R3 again, and R5. Each is written into the source, the site built, the
+ * row group run in the engine named by the first argument, and the file
+ * restored. Run from the repository's root, on a clean tree:
+ * node mutations-recheck.ts <chromium|firefox|webkit> [name prefix]
+ */
+import { execFile } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
+const SITE = 'packages/site';
+
+type Edit = readonly [file: string, old: string, next: string];
+type Mutation = Readonly<{ name: string; rows: string; edits: readonly Edit[] }>;
+
+const APPLY_THEME =
+  '`(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`';
+
+const MUTATIONS: readonly Mutation[] = [
+  {
+    name: "M-keyed (PK10): the arrow key's keydown doesn't add .keyed",
+    rows: 'PK10:',
+    edits: [['src/picker/picker.ts', "      seeds.classList.add('keyed');\n", '']],
+  },
+  {
+    name: "M-pointer (PK10): the press doesn't remove .keyed",
+    rows: 'PK10:',
+    edits: [['src/picker/picker.ts', "    seeds.classList.remove('keyed');\n", '']],
+  },
+  {
+    name: 'M-compare (PK8): the names compared joined by commas, as at aaecb81b7',
+    rows: 'PK8:',
+    edits: [['src/theme/apply-stored-theme.ts', `          names.length !== expected.length ||
+          names.some((name, index) => name !== expected[index])`, '          names.join() !== roles']],
+  },
+  {
+    name: 'R5 (PK8): the count of names not compared',
+    rows: 'PK8:',
+    edits: [['src/theme/apply-stored-theme.ts', '          names.length !== expected.length ||\n', '']],
+  },
+  {
+    name: 'R1 (PK3): Escape returns no focus to the palette icon',
+    rows: 'PK3:',
+    edits: [['src/picker/palette.ts', '    palette.focus();\n', '']],
+  },
+  {
+    name: 'R3 (PK3): aria-expanded not updated on toggle',
+    rows: 'PK3:',
+    edits: [['src/picker/palette.ts', "  palette.setAttribute('aria-expanded', String(open));\n", '']],
+  },
+];
+
+const REVIEW_MUTATIONS: readonly Mutation[] = [];
+
+async function apply(edits: readonly Edit[]): Promise<Map<string, string>> {
+  const originals = new Map<string, string>();
+  for (const [file, old, next] of edits) {
+    const path = `${SITE}/${file}`;
+    const current = await readFile(path, 'utf8');
+    if (!originals.has(path)) originals.set(path, current);
+    if (current.split(old).length !== 2) throw new Error(`${file}: anchor not once: ${old}`);
+    await writeFile(path, current.replace(old, () => next));
+  }
+  return originals;
+}
+
+const ENGINE = process.argv[2]!;
+const ONLY = process.argv[3];
+for (const { name, rows, edits } of [...MUTATIONS, ...REVIEW_MUTATIONS]) {
+  if (ONLY && !name.startsWith(ONLY)) continue;
+  const originals = await apply(edits);
+  try {
+    const result = await run('aube', ['exec', 'just', 'test', 'tests/rows/picker.node.test.ts', '-t', rows], {
+      cwd: SITE, env: { ...process.env, MX_TEST_ENGINES: ENGINE }, maxBuffer: 64 * 1024 * 1024,
+    }).then(({ stdout }) => ({ code: 0, output: stdout }),
+      (error: { code: number; stdout: string; stderr: string }) => ({ code: error.code, output: error.stdout + error.stderr }));
+    const failed = [...result.output.matchAll(/^ FAIL .*$/gmu)].map(([line]) => line.trim());
+    const summary = result.output.match(/^\s+Tests\s+.*$/mu)?.[0].trim();
+    console.log(`== [${ENGINE}] ${name}\nexit ${result.code}; ${summary ?? 'no summary'}`);
+    console.log(failed.length > 0 ? failed.join('\n') + '\n' + result.output.slice(-3000) : result.output.slice(-600));
+  } finally {
+    await Promise.all([...originals].map(([path, text]) => writeFile(path, text)));
+  }
+}

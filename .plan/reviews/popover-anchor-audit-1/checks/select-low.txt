@@ -1,0 +1,34 @@
+A fixed select low in the window, opened by a key, then End. The first case is the place of the row "should show at least three options when shrunk".
+Read 2026-12-15 at 8c8f00802, whose source is e148763e1's. The probe is ../probes/select-low.browser.test.ts.txt, copied to packages/material-x/tests/menu/ and run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Boxes are x y width height.
+
+== chromium
+# proof-g Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+field top 580, 60 options: field 20 580 200 56; menu 20 0 200 2644; slot client/scroll 2640/2640; after End the last option 20 2598 200 44; room above 580, below 84
+field top 580, 12 options: field 20 580 200 56; menu 20 48 200 532; slot client/scroll 528/528; after End the last option 20 534 200 44; room above 580, below 84
+field top 580, 13 options: field 20 580 200 56; menu 20 4 200 576; slot client/scroll 572/572; after End the last option 20 534 200 44; room above 580, below 84
+field top 580, 14 options: field 20 580 200 56; menu 20 100 200 620; slot client/scroll 616/616; after End the last option 20 674 200 44; room above 580, below 84
+field top 500, 60 options: field 20 500 200 56; menu 20 556 200 164; slot client/scroll 160/2640; after End the last option 20 674 200 44; room above 500, below 164
+field top 530, 60 options: field 20 530 200 56; menu 20 0 200 2644; slot client/scroll 2640/2640; after End the last option 20 2598 200 44; room above 530, below 134
+field top 624, 60 options: field 20 624 200 56; menu 20 0 200 2644; slot client/scroll 2640/2640; after End the last option 20 2598 200 44; room above 624, below 40
+
+== firefox
+# proof-g Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+field top 580, 60 options: field 20 580 200 56; menu 20 0 200 580; slot client/scroll 576/2640; after End the last option 20 534 200 44; room above 580, below 84
+field top 580, 12 options: field 20 580 200 56; menu 20 48 200 532; slot client/scroll 528/528; after End the last option 20 534 200 44; room above 580, below 84
+field top 580, 13 options: field 20 580 200 56; menu 20 4 200 576; slot client/scroll 572/572; after End the last option 20 534 200 44; room above 580, below 84
+field top 580, 14 options: field 20 580 200 56; menu 20 0 200 580; slot client/scroll 576/616; after End the last option 20 534 200 44; room above 580, below 84
+field top 500, 60 options: field 20 500 200 56; menu 20 556 200 164; slot client/scroll 160/2640; after End the last option 20 674 200 44; room above 500, below 164
+field top 530, 60 options: field 20 530 200 56; menu 20 0 200 530; slot client/scroll 526/2640; after End the last option 20 484 200 44; room above 530, below 134
+field top 624, 60 options: field 20 624 200 56; menu 20 0 200 624; slot client/scroll 620/2640; after End the last option 20 578 200 44; room above 624, below 40
+
+== webkit
+# proof-g Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+field top 580, 60 options: field 20 580 200 56; menu 20 0 200 579.99; slot client/scroll 576/2640; after End the last option 20 2598 200 44; room above 580, below 84
+field top 580, 12 options: field 20 580 200 56; menu 20 48 200 532; slot client/scroll 528/528; after End the last option 20 534 200 44; room above 580, below 84
+field top 580, 13 options: field 20 580 200 56; menu 20 4 200 576.01; slot client/scroll 572/572; after End the last option 20 534 200 44; room above 580, below 84
+field top 580, 14 options: field 20 580 200 56; menu 20 0 200 579.98; slot client/scroll 576/616; after End the last option 20 574 200 44; room above 580, below 84
+field top 500, 60 options: field 20 500 200 56; menu 20 556 200 164.01; slot client/scroll 160/2640; after End the last option 20 3154 200 44; room above 500, below 164
+field top 530, 60 options: field 20 530 200 56; menu 20 0 200 530.03; slot client/scroll 526/2640; after End the last option 20 2598 200 44; room above 530, below 134
+field top 624, 60 options: field 20 624 200 56; menu 20 0 200 624; slot client/scroll 620/2640; after End the last option 20 2598 200 44; room above 624, below 40

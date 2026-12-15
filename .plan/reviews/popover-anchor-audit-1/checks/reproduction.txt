@@ -1,0 +1,41 @@
+The audit's two probes, run again on 2026-12-15 at 8c8f00802, one engine at a time, and compared line by line with the committed readings.
+Other worktrees ran their own tests on the machine at the same time.
+
+popover-anchor.txt, chromium: 114 of 114 lines identical
+popover-anchor.txt, firefox: 114 of 114 lines identical
+popover-anchor.txt, webkit: 114 of 114 lines identical
+popover-anchor-causes.txt, chromium: 47 of 47 lines identical
+popover-anchor-causes.txt, firefox: 47 of 47 lines identical
+popover-anchor-causes.txt, webkit: 33 of 47 lines identical
+
+The lines include one user-agent line per group. popover-anchor.txt has 109 reading lines in each engine.
+
+The 14 lines of WebKit that differ (- committed, + run again):
+- menu, 4px beside the button, short labels, as shipped: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 137.23; first label cut; past the window left 0, top 0, right 0, bottom 0
++ menu, 4px beside the button, short labels, as shipped: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 136; first label cut; past the window left 0, top 0, right 0, bottom 0
+- menu, 60px beside the button, short labels, as shipped: button 1168.53 200 51.47 30; menu 1168.53 230 111.47 136.03; first label cut; past the window left 0, top 0, right 0, bottom 0
++ menu, 60px beside the button, short labels, as shipped: button 1168.53 200 51.47 30; menu 1168.53 230 111.47 138.02; first label cut; past the window left 0, top 0, right 0, bottom 0
+- menu, 4px beside the button, a label wider than the window, as shipped: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 48.37; first label cut; past the window left 0, top 0, right 0, bottom 0
++ menu, 4px beside the button, a label wider than the window, as shipped: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 48.65; first label cut; past the window left 0, top 0, right 0, bottom 0
+- menu, 4px beside the button, short labels, inline-size: max-content: button 1224.53 200 51.47 30; menu 1161.28 230 114.72 136.44; first label whole; past the window left 0, top 0, right 0, bottom 0
++ menu, 4px beside the button, short labels, inline-size: max-content: button 1224.53 200 51.47 30; menu 1161.28 230 114.72 137.96; first label whole; past the window left 0, top 0, right 0, bottom 0
+- menu, 60px beside the button, short labels, inline-size: max-content: button 1168.53 200 51.47 30; menu 1105.28 230 114.72 136.16; first label whole; past the window left 0, top 0, right 0, bottom 0
++ menu, 60px beside the button, short labels, inline-size: max-content: button 1168.53 200 51.47 30; menu 1105.28 230 114.72 136; first label whole; past the window left 0, top 0, right 0, bottom 0
+- menu, 4px beside the button, a label wider than the window, inline-size: max-content: button 1224.53 200 51.47 30; menu 0 230 1805.56 48; first label whole; past the window left 0, top 0, right 525.56, bottom 0
++ menu, 4px beside the button, a label wider than the window, inline-size: max-content: button 1224.53 200 51.47 30; menu 0 230 1805.56 48.34; first label whole; past the window left 0, top 0, right 525.56, bottom 0
+- select, 10px beside the field, as shipped: field 1070 200 200 56; menu 1070 256 210 48; first label cut
++ select, 10px beside the field, as shipped: field 1070 200 200 56; menu 1070 256 210 47.97; first label cut
+- select, 10px beside the field, inline-size: max-content: field 1070 200 200 56; menu 927.47 256 342.53 47.99; first label whole
++ select, 10px beside the field, inline-size: max-content: field 1070 200 200 56; menu 927.47 256 342.53 48; first label whole
+- menu, ltr part of an rtl page, as shipped: button 400 200 51.47 30; menu 336.75 230 114.72 136.04
++ menu, ltr part of an rtl page, as shipped: button 400 200 51.47 30; menu 336.75 230 114.72 137.98
+- menu, ltr part of an rtl page, position-area: bottom span-right: button 400 200 51.47 30; menu 400 230 114.72 136.6
++ menu, ltr part of an rtl page, position-area: bottom span-right: button 400 200 51.47 30; menu 400 230 114.72 137.85
+- select, ltr in an rtl page, as shipped: field 400 200 200 56; menu 257.47 256 342.53 48.01
++ select, ltr in an rtl page, as shipped: field 400 200 200 56; menu 257.47 256 342.53 48
+- select, ltr in an rtl page, position-area: bottom span-right: field 400 200 200 56; menu 400 256 342.53 47.99
++ select, ltr in an rtl page, position-area: bottom span-right: field 400 200 200 56; menu 400 256 342.53 48
+- split button, anchor-name on ::part(trailing-impl): trailing button 460.69 200 48 40; its anchor-name --a; menu 460.69 240 114.72 136
++ split button, anchor-name on ::part(trailing-impl): trailing button 460.69 200 48 40; its anchor-name --a; menu 460.69 240 114.72 135.92
+- rich tooltip, 4px beside the anchor: anchor 1225.81 200 50.19 30; tooltip 905.86 234.02 319.91 107.97
++ rich tooltip, 4px beside the anchor: anchor 1225.81 200 50.19 30; tooltip 905.81 234 320 108

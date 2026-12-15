@@ -196,6 +196,17 @@ async function openDialog(element: HTMLElement): Promise<void> {
   await nextFrame();
 }
 
+/** Sets the box's `attribute`, which changes the mark of a drawn box. */
+function markCheckbox(
+  attribute: 'checked' | 'indeterminate',
+): (element: HTMLElement) => Promise<void> {
+  return (element) => {
+    element.toggleAttribute(attribute, true);
+
+    return Promise.resolve();
+  };
+}
+
 async function hover(element: HTMLElement): Promise<void> {
   await commands.pointerMove(...centerOf(element), 2);
 }
@@ -252,14 +263,17 @@ const CASES: readonly Case[] = [
     mount: () => mount('<mx-split-button open>Label</mx-split-button>'),
     expects: 'transform',
   },
+  // A mark plays its reveal only when it changes on a drawn box (#741).
   {
     name: 'mx-checkbox, checked',
-    mount: () => mount('<mx-checkbox checked></mx-checkbox>'),
+    mount: () => mount('<mx-checkbox></mx-checkbox>'),
+    act: markCheckbox('checked'),
     expects: '@check-reveal',
   },
   {
     name: 'mx-checkbox, indeterminate',
-    mount: () => mount('<mx-checkbox indeterminate></mx-checkbox>'),
+    mount: () => mount('<mx-checkbox></mx-checkbox>'),
+    act: markCheckbox('indeterminate'),
     expects: '@indeterminate-reveal',
   },
   {
@@ -466,12 +480,13 @@ const CHIPS: readonly Case[] = [
 
 /** A public duration of 1s, set on the element that reads it. */
 const PUBLIC_DURATIONS: ReadonlyArray<
-  readonly [property: string, html: string, motion: string]
+  readonly [property: string, html: string, motion: string, act?: Case['act']]
 > = [
   [
     '--md-checkbox-check-duration',
-    '<mx-checkbox checked></mx-checkbox>',
+    '<mx-checkbox></mx-checkbox>',
     '@check-reveal',
+    markCheckbox('checked'),
   ],
   ['--md-radio-check-duration', '<mx-radio checked></mx-radio>', 'clip-path'],
   [
@@ -796,6 +811,7 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
       property: string,
       html: string,
       motion: string,
+      act?: Case['act'],
     ): Promise<void> => {
       const c: Case = {
         name: property,
@@ -804,6 +820,7 @@ describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
           element.style.setProperty(property, '1s');
           return element;
         },
+        act,
         expects: motion,
       };
       await setReducedMotion(true);

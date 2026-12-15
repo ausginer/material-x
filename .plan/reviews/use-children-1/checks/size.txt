@@ -1,0 +1,13 @@
+# W-4 at 1c74edfaf: aube exec just size --json in packages/material-x, then the same with useChildren.ts and useSortable.ts checked out at 3a8f000fd, then restored. One session. Brotli bytes. Rows that differ; the other 45 of 56 are equal.
+row                                    base    head   delta
+button/split-button                    11142   11133      -9
+button-group/button-group               5287    5285      -2
+button-group/connected-button-group     5877    5855     -22
+chip/chip-set                           4046    4031     -15
+navigation/navigation-bar               1865    1844     -21
+navigation/navigation-rail              2746    2753      +7
+list/sortable-list                     10630   10623      -7
+select/select                           9465    9430     -35
+tabs/tabs                               4039    4048      +9
+tabs/link-tabs                          3608    3638     +30
+complete                               54453   54421     -32

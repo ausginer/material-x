@@ -1,0 +1,282 @@
+# #751's mutations and the reviewer's probes at c245198bd, read 2026-12-15 in slot e, one engine at a time (probes/run.sh.txt, probes/press-probe.browser.test.ts.txt).
+# press.ts was restored after each mutation. The rows are press.browser, list-item-press.browser and switch-press.browser.
+
+### chromium head, unmutated
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+### chromium M0: press.ts at e1be99747
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser (chromium)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ …(2) ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ [ [ …(2) ], …(1) ], …(1) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ …(3) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### chromium M1 (property 1): listeners without a signal, removed from host.ownerDocument read at the press's end
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser (chromium)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ …(2) ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ [ [ …(2) ], …(1) ], …(1) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ …(3) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### chromium M2 (property 2): the listeners are added without the signal
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser (chromium)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ …(2) ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ [ [ …(2) ], …(1) ], …(1) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ …(3) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### chromium M3 (property 2): the reset doesn't abort the controller
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser (chromium)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ [ …(2) ], [ false, false ] ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ [ …(2) ], [ false, false ], …(1) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### chromium M4 (property 3): the dragstart check doesn't compare the controller
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+### chromium M5 (property 3): the dragstart doesn't reset
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:351 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+AssertionError: expected [ 1, 1 ] to deeply equal [ +0, +0 ]
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 84 passed (85)
+### chromium M6 (property 3): the disconnection doesn't reset
+ × |browser (chromium)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser (chromium)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ +0, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ [ …(2) ], [ false, false ], …(1) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 83 passed (85)
+### chromium M7 (property 3): end doesn't reset
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+### chromium probes, head
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+### chromium probes, M0
+ × |browser (chromium)| tests/button/press-probe.browser.test.ts:117 > move: both documents
+ × |browser (chromium)| tests/button/press-probe.browser.test.ts:144 > stale dragstart: a new press of the same pointer stays held
+ × |browser (chromium)| tests/button/press-probe.browser.test.ts:156 > touch: disabled in the delay presses nothing, and the next touch presses
+AssertionError: expected { Object (held, moved, ...) } to deeply equal { Object (held, moved, ...) }
+AssertionError: expected [ [ +0, 1, 1 ], +0 ] to deeply equal [ [ 1, 1, 1 ], +0 ]
+AssertionError: expected [ null, [ 1, 1 ], 1, +0 ] to deeply equal [ null, [ +0, +0 ], 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+### chromium probes, M4
+ × |browser (chromium)| tests/button/press-probe.browser.test.ts:144 > stale dragstart: a new press of the same pointer stays held
+AssertionError: expected [ [ +0, +0, +0 ], +0 ] to deeply equal [ [ 1, 1, 1 ], +0 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+### chromium probes, M7
+ × |browser (chromium)| tests/button/press-probe.browser.test.ts:92 > listeners: disable
+ × |browser (chromium)| tests/button/press-probe.browser.test.ts:156 > touch: disabled in the delay presses nothing, and the next touch presses
+AssertionError: expected [ [ +0, +0 ], [ 1, 1 ], [ 1, 1 ] ] to deeply equal [ [ +0, +0 ], [ 1, 1 ], [ +0, +0 ] ]
+AssertionError: expected [ 1, [ 1, 1 ], +0, +0 ] to deeply equal [ null, [ +0, +0 ], 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+
+### firefox head, unmutated
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+### firefox M0: press.ts at e1be99747
+ × |browser/firefox (firefox)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ …(2) ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ [ [ …(2) ], …(1) ], …(1) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ …(3) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### firefox M1 (property 1): listeners without a signal, removed from host.ownerDocument read at the press's end
+ × |browser/firefox (firefox)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ …(2) ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ [ [ …(2) ], …(1) ], …(1) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ …(3) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### firefox M2 (property 2): the listeners are added without the signal
+ × |browser/firefox (firefox)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ …(2) ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ [ [ …(2) ], …(1) ], …(1) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ …(3) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### firefox M3 (property 2): the reset doesn't abort the controller
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser/firefox (firefox)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ [ …(2) ], [ false, false ] ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ [ …(2) ], [ false, false ], …(1) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### firefox M4 (property 3): the dragstart check doesn't compare the controller
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+### firefox M5 (property 3): the dragstart doesn't reset
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:351 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+AssertionError: expected [ 1, 1 ] to deeply equal [ +0, +0 ]
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 84 passed (85)
+### firefox M6 (property 3): the disconnection doesn't reset
+ × |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser/firefox (firefox)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ +0, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ [ …(2) ], [ false, false ], …(1) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 83 passed (85)
+### firefox M7 (property 3): end doesn't reset
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+### firefox probes, head
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+### firefox probes, M0
+ × |browser/firefox (firefox)| tests/button/press-probe.browser.test.ts:117 > move: both documents
+ × |browser/firefox (firefox)| tests/button/press-probe.browser.test.ts:144 > stale dragstart: a new press of the same pointer stays held
+ × |browser/firefox (firefox)| tests/button/press-probe.browser.test.ts:156 > touch: disabled in the delay presses nothing, and the next touch presses
+AssertionError: expected { Object (held, moved, ...) } to deeply equal { Object (held, moved, ...) }
+AssertionError: expected [ [ +0, 1, 1 ], +0 ] to deeply equal [ [ 1, 1, 1 ], +0 ]
+AssertionError: expected [ null, [ 1, 1 ], 1, +0 ] to deeply equal [ null, [ +0, +0 ], 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+### firefox probes, M4
+ × |browser/firefox (firefox)| tests/button/press-probe.browser.test.ts:144 > stale dragstart: a new press of the same pointer stays held
+AssertionError: expected [ [ +0, +0, +0 ], +0 ] to deeply equal [ [ 1, 1, 1 ], +0 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+### firefox probes, M7
+ × |browser/firefox (firefox)| tests/button/press-probe.browser.test.ts:92 > listeners: disable
+ × |browser/firefox (firefox)| tests/button/press-probe.browser.test.ts:156 > touch: disabled in the delay presses nothing, and the next touch presses
+AssertionError: expected [ [ +0, +0 ], [ 1, 1 ], [ 1, 1 ] ] to deeply equal [ [ +0, +0 ], [ 1, 1 ], [ +0, +0 ] ]
+AssertionError: expected [ 1, [ 1, 1 ], +0, +0 ] to deeply equal [ null, [ +0, +0 ], 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+
+### webkit head, unmutated
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+### webkit M0: press.ts at e1be99747
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser/webkit (webkit)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ …(2) ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ [ [ …(2) ], …(1) ], …(1) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ …(3) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### webkit M1 (property 1): listeners without a signal, removed from host.ownerDocument read at the press's end
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser/webkit (webkit)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ …(2) ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ [ [ …(2) ], …(1) ], …(1) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ …(3) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### webkit M2 (property 2): the listeners are added without the signal
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser/webkit (webkit)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ …(2) ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ [ [ …(2) ], …(1) ], …(1) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ …(3) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### webkit M3 (property 2): the reset doesn't abort the controller
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:417 > repo:RD-164 property 9: the document’s listeners > should listen in the capture phase from a pointer press until its release
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser/webkit (webkit)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ [ …(2) ], [ false, false ] ] to deeply equal [ [ …(2) ], [ true, true ] ]
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+AssertionError: expected [ [ …(2) ], [ false, false ], …(1) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 81 passed (85)
+### webkit M4 (property 3): the dragstart check doesn't compare the controller
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+### webkit M5 (property 3): the dragstart doesn't reset
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:351 > repo:RD-166 property 2: the start of a drag > should not press for a touch in its delay when the drag of the link starts, nor after its cancel
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:388 > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+AssertionError: expected [ 1, 1 ] to deeply equal [ +0, +0 ]
+AssertionError: expected [ [ …(2) ], [ false, false ] ] to deeply equal [ [ …(2) ], [ true, true ] ]
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 83 passed (85)
+### webkit M6 (property 3): the disconnection doesn't reset
+ × |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:430 > repo:RD-164 property 9: the document’s listeners > should remove the listeners when the item disconnects while pressed
+ × |browser/webkit (webkit)| tests/button/press.browser.test.ts:494 > #751: a move into another document during a press > should leave a press in the iframe's document held at a release of the same pointer at the first document
+AssertionError: expected [ +0, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+AssertionError: expected [ [ …(2) ], [ false, false ], …(1) ] to deeply equal [ [ …(2) ], [ false, false ], …(1) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 83 passed (85)
+### webkit M7 (property 3): end doesn't reset
+ Test Files  3 passed (3)
+      Tests  85 passed (85)
+### webkit probes, head
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+### webkit probes, M0
+ × |browser/webkit (webkit)| tests/button/press-probe.browser.test.ts:117 > move: both documents
+ × |browser/webkit (webkit)| tests/button/press-probe.browser.test.ts:144 > stale dragstart: a new press of the same pointer stays held
+ × |browser/webkit (webkit)| tests/button/press-probe.browser.test.ts:156 > touch: disabled in the delay presses nothing, and the next touch presses
+AssertionError: expected { Object (held, moved, ...) } to deeply equal { Object (held, moved, ...) }
+AssertionError: expected [ [ +0, 1, 1 ], +0 ] to deeply equal [ [ 1, 1, 1 ], +0 ]
+AssertionError: expected [ null, [ 1, 1 ], 1, +0 ] to deeply equal [ null, [ +0, +0 ], 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+### webkit probes, M4
+ × |browser/webkit (webkit)| tests/button/press-probe.browser.test.ts:144 > stale dragstart: a new press of the same pointer stays held
+AssertionError: expected [ [ +0, +0, +0 ], +0 ] to deeply equal [ [ 1, 1, 1 ], +0 ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+### webkit probes, M7
+ × |browser/webkit (webkit)| tests/button/press-probe.browser.test.ts:92 > listeners: disable
+ × |browser/webkit (webkit)| tests/button/press-probe.browser.test.ts:156 > touch: disabled in the delay presses nothing, and the next touch presses
+AssertionError: expected [ [ +0, +0 ], [ 1, 1 ], [ 1, 1 ] ] to deeply equal [ [ +0, +0 ], [ 1, 1 ], [ +0, +0 ] ]
+AssertionError: expected [ 1, [ 1, 1 ], 1, +0 ] to deeply equal [ null, [ +0, +0 ], 1, +0 ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+
+# In 'probes, M0', the listeners that the move probe leaves on the shared page's first document also reach the two probes after it. Alone, with -t, in Chromium:
+stale dragstart at M0: 1 failed, expected [ [ +0, +0, +0 ], +0 ] to deeply equal [ [ 1, 1, 1 ], +0 ]
+touch disabled in the delay at M0: 1 passed
+
+# M4's and M7's counterparts at e1be99747, its press.ts and its rows, in Chromium:
+the dragstart check without the pointer id's comparison: Tests  84 passed (84)
+end without forget(): Tests  84 passed (84)

@@ -1,16 +1,22 @@
 :host {
-  --_level: var(--md-fab-level, var(--_elevation-default));
-  transition: --_level var(--md-fab-unfold-duration, var(--_unfold-duration))
-    var(--md-fab-unfold-easing, var(--_unfold-easing));
   display: contents;
 }
 
-:host(:hover) {
+:host(:hover) .host {
   --_level: var(--md-fab-hover-level, var(--_elevation-hovered));
 }
 
 .host {
   all: unset;
+  /*
+   * The level and its transition are on this element, which has a box,
+   * because Firefox doesn't update, at each frame, a transition of a host that
+   * has none, and the layers drawn from the level would step (`repo:RD-168`
+   * property 4). The layers are computed here from it.
+   */
+  --_level: var(--md-fab-level, var(--_elevation-default));
+  transition: --_level var(--md-fab-unfold-duration, var(--_unfold-duration))
+    var(--md-fab-unfold-easing, var(--_unfold-easing));
   /* `all: unset` resets the elevation stylesheet's penumbra. */
   box-shadow: var(--_elevation-penumbra);
   display: inline-flex;

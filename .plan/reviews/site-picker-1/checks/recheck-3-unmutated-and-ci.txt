@@ -1,0 +1,46 @@
+#732 third recheck at 8dd7f0be2, slot b, by the reviewer on 2026-12-15.
+== The site's whole suite, unmutated, Chromium, after the root's just _package-builds and material-x's just build:
+MX_TEST_ENGINES=chromium aube exec just test, from packages/site
+ Test Files  13 passed (13)
+      Tests  369 passed (369)
+
+== CI: verify run 49469867829 on 8dd7f0be26b0aedc7fc99285b69ae93d597fded5, success. records and deploy were skipped.
+chromium:
+✓  rows/site  tests/rows/picker.node.test.ts (39 tests) 21910ms
+✓  rows/site  tests/rows/spec-page.node.test.ts (39 tests) 76567ms
+✓  rows/site  tests/rows/roadmap.node.test.ts (34 tests) 15128ms
+✓  rows/site  tests/rows/spec-rendering.node.test.ts (16 tests) 2454ms
+✓  rows/site  tests/rows/snapshot.node.test.ts (63 tests) 34694ms
+✓  rows/site  tests/rows/chrome.node.test.ts (76 tests) 22791ms
+✓  rows/site  tests/rows/search.node.test.ts (12 tests) 10602ms
+✓  rows/site  tests/rows/spec-files.node.test.ts (12 tests) 176ms
+✓  rows/site  tests/rows/scheme.node.test.ts (7 tests) 3957ms
+✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (34 tests) 27341ms
+✓  rows/site  tests/rows/output.node.test.ts (2 tests) 144ms
+Test Files  377 passed (377)
+firefox:
+✓  rows/site/firefox  tests/rows/picker.node.test.ts (39 tests) 31061ms
+✓  rows/site/firefox  tests/rows/spec-page.node.test.ts (39 tests) 44029ms
+✓  rows/site/firefox  tests/rows/roadmap.node.test.ts (34 tests) 17881ms
+✓  rows/site/firefox  tests/rows/spec-rendering.node.test.ts (16 tests) 3857ms
+✓  rows/site/firefox  tests/rows/chrome.node.test.ts (76 tests) 31112ms
+✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (63 tests) 53204ms
+✓  rows/site/firefox  tests/rows/search.node.test.ts (12 tests) 12131ms
+✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (34 tests) 32232ms
+✓  rows/site/firefox  tests/rows/spec-files.node.test.ts (12 tests) 128ms
+✓  rows/site/firefox  tests/rows/output.node.test.ts (2 tests) 124ms
+✓  rows/site/firefox  tests/rows/scheme.node.test.ts (7 tests) 4831ms
+Test Files  268 passed | 1 skipped (269)
+webkit:
+✓  rows/site/webkit  tests/rows/picker.node.test.ts (39 tests) 29159ms
+✓  rows/site/webkit  tests/rows/roadmap.node.test.ts (34 tests) 16438ms
+✓  rows/site/webkit  tests/rows/spec-page.node.test.ts (39 tests) 47057ms
+✓  rows/site/webkit  tests/rows/spec-rendering.node.test.ts (16 tests) 2768ms
+✓  rows/site/webkit  tests/rows/chrome.node.test.ts (76 tests) 29230ms
+✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (63 tests) 41923ms
+✓  rows/site/webkit  tests/rows/search.node.test.ts (12 tests) 12708ms
+✓  rows/site/webkit  tests/rows/spec-files.node.test.ts (12 tests) 133ms
+✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (34 tests) 28016ms
+✓  rows/site/webkit  tests/rows/scheme.node.test.ts (7 tests) 5237ms
+✓  rows/site/webkit  tests/rows/output.node.test.ts (2 tests) 132ms
+Test Files  267 passed | 2 skipped (269)

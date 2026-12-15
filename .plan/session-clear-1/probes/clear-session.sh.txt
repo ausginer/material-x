@@ -1,0 +1,66 @@
+#!/usr/bin/env sh
+# Probe for RD-177: clears one named session in the tmux server, or says why not.
+set -eu
+name=${1-}
+sessions=${CLAUDE_CONFIG_DIR:-$HOME/.claude}/sessions
+t() { tmux -L "${SOCK:-mx}" "$@"; }
+refuse() { echo "refused, nothing typed: $*"; exit 1; }
+
+[ "${CLAUDE_CODE_AGENT:-coordinator}" = coordinator ] || refuse "the caller is $CLAUDE_CODE_AGENT"
+case "$name" in
+  'Mx Coordinator' | 'Mx Architect Explainer') refuse "$name is the owner's" ;;
+  'Mx '?*) ;;
+  *) refuse 'not an Mx session' ;;
+esac
+
+# cl starts claude as the pane's own process, so the pane's pid names its file.
+found=
+for entry in $(t list-panes -a -F '#{pane_id}:#{pane_pid}' 2>/dev/null); do
+  file=$sessions/${entry#*:}.json
+  [ "$(jq -r .name "$file" 2>/dev/null)" = "$name" ] || continue
+  [ -z "$found" ] || refuse 'two panes have the name'
+  found=$entry
+done
+[ -n "$found" ] || refuse 'no pane runs a session with the name'
+pane=${found%%:*} file=$sessions/${found#*:}.json
+
+# Prints [text] for an idle session whose screen shows a one-line input box
+# with the cursor at the text's end. Prints the reason and fails otherwise.
+input() {
+  status=$(jq -r '"\(.status) \(.waitingFor // "")"' "$file")
+  [ "$status" = 'idle ' ] || { echo "the session is $status"; return 1; }
+  t display-message -p -t "$pane" '#{pane_in_mode} #{cursor_flag} #{cursor_x} #{cursor_y}' \; \
+    capture-pane -p -e -t "$pane" | awk '
+    NR == 1 { ok = $1 == 0 && $2 == 1; x = $3; y = $4; next }
+    { gsub(/\033\[2m[^\033]*/, ""); gsub(/\033\[[0-9;]*m/, ""); gsub(/\302\240/, " "); line[NR - 2] = $0 }
+    END {
+      text = line[y]
+      if (!ok || line[y - 1] !~ /^──────────/ || line[y + 1] !~ /^──────────/ || text !~ /^❯( |$)/) { print "the screen shows no one-line input box"; exit 1 }
+      sub(/^❯ ?/, "", text); sub(/ +$/, "", text)
+      if (x != 2 + length(text)) { print "the cursor is not at the end of the input"; exit 1 }
+      print "[" text "]"
+    }'
+}
+
+before=$(jq -r .sessionId "$file")
+text=$(input) || refuse "$text"
+case "$text" in
+  '[]') t send-keys -l -t "$pane" /clear ;;
+  '[/clear]') ;;
+  *) refuse 'the input has text' ;;
+esac
+n=0
+until [ "$text" = '[/clear]' ]; do
+  n=$((n + 1))
+  [ $n -le 30 ] || { echo "typed /clear, Enter not pressed: $text"; exit 2; }
+  sleep 0.1
+  text=$(input) || :
+done
+t send-keys -t "$pane" Enter
+n=0
+while after=$(jq -r .sessionId "$file"); [ "$after" = "$before" ]; do
+  n=$((n + 1))
+  [ $n -le 100 ] || { echo 'pressed Enter, and the session id did not change in 10 s'; exit 2; }
+  sleep 0.1
+done
+printf 'cleared %s: %.8s -> %.8s\n' "$name" "$before" "$after"

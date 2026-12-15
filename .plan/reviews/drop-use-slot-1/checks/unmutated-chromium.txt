@@ -1,0 +1,29 @@
+# The affected files, unmutated, in Chromium
+
+At `850f1126e`, in slot c, after `aube exec just build` in `packages/core`. One engine at a time; other slots' sessions were running.
+
+## `packages/core`, `MX_TEST_ENGINES=chromium aube exec just test --project browser`
+
+```
+RUN  v5.1.0 /workspaces/worktrees/c/packages/core
+ Test Files  28 passed (28)
+      Tests  507 passed (507)
+   Start at  15:23:37
+```
+
+## `packages/core`, `MX_TEST_ENGINES=chromium aube exec just test` (every project)
+
+```
+ Test Files  34 passed (34)
+      Tests  573 passed (573)
+Type Errors  no errors
+```
+
+## `packages/material-x`, `MX_TEST_ENGINES=chromium aube exec just test-behavior` (the browser project, without the visual one)
+
+```
+RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+ Test Files  103 passed (103)
+      Tests  4303 passed | 16 skipped (4319)
+   Start at  15:24:03
+```

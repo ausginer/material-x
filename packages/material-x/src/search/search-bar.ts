@@ -1,5 +1,4 @@
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
   type ControlledElementConstructor,
@@ -67,7 +66,7 @@ export default class SearchBar extends SearchBarConstructor {
 
     useARIA(this, target, withoutReferences);
     const resolveReferences = useARIAReferences(this, [target], [target]);
-    useEvents(this, { focus: resolveReferences }, target);
+    target.addEventListener('focus', resolveReferences);
     useFocusForwarding(this, target);
     nativeElements.set(this, target);
     useRipple(this, root.querySelector<HTMLElement>('.ripple')!, target);
