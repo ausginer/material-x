@@ -1,28 +1,41 @@
 /**
  * Forces #753's cause in the site's rows: the images that a row refuses fail
- * between the press and the release of a click, so their boxes collapse while
- * the button is down. A preload of the run, from `packages/site`:
+ * between the press and the release of a click, so the page moves under the
+ * pointer. A preload of the run, from `packages/site`:
  *
- *   MX_TEST_ENGINES=webkit \
+ *   FORCE_SHIFT_LOG=/tmp/force-shift.log MX_TEST_ENGINES=webkit \
  *   NODE_OPTIONS="--import=$PWD/../../.plan/spec-copy-row-1/force-shift.ts" \
  *   aube exec just test tests/rows/spec-page.node.test.ts -t "should copy the token"
  *
- * It holds each image's refusal after the page's load until a `mousedown`, and
- * keeps the page's main thread busy in that `mousedown`, so that the failures
- * are waiting when the release arrives. It changes no wait of the row. Vitest
- * hides what a passing row prints, so the probe appends what it did to
- * `FORCE_SHIFT_LOG`.
+ * Unforced, the release misses the button only when it arrives after the
+ * images collapse and before WebKit's scroll anchoring moves the page back,
+ * which is less than a frame. The probe keeps that state for the whole press:
+ * it turns scroll anchoring off, holds each image's refusal after the page's
+ * load until a `mousedown`, and keeps the button down for `HOLD` ms. It
+ * changes no wait of the row. Vitest hides what a passing row prints, so the
+ * probe appends what it did to `FORCE_SHIFT_LOG`.
  */
 import { appendFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
-import type { BrowserContext, Route } from 'playwright';
+import type { BrowserContext, Page, Route } from 'playwright';
 
 const { webkit } = createRequire(
   new URL('../../packages/site/package.json', import.meta.url),
 )('playwright') as typeof import('playwright');
 
-const BUSY = 300;
+const HOLD = 300;
 const LOG = process.env['FORCE_SHIFT_LOG']!;
+
+function holdClicks(page: Page): void {
+  const locate = page.locator.bind(page);
+  page.locator = (...args) => {
+    const locator = locate(...args);
+    const click = locator.click.bind(locator);
+    locator.click = (options) => click({ delay: HOLD, ...options });
+
+    return locator;
+  };
+}
 
 async function force(context: BrowserContext): Promise<void> {
   const held: Array<() => void> = [];
@@ -30,47 +43,40 @@ async function force(context: BrowserContext): Promise<void> {
   let isPressed = false;
 
   context.on('page', (page) => {
+    holdClicks(page);
     page.on('load', () => {
       isLoaded = true;
     });
   });
-  await context.exposeBinding('__pressed', () => {
-    isPressed = true;
-    appendFileSync(LOG, `${held.length} refusals at the press\n`);
+  await context.exposeBinding('__log', (_source, entry: string) => {
+    appendFileSync(LOG, `${entry}\n`);
 
-    for (const release of held.splice(0)) {
-      release();
+    if (entry.startsWith('mousedown')) {
+      isPressed = true;
+      appendFileSync(LOG, `${held.length} refusals held until the press\n`);
+
+      for (const release of held.splice(0)) {
+        release();
+      }
     }
   });
-  await context.addInitScript((busy) => {
-    addEventListener(
-      'mousedown',
-      () => {
-        void (window as unknown as { __pressed(): Promise<void> }).__pressed();
-        const end = performance.now() + busy;
+  await context.addInitScript(() => {
+    const { __log: log } = window as unknown as {
+      __log(entry: string): Promise<void>;
+    };
 
-        while (performance.now() < end) {
-          // The failures and the release arrive meanwhile.
-        }
-      },
-      { capture: true },
-    );
+    addEventListener('DOMContentLoaded', () => {
+      document.documentElement.style.setProperty('overflow-anchor', 'none');
+    });
 
-    for (const type of ['mouseup', 'click']) {
+    for (const type of ['mousedown', 'mouseup', 'click']) {
       addEventListener(
         type,
         ({ target }) => {
-          console.log(
-            `force-shift: ${type} on ${(target as Element).localName}`,
-          );
+          void log(`${type} on ${(target as Element).localName}`);
         },
         { capture: true },
       );
-    }
-  }, BUSY);
-  context.on('console', (message) => {
-    if (message.text().startsWith('force-shift')) {
-      appendFileSync(LOG, `${message.text()}\n`);
     }
   });
 
@@ -107,6 +113,7 @@ webkit.launch = async (options) => {
   browser.newContext = async (contextOptions) => {
     const context = await newContext(contextOptions);
     await force(context);
+
     return context;
   };
 
