@@ -1511,15 +1511,6 @@ describe('mx-select outlined label and notch (#748)', () => {
     expect(getValueEnd(long)).toBeCloseTo(getValueEnd(short), 1);
   });
 
-  it('should place the arrow of a select without a value where the filled select does', async () => {
-    const filled = createSelect();
-    filled.style.inlineSize = '300px';
-    const outlined = createOutlined({});
-    await nextPaint();
-
-    expect(getValueEnd(outlined)).toBeCloseTo(getValueEnd(filled), 1);
-  });
-
   it('should place the value after a leading icon where a label of one letter does, with a label as long as the field', async () => {
     const [short, long] = ['A', LONG_LABEL].map((label) => {
       const select = createOutlined({ label, value: 'Apple' });

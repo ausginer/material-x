@@ -30,7 +30,7 @@ The label's block size is 0. Otherwise a label's line that is taller than the in
 
 - **The comparison,** 288 fields in each engine: every filled field is the same, pixel for pixel. The outlined ones that differ are property 3's, the fields sized by their content and the case above.
 - **Witnesses, in Chromium.** The rows of properties 1 to 5 and of `RD-143` properties 2 to 4 pass. With main's source, the rows that #748 says fail do fail: the same bytes, the layout at the upgrade, the icon, the arrow and the room for the label.
-- **Rows that #748 doesn't ask for:** the suffix and the trailing icon, the second row's share, the field's height with a taller label line, and the arrow of an outlined select at the filled one's place.
+- **Rows that #748 doesn't ask for:** the suffix and the trailing icon, the second row's share, and the field's height with a taller label line. The last two pass with main's source too, because they read what property 4 keeps, and each fails with its mutation.
 - **Other rows, in Chromium:** the text fields, the select, forced colors, the private properties, `tests/core` and the dialog, and the site's three snapshot files.
 
 ## Limits

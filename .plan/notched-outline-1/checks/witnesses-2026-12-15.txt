@@ -4,31 +4,32 @@ Read on 2026-12-15, in Chromium. "main" is the branch's tests with packages/mate
 branch:
 0
 Test Files  2 passed (2)
-Tests  200 passed | 1 skipped (201)
-main:
-1
-Tests 17 ⎯⎯⎯⎯⎯⎯⎯
-FAIL  |browser (chromium)| tests/select/select.browser.test.ts:1506 > mx-select outlined label and notch (#748) > should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
-AssertionError: expected 103.453125 to be 52 // Object.is equality
-FAIL  |browser (chromium)| tests/select/select.browser.test.ts:1523 > mx-select outlined label and notch (#748) > should place the value after a leading icon where a label of one letter does, with a label as long as the field
-AssertionError: expected 98.875 to be 52 // Object.is equality
-FAIL  |browser (chromium)| tests/select/select.browser.test.ts:1538 > mx-select outlined label and notch (#748) > should have room for the label at rest before the arrow when its content gives its width
-AssertionError: expected 144.984375 to be less than or equal to 64.3125
-FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:824 > mx-text-field outlined label and notch (#748) > should fit
-FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:841 > mx-text-field outlined label and notch (#748) > should place the suffix where a label of one letter does, with a label as long as the field
-FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:841 > mx-multiline-text-field outlined label and notch (#748) > should place the suffix where a label of one letter does, with a label as long as the field
-AssertionError: expected 208.28125 to be 260 // Object.is equality
-FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:841 > mx-text-field outlined label and notch (#748) > should place the trailing icon where a label of one letter does, with a label as long as the field
-FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:841 > mx-multiline-text-field outlined label and notch (#748) > should place the trailing icon where a label of one letter does, with a label as long as the field
-AssertionError: expected 215.609375 to be 264 // Object.is equality
-FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:882 > mx-text-field outlined label and notch (#748) > should have room for the label at rest when its content gives its width
-FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:882 > mx-multiline-text-field outlined label and notch (#748) > should have room for the label at rest when its content gives its width
-AssertionError: expected 144.984375 to be less than or equal to 112.234375
-FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:895 > mx-text-field outlined label and notch (#748) > should have room for the label at rest before a trailing icon when its content gives its width
-FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:895 > mx-multiline-text-field outlined label and notch (#748) > should have room for the label at rest before a trailing icon when its content gives its width
-AssertionError: expected 144.984375 to be less than or equal to 80.65625
-Test Files  2 failed (2)
-Tests  17 failed | 183 passed | 1 skipped (201)
+Tests  199 passed | 1 skipped (200)
+main, the rows of #748 only:
+failed mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+failed mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+failed mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+failed mx-multiline-text-field outlined label and notch (#748) should place the suffix where a label of one letter does, with a label as long as the field
+failed mx-multiline-text-field outlined label and notch (#748) should place the trailing icon where a label of one letter does, with a label as long as the field
+failed mx-multiline-text-field outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+failed mx-multiline-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+failed mx-select outlined label and notch (#748) should have room for the label at rest before the arrow when its content gives its width
+failed mx-select outlined label and notch (#748) should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+failed mx-select outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+failed mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+failed mx-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+failed mx-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+failed mx-text-field outlined label and notch (#748) should place the suffix where a label of one letter does, with a label as long as the field
+failed mx-text-field outlined label and notch (#748) should place the trailing icon where a label of one letter does, with a label as long as the field
+failed mx-text-field outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+failed mx-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+passed mx-multiline-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+passed mx-multiline-text-field outlined label and notch (#748) should keep its height without a label when the label's line is taller than the input's
+passed mx-multiline-text-field outlined label and notch (#748) should share the second row between the supporting text and the counter as the filled field does
+passed mx-select outlined label and notch (#748) should fit the notch to the label after the label's text changes
+passed mx-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+passed mx-text-field outlined label and notch (#748) should keep its height without a label when the label's line is taller than the input's
+passed mx-text-field outlined label and notch (#748) should share the second row between the supporting text and the counter as the filled field does
 
 == Mutations of outlined.styles.css, the same files (read before the rows waited for a painted frame)
 without block-size: 0: 2 rows fail, the height with a taller label line, in both fields
