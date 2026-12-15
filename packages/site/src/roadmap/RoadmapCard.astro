@@ -1,0 +1,45 @@
+---
+/**
+ * An entry's card (`repo:RD-169` property 4): its icon, title and summary,
+ * the elements of a shipped component, a link to its issue, and a link to its
+ * spec page when it names one. The links are the site's `<a>` elements, so
+ * they are links before any script runs.
+ */
+import { REPOSITORY_URL, url } from '../site.ts';
+import { pagePath } from '../spec/copy.ts';
+import type { PlacedEntry } from './roadmap.ts';
+
+type Props = {
+  entry: PlacedEntry;
+  /** The elements to name, for a shipped component's entry. */
+  elements?: readonly string[];
+};
+
+const {
+  entry: { issue, title, summary, page, icon, place },
+  elements = [],
+} = Astro.props;
+---
+
+<mx-card class="roadmap-card" data-place={place}>
+  <span class="card-icon" data-icon={icon} aria-hidden="true"></span>
+  <h3>{title}</h3>
+  <p>{summary}</p>
+  {elements.length > 0 && (
+    <p class="card-elements">
+      {elements.map((element) => (
+        <code>{element}</code>
+      ))}
+    </p>
+  )}
+  <p class="card-links">
+    <a class="card-issue" href={`${REPOSITORY_URL}/issues/${issue}`}>
+      #{issue}
+    </a>
+    {page && (
+      <a class="card-spec" href={url(pagePath(page))}>
+        /spec/{page}/
+      </a>
+    )}
+  </p>
+</mx-card>

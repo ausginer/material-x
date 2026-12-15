@@ -123,13 +123,15 @@ async function readIn(
  * `content`, each alone at the same position, and reads each in `state`. Firefox
  * gives a box whose width isn't a whole pixel a width that depends on where the
  * box is, so the two forms are read in one place. A link row clicks nothing, since
- * the link form's `href` is the page's own.
+ * the link form's `href` is the page's own. `wrap` gives the element that the
+ * fixture holds, such as the container that draws a tab: by default, the form.
  */
 export async function readBothForms(
   [buttonTag, linkTag]: readonly [string, string],
   attributes: Readonly<Record<string, string>>,
   content: string,
   state: ParityState,
+  wrap: (form: HTMLElement, index: number) => HTMLElement = (form) => form,
 ): Promise<readonly [unknown, unknown]> {
   const forms = [buttonTag, linkTag].map((tag) => {
     const element = document.createElement(tag);
@@ -149,13 +151,13 @@ export async function readBothForms(
   fixture.style.cssText = 'display: flex; padding: 32px';
   document.body.append(fixture);
   // One form at a time, so each is read alone in the fixture.
-  const readAlone = async (form: HTMLElement) => {
-    fixture.replaceChildren(form);
+  const readAlone = async (form: HTMLElement, index: number) => {
+    fixture.replaceChildren(wrap(form, index));
     await nextFrame();
     return await readIn(form, state);
   };
-  const button = await readAlone(forms[0]!);
-  const link = await readAlone(forms[1]!);
+  const button = await readAlone(forms[0]!, 0);
+  const link = await readAlone(forms[1]!, 1);
 
   return [button, link];
 }

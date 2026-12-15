@@ -1,0 +1,5 @@
+# The probe probes/story-dom.browser.test.ts.txt at 7ce807e1d, on 2026-12-13, one engine at a time, from packages/material-x:
+# MX_TEST_ENGINES=<engine> aube exec just test tests/chip/review-734-story.browser.test.ts
+chromium: Test Files  1 passed (1); Tests  1 passed (1)
+firefox:  Test Files  1 passed (1); Tests  1 passed (1)
+webkit:   Test Files  1 passed (1); Tests  1 passed (1)

@@ -1,0 +1,46 @@
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, it } from 'vitest';
+import '../support/require-build.ts';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, launchBrowser } from '../support/site.ts';
+import { compareImages, openState, readBoxes } from '../support/snapshot.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+});
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+const VARIANTS: Record<string, string | undefined> = JSON.parse(process.env['PROBE_VARIANTS'] ?? '{"none":null}');
+const ROUNDS = Number(process.env['PROBE_ROUNDS'] ?? 12);
+
+it('probe', async () => {
+  const lines: string[] = [];
+  for (const [name, style] of Object.entries(VARIANTS)) {
+    let differ = 0;
+    let rect = '';
+    for (let round = 0; round < ROUNDS; round += 1) {
+      const viewport = { width: 1280, height: 900 };
+      const options = style ? { style } : {};
+      const [before, after] = await Promise.all([
+        openState(browser, `${server.url}roadmap/`, round % 2 ? 'held' : 'off', viewport, options),
+        openState(browser, `${server.url}roadmap/`, 'on', viewport, options),
+      ]);
+      const [boxes, a, b, r] = await Promise.all([
+        after.evaluate(readBoxes),
+        before.screenshot({ fullPage: true }),
+        after.screenshot({ fullPage: true }),
+        after.evaluate(() => { const x = document.querySelector('.card-links a')!.getBoundingClientRect(); return [x.x, x.y, x.width, x.height].join(','); }),
+      ]);
+      rect = r;
+      await Promise.all([before.context().close(), after.context().close()]);
+      if (compareImages(a, b, boxes).some((k) => k.startsWith('mx-card '))) differ += 1;
+    }
+    lines.push(`PROBE ${name}: ${differ}/${ROUNDS} pairs differ; link rect ${rect}`);
+  }
+  console.log(lines.join('\n'));
+  throw new Error(lines.join('\n'));
+}, 900_000);

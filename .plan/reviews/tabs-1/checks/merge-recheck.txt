@@ -1,0 +1,176 @@
+# #713's merge of main at 764230117: readings
+
+Read in slot e, detached at 76423011784fbc1c2d4f5b321e8cdf813d9a6112.
+Parents: f80b614a5 (material-x/tabs-1, #714's baselines merged) and 315654595 (origin/main).
+Merge base: f59553231711552ce1dd7e1e062ec516e71fc70b.
+
+## 1. Where the merge differs from git's automatic merge
+
+$ git show --remerge-diff --format= --name-only 764230117
+packages/material-x/src/react.ts
+packages/material-x/tests/__snapshots__/traits-baseline.json
+packages/material-x/tests/axe.browser.test.ts
+packages/material-x/tests/core/hidden.browser.test.ts
+
+Three conflicts (react.ts, axe.browser.test.ts, core/hidden.browser.test.ts), each resolved by removing
+the markers and keeping both sides' text, and the regenerated traits snapshot. Every other file is git's
+automatic merge.
+
+## 2. Each side's changes across the merge, in the files both sides change
+
+For each file, the sorted -U0 changed lines of (base..main) against (f80b614a5..merge), and of
+(base..f80b614a5) against (315654595..merge).
+
+packages/material-x/files.json: main's change identical; #713's change identical
+packages/material-x/package.json: main's change identical; #713's change identical
+packages/material-x/preflight-restore.css: main's change identical; #713's change identical
+packages/material-x/src/react.ts: main's change identical; #713's change identical
+packages/material-x/tests/axe.browser.test.ts: main's change identical; #713's change identical
+packages/material-x/tests/core/hidden.browser.test.ts: main's change identical; #713's change identical
+packages/material-x/tests/reduced-motion.browser.test.ts: main's change identical; #713's change identical
+packages/material-x/tests/support/visual-contracts.node.test.ts: main's change identical; #713's change identical
+packages/material-x/tests/support/visual-contracts.node.ts: main's change identical; #713's change identical
+packages/material-x/tests/traits-baseline.browser.test.ts: main's change identical; #713's change identical
+
+## 3. The traits snapshot against the union of the parents' snapshots
+
+$ node .plan/reviews/tabs-1/probes/snapshot-union.ts 764230117 f80b614a5 315654595
+elements: base 48, branch 53, main 50, merge 55
+branch only: mx-link-tab, mx-link-tabs, mx-tab, mx-tab-panel, mx-tabs
+main only: mx-rich-tooltip, mx-tooltip
+TabsLike or RichTooltipLike true: mx-link-tabs, mx-rich-tooltip, mx-tabs
+no difference from the union
+
+## 4. The tabs' baselines
+
+$ git rev-parse 57798f256:<tabs __screenshots__> f80b614a5:<same> 764230117:<same>
+bf689ffe6a2d2ba54f910dabebacda9c3c947be7
+bf689ffe6a2d2ba54f910dabebacda9c3c947be7
+bf689ffe6a2d2ba54f910dabebacda9c3c947be7
+
+The merge adds no tabs image. The PNGs that it brings from main are the eight tooltip images of #704.
+
+## 5. Typecheck
+
+$ aube exec just typecheck   (repository root)
+exit 0 (tsrs -p tsconfig.json --noEmit last)
+
+## 6. Affected files, unmutated, in Chromium
+
+$ MX_TEST_ENGINES=chromium aube exec just test tests/traits-baseline.browser.test.ts tests/axe.browser.test.ts tests/core/hidden.browser.test.ts tests/reduced-motion.browser.test.ts tests/support/visual-contracts.node.test.ts tests/tabs/link-tabs.browser.test.ts tests/tabs/link-tabs.spec.browser.test.ts tests/tabs/tabs-reduced-motion.browser.test.ts tests/tabs/tabs.browser.test.ts tests/tabs/tabs.spec.browser.test.ts tests/tooltip/rich-tooltip.browser.test.ts tests/tooltip/rich-tooltip.spec.browser.test.ts tests/tooltip/tooltip-motion.browser.test.ts tests/tooltip/tooltip.browser.test.ts tests/tooltip/tooltip.spec.browser.test.ts
+ Test Files  15 passed (15)
+      Tests  996 passed | 2 skipped (998)
+
+Rows of both units in the resolved files (verbose reporter, Chromium; 502 passed in the two files):
+  axe.browser: mx-tabs/mx-tab/mx-tab-panel/mx-link-tab(s) rows 10, mx-tooltip/mx-rich-tooltip rows 3
+  core/hidden.browser: tabs rows 30, tooltip rows 12
+
+## 7. The snapshot reverted to each parent's, in the three engines
+
+Each run puts one parent's traits-baseline.json in the tree, runs tests/traits-baseline.browser.test.ts
+in one engine, and restores it with git checkout.
+
+f80b614a5 snapshot, chromium:
+   × should keep the runtime shape of every element 257ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/traits-baseline.browser.test.ts:307 > should keep the runtime shape of every element
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+
+315654595 snapshot, chromium:
+   × should keep the runtime shape of every element 241ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser (chromium)| tests/traits-baseline.browser.test.ts:307 > should keep the runtime shape of every element
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+
+f80b614a5 snapshot, firefox:
+   × should keep the runtime shape of every element 327ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/traits-baseline.browser.test.ts:307 > should keep the runtime shape of every element
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+
+315654595 snapshot, firefox:
+   × should keep the runtime shape of every element 323ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/firefox (firefox)| tests/traits-baseline.browser.test.ts:307 > should keep the runtime shape of every element
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+
+f80b614a5 snapshot, webkit:
+   × should keep the runtime shape of every element 283ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/traits-baseline.browser.test.ts:307 > should keep the runtime shape of every element
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+
+315654595 snapshot, webkit:
+   × should keep the runtime shape of every element 387ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |browser/webkit (webkit)| tests/traits-baseline.browser.test.ts:307 > should keep the runtime shape of every element
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+
+## 8. verify run 49035998282 on 764230117 (pull_request): completed, success
+
+Jobs: scope success, system-deps (firefox) success, static success, system-deps (webkit) success, system-deps (chromium) success, records skipped, webkit success, measurements success, firefox success, chromium success, docs success, deploy skipped, verify success.
+
+### chromium
+ Test Files  369 passed (369)
+      Tests  12889 passed | 30 skipped (12919)
+✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (95 tests)
+✓  browser/material-x (chromium)  tests/axe.browser.test.ts (159 tests)
+✓  browser/material-x (chromium)  tests/tooltip/rich-tooltip.browser.test.ts (36 tests)
+✓  browser/material-x (chromium)  tests/tooltip/tooltip.browser.test.ts (54 tests)
+✓  browser/material-x (chromium)  tests/tabs/tabs.browser.test.ts (36 tests)
+✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test)
+✓  browser/material-x (chromium)  tests/tabs/tabs-reduced-motion.browser.test.ts (14 tests)
+✓  browser/material-x (chromium)  tests/tooltip/tooltip-motion.browser.test.ts (11 tests | 2 skipped)
+✓  browser/material-x (chromium)  tests/core/hidden.browser.test.ts (343 tests)
+✓  browser/material-x (chromium)  tests/tabs/link-tabs.browser.test.ts (10 tests)
+✓  spec/material-x (chromium)  tests/tabs/tabs.spec.browser.test.ts (67 tests)
+✓  spec/material-x (chromium)  tests/tooltip/rich-tooltip.spec.browser.test.ts (38 tests)
+✓  spec/material-x (chromium)  tests/tooltip/tooltip.spec.browser.test.ts (26 tests)
+✓  spec/material-x (chromium)  tests/tabs/link-tabs.spec.browser.test.ts (22 tests)
+✓  visual/material-x (chromium)  tests/tooltip/tooltip.visual.browser.test.ts (8 tests)
+✓  visual/material-x (chromium)  tests/tabs/tabs.visual.browser.test.ts (9 tests)
+✓  node/material-x  tests/support/visual-contracts.node.test.ts (86 tests)
+
+### firefox
+ Test Files  261 passed | 1 skipped (262)
+      Tests  10095 passed | 12 expected fail | 446 skipped (10553)
+✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (95 tests)
+↓  browser/material-x/firefox (firefox)  tests/axe.browser.test.ts (159 tests | 159 skipped)
+✓  browser/material-x/firefox (firefox)  tests/tooltip/rich-tooltip.browser.test.ts (36 tests | 8 skipped)
+✓  browser/material-x/firefox (firefox)  tests/tooltip/tooltip.browser.test.ts (54 tests)
+✓  browser/material-x/firefox (firefox)  tests/tabs/tabs.browser.test.ts (36 tests | 5 skipped)
+✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test)
+✓  browser/material-x/firefox (firefox)  tests/tabs/tabs-reduced-motion.browser.test.ts (14 tests)
+✓  browser/material-x/firefox (firefox)  tests/tooltip/tooltip-motion.browser.test.ts (11 tests | 3 skipped)
+✓  browser/material-x/firefox (firefox)  tests/core/hidden.browser.test.ts (343 tests)
+✓  browser/material-x/firefox (firefox)  tests/tabs/link-tabs.browser.test.ts (10 tests | 2 skipped)
+✓  spec/material-x/firefox (firefox)  tests/tabs/tabs.spec.browser.test.ts (67 tests)
+✓  spec/material-x/firefox (firefox)  tests/tooltip/rich-tooltip.spec.browser.test.ts (38 tests)
+✓  spec/material-x/firefox (firefox)  tests/tooltip/tooltip.spec.browser.test.ts (26 tests)
+✓  spec/material-x/firefox (firefox)  tests/tabs/link-tabs.spec.browser.test.ts (22 tests)
+
+### webkit
+ Test Files  260 passed | 2 skipped (262)
+      Tests  9847 passed | 3 expected fail | 703 skipped (10553)
+↓  browser/material-x/webkit (webkit)  tests/axe.browser.test.ts (159 tests | 159 skipped)
+✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (95 tests)
+✓  browser/material-x/webkit (webkit)  tests/tooltip/rich-tooltip.browser.test.ts (36 tests | 8 skipped)
+✓  browser/material-x/webkit (webkit)  tests/tooltip/tooltip.browser.test.ts (54 tests)
+✓  browser/material-x/webkit (webkit)  tests/tabs/tabs.browser.test.ts (36 tests | 5 skipped)
+✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test)
+✓  browser/material-x/webkit (webkit)  tests/tabs/tabs-reduced-motion.browser.test.ts (14 tests | 5 skipped)
+✓  browser/material-x/webkit (webkit)  tests/tooltip/tooltip-motion.browser.test.ts (11 tests | 3 skipped)
+✓  browser/material-x/webkit (webkit)  tests/core/hidden.browser.test.ts (343 tests)
+✓  browser/material-x/webkit (webkit)  tests/tabs/link-tabs.browser.test.ts (10 tests | 2 skipped)
+✓  spec/material-x/webkit (webkit)  tests/tabs/tabs.spec.browser.test.ts (67 tests)
+✓  spec/material-x/webkit (webkit)  tests/tooltip/rich-tooltip.spec.browser.test.ts (38 tests | 1 skipped)
+✓  spec/material-x/webkit (webkit)  tests/tooltip/tooltip.spec.browser.test.ts (26 tests | 1 skipped)
+✓  spec/material-x/webkit (webkit)  tests/tabs/link-tabs.spec.browser.test.ts (22 tests)
+
+axe.browser.test.ts is describe.runIf(server.browser === 'chromium') at both parents; the merge doesn't change that.

@@ -2,7 +2,8 @@
  * `repo:RD-156` properties 3 and 8: what presses a button, and its press under
  * reduced motion and forced colours. A row reads the target of the press
  * value's newest animation, which `Spring` makes for each change, from the
- * host's `getAnimations()`. A timer, such as the touch delay, is faked rather
+ * `getAnimations()` of the button's `.host`, where the press moves
+ * (`repo:RD-168` property 2). A timer, such as the touch delay, is faked rather
  * than awaited.
  */
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
@@ -11,9 +12,11 @@ import '../../src/button-group/button-group.ts';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/link-button.ts';
+import '../../src/button/link-icon-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import { nextFrame, settleAnimations } from '../browser.ts';
+import { countDrawnSizes } from '../support/drawn-sizes.ts';
 
 afterEach(async () => {
   vi.useRealTimers();
@@ -36,9 +39,9 @@ function implementationOf(button: Element): HTMLElement {
   return button.shadowRoot!.querySelector<HTMLElement>('.host')!;
 }
 
-/** The animations of the host's press value, oldest first. */
+/** The animations of the button's press value, oldest first. */
 function pressesOf(host: Element): Animation[] {
-  return host
+  return implementationOf(host)
     .getAnimations()
     .filter((animation) =>
       (animation.effect as KeyframeEffect)
@@ -48,7 +51,7 @@ function pressesOf(host: Element): Animation[] {
 }
 
 /**
- * Where the host's press value is going: the last keyframe of its newest
+ * Where the button's press value is going: the last keyframe of its newest
  * animation, or `null` when nothing has moved it.
  */
 function targetOf(host: Element): number | null {
@@ -91,6 +94,54 @@ describe('repo:RD-156 property 3: a pointer held off the button', () => {
     await commands.pointerRelease();
 
     expect(targetOf(host)).toBe(0);
+  });
+});
+
+/**
+ * Presses `host`'s link and moves the pointer 400px off it, which starts the
+ * browser's drag of the link, and returns the press value's target after the
+ * move and after the release.
+ */
+async function dragLink(
+  host: HTMLElement,
+): Promise<ReadonlyArray<number | null>> {
+  // The activation of the link would leave the test's page.
+  host.addEventListener('click', (event) => event.preventDefault());
+  const [x, y] = centerOf(implementationOf(host));
+  await commands.pointerPress(x, y);
+  await commands.pointerMove(x, y + 400, 5);
+  await nextFrame();
+  const moved = targetOf(host);
+  await commands.pointerRelease();
+  await nextFrame();
+
+  return [moved, targetOf(host)];
+}
+
+describe('repo:RD-166 property 2: the start of a drag', () => {
+  it.each([
+    '<mx-link-button href="#press">Label</mx-link-button>',
+    '<mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button>',
+  ])(
+    'should end the press of %s when the browser starts the drag of its link',
+    async (html) => {
+      const host = await mountButton(html);
+
+      expect(await dragLink(host)).toEqual([0, 0]);
+    },
+  );
+
+  it('should keep the press of mx-link-button until the release when a listener cancels the drag', async () => {
+    const host = await mountButton(
+      '<mx-link-button href="#press">Label</mx-link-button>',
+    );
+    const controller = new AbortController();
+    onTestFinished(() => controller.abort());
+    document.addEventListener('dragstart', (event) => event.preventDefault(), {
+      signal: controller.signal,
+    });
+
+    expect(await dragLink(host)).toEqual([1, 0]);
   });
 });
 
@@ -237,7 +288,9 @@ describe('repo:RD-156 property 3: a touch', () => {
       animation.pause();
       animation.currentTime = ms;
 
-      expect(getComputedStyle(host).getPropertyValue('--_press')).toBe('0');
+      expect(
+        getComputedStyle(implementationOf(host)).getPropertyValue('--_press'),
+      ).toBe('0');
       expect(getComputedStyle(implementationOf(host)).borderRadius).toBe(
         corner,
       );
@@ -321,7 +374,9 @@ describe('repo:RD-156 property 3: disabled and disconnected', () => {
     host.remove();
     document.body.append(host);
 
-    expect(getComputedStyle(host).getPropertyValue('--_press')).toBe('0');
+    expect(
+      getComputedStyle(implementationOf(host)).getPropertyValue('--_press'),
+    ).toBe('0');
     expect(
       pressesOf(host).filter(({ playState }) => playState === 'running'),
     ).toEqual([]);
@@ -371,9 +426,44 @@ describe('repo:RD-156 property 8: reduced motion', () => {
     const host = await mountButton();
     await pointerPress(implementationOf(host));
 
-    expect(getComputedStyle(host).getPropertyValue('--_press')).toBe('1');
+    expect(
+      getComputedStyle(implementationOf(host)).getPropertyValue('--_press'),
+    ).toBe('1');
     expect(
       pressesOf(host).filter(({ playState }) => playState === 'running'),
     ).toEqual([]);
   });
+});
+
+describe('#728: a press drawn at each frame', () => {
+  // `repo:RD-168` properties 1 and 2. The press moves on the native element,
+  // which has a box, so Firefox draws it at each frame, as the other engines
+  // do. Nothing reads style between the frames.
+  it.each([
+    ['mx-button', '<mx-button>Label</mx-button>'],
+    ['mx-link-button', '<mx-link-button href="#">Label</mx-link-button>'],
+  ])(
+    'should draw the press of %s in at least 20 of 40 frames',
+    async (_, html) => {
+      const host = await mountButton(html);
+      // A slowed spring, about 4.6 s to settle.
+      host.style.setProperty('--_press-stiffness', '4');
+      host.style.setProperty('--_press-damping', '1');
+      const meter = document.createElement('span');
+      meter.style.cssText =
+        'display: inline-block; block-size: 1px; inline-size: calc(var(--_press) * 100px)';
+      host.append(meter);
+      const [x, y] = centerOf(implementationOf(host));
+
+      const [count] = await countDrawnSizes(
+        [meter],
+        async () => {
+          await commands.pointerPress(x, y);
+        },
+        40,
+      );
+
+      expect(count).toBeGreaterThanOrEqual(20);
+    },
+  );
 });

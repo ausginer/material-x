@@ -1,0 +1,507 @@
+# #730's feature proof: mutations at f11ff24ce, in slot f, one engine at a time with nothing else running, on 2026-12-12.
+# From packages/material-x: MX_TEST_ENGINES=<engine> aube exec just test <files>
+# Each mutation is the head with one edit, applied alone and restored after its run. The edits are the diffs below.
+# A section gives the run's summary and every failing row.
+
+## M1: the button's press spring on the host: useButtonBehavior gives usePress the host as its element
+# files: tests/button/press.browser.test.ts tests/button/press.spec.browser.test.ts tests/list/list-item-press.browser.test.ts tests/list/list-item-press.spec.browser.test.ts
+
+diff --git a/packages/material-x/src/button/ButtonCore.ts b/packages/material-x/src/button/ButtonCore.ts
+index be7147f01..b25682423 100644
+--- a/packages/material-x/src/button/ButtonCore.ts
++++ b/packages/material-x/src/button/ButtonCore.ts
+@@ -225,7 +225,7 @@ export function useButtonBehavior(
+ 
+   const press = usePress(
+     host,
+-    target,
++    host,
+     target,
+     () => isDisabled,
+     (pressed) => groupMembers.get(host)!.press?.(pressed),
+
+### M1 chromium: Test Files  4 failed (4); Tests  80 failed | 87 passed (167)
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:85 > repo:RD-156 property 3: a pointer held off the button > should keep pressing while the pointer is off the button, and end at its release there
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-button > should press while Space is held, and end at its release
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-icon-button > should press while Space is held, and end at its release
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-switch-button > should press while Space is held, and end at its release
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-split-button’s leading part > should press while Space is held, and end at its release
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-button > should end the press when the button loses focus while Space is held
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-icon-button > should end the press when the button loses focus while Space is held
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-switch-button > should end the press when the button loses focus while Space is held
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-split-button’s leading part > should end the press when the button loses focus while Space is held
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:210 > repo:RD-156 property 3: a touch > should press at the ripple’s delay of a held touch, and end at its release
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:227 > repo:RD-156 property 3: a touch > should show no change of shape for a touch released before the delay
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:251 > repo:RD-156 property 3: a touch > should end the press when the browser cancels the touch
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:307 > repo:RD-156 property 3: disabled and disconnected > should end the press when its own attribute disables the button
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:307 > repo:RD-156 property 3: disabled and disconnected > should end the press when its group’s disables the button
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:307 > repo:RD-156 property 3: disabled and disconnected > should end the press when a fieldset’s disables the button
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:349 > repo:RD-156 property 3: forced colours > should press, and the ripple draws only without forced colours, with forced colours false
+FAIL  |browser (chromium)| tests/button/press.browser.test.ts:349 > repo:RD-156 property 3: forced colours > should press, and the ripple draws only without forced colours, with forced colours true
+FAIL  |browser (chromium)| tests/list/list-item-press.browser.test.ts:217 > repo:RD-164 property 3: an action’s press > should not press the item for a press on its action, which presses itself
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-button > should be on the spring, and mix the corners by it, at 50 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-button > should be on the spring, and mix the corners by it, at 139 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-button > should be on the spring, and mix the corners by it, at 250 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:347 > repo:RD-156 properties 2 and 4: the course > mx-button > should peak at 1.0948 at 139 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should be on the spring, and mix the corners by it, at 50 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should be on the spring, and mix the corners by it, at 139 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should be on the spring, and mix the corners by it, at 250 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:347 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should peak at 1.0948 at 139 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:360 > repo:RD-156 property 2: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous corner
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:458 > repo:RD-156 property 6: a press and a change at rest > should mix an mx-switch-button’s selection’s transition with the press
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:470 > repo:RD-156 property 6: a press and a change at rest > should mix a connected group member’s selection’s transition with the press
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:484 > repo:RD-156 property 6: a press and a change at rest > should mix the split button’s trailing part’s opening with the press
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a press
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a press
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 250 ms of a press
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:734 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 0 ms of a release at 100 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a release at 100 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a release at 100 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:797 > repo:RD-156 property 2: the group’s spring > should take a standard group’s spring tokens for its member’s press, over the button’s own
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:824 > repo:RD-156 property 2: the group’s spring > should take a connected group member’s own stiffness
+FAIL  |spec (chromium)| tests/list/list-item-press.spec.browser.test.ts:330 > repo:RD-164 property 2: the spring > should take the duration of a private stiffness that the item’s sheet gives
+
+### M1 firefox: Test Files  4 failed (4); Tests  82 failed | 85 passed (167)
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:85 > repo:RD-156 property 3: a pointer held off the button > should keep pressing while the pointer is off the button, and end at its release there
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-button > should press while Space is held, and end at its release
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-button > should end the press when the button loses focus while Space is held
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-icon-button > should press while Space is held, and end at its release
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-switch-button > should press while Space is held, and end at its release
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-split-button’s leading part > should press while Space is held, and end at its release
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-icon-button > should end the press when the button loses focus while Space is held
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-switch-button > should end the press when the button loses focus while Space is held
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-split-button’s leading part > should end the press when the button loses focus while Space is held
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:210 > repo:RD-156 property 3: a touch > should press at the ripple’s delay of a held touch, and end at its release
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:227 > repo:RD-156 property 3: a touch > should show no change of shape for a touch released before the delay
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:251 > repo:RD-156 property 3: a touch > should end the press when the browser cancels the touch
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:307 > repo:RD-156 property 3: disabled and disconnected > should end the press when its own attribute disables the button
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:307 > repo:RD-156 property 3: disabled and disconnected > should end the press when its group’s disables the button
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:307 > repo:RD-156 property 3: disabled and disconnected > should end the press when a fieldset’s disables the button
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:349 > repo:RD-156 property 3: forced colours > should press, and the ripple draws only without forced colours, with forced colours false
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:349 > repo:RD-156 property 3: forced colours > should press, and the ripple draws only without forced colours, with forced colours true
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-button in at least 20 of 40 frames
+FAIL  |browser/firefox (firefox)| tests/button/press.browser.test.ts:397 > #728: a press drawn at each frame > should draw the press of mx-link-button in at least 20 of 40 frames
+FAIL  |browser/firefox (firefox)| tests/list/list-item-press.browser.test.ts:217 > repo:RD-164 property 3: an action’s press > should not press the item for a press on its action, which presses itself
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-button > should be on the spring, and mix the corners by it, at 50 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-button > should be on the spring, and mix the corners by it, at 139 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-button > should be on the spring, and mix the corners by it, at 250 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should be on the spring, and mix the corners by it, at 50 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should be on the spring, and mix the corners by it, at 139 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should be on the spring, and mix the corners by it, at 250 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:347 > repo:RD-156 properties 2 and 4: the course > mx-button > should peak at 1.0948 at 139 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:347 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should peak at 1.0948 at 139 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:360 > repo:RD-156 property 2: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous corner
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:458 > repo:RD-156 property 6: a press and a change at rest > should mix an mx-switch-button’s selection’s transition with the press
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:470 > repo:RD-156 property 6: a press and a change at rest > should mix a connected group member’s selection’s transition with the press
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:484 > repo:RD-156 property 6: a press and a change at rest > should mix the split button’s trailing part’s opening with the press
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a press
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a press
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 250 ms of a press
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:734 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 0 ms of a release at 100 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a release at 100 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a release at 100 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:797 > repo:RD-156 property 2: the group’s spring > should take a standard group’s spring tokens for its member’s press, over the button’s own
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:824 > repo:RD-156 property 2: the group’s spring > should take a connected group member’s own stiffness
+FAIL  |spec/firefox (firefox)| tests/list/list-item-press.spec.browser.test.ts:330 > repo:RD-164 property 2: the spring > should take the duration of a private stiffness that the item’s sheet gives
+
+### M1 webkit: Test Files  4 failed (4); Tests  80 failed | 87 passed (167)
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:85 > repo:RD-156 property 3: a pointer held off the button > should keep pressing while the pointer is off the button, and end at its release there
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-button > should press while Space is held, and end at its release
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-icon-button > should press while Space is held, and end at its release
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-switch-button > should press while Space is held, and end at its release
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:138 > repo:RD-156 property 3: keys > mx-split-button’s leading part > should press while Space is held, and end at its release
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-button > should end the press when the button loses focus while Space is held
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-icon-button > should end the press when the button loses focus while Space is held
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-switch-button > should end the press when the button loses focus while Space is held
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:150 > repo:RD-156 property 3: keys > mx-split-button’s leading part > should end the press when the button loses focus while Space is held
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:210 > repo:RD-156 property 3: a touch > should press at the ripple’s delay of a held touch, and end at its release
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:227 > repo:RD-156 property 3: a touch > should show no change of shape for a touch released before the delay
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:251 > repo:RD-156 property 3: a touch > should end the press when the browser cancels the touch
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:307 > repo:RD-156 property 3: disabled and disconnected > should end the press when its own attribute disables the button
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:307 > repo:RD-156 property 3: disabled and disconnected > should end the press when its group’s disables the button
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:307 > repo:RD-156 property 3: disabled and disconnected > should end the press when a fieldset’s disables the button
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:349 > repo:RD-156 property 3: forced colours > should press, and the ripple draws only without forced colours, with forced colours false
+FAIL  |browser/webkit (webkit)| tests/button/press.browser.test.ts:349 > repo:RD-156 property 3: forced colours > should press, and the ripple draws only without forced colours, with forced colours true
+FAIL  |browser/webkit (webkit)| tests/list/list-item-press.browser.test.ts:217 > repo:RD-164 property 3: an action’s press > should not press the item for a press on its action, which presses itself
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-link-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-switch-icon-button > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s leading part > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at xsmall
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at small
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at medium
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at large
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:300 > repo:RD-156 property 4: the end values > mx-split-button’s trailing part > should draw the resting corners at press 0 and the pressed ones at press 1, at xlarge
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-button > should be on the spring, and mix the corners by it, at 50 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-button > should be on the spring, and mix the corners by it, at 139 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-button > should be on the spring, and mix the corners by it, at 250 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should be on the spring, and mix the corners by it, at 50 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should be on the spring, and mix the corners by it, at 139 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:329 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should be on the spring, and mix the corners by it, at 250 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:347 > repo:RD-156 properties 2 and 4: the course > mx-button > should peak at 1.0948 at 139 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:347 > repo:RD-156 properties 2 and 4: the course > mx-icon-button > should peak at 1.0948 at 139 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:360 > repo:RD-156 property 2: a release mid-flight > should continue from 1.0111 at +4.988 per second, with a continuous corner
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:458 > repo:RD-156 property 6: a press and a change at rest > should mix an mx-switch-button’s selection’s transition with the press
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:470 > repo:RD-156 property 6: a press and a change at rest > should mix a connected group member’s selection’s transition with the press
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:484 > repo:RD-156 property 6: a press and a change at rest > should mix the split button’s trailing part’s opening with the press
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a press
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a press
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 250 ms of a press
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:734 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 0 ms of a release at 100 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a release at 100 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a release at 100 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:797 > repo:RD-156 property 2: the group’s spring > should take a standard group’s spring tokens for its member’s press, over the button’s own
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:824 > repo:RD-156 property 2: the group’s spring > should take a connected group member’s own stiffness
+FAIL  |spec/webkit (webkit)| tests/list/list-item-press.spec.browser.test.ts:330 > repo:RD-164 property 2: the spring > should take the duration of a private stiffness that the item’s sheet gives
+
+## M2: a standard group's squeeze springs on each member's host, the press on the native element
+# files: tests/button-group/button-group.browser.test.ts tests/button/press.spec.browser.test.ts
+
+diff --git a/packages/material-x/src/button-group/button-group.ts b/packages/material-x/src/button-group/button-group.ts
+index 8888ea632..43c6368ac 100644
+--- a/packages/material-x/src/button-group/button-group.ts
++++ b/packages/material-x/src/button-group/button-group.ts
+@@ -78,13 +78,13 @@ export default class ButtonGroup extends ButtonGroupConstructor {
+         const element = nativeElements.get(member)!;
+         entry = {
+           before: new Spring(
+-            element,
++            member,
+             '--_squeeze-before',
+             '--_press-stiffness',
+             '--_press-damping',
+           ),
+           after: new Spring(
+-            element,
++            member,
+             '--_squeeze-after',
+             '--_press-stiffness',
+             '--_press-damping',
+
+### M2 chromium: Test Files  1 failed | 1 passed (2); Tests  7 failed | 103 passed (110)
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a press
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a press
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 250 ms of a press
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:734 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 0 ms of a release at 100 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a release at 100 ms
+FAIL  |spec (chromium)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a release at 100 ms
+
+### M2 firefox: Test Files  2 failed (2); Tests  8 failed | 102 passed (110)
+FAIL  |browser/firefox (firefox)| tests/button-group/button-group.browser.test.ts:667 > #728: a standard group’s widths drawn at each frame > should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a press
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a press
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 250 ms of a press
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:734 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 0 ms of a release at 100 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a release at 100 ms
+FAIL  |spec/firefox (firefox)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a release at 100 ms
+
+### M2 webkit: Test Files  1 failed | 1 passed (2); Tests  7 failed | 103 passed (110)
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a press
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a press
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:720 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 250 ms of a press
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:734 > repo:RD-156 property 5: a standard group’s width > should start the neighbours’ springs in the task of the member’s, for a press and for its release
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 0 ms of a release at 100 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 50 ms of a release at 100 ms
+FAIL  |spec/webkit (webkit)| tests/button/press.spec.browser.test.ts:757 > repo:RD-156 property 5: a standard group’s width > should keep the members’ extent at 139 ms of a release at 100 ms
+
+## M3: the FAB's level and its transition on the host, the hover's level on :host(:hover), the layers still computed on .host (the report's M3)
+# files: tests/fab/fab-hover.browser.test.ts tests/fab/fab.spec.browser.test.ts tests/fab/link-fab.spec.browser.test.ts tests/fab/fab-extended-transition.browser.test.ts tests/fab/link-fab.browser.test.ts tests/fab/fab-disabled-press.browser.test.ts tests/reduced-motion.browser.test.ts tests/settle-animations.browser.test.ts tests/core/elevation.spec.browser.test.ts
+
+diff --git a/packages/material-x/src/fab/styles/default/main.styles.css b/packages/material-x/src/fab/styles/default/main.styles.css
+index 223fe07a6..a40898516 100644
+--- a/packages/material-x/src/fab/styles/default/main.styles.css
++++ b/packages/material-x/src/fab/styles/default/main.styles.css
+@@ -1,8 +1,11 @@
+ :host {
++  --_level: var(--md-fab-level, var(--_elevation-default));
++  transition: --_level var(--md-fab-unfold-duration, var(--_unfold-duration))
++    var(--md-fab-unfold-easing, var(--_unfold-easing));
+   display: contents;
+ }
+ 
+-:host(:hover) .host {
++:host(:hover) {
+   --_level: var(--md-fab-hover-level, var(--_elevation-hovered));
+ }
+ 
+@@ -14,9 +17,6 @@
+    * has none, and the layers drawn from the level would step (`repo:RD-168`
+    * property 4). The layers are computed here from it.
+    */
+-  --_level: var(--md-fab-level, var(--_elevation-default));
+-  transition: --_level var(--md-fab-unfold-duration, var(--_unfold-duration))
+-    var(--md-fab-unfold-easing, var(--_unfold-easing));
+   /* `all: unset` resets the elevation stylesheet's penumbra. */
+   box-shadow: var(--_elevation-penumbra);
+   display: inline-flex;
+
+### M3 chromium: Test Files  9 passed (9); Tests  262 passed (262)
+(no row fails)
+
+### M3 firefox: Test Files  1 failed | 8 passed (9); Tests  2 failed | 257 passed | 3 skipped (262)
+FAIL  |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+FAIL  |browser/firefox (firefox)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-link-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+
+### M3 webkit: Test Files  9 passed (9); Tests  259 passed | 3 skipped (262)
+(no row fails)
+
+## M4: the FAB's sheet without nativeElevationTokens: the layers computed on the host, from the host's level
+# files: tests/fab/fab-hover.browser.test.ts tests/fab/fab.spec.browser.test.ts tests/fab/link-fab.spec.browser.test.ts tests/fab/fab-extended-transition.browser.test.ts tests/fab/link-fab.browser.test.ts tests/fab/fab-disabled-press.browser.test.ts tests/reduced-motion.browser.test.ts tests/settle-animations.browser.test.ts tests/core/elevation.spec.browser.test.ts
+
+diff --git a/packages/material-x/src/fab/styles/default/main.css.ts b/packages/material-x/src/fab/styles/default/main.css.ts
+index eb9c3d52c..231aa5e82 100644
+--- a/packages/material-x/src/fab/styles/default/main.css.ts
++++ b/packages/material-x/src/fab/styles/default/main.css.ts
+@@ -6,7 +6,7 @@ import { defaultTokens } from './tokens.ts';
+ 
+ const tokens = renderFABStylesInOrder([defaultTokens, defaultColorTokens]);
+ 
+-const styles: string = [tokens, nativeElevationTokens.value.render(), css].join(
++const styles: string = [tokens, css].join(
+   '\n\n',
+ );
+
+### M4 chromium: Test Files  2 failed | 7 passed (9); Tests  15 failed | 247 passed (262)
+FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:94 > mx-fab elevation layers > should draw the three elevation layers of its resting level (default)
+FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:94 > mx-fab elevation layers > should draw the three elevation layers of its resting level (extended)
+FAIL  |spec (chromium)| tests/core/elevation.spec.browser.test.ts:118 > mx-fab elevation layers > should draw its layers in its own shadow colour, before the elevation stylesheet
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab default colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab primary colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab secondary colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal primary colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal secondary colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab default colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab primary colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab secondary colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal primary colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal secondary colour contract > should draw its extended set's hovered elevation level when hovered
+
+## M5: the extended FAB's transition list without --_level
+# files: tests/fab/fab-hover.browser.test.ts tests/fab/fab.spec.browser.test.ts tests/fab/link-fab.spec.browser.test.ts tests/fab/fab-extended-transition.browser.test.ts tests/fab/link-fab.browser.test.ts tests/fab/fab-disabled-press.browser.test.ts tests/reduced-motion.browser.test.ts tests/settle-animations.browser.test.ts tests/core/elevation.spec.browser.test.ts
+
+diff --git a/packages/material-x/src/fab/styles/extended/main.styles.css b/packages/material-x/src/fab/styles/extended/main.styles.css
+index a3b93c72b..f91739c8d 100644
+--- a/packages/material-x/src/fab/styles/extended/main.styles.css
++++ b/packages/material-x/src/fab/styles/extended/main.styles.css
+@@ -18,7 +18,7 @@
+      * longhands. The level's transition, which the default sheet declares on
+      * this element, stays in the list. */
+     transition-property:
+-      --_level, grid-template-columns, gap, padding-inline-start,
++      grid-template-columns, gap, padding-inline-start,
+       padding-inline-end;
+   }
+
+### M5 chromium: Test Files  1 failed | 8 passed (9); Tests  2 failed | 260 passed (262)
+FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-fab transitions > should transition only the level, the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+FAIL  |browser (chromium)| tests/fab/fab-extended-transition.browser.test.ts:62 > extended mx-link-fab transitions > should transition only the level, the columns, the gap and the inline padding of its anchor, with the unfold duration and easing
+
+## M6: the FAB's hover level on :host(:hover), where .host's own declaration hides it
+# files: tests/fab/fab-hover.browser.test.ts tests/fab/fab.spec.browser.test.ts tests/fab/link-fab.spec.browser.test.ts tests/fab/fab-extended-transition.browser.test.ts tests/fab/link-fab.browser.test.ts tests/fab/fab-disabled-press.browser.test.ts tests/reduced-motion.browser.test.ts tests/settle-animations.browser.test.ts tests/core/elevation.spec.browser.test.ts
+
+diff --git a/packages/material-x/src/fab/styles/default/main.styles.css b/packages/material-x/src/fab/styles/default/main.styles.css
+index 223fe07a6..c54be66b5 100644
+--- a/packages/material-x/src/fab/styles/default/main.styles.css
++++ b/packages/material-x/src/fab/styles/default/main.styles.css
+@@ -2,7 +2,7 @@
+   display: contents;
+ }
+ 
+-:host(:hover) .host {
++:host(:hover) {
+   --_level: var(--md-fab-hover-level, var(--_elevation-hovered));
+ }
+
+### M6 chromium: Test Files  3 failed | 6 passed (9); Tests  15 failed | 247 passed (262)
+FAIL  |browser (chromium)| tests/reduced-motion.browser.test.ts:722 > #183 reduced motion > property 1: the animations that a change starts > should start no motion that takes time when it hovers a FAB
+FAIL  |browser (chromium)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+FAIL  |browser (chromium)| tests/fab/fab-hover.browser.test.ts:24 > #728: mx-link-fab’s elevation drawn at each frame > should draw the elevation level in at least 20 of 40 frames of a hover
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab default colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab primary colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab secondary colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal primary colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:150 > mx-fab tonal secondary colour contract > should draw its set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab default colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab primary colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab secondary colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal primary colour contract > should draw its extended set's hovered elevation level when hovered
+FAIL  |spec (chromium)| tests/fab/fab.spec.browser.test.ts:183 > mx-fab tonal secondary colour contract > should draw its extended set's hovered elevation level when hovered
+
+## M7: the button's sheet without its host's --_press: 0 (#217)
+# files: tests/private-properties.browser.test.ts tests/list/list-item-press.browser.test.ts tests/list/list-item-press.spec.browser.test.ts tests/list/list-item-actions.browser.test.ts tests/button/press.browser.test.ts tests/button/press.spec.browser.test.ts
+
+diff --git a/packages/material-x/src/button/styles/default/main.styles.css b/packages/material-x/src/button/styles/default/main.styles.css
+index 96b077650..302995416 100644
+--- a/packages/material-x/src/button/styles/default/main.styles.css
++++ b/packages/material-x/src/button/styles/default/main.styles.css
+@@ -46,7 +46,6 @@
+    * (`repo:RD-156`). Their springs move them on `.host`, because the host
+    * has no box (`repo:RD-168`), and these declarations keep an ancestor's
+    * values out of the shadow tree (#217). */
+-  --_press: 0;
+   --_squeeze-before: 0;
+   --_squeeze-after: 0;
+   display: contents;
+
+### M7 chromium: Test Files  1 failed | 5 passed (6); Tests  6 failed | 241 passed (247)
+FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:168 > private custom properties (#217) > should declare on the host of mx-link-button every private custom property that its stylesheets read, unconditionally
+FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:168 > private custom properties (#217) > should declare on the host of mx-button every private custom property that its stylesheets read, unconditionally
+FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:168 > private custom properties (#217) > should declare on the host of mx-icon-button every private custom property that its stylesheets read, unconditionally
+FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:168 > private custom properties (#217) > should declare on the host of mx-link-icon-button every private custom property that its stylesheets read, unconditionally
+FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:168 > private custom properties (#217) > should declare on the host of mx-switch-icon-button every private custom property that its stylesheets read, unconditionally
+FAIL  |browser (chromium)| tests/private-properties.browser.test.ts:168 > private custom properties (#217) > should declare on the host of mx-switch-button every private custom property that its stylesheets read, unconditionally
+
+## M8: tests/browser.ts's settleAnimations without the element's own getAnimations({ subtree: true })
+# files: tests/settle-animations.browser.test.ts
+
+diff --git a/packages/material-x/tests/browser.ts b/packages/material-x/tests/browser.ts
+index cbba5cb5d..c394502a2 100644
+--- a/packages/material-x/tests/browser.ts
++++ b/packages/material-x/tests/browser.ts
+@@ -160,7 +160,7 @@ export async function settleAnimations(element: HTMLElement): Promise<void> {
+   });
+ 
+   for (;;) {
+-    const running = [element, ...shadowRootsUnder(element)]
++    const running = [...shadowRootsUnder(element)]
+       .flatMap((target) =>
+         target instanceof ShadowRoot
+           ? target.getAnimations()
+
+### M8 chromium: Test Files  1 passed (1); Tests  1 passed (1)
+(no row fails)
+
+### unmutated, with origin/main's three FAB sheets (default main.styles.css and main.css.ts, extended main.styles.css), chromium: Test Files  1 passed (1); Tests  1 passed (1)
+(no row fails)
+
+### M8, with origin/main's three FAB sheets, chromium: Test Files  1 failed (1); Tests  1 failed (1)
+FAIL  |browser (chromium)| tests/settle-animations.browser.test.ts:18 > should run no finite animation a frame after settling an element whose host transitions after its first style read
+
+### M8 over tests/list, tests/card and tests/chip *.browser.test.ts, chromium: Test Files  20 passed (20); Tests  1688 passed (1688)
+(no row fails)
+
+### M1, #728's three witness files with -t 728, chromium: Test Files  3 passed (3); Tests  5 passed | 63 skipped (68)
+(no row fails)
+
+### M1, #728's three witness files with -t 728, webkit: Test Files  3 passed (3); Tests  5 passed | 63 skipped (68)
+(no row fails)

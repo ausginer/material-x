@@ -38,9 +38,15 @@ function recordEvents(element: Switch): string[] {
   return events;
 }
 
-/** The handle's transitions finished, so its place and size are final. */
+/**
+ * Finishes the animations of the shadow tree and the press's spring on the
+ * host, so the handle's place and size are final.
+ */
 function settle(element: Switch): void {
-  for (const animation of element.shadowRoot!.getAnimations()) {
+  for (const animation of [
+    ...element.getAnimations(),
+    ...element.shadowRoot!.getAnimations(),
+  ]) {
     animation.finish();
   }
 }

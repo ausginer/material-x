@@ -51,6 +51,21 @@ export type SpecPage = Readonly<{
   componentGroup: string | null;
 }>;
 
+/** A component that the copy's _Components_ page lists. */
+export type CopyComponent = Readonly<{
+  /** Its group on the page, such as _Navigation_. */
+  group: string;
+  title: string;
+  /**
+   * Its address, such as `components/navigation-rail`. A component whose
+   * page the copy doesn't hold has the address that its page would have,
+   * from Material's address of the page.
+   */
+  address: string;
+  /** Whether the copy holds its page. */
+  held: boolean;
+}>;
+
 export type SpecCopy = Readonly<{
   /** The token store's release that the copy's values come from. */
   storeRelease: string;
@@ -58,6 +73,11 @@ export type SpecCopy = Readonly<{
   notice: string;
   /** Each page that the copy holds, in the order of its index. */
   pages: readonly SpecPage[];
+  /**
+   * Each component of the copy's _Components_ page, in its groups and its
+   * order, including a component whose page the copy doesn't hold.
+   */
+  components: readonly CopyComponent[];
 }>;
 
 type ManifestPage = Readonly<{
@@ -88,26 +108,36 @@ function groupOf(address: string): Group {
 const TOKEN_TABLE = /^\| Token \| Value \|$/gmu;
 
 /**
- * Each component page's group on the copy's _Components_ page: the `###`
- * heading above its link.
+ * A component's link on the copy's _Components_ page: its page in the copy,
+ * `components/<name>.md`, or Material's page,
+ * `https://m3.material.io/components/<name>/…`.
  */
-function readComponentGroups(text: string): ReadonlyMap<string, string> {
-  const groups = new Map<string, string>();
+const COMPONENT_LINK =
+  /^\*\*\[(?<title>[^\]]*)\]\((?:(?<held>components\/[^)#]+)\.md|https:\/\/m3\.material\.io\/(?<official>components\/[^)/#]+))[^)]*\)\*\*$/u;
+
+/**
+ * Each component of the copy's _Components_ page, under the `###` heading
+ * above its link.
+ */
+export function readComponents(text: string): CopyComponent[] {
+  const components: CopyComponent[] = [];
   let heading: string | null = null;
 
   for (const line of text.split('\n')) {
     heading = /^### (?<name>.+)$/u.exec(line)?.groups?.['name'] ?? heading;
-    const address =
-      /^\*\*\[[^\]]*\]\((?<address>components\/[^)#]+)\.md[^)]*\)\*\*$/u.exec(
-        line,
-      )?.groups?.['address'];
+    const link = COMPONENT_LINK.exec(line)?.groups;
 
-    if (heading && address) {
-      groups.set(address, heading);
+    if (heading && link) {
+      components.push({
+        group: heading,
+        title: link['title']!,
+        address: (link['held'] ?? link['official'])!,
+        held: link['held'] !== undefined,
+      });
     }
   }
 
-  return groups;
+  return components;
 }
 
 async function readCopy(): Promise<SpecCopy> {
@@ -127,7 +157,10 @@ async function readCopy(): Promise<SpecCopy> {
   const componentsIndex = held.findIndex(
     ({ address }) => address === 'components',
   );
-  const componentGroups = readComponentGroups(texts[componentsIndex] ?? '');
+  const components = readComponents(texts[componentsIndex] ?? '');
+  const componentGroups = new Map(
+    components.map(({ address, group }) => [address, group]),
+  );
 
   return {
     storeRelease: store.release,
@@ -142,6 +175,7 @@ async function readCopy(): Promise<SpecCopy> {
       tokenTables: texts[index]!.match(TOKEN_TABLE)?.length ?? 0,
       componentGroup: componentGroups.get(address) ?? null,
     })),
+    components,
   };
 }
 

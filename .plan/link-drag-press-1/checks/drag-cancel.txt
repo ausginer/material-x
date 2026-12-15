@@ -1,0 +1,10 @@
+# MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project <browser|browser/<engine>> tests/list/drag-cancel.browser.test.ts, from packages/material-x,
+# with probes/drag-cancel.browser.test.ts.txt copied to tests/list/drag-cancel.browser.test.ts,
+# at #721's head 49256110c, Playwright 2.10.0, Node v26.13.1, on 2026-12-12.
+# moved and released: the target of mx-link-button's press value. events: each run of one type once.
+chromium: PROBE2 cancelled=false: moved=0 released=0 defaultPrevented-after-dispatch=false events=[pointerdown,dragstart,pointercancel,drag,dragend]
+chromium: PROBE2 cancelled=true: moved=1 released=0 defaultPrevented-after-dispatch=true events=[pointerdown,dragstart,pointerup]
+firefox: PROBE2 cancelled=false: moved=0 released=0 defaultPrevented-after-dispatch=false events=[pointerdown,dragstart,pointercancel,dragend]
+firefox: PROBE2 cancelled=true: moved=1 released=0 defaultPrevented-after-dispatch=true events=[pointerdown,dragstart,pointerup]
+webkit: PROBE2 cancelled=false: moved=1 released=1 defaultPrevented-after-dispatch=false events=[pointerdown,dragstart,drag,dragend]
+webkit: PROBE2 cancelled=true: moved=1 released=0 defaultPrevented-after-dispatch=true events=[pointerdown,dragstart,pointerup]

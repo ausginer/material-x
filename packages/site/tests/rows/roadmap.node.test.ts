@@ -1,0 +1,580 @@
+/**
+ * The Roadmap page (`repo:RD-169`): rows RM1 to RM11 of
+ * `.plan/site-roadmap-1/site-roadmap-plan.md`, read from the built site and
+ * from the site built with the roadmap's fixture, `tests/fixture/roadmap/`,
+ * in the engine of the project.
+ */
+import { access, readFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
+import {
+  COMPONENT_ELEMENTS,
+  NO_COMPONENT,
+} from '../../src/components/elements.ts';
+import {
+  readDeclaredElements,
+  readStatuses,
+} from '../../src/components/status.ts';
+import {
+  joinRoadmap,
+  readEntries,
+  readReading,
+  type Entry,
+  type Reading,
+} from '../../src/roadmap/roadmap.ts';
+import { readComponents } from '../../src/spec/copy.ts';
+import '../support/require-build.ts';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, launchBrowser, openPage } from '../support/site.ts';
+import { compareWithUpgraded } from '../support/snapshot.ts';
+import {
+  attribute,
+  type Element,
+  find,
+  findAll,
+  hasClass,
+  PAGES,
+  readCopyPage,
+  textOf,
+} from '../support/spec.ts';
+
+const SITE = resolve(import.meta.dirname, '../..');
+const FIXTURE = resolve(SITE, 'tests/fixture/roadmap');
+const FIXTURE_DIST = resolve(SITE, 'tests/fixture/dist/roadmap');
+const REPOSITORY = 'https://github.com/ausginer/material-x';
+const MANIFEST = resolve(SITE, '../material-x/custom-elements.json');
+
+let browser: Browser;
+let server: SiteServer;
+
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+type Document5 = DefaultTreeAdapterMap['document'];
+
+async function readRoadmapPage(dist: string): Promise<Document5> {
+  return parse(await readFile(resolve(dist, 'roadmap/index.html'), 'utf8'));
+}
+
+const [built, fixture, entries, reading, fixtureEntries, components] =
+  await Promise.all([
+    readRoadmapPage(DIST),
+    readRoadmapPage(FIXTURE_DIST),
+    readEntries(SITE),
+    readReading(SITE),
+    readEntries(FIXTURE),
+    readCopyPage('components').then(readComponents),
+  ]);
+
+const text = (node: Element) => textOf(node).replaceAll(/\s+/gu, ' ').trim();
+
+/** The issue of each card under `node`, in document order. */
+function cardIssues(node: DefaultTreeAdapterMap['parentNode']): number[] {
+  return findAll(node, (element) => hasClass(element, 'card-issue')).map(
+    (link) => Number(text(link).slice(1)),
+  );
+}
+
+/** Each column's and _Recently shipped_'s cards, by their issues. */
+function readPlaces(document: Document5) {
+  const section = (selector: (element: Element) => boolean) =>
+    cardIssues(find(document, selector)!);
+  const column = (name: string) =>
+    section(
+      (element) => attribute(element, 'aria-labelledby') === `column-${name}`,
+    );
+
+  return {
+    now: column('now'),
+    next: column('next'),
+    later: column('later'),
+    shipped: section((element) => hasClass(element, 'roadmap-shipped')),
+  };
+}
+
+describe('RM1: columns', () => {
+  it('should place each fixture entry by its reading, in the order of roadmap.json, and the six closed most recently, newest first', () => {
+    expect(readPlaces(fixture)).toEqual({
+      now: [2, 1],
+      next: [3, 4],
+      later: [5, 6],
+      shipped: [17, 16, 15, 14, 13, 12],
+    });
+  });
+
+  it('should leave out the entry closed as not planned', () => {
+    expect(cardIssues(fixture)).not.toContain(20);
+  });
+
+  it('should show six shipped cards with the real files', () => {
+    expect(readPlaces(built).shipped).toHaveLength(6);
+  });
+});
+
+describe('RM2: cards', () => {
+  for (const [name, document, list] of [
+    ['real', built, entries],
+    ['fixture', fixture, fixtureEntries],
+  ] as const) {
+    it(`should give each ${name} card its entry's title, summary, issue link and spec link`, async () => {
+      const cards = findAll(document, (element) =>
+        hasClass(element, 'roadmap-card'),
+      );
+      const read = cards.map((card) => {
+        const issue = Number(
+          text(find(card, (element) => hasClass(element, 'card-issue'))!).slice(
+            1,
+          ),
+        );
+        const spec = find(card, (element) => hasClass(element, 'card-spec'));
+
+        return {
+          issue,
+          title: text(find(card, ({ tagName }) => tagName === 'h3')!),
+          summary: text(find(card, ({ tagName }) => tagName === 'p')!),
+          issueHref: attribute(
+            find(card, (element) => hasClass(element, 'card-issue'))!,
+            'href',
+          ),
+          specHref: spec ? attribute(spec, 'href') : undefined,
+        };
+      });
+      const byIssue = new Map<number, Entry>(
+        list.map((entry) => [entry.issue, entry]),
+      );
+
+      expect(read).toEqual(
+        read.map(({ issue }) => {
+          const { title, summary, page } = byIssue.get(issue)!;
+
+          return {
+            issue,
+            title,
+            summary,
+            issueHref: `${REPOSITORY}/issues/${issue}`,
+            specHref: page ? `/material-x/spec/${page}/` : undefined,
+          };
+        }),
+      );
+
+      // Each spec link's page is in the build.
+      await Promise.all(
+        read.flatMap(({ specHref }) =>
+          specHref
+            ? [
+                access(
+                  resolve(
+                    DIST,
+                    specHref.slice('/material-x/'.length),
+                    'index.html',
+                  ),
+                ),
+              ]
+            : [],
+        ),
+      );
+    });
+  }
+
+  it("should name the elements of the fixture's shipped component with elements", () => {
+    const badges = findAll(fixture, (element) =>
+      hasClass(element, 'roadmap-card'),
+    ).find((card) => cardIssues(card)[0] === 13)!;
+    const elements = find(badges, (element) =>
+      hasClass(element, 'card-elements'),
+    )!;
+
+    expect(
+      findAll(elements, ({ tagName }) => tagName === 'code').map(text),
+    ).toEqual(['mx-badge']);
+  });
+});
+
+describe("RM3: the reading's date", () => {
+  /** The date that the page's paragraph gives. */
+  function readDate(document: Document5) {
+    const time = find(
+      find(document, (element) => hasClass(element, 'roadmap-intro'))!,
+      ({ tagName }) => tagName === 'time',
+    )!;
+
+    return [attribute(time, 'datetime'), text(time)];
+  }
+
+  it("should give the real reading's date", () => {
+    expect(readDate(built)).toEqual([
+      reading.date,
+      new Date(`${reading.date}T00:00:00Z`).toLocaleDateString('en', {
+        dateStyle: 'long',
+        timeZone: 'UTC',
+      }),
+    ]);
+  });
+
+  it("should give the fixture reading's date", () => {
+    expect(readDate(fixture)).toEqual(['2025-03-04', 'March 4, 2025']);
+  });
+});
+
+describe('RM4: the build refuses a mismatch', () => {
+  const copy = new Set(PAGES.map(({ address }) => address));
+  const one: Entry = { issue: 1, title: 'One', summary: 'One.' };
+  const readingOf = (...issues: number[]): Reading => ({
+    date: '2025-03-04',
+    issues: issues.map((issue) => ({
+      issue,
+      status: 'In progress',
+      state: 'open',
+      stateReason: null,
+      closedAt: null,
+    })),
+  });
+
+  it('should fail the build on two entries with one issue', () => {
+    expect(inject('roadmapFailOutput')).toContain(
+      'Two roadmap entries name #1',
+    );
+  });
+
+  it('should refuse an entry without a reading', () => {
+    expect(() => joinRoadmap([one], readingOf(), copy)).toThrow(
+      'The roadmap entry for #1 has no reading',
+    );
+  });
+
+  it('should refuse a reading of an issue that no entry names', () => {
+    expect(() => joinRoadmap([one], readingOf(1, 2), copy)).toThrow(
+      'The roadmap reading has #2, which no entry names',
+    );
+  });
+
+  it('should refuse two entries with one issue', () => {
+    expect(() => joinRoadmap([one, one], readingOf(1), copy)).toThrow(
+      'Two roadmap entries name #1',
+    );
+  });
+
+  it('should refuse an entry that names an address outside the copy', () => {
+    expect(() =>
+      joinRoadmap(
+        [{ ...one, page: 'components/segmented-buttons' }],
+        readingOf(1),
+        copy,
+      ),
+    ).toThrow(
+      "The roadmap entry for #1 names components/segmented-buttons, which the spec copy doesn't hold",
+    );
+  });
+
+  // `readStatuses` is what the build calls, through `readComponentStates`,
+  // to give each component its status, so the row reads the build's refusal
+  // and not only the check's.
+  it("should refuse a mapping that names an element the manifest doesn't declare", async () => {
+    const declared = await readDeclaredElements(MANIFEST);
+    const roadmap = {
+      date: '2025-03-04',
+      columns: { now: [], next: [], later: [] },
+      shipped: [],
+    };
+
+    expect(() =>
+      readStatuses([], roadmap, declared, {
+        'components/tabs': ['mx-not-an-element'],
+      }),
+    ).toThrow(
+      "components/tabs names mx-not-an-element, which material-x's custom elements manifest doesn't declare: change it in packages/site/src/components/elements.ts",
+    );
+  });
+});
+
+type MapGroup = Readonly<{ group: string; glyphs: string[] }>;
+
+/** The map's groups, each with its glyphs' text, and the counts. */
+function readMap(document: Document5) {
+  const map = find(document, (element) => hasClass(element, 'coverage'))!;
+
+  return {
+    groups: findAll(map, (element) => hasClass(element, 'coverage-group')).map(
+      (group): MapGroup => ({
+        group: text(find(group, ({ tagName }) => tagName === 'h3')!),
+        glyphs: findAll(group, (element) =>
+          hasClass(element, 'glyph-text'),
+        ).map(text),
+      }),
+    ),
+    available: text(
+      find(map, (element) => hasClass(element, 'coverage-available'))!,
+    ),
+    inProgress: text(
+      find(map, (element) => hasClass(element, 'coverage-in-progress'))!,
+    ),
+  };
+}
+
+describe("RM5: the components' status", () => {
+  it("should draw each of the copy's 36 components under its group, in the page's order", () => {
+    const groups = [...Map.groupBy(components, ({ group }) => group)];
+    const { groups: drawn } = readMap(built);
+
+    expect(components).toHaveLength(36);
+    expect(drawn.map(({ group, glyphs }) => [group, glyphs.length])).toEqual(
+      groups.map(([group, members]) => [group, members.length]),
+    );
+    expect(
+      drawn.flatMap(({ glyphs }) => glyphs.map((glyph) => glyph.split(':')[0])),
+    ).toEqual(components.map(({ title }) => title));
+    expect(
+      components.filter(({ held }) => !held).map(({ title }) => title),
+    ).toEqual(['Segmented buttons', 'Navigation drawer']);
+  });
+
+  it('should give the fixture components the statuses of their entries', () => {
+    const glyphs = readMap(fixture).groups.flatMap(({ glyphs: list }) => list);
+
+    expect(
+      glyphs.filter((glyph) =>
+        /^(?:Buttons|Carousel|Date pickers|Time pickers):/u.test(glyph),
+      ),
+    ).toEqual([
+      'Buttons: available',
+      'Date pickers: planned',
+      'Time pickers: not started',
+      'Carousel: in progress',
+    ]);
+  });
+
+  it('should count the available components over 36, and those in progress', () => {
+    for (const document of [built, fixture]) {
+      const { groups, available, inProgress } = readMap(document);
+      const glyphs = groups.flatMap(({ glyphs: list }) => list);
+      const count = (status: string) =>
+        glyphs.filter((glyph) => glyph.endsWith(`: ${status}`)).length;
+
+      expect([available, inProgress]).toEqual([
+        `${count('available')}/36`,
+        String(count('in progress')),
+      ]);
+    }
+
+    expect(readMap(fixture).inProgress).toBe('1');
+  });
+});
+
+describe('RM6: every element is classified', () => {
+  it("should give each element of material-x's manifest to a component or list it as none", async () => {
+    const declared = await readDeclaredElements(MANIFEST);
+    const classified = new Set([
+      ...Object.values(COMPONENT_ELEMENTS).flat(),
+      ...NO_COMPONENT,
+    ]);
+
+    expect(
+      [...declared].filter((tag) => !classified.has(tag)),
+      'Classify each element in packages/site/src/components/elements.ts',
+    ).toEqual([]);
+  });
+});
+
+/** `/roadmap/` at `width`. */
+async function openRoadmap(
+  width: number,
+  { javaScriptEnabled = true } = {},
+): Promise<Page> {
+  const page = await openPage(browser, {
+    viewport: { width, height: 900 },
+    javaScriptEnabled,
+  });
+  await page.goto(`${server.url}roadmap/`);
+
+  if (javaScriptEnabled) {
+    await page.waitForFunction(() => customElements.get('mx-card'));
+  }
+
+  return page;
+}
+
+describe('RM7: the map without colour', () => {
+  it("should give each glyph's component and status as text in the accessibility tree", async () => {
+    const page = await openRoadmap(1280);
+
+    try {
+      const snapshot = await page.locator('.coverage-groups').ariaSnapshot();
+      const glyphs = readMap(built).groups.flatMap(({ glyphs: list }) => list);
+
+      expect(glyphs).toHaveLength(36);
+      expect(
+        glyphs.filter((glyph) => !snapshot.includes(`- listitem: "${glyph}"`)),
+      ).toEqual([]);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should tell each pair of statuses apart by a property that is not a colour', async () => {
+    const page = await openRoadmap(1280);
+
+    try {
+      const styles = await page.evaluate(() =>
+        [...document.querySelectorAll('.coverage-legend .glyph')].map(
+          (glyph) => {
+            const style = getComputedStyle(glyph);
+
+            return `${style.borderTopStyle} ${style.backgroundImage === 'none' ? 'none' : style.backgroundImage.split('(')[0]}`;
+          },
+        ),
+      );
+
+      expect(styles).toHaveLength(4);
+      expect(new Set(styles).size).toBe(4);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('RM8: links before the script', () => {
+  it('should hold each issue and spec link as an <a> with its href, and Open the map as a link, with scripts disabled', async () => {
+    const page = await openRoadmap(1280, { javaScriptEnabled: false });
+
+    try {
+      const links = await page.evaluate(() =>
+        [...document.querySelectorAll('.card-links > *')].map((link) => [
+          link.localName,
+          link.getAttribute('href'),
+        ]),
+      );
+      const map = page.getByRole('link', { name: 'Open the map' });
+
+      expect(links.length).toBeGreaterThan(0);
+      expect(links.filter(([name, href]) => name !== 'a' || !href)).toEqual([]);
+      await expect(
+        map.evaluate((link) => (link as HTMLAnchorElement).href),
+      ).resolves.toBe(`${server.url}components/`);
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe('RM9: columns by window', () => {
+  /** How the three columns lie: stacked _Now_ first, side by side, or neither. */
+  function readLayout(page: Page) {
+    return page.evaluate(() => {
+      const [now, next, later] = ['now', 'next', 'later'].map((name) =>
+        document
+          .querySelector(`[aria-labelledby="column-${name}"]`)!
+          .getBoundingClientRect(),
+      ) as [DOMRect, DOMRect, DOMRect];
+
+      if (now.bottom <= next.top && next.bottom <= later.top) {
+        return 'stacked';
+      }
+
+      return now.top === next.top &&
+        next.top === later.top &&
+        now.right <= next.left &&
+        next.right <= later.left
+        ? 'side by side'
+        : 'neither';
+    });
+  }
+
+  for (const javaScriptEnabled of [true, false]) {
+    for (const [width, layout] of [
+      [599, 'stacked'],
+      [700, 'stacked'],
+      [840, 'side by side'],
+      [1280, 'side by side'],
+    ] as const) {
+      it(`should lay out the columns ${layout} at ${width}px${javaScriptEnabled ? '' : ', scripts off'}`, async () => {
+        const page = await openRoadmap(width, { javaScriptEnabled });
+
+        try {
+          await expect(readLayout(page)).resolves.toBe(layout);
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  }
+});
+
+describe('RM10: no jump, no flash, no runtime', () => {
+  /**
+   * Whether a difference's key is an element of the page's own: a card, or
+   * _Open the map_. The chrome is G5's and PL-3's, and the top app bar has 3
+   * link buttons before it. G2 reads the page's scripts.
+   */
+  const isPage = (key: string) =>
+    key.startsWith('mx-card ') ||
+    /^mx-link-button #(?:[3-9]|\d{2,}) /u.test(key);
+
+  async function comparePage(width: number, state: 'off' | 'held') {
+    const { animations, boxes, images } = await compareWithUpgraded(
+      browser,
+      `${server.url}roadmap/`,
+      state,
+      { width, height: 900 },
+    );
+
+    return {
+      animations,
+      boxes: boxes.filter(isPage),
+      images: images.filter(isPage),
+    };
+  }
+
+  for (const width of [599, 1280]) {
+    for (const state of ['off', 'held'] as const) {
+      it(`should draw the cards and Open the map at ${width}px, ${state}, as upgraded`, async () => {
+        await expect(comparePage(width, state)).resolves.toEqual({
+          animations: [],
+          boxes: [],
+          images: [],
+        });
+      });
+    }
+  }
+});
+
+describe('RM11: search', () => {
+  // Of the roadmap's text, _recoloured_ is only in the theme picker's
+  // summary. Pagefind also finds the words that share its stem, as Home's.
+  it("should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap", async () => {
+    const page = await openRoadmap(1280);
+
+    try {
+      await page.keyboard.press('Control+K');
+      await page.keyboard.type('recoloured');
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              document.querySelector('mx-search-view [role="status"]')!
+                .textContent,
+          ),
+        )
+        .toMatch(/result/u);
+
+      await expect(
+        page.evaluate(() =>
+          [
+            ...document.querySelectorAll('mx-search-view mx-list-link-item'),
+          ].map((item) => [
+            item.getAttribute('href'),
+            item.querySelector('[slot="overline"]')?.textContent.trim(),
+          ]),
+        ),
+      ).resolves.toContainEqual(['/material-x/roadmap/', 'Roadmap']);
+    } finally {
+      await page.context().close();
+    }
+  });
+});

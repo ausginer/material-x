@@ -1,0 +1,33 @@
+# The Work Queue board after the owner made it public, read for S5 on 2026-12-12 by the architect
+
+The board was private when board-probe.txt was read. The owner made it public on 2026-12-12, in answer to the plan's S5-Q1. Run in slot c, with curl and no credential unless stated.
+
+## Visibility
+
+    gh project view 1 --owner ausginer --format json --jq '{public, title, number}'
+    {"number":1,"public":true,"title":"Work Queue"}
+
+## GraphQL without a credential
+
+    curl -X POST https://api.github.com/graphql -d '{"query":"{ organization(login:\"ausginer\"){ projectV2(number:1){ public title } } }"}'
+    HTTP 403
+
+## REST without a credential
+
+    GET https://api.github.com/orgs/ausginer/projectsV2/1
+    HTTP 200, "title": "Work Queue", "public": true, "number": 1
+
+    GET https://api.github.com/orgs/ausginer/projectsV2/1/fields
+    Status: id 446219586, options Waiting on owner, Next, Queued, Not urgent, In progress, Done
+
+    GET https://api.github.com/orgs/ausginer/projectsV2/1/items?per_page=100&fields=446219586
+    HTTP 200, 100 items on the first page, and a "link" header with rel="next" and an "after" cursor
+    an item's keys: id, node_id, project_url, content, content_type, creator, created_at, updated_at, archived_at, item_url, fields
+    an issue item's content holds number, state, state_reason and closed_at, as #40:
+      state closed, state_reason completed, closed_at 2026-11-18T09:43:20Z
+    its fields hold Status: [{"name":"Status","value":"Done"}]
+
+## The unauthenticated limit
+
+    GET https://api.github.com/rate_limit
+    core: limit 60 requests an hour for the address

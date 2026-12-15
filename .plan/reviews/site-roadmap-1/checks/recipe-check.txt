@@ -1,0 +1,22 @@
+The roadmap recipe, run by the reviewer on 2026-12-13 at about 01:20 UTC from packages/site at 4757ea74f, with no credential.
+The unauthenticated limit before the runs: 49/60 remaining.
+
+1. The first entries, into a scratch directory holding a copy of packages/site/roadmap.json:
+   $ node src/roadmap/read-board.ts <scratch>/ok; echo "exit $?"
+   roadmap: 20 issues read into <scratch>/ok/roadmap-reading.json
+   exit 0
+   Compared with the committed packages/site/roadmap-reading.json: date 2026-12-13 in both, and the issues array identical
+   (JSON.stringify equal): #531 and #520 Done, closed, completed on 2026-12-13T00:04:00Z and 00:04:02Z; #174 In progress; #682, #512, #57 Queued;
+   #251, #685, #111, #150 Not urgent; #418 Waiting on owner; #680 #190 #681 #669 #659 #534 #533 #530 #521 Done, closed, completed.
+
+2. Its stop, with a scratch roadmap.json of #174 and #999999:
+   $ node src/roadmap/read-board.ts <scratch>/stop; echo "exit $?"; ls <scratch>/stop
+   roadmap: wrote nothing
+   #999999 isn't on the board
+   exit 1
+   roadmap.json
+
+3. The built page from the committed files (packages/site/dist/roadmap/index.html after the Chromium run):
+   coverage-available">29/36<
+   Navigation drawer: available
+   Segmented buttons: available
