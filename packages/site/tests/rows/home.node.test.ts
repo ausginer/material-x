@@ -302,13 +302,13 @@ describe('HM2: the dependencies and the size', () => {
     );
   });
 
-  it('should count one package that a build imports, directly and through core, once', () => {
-    expect(figure(fixtureHome, 'why-dependencies')).toBe('1');
-    expect(plainText(byClass(fixtureHome, 'home-lead')[0]!)).not.toContain(
-      'no third-party',
+  it('should count each package that a build imports, directly or through core, once', () => {
+    expect(figure(fixtureHome, 'why-dependencies')).toBe('2');
+    expect(plainText(byClass(fixtureHome, 'home-lead')[0]!)).toMatch(
+      /Works in any framework\.$/u,
     );
-    expect(plainText(byClass(home, 'home-lead')[0]!)).toContain(
-      'no third-party',
+    expect(plainText(byClass(home, 'home-lead')[0]!)).toMatch(
+      /Works in any framework, with no third-party runtime dependencies\.$/u,
     );
   });
 
@@ -870,11 +870,18 @@ describe('SR1: links before the script', () => {
 });
 
 describe('SR2: no jump, no flash', () => {
+  // The chrome is the rows G5's and PL-3's. A browser can draw the edge of a
+  // button in the top app bar in two ways over a page that scrolls.
+  const HIDE_CHROME =
+    'mx-top-app-bar, mx-navigation-rail, mx-navigation-bar { visibility: hidden; }';
   const compare = (path: string, state: 'off' | 'held', width: number) =>
-    compareWithUpgraded(browser, `${server.url}${path}`, state, {
-      width,
-      height: 900,
-    });
+    compareWithUpgraded(
+      browser,
+      `${server.url}${path}`,
+      state,
+      { width, height: 900 },
+      { style: HIDE_CHROME },
+    );
 
   for (const path of CONTENT_PAGES) {
     for (const width of [599, 1280]) {

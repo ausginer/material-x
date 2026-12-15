@@ -47,6 +47,10 @@ const [
   readExcerpt(),
   readRoadmap(),
 ]);
+const reach =
+  thirdParty.size === 0
+    ? 'Works in any framework, with no third-party runtime dependencies.'
+    : 'Works in any framework.';
 const largest = Math.max(...sizes.elements.map(({ size }) => size));
 const selectionScript = `(${showStoredSelection.toString()})(${[
   THEME_KEY,
@@ -115,8 +119,7 @@ const TEASER: ReadonlyArray<readonly [Column, string]> = [
   <div class="home-hero">
     <p class="home-lead">
       Generated from Material's own token database, so it keeps up with the
-      spec. Works in any framework
-      {thirdParty.size === 0 && ', with no third-party runtime dependencies'}.
+      spec. {reach}
     </p>
     <div class="home-buttons">
       <mx-link-button size="medium" href={url(GET_STARTED.path)}>
