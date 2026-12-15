@@ -1,0 +1,60 @@
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const show = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const adopt = (h: any, css: string) => { const s = new CSSStyleSheet(); s.replaceSync(css); h.shadowRoot.adoptedStyleSheets.push(s); };
+async function mount(html: string) {
+  document.body.innerHTML = ''; document.body.style.margin = '0'; document.body.style.padding = '0'; scrollTo(0, 0);
+  document.body.innerHTML = html;
+  await nextFrame(); await nextFrame();
+}
+// A fallback that never fits, to take a place in the list.
+const NEVER = '@position-try --never { min-block-size: 5000px; } ';
+const items = (tag: string, c: number) => Array.from({ length: c }, (_, i) => '<' + tag + ' value="' + i + '">Item ' + i + '</' + tag + '>').join('');
+async function select(name: string, css: string, top: number, count: number, lines: string[]) {
+  await mount('<mx-select style="position: fixed; top: ' + top + 'px; left: 20px; inline-size: 200px"><span slot="label">F</span>' + items('mx-option', count) + '</mx-select>');
+  if (css) adopt($('mx-select'), css);
+  $('mx-select').focus(); await userEvent.keyboard('{Enter}'); await wait(700);
+  const m = $('mx-select').shadowRoot.querySelector('.menu'); const cs = getComputedStyle(m);
+  lines.push('select, field top ' + top + ', ' + count + ' options, ' + name + ': menu ' + show(m) + '; min/max-block ' + cs.minBlockSize + '/' + cs.maxBlockSize + '; open ' + m.matches(':popover-open'));
+}
+async function menu(name: string, css: string, bottom: number, count: number, lines: string[]) {
+  await mount('<button popovertarget="m" style="position: fixed; left: 200px; bottom: ' + bottom + 'px; block-size: 24px">More</button><mx-menu id="m">' + items('mx-menu-item', count) + '</mx-menu>');
+  if (css) adopt($('#m'), css);
+  await userEvent.click($('button')); await wait(700);
+  const cs = getComputedStyle($('#m'));
+  lines.push('menu, button ' + bottom + 'px from the bottom, ' + count + ' items, ' + name + ': button ' + show($('button')) + '; menu ' + show($('#m')) + '; min/max-block ' + cs.minBlockSize + '/' + cs.maxBlockSize);
+}
+it('the number of fallbacks that are tried', async () => {
+  await page.viewport(1280, 720);
+  const lines = ['# fallback-limit ' + navigator.userAgent];
+  await select('as shipped', '', 580, 60, lines);
+  for (let before = 0; before <= 8; before++) {
+    const list = [...Array.from({ length: before }, () => '--never'), '--shrunk flip-block'].join(', ');
+    await select('--shrunk flip-block in place ' + (before + 1) + ' of the list', NEVER + '.menu { position-try-fallbacks: ' + list + '; }', 580, 60, lines);
+  }
+  const short = 'flip-block, --shrunk, --shrunk flip-block, --fit';
+  for (const [top, count] of [[580, 60], [580, 14], [580, 12], [500, 60], [624, 60], [100, 60]] as const) {
+    await select('as shipped', '', top, count, lines);
+    await select('the list "' + short + '"', '.menu { position-try-fallbacks: ' + short + '; }', top, count, lines);
+  }
+  // Neither side has room for three options.
+  await page.viewport(1280, 260);
+  await select('as shipped, in a window 260px high', '', 100, 60, lines);
+  await select('the list "' + short + '", in a window 260px high', '.menu { position-try-fallbacks: ' + short + '; }', 100, 60, lines);
+  await page.viewport(1280, 720);
+  await menu('as shipped', '', 40, 15, lines);
+  for (let before = 0; before <= 8; before++) {
+    const list = [...Array.from({ length: before }, () => '--never'), '--up'].join(', ');
+    await menu('a shrunk place above in place ' + (before + 1) + ' of the list', NEVER + '@position-try --up { position-area: block-start span-inline-end; max-block-size: 100%; min-block-size: 136px; } :host { position-try-fallbacks: ' + list + '; }', 40, 15, lines);
+  }
+  const S = '@position-try --room { max-block-size: 100%; min-block-size: 136px; } :host { position-try-fallbacks: flip-block, --room, --room flip-block, --fit; }';
+  for (const [bottom, count] of [[40, 8], [40, 15], [350, 30], [600, 30], [40, 2]] as const) await menu('the list "flip-block, --room, --room flip-block, --fit"', S, bottom, count, lines);
+  document.body.innerHTML = '';
+  console.log(lines.join('\n'));
+}, 240_000);

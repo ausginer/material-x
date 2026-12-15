@@ -1,0 +1,66 @@
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const show = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const adopt = (h: any, css: string) => { const s = new CSSStyleSheet(); s.replaceSync(css); h.shadowRoot.adoptedStyleSheets.push(s); };
+async function mount(html: string) {
+  document.body.innerHTML = ''; document.body.style.margin = '0'; document.body.style.padding = '0'; scrollTo(0, 0);
+  document.body.innerHTML = html;
+  await nextFrame(); await nextFrame();
+}
+const items = (tag: string, c: number) => Array.from({ length: c }, (_, i) => '<' + tag + ' value="' + i + '">Item ' + i + '</' + tag + '>').join('');
+async function select(name: string, css: string, top: number, count: number, lines: string[]) {
+  await mount('<mx-select style="position: fixed; top: ' + top + 'px; left: 20px; inline-size: 200px"><span slot="label">F</span>' + items('mx-option', count) + '</mx-select>');
+  if (css) adopt($('mx-select'), css);
+  $('mx-select').focus(); await userEvent.keyboard('{Enter}'); await wait(700);
+  const m = $('mx-select').shadowRoot.querySelector('.menu'); const cs = getComputedStyle(m);
+  lines.push('select, field top ' + top + ', ' + count + ' options, ' + name + ': menu ' + show(m) + '; min/max-block ' + cs.minBlockSize + '/' + cs.maxBlockSize + '; open ' + m.matches(':popover-open'));
+}
+async function menu(name: string, css: string, bottom: number, count: number, lines: string[]) {
+  await mount('<button popovertarget="m" style="position: fixed; left: 200px; bottom: ' + bottom + 'px; block-size: 24px">More</button><mx-menu id="m">' + items('mx-menu-item', count) + '</mx-menu>');
+  if (css) adopt($('#m'), css);
+  await userEvent.click($('button')); await wait(700);
+  const cs = getComputedStyle($('#m'));
+  lines.push('menu, button ' + bottom + 'px from the bottom, ' + count + ' items, ' + name + ': button ' + show($('button')) + '; menu ' + show($('#m')) + '; min/max-block ' + cs.minBlockSize + '/' + cs.maxBlockSize);
+}
+
+const ROOM = 'calc(3 * var(--_menu-item-height) + 2 * var(--_menu-container-padding-block))';
+const FIVE = 'flip-block, flip-inline, flip-block flip-inline, --fit, --fit flip-inline';
+const SEL = '@position-try --fit { min-block-size: 0; } .menu { max-block-size: 100%; min-block-size: ' + ROOM + '; position-try-fallbacks: ' + FIVE + '; }';
+const MEN = '@position-try --fit { min-block-size: 0; } :host { max-block-size: 100%; min-block-size: ' + ROOM + '; position-try-fallbacks: ' + FIVE + '; }';
+async function end(tag: string, css: string, bottom: number, count: number, lines: string[]) {
+  const wide = items(tag === 'select' ? 'mx-option' : 'mx-menu-item', count).replace('>Item 0', ' style="inline-size: 300px; box-sizing: border-box">Item 0');
+  await mount(tag === 'select'
+    ? '<mx-select style="position: fixed; bottom: ' + bottom + 'px; right: 10px; inline-size: 200px"><span slot="label">F</span>' + wide + '</mx-select>'
+    : '<button popovertarget="m" style="position: fixed; right: 10px; bottom: ' + bottom + 'px; block-size: 24px; inline-size: 60px">More</button><mx-menu id="m">' + wide + '</mx-menu>');
+  const host = tag === 'select' ? $('mx-select') : $('#m'); adopt(host, css);
+  if (tag === 'select') { host.focus(); await userEvent.keyboard('{Enter}'); } else await userEvent.click($('button'));
+  await wait(700);
+  const m = tag === 'select' ? host.shadowRoot.querySelector('.menu') : host;
+  const a = tag === 'select' ? host.shadowRoot.querySelector('.notched-outline') : $('button');
+  lines.push(tag + ' at the window\'s inline end, ' + bottom + 'px from the bottom, ' + count + ' items, sized on the base place: anchor ' + show(a) + '; menu ' + show(m));
+}
+async function keep(lines: string[], css: string, name: string) {
+  await mount('<mx-select style="position: fixed; top: 332px; left: 20px; inline-size: 200px"><span slot="label">F</span>' + items('mx-option', 60) + '</mx-select>');
+  if (css) adopt($('mx-select'), css);
+  $('mx-select').focus(); await userEvent.keyboard('{Enter}'); await wait(700); await userEvent.keyboard('{End}'); await wait(700);
+  const s = $('mx-select').shadowRoot.querySelector('.menu slot');
+  lines.push('select, field top 332, 60 options, ' + name + ', after End: menu ' + show($('mx-select').shadowRoot.querySelector('.menu')) + '; scroll position ' + n(s.scrollTop) + ' of ' + n(s.scrollHeight - s.clientHeight));
+}
+it('the menu sized on its base place', async () => {
+  await page.viewport(1280, 720);
+  const lines = ['# base-size ' + navigator.userAgent];
+  for (const [top, count] of [[580, 60], [580, 14], [580, 12], [500, 60], [500, 8], [624, 60], [100, 60], [100, 8]] as const) await select('sized on the base place', SEL, top, count, lines);
+  for (const [bottom, count] of [[40, 8], [40, 15], [350, 30], [200, 8], [600, 30]] as const) await menu('sized on the base place', MEN, bottom, count, lines);
+  for (const [tag, css] of [['select', SEL], ['menu', MEN]] as const) for (const [bottom, count] of [[400, 5], [400, 60], [40, 5], [40, 60]] as const) await end(tag, css, bottom, count, lines);
+  await keep(lines, '', 'as shipped'); await keep(lines, SEL, 'sized on the base place');
+  await page.viewport(1280, 260);
+  await select('sized on the base place, in a window 260px high', SEL, 100, 60, lines);
+  document.body.innerHTML = '';
+  console.log(lines.join('\n'));
+}, 240_000);
