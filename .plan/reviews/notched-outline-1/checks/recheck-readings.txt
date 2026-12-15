@@ -1,0 +1,330 @@
+Read on 2026-12-15 at b4ac1d715, one engine at a time, while other slots' sessions ran. Sizes are in px.
+
+1. probes/recheck-room.browser.test.ts.txt: an outlined element sized by its content against the filled one with the same content.
+   4 labels, 5 values, 8 sets of prefix, suffix and icons, 4 counters, 2 supporting texts, in 10 kinds of container: a flex row, a flex
+   column, an inline block, a float, an absolute box, an auto grid column, width: max-content, right-to-left, zoom 1.25, and a 30px input
+   line height (font). pastLabel: wider than the filled one by more than the label at rest. supportLines, counterLines: another height of
+   that text. narrowest, widest: the outlined width less the filled one.
+
+== chromium
+  field counter: cases 12800, higher 0, lower 1280, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.3
+  field support: cases 6400, higher 0, lower 640, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.8
+  field both: cases 3200, higher 0, lower 320, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.8
+  field none: cases 3200, higher 0, lower 320, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 390.8
+  select none: cases 400, higher 0, lower 40, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.8
+  select support: cases 800, higher 0, lower 80, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.8
+  each violation's kind and container: lower in font
+  in a flex row only 1, 15 or 60 wider than the filled element:
+    counter +1: cases 640, higher 0, lower 0, narrower 0
+    support +1: cases 360, higher 0, lower 0, narrower 0
+    both +1: cases 160, higher 0, lower 0, narrower 0
+    counter +15: cases 640, higher 0, lower 0, narrower 0
+    support +15: cases 360, higher 0, lower 0, narrower 0
+    both +15: cases 160, higher 0, lower 0, narrower 0
+    counter +60: cases 640, higher 0, lower 0, narrower 0
+    support +60: cases 360, higher 0, lower 0, narrower 0
+    both +60: cases 160, higher 0, lower 0, narrower 0
+  neither text, label "Email address", no value, "A" and "Ann": 180 sets, of another width with the value: longpre 241.05/250.98/269.66; longpre 301.06/313.73/337.08
+  typed, 28 characters, with the counter's text changing at each:
+    mx-text-field | filled | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 89.19 | 89.19 | 105.72 | 257.03
+    mx-text-field | filled | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.64 | 159.64 | 176.17 | 278.8
+    mx-text-field | filled | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 257.03
+    mx-text-field | filled | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 206.95 | 262.78
+    mx-text-field | outlined | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 133.33 | 133.33 | 133.33 | 257.03
+    mx-text-field | outlined | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 266.25 | 266.25 | 266.25 | 332.34
+    mx-text-field | outlined | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 301.67
+    mx-text-field | outlined | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 212.83 | 364.14
+    mx-multiline-text-field | filled | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 89.19 | 89.19 | 105.72 | 257.03
+    mx-multiline-text-field | filled | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.64 | 159.64 | 176.17 | 278.78
+    mx-multiline-text-field | filled | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 257.03
+    mx-multiline-text-field | filled | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 206.95 | 262.8
+    mx-multiline-text-field | outlined | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 133.33 | 133.33 | 133.33 | 257.03
+    mx-multiline-text-field | outlined | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 266.25 | 266.25 | 266.25 | 332.34
+    mx-multiline-text-field | outlined | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 301.67
+    mx-multiline-text-field | outlined | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 212.83 | 364.14
+  "Email address", widths for no value, "Ann", "Ann Smith-Jones" and one of 42 characters; and the gap between a prefix and the value:
+    widths | Supporting text | - | filled | 120.28 134.59 184.28 375.05
+    widths | Supporting text | - | outlined | 140.11 168.72 268.11 482.16
+    widths | - | - | filled | 33 61.61 161 375.05
+    widths | - | - | outlined | 139.11 139.11 161 375.05
+    widths | - | 0/100 | filled | 82.44 96.73 161 375.05
+    widths | - | 0/100 | outlined | 189.05 189.05 199.98 375.05
+    prefix to value | 300 | - | filled | 2 | outlined | 2
+    prefix to value | 300 | Required | filled | 2.86 | outlined | 2
+    prefix to value | 300 | Supporting text | filled | 8.98 | outlined | 2
+    prefix to value | 200 | - | filled | 2 | outlined | 2
+    prefix to value | 200 | Required | filled | 2.86 | outlined | 2
+    prefix to value | 200 | Supporting text | filled | 8.98 | outlined | 2
+    prefix to value | content | - | filled | 2 | outlined | 2
+    prefix to value | content | Required | filled | 2.86 | outlined | 2
+    prefix to value | content | Supporting text | filled | 8.98 | outlined | 2
+
+== firefox
+  field counter: cases 12800, higher 0, lower 1280, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 392.19
+  field support: cases 6400, higher 0, lower 640, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 392.19
+  field both: cases 3200, higher 0, lower 320, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 392.19
+  field none: cases 3200, higher 0, lower 320, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 392.19
+  select none: cases 400, higher 0, lower 40, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 392.18
+  select support: cases 800, higher 0, lower 80, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 392.18
+  each violation's kind and container: lower in font
+  in a flex row only 1, 15 or 60 wider than the filled element:
+    counter +1: cases 640, higher 0, lower 0, narrower 0
+    support +1: cases 360, higher 0, lower 0, narrower 0
+    both +1: cases 160, higher 0, lower 0, narrower 0
+    counter +15: cases 640, higher 0, lower 0, narrower 0
+    support +15: cases 360, higher 0, lower 0, narrower 0
+    both +15: cases 160, higher 0, lower 0, narrower 0
+    counter +60: cases 640, higher 0, lower 0, narrower 0
+    support +60: cases 360, higher 0, lower 0, narrower 0
+    both +60: cases 160, higher 0, lower 0, narrower 0
+  neither text, label "Email address", no value, "A" and "Ann": 180 sets, of another width with the value: longpre 240.02/250.95/269.62; longpre 300.23/313.92/337.28
+  typed, 28 characters, with the counter's text changing at each:
+    mx-text-field | filled | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 88.72 | 88.72 | 105.75 | 257.03
+    mx-text-field | filled | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.22 | 159.22 | 176.25 | 278.88
+    mx-text-field | filled | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 119.82 | 119.82 | 136.85 | 257.03
+    mx-text-field | filled | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 207.08 | 207.08 | 207.08 | 262.88
+    mx-text-field | outlined | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 133.35 | 133.35 | 133.35 | 257.03
+    mx-text-field | outlined | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 266.27 | 266.27 | 266.27 | 332.42
+    mx-text-field | outlined | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 119.82 | 119.82 | 136.85 | 301.67
+    mx-text-field | outlined | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 207.08 | 207.08 | 212.8 | 364.08
+    mx-multiline-text-field | filled | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 88.72 | 88.72 | 105.75 | 257.03
+    mx-multiline-text-field | filled | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.22 | 159.22 | 176.25 | 278.88
+    mx-multiline-text-field | filled | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 119.82 | 119.82 | 136.85 | 257.03
+    mx-multiline-text-field | filled | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 207.08 | 207.08 | 207.08 | 262.88
+    mx-multiline-text-field | outlined | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 133.35 | 133.35 | 133.35 | 257.03
+    mx-multiline-text-field | outlined | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 266.27 | 266.27 | 266.27 | 332.42
+    mx-multiline-text-field | outlined | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 119.82 | 119.82 | 136.85 | 301.67
+    mx-multiline-text-field | outlined | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 207.08 | 207.08 | 212.8 | 364.08
+  "Email address", widths for no value, "Ann", "Ann Smith-Jones" and one of 42 characters; and the gap between a prefix and the value:
+    widths | Supporting text | - | filled | 119.82 134.62 184.3 375.03
+    widths | Supporting text | - | outlined | 139.05 168.65 268.03 482.08
+    widths | - | - | filled | 32 61.6 160.98 375.03
+    widths | - | - | outlined | 139.05 139.05 160.98 375.03
+    widths | - | 0/100 | filled | 81.95 96.75 160.98 375.03
+    widths | - | 0/100 | outlined | 189 189 199.97 375.03
+    prefix to value | 300 | - | filled | 2 | outlined | 2
+    prefix to value | 300 | Required | filled | 2.87 | outlined | 2
+    prefix to value | 300 | Supporting text | filled | 8.98 | outlined | 2
+    prefix to value | 200 | - | filled | 2 | outlined | 2
+    prefix to value | 200 | Required | filled | 2.87 | outlined | 2
+    prefix to value | 200 | Supporting text | filled | 8.98 | outlined | 2
+    prefix to value | content | - | filled | 2 | outlined | 2
+    prefix to value | content | Required | filled | 2.87 | outlined | 2
+    prefix to value | content | Supporting text | filled | 8.98 | outlined | 2
+
+== webkit
+  field counter: cases 12800, higher 0, lower 1280, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.18
+  field support: cases 6400, higher 0, lower 640, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.8
+  field both: cases 3200, higher 0, lower 320, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.8
+  field none: cases 3200, higher 0, lower 320, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 390.55
+  select none: cases 400, higher 0, lower 40, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.8
+  select support: cases 800, higher 0, lower 80, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 391.8
+  each violation's kind and container: lower in font
+  in a flex row only 1, 15 or 60 wider than the filled element:
+    counter +1: cases 640, higher 0, lower 0, narrower 0
+    support +1: cases 360, higher 0, lower 0, narrower 0
+    both +1: cases 160, higher 0, lower 0, narrower 0
+    counter +15: cases 640, higher 0, lower 0, narrower 0
+    support +15: cases 360, higher 0, lower 0, narrower 0
+    both +15: cases 160, higher 0, lower 0, narrower 0
+    counter +60: cases 640, higher 0, lower 0, narrower 0
+    support +60: cases 360, higher 0, lower 0, narrower 0
+    both +60: cases 160, higher 0, lower 0, narrower 0
+  neither text, label "Email address", no value, "A" and "Ann": 180 sets, of another width with the value: longpre 241.05/250.98/269.66; longpre 301.31/313.73/337.08
+  typed, 28 characters, with the counter's text changing at each:
+    mx-text-field | filled | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 89.19 | 89.19 | 105.72 | 257.03
+    mx-text-field | filled | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.64 | 159.64 | 176.17 | 278.8
+    mx-text-field | filled | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 257.03
+    mx-text-field | filled | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 206.95 | 262.78
+    mx-text-field | outlined | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 133.33 | 133.33 | 133.33 | 257.03
+    mx-text-field | outlined | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 266.25 | 266.25 | 266.25 | 332.34
+    mx-text-field | outlined | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 301.67
+    mx-text-field | outlined | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 212.83 | 364.14
+    mx-multiline-text-field | filled | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 89.19 | 89.19 | 105.72 | 257.03
+    mx-multiline-text-field | filled | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.64 | 159.64 | 176.17 | 278.78
+    mx-multiline-text-field | filled | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 257.03
+    mx-multiline-text-field | filled | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 206.95 | 262.8
+    mx-multiline-text-field | outlined | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 133.33 | 133.33 | 133.33 | 257.03
+    mx-multiline-text-field | outlined | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 266.25 | 266.25 | 266.25 | 332.34
+    mx-multiline-text-field | outlined | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 301.67
+    mx-multiline-text-field | outlined | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 212.83 | 364.14
+  "Email address", widths for no value, "Ann", "Ann Smith-Jones" and one of 42 characters; and the gap between a prefix and the value:
+    widths | Supporting text | - | filled | 120.28 134.59 184.28 375.05
+    widths | Supporting text | - | outlined | 140.11 168.72 268.11 482.16
+    widths | - | - | filled | 33 61.61 161 375.05
+    widths | - | - | outlined | 139.11 139.11 161 375.05
+    widths | - | 0/100 | filled | 82.44 96.73 161 375.05
+    widths | - | 0/100 | outlined | 189.05 189.05 199.98 375.05
+    prefix to value | 300 | - | filled | 2 | outlined | 2
+    prefix to value | 300 | Required | filled | 2.86 | outlined | 2
+    prefix to value | 300 | Supporting text | filled | 8.98 | outlined | 2
+    prefix to value | 200 | - | filled | 2 | outlined | 2
+    prefix to value | 200 | Required | filled | 2.86 | outlined | 2
+    prefix to value | 200 | Supporting text | filled | 8.98 | outlined | 2
+    prefix to value | content | - | filled | 2 | outlined | 2
+    prefix to value | content | Required | filled | 2.86 | outlined | 2
+    prefix to value | content | Supporting text | filled | 8.98 | outlined | 2
+
+== chromium, material-x's src of 325b52aae
+  field counter: cases 12800, higher 0, lower 1280, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 221.92
+  field support: cases 6400, higher 0, lower 640, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 174.62
+  field both: cases 3200, higher 0, lower 320, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 104.26
+  field none: cases 3200, higher 0, lower 320, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 283.84
+  select none: cases 400, higher 0, lower 40, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 239.84
+  select support: cases 800, higher 0, lower 80, narrower 0, pastLabel 0, supportLines 0, counterLines 0, narrowest 0, widest 130.12
+  each violation's kind and container: lower in font
+  in a flex row only 1, 15 or 60 wider than the filled element:
+    counter +1: cases 640, higher 0, lower 0, narrower 0
+    support +1: cases 360, higher 0, lower 0, narrower 0
+    both +1: cases 160, higher 0, lower 0, narrower 0
+    counter +15: cases 640, higher 0, lower 0, narrower 0
+    support +15: cases 360, higher 0, lower 0, narrower 0
+    both +15: cases 160, higher 0, lower 0, narrower 0
+    counter +60: cases 640, higher 0, lower 0, narrower 0
+    support +60: cases 360, higher 0, lower 0, narrower 0
+    both +60: cases 160, higher 0, lower 0, narrower 0
+  neither text, label "Email address", no value, "A" and "Ann": 180 sets, of another width with the value: longpre 241.05/250.98/269.66; longsuf 186.53/196.47/215.14; all 158.81/168.75/187.42; longpre 301.06/313.73/337.08; longsuf 232.91/245.58/268.92; all 198.27/210.94/234.28; lead 104/114.94/133.61; lead 130/143.67/167.02
+  typed, 28 characters, with the counter's text changing at each:
+    mx-text-field | filled | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 89.19 | 89.19 | 105.72 | 257.03
+    mx-text-field | filled | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.64 | 159.64 | 176.17 | 278.8
+    mx-text-field | filled | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 257.03
+    mx-text-field | filled | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 206.95 | 262.78
+    mx-text-field | outlined | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 89.19 | 89.19 | 105.72 | 257.03
+    mx-text-field | outlined | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.64 | 159.64 | 176.17 | 278.8
+    mx-text-field | outlined | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 257.03
+    mx-text-field | outlined | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 206.95 | 262.78
+    mx-multiline-text-field | filled | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 89.19 | 89.19 | 105.72 | 257.03
+    mx-multiline-text-field | filled | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.64 | 159.64 | 176.17 | 278.78
+    mx-multiline-text-field | filled | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 257.03
+    mx-multiline-text-field | filled | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 206.95 | 262.8
+    mx-multiline-text-field | outlined | Name |  | 0 / 100 | heights | 76 | counter heights | 16 | widths | 89.19 | 89.19 | 105.72 | 257.03
+    mx-multiline-text-field | outlined | Email address |  | 0 of 100 characters | heights | 76 | counter heights | 16 | widths | 159.64 | 159.64 | 176.17 | 278.78
+    mx-multiline-text-field | outlined | Name | Supporting text |  | heights | 76 | counter heights | 0 | widths | 120.28 | 120.28 | 136.83 | 257.03
+    mx-multiline-text-field | outlined | Email address | At least 8 characters | 0 / 100 | heights | 76 | counter heights | 16 | widths | 206.95 | 206.95 | 206.95 | 262.8
+  "Email address", widths for no value, "Ann", "Ann Smith-Jones" and one of 42 characters; and the gap between a prefix and the value:
+    widths | Supporting text | - | filled | 120.28 134.59 184.28 375.05
+    widths | Supporting text | - | outlined | 120.28 134.59 184.28 375.05
+    widths | - | - | filled | 33 61.61 161 375.05
+    widths | - | - | outlined | 105.33 105.33 161 375.05
+    widths | - | 0/100 | filled | 82.44 96.73 161 375.05
+    widths | - | 0/100 | outlined | 105.33 105.33 161 375.05
+    prefix to value | 300 | - | filled | 2 | outlined | 2
+    prefix to value | 300 | Required | filled | 2.86 | outlined | 2.86
+    prefix to value | 300 | Supporting text | filled | 8.98 | outlined | 8.98
+    prefix to value | 200 | - | filled | 2 | outlined | 2
+    prefix to value | 200 | Required | filled | 2.86 | outlined | 2.86
+    prefix to value | 200 | Supporting text | filled | 8.98 | outlined | 8.98
+    prefix to value | content | - | filled | 2 | outlined | 2
+    prefix to value | content | Required | filled | 2.86 | outlined | 2.86
+    prefix to value | content | Supporting text | filled | 8.98 | outlined | 8.98
+
+2. probes/recheck-arrow.browser.test.ts.txt, Chromium: the arrow's column of a select without a value, by width, label, supporting text and
+   leading icon. Here it is 40 in all 56 cases, filled and outlined. With material-x's src of 325b52aae:
+    300 | Name | - | - | filled | 40 | outlined | 40
+    300 | Name | Supporting text | - | filled | 40 | outlined | 40
+    300 | Name | - | lead | filled | 40 | outlined | 40
+    300 | Name | Supporting text | lead | filled | 40 | outlined | 40
+    300 | Fruit | - | - | filled | 40 | outlined | 40
+    300 | Fruit | Supporting text | - | filled | 40 | outlined | 40
+    300 | Fruit | - | lead | filled | 40 | outlined | 40
+    300 | Fruit | Supporting text | lead | filled | 40 | outlined | 40
+    300 | A label here | - | - | filled | 40 | outlined | 48.02
+    300 | A label here | Supporting text | - | filled | 40 | outlined | 40
+    300 | A label here | - | lead | filled | 40 | outlined | 40
+    300 | A label here | Supporting text | lead | filled | 40 | outlined | 40
+    300 | Email address | - | - | filled | 40 | outlined | 52.45
+    300 | Email address | Supporting text | - | filled | 40 | outlined | 40
+    300 | Email address | - | lead | filled | 40 | outlined | 40
+    300 | Email address | Supporting text | lead | filled | 40 | outlined | 40
+    300 | First and last name | - | - | filled | 40 | outlined | 62.11
+    300 | First and last name | Supporting text | - | filled | 40 | outlined | 40
+    300 | First and last name | - | lead | filled | 40 | outlined | 46.58
+    300 | First and last name | Supporting text | lead | filled | 40 | outlined | 40
+    300 | A label that is as long as it | - | - | filled | 40 | outlined | 75.84
+    300 | A label that is as long as it | Supporting text | - | filled | 40 | outlined | 46.58
+    300 | A label that is as long as it | - | lead | filled | 40 | outlined | 56.89
+    300 | A label that is as long as it | Supporting text | lead | filled | 40 | outlined | 43.94
+    300 | A label that is as long as the whole field | - | - | filled | 40 | outlined | 101.09
+    300 | A label that is as long as the whole field | Supporting text | - | filled | 40 | outlined | 71.84
+    300 | A label that is as long as the whole field | - | lead | filled | 40 | outlined | 75.83
+    300 | A label that is as long as the whole field | Supporting text | lead | filled | 40 | outlined | 62.88
+    200 | Name | - | - | filled | 40 | outlined | 40
+    200 | Name | Supporting text | - | filled | 40 | outlined | 40
+    200 | Name | - | lead | filled | 40 | outlined | 40
+    200 | Name | Supporting text | lead | filled | 40 | outlined | 40
+    200 | Fruit | - | - | filled | 40 | outlined | 40
+    200 | Fruit | Supporting text | - | filled | 40 | outlined | 40
+    200 | Fruit | - | lead | filled | 40 | outlined | 40
+    200 | Fruit | Supporting text | lead | filled | 40 | outlined | 40
+    200 | A label here | - | - | filled | 40 | outlined | 48.02
+    200 | A label here | Supporting text | - | filled | 40 | outlined | 40
+    200 | A label here | - | lead | filled | 40 | outlined | 40
+    200 | A label here | Supporting text | lead | filled | 40 | outlined | 40
+    200 | Email address | - | - | filled | 40 | outlined | 52.45
+    200 | Email address | Supporting text | - | filled | 40 | outlined | 40
+    200 | Email address | - | lead | filled | 40 | outlined | 40
+    200 | Email address | Supporting text | lead | filled | 40 | outlined | 40
+    200 | First and last name | - | - | filled | 40 | outlined | 62.11
+    200 | First and last name | Supporting text | - | filled | 40 | outlined | 40
+    200 | First and last name | - | lead | filled | 40 | outlined | 46.58
+    200 | First and last name | Supporting text | lead | filled | 40 | outlined | 40
+    200 | A label that is as long as it | - | - | filled | 40 | outlined | 75.84
+    200 | A label that is as long as it | Supporting text | - | filled | 40 | outlined | 46.58
+    200 | A label that is as long as it | - | lead | filled | 40 | outlined | 56.89
+    200 | A label that is as long as it | Supporting text | lead | filled | 40 | outlined | 43.94
+    200 | A label that is as long as the whole field | - | - | filled | 40 | outlined | 101.09
+    200 | A label that is as long as the whole field | Supporting text | - | filled | 40 | outlined | 71.84
+    200 | A label that is as long as the whole field | - | lead | filled | 40 | outlined | 75.83
+    200 | A label that is as long as the whole field | Supporting text | lead | filled | 40 | outlined | 62.88
+
+3. probes/recheck-own-width.browser.test.ts.txt. own: elements 300, 200 and 120 wide, each beside one in which the rule of 98345884e is
+   undone; ownMoved: those with any part's box elsewhere by more than 0.05. rest: the label at rest of an element sized by its content,
+   restPast: those that end past the start of the suffix's and trailing icon's columns or the padding; the same beside a leading icon and a supporting text.
+    chromium: own 4104, ownMoved 0, rest 339, restPast 0, restLeadSupport 117, restLeadSupportPast 21, worstPast 74.15625
+    firefox: own 4104, ownMoved 0, rest 339, restPast 0, restLeadSupport 117, restLeadSupportPast 21, worstPast 74.20002746582031
+    webkit: own 4104, ownMoved 0, rest 339, restPast 0, restLeadSupport 117, restLeadSupportPast 21, worstPast 74.1484375
+
+4. probes/recheck-fields.astro.txt, a section added to packages/site/tests/fixture/pass/pages/fields.astro, with tests/rows/snapshot-fixture.node.test.ts:
+== chromium: Tests  1 failed | 44 passed (45)
+    ✓ |rows| tests/rows/snapshot-fixture.node.test.ts:261 > PL-2: one tree, on the fixture > should upgrade each root of /fields/ to the root of the page without the snapshot 421ms
+    ✓ |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /fields/, off, as upgraded 590ms
+    ✓ |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /fields/, held, as upgraded 611ms
+    ✓ |rows| tests/rows/snapshot-fixture.node.test.ts:339 > PL-4: the upgrade, on the fixture > should keep the layout of /fields/ with the containers defined first 217ms
+    ✓ |rows| tests/rows/snapshot-fixture.node.test.ts:339 > PL-4: the upgrade, on the fixture > should keep the layout of /fields/ with the items defined first 243ms
+    ✓ |rows| tests/rows/snapshot-fixture.node.test.ts:375 > #748: the notch of an outlined field, on the fixture > should give each outlined field a notch, off 199ms
+    ✓ |rows| tests/rows/snapshot-fixture.node.test.ts:375 > #748: the notch of an outlined field, on the fixture > should give each outlined field a notch, held 214ms
+    ✓ |rows| tests/rows/snapshot-fixture.node.test.ts:375 > #748: the notch of an outlined field, on the fixture > should give each outlined field a notch, on 277ms
+    × |rows| tests/rows/snapshot-fixture.node.test.ts:397 > #748: the notch of an outlined field, on the fixture > should serialize the same root for two fields that differ in their label's length 31ms
+== firefox: Tests  1 failed | 44 passed (45)
+    ✓ |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:261 > PL-2: one tree, on the fixture > should upgrade each root of /fields/ to the root of the page without the snapshot 1364ms
+    ✓ |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /fields/, off, as upgraded 549ms
+    ✓ |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /fields/, held, as upgraded 583ms
+    ✓ |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:339 > PL-4: the upgrade, on the fixture > should keep the layout of /fields/ with the containers defined first 332ms
+    ✓ |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:339 > PL-4: the upgrade, on the fixture > should keep the layout of /fields/ with the items defined first 330ms
+    ✓ |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:375 > #748: the notch of an outlined field, on the fixture > should give each outlined field a notch, off 269ms
+    ✓ |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:375 > #748: the notch of an outlined field, on the fixture > should give each outlined field a notch, held 299ms
+    ✓ |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:375 > #748: the notch of an outlined field, on the fixture > should give each outlined field a notch, on 484ms
+    × |rows/firefox| tests/rows/snapshot-fixture.node.test.ts:397 > #748: the notch of an outlined field, on the fixture > should serialize the same root for two fields that differ in their label's length 52ms
+== webkit: Tests  1 failed | 44 passed (45)
+    ✓ |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:261 > PL-2: one tree, on the fixture > should upgrade each root of /fields/ to the root of the page without the snapshot 737ms
+    ✓ |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /fields/, off, as upgraded 953ms
+    ✓ |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /fields/, held, as upgraded 806ms
+    ✓ |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:339 > PL-4: the upgrade, on the fixture > should keep the layout of /fields/ with the containers defined first 445ms
+    ✓ |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:339 > PL-4: the upgrade, on the fixture > should keep the layout of /fields/ with the items defined first 483ms
+    ✓ |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:375 > #748: the notch of an outlined field, on the fixture > should give each outlined field a notch, off 346ms
+    ✓ |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:375 > #748: the notch of an outlined field, on the fixture > should give each outlined field a notch, held 618ms
+    ✓ |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:375 > #748: the notch of an outlined field, on the fixture > should give each outlined field a notch, on 600ms
+    × |rows/webkit| tests/rows/snapshot-fixture.node.test.ts:397 > #748: the notch of an outlined field, on the fixture > should serialize the same root for two fields that differ in their label's length 46ms
+   The failed row counts the fields of the page and compares all of a kind, with and without the texts. Compared by kind and texts instead,
+   [kind and states, fields, label texts, different roots, bytes]:
+    ["mx-text-field outlined has-label",4,2,1,14964]
+    ["mx-multiline-text-field outlined has-label",4,2,1,14987]
+    ["mx-select outlined has-label has-default",6,2,1,25735]
+    ["mx-text-field has-label",2,2,1,14964]
+    ["mx-text-field outlined has-label has-support",2,2,1,15011]
+    ["mx-multiline-text-field outlined has-label has-support",2,2,1,15034]
+    ["mx-select outlined has-label has-support has-default",4,2,1,25755]
+    ["mx-text-field outlined has-label has-counter",2,2,1,15011]
+    ["mx-multiline-text-field outlined has-label has-counter",2,2,1,15034]
+    ["mx-text-field outlined has-label has-support has-counter",2,2,1,15039]
+    ["mx-multiline-text-field outlined has-label has-support has-counter",2,2,1,15062]

@@ -1,0 +1,42 @@
+// node read.node.ts <readings.json>: summarizes one engine's readings of one source.
+import { readFileSync } from 'node:fs';
+type Box = [number, number, number];
+const { rows } = JSON.parse(readFileSync(process.argv[2]!, 'utf8'));
+const W = 0, H = 1, INPUT = 2, SUPPORT = 3, COUNTER = 4, LEAD = 5, TRAIL = 6, PREFIX = 7, SUFFIX = 8, LABEL = 9;
+const count = rows[0].r.length;
+const NAMES = count === 2 ? ['filled', 'main'] : ['filled', 'branch', 'every', 'texts'];
+const moved = (a: any, b: any) => Array.isArray(a) && Array.isArray(b) && (Math.abs(a[0] - b[0]) > 0.6 || Math.abs(a[1] - b[1]) > 0.6);
+for (let v = 1; v < count; v++) {
+  const fit = rows.filter((r: any) => r.mode === 'fit');
+  const s = { cases: fit.length, higher: 0, lower: 0, narrower: 0, pastFilledPlusLabel: 0, restLabelPastEnd: 0, 'of them without support': 0 };
+  let width = 0, filled = 0, widest = 0;
+  for (const { tag, ex, k, r } of fit) {
+    const f = r[0], x = r[v];
+    if (x[H] > f[H] + 0.6) s.higher++;
+    if (x[H] < f[H] - 0.6) s.lower++;
+    if (x[W] < f[W] - 0.6) s.narrower++;
+    const label = k[3] ? x[12] : x[LABEL][1];
+    if (x[W] > f[W] + label + 0.6) s.pastFilledPlusLabel++;
+    width += x[W]; filled += f[W]; widest = Math.max(widest, x[W] - f[W]);
+    const end = /trail|all/.test(ex) ? x[TRAIL][0] + 16 : x[W] - (tag === 'mx-select' ? 52 : 16);
+    if (!k[3] && x[LABEL][0] + x[LABEL][1] > end + 0.6) { s.restLabelPastEnd++; if (!k[1]) s['of them without support']++; }
+  }
+  console.log(NAMES[v] + ', width from the content, room:', JSON.stringify(s), 'mean width', (width / fit.length).toFixed(1), 'filled', (filled / fit.length).toFixed(1), 'widest over filled', widest.toFixed(1));
+  const bare = fit.filter((r: any) => !r.k[1] && !r.k[2]);
+  console.log('    neither text: mean width', (bare.reduce((n: number, r: any) => n + r.r[v][W], 0) / bare.length).toFixed(1));
+  const own = rows.filter((r: any) => r.mode[0] === 'w');
+  const o: Record<string, number> = { cases: own.length, height: 0, input: 0, support: 0, counter: 0, lead: 0, trail: 0, prefix: 0, suffix: 0, 'input without prefix and support together': 0 };
+  let most = 0;
+  for (const { ex, k, r } of own) {
+    const f = r[0], x = r[v];
+    if (Math.abs(x[H] - f[H]) > 0.6) o['height']!++;
+    for (const [n, i] of [['input', INPUT], ['support', SUPPORT], ['counter', COUNTER], ['lead', LEAD], ['trail', TRAIL], ['prefix', PREFIX], ['suffix', SUFFIX]] as const) if (moved(f[i], x[i])) { o[n]!++; if (n === 'input') { most = Math.max(most, f[INPUT][0] - x[INPUT][0]); if (!(/pre|all/.test(ex) && k[1])) o['input without prefix and support together']!++; } }
+  }
+  console.log(NAMES[v] + ', a width of its own, boxes that differ from the filled:', JSON.stringify(o), 'value starts earlier by at most', most.toFixed(1));
+}
+const heights = new Map<string, Set<number>>();
+for (const r of rows) { if (r.tag === 'mx-multiline-text-field' || r.mode[0] !== 'w') continue; for (const v of [0, 1]) { const key = [NAMES[v], r.mode, r.tag, r.ex, r.k[0], r.k[1], r.k[2]].join('|'); (heights.get(key) ?? heights.set(key, new Set()).get(key)!).add(Math.round(r.r[v][H])); } }
+const changes: Record<string, string> = {};
+for (const v of [0, 1]) for (const m of ['w300', 'w200', 'w120']) { const all = [...heights].filter(([key]) => key.startsWith(NAMES[v] + '|' + m)); changes[NAMES[v] + ' ' + m] = all.filter(([, h]) => h.size > 1).length + ' of ' + all.length; }
+console.log('one-line fields and selects whose height changes with the value alone:', JSON.stringify(changes));
+for (const sup of ['', 'Required', 'Supporting text', 'Zugangsberechtigungsnachweis']) { const r = rows.find((x: any) => x.tag === 'mx-text-field' && x.mode === 'w300' && x.ex === 'lead' && x.k[0] === 'Name' && x.k[1] === sup && !x.k[2] && !x.k[3]); const p = rows.find((x: any) => x.tag === 'mx-text-field' && x.mode === 'w300' && x.ex === 'pre' && x.k[0] === 'Name' && x.k[1] === sup && !x.k[2] && x.k[3] === 'Ann'); console.log('300px, support "' + sup + '": the resting label after an icon starts at', NAMES.slice(0, 2).map((n, i) => n + ' ' + r.r[i][LABEL][0]).join(', '), '; the value after a prefix at', NAMES.slice(0, 2).map((n, i) => n + ' ' + p.r[i][INPUT][0]).join(', ')); }
