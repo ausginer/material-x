@@ -101,33 +101,33 @@
   outline-offset: var(--_indicator-outline-offset);
 }
 
+/*
+ * A checked or indeterminate box draws its mark revealed, whether or not a
+ * reveal has played.
+ */
 :host(:state(checked)),
 :host(:state(indeterminate)) {
   --_outline-color: var(--_container-color);
+
+  .icon {
+    clip-path: inset(0 0% 0 0);
+  }
 }
 
 /*
- * The revealed clip-path is declared here as well as in the keyframes' final
- * frame: the animation plays the reveal, but the selected state must still
- * describe its own resting appearance. Relying on `forwards` alone would leave
- * the glyph fully clipped — an invisible check on a checked box — wherever the
- * animation does not run, such as under `prefers-reduced-motion`.
+ * The reveals play only under the states that the script sets when the mark
+ * changes on a box that has been drawn. A state that a box has when it is
+ * first styled, such as `checked` in its markup or in a declarative root,
+ * would start an animation then, with no change of the mark.
  */
-:host(:state(checked)) {
-  .icon {
-    clip-path: inset(0 0% 0 0);
-    animation: check-reveal
-      var(--md-checkbox-check-duration, var(--_check-duration)) forwards;
-  }
+:host(:state(check-reveal)) .icon {
+  animation: check-reveal
+    var(--md-checkbox-check-duration, var(--_check-duration));
 }
 
-:host(:state(indeterminate)) {
-  .icon {
-    clip-path: inset(0 0% 0 0);
-    animation: indeterminate-reveal
-      var(--md-checkbox-check-duration, var(--_check-duration)) ease-out
-      forwards;
-  }
+:host(:state(indeterminate-reveal)) .icon {
+  animation: indeterminate-reveal
+    var(--md-checkbox-check-duration, var(--_check-duration)) ease-out;
 }
 
 :host(:disabled) {

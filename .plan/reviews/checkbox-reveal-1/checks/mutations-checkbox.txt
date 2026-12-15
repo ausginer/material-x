@@ -1,0 +1,129 @@
+# The feature proof's mutations of #741's checkbox rows, slot d at e776904e0, from packages/material-x, one engine at a time
+# Command: MX_TEST_ENGINES=<engine> aube exec just test --project browser[/<engine>] tests/checkbox/checkbox.browser.test.ts
+# M1: src/checkbox/styles/default/main.styles.css checked out at 2488572dd, then restored with git checkout HEAD.
+# M2: checkbox.ts without the disconnected callback's clearReveals() call.
+# M3: checkbox.ts with isDrawn = true in the connected callback, with no frame.
+# M4: checkbox.ts without requestAnimationFrame(dropHiddenReveal).
+# M5: checkbox.ts without the animationend and animationcancel listeners that call endReveal.
+# The host's load average was between 16 and 26 during these runs, from other sessions.
+
+== [chromium] none
+Tests  34 passed (34)
+
+== [chromium] M1
+Tests  15 failed | 19 passed (34)
+× should run no animation on a box checked in the page's markup
+× should run no animation on a box that a script creates checked before connecting it
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets checked in the task that connects it
+× should run no animation on a box checked that upgrades with a declarative root
+× should run no animation on a box indeterminate in the page's markup
+× should run no animation on a box that a script creates indeterminate before connecting it
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets indeterminate in the task that connects it
+× should run no animation on a box indeterminate that upgrades with a declarative root
+× should run no animation on a box set checked under its own display: none when it shows again
+× should run no animation on a box set checked under its parent's display: none when it shows again
+× should run no animation on a box set indeterminate under its own display: none when it shows again
+× should run no animation on a box set indeterminate under its parent's display: none when it shows again
+× should run no animation on a drawn checked box that is hidden and shown again
+== [chromium] M2
+Tests  no tests
+
+== [chromium] M3
+Tests  2 failed | 32 passed (34)
+× should run no animation on a box that a script sets checked in the task that connects it
+× should run no animation on a box that a script sets indeterminate in the task that connects it
+== [chromium] M4
+Tests  4 failed | 30 passed (34)
+× should run no animation on a box set checked under its own display: none when it shows again
+× should run no animation on a box set checked under its parent's display: none when it shows again
+× should run no animation on a box set indeterminate under its own display: none when it shows again
+× should run no animation on a box set indeterminate under its parent's display: none when it shows again
+== [chromium] M5
+Tests  34 passed (34)
+
+
+== [firefox] none
+Tests  34 passed (34)
+
+== [firefox] M1
+Tests  15 failed | 19 passed (34)
+× should run no animation on a box checked in the page's markup
+× should run no animation on a box that a script creates checked before connecting it
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets checked in the task that connects it
+× should run no animation on a box checked that upgrades with a declarative root
+× should run no animation on a box indeterminate in the page's markup
+× should run no animation on a box that a script creates indeterminate before connecting it
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets indeterminate in the task that connects it
+× should run no animation on a box indeterminate that upgrades with a declarative root
+× should run no animation on a box set checked under its own display: none when it shows again
+× should run no animation on a box set checked under its parent's display: none when it shows again
+× should run no animation on a box set indeterminate under its own display: none when it shows again
+× should run no animation on a box set indeterminate under its parent's display: none when it shows again
+× should run no animation on a drawn checked box that is hidden and shown again
+== [firefox] M2
+Tests  2 failed | 32 passed (34)
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again
+== [firefox] M3
+Tests  2 failed | 32 passed (34)
+× should run no animation on a box that a script sets checked in the task that connects it
+× should run no animation on a box that a script sets indeterminate in the task that connects it
+== [firefox] M4
+Tests  4 failed | 30 passed (34)
+× should run no animation on a box set checked under its own display: none when it shows again
+× should run no animation on a box set checked under its parent's display: none when it shows again
+× should run no animation on a box set indeterminate under its own display: none when it shows again
+× should run no animation on a box set indeterminate under its parent's display: none when it shows again
+== [firefox] M5
+Tests  34 passed (34)
+
+
+== [webkit] none
+Tests  34 passed (34)
+
+== [webkit] M1
+Tests  15 failed | 19 passed (34)
+× should run no animation on a box checked in the page's markup
+× should run no animation on a box that a script creates checked before connecting it
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets checked in the task that connects it
+× should run no animation on a box checked that upgrades with a declarative root
+× should run no animation on a box indeterminate in the page's markup
+× should run no animation on a box that a script creates indeterminate before connecting it
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets indeterminate in the task that connects it
+× should run no animation on a box indeterminate that upgrades with a declarative root
+× should run no animation on a box set checked under its own display: none when it shows again
+× should run no animation on a box set checked under its parent's display: none when it shows again
+× should run no animation on a box set indeterminate under its own display: none when it shows again
+× should run no animation on a box set indeterminate under its parent's display: none when it shows again
+× should run no animation on a drawn checked box that is hidden and shown again
+== [webkit] M2
+Tests  2 failed | 32 passed (34)
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again
+== [webkit] M3
+Tests  2 failed | 32 passed (34)
+× should run no animation on a box that a script sets checked in the task that connects it
+× should run no animation on a box that a script sets indeterminate in the task that connects it
+== [webkit] M4
+Tests  4 failed | 30 passed (34)
+× should run no animation on a box set checked under its own display: none when it shows again
+× should run no animation on a box set checked under its parent's display: none when it shows again
+× should run no animation on a box set indeterminate under its own display: none when it shows again
+× should run no animation on a box set indeterminate under its parent's display: none when it shows again
+== [webkit] M5
+Tests  34 passed (34)
+
+
+# M2 in chromium: the first run above ended with "Browser connection was closed while running tests" and no row run. Two runs after it:
+Tests  2 failed | 32 passed (34)
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again
+Tests  2 failed | 32 passed (34)
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again

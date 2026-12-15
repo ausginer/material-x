@@ -129,10 +129,9 @@ function shadowRootsUnder(node: Node): ShadowRoot[] {
  * every shadow tree under it, nested ones included, to their end state, so a
  * raster captures the settled rendering rather than a frame mid-flight.
  *
- * Reveal animations (the checkbox `check-reveal`) declare their final frame in
- * `@keyframes` and hold it with `forwards`, so the end state does not exist
- * until the animation completes — screenshotting early captures a partially
- * revealed glyph. Two details make this necessary rather than optional: the
+ * A raster taken during an animation, such as the checkbox's reveal of its
+ * mark, captures a frame mid-flight. Two details make this necessary rather
+ * than optional: the
  * shared fixture's `animation: none` rule cannot reach these, because
  * `.mx-test-fixture *` does not match through a shadow boundary; and
  * `Document.getAnimations()` does not report them, so each shadow root has to
