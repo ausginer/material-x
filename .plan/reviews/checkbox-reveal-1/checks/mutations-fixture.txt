@@ -1,0 +1,29 @@
+# The fixture's rows, slot d at e776904e0, from packages/site, one engine at a time
+# Command: MX_TEST_ENGINES=<engine> aube exec just test tests/rows/snapshot-fixture.node.test.ts
+# M1: packages/material-x/src/checkbox/styles/default/main.styles.css checked out at 2488572dd, then restored.
+# The first chromium M1, firefox unmutated, firefox M1 and webkit M1 runs ended in the site's build, where the snapshot's page.goto of
+# /spec/components/tooltips/ (or another page) timed out at 30 s with the host's load average above 16. They ran again once the load fell.
+
+== [chromium] none
+Tests  36 passed (36)
+
+== [chromium] M1
+Tests  2 failed | 34 passed (36)
+× should run no animation in either box's root before the definitions load
+× should run no animation in either box's root from the upgrade until the page rests
+
+== [firefox] none
+Tests  36 passed (36)
+
+== [firefox] M1
+Tests  2 failed | 34 passed (36)
+× should run no animation in either box's root before the definitions load
+× should run no animation in either box's root from the upgrade until the page rests
+
+== [webkit] none
+Tests  36 passed (36)
+
+== [webkit] M1
+Tests  2 failed | 34 passed (36)
+× should run no animation in either box's root before the definitions load
+× should run no animation in either box's root from the upgrade until the page rests

@@ -1,0 +1,49 @@
+Recheck of #735 at 8cc3e02fd, slot f, by the reviewer on 2026-12-13.
+Remediation read: 8248c014f..8cc3e02fd (one commit). Commands from packages/site, one engine at a time, nothing else of the reviewer's running; the machine is shared with other slots (load average 4 to 6).
+  MX_TEST_ENGINES=<engine> aube exec just test tests/rows/roadmap.node.test.ts [-t RM10]
+The global setup rebuilds material-x's output, the site and the fixtures on each run. After each mutation run and each probe: git checkout of the mutated files, git status --porcelain empty.
+
+== Unmutated, chromium
+  roadmap.node.test.ts:         Test Files 1 passed (1), Tests 34 passed (34)
+  RM10 alone, 10 runs (-t RM10): 4 passed | 30 skipped (34) in each of the 10 runs, exit 0
+    (599px and 1280px, off and held)
+
+== The implementer's probe (checks/rm10-border-probe.node.test.ts.txt), unchanged, copied to tests/rows/ for the run and removed after it
+  PROBE_ROUNDS=24, chromium, RM10's 1280px comparison of /roadmap/, off and held in turn, a pair counted when an mx-card key differs
+  PROBE_VARIANTS={"none":null,"oldBorder":".card-links a { padding: 4px 12px; border: 1px solid var(--md-sys-color-outline-variant); box-shadow: none; }"}
+    PROBE none: 0/24 pairs differ; link rect 192,454,56,30
+    PROBE oldBorder: 24/24 pairs differ; link rect 192,454,56,30
+  oldBorder injects 4757ea74f's declarations of .card-links a into both pages.
+
+== Drawing of the link, chromium, 1280px, upgraded page, element screenshot of the first .card-links
+  (scratch probe through openState, the same style option; removed after the run)
+  computed, new: 56x30, padding 5px, border 0px, box-shadow rgb(197, 200, 186) 0px 0px 0px 1px inset
+  computed, old: 56x30, padding 4px, border 1px, box-shadow none
+  The two screenshots look the same: the same rounded 1px outline, text and position.
+  With forced colors emulated (page.emulateMedia({ forcedColors: 'active' })):
+  computed, new: box-shadow none, and no outline is drawn around #174
+  computed, old: border 1px, drawn in the system colour around #174
+
+== Mutations, group rc1 (both applied, whole file, each engine)
+  checkcall: status.ts readStatuses: the line "checkMapping(mapping, declared);" removed; checkMapping unchanged
+  snapshot:  RM10's witness, Open the map left out of the build's serialization:
+             snapshot.ts splice: before "if (states) {", the loop continues for the mx-link-button whose href ends in /components/
+
+  chromium: Tests 6 failed | 28 passed (34)
+  firefox:  Tests 6 failed | 28 passed (34)
+  webkit:   Tests 6 failed | 28 passed (34)
+  The same six in each engine:
+    FAIL RM4: the build refuses a mismatch > should refuse a mapping that names an element the manifest doesn't declare   (checkcall)
+    FAIL RM8: links before the script > should hold each issue and spec link as an <a> with its href, and Open the map as a link, with scripts disabled   (snapshot, collateral, as in the feature proof's r2)
+    FAIL RM10: no jump, no flash, no runtime > should draw the cards and Open the map at 599px, off, as upgraded   (snapshot)
+    FAIL RM10: ... at 599px, held, as upgraded   (snapshot)
+    FAIL RM10: ... at 1280px, off, as upgraded   (snapshot)
+    FAIL RM10: ... at 1280px, held, as upgraded   (snapshot)
+  chromium's RM10 diff: "images": [ "mx-link-button #3 a #0" ]; RM4's case fails in 5ms without a throw.
+
+== CI
+  verify run 49053628589 on 8cc3e02fd: success.
+  chromium: Test Files 375 passed (375); rows/site tests/rows/roadmap.node.test.ts (34 tests) passes
+  firefox:  Test Files 266 passed | 1 skipped (267); rows/site/firefox tests/rows/roadmap.node.test.ts (34 tests) passes
+  webkit:   Test Files 265 passed | 2 skipped (267); rows/site/webkit tests/rows/roadmap.node.test.ts (34 tests) passes
+  static, docs, measurements: success; records, deploy: skipped.

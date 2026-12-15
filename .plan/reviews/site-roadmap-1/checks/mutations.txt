@@ -1,0 +1,172 @@
+Feature proof of #735 at 4757ea74f, slot f, by the reviewer on 2026-12-13.
+Each run: the group's mutations applied to packages/site, then
+  MX_TEST_ENGINES=<engine> aube exec just test tests/rows/roadmap.node.test.ts --reporter=json
+(the global setup rebuilds material-x's output, the site and the fixtures), then
+  git checkout -- packages/site, and git status --porcelain empty.
+One engine at a time, nothing else of the reviewer's running; the machine is shared with other slots (load average 2.8 to 4.5).
+Mutations in one group remove mechanisms of different rows; a failure is attributed by its test's name.
+
+Mutations
+  queued: RM1: Queued placed in Later (roadmap.ts COLUMNS: Queued: 'later')
+  date: RM3: the date written in the page (<time datetime="2026-12-13">December 13, 2026</time>)
+  badge: RM6: mx-badge removed from the mapping (elements.ts 'components/badges': [])
+  q840: RM9: the 840px query removed (roadmap.styles.css @media (width >= 840px) block deleted)
+  pagefind: RM11: the entries outside data-pagefind-body (index.astro <Page ... indexMain={false}>)
+  cut: RM1: no cut on Recently shipped (roadmap.ts .slice(0, SHIPPED_COUNT) removed)
+  speclink: RM2: the spec link at Material's page (RoadmapCard href={`https://m3.material.io/${page}`})
+  order: RM5: in progress before available (status.ts: now.has(...) tested before elements.length > 0)
+  color: RM7: not started dashed with a dot, as planned is, in the outline colour
+  snapshot: RM10: Open the map left out of the build's serialization (snapshot.ts splice skips the mx-link-button whose href ends in /components/)
+  checkcall: RM4 (reviewer's doubt): the build's call checkMapping(mapping, declared) removed from readStatuses; checkMapping itself unchanged
+  span: RM8: the issue link a <span class="card-issue"> with no href
+  rm4: RM4: each check's throw made a no-op: the four `throw new Error(` of joinRoadmap and the one of checkMapping replaced by `void Array.of(`
+  glyphtext: RM7: the glyphs' text removed (<span class="glyph-text"></span>)
+
+Groups
+  r1: queued, date, badge, q840, pagefind
+  r2: cut, speclink, order, color, snapshot, checkcall
+  r3: span, rm4, glyphtext
+
+The first r3 attempt replaced throw new Error( with void (, which with the formatter's trailing comma is a syntax error: the build failed and no test ran (0/0) in the three engines. It is not counted. r3 below is the rerun with void Array.of(.
+
+== r1 in chromium: 23/34 passed, exit 1
+  FAIL RM1: columns should place each fixture entry by its reading, in the order of roadmap.json, and the six closed most recently, newest first :: AssertionError: expected { now: [ 2, 1 ], next: [ 3 ], …(2) } to deeply equal { now: [ 2, 1 ], next: [ 3, 4 ], …(2) }
+  FAIL RM2: cards should name the elements of the fixture's shipped component with elements :: TypeError: Cannot read properties of undefined (reading 'childNodes')
+  FAIL RM3: the reading's date should give the fixture reading's date :: AssertionError: expected [ '2026-12-13', 'December 13, 2026' ] to deeply equal [ '2025-03-04', 'March 4, 2025' ]
+  FAIL RM6: every element is classified should give each element of material-x's manifest to a component or list it as none :: AssertionError: Classify each element in packages/site/src/components/elements.ts: expected [ 'mx-badge' ] to deeply equal []
+  FAIL RM9: columns by window should lay out the columns side by side at 840px :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM9: columns by window should lay out the columns side by side at 1280px :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM9: columns by window should lay out the columns side by side at 840px, scripts off :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM9: columns by window should lay out the columns side by side at 1280px, scripts off :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 1280px, off, as upgraded :: Error: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 1280px, held, as upgraded :: Error: expected { animations: [], boxes: [], …(1) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM11: search should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap :: Error: expected [ [ '/material-x/', 'Home' ] ] to deep equally contain [ '/material-x/roadmap/', 'Roadmap' ]
+
+== r2 in chromium: 22/34 passed, exit 1
+  FAIL RM1: columns should place each fixture entry by its reading, in the order of roadmap.json, and the six closed most recently, newest first :: AssertionError: expected { now: [ 2, 1 ], next: [ 3, 4 ], …(2) } to deeply equal { now: [ 2, 1 ], next: [ 3, 4 ], …(2) }
+  FAIL RM1: columns should show six shipped cards with the real files :: AssertionError: expected [ 520, 531, 680, 190, 681, 669, …(5) ] to have a length of 6 but got 11
+  FAIL RM2: cards should give each real card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 174, …(4) }, …(19) ] to deeply equal [ { issue: 174, …(4) }, …(19) ]
+  FAIL RM2: cards should give each fixture card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 2, …(4) }, …(12) ] to deeply equal [ { issue: 2, …(4) }, …(12) ]
+  FAIL RM5: the components' status should give the fixture components the statuses of their entries :: AssertionError: expected [ 'Buttons: in progress', …(3) ] to deeply equal [ 'Buttons: available', …(3) ]
+  FAIL RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected '2' to be '1' // Object.is equality
+  FAIL RM7: the map without colour should tell each pair of statuses apart by a property that is not a colour :: AssertionError: expected 3 to be 4 // Object.is equality
+  FAIL RM8: links before the script should hold each issue and spec link as an <a> with its href, and Open the map as a link, with scripts disabled :: Error: Test timed out in 30000ms.
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 599px, off, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 599px, held, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 1280px, off, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 1280px, held, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+== r1 in firefox: 25/34 passed, exit 1
+  FAIL RM1: columns should place each fixture entry by its reading, in the order of roadmap.json, and the six closed most recently, newest first :: AssertionError: expected { now: [ 2, 1 ], next: [ 3 ], …(2) } to deeply equal { now: [ 2, 1 ], next: [ 3, 4 ], …(2) }
+  FAIL RM2: cards should name the elements of the fixture's shipped component with elements :: TypeError: Cannot read properties of undefined (reading 'childNodes')
+  FAIL RM3: the reading's date should give the fixture reading's date :: AssertionError: expected [ '2026-12-13', 'December 13, 2026' ] to deeply equal [ '2025-03-04', 'March 4, 2025' ]
+  FAIL RM6: every element is classified should give each element of material-x's manifest to a component or list it as none :: AssertionError: Classify each element in packages/site/src/components/elements.ts: expected [ 'mx-badge' ] to deeply equal []
+  FAIL RM9: columns by window should lay out the columns side by side at 840px :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM9: columns by window should lay out the columns side by side at 1280px :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM9: columns by window should lay out the columns side by side at 840px, scripts off :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM9: columns by window should lay out the columns side by side at 1280px, scripts off :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM11: search should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap :: Error: expected [ [ '/material-x/', 'Home' ] ] to deep equally contain [ '/material-x/roadmap/', 'Roadmap' ]
+
+== r2 in firefox: 22/34 passed, exit 1
+  FAIL RM1: columns should place each fixture entry by its reading, in the order of roadmap.json, and the six closed most recently, newest first :: AssertionError: expected { now: [ 2, 1 ], next: [ 3, 4 ], …(2) } to deeply equal { now: [ 2, 1 ], next: [ 3, 4 ], …(2) }
+  FAIL RM1: columns should show six shipped cards with the real files :: AssertionError: expected [ 520, 531, 680, 190, 681, 669, …(5) ] to have a length of 6 but got 11
+  FAIL RM2: cards should give each real card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 174, …(4) }, …(19) ] to deeply equal [ { issue: 174, …(4) }, …(19) ]
+  FAIL RM2: cards should give each fixture card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 2, …(4) }, …(12) ] to deeply equal [ { issue: 2, …(4) }, …(12) ]
+  FAIL RM5: the components' status should give the fixture components the statuses of their entries :: AssertionError: expected [ 'Buttons: in progress', …(3) ] to deeply equal [ 'Buttons: available', …(3) ]
+  FAIL RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected '2' to be '1' // Object.is equality
+  FAIL RM7: the map without colour should tell each pair of statuses apart by a property that is not a colour :: AssertionError: expected 3 to be 4 // Object.is equality
+  FAIL RM8: links before the script should hold each issue and spec link as an <a> with its href, and Open the map as a link, with scripts disabled :: Error: Test timed out in 30000ms.
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 599px, off, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 599px, held, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 1280px, off, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 1280px, held, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+== r1 in webkit: 25/34 passed, exit 1
+  FAIL RM1: columns should place each fixture entry by its reading, in the order of roadmap.json, and the six closed most recently, newest first :: AssertionError: expected { now: [ 2, 1 ], next: [ 3 ], …(2) } to deeply equal { now: [ 2, 1 ], next: [ 3, 4 ], …(2) }
+  FAIL RM2: cards should name the elements of the fixture's shipped component with elements :: TypeError: Cannot read properties of undefined (reading 'childNodes')
+  FAIL RM3: the reading's date should give the fixture reading's date :: AssertionError: expected [ '2026-12-13', 'December 13, 2026' ] to deeply equal [ '2025-03-04', 'March 4, 2025' ]
+  FAIL RM6: every element is classified should give each element of material-x's manifest to a component or list it as none :: AssertionError: Classify each element in packages/site/src/components/elements.ts: expected [ 'mx-badge' ] to deeply equal []
+  FAIL RM9: columns by window should lay out the columns side by side at 840px :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM9: columns by window should lay out the columns side by side at 1280px :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM9: columns by window should lay out the columns side by side at 840px, scripts off :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM9: columns by window should lay out the columns side by side at 1280px, scripts off :: Error: expected 'stacked' to be 'side by side' // Object.is equality
+  FAIL RM11: search should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap :: Error: expected [ [ '/material-x/', 'Home' ] ] to deep equally contain [ '/material-x/roadmap/', 'Roadmap' ]
+
+== r2 in webkit: 22/34 passed, exit 1
+  FAIL RM1: columns should place each fixture entry by its reading, in the order of roadmap.json, and the six closed most recently, newest first :: AssertionError: expected { now: [ 2, 1 ], next: [ 3, 4 ], …(2) } to deeply equal { now: [ 2, 1 ], next: [ 3, 4 ], …(2) }
+  FAIL RM1: columns should show six shipped cards with the real files :: AssertionError: expected [ 520, 531, 680, 190, 681, 669, …(5) ] to have a length of 6 but got 11
+  FAIL RM2: cards should give each real card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 174, …(4) }, …(19) ] to deeply equal [ { issue: 174, …(4) }, …(19) ]
+  FAIL RM2: cards should give each fixture card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 2, …(4) }, …(12) ] to deeply equal [ { issue: 2, …(4) }, …(12) ]
+  FAIL RM5: the components' status should give the fixture components the statuses of their entries :: AssertionError: expected [ 'Buttons: in progress', …(3) ] to deeply equal [ 'Buttons: available', …(3) ]
+  FAIL RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected '2' to be '1' // Object.is equality
+  FAIL RM7: the map without colour should tell each pair of statuses apart by a property that is not a colour :: AssertionError: expected 3 to be 4 // Object.is equality
+  FAIL RM8: links before the script should hold each issue and spec link as an <a> with its href, and Open the map as a link, with scripts disabled :: Error: Test timed out in 30000ms.
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 599px, off, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 599px, held, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 1280px, off, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+  FAIL RM10: no jump, no flash, no runtime should draw the cards and Open the map at 1280px, held, as upgraded :: Error: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+
+== r3 in chromium: 21/34 passed, exit 1
+  FAIL RM2: cards should give each real card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 174, …(4) }, …(14) ] to deeply equal [ { issue: 174, …(4) }, …(14) ]
+  FAIL RM2: cards should give each fixture card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 2, …(4) }, …(11) ] to deeply equal [ { issue: 2, …(4) }, …(11) ]
+  FAIL RM4: the build refuses a mismatch should fail the build on two entries with one issue :: AssertionError: the given combination of arguments (null and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or 
+  FAIL RM4: the build refuses a mismatch should refuse an entry without a reading :: AssertionError: expected [Function] to throw error including 'The roadmap entry for #1 has no readi…' but got 'Cannot destructure property \'status\…'
+  FAIL RM4: the build refuses a mismatch should refuse a reading of an issue that no entry names :: AssertionError: expected [Function] to throw an error
+  FAIL RM4: the build refuses a mismatch should refuse two entries with one issue :: AssertionError: expected [Function] to throw an error
+  FAIL RM4: the build refuses a mismatch should refuse an entry that names an address outside the copy :: AssertionError: expected [Function] to throw an error
+  FAIL RM4: the build refuses a mismatch should refuse a mapping that names an element the manifest doesn't declare :: AssertionError: expected [Function] to throw an error
+  FAIL RM5: the components' status should draw each of the copy's 36 components under its group, in the page's order :: AssertionError: expected [ '', '', '', '', '', '', '', …(29) ] to deeply equal [ 'Button groups', 'Buttons', …(34) ]
+  FAIL RM5: the components' status should give the fixture components the statuses of their entries :: AssertionError: expected [] to deeply equal [ 'Buttons: available', …(3) ]
+  FAIL RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected [ '29/36', '0' ] to deeply equal [ '0/36', '0' ]
+  FAIL RM7: the map without colour should give each glyph's component and status as text in the accessibility tree :: AssertionError: expected [ '', '', '', '', '', '', '', …(29) ] to deeply equal []
+  FAIL RM8: links before the script should hold each issue and spec link as an <a> with its href, and Open the map as a link, with scripts disabled :: AssertionError: expected [ [ 'span', null ], …(14) ] to deeply equal []
+
+== r3 in firefox: 21/34 passed, exit 1
+  FAIL RM2: cards should give each real card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 174, …(4) }, …(14) ] to deeply equal [ { issue: 174, …(4) }, …(14) ]
+  FAIL RM2: cards should give each fixture card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 2, …(4) }, …(11) ] to deeply equal [ { issue: 2, …(4) }, …(11) ]
+  FAIL RM4: the build refuses a mismatch should fail the build on two entries with one issue :: AssertionError: the given combination of arguments (null and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or 
+  FAIL RM4: the build refuses a mismatch should refuse an entry without a reading :: AssertionError: expected [Function] to throw error including 'The roadmap entry for #1 has no readi…' but got 'Cannot destructure property \'status\…'
+  FAIL RM4: the build refuses a mismatch should refuse a reading of an issue that no entry names :: AssertionError: expected [Function] to throw an error
+  FAIL RM4: the build refuses a mismatch should refuse two entries with one issue :: AssertionError: expected [Function] to throw an error
+  FAIL RM4: the build refuses a mismatch should refuse an entry that names an address outside the copy :: AssertionError: expected [Function] to throw an error
+  FAIL RM4: the build refuses a mismatch should refuse a mapping that names an element the manifest doesn't declare :: AssertionError: expected [Function] to throw an error
+  FAIL RM5: the components' status should draw each of the copy's 36 components under its group, in the page's order :: AssertionError: expected [ '', '', '', '', '', '', '', …(29) ] to deeply equal [ 'Button groups', 'Buttons', …(34) ]
+  FAIL RM5: the components' status should give the fixture components the statuses of their entries :: AssertionError: expected [] to deeply equal [ 'Buttons: available', …(3) ]
+  FAIL RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected [ '29/36', '0' ] to deeply equal [ '0/36', '0' ]
+  FAIL RM7: the map without colour should give each glyph's component and status as text in the accessibility tree :: AssertionError: expected [ '', '', '', '', '', '', '', …(29) ] to deeply equal []
+  FAIL RM8: links before the script should hold each issue and spec link as an <a> with its href, and Open the map as a link, with scripts disabled :: AssertionError: expected [ [ 'span', null ], …(14) ] to deeply equal []
+
+== r3 in webkit: 21/34 passed, exit 1
+  FAIL RM2: cards should give each real card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 174, …(4) }, …(14) ] to deeply equal [ { issue: 174, …(4) }, …(14) ]
+  FAIL RM2: cards should give each fixture card its entry's title, summary, issue link and spec link :: AssertionError: expected [ { issue: 2, …(4) }, …(11) ] to deeply equal [ { issue: 2, …(4) }, …(11) ]
+  FAIL RM4: the build refuses a mismatch should fail the build on two entries with one issue :: AssertionError: the given combination of arguments (null and string) is invalid for this assertion. You can use an array, a map, an object, a set, a string, or 
+  FAIL RM4: the build refuses a mismatch should refuse an entry without a reading :: AssertionError: expected [Function] to throw error including 'The roadmap entry for #1 has no readi…' but got 'Cannot destructure property \'status\…'
+  FAIL RM4: the build refuses a mismatch should refuse a reading of an issue that no entry names :: AssertionError: expected [Function] to throw an error
+  FAIL RM4: the build refuses a mismatch should refuse two entries with one issue :: AssertionError: expected [Function] to throw an error
+  FAIL RM4: the build refuses a mismatch should refuse an entry that names an address outside the copy :: AssertionError: expected [Function] to throw an error
+  FAIL RM4: the build refuses a mismatch should refuse a mapping that names an element the manifest doesn't declare :: AssertionError: expected [Function] to throw an error
+  FAIL RM5: the components' status should draw each of the copy's 36 components under its group, in the page's order :: AssertionError: expected [ '', '', '', '', '', '', '', …(29) ] to deeply equal [ 'Button groups', 'Buttons', …(34) ]
+  FAIL RM5: the components' status should give the fixture components the statuses of their entries :: AssertionError: expected [] to deeply equal [ 'Buttons: available', …(3) ]
+  FAIL RM5: the components' status should count the available components over 36, and those in progress :: AssertionError: expected [ '29/36', '0' ] to deeply equal [ '0/36', '0' ]
+  FAIL RM7: the map without colour should give each glyph's component and status as text in the accessibility tree :: AssertionError: expected [ '', '', '', '', '', '', '', …(29) ] to deeply equal []
+  FAIL RM8: links before the script should hold each issue and spec link as an <a> with its href, and Open the map as a link, with scripts disabled :: AssertionError: expected [ [ 'span', null ], …(14) ] to deeply equal []
+
+Attribution
+  queued     -> RM1 fixture places (next: [3] instead of [3, 4]), three engines
+  date       -> RM3 fixture date, three engines
+  badge      -> RM6 (names mx-badge), and RM2's elements of the fixture's Badges card (collateral), three engines
+  q840       -> RM9 at 840px and 1280px, scripts on and off, three engines
+  pagefind   -> RM11, three engines
+  cut        -> RM1 fixture places and RM1's six shipped cards with the real files (11), three engines
+  speclink   -> RM2 real and fixture cards, three engines
+  order      -> RM5 fixture statuses (Buttons: in progress) and the counts (in progress 2), three engines
+  color      -> RM7 property that isn't a colour (3 distinct of 4), three engines
+  snapshot   -> RM10 at 599px and 1280px, off and held, and RM8 (collateral: Open the map is no link with scripts off), three engines
+  checkcall  -> SURVIVES: no RM4 test fails in any engine (reviewer-2)
+  span       -> RM8 ([span, null]), and RM2 (collateral), three engines
+  rm4        -> RM4, each of its six tests, the real build's failure included, three engines
+  glyphtext  -> RM7 accessibility tree, and RM5 (collateral: the map's text is empty), three engines
+
+In the r1 group, Chromium also failed RM10 at 1280px, off and held, which none of r1's mutations targets. RM10 alone with q840 alone, in Chromium:
+  images: mx-card #0, mx-card #2, mx-card #3 at 1280px, off; held passed.
+This is the instability of reviewer-1 (see rm10-probe.txt), not a witness.

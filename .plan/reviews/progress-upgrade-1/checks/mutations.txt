@@ -1,0 +1,64 @@
+# The feature proof's mutations of #744's rows, slot h at bc684ae7e, from packages/material-x, one engine at a time
+# Command: MX_TEST_ENGINES=<engine> aube exec just test --project browser[/<engine>] tests/progress-indicator/progress-indicator-upgrade.browser.test.ts
+# W: packages/material-x/src/progress-indicator checked out at e1be99747 (as at b0e41a563), then restored with git checkout HEAD.
+# M-sync: in ProgressIndicatorCore.ts, queueMicrotask( replaced by ((callback: () => void) => callback())( so that restoreLoopTimes gives the times in the constructor; then restored.
+
+== [chromium] unmutated
+Tests  6 passed (6)
+
+== [chromium] W
+Tests  6 failed (6)
+× should carry each loop of an indeterminate mx-circular-progress-indicator on from the time that it had reached 264ms
+× should carry each loop of a wavy determinate mx-circular-progress-indicator on from the time that it had reached 88ms
+× should carry each loop of an indeterminate wavy mx-circular-progress-indicator on from the time that it had reached 69ms
+× should carry each loop of an indeterminate mx-linear-progress-indicator on from the time that it had reached 82ms
+× should carry each loop of a wavy determinate mx-linear-progress-indicator on from the time that it had reached 66ms
+× should carry each loop of an indeterminate wavy mx-linear-progress-indicator on from the time that it had reached 73ms
+== [chromium] Msync
+Tests  6 failed (6)
+× should carry each loop of an indeterminate mx-circular-progress-indicator on from the time that it had reached 364ms
+× should carry each loop of a wavy determinate mx-circular-progress-indicator on from the time that it had reached 86ms
+× should carry each loop of an indeterminate wavy mx-circular-progress-indicator on from the time that it had reached 144ms
+× should carry each loop of an indeterminate mx-linear-progress-indicator on from the time that it had reached 143ms
+× should carry each loop of a wavy determinate mx-linear-progress-indicator on from the time that it had reached 112ms
+× should carry each loop of an indeterminate wavy mx-linear-progress-indicator on from the time that it had reached 65ms
+
+== [firefox] unmutated
+Tests  6 passed (6)
+
+== [firefox] W
+Tests  6 failed (6)
+× should carry each loop of an indeterminate mx-circular-progress-indicator on from the time that it had reached 539ms
+× should carry each loop of a wavy determinate mx-circular-progress-indicator on from the time that it had reached 315ms
+× should carry each loop of an indeterminate wavy mx-circular-progress-indicator on from the time that it had reached 83ms
+× should carry each loop of an indeterminate mx-linear-progress-indicator on from the time that it had reached 332ms
+× should carry each loop of a wavy determinate mx-linear-progress-indicator on from the time that it had reached 86ms
+× should carry each loop of an indeterminate wavy mx-linear-progress-indicator on from the time that it had reached 327ms
+== [firefox] Msync
+Tests  6 failed (6)
+× should carry each loop of an indeterminate mx-circular-progress-indicator on from the time that it had reached 361ms
+× should carry each loop of a wavy determinate mx-circular-progress-indicator on from the time that it had reached 176ms
+× should carry each loop of an indeterminate wavy mx-circular-progress-indicator on from the time that it had reached 157ms
+× should carry each loop of an indeterminate mx-linear-progress-indicator on from the time that it had reached 110ms
+× should carry each loop of a wavy determinate mx-linear-progress-indicator on from the time that it had reached 140ms
+× should carry each loop of an indeterminate wavy mx-linear-progress-indicator on from the time that it had reached 130ms
+
+== [webkit] unmutated
+Tests  6 passed (6)
+
+== [webkit] W
+Tests  6 failed (6)
+× should carry each loop of an indeterminate mx-circular-progress-indicator on from the time that it had reached 480ms
+× should carry each loop of a wavy determinate mx-circular-progress-indicator on from the time that it had reached 116ms
+× should carry each loop of an indeterminate wavy mx-circular-progress-indicator on from the time that it had reached 60ms
+× should carry each loop of an indeterminate mx-linear-progress-indicator on from the time that it had reached 159ms
+× should carry each loop of a wavy determinate mx-linear-progress-indicator on from the time that it had reached 131ms
+× should carry each loop of an indeterminate wavy mx-linear-progress-indicator on from the time that it had reached 96ms
+== [webkit] Msync
+Tests  6 failed (6)
+× should carry each loop of an indeterminate mx-circular-progress-indicator on from the time that it had reached 448ms
+× should carry each loop of a wavy determinate mx-circular-progress-indicator on from the time that it had reached 172ms
+× should carry each loop of an indeterminate wavy mx-circular-progress-indicator on from the time that it had reached 116ms
+× should carry each loop of an indeterminate mx-linear-progress-indicator on from the time that it had reached 124ms
+× should carry each loop of a wavy determinate mx-linear-progress-indicator on from the time that it had reached 102ms
+× should carry each loop of an indeterminate wavy mx-linear-progress-indicator on from the time that it had reached 59ms

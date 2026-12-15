@@ -1,0 +1,143 @@
+RM10's 1280px image comparison of /roadmap/ in Chromium, at 4757ea74f, slot f, by the reviewer on 2026-12-13.
+
+1. RM10 unmutated, Chromium (MX_TEST_ENGINES=chromium aube exec just test tests/rows/roadmap.node.test.ts -t RM10, and the whole suite):
+   - the whole site suite: Test Files 12 passed (12), Tests 330 passed (330), RM10 included
+   - the r3 mutation group, whose mutations don't touch RM10: RM10 passed
+   - -t RM10, run 1: FAILED at 1280px, off and held:  "images": [ "mx-card #0" ]
+   - -t RM10, runs 2 and 3: 4 passed
+   So 1 failure in 5 local runs. CI's verify run 49047440836 on 4757ea74f, job chromium, fails the same two tests with the same key:
+     FAIL rows/site tests/rows/roadmap.node.test.ts > RM10 > should draw the cards and Open the map at 1280px, off, as upgraded
+     FAIL rows/site tests/rows/roadmap.node.test.ts > RM10 > ... at 1280px, held, as upgraded
+     +   "images": [ "mx-card #0" ]
+     Test Files 1 failed | 373 passed (374); Tests 2 failed | 12954 passed | 30 skipped
+   Its firefox and webkit jobs pass tests/rows/roadmap.node.test.ts (34 tests), RM10 included.
+
+2. Which pixels differ. A probe file placed for the run at packages/site/tests/rows/review-735-rm10.node.test.ts (removed after) repeats RM10's
+   procedure 12 times for each state: openState(state) and openState('on') at 1280x900 in parallel, readBoxes on the upgraded page, a full-page
+   screenshot of each, compareImages from tests/support/snapshot.ts, and for each mx-card key that differs, the count, the largest channel delta
+   and the bounding box of the differing pixels inside the card's box. Remote origins are refused, as in RM10 (refuseOtherOrigins).
+
+   2a. state vs upgraded (RM10's comparison): 20 of 24 pairs differ
+     round 0 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 0 held: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 1 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 1 held: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 2 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 2 held: no card differs; fonts loaded,loaded
+     round 3 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 3 held: no card differs; fonts loaded,loaded
+     round 4 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 4 held: no card differs; fonts loaded,loaded
+     round 5 off: no card differs; fonts loaded,loaded
+     round 5 held: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 6 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 6 held: no card differs; fonts loaded,loaded
+     round 7 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 7 held: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 8 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 8 held: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 9 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 9 held: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 10 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 10 held: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 11 off: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 11 held: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+
+   2b. upgraded vs upgraded (both pages 'on'): 5 of 24 pairs differ, at the same 8 pixels
+     round 0 on-a: no card differs; fonts loaded,loaded
+     round 0 on-b: no card differs; fonts loaded,loaded
+     round 1 on-a: no card differs; fonts loaded,loaded
+     round 1 on-b: no card differs; fonts loaded,loaded
+     round 2 on-a: no card differs; fonts loaded,loaded
+     round 2 on-b: no card differs; fonts loaded,loaded
+     round 3 on-a: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 3 on-b: no card differs; fonts loaded,loaded
+     round 4 on-a: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 4 on-b: no card differs; fonts loaded,loaded
+     round 5 on-a: no card differs; fonts loaded,loaded
+     round 5 on-b: no card differs; fonts loaded,loaded
+     round 6 on-a: no card differs; fonts loaded,loaded
+     round 6 on-b: no card differs; fonts loaded,loaded
+     round 7 on-a: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 7 on-b: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 8 on-a: no card differs; fonts loaded,loaded
+     round 8 on-b: no card differs; fonts loaded,loaded
+     round 9 on-a: no card differs; fonts loaded,loaded
+     round 9 on-b: mx-card #0 box [120,358,363,142] differs in 8 px, max channel delta 1, at x 77..122, y 124..125 within the box; fonts loaded,loaded
+     round 10 on-a: no card differs; fonts loaded,loaded
+     round 10 on-b: no card differs; fonts loaded,loaded
+     round 11 on-a: no card differs; fonts loaded,loaded
+     round 11 on-b: no card differs; fonts loaded,loaded
+
+   mx-card #0 is the only card in Now, #174 The theme picker, at [120, 358, 363, 142]. Its card is 142px high. The differing pixels are at
+   y 124..125 and x 77..122 within it: the two lower corners of the #174 issue link's 1px rounded border (.card-links a: border 1px solid
+   outline-variant, border-radius 8px). Each differs by 1 in one channel. Viewed enlarged from round 0, off: the two pages draw the card alike to
+   the eye, and the diff marks only those corner pixels. Boxes don't differ in any pair (RM10's boxes: [] passes in every run).
+
+3. The probe's source, as run:
+   /**
+    * Review probe for #735 (not committed as a test): repeats RM10's 1280px
+    * comparison of /roadmap/ and, for each pair whose mx-card images differ,
+    * records which pixels differ inside each card's box and saves both images.
+    */
+   import { writeFile } from 'node:fs/promises';
+   import { PNG } from 'pngjs';
+   import type { Browser } from 'playwright';
+   import { afterAll, beforeAll, it } from 'vitest';
+   import '../support/require-build.ts';
+   import { serveSite, type SiteServer } from '../support/serve.ts';
+   import { DIST, launchBrowser } from '../support/site.ts';
+   import { compareImages, openState, readBoxes } from '../support/snapshot.ts';
+   
+   const OUT = process.env['PROBE_OUT']!;
+   let browser: Browser;
+   let server: SiteServer;
+   
+   beforeAll(async () => {
+     [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+   });
+   afterAll(async () => {
+     await Promise.all([browser.close(), server.close()]);
+   });
+   
+   it('probe', async () => {
+     const lines: string[] = [];
+     for (let round = 0; round < 12; round += 1) {
+       for (const state of ['off', 'held'] as const) {
+         const viewport = { width: 1280, height: 900 };
+         const [before, after] = await Promise.all([
+           openState(browser, `${server.url}roadmap/`, state, viewport),
+           openState(browser, `${server.url}roadmap/`, 'on', viewport),
+         ]);
+         const [boxes, a, b] = await Promise.all([
+           after.evaluate(readBoxes),
+           before.screenshot({ fullPage: true }),
+           after.screenshot({ fullPage: true }),
+         ]);
+         const fonts = await Promise.all([before, after].map((p) => p.evaluate(() => document.fonts.status)));
+         await Promise.all([before.context().close(), after.context().close()]);
+         const keys = compareImages(a, b, boxes).filter((k) => k.startsWith('mx-card '));
+         if (keys.length === 0) {
+           lines.push(`round ${round} ${state}: no card differs; fonts ${fonts}`);
+           continue;
+         }
+         const one = PNG.sync.read(a);
+         const two = PNG.sync.read(b);
+         for (const key of keys) {
+           const [x, y, w, h] = boxes[key]!;
+           let n = 0, x0 = 1e9, y0 = 1e9, x1 = -1, y1 = -1, maxd = 0;
+           for (let r = Math.floor(y); r < Math.ceil(y + h); r += 1) for (let c = Math.floor(x); c < Math.ceil(x + w); c += 1) {
+             const i = (r * one.width + c) * 4; const j = (r * two.width + c) * 4;
+             let d = 0; for (let ch = 0; ch < 4; ch += 1) d = Math.max(d, Math.abs(one.data[i + ch]! - two.data[j + ch]!));
+             if (d > 0) { n += 1; maxd = Math.max(maxd, d); x0 = Math.min(x0, c); y0 = Math.min(y0, r); x1 = Math.max(x1, c); y1 = Math.max(y1, r); }
+           }
+           lines.push(`round ${round} ${state}: ${key} box [${[x, y, w, h].map(Math.round)}] differs in ${n} px, max channel delta ${maxd}, at x ${x0 - Math.floor(x)}..${x1 - Math.floor(x)}, y ${y0 - Math.floor(y)}..${y1 - Math.floor(y)} within the box; fonts ${fonts}`);
+         }
+         await writeFile(`${OUT}/r${round}-${state}-before.png`, a);
+         await writeFile(`${OUT}/r${round}-${state}-after.png`, b);
+       }
+     }
+     await writeFile(`${OUT}/probe.txt`, lines.join('\n') + '\n');
+   }, 600_000);
+   
+   For 2b, the line openState(browser, `${server.url}roadmap/`, state, viewport) read 'on' in place of state, and the states were named on-a and on-b.

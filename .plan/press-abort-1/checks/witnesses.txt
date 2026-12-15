@@ -1,0 +1,46 @@
+# #751 witnesses, read 2026-12-14 on material-x/press-abort-1 from origin/main at e1be99747, slot e, Chromium
+
+From packages/material-x; exit codes read from the test command itself.
+
+## Property 1: the iframe row, aube exec just test-behavior tests/button/press.browser.test.ts -t iframe
+
+Head: exit 0, 1 passed.
+M1, the head with the listeners added without a signal and removed from host.ownerDocument read at the controller's abort:
+exit 1
+     × should leave a press in the iframe's document held at a release of the same pointer at the first document 376ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+      Tests  1 failed | 29 skipped (30)
+M0, press.ts at e1be99747:
+exit 1
+     × should leave a press in the iframe's document held at a release of the same pointer at the first document 450ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: expected [ 1, +0, +0 ] to deeply equal [ 1, 1, +0 ]
+      Tests  1 failed | 29 skipped (30)
+
+## Properties 3 and 4, and the decisions' rows:
+## aube exec just test tests/button/press.browser.test.ts tests/button/press.spec.browser.test.ts tests/list/list-item-press.browser.test.ts
+
+run 1: exit 0; Tests  137 passed (137); no error
+run 2: exit 0; Tests  137 passed (137); no error
+run 3: exit 0; Tests  137 passed (137); no error
+
+An earlier run, before the row removed the button from the iframe's document, passed 137 rows with one unhandled
+rejection, "Cannot read properties of null (reading 'finished')" at ripple.ts's endAnimation: the iframe's removal at
+teardown doesn't disconnect the button, so its ripple's waiting fade called animate() in a document without a window.
+
+## Size: aube exec just size --json, head against press.ts at origin/main, one session, Brotli bytes. Rows that differ; the other 44 of 56 are equal.
+
+row                          base    head   delta
+button/button                 7526    7508   -18
+button/icon-button            7789    7781   -8
+button/link-button            7500    7520   +20
+button/link-icon-button       7896    7900   +4
+button/switch-button          8079    8047   -32
+button/switch-icon-button     8515    8442   -73
+button/split-button          11180   11168   -12
+list/list-button-item         7431    7447   +16
+list/list-link-item           7713    7679   -34
+switch/switch                 6943    6927   -16
+text-field/text-field        11447   11363   -84
+complete                     54477   54448   -29

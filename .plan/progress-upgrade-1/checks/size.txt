@@ -1,0 +1,8 @@
+#744: aube exec just size --json in packages/material-x, one session.
+Head: the sources of material-x/progress-upgrade-1. Base: the same tree with src/progress-indicator checked out at e1be99747,
+then restored. size-limit's default compression, Brotli bytes. Rows that differ; the other 53 of 56 rows are equal.
+
+row                                              base    head   delta
+progress-indicator/linear-progress-indicator     2933    3085    +152
+progress-indicator/circular-progress-indicator   3486    3662    +176
+complete                                        54477   54630    +153

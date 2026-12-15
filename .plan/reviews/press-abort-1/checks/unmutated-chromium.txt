@@ -1,0 +1,5 @@
+# c245198bd unmutated, Chromium, packages/material-x, 2026-12-15:
+# aube exec vitest run -c vitest.config.ts --project browser --project spec --project node tests/button/ tests/list/ tests/switch/ tests/button-group/
+exit 0
+ Test Files  50 passed (50)
+      Tests  2487 passed (2487)

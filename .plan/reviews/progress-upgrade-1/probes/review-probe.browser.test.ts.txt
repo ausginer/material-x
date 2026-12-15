@@ -1,0 +1,29 @@
+/*
+ * The feature proof's probe P1 for #744 (review at bc684ae7e): whether
+ * Element.getAnimations() without subtree returns an animation of the
+ * element's ::before. Copied into packages/material-x/tests/progress-indicator/
+ * as review-probe.browser.test.ts, run in one engine, and removed. The
+ * assertion fails on purpose, to show the reading.
+ */
+import { expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+
+it('P1', async () => {
+  const style = document.createElement('style');
+  style.textContent = '@keyframes p1 { to { opacity: 0.5 } } .p1::before { content: "x"; animation: p1 1s infinite; }';
+  document.head.append(style);
+  const host = document.createElement('div');
+  host.className = 'p1';
+  host.attachShadow({ mode: 'open' });
+  document.body.append(host);
+  await nextFrame();
+  const read = {
+    host: host.getAnimations().length,
+    subtree: host.getAnimations({ subtree: true }).length,
+    root: host.shadowRoot!.getAnimations().length,
+    ua: navigator.userAgent.match(/(Chrome|Firefox|Version)\/[\d.]+/)?.[0],
+  };
+  (globalThis as any).__p1 = read;
+  console.log('PROBE ' + JSON.stringify(read));
+  expect(JSON.stringify(read)).toBe("show");
+});

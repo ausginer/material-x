@@ -1,0 +1,135 @@
+# The feature proof's local runs for #754, slot h at f3565ca1b, read 2026-12-15, Playwright's WebKit, Firefox and Chromium
+# Command, from packages/material-x: MX_TEST_ENGINES=<engine> aube exec just test tests/menu/menu.spec.browser.test.ts
+# One run at a time, in the order below. The exit code is the test command's own. Each run started from a clean tree,
+# checked afterwards that its edit was still in place, and was restored with git checkout HEAD.
+# "e1be99747 helper": the spec file as at e1be99747, whose only difference from the head is createMenu's finish.
+# "committed probe": .plan/menu-divider-row-1/probes/spec-entry-timing.browser.test.ts.txt appended, with -t 'probe 754'.
+# "frames": ../probes/forced-frames.ts.txt appended, so that every row opens its menu in the forced order.
+# D1, D2: ::slotted(mx-divider)'s margin in src/menu/styles/default/main.styles.css.
+# "load" is the host's one-minute load average at the end of the run. Other sessions ran on the host.
+
+[chromium] head, unmutated: exit 0; Tests  54 passed (54); load 10.5
+[webkit] head, unmutated, run 1 of 20: exit 0; Tests  54 passed (54); load 10.0
+[webkit] head, unmutated, run 2 of 20: exit 0; Tests  54 passed (54); load 9.7
+[webkit] head, unmutated, run 3 of 20: exit 0; Tests  54 passed (54); load 9.0
+[webkit] head, unmutated, run 4 of 20: exit 0; Tests  54 passed (54); load 9.6
+[webkit] head, unmutated, run 5 of 20: exit 0; Tests  54 passed (54); load 10.4
+[webkit] head, unmutated, run 6 of 20: exit 0; Tests  54 passed (54); load 11.7
+[webkit] head, unmutated, run 7 of 20: exit 0; Tests  54 passed (54); load 11.6
+[webkit] head, unmutated, run 8 of 20: exit 0; Tests  54 passed (54); load 13.0
+[webkit] head, unmutated, run 9 of 20: exit 0; Tests  54 passed (54); load 12.0
+[webkit] head, unmutated, run 10 of 20: exit 0; Tests  54 passed (54); load 13.0
+[webkit] head, unmutated, run 11 of 20: exit 0; Tests  54 passed (54); load 12.8
+[webkit] head, unmutated, run 12 of 20: exit 0; Tests  54 passed (54); load 13.2
+[webkit] head, unmutated, run 13 of 20: exit 0; Tests  54 passed (54); load 12.8
+[webkit] head, unmutated, run 14 of 20: exit 0; Tests  54 passed (54); load 11.9
+[webkit] head, unmutated, run 15 of 20: exit 0; Tests  54 passed (54); load 12.4
+[webkit] head, unmutated, run 16 of 20: exit 0; Tests  54 passed (54); load 11.8
+[webkit] head, unmutated, run 17 of 20: exit 0; Tests  54 passed (54); load 10.5
+[webkit] head, unmutated, run 18 of 20: exit 0; Tests  54 passed (54); load 9.9
+[webkit] head, unmutated, run 19 of 20: exit 0; Tests  54 passed (54); load 10.1
+[webkit] head, unmutated, run 20 of 20: exit 0; Tests  54 passed (54); load 9.2
+[webkit] committed probe, head helper, repeat 1: exit 0; Tests  2 passed | 54 skipped (56); load 8.9
+[webkit] committed probe, e1be99747 helper, repeat 1: exit 1; Tests  1 failed | 1 passed | 54 skipped (56); load 9.8
+    × should read full scale: busyBeforeShow
+    AssertionError: expected [ '1 0.855275', 1.7105560302734375 ] to deeply equal [ 'none', 2 ]
+[webkit] committed probe, head helper, repeat 2: exit 0; Tests  2 passed | 54 skipped (56); load 9.5
+[webkit] committed probe, e1be99747 helper, repeat 2: exit 1; Tests  1 failed | 1 passed | 54 skipped (56); load 9.2
+    × should read full scale: busyBeforeShow
+    AssertionError: expected [ '1 0.888775', 1.7775497436523438 ] to deeply equal [ 'none', 2 ]
+[webkit] committed probe, head helper, repeat 3: exit 0; Tests  2 passed | 54 skipped (56); load 10.2
+[webkit] committed probe, e1be99747 helper, repeat 3: exit 1; Tests  1 failed | 1 passed | 54 skipped (56); load 10.7
+    × should read full scale: busyBeforeShow
+    AssertionError: expected [ '1 0.849947', 1.7052230834960938 ] to deeply equal [ 'none', 2 ]
+[webkit] whole file, order "frames", head helper: exit 0; Tests  54 passed (54); load 10.1
+[webkit] whole file, order "frames", e1be99747 helper: exit 1; Tests  30 failed | 24 passed (54); load 9.7
+    × should render a one-line item with no icons at its height
+    × should render a one-line item with icons at its height
+    × should space the line from the item above
+    × should space the line from the item below
+    × should fill the container with its colour
+    × should colour an item’s label
+    × should colour an item’s supporting text
+    × should colour an item’s trailing supporting text
+    × should colour an item’s leading icon
+    × should colour an item’s trailing icon
+    × should draw a disabled item’s label at its colour and opacity
+    × should draw a disabled item’s supporting text at its colour and opacity
+    × should draw a disabled item’s trailing supporting text at its colour and opacity
+    × should draw a disabled item’s leading icon at its colour and opacity
+    × should draw a focused item’s state layer
+    × should draw a pressed item’s state layer
+    × should colour a focused item’s leading icon
+    × should fill the container with its colour
+    × should colour an item’s label
+    × should colour an item’s supporting text
+    × should colour an item’s trailing supporting text
+    × should colour an item’s leading icon
+    × should colour an item’s trailing icon
+    × should draw a disabled item’s label at its colour and opacity
+    × should draw a disabled item’s supporting text at its colour and opacity
+    × should draw a disabled item’s trailing supporting text at its colour and opacity
+    × should draw a disabled item’s leading icon at its colour and opacity
+    × should draw a focused item’s state layer
+    × should draw a pressed item’s state layer
+    × should colour a focused item’s leading icon
+    AssertionError: expected 38.60969543457031 to be 44 // Object.is equality
+    AssertionError: expected 37.88031005859375 to be 44 // Object.is equality
+    AssertionError: expected 1.7658157348632812 to be 2 // Object.is equality
+    AssertionError: expected 1.8117446899414062 to be 2 // Object.is equality
+    AssertionError: expected [ 243, 244, 233, 0.68 ] to deeply equal [ 243, 244, 233, 1 ]
+    AssertionError: expected [ 26, 28, 22, 0.68 ] to deeply equal [ 26, 28, 22, 1 ]
+    AssertionError: expected [ 68, 72, 61, 0.6 ] to deeply equal [ 68, 72, 61, 1 ]
+    AssertionError: expected [ 68, 72, 61, 0.58 ] to deeply equal [ 68, 72, 61, 1 ]
+    AssertionError: expected [ 68, 72, 61, 0.67 ] to deeply equal [ 68, 72, 61, 1 ]
+    AssertionError: expected [ 68, 72, 61, 0.55 ] to deeply equal [ 68, 72, 61, 1 ]
+    AssertionError: expected [ 26, 28, 22, 0.26 ] to deeply equal [ 26, 28, 22, 0.38 ]
+    AssertionError: expected [ 26, 28, 22, 0.25 ] to deeply equal [ 26, 28, 22, 0.38 ]
+    AssertionError: expected [ 26, 28, 22, 0.33 ] to deeply equal [ 26, 28, 22, 0.38 ]
+    AssertionError: expected [ 26, 28, 22, 0.27 ] to deeply equal [ 26, 28, 22, 0.38 ]
+    AssertionError: expected [ 26, 28, 22, 0.06 ] to deeply equal [ 26, 28, 22, 0.1 ]
+    AssertionError: expected [ 26, 28, 22, 0.08 ] to deeply equal [ 26, 28, 22, 0.1 ]
+    AssertionError: expected [ 68, 72, 61, 0.76 ] to deeply equal [ 68, 72, 61, 1 ]
+    AssertionError: expected [ 188, 236, 231, 0.71 ] to deeply equal [ 188, 236, 231, 1 ]
+    AssertionError: expected [ 31, 78, 75, 0.73 ] to deeply equal [ 31, 78, 75, 1 ]
+    AssertionError: expected [ 31, 78, 75, 0.71 ] to deeply equal [ 31, 78, 75, 1 ]
+    AssertionError: expected [ 31, 78, 75, 0.65 ] to deeply equal [ 31, 78, 75, 1 ]
+    AssertionError: expected [ 31, 78, 75, 0.7 ] to deeply equal [ 31, 78, 75, 1 ]
+    AssertionError: expected [ 31, 78, 75, 0.28 ] to deeply equal [ 31, 78, 75, 0.38 ]
+    AssertionError: expected [ 31, 78, 75, 0.29 ] to deeply equal [ 31, 78, 75, 0.38 ]
+    AssertionError: expected [ 31, 78, 75, 0.32 ] to deeply equal [ 31, 78, 75, 0.38 ]
+    AssertionError: expected [ 31, 78, 75, 0.07 ] to deeply equal [ 31, 78, 75, 0.1 ]
+    AssertionError: expected [ 31, 78, 75, 0.09 ] to deeply equal [ 31, 78, 75, 0.1 ]
+    AssertionError: expected [ 56, 102, 99, 0.61 ] to deeply equal [ 56, 102, 99, 1 ]
+[firefox] whole file, order "frames", head helper: exit 0; Tests  54 passed (54); load 9.5
+[firefox] whole file, order "frames", e1be99747 helper: exit 0; Tests  54 passed (54); load 8.7
+[chromium] whole file, order "frames", head helper: exit 0; Tests  54 passed (54); load 8.2
+[chromium] whole file, order "frames", e1be99747 helper: exit 0; Tests  54 passed (54); load 12.7
+[firefox] committed probe, head helper: exit 0; Tests  2 passed | 54 skipped (56); load 19.6
+[firefox] committed probe, e1be99747 helper: exit 0; Tests  2 passed | 54 skipped (56); load 22.6
+[chromium] committed probe, head helper: exit 0; Tests  2 passed | 54 skipped (56); load 25.6
+[chromium] committed probe, e1be99747 helper: exit 0; Tests  2 passed | 54 skipped (56); load 24.6
+[webkit] D1: divider block margin + 1px: exit 1; Tests  2 failed | 52 passed (54); load 21.9
+    × should space the line from the item above
+    × should space the line from the item below
+    AssertionError: expected 3 to be 2 // Object.is equality
+    AssertionError: expected 3 to be 2 // Object.is equality
+[webkit] D2: divider block-end margin alone + 1px: exit 1; Tests  1 failed | 53 passed (54); load 19.3
+    × should space the line from the item below
+    AssertionError: expected 3 to be 2 // Object.is equality
+[firefox] D1: divider block margin + 1px: exit 1; Tests  2 failed | 52 passed (54); load 16.7
+    × should space the line from the item above
+    × should space the line from the item below
+    AssertionError: expected 3 to be 2 // Object.is equality
+    AssertionError: expected 3 to be 2 // Object.is equality
+[firefox] D2: divider block-end margin alone + 1px: exit 1; Tests  1 failed | 53 passed (54); load 14.8
+    × should space the line from the item below
+    AssertionError: expected 3 to be 2 // Object.is equality
+[chromium] D1: divider block margin + 1px: exit 1; Tests  2 failed | 52 passed (54); load 13.7
+    × should space the line from the item above
+    × should space the line from the item below
+    AssertionError: expected 3 to be 2 // Object.is equality
+    AssertionError: expected 3 to be 2 // Object.is equality
+[chromium] D2: divider block-end margin alone + 1px: exit 1; Tests  1 failed | 53 passed (54); load 12.1
+    × should space the line from the item below
+    AssertionError: expected 3 to be 2 // Object.is equality

@@ -23,11 +23,11 @@ export type Press = Readonly<{
 
 /**
  * Tracks the press of a button, an interactive list item or a switch and moves
- * `element`'s `--_press`, 0 at rest and 1 pressed, with a spring
+ * `boxOwner`'s `--_press`, 0 at rest and 1 pressed, with a spring
  * (`repo:RD-156` properties 2 and 3, `repo:RD-164` properties 2 and 3,
  * `repo:RD-165` properties 2 and 3, `repo:RD-166`).
  *
- * `element` has a box, because Firefox doesn't update, at each frame, an
+ * `boxOwner` has a box, because Firefox doesn't update, at each frame, an
  * animation of an element without one, and the descendants that draw the
  * press would see it in a few steps (`repo:RD-168` property 1). A
  * `display: contents` host gives its native element, and a host with a box
@@ -58,7 +58,7 @@ export type Press = Readonly<{
  * the spring.
  *
  * @param host - The host whose connection the press follows.
- * @param element - The element whose `--_press` moves: the host, or an
+ * @param boxOwner - The element whose `--_press` moves: the host, or an
  *   element of its shadow tree that has a box.
  * @param target - The control's native element.
  * @param isDisabled - Whether the control is disabled.
@@ -67,19 +67,22 @@ export type Press = Readonly<{
  */
 export function usePress(
   host: ControlledElement,
-  element: Element,
+  boxOwner: Element,
   target: HTMLElement,
   isDisabled: () => boolean,
   onChange?: (pressed: boolean) => void,
 ): Press {
   const spring = new Spring(
-    element,
+    boxOwner,
     '--_press',
     '--_press-stiffness',
     '--_press-damping',
   );
   const sources = new Set<Source>();
-  let pointerId: number | undefined;
+  // The pointer's press in progress. Its signal releases the press's listeners
+  // from the document that they were added to, wherever the host is when the
+  // press ends (#751).
+  let pointerPress: AbortController | undefined;
   let touchTimer: ReturnType<typeof setTimeout> | undefined;
 
   const start = (source: Source) => {
@@ -98,46 +101,17 @@ export function usePress(
     }
   };
 
-  const onPointerEnd = (event: PointerEvent) => {
-    if (event.pointerId !== pointerId) {
-      return;
-    }
-
-    releasePointer();
-
-    if (touchTimer !== undefined) {
-      clearTimeout(touchTimer);
-      touchTimer = undefined;
-
-      // A tap shorter than the delay starts its press and ends it at once.
-      if (event.type === 'pointercancel') {
-        return;
-      }
-
-      start('pointer');
-    }
-
-    stop('pointer');
-  };
-
-  const releasePointer = () => {
-    const { ownerDocument } = host;
-    ownerDocument.removeEventListener('pointerup', onPointerEnd, true);
-    ownerDocument.removeEventListener('pointercancel', onPointerEnd, true);
-    pointerId = undefined;
-  };
-
-  const forget = () => {
-    if (pointerId !== undefined) {
-      releasePointer();
-    }
-
+  // Every end of the pointer's press: its release or cancel, the start of a
+  // drag, `end` and the disconnection.
+  const resetPointer = () => {
+    pointerPress?.abort();
+    pointerPress = undefined;
     clearTimeout(touchTimer);
     touchTimer = undefined;
   };
 
   const end = () => {
-    forget();
+    resetPointer();
     stop('pointer');
     stop('key');
   };
@@ -154,16 +128,38 @@ export function usePress(
     if (
       !event.isPrimary ||
       (event.pointerType !== 'touch' && event.button !== 0) ||
-      pointerId !== undefined ||
+      pointerPress ||
       isDisabled()
     ) {
       return;
     }
 
-    ({ pointerId } = event);
-    const { ownerDocument } = host;
-    ownerDocument.addEventListener('pointerup', onPointerEnd, true);
-    ownerDocument.addEventListener('pointercancel', onPointerEnd, true);
+    const { pointerId } = event;
+    pointerPress = new AbortController();
+
+    const onPointerEnd = ({ pointerId: id, type }: PointerEvent) => {
+      if (id !== pointerId) {
+        return;
+      }
+
+      const isTouchDelayed = touchTimer !== undefined;
+      resetPointer();
+
+      if (isTouchDelayed) {
+        // A tap shorter than the delay starts its press and ends it at once.
+        if (type === 'pointercancel') {
+          return;
+        }
+
+        start('pointer');
+      }
+
+      stop('pointer');
+    };
+
+    const options = { capture: true, signal: pointerPress.signal };
+    host.ownerDocument.addEventListener('pointerup', onPointerEnd, options);
+    host.ownerDocument.addEventListener('pointercancel', onPointerEnd, options);
 
     if (event.pointerType === 'touch') {
       touchTimer = setTimeout(() => {
@@ -176,17 +172,18 @@ export function usePress(
   });
 
   // A listener that cancels the drag may run after this one, so the press reads
-  // `defaultPrevented` in a task after the dispatch.
+  // `defaultPrevented` in a task after the dispatch. It ends only the press in
+  // which the drag started.
   target.addEventListener('dragstart', (event) => {
-    const id = pointerId;
+    const press = pointerPress;
 
-    if (id === undefined) {
+    if (!press) {
       return;
     }
 
     setTimeout(() => {
-      if (!event.defaultPrevented && pointerId === id) {
-        forget();
+      if (!event.defaultPrevented && pointerPress === press) {
+        resetPointer();
         stop('pointer');
       }
     });
@@ -212,7 +209,7 @@ export function usePress(
   // press comes to rest at once.
   use(host, {
     disconnected() {
-      forget();
+      resetPointer();
 
       if (sources.size > 0) {
         sources.clear();

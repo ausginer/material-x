@@ -1,0 +1,12 @@
+[
+  {
+    "issue": 1,
+    "title": "One",
+    "summary": "The first entry for #1."
+  },
+  {
+    "issue": 1,
+    "title": "Two",
+    "summary": "The second entry for #1."
+  }
+]
