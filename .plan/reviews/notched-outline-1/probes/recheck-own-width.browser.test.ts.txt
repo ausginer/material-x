@@ -1,0 +1,28 @@
+import { expect, it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+// 'off' undoes the rule of 98345884e in one element, so the same page holds the source with it and without it.
+const off = new CSSStyleSheet(); off.replaceSync(':host .input { grid-area: I !important; }');
+const box = (s: string) => '<span slot="' + s + '" style="display:block;width:24px;height:24px"></span>';
+const EX: Record<string, string> = { '': '', pre: '<span slot="prefix">USD</span>', suf: '<span slot="suffix">kg</span>', lead: box('lead'), trail: box('trail'), all: '<span slot="prefix">USD</span><span slot="suffix">kg</span>' + box('lead') + box('trail') };
+it('own', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const sum = { own: 0, ownMoved: 0, rest: 0, restPast: 0, restLeadSupport: 0, restLeadSupportPast: 0, worstPast: 0 }; const bad: unknown[] = [];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) for (const w of [300, 200, 120, 0]) for (const ex of Object.keys(EX)) { if (tag === 'mx-select' && !['', 'lead'].includes(ex)) continue;
+    const ks: string[][] = []; for (const l of ['To', 'Email address', 'A rather long label that needs much room']) for (const s of ['', 'Supporting text', 'Zugangsberechtigungsnachweis', 'Use the address that you gave us in your first letter']) for (const c of tag === 'mx-select' ? [''] : ['', '0 / 100', 'A counter of some words']) for (const v of w ? ['', 'Ann', 'Ann Smith-Jones of the Northern Department'] : ['']) ks.push([l, s, c, v]);
+    const one = ([l, s, c, v]: string[], n: number) => '<div style="' + (w ? 'width:' + w + 'px' : 'width:1400px;display:flex;align-items:start') + '"><' + tag + ' outlined data-off="' + n + '"' + (v ? ' value="' + v + '"' : '') + (w ? ' style="width:100%"' : '') + '><span slot="label">' + l + '</span>' + (s ? '<span slot="support">' + s + '</span>' : '') + (c ? '<span slot="counter">' + c + '</span>' : '') + EX[ex] + (tag === 'mx-select' && v ? '<mx-option value="' + v + '">' + v + '</mx-option>' : '') + '</' + tag + '></div>';
+    document.body.innerHTML = ks.map((k) => one(k, 0) + one(k, 1)).join(''); const els = [...document.body.querySelectorAll<HTMLElement>(tag)];
+    for (const e of els) if (e.dataset['off'] === '1') e.shadowRoot!.adoptedStyleSheets.push(off);
+    await nextPaint(); await nextPaint();
+    const parts = (e: HTMLElement) => { const h = e.getBoundingClientRect(); return [h.width, h.height, ...['.input', '.support', '.counter', '.lead', '.trail', '.prefix', '.suffix', '.label', '.notched-outline', '.notched-outline > :nth-child(2)'].flatMap((q) => { const p = e.shadowRoot!.querySelector(q); const b = p?.getClientRects().length ? p.getBoundingClientRect() : null; return b ? [b.left - h.left, b.top - h.top, b.width, b.height] : [0]; })]; };
+    ks.forEach((k, i) => { const a = els[2 * i]!, b = els[2 * i + 1]!;
+      if (w) { sum.own++; const x = parts(a), y = parts(b); if (x.some((n, j) => Math.abs(n - y[j]!) > 0.05)) { sum.ownMoved++; if (bad.length < 10) bad.push([tag, w, ex, k, x, y]); } return; }
+      const cs = getComputedStyle(a); const cols = cs.gridTemplateColumns.split(' ').map(parseFloat); const h = a.getBoundingClientRect(); const lb = a.querySelector('[slot=label]')!.getBoundingClientRect();
+      const past = lb.right - (h.right - cols.at(-1)! - cols.at(-2)!); const trailGap = 0; const isLS = /lead|all/.test(ex) && k[1]; void trailGap;
+      if (isLS) { sum.restLeadSupport++; if (past > 0.6) { sum.restLeadSupportPast++; sum.worstPast = Math.max(sum.worstPast, past); } } else { sum.rest++; if (past > 0.6) { sum.restPast++; if (bad.length < 10) bad.push(['rest', tag, ex, k, past]); } } }); }
+  expect(sum.own).toBeGreaterThan(0);
+  await commands.writeFile('zz-out/own-' + server.browser + '.json', JSON.stringify({ sum, bad }));
+}, 400000);
