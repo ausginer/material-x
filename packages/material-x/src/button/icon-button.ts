@@ -49,7 +49,11 @@ const IconButtonConstructor: Composed<
  * label.
  * @cssprop --md-button-label-text-line-height - Overrides label line height.
  *
- * @event click - Fired when the button is activated.
+ * @event click - Fired when the button is activated. A disabled button fires
+ *   none, also when its button group disables it. A `click` aimed at the
+ *   element itself, a `<label>`'s or the page's `click()`, is replaced unless a
+ *   listener has cancelled it, so a capture listener above the element sees it
+ *   and then its replacement.
  */
 @withParts($ripple)
 export default class IconButton extends IconButtonConstructor {

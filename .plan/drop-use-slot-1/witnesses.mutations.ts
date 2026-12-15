@@ -1,5 +1,5 @@
 /**
- * The witnesses of #739 (`repo:RD-176`), rows W-1 to W-5 of
+ * The witnesses of #739 (`repo:RD-176`), rows W-1 to W-5 and W-9 to W-11 of
  * `drop-use-slot-plan.md` and the ripple's check that the owner added to
  * W-5. Each mutation removes one mechanism at the unit's head. A listener
  * "tied to the connection" is added at each connection and removed at the
@@ -12,6 +12,7 @@ const MX = 'packages/material-x';
 const CORE = 'packages/core';
 
 const ROVING = `${CORE}/src/controllers/useRovingTabindex.ts`;
+const CLICK = `${CORE}/src/controllers/useClickActivation.ts`;
 const FORM = `${CORE}/src/controllers/useFormActivation.ts`;
 const CHECKABLE = `${MX}/src/core/elements/CheckableCore.ts`;
 const TEXT_FIELD = `${MX}/src/text-field/TextFieldCore.ts`;
@@ -19,6 +20,7 @@ const LIST_ITEM = `${MX}/src/list/ListItemCore.ts`;
 const HAS_SLOTTED = `${MX}/src/core/polyfills/has-slotted.ts`;
 
 const CORE_ROVING_TESTS = `${CORE}/tests/controllers/useRovingTabindex.browser.test.ts`;
+const CORE_CLICK_TESTS = `${CORE}/tests/controllers/useClickActivation.browser.test.ts`;
 const CORE_FORM_TESTS = `${CORE}/tests/controllers/useFormActivation.browser.test.ts`;
 const SLOTTED = `${MX}/tests/slotted-content.browser.test.ts`;
 const CHECKBOX = `${MX}/tests/checkbox/checkbox.browser.test.ts`;
@@ -60,6 +62,7 @@ const file: MutationFile = {
       tests: [
         'tests/controllers/useRovingTabindex.browser.test.ts',
         'tests/controllers/useFormActivation.browser.test.ts',
+        'tests/controllers/useClickActivation.browser.test.ts',
       ],
     },
     {
@@ -370,6 +373,47 @@ const file: MutationFile = {
           ...rows(
             RICH_TOOLTIP,
             'should report no error at a click() of its anchor',
+          ),
+        ],
+      },
+    },
+    ...(['button', 'icon-button'] as const).map((name) => ({
+      name: `W-9, W-11: mx-${name} doesn't call useClickActivation`,
+      group: 'mechanism' as const,
+      edits: [
+        {
+          file: `${MX}/src/button/${name}.ts`,
+          text: '    useClickActivation(this, target);\n',
+          replacement: '',
+        },
+      ],
+      expect: {
+        fails: rows(
+          BUTTON,
+          `mx-${name} at its host's click() should give a capture listener above the host two clicks`,
+          `mx-${name} at its host's click() should fire no click and submit nothing while its group disables it`,
+        ),
+      },
+    })),
+    {
+      name: 'W-10: useClickActivation replaces a cancelled click',
+      group: 'mechanism',
+      edits: [
+        {
+          file: CLICK,
+          text: ' || event.defaultPrevented',
+          replacement: '',
+        },
+      ],
+      expect: {
+        fails: [
+          ...rows(
+            CORE_CLICK_TESTS,
+            'should leave a click on the host that a listener above it cancelled alone',
+          ),
+          ...rows(
+            BUTTON,
+            'should not submit the form for a click that a listener above the host cancelled',
           ),
         ],
       },
