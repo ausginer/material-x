@@ -57,11 +57,13 @@ If an idle notice arrives without a closing message, check the repository, then 
 
 Stop for the owner:
 
-- after an architect report, with the summary that coordinator.md requires, before dependent implementation;
+- at a question or a conflict that coordinator.md §Explain architectural decisions before implementation makes you wait for. An architect report without one is no checkpoint: write the summary and send the next task;
 - before another phase, a release, or a merge that [`coordinator.md` §Arm a pull request](../../.agents/docs/coordinator.md#arm-a-pull-request) doesn't let you arm;
 - at an owner decision, a lack-of-progress checkpoint or the completion boundary.
 
 Inside an authorized unit, route implementation, review and remediation without waiting.
+
+The owner reviews what is on `main` in his own time, and what he finds reaches you as a finding from `Mx Architect Explainer`. Take such a finding as his, and route it.
 
 Never ask a session to do what was denied in your session or what the owner did not authorize. You write no production code, feature tests or contract decisions.
 
