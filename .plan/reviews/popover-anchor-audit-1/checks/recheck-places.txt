@@ -1,0 +1,202 @@
+Recheck of #773, read 2026-12-15 at d92553008, whose source is e148763e1's, one engine at a time. Other worktrees ran their own tests at the same time.
+The probe is ../probes/recheck-places.browser.test.ts.txt. It reads each box after its animations end. "Patched" has ../../../popover-anchor-audit-1/probes/answered-order.patch.txt applied. Boxes are x y width height.
+
+== shipped, chromium
+# recheck Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+select, left: 20px; top: 580px; 60 items: anchor 20 580 200 56; menu 20 0 200 2644; OVER startend; in window false; whole items in view 14; scroll 0 of 0
+select, left: 20px; top: 580px; 60 items, after End: scroll 0 of 0; last item in menu and window false
+select, left: 20px; bottom: 140px; 60 items: anchor 20 524 200 56; menu 20 580 200 140; below startend; in window true; whole items in view 3; scroll 0 of 2504
+select, left: 20px; bottom: 140px; 60 items, after End: scroll 2504 of 2504; last item in menu and window true
+select, 300px wide, inline start, bottom 400px, 2 items: anchor 200 264 200 56; menu 200 320 300 92; below start; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline start, bottom 400px, 5 items: anchor 200 264 200 56; menu 200 320 300 224; below start; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline start, bottom 400px, 60 items: anchor 200 264 200 56; menu 200 320 300 400; below start; in window true; whole items in view 9; scroll 0 of 2244
+select, 300px wide, inline start, bottom 40px, 2 items: anchor 200 624 200 56; menu 200 532 300 92; above start; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline start, bottom 40px, 5 items: anchor 200 624 200 56; menu 200 400 300 224; above start; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline start, bottom 40px, 60 items: anchor 200 624 200 56; menu 200 0 300 2644; OVER start; in window false; whole items in view 14; scroll 0 of 0
+select, 300px wide, inline end, bottom 400px, 2 items: anchor 1070 264 200 56; menu 970 320 300 92; below end; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline end, bottom 400px, 5 items: anchor 1070 264 200 56; menu 970 320 300 224; below end; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline end, bottom 400px, 60 items: anchor 1070 264 200 56; menu 970 320 300 400; below end; in window true; whole items in view 9; scroll 0 of 2244
+select, 300px wide, inline end, bottom 40px, 2 items: anchor 1070 624 200 56; menu 970 532 300 92; above end; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline end, bottom 40px, 5 items: anchor 1070 624 200 56; menu 970 400 300 224; above end; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline end, bottom 40px, 60 items: anchor 1070 624 200 56; menu 980 0 300 2644; OVER ; in window false; whole items in view 14; scroll 0 of 0
+menu, left: 200px; bottom: 40px; 15 items: anchor 200 656 60 24; menu 200 680 80.4 40; below start; in window true; whole items in view 0; scroll 0 of 624
+menu, left: 200px; bottom: 40px; 15 items, after End: scroll 620 of 624; last item in menu and window false
+menu, 300px wide, inline start, bottom 400px, 2 items: anchor 200 296 60 24; menu 200 320 300 92; below start; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline start, bottom 400px, 5 items: anchor 200 296 60 24; menu 200 320 300 224; below start; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline start, bottom 400px, 60 items: anchor 200 296 60 24; menu 200 320 300 400; below start; in window true; whole items in view 9; scroll 0 of 2244
+menu, 300px wide, inline start, bottom 40px, 2 items: anchor 200 656 60 24; menu 200 564 300 92; above start; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline start, bottom 40px, 5 items: anchor 200 656 60 24; menu 200 432 300 224; above start; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline start, bottom 40px, 60 items: anchor 200 656 60 24; menu 200 680 300 40; below start; in window true; whole items in view 0; scroll 0 of 2604
+menu, 300px wide, inline end, bottom 400px, 2 items: anchor 1210 296 60 24; menu 970 320 300 92; below end; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline end, bottom 400px, 5 items: anchor 1210 296 60 24; menu 970 320 300 224; below end; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline end, bottom 400px, 60 items: anchor 1210 296 60 24; menu 970 320 300 400; below end; in window true; whole items in view 9; scroll 0 of 2244
+menu, 300px wide, inline end, bottom 40px, 2 items: anchor 1210 656 60 24; menu 970 564 300 92; above end; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline end, bottom 40px, 5 items: anchor 1210 656 60 24; menu 970 432 300 224; above end; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline end, bottom 40px, 60 items: anchor 1210 656 60 24; menu 970 680 300 40; below end; in window true; whole items in view 0; scroll 0 of 2604
+menu, 134px below, 8 items: anchor 200 562 60 24; menu 200 206 72.4 356; above start; in window true; whole items in view 8; scroll 0 of 0
+menu, 136px below, 8 items: anchor 200 560 60 24; menu 200 204 72.4 356; above start; in window true; whole items in view 8; scroll 0 of 0
+menu, 138px below, 8 items: anchor 200 558 60 24; menu 200 202 72.4 356; above start; in window true; whole items in view 8; scroll 0 of 0
+menu, 740x360, bottom 40px, 8 items: anchor 200 296 60 24; menu 200 320 72.4 40; below start; in window true; whole items in view 0; scroll 0 of 316
+menu, 740x360, bottom 40px, 8 items, after End: scroll 312 of 316; last item in menu and window false
+select, window 260px high, left: 200px; 3 items: anchor 200 100 200 56; menu 200 124 300 136; OVER start; in window true; whole items in view 2; scroll 0 of 0
+select, window 260px high, right: 10px; 3 items: anchor 1070 100 200 56; menu 980 124 300 136; OVER ; in window true; whole items in view 2; scroll 0 of 0
+select, window 260px high, left: 200px; 60 items: anchor 200 100 200 56; menu 200 0 300 2644; OVER start; in window false; whole items in view 3; scroll 0 of 0
+select, window 260px high, left: 200px; 60 items, after End: scroll 0 of 0; last item in menu and window false
+select, window 260px high, right: 10px; 60 items: anchor 1070 100 200 56; menu 980 0 300 2644; OVER ; in window false; whole items in view 3; scroll 0 of 0
+select, window 260px high, right: 10px; 60 items, after End: scroll 0 of 0; last item in menu and window false
+menu, window 260px high, left: 200px; 3 items: anchor 200 118 60 24; menu 200 142 300 118; below start; in window true; whole items in view 2; scroll 0 of 18
+menu, window 260px high, right: 10px; 3 items: anchor 1210 118 60 24; menu 970 142 300 118; below end; in window true; whole items in view 2; scroll 0 of 18
+menu, window 260px high, left: 200px; 60 items: anchor 200 118 60 24; menu 200 142 300 118; below start; in window true; whole items in view 2; scroll 0 of 2526
+menu, window 260px high, left: 200px; 60 items, after End: scroll 2526 of 2526; last item in menu and window true
+menu, window 260px high, right: 10px; 60 items: anchor 1210 118 60 24; menu 970 142 300 118; below end; in window true; whole items in view 2; scroll 0 of 2526
+menu, window 260px high, right: 10px; 60 items, after End: scroll 2526 of 2526; last item in menu and window true
+
+== patched, chromium
+# recheck Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+select, left: 20px; top: 580px; 60 items: anchor 20 580 200 56; menu 20 0 200 580; above startend; in window true; whole items in view 13; scroll 0 of 2064
+select, left: 20px; top: 580px; 60 items, after End: scroll 2064 of 2064; last item in menu and window true
+select, left: 20px; bottom: 140px; 60 items: anchor 20 524 200 56; menu 20 580 200 140; below startend; in window true; whole items in view 3; scroll 0 of 2504
+select, left: 20px; bottom: 140px; 60 items, after End: scroll 2504 of 2504; last item in menu and window true
+select, 300px wide, inline start, bottom 400px, 2 items: anchor 200 264 200 56; menu 200 320 300 92; below start; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline start, bottom 400px, 5 items: anchor 200 264 200 56; menu 200 320 300 224; below start; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline start, bottom 400px, 60 items: anchor 200 264 200 56; menu 200 320 300 400; below start; in window true; whole items in view 9; scroll 0 of 2244
+select, 300px wide, inline start, bottom 40px, 2 items: anchor 200 624 200 56; menu 200 532 300 92; above start; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline start, bottom 40px, 5 items: anchor 200 624 200 56; menu 200 400 300 224; above start; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline start, bottom 40px, 60 items: anchor 200 624 200 56; menu 200 0 300 624; above start; in window true; whole items in view 14; scroll 0 of 2020
+select, 300px wide, inline end, bottom 400px, 2 items: anchor 1070 264 200 56; menu 970 320 300 92; below end; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline end, bottom 400px, 5 items: anchor 1070 264 200 56; menu 970 320 300 224; below end; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline end, bottom 400px, 60 items: anchor 1070 264 200 56; menu 970 320 300 400; below end; in window true; whole items in view 9; scroll 0 of 2244
+select, 300px wide, inline end, bottom 40px, 2 items: anchor 1070 624 200 56; menu 970 532 300 92; above end; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline end, bottom 40px, 5 items: anchor 1070 624 200 56; menu 970 400 300 224; above end; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline end, bottom 40px, 60 items: anchor 1070 624 200 56; menu 970 0 300 624; above end; in window true; whole items in view 14; scroll 0 of 2020
+menu, left: 200px; bottom: 40px; 15 items: anchor 200 656 60 24; menu 200 0 80.4 656; above start; in window true; whole items in view 14; scroll 0 of 8
+menu, left: 200px; bottom: 40px; 15 items, after End: scroll 8 of 8; last item in menu and window true
+menu, 300px wide, inline start, bottom 400px, 2 items: anchor 200 296 60 24; menu 200 320 300 92; below start; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline start, bottom 400px, 5 items: anchor 200 296 60 24; menu 200 320 300 224; below start; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline start, bottom 400px, 60 items: anchor 200 296 60 24; menu 200 320 300 400; below start; in window true; whole items in view 9; scroll 0 of 2244
+menu, 300px wide, inline start, bottom 40px, 2 items: anchor 200 656 60 24; menu 200 564 300 92; above start; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline start, bottom 40px, 5 items: anchor 200 656 60 24; menu 200 432 300 224; above start; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline start, bottom 40px, 60 items: anchor 200 656 60 24; menu 200 0 300 656; above start; in window true; whole items in view 14; scroll 0 of 1988
+menu, 300px wide, inline end, bottom 400px, 2 items: anchor 1210 296 60 24; menu 970 320 300 92; below end; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline end, bottom 400px, 5 items: anchor 1210 296 60 24; menu 970 320 300 224; below end; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline end, bottom 400px, 60 items: anchor 1210 296 60 24; menu 970 320 300 400; below end; in window true; whole items in view 9; scroll 0 of 2244
+menu, 300px wide, inline end, bottom 40px, 2 items: anchor 1210 656 60 24; menu 970 564 300 92; above end; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline end, bottom 40px, 5 items: anchor 1210 656 60 24; menu 970 432 300 224; above end; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline end, bottom 40px, 60 items: anchor 1210 656 60 24; menu 970 0 300 656; above end; in window true; whole items in view 14; scroll 0 of 1988
+menu, 134px below, 8 items: anchor 200 562 60 24; menu 200 206 72.4 356; above start; in window true; whole items in view 8; scroll 0 of 0
+menu, 136px below, 8 items: anchor 200 560 60 24; menu 200 584 72.4 136; below start; in window true; whole items in view 3; scroll 0 of 220
+menu, 138px below, 8 items: anchor 200 558 60 24; menu 200 582 72.4 138; below start; in window true; whole items in view 3; scroll 0 of 218
+menu, 740x360, bottom 40px, 8 items: anchor 200 296 60 24; menu 200 0 72.4 296; above start; in window true; whole items in view 6; scroll 0 of 60
+menu, 740x360, bottom 40px, 8 items, after End: scroll 60 of 60; last item in menu and window true
+select, window 260px high, left: 200px; 3 items: anchor 200 100 200 56; menu 200 156 300 104; below start; in window true; whole items in view 2; scroll 0 of 32
+select, window 260px high, right: 10px; 3 items: anchor 1070 100 200 56; menu 970 156 300 104; below end; in window true; whole items in view 2; scroll 0 of 32
+select, window 260px high, left: 200px; 60 items: anchor 200 100 200 56; menu 200 156 300 104; below start; in window true; whole items in view 2; scroll 0 of 2540
+select, window 260px high, left: 200px; 60 items, after End: scroll 2540 of 2540; last item in menu and window true
+select, window 260px high, right: 10px; 60 items: anchor 1070 100 200 56; menu 970 156 300 104; below end; in window true; whole items in view 2; scroll 0 of 2540
+select, window 260px high, right: 10px; 60 items, after End: scroll 2540 of 2540; last item in menu and window true
+menu, window 260px high, left: 200px; 3 items: anchor 200 118 60 24; menu 200 142 300 118; below start; in window true; whole items in view 2; scroll 0 of 18
+menu, window 260px high, right: 10px; 3 items: anchor 1210 118 60 24; menu 970 142 300 118; below end; in window true; whole items in view 2; scroll 0 of 18
+menu, window 260px high, left: 200px; 60 items: anchor 200 118 60 24; menu 200 142 300 118; below start; in window true; whole items in view 2; scroll 0 of 2526
+menu, window 260px high, left: 200px; 60 items, after End: scroll 2526 of 2526; last item in menu and window true
+menu, window 260px high, right: 10px; 60 items: anchor 1210 118 60 24; menu 970 142 300 118; below end; in window true; whole items in view 2; scroll 0 of 2526
+menu, window 260px high, right: 10px; 60 items, after End: scroll 2526 of 2526; last item in menu and window true
+
+== patched, firefox
+# recheck Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+select, left: 20px; top: 580px; 60 items: anchor 20 580 200 56; menu 20 0 200 580; above startend; in window true; whole items in view 13; scroll 0 of 2064
+select, left: 20px; top: 580px; 60 items, after End: scroll 2064 of 2064; last item in menu and window true
+select, left: 20px; bottom: 140px; 60 items: anchor 20 524 200 56; menu 20 580 200 140; below startend; in window true; whole items in view 3; scroll 0 of 2504
+select, left: 20px; bottom: 140px; 60 items, after End: scroll 2504 of 2504; last item in menu and window true
+select, 300px wide, inline start, bottom 400px, 2 items: anchor 200 264 200 56; menu 200 320 300 92; below start; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline start, bottom 400px, 5 items: anchor 200 264 200 56; menu 200 320 300 224; below start; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline start, bottom 400px, 60 items: anchor 200 264 200 56; menu 200 320 300 400; below start; in window true; whole items in view 9; scroll 0 of 2244
+select, 300px wide, inline start, bottom 40px, 2 items: anchor 200 624 200 56; menu 200 532 300 92; above start; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline start, bottom 40px, 5 items: anchor 200 624 200 56; menu 200 400 300 224; above start; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline start, bottom 40px, 60 items: anchor 200 624 200 56; menu 200 0 300 624; above start; in window true; whole items in view 14; scroll 0 of 2020
+select, 300px wide, inline end, bottom 400px, 2 items: anchor 1070 264 200 56; menu 970 320 300 92; below end; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline end, bottom 400px, 5 items: anchor 1070 264 200 56; menu 970 320 300 224; below end; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline end, bottom 400px, 60 items: anchor 1070 264 200 56; menu 970 320 300 400; below end; in window true; whole items in view 9; scroll 0 of 2244
+select, 300px wide, inline end, bottom 40px, 2 items: anchor 1070 624 200 56; menu 970 532 300 92; above end; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline end, bottom 40px, 5 items: anchor 1070 624 200 56; menu 970 400 300 224; above end; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline end, bottom 40px, 60 items: anchor 1070 624 200 56; menu 970 0 300 624; above end; in window true; whole items in view 14; scroll 0 of 2020
+menu, left: 200px; bottom: 40px; 15 items: anchor 200 656 60 24; menu 200 0 80.4 656; above start; in window true; whole items in view 14; scroll 0 of 8
+menu, left: 200px; bottom: 40px; 15 items, after End: scroll 0 of 8; last item in menu and window false
+menu, 300px wide, inline start, bottom 400px, 2 items: anchor 200 296 60 24; menu 200 320 300 92; below start; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline start, bottom 400px, 5 items: anchor 200 296 60 24; menu 200 320 300 224; below start; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline start, bottom 400px, 60 items: anchor 200 296 60 24; menu 200 320 300 400; below start; in window true; whole items in view 9; scroll 0 of 2244
+menu, 300px wide, inline start, bottom 40px, 2 items: anchor 200 656 60 24; menu 200 564 300 92; above start; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline start, bottom 40px, 5 items: anchor 200 656 60 24; menu 200 432 300 224; above start; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline start, bottom 40px, 60 items: anchor 200 656 60 24; menu 200 0 300 656; above start; in window true; whole items in view 14; scroll 0 of 1988
+menu, 300px wide, inline end, bottom 400px, 2 items: anchor 1210 296 60 24; menu 970 320 300 92; below end; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline end, bottom 400px, 5 items: anchor 1210 296 60 24; menu 970 320 300 224; below end; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline end, bottom 400px, 60 items: anchor 1210 296 60 24; menu 970 320 300 400; below end; in window true; whole items in view 9; scroll 0 of 2244
+menu, 300px wide, inline end, bottom 40px, 2 items: anchor 1210 656 60 24; menu 970 564 300 92; above end; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline end, bottom 40px, 5 items: anchor 1210 656 60 24; menu 970 432 300 224; above end; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline end, bottom 40px, 60 items: anchor 1210 656 60 24; menu 970 0 300 656; above end; in window true; whole items in view 14; scroll 0 of 1988
+menu, 134px below, 8 items: anchor 200 562 60 24; menu 200 206 72.4 356; above start; in window true; whole items in view 8; scroll 0 of 0
+menu, 136px below, 8 items: anchor 200 560 60 24; menu 200 584 72.4 136; below start; in window true; whole items in view 3; scroll 0 of 220
+menu, 138px below, 8 items: anchor 200 558 60 24; menu 200 582 72.4 138; below start; in window true; whole items in view 3; scroll 0 of 218
+menu, 740x360, bottom 40px, 8 items: anchor 200 296 60 24; menu 200 0 72.4 296; above start; in window true; whole items in view 6; scroll 0 of 60
+menu, 740x360, bottom 40px, 8 items, after End: scroll 60 of 60; last item in menu and window true
+select, window 260px high, left: 200px; 3 items: anchor 200 100 200 56; menu 200 156 300 104; below start; in window true; whole items in view 2; scroll 0 of 32
+select, window 260px high, right: 10px; 3 items: anchor 1070 100 200 56; menu 970 156 300 104; below end; in window true; whole items in view 2; scroll 0 of 32
+select, window 260px high, left: 200px; 60 items: anchor 200 100 200 56; menu 200 156 300 104; below start; in window true; whole items in view 2; scroll 0 of 2540
+select, window 260px high, left: 200px; 60 items, after End: scroll 2540 of 2540; last item in menu and window true
+select, window 260px high, right: 10px; 60 items: anchor 1070 100 200 56; menu 970 156 300 104; below end; in window true; whole items in view 2; scroll 0 of 2540
+select, window 260px high, right: 10px; 60 items, after End: scroll 2540 of 2540; last item in menu and window true
+menu, window 260px high, left: 200px; 3 items: anchor 200 118 60 24; menu 200 142 300 118; below start; in window true; whole items in view 2; scroll 0 of 18
+menu, window 260px high, right: 10px; 3 items: anchor 1210 118 60 24; menu 970 142 300 118; below end; in window true; whole items in view 2; scroll 0 of 18
+menu, window 260px high, left: 200px; 60 items: anchor 200 118 60 24; menu 200 142 300 118; below start; in window true; whole items in view 2; scroll 0 of 2526
+menu, window 260px high, left: 200px; 60 items, after End: scroll 2526 of 2526; last item in menu and window true
+menu, window 260px high, right: 10px; 60 items: anchor 1210 118 60 24; menu 970 142 300 118; below end; in window true; whole items in view 2; scroll 0 of 2526
+menu, window 260px high, right: 10px; 60 items, after End: scroll 2526 of 2526; last item in menu and window true
+
+== patched, webkit
+# recheck Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+select, left: 20px; top: 580px; 60 items: anchor 20 580 200 56; menu 20 0 200 580; above startend; in window true; whole items in view 13; scroll 0 of 2064
+select, left: 20px; top: 580px; 60 items, after End: scroll 2064 of 2064; last item in menu and window true
+select, left: 20px; bottom: 140px; 60 items: anchor 20 524 200 56; menu 20 580 200 140; below startend; in window true; whole items in view 3; scroll 0 of 2504
+select, left: 20px; bottom: 140px; 60 items, after End: scroll 2504 of 2504; last item in menu and window true
+select, 300px wide, inline start, bottom 400px, 2 items: anchor 200 264 200 56; menu 200 320 300 92; below start; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline start, bottom 400px, 5 items: anchor 200 264 200 56; menu 200 320 300 224; below start; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline start, bottom 400px, 60 items: anchor 200 264 200 56; menu 200 320 300 400; below start; in window true; whole items in view 9; scroll 0 of 2244
+select, 300px wide, inline start, bottom 40px, 2 items: anchor 200 624 200 56; menu 200 532 300 92; above start; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline start, bottom 40px, 5 items: anchor 200 624 200 56; menu 200 400 300 224; above start; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline start, bottom 40px, 60 items: anchor 200 624 200 56; menu 200 0 300 624; above start; in window true; whole items in view 14; scroll 0 of 2020
+select, 300px wide, inline end, bottom 400px, 2 items: anchor 1070 264 200 56; menu 970 320 300 92; below end; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline end, bottom 400px, 5 items: anchor 1070 264 200 56; menu 970 320 300 224; below end; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline end, bottom 400px, 60 items: anchor 1070 264 200 56; menu 970 320 300 400; below end; in window true; whole items in view 9; scroll 0 of 2244
+select, 300px wide, inline end, bottom 40px, 2 items: anchor 1070 624 200 56; menu 970 532 300 92; above end; in window true; whole items in view 2; scroll 0 of 0
+select, 300px wide, inline end, bottom 40px, 5 items: anchor 1070 624 200 56; menu 970 400 300 224; above end; in window true; whole items in view 5; scroll 0 of 0
+select, 300px wide, inline end, bottom 40px, 60 items: anchor 1070 624 200 56; menu 970 0 300 624; above end; in window true; whole items in view 14; scroll 0 of 2020
+menu, left: 200px; bottom: 40px; 15 items: anchor 200 656 60 24; menu 200 0 80.4 656; above start; in window true; whole items in view 14; scroll 0 of 8
+menu, left: 200px; bottom: 40px; 15 items, after End: scroll 8 of 8; last item in menu and window true
+menu, 300px wide, inline start, bottom 400px, 2 items: anchor 200 296 60 24; menu 200 320 300 92; below start; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline start, bottom 400px, 5 items: anchor 200 296 60 24; menu 200 320 300 224; below start; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline start, bottom 400px, 60 items: anchor 200 296 60 24; menu 200 320 300 400; below start; in window true; whole items in view 9; scroll 0 of 2244
+menu, 300px wide, inline start, bottom 40px, 2 items: anchor 200 656 60 24; menu 200 564 300 92; above start; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline start, bottom 40px, 5 items: anchor 200 656 60 24; menu 200 432 300 224; above start; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline start, bottom 40px, 60 items: anchor 200 656 60 24; menu 200 0 300 656; above start; in window true; whole items in view 14; scroll 0 of 1988
+menu, 300px wide, inline end, bottom 400px, 2 items: anchor 1210 296 60 24; menu 970 320 300 92; below end; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline end, bottom 400px, 5 items: anchor 1210 296 60 24; menu 970 320 300 224; below end; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline end, bottom 400px, 60 items: anchor 1210 296 60 24; menu 970 320 300 400; below end; in window true; whole items in view 9; scroll 0 of 2244
+menu, 300px wide, inline end, bottom 40px, 2 items: anchor 1210 656 60 24; menu 970 564 300 92; above end; in window true; whole items in view 2; scroll 0 of 0
+menu, 300px wide, inline end, bottom 40px, 5 items: anchor 1210 656 60 24; menu 970 432 300 224; above end; in window true; whole items in view 5; scroll 0 of 0
+menu, 300px wide, inline end, bottom 40px, 60 items: anchor 1210 656 60 24; menu 970 0 300 656; above end; in window true; whole items in view 14; scroll 0 of 1988
+menu, 134px below, 8 items: anchor 200 562 60 24; menu 200 206 72.4 356; above start; in window true; whole items in view 8; scroll 0 of 0
+menu, 136px below, 8 items: anchor 200 560 60 24; menu 200 584 72.4 136; below start; in window true; whole items in view 3; scroll 0 of 220
+menu, 138px below, 8 items: anchor 200 558 60 24; menu 200 582 72.4 138; below start; in window true; whole items in view 3; scroll 0 of 218
+menu, 740x360, bottom 40px, 8 items: anchor 200 296 60 24; menu 200 0 72.4 296; above start; in window true; whole items in view 6; scroll 0 of 60
+menu, 740x360, bottom 40px, 8 items, after End: scroll 60 of 60; last item in menu and window true
+select, window 260px high, left: 200px; 3 items: anchor 200 100 200 56; menu 200 156 300 104; below start; in window true; whole items in view 2; scroll 0 of 32
+select, window 260px high, right: 10px; 3 items: anchor 1070 100 200 56; menu 970 156 300 104; below end; in window true; whole items in view 2; scroll 0 of 32
+select, window 260px high, left: 200px; 60 items: anchor 200 100 200 56; menu 200 156 300 104; below start; in window true; whole items in view 2; scroll 0 of 2540
+select, window 260px high, left: 200px; 60 items, after End: scroll 2540 of 2540; last item in menu and window true
+select, window 260px high, right: 10px; 60 items: anchor 1070 100 200 56; menu 970 156 300 104; below end; in window true; whole items in view 2; scroll 0 of 2540
+select, window 260px high, right: 10px; 60 items, after End: scroll 2540 of 2540; last item in menu and window true
+menu, window 260px high, left: 200px; 3 items: anchor 200 118 60 24; menu 200 142 300 118; below start; in window true; whole items in view 2; scroll 0 of 18
+menu, window 260px high, right: 10px; 3 items: anchor 1210 118 60 24; menu 970 142 300 118; below end; in window true; whole items in view 2; scroll 0 of 18
+menu, window 260px high, left: 200px; 60 items: anchor 200 118 60 24; menu 200 142 300 118; below start; in window true; whole items in view 2; scroll 0 of 2526
+menu, window 260px high, left: 200px; 60 items, after End: scroll 2526 of 2526; last item in menu and window true
+menu, window 260px high, right: 10px; 60 items: anchor 1210 118 60 24; menu 970 142 300 118; below end; in window true; whole items in view 2; scroll 0 of 2526
+menu, window 260px high, right: 10px; 60 items, after End: scroll 2526 of 2526; last item in menu and window true

@@ -1,0 +1,27 @@
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const show = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('select low in the window', async () => {
+  const lines = ['# proof-g ' + navigator.userAgent];
+  await page.viewport(1280, 720);
+  for (const [top, count] of [[580, 60], [580, 12], [580, 13], [580, 14], [500, 60], [530, 60], [624, 60]] as const) {
+    document.body.innerHTML = ''; document.body.style.margin = '0'; document.body.style.padding = '0';
+    document.body.innerHTML = '<mx-select class="a" style="position: fixed; top: ' + top + 'px; left: 20px; inline-size: 200px"><span slot="label">F</span>' + Array.from({ length: count }, (_, i) => '<mx-option value="' + i + '">Item ' + i + '</mx-option>').join('') + '</mx-select>';
+    await nextFrame(); await nextFrame();
+    const s = $('.a'); const f = s.shadowRoot.querySelector('.notched-outline'); const menu = s.shadowRoot.querySelector('.menu');
+    s.focus(); await userEvent.keyboard('{ArrowDown}'); await wait(800);
+    const slot = menu.querySelector('slot');
+    const before = show(menu) + '; slot client/scroll ' + slot.clientHeight + '/' + slot.scrollHeight;
+    await userEvent.keyboard('{End}'); await wait(300);
+    const last = [...document.querySelectorAll('mx-option')].at(-1)!;
+    lines.push('field top ' + top + ', ' + count + ' options: field ' + show(f) + '; menu ' + before + '; after End the last option ' + show(last) + '; room above ' + top + ', below ' + (720 - top - 56));
+    if (top === 580 && count === 60) await page.screenshot({ path: 'zz-select-low-' + (navigator.userAgent.includes('Firefox') ? 'firefox' : navigator.userAgent.includes('Chrome') ? 'chromium' : 'webkit') + '.png' });
+  }
+  document.body.innerHTML = ''; document.body.style.padding = '';
+  console.log(lines.join('\n'));
+}, 240_000);

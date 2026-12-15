@@ -1,0 +1,116 @@
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-icon-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/chip/filter-chip.ts';
+import '../../src/chip/input-chip.ts';
+import '../../src/chip/suggestion-chip.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/fab/fab.ts';
+import '../../src/menu/menu.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const part = (h: any, n = 'impl'): HTMLElement => h.shadowRoot.querySelector('[part~="' + n + '"]');
+const vis = (e: any): Element => e.getClientRects().length > 0 ? e : e.shadowRoot ? part(e) : e.firstElementChild;
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const show = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const at = (h: string, s = 'top: 200px; left: 400px') => '<div style="position: absolute; ' + s + '">' + h + '</div>';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const inW = (e: Element) => { const b = e.getBoundingClientRect(); return b.left >= -0.5 && b.top >= -0.5 && b.right <= innerWidth + 0.5 && b.bottom <= innerHeight + 0.5; };
+async function mount(html: string, css = '', dir = '', scroll = 0) {
+  document.body.innerHTML = ''; document.body.style.margin = '0'; document.documentElement.dir = dir;
+  scrollTo(0, 0);
+  document.body.innerHTML = '<style>' + css + '</style>' + html;
+  await nextFrame(); await nextFrame(); scrollTo(0, scroll); await nextFrame(); await nextFrame();
+}
+const adopt = (h: any, css: string) => { const s = new CSSStyleSheet(); s.replaceSync(css); h.shadowRoot.adoptedStyleSheets.push(s); };
+const TALL = '<div style="height:3000px"></div>';
+const RICH = (a: string, attrs = '') => '<mx-rich-tooltip class="t" ' + attrs + '>' + a + '<span slot="supporting-text">Anyone with the link</span></mx-rich-tooltip>';
+const PLAIN = (a: string, attrs = '', text = 'A text of a tooltip that is long') => '<mx-tooltip class="t" ' + attrs + '>' + a + '<span slot="supporting-text">' + text + '</span></mx-tooltip>';
+const B = '<button>Save</button>';
+it('proof probe', async () => {
+  await page.viewport(1280, 720);
+  const lines = ['# proof ' + navigator.userAgent];
+  const tip = async (name: string, html: string, dir = '', scroll = 0, then = 0) => {
+    await mount(html, '', dir, scroll);
+    $('.t').show(); await wait(600);
+    const a = vis($('.t > :not([slot])')); const p = part($('.t'));
+    lines.push(name + ': anchor ' + show(a) + '; popover ' + show(p) + '; in window ' + inW(p));
+    if (then) { scrollBy(0, then); await wait(200); lines.push(name + ' [scrolled more]: anchor ' + show(a) + '; popover ' + show(p)); }
+  };
+  await tip('rich, window bottom', at(RICH(B), 'bottom: 10px; left: 400px'));
+  await tip('rich, window bottom and inline end', at(RICH(B), 'bottom: 10px; right: 4px'));
+  await tip('rich, page rtl, at the inline end', at(RICH(B), 'top: 200px; left: 4px'), 'rtl');
+  await tip('rich, page rtl, window bottom', at(RICH(B), 'bottom: 10px; left: 400px'), 'rtl');
+  await tip('rich, scrolled', TALL + at(RICH(B), 'top: 1500px; left: 400px'), '', 1200, 40);
+  await tip('rich, rtl in an ltr page', at(RICH(B, 'dir="rtl"')));
+  await tip('rich, ltr in an rtl page', at(RICH(B, 'dir="ltr"')), 'rtl');
+  await tip('plain, ltr in an rtl page', at(PLAIN(B, 'dir="ltr"')), 'rtl');
+  await tip('plain, rtl in an ltr page', at(PLAIN(B, 'dir="rtl"')));
+  await tip('plain, at the right edge', at(PLAIN(B), 'top: 200px; right: 4px'));
+  await tip('plain, at the left edge', at(PLAIN(B), 'top: 200px; left: 4px'));
+  await tip('plain, page rtl, at the right edge', at(PLAIN(B), 'top: 200px; right: 4px'), 'rtl');
+  await tip('plain, page rtl, at the left edge', at(PLAIN(B), 'top: 200px; left: 4px'), 'rtl');
+  await tip('plain, page rtl, at the window top', at(PLAIN(B), 'top: 0; left: 400px'), 'rtl');
+  for (const [k, h] of Object.entries({
+    'mx-link-button': '<mx-link-button href="#x">Go</mx-link-button>', 'mx-link-icon-button': '<mx-link-icon-button href="#x" aria-label="Go">G</mx-link-icon-button>',
+    'mx-switch-icon-button': '<mx-switch-icon-button aria-label="Go">G</mx-switch-icon-button>', 'mx-filter-chip': '<mx-filter-chip>Go</mx-filter-chip>',
+    'mx-input-chip': '<mx-input-chip>Go</mx-input-chip>', 'mx-suggestion-chip': '<mx-suggestion-chip>Go</mx-suggestion-chip>' })) {
+    await tip('plain on ' + k, at(PLAIN(h)));
+    await tip('rich on ' + k, at(RICH(h)));
+  }
+  // The full-screen layouts, page scrolled.
+  for (const dir of ['', 'rtl']) {
+    await mount(TALL + '<mx-search-view placeholder="Search"><p>R</p></mx-search-view><mx-dialog layout="full-screen"><h2 slot="headline">T</h2>C</mx-dialog>', '', dir, 800);
+    $('mx-search-view').showModal(); await wait(800);
+    lines.push('full-screen view ' + dir + ': ' + show(part($('mx-search-view'))) + '; scrollY ' + scrollY);
+    $('mx-search-view').close(); await wait(500);
+    $('mx-dialog').showModal(); await wait(800);
+    lines.push('full-screen dialog ' + dir + ': ' + show(part($('mx-dialog'))) + '; client width ' + document.documentElement.clientWidth);
+  }
+  // Causes.
+  const M = '<button class="a" popovertarget="m">More</button>';
+  const I = '<mx-menu id="m"><mx-menu-item>Mark as read</mx-menu-item><mx-menu-item>Archive</mx-menu-item></mx-menu>';
+  for (const free of [false, true]) {
+    await mount(at(M, 'top: 200px; right: 4px') + I);
+    const changed: string[] = [];
+    if (free) for (const i of document.querySelectorAll('mx-menu-item')) for (const e of i.shadowRoot!.querySelectorAll<HTMLElement>('*')) if (getComputedStyle(e).textOverflow === 'ellipsis') { e.style.overflow = 'visible'; e.style.textOverflow = 'clip'; e.style.minInlineSize = 'max-content'; changed.push(e.className || e.localName); }
+    await userEvent.click($('.a')); await wait(600);
+    lines.push('768 cause, labels ' + (free ? 'not clipped (' + changed + ')' : 'as shipped') + ': button ' + show($('.a')) + '; menu ' + show($('#m')));
+  }
+  await mount(at('<span class="a">Word</span>', 'top: 300px; left: 600px') + I, '.a { anchor-name: --n; } #m { position-anchor: --n; position-area: center; }');
+  $('#m').showPopover(); await wait(600);
+  lines.push('771, position-area: center with an anchor: anchor ' + show($('.a')) + '; menu ' + show($('#m')));
+  await mount(at('x') + I); $('#m').showPopover(); await wait(600);
+  lines.push('771, no rule at all: menu ' + show($('#m')));
+  await mount(at(I + 'x'), '#m { position-area: bottom right; }', 'rtl'); $('#m').showPopover(); await wait(600);
+  lines.push('771, page rtl, position-area alone: menu ' + show($('#m')));
+  for (const [k, css, inner] of [['fab fixed', 'mx-fab::part(impl) { position: fixed; inset: auto 100px 16px auto; }', '<mx-fab aria-label="C">C</mx-fab>'], ['button absolute', '.t > button { position: absolute; inset: 300px 300px auto auto; }', B], ['in flow', '', B]] as const) {
+    for (const rich of [false, true]) {
+      await mount(at(rich ? RICH(inner) : PLAIN(inner, '', 'Save')), css);
+      $('.t').show(); await wait(600);
+      lines.push('772 ' + k + (rich ? ' rich' : ' plain') + ': host ' + show($('.t')) + '; anchor ' + show(vis($('.t > :not([slot])'))) + '; popover ' + show(part($('.t'))));
+    }
+  }
+  // A long menu.
+  for (const top of [100, 360, 650]) {
+    await mount(at(M, 'top: ' + top + 'px; left: 400px') + '<mx-menu id="m">' + '<mx-menu-item>Item</mx-menu-item>'.repeat(30) + '</mx-menu>');
+    await userEvent.click($('.a')); await wait(600);
+    lines.push('long menu, button at ' + top + ': button ' + show($('.a')) + '; menu ' + show($('#m')) + '; in window ' + inW($('#m')));
+  }
+  // The squeeze of a rich tooltip between 60 and 120px of room.
+  for (const room of [70, 80, 90, 100]) {
+    await mount(at('<mx-rich-tooltip class="t"><button>Save</button><span slot="supporting-text">Anyone with the link can add photos to this album, and anyone who has the album can share it.</span></mx-rich-tooltip>', 'top: 200px; right: ' + room + 'px'));
+    $('.t').show(); await wait(600);
+    lines.push('rich long text, ' + room + 'px of room: ' + show(part($('.t'))));
+  }
+  document.body.innerHTML = ''; document.documentElement.removeAttribute('dir');
+  console.log(lines.join('\n'));
+}, 240_000);

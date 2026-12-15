@@ -1,0 +1,44 @@
+Whether an mx-menu shrunk below its button keeps the scroll position that the focus gives. Read 2026-12-15 by the architect at 6e0d58a95, whose source is e148763e1's, one engine at a time.
+The probe is ../probes/focus-hold.browser.test.ts.txt. "Order" has ../probes/answered-order.patch.txt applied.
+
+== shipped, chromium
+# hold Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu below, 30 items, 8 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182
+menu below, 30 items, 15 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534
+menu below, 30 items, 25 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886
+menu below, 30 items, 1 {End}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024
+
+== shipped, firefox
+# hold Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu below, 30 items, 8 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182
+menu below, 30 items, 15 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534
+menu below, 30 items, 25 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886
+menu below, 30 items, 1 {End}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024
+
+== shipped, webkit
+# hold Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu below, 30 items, 8 {ArrowDown}: the middle of the focused item in view 500 ms later 0 of 10; scroll at once > 500 ms later: 226>0 227>0 227>0 227>0 226>0 226>0 226>0 227>0 227>0 227>0
+menu below, 30 items, 15 {ArrowDown}: the middle of the focused item in view 500 ms later 4 of 10; scroll at once > 500 ms later: 534>534 534>0 534>0 534>0 534>534 534>0 534>534 534>0 534>534 0>0
+menu below, 30 items, 25 {ArrowDown}: the middle of the focused item in view 500 ms later 7 of 10; scroll at once > 500 ms later: 974>974 974>0 974>974 974>974 975>0 974>0 974>974 974>974 974>974 974>974
+menu below, 30 items, 1 {End}: the middle of the focused item in view 500 ms later 0 of 10; scroll at once > 500 ms later: 1024>0 1024>0 1024>0 1024>0 1024>0 1024>0 1024>0 1024>0 1024>0 1024>0
+
+== order, chromium
+# hold Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu below, 30 items, 8 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182
+menu below, 30 items, 15 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534
+menu below, 30 items, 25 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886
+menu below, 30 items, 1 {End}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024
+
+== order, firefox
+# hold Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu below, 30 items, 8 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182
+menu below, 30 items, 15 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534 534>534
+menu below, 30 items, 25 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886 886>886
+menu below, 30 items, 1 {End}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024
+
+== order, webkit
+# hold Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu below, 30 items, 8 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 100>100 100>100 100>100 100>100 100>100 100>100 100>100 100>100 100>100 100>100
+menu below, 30 items, 15 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 408>408 490>490 534>534 408>408 408>408 446>446 534>534 534>534 408>408 408>408
+menu below, 30 items, 25 {ArrowDown}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 848>848 848>848 974>974 886>886 886>886 974>974 930>930 930>930 930>930 848>848
+menu below, 30 items, 1 {End}: the middle of the focused item in view 500 ms later 10 of 10; scroll at once > 500 ms later: 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024

@@ -1,0 +1,61 @@
+A menu and a select of 2 to 30 items, 40px from the window's bottom, in two windows.
+Read 2026-12-15 at 8c8f00802, whose source is e148763e1's. The probe is ../probes/tall-menus.browser.test.ts.txt, copied to packages/material-x/tests/menu/ and run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Boxes are x y width height.
+
+== chromium
+# proof-e Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+1280x720, menu of 2: button 200 659 46.38 21; room above 659, below 40; menu 200 567 60.73 92; whole items in view 2
+1280x720, select of 2: field 200 624 200 56; menu 200 532 200 92; whole options in view 2
+1280x720, menu of 8: button 200 659 46.38 21; room above 659, below 40; menu 200 303 60.73 356; whole items in view 8
+1280x720, select of 8: field 200 624 200 56; menu 200 268 200 356; whole options in view 8
+1280x720, menu of 15: button 200 659 46.38 21; room above 659, below 40; menu 200 680 60.73 40; whole items in view 0
+1280x720, select of 15: field 200 624 200 56; menu 200 104 200 664; whole options in view 15
+1280x720, menu of 30: button 200 659 46.38 21; room above 659, below 40; menu 200 680 60.73 40; whole items in view 0
+1280x720, select of 30: field 200 624 200 56; menu 200 0 200 1324; whole options in view 30
+740x360, menu of 2: button 200 299 46.38 21; room above 299, below 40; menu 200 207 60.73 92; whole items in view 2
+740x360, select of 2: field 200 264 200 56; menu 200 172 200 92; whole options in view 2
+740x360, menu of 8: button 200 299 46.38 21; room above 299, below 40; menu 200 320 60.73 40; whole items in view 0
+740x360, select of 8: field 200 264 200 56; menu 200 52 200 356; whole options in view 8
+740x360, menu of 15: button 200 299 46.38 21; room above 299, below 40; menu 200 320 60.73 40; whole items in view 0
+740x360, select of 15: field 200 264 200 56; menu 200 0 200 664; whole options in view 15
+740x360, menu of 30: button 200 299 46.38 21; room above 299, below 40; menu 200 320 60.73 40; whole items in view 0
+740x360, select of 30: field 200 264 200 56; menu 200 0 200 1324; whole options in view 30
+
+== firefox
+# proof-e Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+1280x720, menu of 2: button 200 657 41.53 23; room above 657, below 40; menu 200 565 60.73 92; whole items in view 2
+1280x720, select of 2: field 200 624 200 56; menu 200 532 200 92; whole options in view 2
+1280x720, menu of 8: button 200 657 41.53 23; room above 657, below 40; menu 200 301 60.73 356; whole items in view 8
+1280x720, select of 8: field 200 624 200 56; menu 200 268 200 356; whole options in view 8
+1280x720, menu of 15: button 200 657 41.53 23; room above 657, below 40; menu 200 680 60.73 40; whole items in view 0
+1280x720, select of 15: field 200 624 200 56; menu 200 0 200 624; whole options in view 14
+1280x720, menu of 30: button 200 657 41.53 23; room above 657, below 40; menu 200 680 60.73 40; whole items in view 0
+1280x720, select of 30: field 200 624 200 56; menu 200 0 200 624; whole options in view 14
+740x360, menu of 2: button 200 297 41.53 23; room above 297, below 40; menu 200 205 60.73 92; whole items in view 2
+740x360, select of 2: field 200 264 200 56; menu 200 172 200 92; whole options in view 2
+740x360, menu of 8: button 200 297 41.53 23; room above 297, below 40; menu 200 320 60.73 40; whole items in view 0
+740x360, select of 8: field 200 264 200 56; menu 200 0 200 264; whole options in view 5
+740x360, menu of 15: button 200 297 41.53 23; room above 297, below 40; menu 200 320 60.73 40; whole items in view 0
+740x360, select of 15: field 200 264 200 56; menu 200 0 200 264; whole options in view 5
+740x360, menu of 30: button 200 297 41.53 23; room above 297, below 40; menu 200 320 60.73 40; whole items in view 0
+740x360, select of 30: field 200 264 200 56; menu 200 0 200 264; whole options in view 5
+
+== webkit
+# proof-e Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+1280x720, menu of 2: button 200 650 51.47 30; room above 650, below 40; menu 200 558 60.73 93.3; whole items in view 2
+1280x720, select of 2: field 200 624 200 56; menu 200 532 200 91.95; whole options in view 2
+1280x720, menu of 8: button 200 650 51.47 30; room above 650, below 40; menu 200 294 60.73 361.55; whole items in view 8
+1280x720, select of 8: field 200 624 200 56; menu 200 268 200 356; whole options in view 8
+1280x720, menu of 15: button 200 650 51.47 30; room above 650, below 40; menu 200 680 60.73 40; whole items in view 0
+1280x720, select of 15: field 200 624 200 56; menu 200 0 200 624; whole options in view 14
+1280x720, menu of 30: button 200 650 51.47 30; room above 650, below 40; menu 200 680 60.73 40.56; whole items in view 0
+1280x720, select of 30: field 200 624 200 56; menu 200 0 200 624; whole options in view 14
+740x360, menu of 2: button 200 290 51.47 30; room above 290, below 40; menu 200 198 60.73 93.45; whole items in view 2
+740x360, select of 2: field 200 264 200 56; menu 200 172 200 92; whole options in view 2
+740x360, menu of 8: button 200 290 51.47 30; room above 290, below 40; menu 200 320 60.73 40.61; whole items in view 0
+740x360, select of 8: field 200 264 200 56; menu 200 0 200 264; whole options in view 5
+740x360, menu of 15: button 200 290 51.47 30; room above 290, below 40; menu 200 320 60.73 40.63; whole items in view 0
+740x360, select of 15: field 200 264 200 56; menu 200 0 200 264; whole options in view 5
+740x360, menu of 30: button 200 290 51.47 30; room above 290, below 40; menu 200 320 60.73 40.54; whole items in view 0
+740x360, select of 30: field 200 264 200 56; menu 200 0 200 263.84; whole options in view 5

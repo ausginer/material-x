@@ -1,0 +1,472 @@
+Whether the item that the keys focus is whole in its list's view. Read 2026-12-15 by the architect at 6e0d58a95, whose source is e148763e1's, one engine at a time.
+The probe is ../probes/focus-reveal.browser.test.ts.txt. "Cut" is the height of the focused item, and of its label's text, past the list's edge.
+"Order" has answered-order.patch.txt applied. "Order and scrollIntoView" adds focus-reveal-into-view.patch.txt, and "order and scrollTop" adds focus-reveal.patch.txt instead.
+The shipped Chromium and WebKit readings are of the probe's first form, with the search view in a 720px window alone.
+
+== shipped, firefox
+# reveal Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu below, 15 items, 4px to scroll, after End: last item cut by 4, its label by 0; scroll 0
+menu below, 15 items, 8px to scroll, after End: last item cut by 8, its label by 0; scroll 0
+menu below, 15 items, 12px to scroll, after End: last item cut by 12, its label by 0; scroll 0
+menu below, 15 items, 16px to scroll, after End: last item cut by 16, its label by 2.5; scroll 0
+menu below, 15 items, 20px to scroll, after End: last item cut by 20, its label by 6.5; scroll 0
+menu below, 15 items, 24px to scroll, after End: last item cut by 24, its label by 10.5; scroll 0
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 6 times, by up to 12 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 6 times, by up to 12 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 6 times, by up to 2 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 6 times, by up to 2 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 680 to 720
+#776 place, after End: last item cut by 4; scroll 620 of 624
+#776 place, list scrolled to its end: last item cut by 8; 674 to 718
+menu in a page that scrolls, after End: page 1000 to 1000; last item cut by 12
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 36 of its height, its label by 17.5
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 36 of its height, its label by 17.5
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 26 of its height, its label by 7.5
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 26 of its height, its label by 7.5
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 16 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 16 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 26.7 of its height, its label by 8.2
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 26.7 of its height, its label by 8.2
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 5 times, by up to 35.7 of its height, its label by 17.2
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 5 times, by up to 35.7 of its height, its label by 17.2
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 4 times, by up to 29 of its height, its label by 10.5
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 4 times, by up to 29 of its height, its label by 10.5
+
+== shipped, chromium
+# reveal Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu below, 15 items, 4px to scroll, after End: last item cut by 0, its label by 0; scroll 4
+menu below, 15 items, 8px to scroll, after End: last item cut by 0, its label by 0; scroll 8
+menu below, 15 items, 12px to scroll, after End: last item cut by 0, its label by 0; scroll 12
+menu below, 15 items, 16px to scroll, after End: last item cut by 0, its label by 0; scroll 16
+menu below, 15 items, 20px to scroll, after End: last item cut by 0, its label by 0; scroll 20
+menu below, 15 items, 24px to scroll, after End: last item cut by 0, its label by 0; scroll 24
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 680 to 720
+#776 place, after End: last item cut by 4; scroll 620 of 624
+#776 place, list scrolled to its end: last item cut by 8; 674 to 718
+menu in a page that scrolls, after End: page 1000 to 1000; last item cut by 0
+search view, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+
+== shipped, webkit
+# reveal Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu below, 15 items, 4px to scroll, after End: last item cut by 0, its label by 0; scroll 4
+menu below, 15 items, 8px to scroll, after End: last item cut by 0, its label by 0; scroll 8
+menu below, 15 items, 12px to scroll, after End: last item cut by 0, its label by 0; scroll 12
+menu below, 15 items, 16px to scroll, after End: last item cut by 0, its label by 0; scroll 16
+menu below, 15 items, 20px to scroll, after End: last item cut by 0, its label by 0; scroll 20
+menu below, 15 items, 24px to scroll, after End: last item cut by 0, its label by 0; scroll 24
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 3 times, by up to 628 of its height, its label by 614
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 4 times, by up to 574 of its height, its label by 560
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 2 times, by up to 608 of its height, its label by 594
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 3 times, by up to 598 of its height, its label by 584
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 680 to 720.5
+#776 place, after End: last item cut by 4; scroll 620 of 624
+#776 place, list scrolled to its end: last item cut by 8; 674 to 718
+menu in a page that scrolls, after End: page 1000 to 1006; last item cut by 0
+search view, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+
+== order, firefox
+# reveal Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu below, 15 items, 4px to scroll, after End: last item cut by 4, its label by 0; scroll 0
+menu below, 15 items, 8px to scroll, after End: last item cut by 8, its label by 0; scroll 0
+menu below, 15 items, 12px to scroll, after End: last item cut by 12, its label by 0; scroll 0
+menu below, 15 items, 16px to scroll, after End: last item cut by 16, its label by 2.5; scroll 0
+menu below, 15 items, 20px to scroll, after End: last item cut by 20, its label by 6.5; scroll 0
+menu below, 15 items, 24px to scroll, after End: last item cut by 24, its label by 10.5; scroll 0
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 6 times, by up to 12 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 6 times, by up to 12 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 6 times, by up to 2 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 6 times, by up to 2 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 0 to 656
+#776 place, after End: last item cut by 8; scroll 0 of 8
+#776 place, list scrolled to its end: last item cut by 0; 610 to 654
+menu in a page that scrolls, after End: page 1000 to 1000; last item cut by 12
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 36 of its height, its label by 17.5
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 36 of its height, its label by 17.5
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 26 of its height, its label by 7.5
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 26 of its height, its label by 7.5
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 16 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 16 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 26.7 of its height, its label by 8.2
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 26.7 of its height, its label by 8.2
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 5 times, by up to 35.7 of its height, its label by 17.2
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 5 times, by up to 35.7 of its height, its label by 17.2
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 4 times, by up to 29 of its height, its label by 10.5
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 4 times, by up to 29 of its height, its label by 10.5
+
+== order, chromium
+# reveal Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu below, 15 items, 4px to scroll, after End: last item cut by 0, its label by 0; scroll 4
+menu below, 15 items, 8px to scroll, after End: last item cut by 0, its label by 0; scroll 8
+menu below, 15 items, 12px to scroll, after End: last item cut by 0, its label by 0; scroll 12
+menu below, 15 items, 16px to scroll, after End: last item cut by 0, its label by 0; scroll 16
+menu below, 15 items, 20px to scroll, after End: last item cut by 0, its label by 0; scroll 20
+menu below, 15 items, 24px to scroll, after End: last item cut by 0, its label by 0; scroll 24
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 0 to 656
+#776 place, after End: last item cut by 0; scroll 8 of 8
+#776 place, list scrolled to its end: last item cut by 0; 610 to 654
+menu in a page that scrolls, after End: page 1000 to 1000; last item cut by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0.3 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+
+== order, webkit
+# reveal Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu below, 15 items, 4px to scroll, after End: last item cut by 0, its label by 0; scroll 4
+menu below, 15 items, 8px to scroll, after End: last item cut by 0, its label by 0; scroll 8
+menu below, 15 items, 12px to scroll, after End: last item cut by 0, its label by 0; scroll 12
+menu below, 15 items, 16px to scroll, after End: last item cut by 0, its label by 0; scroll 16
+menu below, 15 items, 20px to scroll, after End: last item cut by 0, its label by 0; scroll 20
+menu below, 15 items, 24px to scroll, after End: last item cut by 0, its label by 0; scroll 24
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 0 to 661.3
+#776 place, after End: last item cut by 0; scroll 8 of 8
+#776 place, list scrolled to its end: last item cut by 0; 610 to 654
+menu in a page that scrolls, after End: page 1000 to 1004; last item cut by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0.3 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+
+== order and scrollIntoView, firefox
+# reveal Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu below, 15 items, 4px to scroll, after End: last item cut by 4, its label by 0; scroll 0
+menu below, 15 items, 8px to scroll, after End: last item cut by 8, its label by 0; scroll 0
+menu below, 15 items, 12px to scroll, after End: last item cut by 12, its label by 0; scroll 0
+menu below, 15 items, 16px to scroll, after End: last item cut by 16, its label by 2.5; scroll 0
+menu below, 15 items, 20px to scroll, after End: last item cut by 20, its label by 6.5; scroll 0
+menu below, 15 items, 24px to scroll, after End: last item cut by 24, its label by 10.5; scroll 0
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 6 times, by up to 12 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 6 times, by up to 12 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 6 times, by up to 2 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 6 times, by up to 2 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 0 to 656
+#776 place, after End: last item cut by 8; scroll 0 of 8
+#776 place, list scrolled to its end: last item cut by 0; 610 to 654
+menu in a page that scrolls, after End: page 1000 to 1000; last item cut by 12
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 36 of its height, its label by 17.5
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 36 of its height, its label by 17.5
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 26 of its height, its label by 7.5
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 26 of its height, its label by 7.5
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 16 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 16 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 1 times, by up to 26.7 of its height, its label by 8.2
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 1 times, by up to 26.7 of its height, its label by 8.2
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 5 times, by up to 35.7 of its height, its label by 17.2
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 5 times, by up to 35.7 of its height, its label by 17.2
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 4 times, by up to 29 of its height, its label by 10.5
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 4 times, by up to 29 of its height, its label by 10.5
+
+== order and scrollIntoView, chromium
+# reveal Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu below, 15 items, 4px to scroll, after End: last item cut by 0, its label by 0; scroll 4
+menu below, 15 items, 8px to scroll, after End: last item cut by 0, its label by 0; scroll 8
+menu below, 15 items, 12px to scroll, after End: last item cut by 0, its label by 0; scroll 12
+menu below, 15 items, 16px to scroll, after End: last item cut by 0, its label by 0; scroll 16
+menu below, 15 items, 20px to scroll, after End: last item cut by 0, its label by 0; scroll 20
+menu below, 15 items, 24px to scroll, after End: last item cut by 0, its label by 0; scroll 24
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 0 to 656
+#776 place, after End: last item cut by 0; scroll 8 of 8
+#776 place, list scrolled to its end: last item cut by 0; 610 to 654
+menu in a page that scrolls, after End: page 1000 to 1000; last item cut by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0.3 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+
+== order and scrollIntoView, webkit
+# reveal Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu below, 15 items, 4px to scroll, after End: last item cut by 0, its label by 0; scroll 4
+menu below, 15 items, 8px to scroll, after End: last item cut by 0, its label by 0; scroll 8
+menu below, 15 items, 12px to scroll, after End: last item cut by 0, its label by 0; scroll 12
+menu below, 15 items, 16px to scroll, after End: last item cut by 0, its label by 0; scroll 16
+menu below, 15 items, 20px to scroll, after End: last item cut by 0, its label by 0; scroll 20
+menu below, 15 items, 24px to scroll, after End: last item cut by 0, its label by 0; scroll 24
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 0 to 663.3
+#776 place, after End: last item cut by 0; scroll 8 of 8
+#776 place, list scrolled to its end: last item cut by 0; 610.1 to 654.1
+menu in a page that scrolls, after End: page 1000 to 1005; last item cut by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0.3 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+
+== order and scrollTop, firefox
+# reveal Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu below, 15 items, 4px to scroll, after End: last item cut by 0, its label by 0; scroll 4
+menu below, 15 items, 8px to scroll, after End: last item cut by 0, its label by 0; scroll 8
+menu below, 15 items, 12px to scroll, after End: last item cut by 0, its label by 0; scroll 12
+menu below, 15 items, 16px to scroll, after End: last item cut by 0, its label by 0; scroll 16
+menu below, 15 items, 20px to scroll, after End: last item cut by 0, its label by 0; scroll 20
+menu below, 15 items, 24px to scroll, after End: last item cut by 0, its label by 0; scroll 24
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 0 to 656
+#776 place, after End: last item cut by 0; scroll 8 of 8
+#776 place, list scrolled to its end: last item cut by 0; 610 to 654
+menu in a page that scrolls, after End: page 1000 to 1000; last item cut by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+
+== order and scrollTop, chromium
+# reveal Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu below, 15 items, 4px to scroll, after End: last item cut by 0, its label by 0; scroll 4
+menu below, 15 items, 8px to scroll, after End: last item cut by 0, its label by 0; scroll 8
+menu below, 15 items, 12px to scroll, after End: last item cut by 0, its label by 0; scroll 12
+menu below, 15 items, 16px to scroll, after End: last item cut by 0, its label by 0; scroll 16
+menu below, 15 items, 20px to scroll, after End: last item cut by 0, its label by 0; scroll 20
+menu below, 15 items, 24px to scroll, after End: last item cut by 0, its label by 0; scroll 24
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 0 to 656
+#776 place, after End: last item cut by 0; scroll 8 of 8
+#776 place, list scrolled to its end: last item cut by 0; 610 to 654
+menu in a page that scrolls, after End: page 1000 to 1000; last item cut by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0.3 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+
+== order and scrollTop, webkit
+# reveal Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu below, 15 items, 4px to scroll, after End: last item cut by 0, its label by 0; scroll 4
+menu below, 15 items, 8px to scroll, after End: last item cut by 0, its label by 0; scroll 8
+menu below, 15 items, 12px to scroll, after End: last item cut by 0, its label by 0; scroll 12
+menu below, 15 items, 16px to scroll, after End: last item cut by 0, its label by 0; scroll 16
+menu below, 15 items, 20px to scroll, after End: last item cut by 0, its label by 0; scroll 20
+menu below, 15 items, 24px to scroll, after End: last item cut by 0, its label by 0; scroll 24
+menu below, 15 items, 26px to scroll, after End: last item cut by 0, its label by 0; scroll 26
+menu below, 15 items, 28px to scroll, after End: last item cut by 0, its label by 0; scroll 28
+menu below, 15 items, 32px to scroll, after End: last item cut by 0, its label by 0; scroll 32
+menu below, 15 items, 40px to scroll, after End: last item cut by 0, its label by 0; scroll 40
+menu, button bottom 300px, 30 items, view 296, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 300px, 30 items, view 296, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 310px, 30 items, view 306, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 320px, 30 items, view 316, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+menu, button bottom 330px, 30 items, view 326, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+#776 place: menu 0 to 664
+#776 place, after End: last item cut by 0; scroll 8 of 8
+#776 place, list scrolled to its end: last item cut by 0; 610.1 to 654.1
+menu in a page that scrolls, after End: page 1000 to 1005; last item cut by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 720 high, 30 items, view 648 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 730 high, 30 items, view 658 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 740 high, 30 items, view 668 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view, window 750 high, 30 items, view 678 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 720 high, 30 items, view 422 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 740 high, 30 items, view 435 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0.3 of its height, its label by 0
+search view layout="docked", window 760 high, 30 items, view 449 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowDown} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0
+search view layout="docked", window 780 high, 30 items, view 462 of 1738, {ArrowUp} 29 times: focused item cut 0 times, by up to 0 of its height, its label by 0

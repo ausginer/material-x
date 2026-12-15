@@ -1,0 +1,275 @@
+// Probe of #731's audit, saved as
+// .plan/popover-anchor-audit-1/probes/popover-anchor.browser.test.ts.txt.
+// Each case opens one popover in one documented pairing or place, and reads
+// where it lands against the visible box of the element it belongs to: the
+// element's own box, or, for a host of display: contents, its part impl.
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/chip/assist-chip.ts';
+import '../../src/chip/chip-set.ts';
+import '../../src/dialog/dialog.ts';
+import '../../src/fab/fab.ts';
+import '../../src/fab/link-fab.ts';
+import '../../src/icon/icon.ts';
+import '../../src/menu/menu.ts';
+import '../../src/navigation/navigation-bar.ts';
+import '../../src/navigation/navigation-item.ts';
+import '../../src/navigation/navigation-rail.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import '../../src/select/select.ts';
+import '../../src/snackbar/snackbar.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import '../../src/tooltip/tooltip.ts';
+import '../../src/top-app-bar/top-app-bar.ts';
+import { nextFrame } from '../browser.ts';
+
+type Box = Readonly<{ left: number; top: number; right: number; bottom: number }>;
+type Place = (a: Box, p: Box) => Readonly<Record<string, number>>;
+type Case = Readonly<{
+  name: string;
+  html: string;
+  css?: string;
+  dir?: 'rtl';
+  scroll?: number;
+  /** Scrolled by this much after the first reading, and read again. */
+  then?: number;
+  open: () => unknown;
+  anchor: () => Element;
+  popover: () => Element;
+  place: Place;
+}>;
+
+const $ = <T extends Element = HTMLElement>(selector: string): T =>
+  document.querySelector<T>(selector)!;
+const part = (host: Element, name = 'impl'): HTMLElement =>
+  host.shadowRoot!.querySelector<HTMLElement>('[part~="' + name + '"]')!;
+const visible = (element: Element): Element =>
+  element.getClientRects().length > 0 ? element : element.shadowRoot ? part(element) : element.firstElementChild!;
+
+const mid = (b: Box) => (b.left + b.right) / 2;
+const belowStart: Place = (a, p) => ({ 'top - bottom': p.top - a.bottom, 'left - left': p.left - a.left });
+const belowEnd: Place = (a, p) => ({ 'top - bottom': p.top - a.bottom, 'right - right': p.right - a.right });
+const aboveStart: Place = (a, p) => ({ 'bottom - top': p.bottom - a.top, 'left - left': p.left - a.left });
+const aboveCentre = (gap: number): Place => (a, p) => ({ 'gap off': a.top - p.bottom - gap, 'centre off': mid(p) - mid(a) });
+const belowCentre = (gap: number): Place => (a, p) => ({ 'gap off': p.top - a.bottom - gap, 'centre off': mid(p) - mid(a) });
+const cornerEnd = (gap: number): Place => (a, p) => ({ 'gap off': p.top - a.bottom - gap, 'left - right': p.left - a.right });
+const cornerStart = (gap: number): Place => (a, p) => ({ 'gap off': p.top - a.bottom - gap, 'right - left': p.right - a.left });
+const covers: Place = (a, p) => ({ 'top - top': p.top - a.top, 'centre off': mid(p) - mid(a) });
+
+const MENU = (id = 'm') => '<mx-menu id="' + id + '" aria-label="Menu"><mx-menu-item>One</mx-menu-item><mx-menu-item>Two, the longer</mx-menu-item></mx-menu>';
+const at = (html: string, style = 'top: 200px; left: 400px') => '<div style="position: absolute; ' + style + '">' + html + '</div>';
+const NAMED = '.a::part(impl) { anchor-name: --a; } mx-menu { position-anchor: --a; }';
+const listen = (selector = '.a', id = 'm') => {
+  const anchor = $(selector);
+  anchor.addEventListener('click', () => $<HTMLElement>('#' + id).showPopover({ source: anchor }));
+};
+const click = (selector: string) => userEvent.click(visible($(selector)));
+const TALL = '<div style="height: 3000px"></div>';
+
+const menuCases: Case[] = [];
+const menu = (name: string, rest: Partial<Case> & Pick<Case, 'html'>): void => {
+  menuCases.push({ name: 'mx-menu, ' + name, open: () => click('.a'), anchor: () => visible($('.a')), popover: () => $('#m'), place: belowStart, ...rest });
+};
+const PT = '<button class="a" popovertarget="m">Edit</button>';
+menu('button popovertarget', { html: at(PT) + MENU() });
+menu('button commandfor', { html: at('<button class="a" commandfor="m" command="toggle-popover">Edit</button>') + MENU() });
+menu('button popovertarget, page rtl', { dir: 'rtl', html: at(PT) + MENU(), place: belowEnd });
+menu('button popovertarget, both in an rtl part of an ltr page', { html: at('<div dir="rtl">' + PT + MENU() + '</div>'), place: belowEnd });
+menu('button popovertarget, both in an ltr part of an rtl page', { dir: 'rtl', html: at('<div dir="ltr">' + PT + MENU() + '</div>') });
+menu('button popovertarget at the window bottom', { html: at(PT, 'bottom: 10px; left: 400px') + MENU(), place: aboveStart });
+menu('button popovertarget at the inline end', { html: at(PT, 'top: 200px; right: 4px') + MENU(), place: belowEnd });
+menu('button popovertarget at the inline end, page rtl', { dir: 'rtl', html: at(PT, 'top: 200px; left: 4px') + MENU() });
+menu("button popovertarget at the inline end, the menu's inline-size: 280px, as the stories'", { css: '#m { inline-size: 280px; }', html: at(PT, 'top: 200px; right: 4px') + MENU(), place: belowEnd });
+menu("button popovertarget at the inline end, the menu's inline-size: max-content", { css: '#m { inline-size: max-content; }', html: at(PT, 'top: 200px; right: 4px') + MENU(), place: belowEnd });
+menu('button popovertarget 100px from the inline end, the menu 130px wide', { html: at(PT, 'top: 200px; right: 61px') + MENU(), place: belowEnd });
+menu("mx-icon-button last in a top app bar, RD-171's rule and listener", { css: NAMED, html: '<mx-top-app-bar><h1>Inbox</h1><mx-icon-button slot="trail" class="a" aria-label="More">M</mx-icon-button></mx-top-app-bar>' + MENU(), open: () => { listen(); return click('.a'); }, place: belowEnd });
+menu('button popovertarget, page scrolled, then scrolled more', { html: TALL + at(PT, 'top: 1500px; left: 400px') + MENU(), scroll: 1200, then: 40 });
+menu('button popovertarget in a top app bar, page scrolled, then scrolled more', { html: '<mx-top-app-bar><h1>Inbox</h1><button slot="trail" class="a" popovertarget="m">Edit</button></mx-top-app-bar>' + TALL + MENU(), scroll: 1200, then: 40, place: belowEnd });
+menu('button popovertarget in mx-tooltip', { html: at('<mx-tooltip>' + PT + '<span slot="supporting-text">Edit it</span></mx-tooltip>') + MENU() });
+menu('button popovertarget, both in an open mx-dialog', { html: '<mx-dialog><h2 slot="headline">Title</h2><p style="margin: 0 0 200px">' + PT + '</p>' + MENU() + '</mx-dialog>', open: async () => { $<any>('mx-dialog').showModal(); await nextFrame(); await nextFrame(); await settle(part($('mx-dialog'))); await click('.a'); } });
+menu("showPopover() with no button, the page's position-anchor", { css: '.a { anchor-name: --n; } #m { position-anchor: --n; }', html: at('<span class="a">Word</span>') + MENU(), open: () => $('#m').showPopover() });
+menu("showPopover() with no button, the page's position-area alone: center", { css: '#m { position-area: center; }', html: MENU(), open: () => $('#m').showPopover(), anchor: () => document.documentElement, place: () => { const p = $('#m').getBoundingClientRect(); return { 'centre x off': mid(p) - innerWidth / 2, 'centre y off': (p.top + p.bottom) / 2 - innerHeight / 2 }; } });
+menu("showPopover() with no button, the page's position-area alone: bottom right", { css: '#m { position-area: bottom right; }', html: MENU(), open: () => $('#m').showPopover(), anchor: () => document.documentElement, place: () => { const p = $('#m').getBoundingClientRect(); return { 'left': p.left, 'top': p.top }; } });
+menu('mx-assist-chip, the documented rule and listener', { css: NAMED, html: at('<mx-chip-set aria-label="Set"><mx-assist-chip>First</mx-assist-chip><mx-assist-chip class="a">Remind me</mx-assist-chip></mx-chip-set>') + MENU(), open: () => { listen(); return click('.a'); } });
+menu('mx-assist-chip, page rtl', { dir: 'rtl', css: NAMED, html: at('<mx-chip-set aria-label="Set"><mx-assist-chip>First</mx-assist-chip><mx-assist-chip class="a">Remind me</mx-assist-chip></mx-chip-set>') + MENU(), open: () => { listen(); return click('.a'); }, place: belowEnd });
+menu('mx-assist-chip, page scrolled, then scrolled more', { css: NAMED, html: TALL + at('<mx-assist-chip class="a">Remind me</mx-assist-chip>', 'top: 1500px; left: 400px') + MENU(), scroll: 1200, then: 40, open: () => { listen(); return click('.a'); } });
+for (const [i, text] of ['First', 'Second'].entries()) {
+  menu('mx-assist-chip, anchor-scope, chip ' + (i + 1) + ' of 2', { css: NAMED + ' .pair { anchor-scope: --a; }', html: ['First', 'Second'].map((t, j) => '<div class="pair" style="position: absolute; left: 400px; top: ' + (100 + 200 * j) + 'px"><mx-assist-chip class="' + (t === text ? 'a' : 'b') + '">' + t + '</mx-assist-chip>' + MENU(t === text ? 'm' : 'n') + '</div>').join(''), open: () => { listen(); return click('.a'); } });
+}
+for (const tag of ['mx-button', 'mx-icon-button'] as const) {
+  menu(tag + ', RD-171 rule and listener (#428)', { css: NAMED, html: at('<' + tag + ' class="a" aria-label="More">More</' + tag + '>') + MENU(), open: () => { listen(); return click('.a'); } });
+}
+menu('mx-split-button, secondaryaction, source = host (undocumented)', { html: at('<mx-split-button class="a" secondarylabel="More">Save</mx-split-button>') + MENU(), open: async () => { const s = $('.a'); s.addEventListener('secondaryaction', () => $('#m').showPopover({ source: s })); await userEvent.click(part(part(s, 'trailing'))); } , anchor: () => visible(part($('.a'), 'trailing')) });
+menu('mx-split-button, secondaryaction, anchor-name on ::part(trailing-impl) (undocumented)', { css: '.a::part(trailing-impl) { anchor-name: --a; } #m { position-anchor: --a; }', html: at('<mx-split-button class="a" secondarylabel="More">Save</mx-split-button>') + MENU(), open: async () => { const s = $('.a'); s.addEventListener('secondaryaction', () => $('#m').showPopover({ source: s })); await userEvent.click(part(part(s, 'trailing'))); } , anchor: () => visible(part($('.a'), 'trailing')) });
+
+const selectCases: Case[] = [];
+const SELECT = (attrs = '', width = 'style="inline-size: 200px"') => '<mx-select class="a" ' + attrs + ' ' + width + '><span slot="label">Fruit</span><mx-option value="a">Apple of a name much longer than the field is</mx-option><mx-option value="b">Banana</mx-option><span slot="support">Choose one</span></mx-select>';
+const select = (name: string, rest: Partial<Case> & Pick<Case, 'html'>): void => {
+  selectCases.push({ name: 'mx-select, ' + name, open: () => userEvent.click($('.a').shadowRoot!.querySelector('.notched-outline')!, { force: true }), anchor: () => $('.a').shadowRoot!.querySelector('.notched-outline')!, popover: () => part($('.a'), 'menu'), place: belowStart, ...rest });
+};
+select('filled', { html: at(SELECT()) });
+select('outlined', { html: at(SELECT('outlined')) });
+select('page rtl', { dir: 'rtl', html: at(SELECT()), place: belowEnd });
+select('rtl in an ltr page', { html: at(SELECT('dir="rtl"')), place: belowEnd });
+select('ltr in an rtl page', { dir: 'rtl', html: at(SELECT('dir="ltr"')) });
+select('at the inline end', { html: at(SELECT(), 'top: 200px; right: 10px'), place: belowEnd });
+select('at the inline end, page rtl', { dir: 'rtl', html: at(SELECT(), 'top: 200px; left: 10px') });
+select('at the window bottom', { html: at(SELECT(), 'bottom: 10px; left: 400px'), place: aboveStart });
+select('page scrolled, then scrolled more', { html: TALL + at(SELECT(), 'top: 1500px; left: 400px'), scroll: 1200, then: 40 });
+select('in an open mx-dialog', { html: '<mx-dialog><h2 slot="headline">Title</h2><div style="height: 250px">' + SELECT() + '</div></mx-dialog>', open: async () => { $<any>('mx-dialog').showModal(); await nextFrame(); await nextFrame(); await settle(part($('mx-dialog'))); await userEvent.click($('.a').shadowRoot!.querySelector('.notched-outline')!, { force: true }); } });
+
+const searchCases: Case[] = [];
+const VIEW = '<mx-search-view layout="docked" placeholder="Search"><p>Results</p></mx-search-view>';
+const BAR = '<mx-search-bar class="a">Search</mx-search-bar>';
+const SEARCH = '.a::part(impl) { anchor-name: --s; inline-size: 400px; } mx-search-view::part(impl) { position-anchor: --s; }';
+const search = (name: string, rest: Partial<Case> & Pick<Case, 'html'>): void => {
+  searchCases.push({ name: 'mx-search-view docked, ' + name, css: SEARCH, open: () => { $('.a').addEventListener('click', () => $<any>('mx-search-view').showModal()); return click('.a'); }, anchor: () => visible($('.a')), popover: () => part($('mx-search-view')), place: covers, ...rest });
+};
+const shortcut = () => $<any>('mx-search-view').showModal();
+search('the documented rules', { html: at(BAR) + VIEW });
+search('page rtl', { dir: 'rtl', html: at(BAR) + VIEW });
+search('both in an rtl part of an ltr page', { html: at('<div dir="rtl">' + BAR + VIEW + '</div>') });
+search('both in an ltr part of an rtl page', { dir: 'rtl', html: at('<div dir="ltr">' + BAR + VIEW + '</div>') });
+search('bar in a top app bar, page scrolled', { html: '<mx-top-app-bar>' + BAR + '</mx-top-app-bar>' + TALL + VIEW, scroll: 1200, open: shortcut });
+search('page scrolled, then scrolled more', { html: TALL + at(BAR, 'top: 1500px; left: 400px') + VIEW, scroll: 1200, then: 40 });
+search('a 300px bar at the inline end', { css: SEARCH.replace('400px', '300px'), html: at(BAR, 'top: 100px; right: 8px') + VIEW });
+search('a 300px bar at the inline start', { css: SEARCH.replace('400px', '300px'), html: at(BAR, 'top: 100px; left: 8px') + VIEW });
+search('a bar at the window bottom', { html: at(BAR, 'bottom: 8px; left: 400px') + VIEW });
+search('a keyboard shortcut with the bar scrolled out of the window', { html: at(BAR, 'top: 16px; left: 400px') + TALL + VIEW, scroll: 1500, open: shortcut });
+
+const tipCases: Case[] = [];
+const ANCHORS: Readonly<Record<string, string>> = {
+  'native button': '<button>Save</button>',
+  'mx-button': '<mx-button>Share</mx-button>',
+  'mx-icon-button': '<mx-icon-button aria-label="Settings">S</mx-icon-button>',
+  'mx-switch-button': '<mx-switch-button>Bold</mx-switch-button>',
+  'mx-fab': '<mx-fab aria-label="Compose">C</mx-fab>',
+  'mx-fab extended': '<mx-fab extended><span slot="label">Compose</span>C</mx-fab>',
+  'mx-link-fab': '<mx-link-fab href="#x" aria-label="Compose">C</mx-link-fab>',
+  'mx-navigation-item': '<mx-navigation-item href="#x">Mail</mx-navigation-item>',
+  'mx-search-bar': '<mx-search-bar style="inline-size: 300px">Search</mx-search-bar>',
+  'mx-split-button': '<mx-split-button secondarylabel="More">Save</mx-split-button>',
+  'mx-assist-chip': '<mx-assist-chip>Remind me</mx-assist-chip>',
+  'span of display: contents': '<span style="display: contents"><button>Inside</button></span>',
+  'text in a span': '<span>a term</span>',
+};
+const TIP = (anchor: string, rich = false, attrs = '') => rich
+  ? '<mx-rich-tooltip class="t" ' + attrs + '>' + anchor + '<span slot="supporting-text">Anyone with the link</span></mx-rich-tooltip>'
+  : '<mx-tooltip class="t" ' + attrs + '>' + anchor + '<span slot="supporting-text">Settings</span></mx-tooltip>';
+const tip = (name: string, rest: Partial<Case> & Pick<Case, 'html'>): void => {
+  tipCases.push({ name, open: () => $<any>('.t').show(), anchor: () => visible($('.t').querySelector(':scope > :not([slot])')!), popover: () => part($('.t')), place: aboveCentre(4), ...rest });
+};
+for (const [name, html] of Object.entries(ANCHORS)) {
+  tip('mx-tooltip on ' + name, { html: at(TIP(html)) });
+  tip('mx-rich-tooltip on ' + name, { html: at(TIP(html, true)), place: cornerEnd(4) });
+}
+const IB = ANCHORS['mx-icon-button']!;
+tip('mx-tooltip shown by a real hover', { html: at(TIP(IB)), open: async () => { await userEvent.hover(visible($('mx-icon-button'))); await new Promise((r) => setTimeout(r, 400)); } });
+tip('mx-rich-tooltip persistent, shown by a real click', { html: at(TIP(ANCHORS['mx-button']!, true, 'persistent')), open: () => userEvent.click(visible($('mx-button'))), place: cornerEnd(4) });
+tip('mx-tooltip, page rtl', { dir: 'rtl', html: at(TIP(IB)) });
+tip('mx-rich-tooltip, page rtl', { dir: 'rtl', html: at(TIP(IB, true)), place: cornerStart(4) });
+tip('mx-tooltip, rtl in an ltr page', { html: at(TIP(IB, false, 'dir="rtl"')) });
+tip('mx-tooltip at the window top', { html: at(TIP(IB), 'top: 0; left: 400px'), place: belowCentre(4) });
+tip('mx-rich-tooltip at the inline end', { html: at(TIP(IB, true), 'top: 200px; right: 4px'), place: cornerStart(4) });
+tip("mx-rich-tooltip, the page's .above rule", { css: '.t::part(impl) { position-area: top right; margin-block: 0 4px; }', html: at(TIP(IB, true)), place: (a, p) => ({ 'gap off': a.top - p.bottom - 4, 'left - right': p.left - a.right }) });
+tip("mx-tooltip below an app bar's action, page scrolled, then scrolled more", { css: 'mx-top-app-bar mx-tooltip::part(impl) { position-area: bottom; margin-block: 4px 0; }', html: '<mx-top-app-bar><h1>Inbox</h1>' + TIP(IB, false, 'slot="trail"').replace('slot="trail"', 'slot="trail" style="margin-inline-end: 100px"') + '</mx-top-app-bar>' + TALL, scroll: 1200, then: 40, place: belowCentre(4) });
+tip('mx-tooltip 8px above a text', { css: '.t::part(impl) { margin-block-end: 8px; }', html: at('<p>Some ' + TIP('<span>term</span>') + ' here</p>'), place: aboveCentre(8) });
+tip('mx-tooltip, flex: 1 in a flex row', { html: at('<div style="display: flex; inline-size: 500px">' + TIP('<button style="inline-size: 100%">Save</button>', false, 'style="flex: 1"') + '<button>Other</button></div>') });
+tip('mx-tooltip second in a toolbar of three', { html: at('<div style="display: flex; gap: 8px">' + [0, 1, 2].map((i) => TIP(IB).replace('class="t"', i === 1 ? 'class="t"' : '')).join('') + '</div>') });
+tip('mx-tooltip, page scrolled, then scrolled more', { html: TALL + at(TIP(IB), 'top: 1500px; left: 400px'), scroll: 1200, then: 40 });
+tip('mx-tooltip in an open mx-dialog', { html: '<mx-dialog><h2 slot="headline">Title</h2><p>' + TIP('<button>Save</button>') + '</p></mx-dialog>', open: async () => { $<any>('mx-dialog').showModal(); await nextFrame(); await nextFrame(); await settle(part($('mx-dialog'))); $<any>('.t').show(); } });
+tip('mx-tooltip on an item of mx-navigation-bar', { html: '<mx-navigation-bar aria-label="Main" style="position: fixed; inset: auto 0 0">' + TIP('<mx-navigation-item href="#x">Mail</mx-navigation-item>') + '<mx-navigation-item href="#y">Chat</mx-navigation-item></mx-navigation-bar>' });
+tip('mx-tooltip on an item of mx-navigation-rail, position-area right', { css: '.t::part(impl) { position-area: right; margin: 0 4px; }', html: '<mx-navigation-rail aria-label="Main" style="block-size: 400px">' + TIP('<mx-navigation-item href="#x">Mail</mx-navigation-item>') + '<mx-navigation-item href="#y">Chat</mx-navigation-item></mx-navigation-rail>', place: (a, p) => ({ 'left - right': p.left - a.right - 4, 'centre off': (p.top + p.bottom - a.top - a.bottom) / 2 }) });
+tip('mx-tooltip positioned by the page, with an mx-fab', { css: '.t { position: fixed; inset: auto 16px 16px auto; }', html: TIP(ANCHORS['mx-fab']!) });
+tip("mx-tooltip on an mx-fab that the page positions by the FAB's part (against the Layout section)", { css: 'mx-fab::part(impl) { position: fixed; inset: auto 100px 16px auto; }', html: at(TIP(ANCHORS['mx-fab']!)) });
+
+tip('mx-tooltip on a native button that the page gives position: absolute (against the Layout section)', { css: '.t > button { position: absolute; inset: 300px 300px auto auto; }', html: TIP('<button>Save</button>') });
+
+const win = (): Box => ({ left: 0, top: 0, right: document.documentElement.clientWidth, bottom: innerHeight });
+const windowCases: Case[] = [];
+const SNACK = '<mx-snackbar>Email archived</mx-snackbar>';
+const w = (name: string, rest: Partial<Case> & Pick<Case, 'html' | 'open' | 'popover' | 'place'>): void => {
+  windowCases.push({ name, anchor: () => document.documentElement, ...rest });
+};
+const snack = { open: () => $<any>('mx-snackbar').show(), popover: () => part($('mx-snackbar')) };
+w('mx-snackbar, at the window bottom start', { html: SNACK, ...snack, place: (_, p) => ({ 'start margin': p.left - win().left, 'bottom margin': win().bottom - p.bottom }) });
+w('mx-snackbar, page rtl', { dir: 'rtl', html: SNACK, ...snack, place: (_, p) => ({ 'start margin': win().right - p.right, 'bottom margin': win().bottom - p.bottom }) });
+w('mx-snackbar, the page centres it', { css: 'mx-snackbar::part(impl) { margin-inline: auto; }', html: SNACK, ...snack, place: (_, p) => ({ 'centre off': mid(p) - mid(win()), 'bottom margin': win().bottom - p.bottom }) });
+w('mx-snackbar, above a navigation bar', { css: 'mx-snackbar::part(impl) { inset-block-end: calc(80px + 24px); }', html: SNACK, ...snack, place: (_, p) => ({ 'start margin': p.left, 'bottom margin': win().bottom - p.bottom }) });
+w('mx-snackbar, in a transformed ancestor, page scrolled', { scroll: 800, html: TALL + '<div style="transform: translate(50px, 50px); contain: layout">' + SNACK + '</div>', ...snack, place: (_, p) => ({ 'start margin': p.left, 'bottom margin': win().bottom - p.bottom }) });
+w('mx-snackbar, in an open mx-dialog', { html: '<mx-dialog><h2 slot="headline">Title</h2>Content' + SNACK + '</mx-dialog>', open: async () => { $<any>('mx-dialog').showModal(); await nextFrame(); await nextFrame(); await settle(part($('mx-dialog'))); $<any>('mx-snackbar').show(); }, popover: snack.popover, place: (_, p) => ({ 'start margin': p.left, 'bottom margin': win().bottom - p.bottom }) });
+w('mx-dialog, centred, page scrolled', { scroll: 800, html: TALL + '<mx-dialog><h2 slot="headline">Title</h2>Content</mx-dialog>', open: () => $<any>('mx-dialog').showModal(), popover: () => part($('mx-dialog')), place: (_, p) => ({ 'centre x off': mid(p) - mid(win()), 'centre y off': (p.top + p.bottom - win().bottom) / 2 }) });
+w('mx-dialog, the page places it', { css: 'mx-dialog::part(impl) { inset: 16px 16px auto auto; margin: 0; }', html: '<mx-dialog><h2 slot="headline">Title</h2>Content</mx-dialog>', open: () => $<any>('mx-dialog').showModal(), popover: () => part($('mx-dialog')), place: (_, p) => ({ 'right margin': win().right - p.right, top: p.top }) });
+w("mx-top-app-bar's scroll marker, page scrolled 500 (document y, and the scrolled state)", { scroll: 500, html: '<div style="height: 100px"></div><mx-top-app-bar><h1>Inbox</h1></mx-top-app-bar>' + TALL, open: () => undefined, popover: () => $('mx-top-app-bar').shadowRoot!.querySelector('.scroll-start')!, place: (_, p) => ({ 'document y': p.top + scrollY, 'state scrolled': Number($('mx-top-app-bar').matches(':state(scrolled)')) }) });
+
+/** Resolves once the box is the same in 6 frames, after 2, and within 2 s. */
+async function settle(element: Element): Promise<void> {
+  let last = '';
+  let same = 0;
+  for (let i = 0; i < 120 && same < 6; i++) {
+    await nextFrame();
+    const r = element.getBoundingClientRect();
+    const now = [r.x, r.y, r.width, r.height].join(' ');
+    same = now === last ? same + 1 : 0;
+    last = now;
+  }
+}
+
+const n = (value: number) => String(Math.round(value * 100) / 100);
+const show = (b: DOMRect) => [b.x, b.y, b.width, b.height].map(n).join(' ');
+
+async function read(c: Case, lines: string[]): Promise<void> {
+  document.body.innerHTML = '';
+  document.body.style.margin = '0';
+  document.documentElement.dir = c.dir ?? '';
+  const style = document.createElement('style');
+  style.textContent = c.css ?? '';
+  document.head.append(style);
+  document.body.innerHTML = c.html;
+  await nextFrame();
+  await nextFrame();
+  scrollTo(0, c.scroll ?? 0);
+  await nextFrame();
+  await nextFrame();
+  try {
+    await c.open();
+    const popover = c.popover();
+    const report = async (when: string) => {
+      await settle(popover);
+      const a = c.anchor().getBoundingClientRect();
+      const p = popover.getBoundingClientRect();
+      const inside = p.left >= -0.5 && p.top >= -0.5 && p.right <= innerWidth + 0.5 && p.bottom <= innerHeight + 0.5;
+      const offs = Object.entries(c.place(a, p)).map(([k, v]) => k + ' ' + n(v)).join(', ');
+      const open = p.width > 0 && popover.checkVisibility();
+      const scrolled = scrollY === (c.scroll ?? 0) + (when ? c.then! : 0) ? '' : '; page scrolled to ' + n(scrollY);
+      lines.push(c.name + when + ': ' + offs + '; drawn ' + open + '; in window ' + inside + '; anchor ' + show(a) + '; popover ' + show(p) + scrolled);
+    };
+    await report('');
+    if (c.then) {
+      scrollBy(0, c.then);
+      await nextFrame();
+      await nextFrame();
+      await report(' [after the second scroll]');
+    }
+  } catch (error) {
+    lines.push(c.name + ': ERROR ' + String(error).split('\n')[0]);
+  }
+  style.remove();
+}
+
+const GROUPS: Readonly<Record<string, readonly Case[]>> = { menu: menuCases, select: selectCases, search: searchCases, tooltip: tipCases, window: windowCases };
+it.each(Object.keys(GROUPS))('should read %s', async (group) => {
+  await page.viewport(1280, 720);
+  const lines = ['# ' + group + ' ' + navigator.userAgent + ' ' + innerWidth + 'x' + innerHeight];
+  for (const c of GROUPS[group]!) {
+    await read(c, lines);
+  }
+  document.body.innerHTML = '';
+  document.documentElement.removeAttribute('dir');
+  console.log(lines.join('\n'));
+}, 240_000);

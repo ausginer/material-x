@@ -1,0 +1,87 @@
+// Copied to packages/material-x/tests/menu/ and run with
+// MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/list/list.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/menu/menu.ts';
+import '../../src/search/search-view.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const all = (s: string): any[] => [...document.querySelectorAll(s)];
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const lines: string[] = [];
+const box = (e: any) => e.getBoundingClientRect();
+async function settle(m: any) { await wait(300); for (let i = 0; i < 40; i++) { const a = [...m.getAnimations({ subtree: true }), ...(m.shadowRoot?.getAnimations?.() ?? [])].filter((x: any) => x.playState === 'running'); if (!a.length) break; await wait(100); } await wait(200); }
+const say = (name: string, checks: Record<string, boolean>, detail = '') => lines.push((Object.values(checks).every(Boolean) ? 'PASS ' : 'FAIL ') + name + (Object.values(checks).every(Boolean) ? '' : ' [' + Object.entries(checks).filter(([, v]) => !v).map(([k]) => k).join('; ') + ']') + (detail ? ': ' + detail : ''));
+const within = (a: DOMRect, b: { top: number; bottom: number }, t = 0.5) => a.top >= b.top - t && a.bottom <= b.bottom + t;
+const past = (a: DOMRect, b: DOMRect) => Math.max(0, b.top - a.top, a.bottom - b.bottom);
+const win = () => ({ top: 0, bottom: innerHeight });
+async function menu(css: string, count: number, last = '') {
+  document.body.innerHTML = ''; document.body.style.margin = '0'; document.body.style.padding = '0'; scrollTo(0, 0);
+  document.body.innerHTML = '<button id="b" popovertarget="m" style="position: fixed; left: 200px; block-size: 24px; ' + css + '">More</button><mx-menu id="m">' + Array.from({ length: count }, (_, i) => '<mx-menu-item>' + (last && i === count - 1 ? last : 'Item ' + i) + '</mx-menu-item>').join('') + '</mx-menu>';
+  await nextFrame(); await nextFrame(); await userEvent.click($('#b')); await settle($('#m'));
+  return { m: $('#m'), s: $('#m').shadowRoot.querySelector('slot'), items: all('mx-menu-item') };
+}
+it('witnesses', { timeout: 400000 }, async () => {
+  lines.push('# witnesses ' + navigator.userAgent);
+  // #776 r1
+  for (const [w, h, count] of [[1280, 720, 15], [740, 360, 8]] as const) {
+    await page.viewport(w, h);
+    const { m, s, items } = await menu('bottom: 40px;', count);
+    const mb = box(m); const ab = box($('#b'));
+    const whole = items.filter((x) => within(box(x), { top: Math.max(0, mb.top), bottom: Math.min(innerHeight, mb.bottom) })).length;
+    s.scrollTop = s.scrollHeight; await nextFrame(); await nextFrame(); const l = box(items.at(-1));
+    say('#776, ' + count + ' items, ' + w + 'x' + h, { 'above the button': mb.bottom <= ab.top + 0.5, 'in the window': within(mb, win()), 'three whole items': whole >= 3, 'last item whole at the end': within(l, box(m)) && within(l, win()) }, 'menu ' + n(mb.top) + ' to ' + n(mb.bottom) + ', button top ' + n(ab.top) + ', whole items ' + whole + ', last ' + n(l.top) + ' to ' + n(l.bottom));
+  }
+  await page.viewport(1280, 720);
+  { const { m, s } = await menu('top: 40px;', 2); say('#776, 2 items, room below', { 'two items high': Math.abs(box(m).height - 92) < 1 && s.scrollHeight <= s.clientHeight }, 'menu ' + n(box(m).height) + ' high'); }
+  // #775 r1
+  for (const [h, top] of [[720, 580], [260, 100]]) {
+    await page.viewport(1280, h!);
+    document.body.innerHTML = '<mx-select style="position: fixed; inline-size: 200px; left: 20px; top: ' + top + 'px"><span slot="label">F</span>' + Array.from({ length: 60 }, (_, i) => '<mx-option value="' + i + '">Item ' + i + '</mx-option>').join('') + '</mx-select>';
+    await nextFrame(); await nextFrame(); $('mx-select').focus(); await userEvent.keyboard('{Enter}');
+    const r = $('mx-select').shadowRoot; const m = r.querySelector('.menu'); await settle(m);
+    const s = [...r.querySelectorAll('.menu slot')].find((x: any) => !x.name) as any; const mb = box(m); const f = box($('mx-select'));
+    const whole = all('mx-option').filter((x) => within(box(x), { top: Math.max(0, mb.top), bottom: Math.min(innerHeight, mb.bottom) }) && (box(x).bottom <= f.top + 0.5 || box(x).top >= f.bottom - 0.5)).length;
+    const scrolls = s.scrollHeight > s.clientHeight; await userEvent.keyboard('{End}'); await wait(500); const l = box(all('mx-option').at(-1));
+    say('#775, 60 options, field top ' + top + ', window ' + h + ' high', { 'in the window': within(mb, win()), 'off the field': mb.bottom <= f.top + 0.5 || mb.top >= f.bottom - 0.5, scrolls, 'last option in view after End': within(l, box(m), 1) && within(l, win(), 1) }, 'menu ' + n(mb.top) + ' to ' + n(mb.bottom) + ', field ' + n(f.top) + ' to ' + n(f.bottom) + ', last ' + n(l.top) + ' to ' + n(l.bottom));
+    if (h === 720) say("#775 property 1, the row's new reading", { 'three whole options off the field': whole >= 3 }, 'whole options ' + whole);
+  }
+  await page.viewport(1280, 720);
+  // #365 r5, property 5
+  for (const [key, times] of [['{ArrowDown}', 8], ['{End}', 1]] as const) {
+    let held = 0;
+    for (let k = 0; k < 5; k++) { const { s } = await menu('bottom: 300px;', 30); for (let i = 0; i < times; i++) await userEvent.keyboard(key); await wait(500); const a = box(document.activeElement); const v = box(s); const c = (a.top + a.bottom) / 2; if (c > v.top && c < v.bottom) held++; }
+    say('#365 property 5, ' + times + ' ' + key, { 'middle in view 500 ms later': held === 5 }, held + ' of 5');
+  }
+  // #780 r0, the menu's row, read at once and 500 ms later; then a typed character
+  for (const [count, css] of [[15, 'top: 44px;'], [30, 'bottom: 300px;']] as const) {
+    let now = 0, later = 0, home = 0, typed = 0, typedLater = 0; let d = ''; let room = 0;
+    for (let k = 0; k < 5; k++) {
+      const { s, items } = await menu(css, count, 'Zed'); room = s.scrollHeight - s.clientHeight;
+      await userEvent.keyboard('{End}'); await nextFrame(); await nextFrame(); const a = past(box(items.at(-1)), box(s)); if (a <= 0.5) now++;
+      await wait(500); const b = past(box(items.at(-1)), box(s)); if (b <= 0.5) later++;
+      await userEvent.keyboard('{Home}'); await nextFrame(); await nextFrame(); if (past(box(items[0]), box(s)) <= 0.5) home++;
+      await userEvent.keyboard('z'); await nextFrame(); await nextFrame(); const z = document.activeElement === items.at(-1); if (z && past(box(items.at(-1)), box(s)) <= 0.5) typed++;
+      await wait(500); if (z && past(box(items.at(-1)), box(s)) <= 0.5) typedLater++;
+      d += ' ' + n(a) + '>' + n(b);
+    }
+    say('#780 menu, ' + count + ' items, ' + room + 'px to scroll', { 'End, at once': now === 5, 'End, 500 ms later': later === 5, Home: home === 5, 'a typed character, at once': typed === 5, 'a typed character, 500 ms later': typedLater === 5 }, 'of 5: End ' + now + ', later ' + later + ', Home ' + home + ', typed ' + typed + ', later ' + typedLater + '; last item cut after End at once>later:' + d);
+  }
+  // #780 r0, the search view's row; then ArrowDown from the field into scrolled results
+  await page.viewport(1280, 760);
+  document.body.innerHTML = '<mx-search-view layout="docked" aria-label="Search"><mx-list>' + Array.from({ length: 30 }, (_, i) => '<mx-list-button-item>Item ' + i + '</mx-list-button-item>').join('') + '</mx-list></mx-search-view>';
+  await nextFrame(); await nextFrame(); const sv = $('mx-search-view'); sv.showModal(); await settle(sv);
+  const view = sv.shadowRoot.querySelector('.results'); const items = all('mx-list-button-item');
+  const active = () => items.find((x) => x === document.activeElement || x.matches(':focus-within'));
+  view.scrollTop = 30; await nextFrame(); await userEvent.keyboard('{ArrowDown}'); await nextFrame(); await nextFrame();
+  const first = active(); say('#780 search view, ArrowDown from the field, results scrolled by 30', { 'an item has focus': !!first, 'whole to 1px': !!first && past(box(first), box(view)) <= 1 }, first ? 'item ' + items.indexOf(first) + ' cut by ' + n(past(box(first), box(view))) : '');
+  let cuts = 0, worst = 0, steps = 0;
+  for (const key of ['{ArrowDown}', '{ArrowUp}']) for (let i = 1; i < 30; i++) { await userEvent.keyboard(key); await nextFrame(); await nextFrame(); const c = past(box(active()), box(view)); steps++; if (c > 1) cuts++; worst = Math.max(worst, c); }
+  say('#780 search view, docked, 1280x760, 30 items', { 'whole to 1px': cuts === 0 }, 'cut ' + cuts + ' of ' + steps + ', by up to ' + n(worst));
+  sv.close(); document.body.innerHTML = ''; await page.viewport(1280, 720);
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+});

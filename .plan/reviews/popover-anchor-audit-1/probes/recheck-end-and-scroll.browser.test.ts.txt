@@ -1,0 +1,85 @@
+// Copied to packages/material-x/tests/menu/ and run with
+// MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> -t "<part>" --silent=false
+// Part 1 is "recheck 2", part 2 "recheck 3" and part 3 "recheck 4".
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const items = (tag: string, c: number) => Array.from({ length: c }, (_, i) => '<' + tag + ' value="' + i + '">Item ' + i + '</' + tag + '>').join('');
+const lines: string[] = [];
+async function menu(css: string, count: number) {
+  document.body.innerHTML = ''; document.body.style.margin = '0'; document.body.style.padding = '0';
+  document.body.innerHTML = '<button id="b" popovertarget="m" style="position: fixed; left: 200px; block-size: 24px; ' + css + '">More</button><mx-menu id="m">' + items('mx-menu-item', count) + '</mx-menu>';
+  await nextFrame(); await nextFrame(); await userEvent.click($('#b')); await wait(1500);
+  return { m: $('#m'), s: $('#m').shadowRoot.querySelector('slot') };
+}
+it('recheck 2', { timeout: 240000 }, async () => {
+  await page.viewport(1280, 720);
+  lines.length = 0;
+  lines.push('# recheck-end ' + navigator.userAgent);
+  for (const [css, counts] of [['bottom: 40px;', [15, 16, 30]], ['bottom: 350px;', [8, 9, 30]]] as const) for (const count of counts) for (let k = 0; k < 3; k++) {
+    const { m, s } = await menu(css, count);
+    await userEvent.keyboard('{End}'); await wait(700);
+    const l = document.querySelectorAll('mx-menu-item')[count - 1] as any; const b = l.getBoundingClientRect(); const mb = m.getBoundingClientRect();
+    lines.push('menu, button ' + css + ' ' + count + ' items, after End: menu ' + n(mb.top) + ' to ' + n(mb.bottom) + '; focus on the last item ' + (document.activeElement === l) + '; last item ' + n(b.top) + ' to ' + n(b.bottom) + '; scroll ' + n(s.scrollTop) + ' of ' + (s.scrollHeight - s.clientHeight));
+  }
+  // The page scrolls with the menu open.
+  for (const kind of ['select', 'menu'] as const) {
+    document.body.innerHTML = '<div style="block-size: 3000px; position: relative">' + (kind === 'select' ? '<mx-select style="position: absolute; left: 20px; top: 1200px; inline-size: 200px"><span slot="label">F</span>' + items('mx-option', 60) + '</mx-select>' : '<button id="b" popovertarget="m" style="position: absolute; left: 20px; top: 1200px; block-size: 56px">More</button><mx-menu id="m">' + items('mx-menu-item', 60) + '</mx-menu>') + '</div>';
+    scrollTo(0, 1100); await nextFrame(); await nextFrame();
+    if (kind === 'select') { $('mx-select').focus(); await userEvent.keyboard('{Enter}'); } else await userEvent.click($('#b'));
+    await wait(1500);
+    const m = kind === 'select' ? $('mx-select').shadowRoot.querySelector('.menu') : $('#m');
+    const s = m.querySelector('slot') ?? m.shadowRoot.querySelector('slot');
+    s.scrollTop = 900; await wait(300);
+    for (const y of [1100, 620, 560, 1100]) { scrollTo(0, y); await wait(700); const b = m.getBoundingClientRect(); lines.push(kind + ', page scrolled to ' + y + ', anchor ' + (1200 - y) + ' to ' + (1256 - y) + ': menu ' + n(b.top) + ' to ' + n(b.bottom) + '; scroll ' + n(s.scrollTop)); }
+  }
+  scrollTo(0, 0); document.body.innerHTML = '';
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+});
+it('recheck 3', { timeout: 240000 }, async () => {
+  await page.viewport(1280, 720);
+  lines.length = 0;
+  lines.push('# recheck-follow ' + navigator.userAgent);
+  for (const [css, count] of [['bottom: 350px;', 8], ['top: 20px;', 16], ['top: 20px;', 17]] as const) for (let k = 0; k < 2; k++) {
+    const { m, s } = await menu(css, count);
+    await userEvent.keyboard('{End}'); await wait(700);
+    const l = document.querySelectorAll('mx-menu-item')[count - 1] as any; const b = l.getBoundingClientRect(); const mb = m.getBoundingClientRect();
+    lines.push('menu, button ' + css + ' ' + count + ' items, after End: menu ' + n(mb.top) + ' to ' + n(mb.bottom) + '; focus on the last item ' + (document.activeElement === l) + '; last item ' + n(b.top) + ' to ' + n(b.bottom) + '; scroll ' + n(s.scrollTop) + ' of ' + (s.scrollHeight - s.clientHeight));
+  }
+  for (const kind of ['select', 'menu'] as const) {
+    document.body.innerHTML = '<div style="block-size: 3000px; position: relative">' + (kind === 'select' ? '<mx-select style="position: absolute; left: 20px; top: 1200px; inline-size: 200px"><span slot="label">F</span>' + items('mx-option', 60) + '</mx-select>' : '<button id="b" popovertarget="m" style="position: absolute; left: 20px; top: 1200px; block-size: 56px">More</button><mx-menu id="m">' + items('mx-menu-item', 60) + '</mx-menu>') + '</div>';
+    scrollTo(0, 1100); await nextFrame(); await nextFrame();
+    if (kind === 'select') { $('mx-select').focus(); await userEvent.keyboard('{Enter}'); } else await userEvent.click($('#b'));
+    await wait(1500);
+    const m = kind === 'select' ? $('mx-select').shadowRoot.querySelector('.menu') : $('#m');
+    for (const y of [1100, 1080, 1050, 1000, 900, 640, 600, 640, 700]) { scrollTo(0, y); await wait(600); const b = m.getBoundingClientRect(); lines.push(kind + ', page scrolled to ' + y + ', anchor ' + (1200 - y) + ' to ' + (1256 - y) + ': menu ' + n(b.top) + ' to ' + n(b.bottom) + (b.bottom > 720.5 || b.top < -0.5 ? ' OUTSIDE' : '')); }
+  }
+  scrollTo(0, 0);
+  for (const c of [1, 2, 3, 4]) {
+    document.body.innerHTML = '<mx-select style="position: fixed; top: 100px; left: 20px; inline-size: 200px"><span slot="label">F</span>' + items('mx-option', c) + '</mx-select>';
+    const sh = new CSSStyleSheet(); sh.replaceSync('.menu { min-block-size: 48px; } :host(:has(> mx-option:nth-of-type(2))) .menu { min-block-size: 92px; } :host(:has(> mx-option:nth-of-type(3))) .menu { min-block-size: 136px; }');
+    $('mx-select').shadowRoot.adoptedStyleSheets.push(sh);
+    await nextFrame(); await nextFrame(); $('mx-select').focus(); await userEvent.keyboard('{Enter}'); await wait(700);
+    lines.push(':host(:has()) minimum, ' + c + ' options: ' + getComputedStyle($('mx-select').shadowRoot.querySelector('.menu')).minBlockSize + '; :has() from the document ' + $('mx-select').matches(':has(> mx-option:nth-of-type(3))'));
+  }
+  document.body.innerHTML = '';
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+});
+it('recheck 4', { timeout: 240000 }, async () => {
+  await page.viewport(1280, 720);
+  lines.length = 0;
+  lines.push('# recheck-cut ' + navigator.userAgent);
+  for (const top of [40, 60, 72, 76, 84]) for (const key of ['{End}', '{ArrowUp}']) {
+    const { m, s } = await menu('top: ' + top + 'px;', 15);
+    await userEvent.keyboard(key); await wait(700);
+    const l = document.querySelectorAll('mx-menu-item')[14] as any; const b = l.getBoundingClientRect(); const mb = m.getBoundingClientRect();
+    lines.push('menu, button top ' + top + 'px, 15 items, after ' + key + ': menu ' + n(mb.top) + ' to ' + n(mb.bottom) + '; focus on the last item ' + (document.activeElement === l) + '; last item ' + n(b.top) + ' to ' + n(b.bottom) + ', ' + n(Math.min(b.bottom, mb.bottom) - b.top) + ' of ' + n(b.height) + ' in view; scroll ' + n(s.scrollTop) + ' of ' + (s.scrollHeight - s.clientHeight));
+  }
+  document.body.innerHTML = '';
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+});
