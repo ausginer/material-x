@@ -1,0 +1,81 @@
+Which runs first on a component's host, the page's listener or the component's: the architect's reading of 2026-12-15 for repo:RD-176's third amendment, at efcd9025e, whose packages/core, packages/drag and packages/material-x are those of main at 325b52aae.
+
+Source: ../probes/listener-order.browser.test.ts.txt, placed as
+packages/material-x/tests/zz-architect-749.browser.test.ts, run in each engine with
+MX_TEST_ENGINES=<engine> aube exec just test tests/zz-architect-749.browser.test.ts --silent=false
+with packages/core as slot f had it built, then removed. The rows assert nothing.
+
+mx-button: a click() of the host, or a click dispatched at it. "From before the
+construction" is a host from a document without the definition, whose upgrade comes when
+it is connected here. Each line lists what the page's two listeners on the host and the
+form's submit listener read, in order. "From host" is the click aimed at the host, and
+"from button" its replacement.
+
+mx-sortable-list: the host list is the page's keydown listener on the list, and the body
+list is its listener on the document's body. Each reads defaultPrevented for one
+ArrowDown at the first item, and again after the list was removed and appended. The last
+line counts the reorder events of one ArrowDown while the page's listener on the item
+stops or prevents it.
+
+PROBE chromium | mx-button enabled, click(), page listeners from before the construction (constructed then: false) | ["capture on host, from host","capture on host, from button","bubble on host, from button","submit"]
+PROBE chromium | mx-button enabled, dispatchEvent(), page listeners from before the construction (constructed then: false) | ["capture on host, from host","capture on host, from button","bubble on host, from button","submit"]
+PROBE chromium | mx-button enabled, click(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | ["capture on host, from host","bubble on host, from host, cancelled"]
+PROBE chromium | mx-button enabled, dispatchEvent(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | ["capture on host, from host","bubble on host, from host, cancelled"]
+PROBE chromium | mx-button disabled, click(), page listeners from before the construction (constructed then: false) | []
+PROBE chromium | mx-button disabled, dispatchEvent(), page listeners from before the construction (constructed then: false) | ["capture on host, from host"]
+PROBE chromium | mx-button disabled, click(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | []
+PROBE chromium | mx-button disabled, dispatchEvent(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | ["capture on host, from host","bubble on host, from host, cancelled"]
+PROBE chromium | mx-button enabled, click(), page listeners from after the construction (constructed then: true) | ["capture on host, from button","bubble on host, from button","submit"]
+PROBE chromium | mx-button enabled, dispatchEvent(), page listeners from after the construction (constructed then: true) | ["capture on host, from button","bubble on host, from button","submit"]
+PROBE chromium | mx-button enabled, click(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | ["capture on host, from button","bubble on host, from button, cancelled"]
+PROBE chromium | mx-button enabled, dispatchEvent(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | ["capture on host, from button","bubble on host, from button, cancelled"]
+PROBE chromium | mx-button disabled, click(), page listeners from after the construction (constructed then: true) | []
+PROBE chromium | mx-button disabled, dispatchEvent(), page listeners from after the construction (constructed then: true) | []
+PROBE chromium | mx-button disabled, click(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | []
+PROBE chromium | mx-button disabled, dispatchEvent(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | []
+PROBE chromium | mx-sortable-list, page keydown listener added before the first connection: defaultPrevented for ArrowDown, then again after a move of the list | {"host":[false,false],"body":[true,true]}
+PROBE chromium | mx-sortable-list, page keydown listener added after the first connection: defaultPrevented for ArrowDown, then again after a move of the list | {"host":[true,false],"body":[true,true]}
+PROBE chromium | mx-sortable-list, reorder events for one ArrowDown | {"stopPropagation at the item":0,"preventDefault at the item":1}
+      Tests  9 passed (9)
+
+PROBE firefox | mx-button enabled, click(), page listeners from before the construction (constructed then: false) | ["capture on host, from host","capture on host, from button","bubble on host, from button","submit"]
+PROBE firefox | mx-button enabled, dispatchEvent(), page listeners from before the construction (constructed then: false) | ["capture on host, from host","capture on host, from button","bubble on host, from button","submit"]
+PROBE firefox | mx-button enabled, click(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | ["capture on host, from host","bubble on host, from host, cancelled"]
+PROBE firefox | mx-button enabled, dispatchEvent(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | ["capture on host, from host","bubble on host, from host, cancelled"]
+PROBE firefox | mx-button disabled, click(), page listeners from before the construction (constructed then: false) | []
+PROBE firefox | mx-button disabled, dispatchEvent(), page listeners from before the construction (constructed then: false) | ["capture on host, from host"]
+PROBE firefox | mx-button disabled, click(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | []
+PROBE firefox | mx-button disabled, dispatchEvent(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | ["capture on host, from host","bubble on host, from host, cancelled"]
+PROBE firefox | mx-button enabled, click(), page listeners from after the construction (constructed then: true) | ["capture on host, from button","bubble on host, from button","submit"]
+PROBE firefox | mx-button enabled, dispatchEvent(), page listeners from after the construction (constructed then: true) | ["capture on host, from button","bubble on host, from button","submit"]
+PROBE firefox | mx-button enabled, click(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | ["capture on host, from button","bubble on host, from button, cancelled"]
+PROBE firefox | mx-button enabled, dispatchEvent(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | ["capture on host, from button","bubble on host, from button, cancelled"]
+PROBE firefox | mx-button disabled, click(), page listeners from after the construction (constructed then: true) | []
+PROBE firefox | mx-button disabled, dispatchEvent(), page listeners from after the construction (constructed then: true) | []
+PROBE firefox | mx-button disabled, click(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | []
+PROBE firefox | mx-button disabled, dispatchEvent(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | []
+PROBE firefox | mx-sortable-list, page keydown listener added before the first connection: defaultPrevented for ArrowDown, then again after a move of the list | {"host":[false,false],"body":[true,true]}
+PROBE firefox | mx-sortable-list, page keydown listener added after the first connection: defaultPrevented for ArrowDown, then again after a move of the list | {"host":[true,false],"body":[true,true]}
+PROBE firefox | mx-sortable-list, reorder events for one ArrowDown | {"stopPropagation at the item":0,"preventDefault at the item":1}
+      Tests  9 passed (9)
+
+PROBE webkit | mx-button enabled, click(), page listeners from before the construction (constructed then: false) | ["capture on host, from host","capture on host, from button","bubble on host, from button","submit"]
+PROBE webkit | mx-button enabled, dispatchEvent(), page listeners from before the construction (constructed then: false) | ["capture on host, from host","capture on host, from button","bubble on host, from button","submit"]
+PROBE webkit | mx-button enabled, click(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | ["capture on host, from host","bubble on host, from host, cancelled"]
+PROBE webkit | mx-button enabled, dispatchEvent(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | ["capture on host, from host","bubble on host, from host, cancelled"]
+PROBE webkit | mx-button disabled, click(), page listeners from before the construction (constructed then: false) | []
+PROBE webkit | mx-button disabled, dispatchEvent(), page listeners from before the construction (constructed then: false) | ["capture on host, from host"]
+PROBE webkit | mx-button disabled, click(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | []
+PROBE webkit | mx-button disabled, dispatchEvent(), page listeners from before the construction (constructed then: false), its capture listener cancels the first click | ["capture on host, from host","bubble on host, from host, cancelled"]
+PROBE webkit | mx-button enabled, click(), page listeners from after the construction (constructed then: true) | ["capture on host, from button","bubble on host, from button","submit"]
+PROBE webkit | mx-button enabled, dispatchEvent(), page listeners from after the construction (constructed then: true) | ["capture on host, from button","bubble on host, from button","submit"]
+PROBE webkit | mx-button enabled, click(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | ["capture on host, from button","bubble on host, from button, cancelled"]
+PROBE webkit | mx-button enabled, dispatchEvent(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | ["capture on host, from button","bubble on host, from button, cancelled"]
+PROBE webkit | mx-button disabled, click(), page listeners from after the construction (constructed then: true) | []
+PROBE webkit | mx-button disabled, dispatchEvent(), page listeners from after the construction (constructed then: true) | []
+PROBE webkit | mx-button disabled, click(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | []
+PROBE webkit | mx-button disabled, dispatchEvent(), page listeners from after the construction (constructed then: true), its capture listener cancels the first click | []
+PROBE webkit | mx-sortable-list, page keydown listener added before the first connection: defaultPrevented for ArrowDown, then again after a move of the list | {"host":[false,false],"body":[true,true]}
+PROBE webkit | mx-sortable-list, page keydown listener added after the first connection: defaultPrevented for ArrowDown, then again after a move of the list | {"host":[true,false],"body":[true,true]}
+PROBE webkit | mx-sortable-list, reorder events for one ArrowDown | {"stopPropagation at the item":0,"preventDefault at the item":1}
+      Tests  9 passed (9)
