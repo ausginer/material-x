@@ -5,9 +5,9 @@ import type { ControlledElement } from '../element.ts';
  * internal native control.
  *
  * @remarks A `click` aimed at the host is one whose target is the host itself:
- * the page's `click()` or `dispatchEvent()`, or a `<label>`'s activation. A
- * `click` that starts inside the shadow tree, such as a press's, passes through
- * unchanged.
+ * the page's `click()` or `dispatchEvent()`, or, when the host is
+ * form-associated, a `<label>`'s activation. A `click` that starts inside the
+ * shadow tree, such as a press's, passes through unchanged.
  *
  * - The host stops the `click` and calls the control's `click()`. So a capture
  *   listener above the host sees the `click` and then its replacement, and

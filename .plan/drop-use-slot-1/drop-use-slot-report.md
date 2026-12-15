@@ -216,6 +216,15 @@ Not rerun: the visual project.
 | `text-field/text-field` | 11363 | 11376 | +13 | -5 |
 | `complete` | 54717 | 54648 | -69 | -66 |
 
+## The second amendment of 2026-12-15
+
+`RD-176` property 8 as amended the second time, and the plan's [_The second amendment's work_](drop-use-slot-plan.md#the-second-amendments-work), from `65cccf83d`. It answers `reviewer-4` of the [recheck](../reviews/drop-use-slot-1/recheck-claude.md#findings). Only JSDoc changes:
+
+- **`mx-filter-chip`'s `@event click`** names the page's `click()` as a source of a `click` aimed at the element, and no `<label>`. The rest of the entry says what it said.
+- **`useClickActivation`'s JSDoc** says that a `<label>`'s activation is a source when the host is form-associated.
+
+The `@event click` of the four buttons doesn't change. No behaviour changes, so no row, mutation or size reading is owed, and no test was run locally. On the two changed files, `fmt`, `lint-fix`, `fmt` and `lint` pass, and so does the typecheck of `core` and, after core was rebuilt, of `material-x`.
+
 ## Verification
 
 - `fmt`, `lint-fix`, `fmt` and `lint` on every changed `.ts` file of `packages/core` and `packages/material-x`: no lint error. The mutation file and the README were formatted with `oxfmt`. `oxlint` finds no lintable file under `.plan/`.
@@ -229,4 +238,4 @@ Not rerun: the visual project.
 
 ## Next
 
-A recheck of the [feature proof](../reviews/drop-use-slot-1/feature-proof-claude.md) at the pull request's head, which reads the amendment and the merge of `origin/main`, with W-9 to W-11 and their mutations in Firefox and WebKit too. #749, the documentation unit, merges with this unit or after it.
+A recheck of `reviewer-4` at the pull request's head, which reads the two JSDoc changes of the second amendment. The [recheck](../reviews/drop-use-slot-1/recheck-claude.md) at `95cc91e8f` accepted the rest. #749, the documentation unit, merges with this unit or after it.
