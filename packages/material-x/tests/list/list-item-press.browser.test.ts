@@ -311,26 +311,29 @@ async function dragLinkOff(item: HTMLElement): Promise<void> {
   await nextFrame();
 }
 
-/** The document's listeners of `types`, by call. */
+/**
+ * The listeners of `types` that the document is given, by call: each one's
+ * type and options, and whether its signal is aborted, which releases it.
+ */
 function watchDocument(
   types: readonly string[] = ['pointerup', 'pointercancel'],
 ) {
   const add = vi.spyOn(document, 'addEventListener');
-  const remove = vi.spyOn(document, 'removeEventListener');
-  const calls = (spy: typeof add) =>
-    spy.mock.calls
-      .filter(([type]) => types.includes(type))
-      .map(([type, , options]) => [type, options]);
+  const calls = () => add.mock.calls.filter(([type]) => types.includes(type));
 
   return {
-    added: () => calls(add),
-    removed: () => calls(remove),
+    added: () => calls().map(([type, , options]) => [type, options]),
+    aborted: () =>
+      calls().map(
+        ([, , options]) =>
+          (options as AddEventListenerOptions | undefined)?.signal?.aborted,
+      ),
   };
 }
 
 const LISTENED = [
-  ['pointerup', true],
-  ['pointercancel', true],
+  ['pointerup', { capture: true, signal: expect.any(AbortSignal) }],
+  ['pointercancel', { capture: true, signal: expect.any(AbortSignal) }],
 ];
 
 describe('repo:RD-166 property 2: the start of a drag', () => {
@@ -388,7 +391,7 @@ describe('repo:RD-166 property 2: the start of a drag', () => {
 
     await dragLinkOff(item);
 
-    expect([watch.added(), watch.removed()]).toEqual([LISTENED, LISTENED]);
+    expect([watch.added(), watch.aborted()]).toEqual([LISTENED, [true, true]]);
   });
 });
 
@@ -415,19 +418,27 @@ describe('repo:RD-164 property 9: the document’s listeners', () => {
     const item = await mountItem('mx-list-button-item');
     const watch = watchDocument();
     await pointerPress(implementationOf(item));
-    const during = [watch.added(), watch.removed()];
+    const during = [watch.added(), watch.aborted()];
     await commands.pointerRelease();
 
-    expect([during, watch.removed()]).toEqual([[LISTENED, []], LISTENED]);
+    expect([during, watch.aborted()]).toEqual([
+      [LISTENED, [false, false]],
+      [true, true],
+    ]);
   });
 
   it('should remove the listeners when the item disconnects while pressed', async () => {
     const item = await mountItem('mx-list-button-item');
     const watch = watchDocument();
     await pointerPress(implementationOf(item));
+    const during = watch.aborted();
     item.remove();
 
-    expect([watch.added(), watch.removed()]).toEqual([LISTENED, LISTENED]);
+    expect([watch.added(), during, watch.aborted()]).toEqual([
+      LISTENED,
+      [false, false],
+      [true, true],
+    ]);
   });
 
   it('should add no listener for a press by Space', async () => {

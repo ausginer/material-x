@@ -467,3 +467,84 @@ describe('#728: a press drawn at each frame', () => {
     },
   );
 });
+
+/** Copies of `owner`'s adopted sheets, made in `frame`'s window. */
+function copySheets(
+  owner: DocumentOrShadowRoot,
+  frame: HTMLIFrameElement,
+): CSSStyleSheet[] {
+  const FrameSheet = (frame.contentWindow as
+    | (Window & typeof globalThis)
+    | null)!.CSSStyleSheet;
+
+  return owner.adoptedStyleSheets.map((sheet) => {
+    const copy = new FrameSheet();
+    copy.replaceSync(
+      [...sheet.cssRules].map(({ cssText }) => cssText).join(''),
+    );
+
+    return copy;
+  });
+}
+
+describe('#751: a move into another document during a press', () => {
+  // `repo:RD-164` property 9. The press releases its listeners from the
+  // document that it added them to, though the move has adopted the button
+  // into the iframe's document by the time its disconnection ends the press.
+  it("should leave a press in the iframe's document held at a release of the same pointer at the first document", async () => {
+    const host = await mountButton();
+    const frame = document.createElement('iframe');
+    frame.style.cssText = 'border: 0; inline-size: 300px; block-size: 200px';
+    const loaded = new Promise((resolve) => {
+      frame.addEventListener('load', resolve, { once: true });
+    });
+    document.body.append(frame);
+    await loaded;
+    const frameDocument = frame.contentDocument!;
+    // The iframe's page has the theme that the button's styles read, as the
+    // test's page does.
+    frameDocument.head.append(
+      ...[...document.querySelectorAll('style, link[rel="stylesheet"]')].map(
+        (node) => frameDocument.importNode(node, true),
+      ),
+    );
+    frameDocument.adoptedStyleSheets = copySheets(document, frame);
+
+    const pressed = new Promise<number>((resolve) => {
+      frameDocument.addEventListener(
+        'pointerdown',
+        ({ pointerId }) => {
+          resolve(pointerId);
+        },
+        { capture: true, once: true },
+      );
+    });
+    await pointerPress(implementationOf(host));
+    const root = host.shadowRoot!;
+    const sheets = copySheets(root, frame);
+    frameDocument.body.append(host);
+    // A sheet that the first document made doesn't style a root in another,
+    // so the button's root takes copies made in the iframe.
+    root.adoptedStyleSheets = sheets;
+    await commands.pointerRelease();
+    await nextFrame();
+
+    const frameBox = frame.getBoundingClientRect();
+    const [x, y] = centerOf(implementationOf(host));
+    await commands.pointerPress(frameBox.left + x, frameBox.top + y);
+    const pointerId = await pressed;
+    const second = targetOf(host);
+    document.dispatchEvent(
+      new PointerEvent('pointerup', { pointerId, bubbles: true }),
+    );
+    const afterFirstDocument = targetOf(host);
+    await commands.pointerRelease();
+    const released = targetOf(host);
+    // Removing the iframe doesn't disconnect the button, so the button leaves
+    // the iframe's document first: its ripple's fade, which waits for the
+    // ripple's minimum time, would start in a document without a window.
+    host.remove();
+
+    expect([second, afterFirstDocument, released]).toEqual([1, 1, 0]);
+  });
+});

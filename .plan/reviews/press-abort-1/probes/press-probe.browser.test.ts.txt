@@ -1,0 +1,169 @@
+/**
+ * #751 feature proof probes. Copied to packages/material-x/tests/button/ as
+ * press-probe.browser.test.ts for a run, and removed after it.
+ * A listener is counted by its read of `pointerId` on an event that a probe
+ * dispatches at a document, so a release is read from the listener itself and
+ * not from its signal.
+ */
+import { afterEach, expect, it } from 'vitest';
+import { commands } from 'vitest/browser';
+import '../../src/button/button.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+afterEach(async () => {
+  await commands.pointerRelease().catch(() => {});
+  document.body.replaceChildren();
+});
+
+const native = (host: Element) =>
+  host.shadowRoot!.querySelector<HTMLElement>('.host')!;
+
+function target(host: Element): number | null {
+  const all = native(host)
+    .getAnimations()
+    .map((a) => (a.effect as KeyframeEffect).getKeyframes())
+    .filter((frames) => frames.some((f) => '--_press' in f));
+  const last = all.at(-1)?.at(-1);
+  return last ? Number.parseFloat(String(last['--_press'])) : null;
+}
+
+/** How many listeners of each type at `doc` read the event's pointer. */
+function listening(doc: Document): number[] {
+  return ['pointerup', 'pointercancel'].map((type) => {
+    let reads = 0;
+    const event = new PointerEvent(type, { bubbles: true });
+    Object.defineProperty(event, 'pointerId', {
+      get() {
+        reads += 1;
+        return -12345;
+      },
+    });
+    doc.dispatchEvent(event);
+    return reads;
+  });
+}
+
+async function button(): Promise<HTMLElement> {
+  const host = document.createElement('mx-button');
+  host.textContent = 'Label';
+  document.body.append(host);
+  await nextFrame();
+  await settleAnimations(host);
+  return host;
+}
+
+async function press(host: Element, dx = 0, dy = 0): Promise<void> {
+  const r = native(host).getBoundingClientRect();
+  await commands.pointerPress(
+    dx + r.left + r.width / 2,
+    dy + r.top + r.height / 2,
+  );
+}
+
+const pointer = (type: string, pointerType = 'mouse') =>
+  new PointerEvent(type, {
+    pointerId: 77,
+    isPrimary: true,
+    button: 0,
+    pointerType,
+    bubbles: true,
+    composed: true,
+  });
+const task = (ms = 30) =>
+  new Promise((resolve) => {
+    setTimeout(resolve, ms);
+  });
+
+const ENDS: ReadonlyArray<
+  readonly [string, (host: HTMLElement) => Promise<void> | void]
+> = [
+  ['release', () => commands.pointerRelease()],
+  ['disable', (host) => void ((host as any).disabled = true)],
+  ['disconnect', (host) => host.remove()],
+  [
+    'dragstart',
+    async (host) => {
+      native(host).dispatchEvent(new DragEvent('dragstart', { bubbles: true }));
+      await task();
+    },
+  ],
+];
+
+it.each(ENDS)('listeners: %s', async (_, end) => {
+  const host = await button();
+  const before = listening(document);
+  await press(host);
+  const during = listening(document);
+  await end(host);
+  expect([before, during, listening(document)]).toEqual([
+    [0, 0],
+    [1, 1],
+    [0, 0],
+  ]);
+});
+
+it('listeners: pointercancel', async () => {
+  const host = await button();
+  native(host).dispatchEvent(pointer('pointerdown'));
+  const during = listening(document);
+  document.dispatchEvent(pointer('pointercancel'));
+  expect([during, listening(document), target(host)]).toEqual([
+    [1, 1],
+    [0, 0],
+    0,
+  ]);
+});
+
+it('move: both documents', async () => {
+  const host = await button();
+  const frame = document.createElement('iframe');
+  const loaded = new Promise((resolve) => {
+    frame.addEventListener('load', resolve, { once: true });
+  });
+  document.body.append(frame);
+  await loaded;
+  const inner = frame.contentDocument!;
+  await press(host);
+  const held = [listening(document), listening(inner)];
+  inner.body.append(host);
+  const moved = [listening(document), listening(inner)];
+  await commands.pointerRelease();
+  native(host).dispatchEvent(pointer('pointerdown'));
+  const second = [listening(document), listening(inner)];
+  inner.dispatchEvent(pointer('pointerup'));
+  const ended = [listening(document), listening(inner)];
+  host.remove();
+  expect({ held, moved, second, ended }).toEqual({
+    held: [[1, 1], [0, 0]],
+    moved: [[0, 0], [0, 0]],
+    second: [[0, 0], [1, 1]],
+    ended: [[0, 0], [0, 0]],
+  });
+});
+
+it('stale dragstart: a new press of the same pointer stays held', async () => {
+  const host = await button();
+  native(host).dispatchEvent(pointer('pointerdown'));
+  native(host).dispatchEvent(new DragEvent('dragstart', { bubbles: true }));
+  document.dispatchEvent(pointer('pointerup'));
+  native(host).dispatchEvent(pointer('pointerdown'));
+  await task();
+  const held = [target(host), ...listening(document)];
+  document.dispatchEvent(pointer('pointerup'));
+  expect([held, target(host)]).toEqual([[1, 1, 1], 0]);
+});
+
+it('touch: disabled in the delay presses nothing, and the next touch presses', async () => {
+  const host = await button();
+  native(host).dispatchEvent(pointer('pointerdown', 'touch'));
+  (host as any).disabled = true;
+  await task(250);
+  const disabled = target(host);
+  const after = listening(document);
+  (host as any).disabled = false;
+  native(host).dispatchEvent(pointer('pointerdown', 'touch'));
+  await task(250);
+  const next = target(host);
+  document.dispatchEvent(pointer('pointerup', 'touch'));
+  expect([disabled, after, next, target(host)]).toEqual([null, [0, 0], 1, 0]);
+});

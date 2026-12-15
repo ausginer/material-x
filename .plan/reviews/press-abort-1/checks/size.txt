@@ -1,0 +1,15 @@
+# aube exec just size --json in packages/material-x, 2026-12-15, one session: press.ts at e1be99747 (base) and at c245198bd (head).
+# Brotli bytes. The rows that differ; the other 44 of 56 are equal.
+row | base | head | delta
+button/button | 7526 | 7508 | -18
+button/icon-button | 7789 | 7781 | -8
+button/link-button | 7500 | 7520 | 20
+button/link-icon-button | 7896 | 7900 | 4
+button/switch-button | 8079 | 8047 | -32
+button/switch-icon-button | 8515 | 8442 | -73
+button/split-button | 11180 | 11168 | -12
+list/list-button-item | 7431 | 7447 | 16
+list/list-link-item | 7713 | 7679 | -34
+switch/switch | 6943 | 6927 | -16
+text-field/text-field | 11447 | 11363 | -84
+complete | 54477 | 54448 | -29
