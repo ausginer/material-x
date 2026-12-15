@@ -9,7 +9,12 @@ import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
+import {
+  CLIPBOARD_PERMISSIONS,
+  DIST,
+  launchBrowser,
+  openPage,
+} from '../support/site.ts';
 import { compareWithUpgraded } from '../support/snapshot.ts';
 import {
   attribute,
@@ -37,16 +42,6 @@ afterAll(async () => {
   await Promise.all([browser.close(), server.close()]);
 });
 
-/**
- * The permissions that let a row read the clipboard: Chromium asks for both,
- * WebKit for reading, and Firefox lets a page read what it wrote.
- */
-const CLIPBOARD: Readonly<Record<typeof ENGINE, string[]>> = {
-  chromium: ['clipboard-read', 'clipboard-write'],
-  firefox: [],
-  webkit: ['clipboard-read'],
-};
-
 /** A spec page, defined, at `width`. */
 async function openSpec(
   address: string,
@@ -56,7 +51,7 @@ async function openSpec(
   const page = await openPage(browser, {
     viewport: { width, height: 900 },
     javaScriptEnabled,
-    permissions: CLIPBOARD[ENGINE],
+    permissions: CLIPBOARD_PERMISSIONS,
   });
   const { origin } = new URL(server.url);
   await refuse(page.context(), origin);

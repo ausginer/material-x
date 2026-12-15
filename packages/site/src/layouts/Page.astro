@@ -16,6 +16,7 @@ import { THEME_KEY } from '../theme/seeds.ts';
 import '../styles/chrome.styles.css';
 
 type Props = {
+  /** The page's title, which is its `<h1>` unless the `heading` slot has one. */
   title: string;
   /**
    * The page's section, which selects its navigation item and tags its
@@ -37,30 +38,40 @@ const schemeScript = [
   `(${applyStoredScheme.toString()})(${JSON.stringify(SCHEME_KEY)})`,
   `(${applyStoredTheme.toString()})(${[THEME_KEY, SCHEMES_DATA.version, SCHEMES_DATA.roles.join()].map((value) => JSON.stringify(value)).join()})`,
 ].join(';');
-// The icons of the chrome, of the picker, of the spec pages and of the
-// roadmap's cards, in one request that every page shares. Google's API takes
-// the names sorted.
+// The icons of the chrome, of the picker, of the pages and of the roadmap's
+// cards, in one request that every page shares. Google's API takes the names
+// sorted.
 const { columns, shipped } = await readRoadmap();
 const icons = [
   ...new Set([
     'arrow_back',
+    'arrow_forward',
     'article',
+    'auto_stories',
     'check',
     'code',
+    'construction',
     'content_copy',
     'dark_mode',
     'data_object',
+    'database',
     'download',
+    'extension',
     'filter_list',
     'flag',
     'home',
+    'info',
     'menu_book',
     'open_in_new',
     'palette',
     'rocket_launch',
+    'rule',
     'search',
     'smart_toy',
+    'speed',
     'star',
+    'verified',
+    'visibility',
     'widgets',
     ...[...columns.now, ...columns.next, ...columns.later, ...shipped].flatMap(
       ({ icon }) => (icon ? [icon] : []),
@@ -182,7 +193,9 @@ const githubLabel =
           data-pagefind-filter={section ? `section:${section}` : undefined}
         >
           <slot name="lead" />
-          <h1 data-pagefind-meta="title">{title}</h1>
+          <slot name="heading">
+            <h1 data-pagefind-meta="title">{title}</h1>
+          </slot>
           <slot />
         </main>
         <footer>

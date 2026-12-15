@@ -209,25 +209,59 @@ describe('G9: results from content only', () => {
     }
   });
 
-  // "Storybook" is in the top app bar and the footer, and in no content. The
-  // footer's notice has no word of its own since the spec copy's attribution
-  // says each, and WebKit searches "Storybook" as "story" and "book", which
-  // the copy has (#190). So no result marks the word itself.
-  it('should find no result that marks "Storybook", which is only in the chrome', async () => {
+  // "Storybook" is in the top app bar and the footer of each page, and in the
+  // content of Get started alone. The footer's notice has no word of its own
+  // since the spec copy's attribution says each, and WebKit searches
+  // "Storybook" as "story" and "book", which the copy has (#190). So only the
+  // results that mark the word itself count.
+  it('should find "Storybook", which is in every page\'s chrome, only in the content that has it', async () => {
     const page = await open();
 
     try {
       await search(page, 'Storybook');
       await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
-      const marks = (await readResults(page)).flatMap(({ marks }) => marks);
+      const marking = (await readResults(page)).filter(({ marks }) =>
+        marks.some((mark) => mark.toLowerCase().includes('storybook')),
+      );
 
-      expect(
-        marks.filter((mark) => mark.toLowerCase().includes('storybook')),
-      ).toEqual([]);
+      expect(marking.map(({ href }) => href)).toEqual([
+        '/material-x/get-started/',
+      ]);
     } finally {
       await page.context().close();
     }
   });
+});
+
+describe('SR3: the words of Home and Get started', () => {
+  for (const { word, where, href, section } of [
+    {
+      word: 'pnpm',
+      where: "Get started's pnpm tab",
+      href: '/material-x/get-started/',
+      section: 'Get started',
+    },
+    {
+      word: 'mangled',
+      where: "Home's Why band",
+      href: '/material-x/',
+      section: 'Home',
+    },
+  ]) {
+    it(`should find a word that is only in ${where}`, async () => {
+      const page = await open();
+
+      try {
+        await search(page, word);
+        await expect.poll(() => readStatus(page)).toBe('1 result');
+        await expect(readResults(page)).resolves.toEqual([
+          expect.objectContaining({ href, section }),
+        ]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 });
 
 describe('G10: Enter follows the first result', () => {
@@ -319,10 +353,10 @@ describe('G12: excerpt as text', () => {
 
     try {
       await search(page, 'mx-button');
-      await expect.poll(() => readStatus(page)).toBe('1 result');
-      const [result] = await readResults(page);
+      await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+      const excerpts = (await readResults(page)).map(({ excerpt }) => excerpt);
 
-      expect(result?.excerpt).toContain('<mx-button>');
+      expect(excerpts).toContainEqual(expect.stringContaining('<mx-button>'));
       await expect(
         page.locator('mx-search-view mx-list-link-item mx-button').count(),
       ).resolves.toBe(0);

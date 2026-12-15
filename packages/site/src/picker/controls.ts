@@ -1,0 +1,128 @@
+/*
+ * The picker's controls (`repo:RD-170` property 8), which the popover and
+ * Home's recolour bar hold with one state. This module shows and changes the
+ * selection. `picker.ts`, which loads on demand, recolours the page with it.
+ */
+import { computed, effect, signal, type Signal } from '@preact/signals-core';
+import '@ydinjs/material-x/button-group/connected-button-group.js';
+import '@ydinjs/material-x/button/switch-button.js';
+import '@ydinjs/material-x/switch/switch.js';
+import { bindSchemeControl } from '../theme/scheme-switch.ts';
+import type { ColorPair } from '../theme/schemes.ts';
+import {
+  SEEDS,
+  STARTING_SEED,
+  STARTING_VARIANT,
+  THEME_KEY,
+  VARIANTS,
+} from '../theme/seeds.ts';
+
+export type Selection = Readonly<{ seed: string; variant: string }>;
+
+export type StoredTheme = Selection &
+  Readonly<{ version: string; colors: Readonly<Record<string, ColorPair>> }>;
+
+/** The starting selection, which is the default theme's. */
+export const STARTING_SELECTION: Selection = {
+  seed: STARTING_SEED,
+  variant: STARTING_VARIANT,
+};
+
+/**
+ * The stored entry, which the head's script has checked and applied, when its
+ * seed and variant are the picker's. Otherwise `null`.
+ */
+export function readStoredTheme(): StoredTheme | null {
+  try {
+    const entry = JSON.parse(
+      localStorage.getItem(THEME_KEY) ?? 'null',
+    ) as StoredTheme | null;
+
+    return SEEDS.some(({ id }) => id === entry?.seed) &&
+      VARIANTS.some(({ id }) => id === entry?.variant)
+      ? entry
+      : null;
+  } catch {
+    // Without storage, or with an entry that isn't a theme, the page has the
+    // default theme.
+    return null;
+  }
+}
+
+/** The selection that the page loads with, until `picker.ts` checks it. */
+export const initialSelection: Selection =
+  readStoredTheme() ?? STARTING_SELECTION;
+
+export const selection: Signal<Selection> = signal(initialSelection);
+
+const seed = computed(() =>
+  SEEDS.find(({ id }) => id === selection.value.seed)!,
+);
+const variant = computed(() =>
+  VARIANTS.find(({ id }) => id === selection.value.variant)!,
+);
+
+/**
+ * Connects the controls in `root` to the selection and to the scheme choice.
+ * The HTML of controls at rest shows the starting selection, so each write is
+ * a change of it.
+ */
+export function bindControls(root: HTMLElement): void {
+  const seeds = root.querySelector<HTMLElement>('.seeds')!;
+  const radios = seeds.querySelectorAll('input');
+  const group = root.querySelector('mx-connected-button-group')!;
+  const text = root.querySelector('.selection')!;
+
+  // WebKit doesn't match `:focus-visible` on a radio that an arrow key focuses,
+  // so the group notes that an arrow key moved the focus, until the next press
+  // in the group or until the popover closes, and its focused swatch then draws
+  // the ring (`repo:RD-170` property 8). A press outside or of the palette icon
+  // closes the popover, so a swatch that the next opening focuses has a ring
+  // only where the engine matches `:focus-visible`.
+  const unkey = () => {
+    seeds.classList.remove('keyed');
+  };
+  seeds.addEventListener('keydown', ({ key }) => {
+    if (key.startsWith('Arrow')) {
+      seeds.classList.add('keyed');
+    }
+  });
+  seeds.addEventListener('pointerdown', unkey);
+  // `beforetoggle` runs inside the call that shows or hides the popover.
+  // `toggle` runs in a later task, which can come after the opening's first
+  // arrow key.
+  root.addEventListener('beforetoggle', unkey);
+
+  effect(() => {
+    for (const radio of radios) {
+      radio.checked = radio.value === seed.value.id;
+    }
+
+    if (group.value !== variant.value.id) {
+      group.value = variant.value.id;
+    }
+
+    const shown = `${seed.value.hex} · ${variant.value.label}`;
+
+    if (text.textContent !== shown) {
+      text.textContent = shown;
+    }
+  });
+
+  for (const radio of radios) {
+    radio.addEventListener('change', () => {
+      selection.value = {
+        seed: radio.value,
+        variant: selection.value.variant,
+      };
+    });
+  }
+
+  // The group is controlled: a member's `change` asks for its value.
+  group.addEventListener('change', (event) => {
+    const member = event.target as HTMLElementTagNameMap['mx-switch-button'];
+    selection.value = { seed: selection.value.seed, variant: member.value! };
+  });
+
+  bindSchemeControl(root.querySelector('mx-switch')!);
+}

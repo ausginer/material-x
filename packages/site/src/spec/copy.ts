@@ -193,6 +193,11 @@ export function readPageFile(page: SpecPage): Promise<Buffer> {
   return readFile(page.file);
 }
 
+/** A release's day, such as `2026-11-19` of `2026-11-19_06-20-01`. */
+export function releaseDay(release: string): string {
+  return release.slice(0, 10);
+}
+
 /** The path of a page's rendered page under the site's base. */
 export function pagePath(address: string): string {
   return `spec/${address}/`;

@@ -8,7 +8,10 @@
  * `tests/fixture/dist/`, and the site built from the spec copy's fixture,
  * `tests/fixture/spec-copy/` (`repo:RD-162`), and the site built from the roadmap's
  * fixture, `tests/fixture/roadmap/`, and from a roadmap that the build refuses
- * (`repo:RD-169`).
+ * (`repo:RD-169`), and the site built with `tests/fixture/packages/` in place
+ * of the packages' files, with a released material-x and from a spec copy
+ * without the page that Home shows, both of which the build refuses
+ * (`repo:RD-173`).
  *
  * The run reads the GitHub star count once, before its first build, and each
  * build inherits it as `MX_STAR_COUNT`, so the builds that the snapshot's rows
@@ -39,6 +42,16 @@ declare module 'vitest' {
      * `null` if that build passed.
      */
     roadmapFailOutput: string | null;
+    /**
+     * The output of the build with a released material-x, or `null` if that
+     * build passed.
+     */
+    releaseFailOutput: string | null;
+    /**
+     * The output of the build from the spec copy without Home's page, or
+     * `null` if that build passed.
+     */
+    excerptFailOutput: string | null;
   }
 }
 
@@ -49,6 +62,8 @@ type Builds = Readonly<{
   failure: string | null;
   fixtureFailOutput: string | null;
   roadmapFailOutput: string | null;
+  releaseFailOutput: string | null;
+  excerptFailOutput: string | null;
 }>;
 
 /** Runs `command` in the site, and resolves with its failure, or `null`. */
@@ -106,15 +121,21 @@ function astroBuild(
 const FIXTURE = 'tests/fixture';
 const OFF = { MX_SNAPSHOT: 'off' };
 
+function failedBuild(failure: string): Builds {
+  return {
+    failure,
+    fixtureFailOutput: null,
+    roadmapFailOutput: null,
+    releaseFailOutput: null,
+    excerptFailOutput: null,
+  };
+}
+
 async function build(): Promise<Builds> {
   const materialXFailure = await buildMaterialX();
 
   if (materialXFailure) {
-    return {
-      failure: `material-x's build failed\n${materialXFailure}`,
-      fixtureFailOutput: null,
-      roadmapFailOutput: null,
-    };
+    return failedBuild(`material-x's build failed\n${materialXFailure}`);
   }
 
   const { starCount } = await import('../../src/github.ts');
@@ -138,6 +159,10 @@ async function build(): Promise<Builds> {
       { SITE_ROADMAP: `${FIXTURE}/roadmap`, ...OFF },
     )) ??
     (await astroBuild(
+      { outDir: `${FIXTURE}/dist/packages` },
+      { SITE_PACKAGES: `${FIXTURE}/packages`, ...OFF },
+    )) ??
+    (await astroBuild(
       { root: FIXTURE, outDir: 'dist/pass' },
       { SNAPSHOT_FIXTURE: 'pass' },
     )) ??
@@ -150,20 +175,32 @@ async function build(): Promise<Builds> {
       { SNAPSHOT_FIXTURE: 'fail', ...OFF },
     ));
 
+  if (failure) {
+    return failedBuild(failure);
+  }
+
   return {
-    failure,
-    fixtureFailOutput: failure
-      ? null
-      : await astroBuild(
-          { root: FIXTURE, outDir: 'dist/fail' },
-          { SNAPSHOT_FIXTURE: 'fail' },
-        ),
-    roadmapFailOutput: failure
-      ? null
-      : await astroBuild(
-          { outDir: `${FIXTURE}/dist/roadmap-fail` },
-          { SITE_ROADMAP: `${FIXTURE}/roadmap-fail`, ...OFF },
-        ),
+    failure: null,
+    fixtureFailOutput: await astroBuild(
+      { root: FIXTURE, outDir: 'dist/fail' },
+      { SNAPSHOT_FIXTURE: 'fail' },
+    ),
+    roadmapFailOutput: await astroBuild(
+      { outDir: `${FIXTURE}/dist/roadmap-fail` },
+      { SITE_ROADMAP: `${FIXTURE}/roadmap-fail`, ...OFF },
+    ),
+    releaseFailOutput: await astroBuild(
+      { outDir: `${FIXTURE}/dist/packages-released` },
+      { SITE_PACKAGES: `${FIXTURE}/packages-released`, ...OFF },
+    ),
+    excerptFailOutput: await astroBuild(
+      { outDir: `${FIXTURE}/dist/spec-copy-bare` },
+      {
+        SITE_SPEC_COPY: `${FIXTURE}/spec-copy-bare`,
+        SITE_ROADMAP: `${FIXTURE}/roadmap-empty`,
+        ...OFF,
+      },
+    ),
   };
 }
 
@@ -172,8 +209,16 @@ export async function setup(project: TestProject): Promise<void> {
     Partial<Record<typeof BUILD, Promise<Builds>>>;
 
   shared[BUILD] ??= build();
-  const { failure, fixtureFailOutput, roadmapFailOutput } = await shared[BUILD];
+  const {
+    failure,
+    fixtureFailOutput,
+    roadmapFailOutput,
+    releaseFailOutput,
+    excerptFailOutput,
+  } = await shared[BUILD];
   project.provide('siteBuildFailure', failure);
   project.provide('fixtureFailOutput', fixtureFailOutput);
   project.provide('roadmapFailOutput', roadmapFailOutput);
+  project.provide('releaseFailOutput', releaseFailOutput);
+  project.provide('excerptFailOutput', excerptFailOutput);
 }

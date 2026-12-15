@@ -17,6 +17,7 @@ import {
   markdownPath,
   pagePath,
   readSpecCopy,
+  releaseDay,
   type SpecPage,
 } from '../../spec/copy.ts';
 import SpecTree from '../../spec/SpecTree.astro';
@@ -42,8 +43,6 @@ const { Content } = await render(entry);
 const markdown = url(markdownPath(page.address));
 const fileName = `${page.address.split('/').at(-1)}.md`;
 const hasTokens = page.tokenTables > 0;
-/** A release's day, such as `2026-11-19` of `2026-11-19_06-20-01`. */
-const day = (release: string) => release.slice(0, 10);
 ---
 
 <Page title={page.title} section="spec" indexMain={false} mainClass="spec-page">
@@ -98,8 +97,8 @@ const day = (release: string) => release.slice(0, 10);
   <p slot="lead" class="spec-status" role="status"></p>
   <ul slot="lead" class="stamps" aria-label="Stamps">
     {page.componentGroup && <li class="stamp-group">{page.componentGroup}</li>}
-    <li>Spec page release {day(page.release)}</li>
-    {hasTokens && <li>Token store release {day(storeRelease)}</li>}
+    <li>Spec page release {releaseDay(page.release)}</li>
+    {hasTokens && <li>Token store release {releaseDay(storeRelease)}</li>}
   </ul>
   <div class="spec-body" data-pagefind-body>
     <article class="spec-article">

@@ -1,0 +1,643 @@
+/*
+ * Home (`repo:RD-173` properties 1 to 9). Under 840px its sections are one
+ * column, and from 840px the hero's text is beside its code card. The bands are
+ * inset containers on the one page surface.
+ */
+
+.home {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  box-sizing: border-box;
+  max-inline-size: 1168px;
+  margin-inline: auto;
+
+  > h1 {
+    margin-block: 24px;
+    font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4.5rem);
+    line-height: 1.06;
+
+    > span {
+      display: block;
+    }
+  }
+
+  /* A trailing arrow, which the button's icon slot would put first. */
+  mx-link-button > mx-icon:not([slot]) {
+    font-size: 24px;
+  }
+}
+
+/* Each class of the page's parts and of the components in it outranks these. */
+:where(.home) {
+  h2 {
+    margin: 0;
+    font-size: var(--md-sys-typescale-headline-large-size);
+    font-weight: 700;
+    line-height: var(--md-sys-typescale-headline-large-line-height);
+    letter-spacing: -0.01em;
+  }
+
+  h3 {
+    margin: 0;
+    font-size: var(--md-sys-typescale-title-large-size);
+    font-weight: 500;
+    line-height: var(--md-sys-typescale-title-large-line-height);
+  }
+
+  p {
+    margin: 0;
+  }
+
+  ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}
+
+.home-accent {
+  color: var(--md-sys-color-primary);
+}
+
+/* A label, which isn't interactive. */
+.label {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background-color: var(--md-sys-color-secondary-container);
+  color: var(--md-sys-color-on-secondary-container);
+  font-size: var(--md-sys-typescale-body-small-size);
+  font-weight: 500;
+  line-height: var(--md-sys-typescale-body-small-line-height);
+
+  &[data-status='private'] {
+    background-color: var(--md-sys-color-surface-container-highest);
+    color: var(--md-sys-color-on-surface);
+  }
+}
+
+/* The hero */
+
+.home-eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--md-sys-color-on-surface-variant);
+
+  strong {
+    color: var(--md-sys-color-on-surface);
+    font-weight: 500;
+  }
+}
+
+.home-releases {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding-inline-start: 5px;
+  color: var(--md-sys-color-on-surface);
+}
+
+.home-hero {
+  display: grid;
+  gap: 24px;
+  align-content: start;
+}
+
+.home-lead {
+  font-size: 1.25rem;
+  line-height: 1.5;
+}
+
+.home-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.home-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: var(--md-sys-typescale-body-medium-size);
+  line-height: var(--md-sys-typescale-body-medium-line-height);
+
+  mx-icon {
+    flex: none;
+    color: var(--md-sys-color-tertiary);
+    font-size: 20px;
+  }
+}
+
+.home > .code-card {
+  align-self: start;
+  margin-block-start: 24px;
+}
+
+.recolour {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-block-start: 32px;
+  padding: 12px 20px;
+  border-radius: 28px;
+  background-color: var(--md-sys-color-surface-container-high);
+
+  .controls {
+    display: flex;
+    flex: 1;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 24px;
+  }
+
+  .selection {
+    margin-inline-start: auto;
+  }
+}
+
+.recolour-label {
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+
+.home-shapes {
+  block-size: 200px;
+  margin-block: 32px;
+}
+
+/* The bands */
+
+.home-band {
+  padding: 40px 24px;
+  border-radius: 28px;
+
+  h2 {
+    font-size: var(--md-sys-typescale-display-medium-size);
+    line-height: var(--md-sys-typescale-display-medium-line-height);
+    text-wrap: balance;
+  }
+}
+
+/* Why Material X: the inverse surface in the light scheme. In the dark scheme
+ * the inverse surface is light, so the band is the highest container there. */
+.home-why {
+  --why-surface: light-dark(
+    var(--md-sys-color-inverse-surface),
+    var(--md-sys-color-surface-container-highest)
+  );
+  --why-text: light-dark(
+    var(--md-sys-color-inverse-on-surface),
+    var(--md-sys-color-on-surface)
+  );
+  --why-figure: light-dark(
+    var(--md-sys-color-inverse-primary),
+    var(--md-sys-color-primary)
+  );
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
+  background-color: var(--why-surface);
+  color: var(--why-text);
+}
+
+.why-figures {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+
+  p {
+    flex: 1 1 9rem;
+    max-inline-size: 14rem;
+  }
+
+  strong {
+    display: block;
+    color: var(--why-figure);
+    font-family: var(--site-display-font);
+    font-size: clamp(4rem, 3rem + 4vw, 6rem);
+    font-weight: 1000;
+    line-height: 1;
+  }
+}
+
+.why-sizes {
+  display: grid;
+  align-content: start;
+  gap: 16px;
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+}
+
+.size-chart {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 8px;
+
+  li {
+    display: grid;
+    grid-template-rows: 160px 1fr auto;
+    justify-items: center;
+    row-gap: 4px;
+    text-align: center;
+  }
+
+  code {
+    font-size: 11px;
+    letter-spacing: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+/* A bar's height is its size's share of the largest one's. */
+.size-bar {
+  align-self: end;
+  inline-size: 100%;
+  max-inline-size: 64px;
+  block-size: calc(var(--share) * 100%);
+  border-radius: 999px 999px 4px 4px;
+  background-color: var(--why-figure);
+}
+
+.size-value {
+  font-weight: 500;
+}
+
+.why-reasons li {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 4px 20px;
+  padding-block: 24px;
+  border-block-start: 1px solid
+    color-mix(in srgb, var(--why-text) 24%, transparent);
+
+  mx-icon {
+    display: grid;
+    grid-row: 1 / span 2;
+    place-items: center;
+    inline-size: 56px;
+    block-size: 56px;
+    font-size: 28px;
+    background-color: var(--why-figure);
+    color: var(--why-surface);
+  }
+}
+
+/* Coverage */
+
+.home-coverage,
+.home-packages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  margin-block: 64px;
+}
+
+.home-coverage > p {
+  max-inline-size: 70ch;
+}
+
+/* The spec band */
+
+.home-spec {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  background-color: var(--md-sys-color-tertiary-container);
+  color: var(--md-sys-color-on-tertiary-container);
+
+  /* The buttons take the band's colours. */
+  --md-sys-color-primary: var(--md-sys-color-tertiary);
+  --md-sys-color-on-primary: var(--md-sys-color-on-tertiary);
+  --md-sys-color-on-surface-variant: var(--md-sys-color-on-tertiary-container);
+  --md-sys-color-outline-variant: var(--md-sys-color-on-tertiary-container);
+
+  > div:first-child {
+    display: grid;
+    gap: 24px;
+  }
+}
+
+.spec-points {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr));
+  gap: 16px 24px;
+
+  li {
+    display: grid;
+    grid-template-columns: 24px minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  mx-icon {
+    font-size: 24px;
+  }
+}
+
+.home-attribution {
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: var(--md-sys-typescale-body-small-line-height);
+}
+
+.spec-excerpt {
+  align-self: center;
+  overflow: hidden;
+  border-radius: 16px;
+  background-color: var(--md-sys-color-surface-container-lowest);
+  color: var(--md-sys-color-on-surface);
+
+  > p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+    padding: 12px 20px;
+    border-block-end: 1px solid var(--md-sys-color-outline-variant);
+    font-size: var(--md-sys-typescale-body-small-size);
+
+    > code {
+      flex: 1 1 12rem;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  pre {
+    margin: 0;
+    padding: 16px 20px;
+    font-size: var(--md-sys-typescale-body-small-size);
+    line-height: 20px;
+    letter-spacing: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    &:focus-visible {
+      outline: 3px solid var(--md-sys-color-secondary);
+      outline-offset: -3px;
+    }
+  }
+}
+
+/* The roadmap's teaser */
+
+.home-teaser {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px 48px;
+  margin-block: 64px 0;
+
+  h2 {
+    margin-block-end: 16px;
+  }
+}
+
+.teaser-columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* A column's dot and line, which the column's name follows. */
+.teaser-column {
+  --teaser-dot: var(--md-sys-color-tertiary);
+
+  &[data-column='next'] {
+    --teaser-dot: var(--md-sys-color-on-surface);
+  }
+
+  &[data-column='later'] {
+    --teaser-dot: var(--md-sys-color-outline);
+  }
+
+  &::before {
+    content: '';
+    display: block;
+    block-size: 16px;
+    margin-block-end: 12px;
+    background:
+      radial-gradient(
+          circle at 8px 50%,
+          var(--teaser-dot) 7.5px,
+          transparent 8px
+        )
+        no-repeat,
+      linear-gradient(
+          var(--md-sys-color-outline-variant),
+          var(--md-sys-color-outline-variant)
+        )
+        20px 50% / 100% 2px no-repeat;
+  }
+
+  ul {
+    display: grid;
+    gap: 12px;
+    margin-block-start: 12px;
+  }
+
+  li {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+  }
+
+  > p {
+    margin-block-start: 12px;
+    color: var(--md-sys-color-on-surface-variant);
+  }
+
+  .site-link {
+    padding-inline: 8px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-family: var(--site-code-font);
+  }
+}
+
+/* The packages */
+
+.home-packages table {
+  display: block;
+  margin-block-start: 16px;
+  text-align: start;
+}
+
+.home-packages :is(thead, tbody) {
+  display: block;
+}
+
+/* The columns' names are text for assistive technology: each cell says what it
+ * is. */
+.home-packages thead {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.home-packages tbody code {
+  font-size: var(--md-sys-typescale-body-medium-size);
+  letter-spacing: 0;
+}
+
+.home-packages tbody tr {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 24px;
+  padding-block: 16px;
+  border-block-start: 1px solid var(--md-sys-color-outline-variant);
+
+  &:last-child {
+    border-block-end: 1px solid var(--md-sys-color-outline-variant);
+  }
+
+  :is(th, td) {
+    padding: 0;
+    font-weight: inherit;
+    text-align: start;
+  }
+
+  td:nth-of-type(1) {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+
+  .site-link {
+    display: inline-block;
+    color: var(--md-sys-color-primary);
+  }
+}
+
+/* The closing band */
+
+.home-closing {
+  display: grid;
+  gap: 32px;
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+
+  /* The buttons take the band's colours. */
+  --md-sys-color-primary: var(--md-sys-color-on-primary-container);
+  --md-sys-color-on-primary: var(--md-sys-color-primary-container);
+  --md-sys-color-on-surface-variant: var(--md-sys-color-on-primary-container);
+  --md-sys-color-outline-variant: var(--md-sys-color-on-primary-container);
+
+  h2 {
+    max-inline-size: 18em;
+  }
+}
+
+/* Window size classes */
+
+@media (width < 600px) {
+  .home {
+    padding-inline: 16px;
+
+    /* The shape row's room follows the heading. */
+    > .home-eyebrow,
+    > h1 {
+      order: -2;
+    }
+  }
+
+  .home-shapes {
+    order: -1;
+    block-size: 112px;
+    margin-block: 0 24px;
+  }
+
+  .home-band {
+    h2 {
+      font-size: var(--md-sys-typescale-headline-large-size);
+      line-height: var(--md-sys-typescale-headline-large-line-height);
+    }
+  }
+
+  .home-why {
+    margin-block-start: 48px;
+  }
+
+  .home-hero mx-link-button::part(impl) {
+    flex: 1 1 100%;
+  }
+
+  .recolour .selection {
+    margin-inline-start: 0;
+  }
+}
+
+@media (width >= 840px) {
+  .home {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 40px;
+
+    > :not(.home-hero, .code-card) {
+      grid-column: 1 / -1;
+    }
+
+    > .code-card {
+      margin-block-start: 0;
+    }
+  }
+
+  .home-band {
+    padding: 64px;
+    border-radius: 48px;
+  }
+
+  .home-why {
+    grid-template-columns: minmax(0, 11fr) minmax(0, 10fr);
+    grid-template-rows: auto auto 1fr;
+    column-gap: 64px;
+
+    > h2 {
+      grid-column: 1 / -1;
+    }
+  }
+
+  .why-reasons {
+    grid-column: 2;
+    grid-row: 2 / span 2;
+  }
+
+  .home-coverage,
+  .home-packages {
+    margin-block: 88px;
+  }
+
+  .home-spec {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 48px;
+  }
+
+  .home-teaser {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    margin-block: 88px 0;
+
+    > .home-buttons {
+      grid-column: 2;
+    }
+  }
+
+  .teaser-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: 8px;
+  }
+
+  .home-packages tbody tr {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 6fr) minmax(0, 2fr) auto;
+
+    td:nth-of-type(1) {
+      grid-column: auto;
+      grid-row: auto;
+    }
+  }
+}
+
+@media (width >= 1200px) {
+  .size-chart {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+  }
+}

@@ -7,6 +7,7 @@
  */
 import { REPOSITORY_URL, url } from '../site.ts';
 import { pagePath } from '../spec/copy.ts';
+import '../styles/links.styles.css';
 import type { PlacedEntry } from './roadmap.ts';
 
 type Props = {
@@ -33,11 +34,11 @@ const {
     </p>
   )}
   <p class="card-links">
-    <a class="card-issue" href={`${REPOSITORY_URL}/issues/${issue}`}>
+    <a class="site-link card-issue" href={`${REPOSITORY_URL}/issues/${issue}`}>
       #{issue}
     </a>
     {page && (
-      <a class="card-spec" href={url(pagePath(page))}>
+      <a class="site-link card-spec" href={url(pagePath(page))}>
         /spec/{page}/
       </a>
     )}

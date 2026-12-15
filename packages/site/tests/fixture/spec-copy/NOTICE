@@ -1,2 +1,3 @@
-The site's rows' fixture copy, in the form of m3-spec/: two pages, one with
-raw HTML in its text (`repo:RD-162` property 3).
+The site's rows' fixture copy, in the form of m3-spec/: three pages, one
+with raw HTML in its text (`repo:RD-162` property 3) and one whose tokens Home
+shows (`repo:RD-173` property 7).

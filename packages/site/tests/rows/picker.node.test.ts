@@ -1,11 +1,13 @@
 /*
- * The seed picker's rows, PK1 to PK11 (`repo:RD-170`,
- * `.plan/site-picker-1/site-picker-plan.md`). PK1 reads the generated schemes
+ * The seed picker's rows, PK1 to PK12 (`repo:RD-170`,
+ * `.plan/site-picker-1/site-picker-plan.md`), and HM9, Home's recolour bar
+ * (`repo:RD-173`, `.plan/site-home-1/site-home-plan.md`). PK1 reads the generated schemes
  * in Node, and the others drive the built site served at its base.
  */
 import { createHash } from 'node:crypto';
 import { readdir } from 'node:fs/promises';
 import type { Browser, BrowserContextOptions, Page } from 'playwright';
+import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
 import type { ColorPair, Schemes } from '../../src/theme/schemes.ts';
@@ -971,4 +973,174 @@ describe('PK11: no shift', () => {
       ).toBe(true);
     });
   }
+});
+
+/** The controls in `root`, which the popover or Home's bar is. */
+function readControlsOf(page: Page, root: string): Promise<Controls> {
+  return page.locator(root).evaluate((controls) => ({
+    seed: controls.querySelector<HTMLInputElement>('.seeds input:checked')
+      ?.value,
+    variant: controls
+      .querySelector('mx-connected-button-group')!
+      .getAttribute('value'),
+    dark: controls.querySelector('mx-switch')!.hasAttribute('checked'),
+    text: controls.querySelector('.selection')!.textContent,
+  }));
+}
+
+const BAR = '.recolour';
+
+/** Whether a file of the picker is `path`. */
+function isPickerFile(path: string): boolean {
+  return path === 'schemes.json' || /\/picker\.[^/]*\.js$/u.test(path);
+}
+
+describe("PK12: Home's bar", () => {
+  it("should have the popover's controls", async () => {
+    await withPage(await open({ path: '' }), async (page) => {
+      await openPicker(page);
+
+      const [bar, popover] = await Promise.all(
+        [BAR, '#picker'].map((root) =>
+          page
+            .locator(`${root} .controls`)
+            .evaluate((controls) =>
+              [
+                ...controls.querySelectorAll('[aria-label], mx-switch-button'),
+              ].map((control) => [
+                control.localName,
+                control.getAttribute('aria-label') ??
+                  control.textContent.trim(),
+              ]),
+            ),
+        ),
+      );
+
+      expect(bar).not.toEqual([]);
+      expect(bar).toEqual(popover);
+    });
+  });
+
+  it("should show a change in the bar in the popover and in the page's colours", async () => {
+    await withPage(await open({ path: '' }), async (page) => {
+      await page.locator(`${BAR} input[value="coral"]`).click();
+      await page.locator(`${BAR} mx-switch-button[value="vibrant"]`).click();
+      await page.locator(`${BAR} mx-switch`).click();
+
+      const expected = {
+        seed: 'coral',
+        variant: 'vibrant',
+        dark: true,
+        text: '#F0553C · Vibrant',
+      };
+
+      await expect(readControlsOf(page, BAR)).resolves.toEqual(expected);
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf('coral', 'vibrant'), 'dark'));
+      await expect(readEntry(page)).resolves.toBe(entryOf('coral', 'vibrant'));
+      await openPicker(page);
+      await expect(readControlsOf(page, '#picker')).resolves.toEqual(expected);
+    });
+  });
+
+  it('should show a change in the popover in the bar', async () => {
+    await withPage(await open({ path: '' }), async (page) => {
+      await openPicker(page);
+      await chooseSeed(page, 'violet');
+      await chooseVariant(page, 'expressive');
+
+      await expect(readControlsOf(page, BAR)).resolves.toEqual({
+        seed: 'violet',
+        variant: 'expressive',
+        dark: false,
+        text: '#8A4DFF · Expressive',
+      });
+    });
+  });
+
+  it("should show a stored theme's selection and the dark scheme at its first frame, as it draws them once defined", async () => {
+    const readBar = async (isHeld: boolean): Promise<Buffer> => {
+      const page = await openPage(browser, {
+        viewport: { width: 1280, height: 900 },
+        colorScheme: 'dark',
+      });
+
+      try {
+        // Held, no module runs, so the page keeps its first frame's state.
+        await page.route('**/*', async (route) => {
+          const { origin, pathname } = new URL(route.request().url());
+          await (origin !== new URL(server.url).origin ||
+          (isHeld && pathname.endsWith('.js'))
+            ? route.abort()
+            : route.continue());
+        });
+        await page.addInitScript(
+          ([key, value]) => {
+            localStorage.setItem(key, value);
+          },
+          [THEME_KEY, entryOf('violet', 'vibrant')] as const,
+        );
+        await page.goto(server.url);
+        await (isHeld ? waitForFonts(page) : waitForChrome(page));
+
+        await expect(readControlsOf(page, BAR)).resolves.toEqual({
+          seed: 'violet',
+          variant: 'vibrant',
+          dark: true,
+          text: '#8A4DFF · Vibrant',
+        });
+
+        return await page.locator(BAR).screenshot();
+      } finally {
+        await page.context().close();
+      }
+    };
+    const [first, defined] = [await readBar(true), await readBar(false)];
+
+    expect(first.equals(defined)).toBe(true);
+  });
+
+  it('should draw the check on the selected swatch alone', async () => {
+    await withPage(await open({ path: '' }), async (page) => {
+      const whites = await Promise.all(
+        (await page.locator(`${BAR} .swatch`).all()).map(async (swatch) => {
+          // The centre, where the check is and the shape has one colour.
+          const { x, y } = (await swatch.boundingBox())!;
+          const { data } = PNG.sync.read(
+            await page.screenshot({
+              clip: { x: x + 14, y: y + 14, width: 20, height: 20 },
+            }),
+          );
+
+          return data.some(
+            (_, index) =>
+              index % 4 === 0 &&
+              data.subarray(index, index + 3).every((value) => value > 240),
+          );
+        }),
+      );
+
+      expect(whites).toEqual([true, false, false, false]);
+    });
+  });
+});
+
+describe('HM9: the recolour bar loads nothing before its first change', () => {
+  it("should request neither the picker's script nor the schemes, and then both", async () => {
+    const start = server.requests.length;
+    const readRequests = () =>
+      server.requests.slice(start).filter(isPickerFile).length;
+
+    await withPage(await open({ path: '' }), async (page) => {
+      await page.waitForLoadState('networkidle');
+      expect(readRequests()).toBe(0);
+
+      await page.locator(`${BAR} input[value="blue"]`).click();
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf('blue', STARTING_VARIANT), 'light'));
+      expect(readRequests()).toBe(2);
+    });
+  });
 });

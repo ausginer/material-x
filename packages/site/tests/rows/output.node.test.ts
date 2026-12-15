@@ -32,7 +32,7 @@ describe('G2: no client runtime', () => {
     ]);
   });
 
-  it('should have no island and no script but the inline scheme script, the site entry, and on a spec page the spec entry', async () => {
+  it('should have no island and no script but the inline scripts and the entries of the site', async () => {
     const entries = new Set<string>();
     const specEntries = new Set<string>();
     const paths = await listPages();
@@ -43,23 +43,33 @@ describe('G2: no client runtime', () => {
       const scripts = [
         ...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gu),
       ];
+      const path = paths[index]!;
       // The spec's pages and `/spec/` also load the spec's own entry
       // (`repo:RD-162` property 8).
-      const isSpec = paths[index]!.startsWith('spec/');
+      const isSpec = path.startsWith('spec/');
+      // Home and Get started load their own (`repo:RD-173`), and Home shows
+      // the stored selection in its recolour bar with an inline script
+      // (`repo:RD-170` property 9).
+      const isHome = path === 'index.html';
+      const isGetStarted = path === 'get-started/index.html';
 
       expect(html).not.toContain('astro-island');
       expect(scripts.map(([, attributes]) => attributes)).toEqual([
         '',
-        expect.stringMatching(ENTRY),
-        ...(isSpec ? [expect.stringMatching(ENTRY)] : []),
+        ...(isHome ? [''] : []),
+        ...Array.from(
+          { length: isSpec || isHome || isGetStarted ? 2 : 1 },
+          (): unknown => expect.stringMatching(ENTRY),
+        ),
       ]);
       expect(scripts[0]?.[2]).toContain(applyStoredScheme.name);
       expect(scripts[0]?.[2]).toContain(JSON.stringify(SCHEME_KEY));
-      entries.add(scripts[1]![1]!);
+      const modules = scripts.filter(([, attributes]) => attributes);
+      entries.add(modules[0]![1]!);
 
       if (isSpec) {
         // The entry's content hash, which names the same module on each.
-        specEntries.add(/\.([\w-]+)\.js"$/u.exec(scripts[2]![1]!)![1]!);
+        specEntries.add(/\.([\w-]+)\.js"$/u.exec(modules[1]![1]!)![1]!);
       }
     });
 

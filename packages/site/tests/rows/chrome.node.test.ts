@@ -6,7 +6,7 @@ import {
   DIST,
   launchBrowser,
   openPage,
-  STUB_PAGES,
+  SECTION_PAGES,
   waitForChrome,
   waitForFonts,
 } from '../support/site.ts';
@@ -62,8 +62,8 @@ async function openWithScripts(path: string, width = 1280): Promise<Page> {
 }
 
 describe('G1: text before script', () => {
-  for (const { path, title } of [
-    ...STUB_PAGES,
+  for (const { path, title, heading = title } of [
+    ...SECTION_PAGES,
     { path: '404.html', title: 'Page not found' },
   ]) {
     describe(`/${path}`, () => {
@@ -77,10 +77,10 @@ describe('G1: text before script', () => {
         await page.context().close();
       });
 
-      it('should have its title', async () => {
-        await expect(page.locator('main h1').textContent()).resolves.toBe(
-          title,
-        );
+      it('should have its heading', async () => {
+        await expect(
+          page.locator('main h1').evaluate((h1) => h1.textContent.trim()),
+        ).resolves.toBe(heading);
       });
 
       it("should have each rail item's label and href", async () => {
@@ -236,7 +236,7 @@ describe('G3: navigation by window class', () => {
 });
 
 describe('G4: selected destination', () => {
-  for (const { path, section } of STUB_PAGES) {
+  for (const { path, section } of SECTION_PAGES) {
     const selected = DESTINATIONS.find(
       (destination) => destination.section === section,
     );

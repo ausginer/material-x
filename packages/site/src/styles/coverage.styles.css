@@ -1,0 +1,129 @@
+/*
+ * The coverage map (`repo:RD-169` property 6), which `/roadmap/` and Home
+ * draw.
+ */
+
+.coverage {
+  padding: 24px;
+  border-radius: 28px;
+  background-color: var(--md-sys-color-surface-container-low);
+
+  h3 {
+    margin: 0 0 8px;
+    color: var(--md-sys-color-on-surface-variant);
+    font-size: var(--md-sys-typescale-label-large-size);
+    font-weight: var(--md-sys-typescale-label-large-weight);
+  }
+}
+
+.coverage-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 16px;
+
+  h2 {
+    margin: 0;
+  }
+}
+
+.coverage-counts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 48px;
+  margin: 16px 0;
+
+  strong {
+    margin-inline-end: 8px;
+    font-family: var(--site-display-font);
+    font-size: var(--md-sys-typescale-display-large-size);
+    font-weight: 1000;
+    line-height: var(--md-sys-typescale-display-large-line-height);
+  }
+}
+
+.coverage-legend,
+.glyphs {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.coverage-legend {
+  gap: 8px 24px;
+  margin-block-end: 24px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+}
+
+.coverage-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px 48px;
+}
+
+.glyphs {
+  gap: 8px;
+}
+
+/*
+ * A component's glyph. Each pair of statuses differs in its border's style
+ * or its fill's image, so no status is told apart by colour alone: available
+ * is solid and filled, in progress solid and half filled, planned dashed with
+ * a dot, and not started dotted and empty.
+ */
+.glyph {
+  position: relative;
+  display: inline-block;
+  inline-size: 20px;
+  block-size: 20px;
+  box-sizing: border-box;
+  border: 2px solid var(--md-sys-color-primary);
+  border-radius: 50%;
+}
+
+.glyph[data-status='available'] {
+  background-color: var(--md-sys-color-primary);
+}
+
+.glyph[data-status='in-progress'] {
+  background-image: linear-gradient(
+    to top,
+    var(--md-sys-color-primary) 50%,
+    transparent 50%
+  );
+}
+
+.glyph[data-status='planned'] {
+  border-style: dashed;
+  background-image: radial-gradient(
+    circle,
+    var(--md-sys-color-primary) 3px,
+    transparent 3.5px
+  );
+}
+
+.glyph[data-status='not-started'] {
+  border-style: dotted;
+  border-color: var(--md-sys-color-outline);
+}
+
+/* The glyph's component and status, as text for assistive technology. */
+.glyph-text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

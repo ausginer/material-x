@@ -1,10 +1,350 @@
 ---
+/**
+ * Home (`repo:RD-173` properties 1 to 9). The build reads each figure, and no
+ * figure is written here.
+ */
+import CodeCard from '../code/CodeCard.astro';
+import { HERO_SNIPPETS } from '../code/snippets.ts';
+import { readThirdPartyImports } from '../home/dependencies.ts';
+import { readExcerpt } from '../home/excerpt.ts';
+import { formatSize, readSizes } from '../home/sizes.ts';
 import Page from '../layouts/Page.astro';
+import { readMaterialX, readPackages } from '../packages/packages.ts';
+import { readPreReleaseCopy } from '../packages/pre-release.ts';
+import { showStoredSelection } from '../picker/show-stored-selection.ts';
+import ThemeControls from '../picker/ThemeControls.astro';
+import CoverageGlyphs from '../roadmap/CoverageGlyphs.astro';
+import { readRoadmap, type Column } from '../roadmap/roadmap.ts';
+import { GET_STARTED, REPOSITORY_URL, url } from '../site.ts';
+import { MARKER } from '../snapshot/page.ts';
+import { pagePath, releaseDay } from '../spec/copy.ts';
+import { SEEDS, THEME_KEY, VARIANTS } from '../theme/seeds.ts';
+import '@ydinjs/material-x/shape/cookie-4-sided.css';
+import '@ydinjs/material-x/shape/cookie-6-sided.css';
+import '@ydinjs/material-x/shape/cookie-9-sided.css';
+import '@ydinjs/material-x/shape/sunny.css';
+import '../picker/controls.styles.css';
+import '../styles/links.styles.css';
+import '../styles/home.styles.css';
+
+/** The count of entries that each column of the teaser shows. */
+const TEASER_COUNT = 3;
+
+const [
+  { note, closing },
+  { version },
+  packages,
+  thirdParty,
+  sizes,
+  excerpt,
+  { columns },
+] = await Promise.all([
+  readPreReleaseCopy(),
+  readMaterialX(),
+  readPackages(),
+  readThirdPartyImports(),
+  readSizes(),
+  readExcerpt(),
+  readRoadmap(),
+]);
+const largest = Math.max(...sizes.elements.map(({ size }) => size));
+const selectionScript = `(${showStoredSelection.toString()})(${[
+  THEME_KEY,
+  MARKER,
+  Object.fromEntries(SEEDS.map(({ id, hex }) => [id, hex])),
+  Object.fromEntries(VARIANTS.map(({ id, label }) => [id, label])),
+]
+  .map((value) => JSON.stringify(value))
+  .join()})`;
+
+const REASONS = [
+  {
+    icon: 'database',
+    shape: 'cookie-9-sided',
+    title: 'Generated from the spec, not copied from it.',
+    text: "Component values come from Material's own token database. A spec update arrives as a diff with a report.",
+  },
+  {
+    icon: 'rule',
+    shape: 'cookie-4-sided',
+    title: 'Tested against the spec.',
+    text: 'Visual-contract tests check each rendered component against its tokens.',
+  },
+  {
+    icon: 'speed',
+    shape: 'sunny',
+    title: 'Small and fast by construction.',
+    text: 'No Lit and no runtime framework. Traits are flattened at build time. Component CSS is prebuilt, with its custom properties mangled.',
+  },
+  {
+    icon: 'extension',
+    shape: 'cookie-6-sided',
+    title: 'A different element model.',
+    text: 'Controllers compose lifecycle and behaviour, much like hooks in React. Traits compose attribute-backed properties.',
+  },
+];
+const SPEC_POINTS = [
+  {
+    icon: 'article',
+    text: 'Every page as Markdown, with a Rendered / Markdown toggle',
+  },
+  { icon: 'content_copy', text: 'Copy as Markdown, one click' },
+  { icon: 'smart_toy', text: '/llms.txt indexes the whole spec' },
+  { icon: 'verified', text: 'Release stamps on pages and on tokens' },
+];
+const TEASER: ReadonlyArray<readonly [Column, string]> = [
+  ['now', 'Now'],
+  ['next', 'Next'],
+  ['later', 'Later'],
+];
 ---
 
-<Page title="Material X" section="home">
-  <p>
-    Material 3 Expressive as web components. This home page is coming: it will
-    introduce the library, its packages and the theme you can recolour.
+<Page title="Material X" section="home" mainClass="home">
+  <p slot="lead" class="home-eyebrow">
+    <span>
+      <strong>Material X</strong> · by ydinjs
+    </span>
+    <a class="site-link home-releases" href={`${REPOSITORY_URL}/releases`}>
+      <span class="label">v{version.split('.')[0]}.x</span> What's new
+    </a>
   </p>
+  <h1 slot="heading" data-pagefind-meta="title:Material X">
+    <span>Material 3 Expressive,</span>{' '}
+    <span class="home-accent">as web components.</span>
+  </h1>
+  <div class="home-hero">
+    <p class="home-lead">
+      Generated from Material's own token database, so it keeps up with the
+      spec. Works in any framework
+      {thirdParty.size === 0 && ', with no third-party runtime dependencies'}.
+    </p>
+    <div class="home-buttons">
+      <mx-link-button size="medium" href={url(GET_STARTED.path)}>
+        Get started
+        <mx-icon>arrow_forward</mx-icon>
+      </mx-link-button>
+      <mx-link-button size="medium" color="tonal" href={url('components/')}>
+        Browse components
+      </mx-link-button>
+    </div>
+    <p class="home-note">
+      <mx-icon>info</mx-icon>
+      {note}
+    </p>
+  </div>
+  <CodeCard label="Framework" snippets={HERO_SNIPPETS} />
+  <section class="recolour" aria-labelledby="recolour">
+    <p id="recolour" class="recolour-label">
+      Recolour this page
+    </p>
+    <ThemeControls name="bar-seed" />
+  </section>
+  <script is:inline set:html={selectionScript} />
+  {/* The room of the hero's shape row (`repo:RD-108` property 5). */}
+  <div class="home-shapes" aria-hidden="true"></div>
+
+  <section class="home-band home-why" aria-labelledby="why">
+    <h2 id="why">Why Material X.</h2>
+    <div class="why-figures">
+      <p>
+        <strong class="why-dependencies">{thirdParty.size}</strong>
+        third-party runtime dependencies
+      </p>
+      <p>
+        <strong class="why-size">{formatSize(sizes.complete)}</strong>
+        kB, every element, Brotli
+      </p>
+    </div>
+    <div class="why-sizes">
+      <ul class="size-chart" aria-label="Size of each element">
+        {sizes.elements.map(({ element, size }) => (
+          <li>
+            <span class="size-bar" style={`--share: ${size / largest}`} />
+            <code>{element}</code>
+            <span class="size-value">{formatSize(size)} kB</span>
+          </li>
+        ))}
+      </ul>
+      <p>
+        Each element on its own, Brotli, measured by size-limit at build time.
+      </p>
+    </div>
+    <ul class="why-reasons">
+      {REASONS.map(({ icon, shape, title, text }) => (
+        <li>
+          <mx-icon style={`clip-path: var(--md-shape-${shape})`}>
+            {icon}
+          </mx-icon>
+          <h3>{title}</h3>
+          <p>{text}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="home-coverage" aria-labelledby="coverage">
+    <h2 id="coverage">Material 3, component by component.</h2>
+    <p>
+      Every component page of the Material 3 specification, and where Material X
+      stands on it. Generated at build time.
+    </p>
+    <div class="coverage">
+      <CoverageGlyphs />
+    </div>
+    <div class="home-buttons">
+      <mx-link-button size="medium" color="tonal" href={url('components/')}>
+        Open the map
+        <mx-icon>arrow_forward</mx-icon>
+      </mx-link-button>
+    </div>
+  </section>
+
+  <section class="home-band home-spec" aria-labelledby="spec">
+    <div>
+      <h2 id="spec">Material's spec, readable by people and by agents.</h2>
+      <ul class="spec-points">
+        {SPEC_POINTS.map(({ icon, text }) => (
+          <li>
+            <mx-icon>{icon}</mx-icon>
+            {text}
+          </li>
+        ))}
+      </ul>
+      <div class="home-buttons">
+        <mx-link-button size="medium" href={url('spec/')}>
+          Browse the spec
+          <mx-icon>arrow_forward</mx-icon>
+        </mx-link-button>
+        <mx-link-button size="medium" color="outlined" href={url('llms.txt')}>
+          <mx-icon slot="icon">smart_toy</mx-icon>
+          llms.txt
+        </mx-link-button>
+      </div>
+      <p class="home-attribution">
+        Material 3 content by Google LLC, under CC BY 4.0, modified. Each page
+        links its original.
+      </p>
+    </div>
+    <div class="spec-excerpt">
+      <p>
+        <mx-icon>article</mx-icon>
+        <code>/{pagePath(excerpt.page.address)}</code>
+        <span class="label">
+          Page release {releaseDay(excerpt.page.release)}
+        </span>
+      </p>
+      <pre tabindex="0"><code>{excerpt.text}</code></pre>
+    </div>
+  </section>
+
+  <section class="home-teaser" aria-labelledby="teaser">
+    <div>
+      <h2 id="teaser">What lands next.</h2>
+      <p>
+        From the project's roadmap, read at build time. Now and Next are also
+        marked on the map.
+      </p>
+    </div>
+    <div class="teaser-columns">
+      {TEASER.map(([column, name]) => (
+        <div class="teaser-column" data-column={column}>
+          <h3>{name}</h3>
+          {columns[column].length > 0 ? (
+            <ul>
+              {columns[column]
+                .slice(0, TEASER_COUNT)
+                .map(({ title, issue }) => (
+                  <li>
+                    {title}{' '}
+                    <a
+                      class="site-link"
+                      href={`${REPOSITORY_URL}/issues/${issue}`}
+                    >
+                      #{issue}
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          ) : (
+            <p>Nothing at the moment.</p>
+          )}
+        </div>
+      ))}
+    </div>
+    <div class="home-buttons">
+      <mx-link-button color="text" href={url('roadmap/')}>
+        Full roadmap
+        <mx-icon>arrow_forward</mx-icon>
+      </mx-link-button>
+    </div>
+  </section>
+
+  <section class="home-packages" aria-labelledby="packages">
+    <h2 id="packages">Four packages, one core.</h2>
+    <p>
+      Each stands on its own. Material X is built on core, and its sortable list
+      on drag.
+    </p>
+    {/* The roles keep the table a table where CSS lays its rows out as
+    grids. */}
+    <table role="table" aria-labelledby="packages">
+      <thead role="rowgroup">
+        <tr role="row">
+          <th role="columnheader" scope="col">
+            Package
+          </th>
+          <th role="columnheader" scope="col">
+            What it is
+          </th>
+          <th role="columnheader" scope="col">
+            Status
+          </th>
+          <th role="columnheader" scope="col">
+            Code
+          </th>
+        </tr>
+      </thead>
+      <tbody role="rowgroup">
+        {packages.map(({ directory, name, summary, status, version }) => (
+          <tr role="row">
+            <th role="rowheader" scope="row">
+              <code>{name}</code>
+            </th>
+            <td role="cell">{summary}</td>
+            <td role="cell">
+              <span class="label" data-status={status}>
+                {status === 'on npm' ? `${status} · ${version}` : status}
+              </span>
+            </td>
+            <td role="cell">
+              <a
+                class="site-link"
+                href={`${REPOSITORY_URL}/tree/main/packages/${directory}`}
+                aria-label={`Source of ${name}`}
+              >
+                Source
+              </a>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </section>
+
+  <section class="home-band home-closing" aria-labelledby="closing">
+    <h2 id="closing">{closing}</h2>
+    <div class="home-buttons">
+      <mx-link-button size="medium" href={url(GET_STARTED.path)}>
+        Get started
+        <mx-icon>arrow_forward</mx-icon>
+      </mx-link-button>
+      <mx-link-button size="medium" color="outlined" href={REPOSITORY_URL}>
+        <mx-icon slot="icon">visibility</mx-icon>
+        Watch on GitHub
+      </mx-link-button>
+    </div>
+  </section>
 </Page>
+<script>
+  import '../home/home-entry.ts';
+</script>

@@ -1,10 +1,24 @@
 ---
-import { SEEDS, VARIANTS } from '../theme/seeds.ts';
+import {
+  SEEDS,
+  STARTING_SEED,
+  STARTING_VARIANT,
+  VARIANTS,
+} from '../theme/seeds.ts';
 
 /*
- * The picker's controls, which the popover holds (`repo:RD-170` property 8).
- * The picker's script sets their state when it loads.
+ * The picker's controls, which the popover and Home's recolour bar hold
+ * (`repo:RD-170` property 8). At rest they show the starting selection.
  */
+
+type Props = {
+  /** The radio group's name: two groups of one name on a page are one group. */
+  name?: string;
+};
+
+const { name: radioName = 'seed' } = Astro.props;
+const seed = SEEDS.find(({ id }) => id === STARTING_SEED)!;
+const variant = VARIANTS.find(({ id }) => id === STARTING_VARIANT)!;
 ---
 
 <div class="controls">
@@ -13,8 +27,9 @@ import { SEEDS, VARIANTS } from '../theme/seeds.ts';
       <label class="swatch" style={`--seed: ${hex}`}>
         <input
           type="radio"
-          name="seed"
+          name={radioName}
           value={id}
+          checked={id === seed.id}
           aria-label={`${name} seed ${hex}`}
         />
         <span class="shape" />
@@ -22,14 +37,20 @@ import { SEEDS, VARIANTS } from '../theme/seeds.ts';
       </label>
     ))}
   </div>
-  <mx-connected-button-group aria-label="Scheme">
+  <mx-connected-button-group aria-label="Scheme" value={variant.id}>
     {VARIANTS.map(({ id, label }) => (
-      <mx-switch-button value={id}>{label}</mx-switch-button>
+      <mx-switch-button value={id} checked={id === variant.id ? '' : undefined}>
+        {label}
+      </mx-switch-button>
     ))}
   </mx-connected-button-group>
   <label class="dark">
-    <mx-switch />
+    {/* The switch writes this `tabindex` itself, and the snapshot refuses a
+    page whose script adds an attribute. */}
+    <mx-switch tabindex="0" />
     Dark
   </label>
-  <p class="selection" />
+  <p class="selection">
+    {seed.hex} · {variant.label}
+  </p>
 </div>
