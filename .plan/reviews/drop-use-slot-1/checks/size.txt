@@ -1,0 +1,65 @@
+# W-8: the size, reproduced
+
+`aube exec just size --json` in `packages/core` and `packages/material-x`, after `aube exec just build` in `packages/core`, at the head `850f1126e` (slot c) and at the merge base `e1be99747` (a scratch worktree), in one session. Brotli bytes.
+
+- core `element`: 285 at both.
+- material-x: 56 rows, 44 move. Each moving row's base and head figure equals the report's table, and each row that doesn't move is one of the report's twelve.
+
+| Row | `e1be99747` | head | Δ |
+| --- | ---: | ---: | ---: |
+| `badge/badge` | 1537 | 1537 | 0 |
+| `button/button` | 7526 | 7522 | -4 |
+| `button/icon-button` | 7789 | 7839 | +50 |
+| `button/link-button` | 7500 | 7450 | -50 |
+| `button/link-icon-button` | 7896 | 7842 | -54 |
+| `button/switch-button` | 8079 | 8015 | -64 |
+| `button/switch-icon-button` | 8515 | 8401 | -114 |
+| `button/split-button` | 11180 | 11163 | -17 |
+| `button-group/button-group` | 5312 | 5312 | 0 |
+| `button-group/connected-button-group` | 5855 | 5703 | -152 |
+| `card/card` | 1572 | 1572 | 0 |
+| `card/link-card` | 4151 | 4101 | -50 |
+| `card/button-card` | 4047 | 4004 | -43 |
+| `checkbox/checkbox` | 5452 | 5408 | -44 |
+| `chip/assist-chip` | 4590 | 4495 | -95 |
+| `chip/chip-set` | 4031 | 3906 | -125 |
+| `chip/filter-chip` | 5121 | 5025 | -96 |
+| `chip/input-chip` | 5504 | 5428 | -76 |
+| `chip/suggestion-chip` | 4601 | 4508 | -93 |
+| `dialog/dialog` | 3863 | 3749 | -114 |
+| `divider/divider` | 1180 | 1180 | 0 |
+| `fab/fab` | 5157 | 5101 | -56 |
+| `fab/link-fab` | 5194 | 5151 | -43 |
+| `icon/icon` | 926 | 926 | 0 |
+| `loading-indicator/loading-indicator` | 4420 | 4420 | 0 |
+| `menu/menu` | 4676 | 4545 | -131 |
+| `menu/menu-item` | 2338 | 2220 | -118 |
+| `navigation/navigation-bar` | 1844 | 1844 | 0 |
+| `navigation/navigation-item` | 4580 | 4528 | -52 |
+| `navigation/navigation-rail` | 2753 | 2701 | -52 |
+| `progress-indicator/linear-progress-indicator` | 2933 | 2933 | 0 |
+| `progress-indicator/circular-progress-indicator` | 3486 | 3486 | 0 |
+| `list/list` | 804 | 804 | 0 |
+| `list/list-item` | 3264 | 3212 | -52 |
+| `list/list-button-item` | 7431 | 7353 | -78 |
+| `list/list-link-item` | 7713 | 7612 | -101 |
+| `list/sortable-list` | 10623 | 10623 | 0 |
+| `radio/radio` | 4885 | 4831 | -54 |
+| `search/search-bar` | 3866 | 3776 | -90 |
+| `search/search-view` | 4234 | 4120 | -114 |
+| `select/option` | 2407 | 2380 | -27 |
+| `select/select` | 9430 | 9332 | -98 |
+| `slider/slider` | 4565 | 4446 | -119 |
+| `snackbar/snackbar` | 2716 | 2585 | -131 |
+| `switch/switch` | 6943 | 6815 | -128 |
+| `tabs/tabs` | 4048 | 3924 | -124 |
+| `tabs/tab` | 4983 | 4857 | -126 |
+| `tabs/tab-panel` | 847 | 847 | 0 |
+| `tabs/link-tabs` | 3638 | 3500 | -138 |
+| `tabs/link-tab` | 5030 | 4959 | -71 |
+| `text-field/multiline-text-field` | 5365 | 5252 | -113 |
+| `text-field/text-field` | 11447 | 11399 | -48 |
+| `tooltip/rich-tooltip` | 3253 | 3137 | -116 |
+| `tooltip/tooltip` | 2503 | 2415 | -88 |
+| `top-app-bar/top-app-bar` | 1821 | 1791 | -30 |
+| `complete` | 54477 | 54464 | -13 |

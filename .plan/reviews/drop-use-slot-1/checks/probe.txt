@@ -1,0 +1,41 @@
+# Probe: the clicks that listeners see at an `mx-button`'s `click()`
+
+Source: [`../probes/click-dispatch.browser.test.ts.txt`](../probes/click-dispatch.browser.test.ts.txt), placed as `packages/material-x/tests/zz-review-739-probe.browser.test.ts` and run with `MX_TEST_ENGINES=<engine> aube exec just test <file> --silent=false`, then removed. Each line is `PROBE <engine> | <row> | <value>`.
+
+- _capture_ and _bubble_ are listeners on a `<div>` around the host, and _host_ a listener on the host. Each records `isTrusted`.
+- The label row records the target of each `click` that a capture listener on the document sees at a `<label for>`'s `click()`.
+- The disabled rows count the host's `click` events and the form's `submit` events at the host's `click()`, with `type="submit"`. _group_ is an `mx-button-group` with `disabled`, and the button has no `disabled` attribute of its own.
+
+## The merge base, `e1be99747`, in a scratch worktree with `aube install --frozen-lockfile` and `just _test-builds`
+
+```
+PROBE chromium | mx-button: clicks an ancestor sees at a click() of the host | ["capture:false","host:false","bubble:false"]
+PROBE chromium | mx-icon-button: clicks an ancestor sees at a click() of the host | ["capture:false","host:false","bubble:false"]
+PROBE chromium | mx-button: clicks the document sees at a label activation | ["label","button"]
+PROBE chromium | mx-button disabled by attribute: host clicks and submissions at click() | {"clicks":0,"submits":0,"disabledState":true}
+PROBE chromium | mx-button disabled by group: host clicks and submissions at click() | {"clicks":1,"submits":1,"disabledState":true}
+      Tests  5 passed (5)
+```
+
+## The head, `850f1126e`
+
+```
+PROBE chromium | mx-button: clicks an ancestor sees at a click() of the host | ["capture:false","capture:false","host:false","bubble:false"]
+PROBE chromium | mx-icon-button: clicks an ancestor sees at a click() of the host | ["capture:false","capture:false","host:false","bubble:false"]
+PROBE chromium | mx-button: clicks the document sees at a label activation | ["label","button","button"]
+PROBE chromium | mx-button disabled by attribute: host clicks and submissions at click() | {"clicks":0,"submits":0,"disabledState":true}
+PROBE chromium | mx-button disabled by group: host clicks and submissions at click() | {"clicks":0,"submits":0,"disabledState":true}
+      Tests  5 passed (5)
+PROBE firefox | mx-button: clicks an ancestor sees at a click() of the host | ["capture:false","capture:false","host:false","bubble:false"]
+PROBE firefox | mx-icon-button: clicks an ancestor sees at a click() of the host | ["capture:false","capture:false","host:false","bubble:false"]
+PROBE firefox | mx-button: clicks the document sees at a label activation | ["label","button","button"]
+PROBE firefox | mx-button disabled by attribute: host clicks and submissions at click() | {"clicks":0,"submits":0,"disabledState":true}
+PROBE firefox | mx-button disabled by group: host clicks and submissions at click() | {"clicks":0,"submits":0,"disabledState":true}
+      Tests  5 passed (5)
+PROBE webkit | mx-button: clicks an ancestor sees at a click() of the host | ["capture:false","capture:false","host:false","bubble:false"]
+PROBE webkit | mx-icon-button: clicks an ancestor sees at a click() of the host | ["capture:false","capture:false","host:false","bubble:false"]
+PROBE webkit | mx-button: clicks the document sees at a label activation | ["label","button","button"]
+PROBE webkit | mx-button disabled by attribute: host clicks and submissions at click() | {"clicks":0,"submits":0,"disabledState":true}
+PROBE webkit | mx-button disabled by group: host clicks and submissions at click() | {"clicks":0,"submits":0,"disabledState":true}
+      Tests  5 passed (5)
+```

@@ -3,7 +3,6 @@ import {
   transfer,
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import {
   ControlledElement,
@@ -92,18 +91,12 @@ export default class SplitButton extends SplitButtonConstructor {
 
     const trailing = root.querySelector('mx-icon-button')!;
 
-    useEvents(
-      this,
-      {
-        click: (event) => {
-          event.stopPropagation();
-          this.dispatchEvent(
-            new Event('secondaryaction', { bubbles: true, composed: true }),
-          );
-        },
-      },
-      trailing,
-    );
+    trailing.addEventListener('click', (event) => {
+      event.stopPropagation();
+      this.dispatchEvent(
+        new Event('secondaryaction', { bubbles: true, composed: true }),
+      );
+    });
 
     const innards = internals(this);
 

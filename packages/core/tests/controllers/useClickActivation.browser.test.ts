@@ -65,6 +65,26 @@ describe('useClickActivation', () => {
     expect(parentClicks).toStrictEqual([false]);
   });
 
+  // The listener cancels the host's `click` only. One that cancelled each
+  // `click` would cancel a replacement too.
+  it('should leave a click on the host that a listener above it cancelled alone', () => {
+    const { element, parentClicks, targetClicks } = setup();
+    element.parentElement!.addEventListener(
+      'click',
+      (event) => {
+        event.preventDefault();
+      },
+      { capture: true, once: true },
+    );
+
+    element.click();
+
+    expect({
+      target: targetClicks(),
+      parent: parentClicks,
+    }).toStrictEqual({ target: 0, parent: [true] });
+  });
+
   it('should pass a click on the target unchanged', () => {
     const { target, parentClicks, targetClicks } = setup();
 

@@ -1,0 +1,77 @@
+Read on 2026-12-14 by the architect, on core/drop-use-slot-1 at 535fc62f7
+(origin/main at e1be99747 merged), with Playwright's Chromium 158, Firefox 159
+and WebKit 27.2:
+
+    node .plan/drop-use-slot-1/probes/disconnected.mjs
+
+{
+  "chromium 158.0.8127.18": {
+    "checkboxOut": {
+      "checked": true,
+      "events": "click"
+    },
+    "commandOut": "command",
+    "commandIn": "command",
+    "command_submit": "command",
+    "command_reset": "command",
+    "popoverRemovedShownSameTask": "toggle:open:connected=false",
+    "popoverRemovedShownEarlier": "none",
+    "showPopoverOut": "InvalidStateError",
+    "hidePopoverOut": "no exception",
+    "submitButtonOut": "none",
+    "requestSubmitOut": "none",
+    "resetButtonOut": {
+      "events": "reset",
+      "value": "default"
+    },
+    "dialogCloseOut": "close",
+    "atTarget": "capture,bubble",
+    "submitterAfterInvalid": "host"
+  },
+  "firefox 159.0": {
+    "checkboxOut": {
+      "checked": true,
+      "events": "click"
+    },
+    "commandOut": "none",
+    "commandIn": "command",
+    "command_submit": "command",
+    "command_reset": "command",
+    "popoverRemovedShownSameTask": "toggle:open:connected=false",
+    "popoverRemovedShownEarlier": "none",
+    "showPopoverOut": "InvalidStateError",
+    "hidePopoverOut": "no exception",
+    "submitButtonOut": "none",
+    "requestSubmitOut": "none",
+    "resetButtonOut": {
+      "events": "none",
+      "value": "changed"
+    },
+    "dialogCloseOut": "close",
+    "atTarget": "capture,bubble",
+    "submitterAfterInvalid": "host"
+  },
+  "webkit 27.2": {
+    "checkboxOut": {
+      "checked": true,
+      "events": "click"
+    },
+    "commandOut": "command",
+    "commandIn": "command",
+    "command_submit": "command",
+    "command_reset": "command",
+    "popoverRemovedShownSameTask": "toggle:open:connected=false",
+    "popoverRemovedShownEarlier": "none",
+    "showPopoverOut": "InvalidStateError",
+    "hidePopoverOut": "no exception",
+    "submitButtonOut": "none",
+    "requestSubmitOut": "none",
+    "resetButtonOut": {
+      "events": "reset",
+      "value": "default"
+    },
+    "dialogCloseOut": "close",
+    "atTarget": "capture,bubble",
+    "submitterAfterInvalid": "host"
+  }
+}
