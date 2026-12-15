@@ -143,15 +143,15 @@ export default class SearchView extends SearchViewConstructor {
     useFocusForwarding(this, field);
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));
 
-    // Takes the docked dialog's place from the page's anchor, as two lengths in
-    // the window, which the sheet bounds. With `anchor()` itself, Chromium and
+    // Takes the docked dialog's place from the page's anchor, as two lengths,
+    // which the sheet bounds by the window. With `anchor()` itself, Chromium and
     // Firefox move the dialog with the page's scroll, past any bound (RD-113).
     //
     // The lengths are read from an element that has a box only during the read.
     // An anchored element keeps the scroll offset that its anchor had when its
     // box began, so in Chromium an open dialog gives the anchor's place from
     // before the page scrolled.
-    const place = () => {
+    const readPlace = () => {
       if (!dialog.open || this.layout !== 'docked') {
         return;
       }
@@ -163,9 +163,30 @@ export default class SearchView extends SearchViewConstructor {
       // Under the host's `hidden` nothing has a box, and the dialog keeps the
       // place it had.
       if (width > 0) {
-        dialog.style.setProperty('--_anchor-top', `${top}px`);
-        dialog.style.setProperty('--_anchor-center', `${left}px`);
+        // The read is in the window's pixels, and a CSS `zoom` multiplies the
+        // dialog's lengths. The sheet makes the element 100px wide, so its
+        // width in the window gives the zoom. WebKit's `currentCSSZoom`
+        // doesn't give it for a dialog.
+        const zoom = width / 100;
+        dialog.style.setProperty('--_anchor-top', `${top / zoom}px`);
+        dialog.style.setProperty('--_anchor-center', `${left / zoom}px`);
       }
+    };
+
+    // The page may move the anchor after the view's listener, in the same
+    // change. The next frame's callbacks run after the page's listeners. The
+    // frame after that also follows a `ResizeObserver` and a framework that
+    // renders in a task of its own.
+    const readPlaceInNextFrames = () => {
+      requestAnimationFrame(() => {
+        readPlace();
+        requestAnimationFrame(readPlace);
+      });
+    };
+
+    const place = () => {
+      readPlace();
+      readPlaceInNextFrames();
     };
 
     this.#place = place;
@@ -174,9 +195,13 @@ export default class SearchView extends SearchViewConstructor {
 
     use(this, {
       connected: () => {
-        this.ownerDocument.defaultView?.addEventListener('resize', place, {
-          signal: resizing.signal,
-        });
+        // Nothing is painted between the event and the next frame's callbacks,
+        // so the event itself needs no read.
+        this.ownerDocument.defaultView?.addEventListener(
+          'resize',
+          readPlaceInNextFrames,
+          { signal: resizing.signal },
+        );
       },
       disconnected() {
         resizing.abort();

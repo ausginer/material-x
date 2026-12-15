@@ -175,11 +175,12 @@
     /*
      * Two thirds of the window, or the room below the view's top where that is
      * less. The division is outside `min()`, because Firefox rounds two thirds
-     * of the window down inside it.
+     * of the window down inside it. The percentage is of the window, and a CSS
+     * `zoom` doesn't multiply it, as it does `dvh`.
      */
     max-block-size: calc(
       min(
-          200dvh,
+          200%,
           (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) *
             3
         ) /
@@ -189,14 +190,15 @@
 
   /*
    * Lies on the centre of the anchor's top, for the view to read. It has a box
-   * only during a read, so it is never painted.
+   * only during a read, so it is never painted. Its width in the window, over
+   * the 100px here, is the dialog's CSS `zoom`.
    */
   .anchor {
     position: fixed;
     position-anchor: inherit;
     top: anchor(top);
     left: anchor(center);
-    inline-size: 1px;
+    inline-size: 100px;
     block-size: 1px;
   }
 

@@ -99,6 +99,7 @@ function centreOf(element: Element): number {
 
 afterEach(async () => {
   document.documentElement.removeAttribute('dir');
+  document.documentElement.style.removeProperty('zoom');
   scrollTo(0, 0);
   await page.viewport(1280, 720);
 });
@@ -301,14 +302,19 @@ describe('mx-search-view docked again while it is open', () => {
     ]);
   });
 
-  it('should cover the anchor’s new place when layout docks it again in the task that scrolled the page', async () => {
+  // The row reads the header before any frame, because the view reads its place
+  // again in the next two, and those reads are right in every engine. With an
+  // `.anchor` that keeps its box between reads, the row fails in Chromium and
+  // Firefox, and passes in WebKit: the change of `layout` invalidates the
+  // element's styles, and WebKit then takes the anchor's new place for the box
+  // that it has kept.
+  it('should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page', async () => {
     const { view, header, opener } = await openPlaced({
       anchor: 'top: 400px; left: 400px',
     });
     scrollTo(0, 250);
     view.removeAttribute('layout');
     view.setAttribute('layout', 'docked');
-    await nextPaint();
 
     expect([boxOf(header)['top'], centreOf(header)]).toEqual([
       150,
@@ -350,7 +356,112 @@ describe('mx-search-view docked again while it is open', () => {
     view.remove();
     const read = vi.spyOn(part(view, '.anchor'), 'getBoundingClientRect');
     dispatchEvent(new Event('resize'));
+    await nextPaint();
 
     expect(read).not.toHaveBeenCalled();
+  });
+});
+
+describe('mx-search-view docked on an anchor that the page moves in the same change', () => {
+  const ANCHOR = 'top: 100px; left: 400px';
+
+  function move({ opener }: View): void {
+    opener.style.top = '200px';
+    opener.style.left = '100px';
+  }
+
+  async function expectOnAnchor({ header, opener }: View): Promise<void> {
+    await nextPaint();
+
+    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
+      200,
+      centreOf(opener),
+    ]);
+  }
+
+  it('should cover the place that a later resize listener of the page gives it', async () => {
+    const view = await openPlaced({ anchor: ANCHOR });
+    addEventListener('resize', () => move(view), { once: true });
+    dispatchEvent(new Event('resize'));
+
+    await expectOnAnchor(view);
+  });
+
+  it('should cover the place that a frame callback of the page’s resize listener gives it', async () => {
+    const view = await openPlaced({ anchor: ANCHOR });
+    addEventListener(
+      'resize',
+      () => {
+        requestAnimationFrame(() => move(view));
+      },
+      { once: true },
+    );
+    dispatchEvent(new Event('resize'));
+
+    await expectOnAnchor(view);
+  });
+
+  it('should cover the place that the page gives it right after showModal()', async () => {
+    const view = await createPlaced({ anchor: ANCHOR });
+    view.view.showModal();
+    move(view);
+
+    await expectOnAnchor(view);
+  });
+
+  it('should cover the place that the page gives it right after layout docks an open view', async () => {
+    const view = await openFullScreen({ anchor: ANCHOR });
+    view.view.setAttribute('layout', 'docked');
+    move(view);
+
+    await expectOnAnchor(view);
+  });
+});
+
+describe('mx-search-view docked under a CSS zoom', () => {
+  /** Opens the view with a `zoom` on the root element or on the view alone. */
+  async function openZoomed(
+    zoomed: 'root' | 'view',
+    zoom: string,
+    options: PlacedOptions,
+  ): Promise<View> {
+    const view = await createPlaced(options);
+    const target = zoomed === 'root' ? document.documentElement : view.view;
+    target.style.setProperty('zoom', zoom);
+    await nextPaint();
+    await openByKey(view);
+    return view;
+  }
+
+  it.each(['root', 'view'] as const)(
+    'should cover the anchor’s top, centred on it, with a zoom on the %s',
+    async (zoomed) => {
+      const { header, opener } = await openZoomed(zoomed, '1.5', {
+        anchor: 'top: 100px; left: 200px',
+      });
+
+      expect(boxOf(header)['top']).toBeCloseTo(boxOf(opener)['top']!, 1);
+      expect(centreOf(header)).toBeCloseTo(centreOf(opener), 1);
+    },
+  );
+
+  it('should move a view with an anchor at the bottom no further than the window’s bottom', async () => {
+    const { dialog } = await openZoomed('root', '0.5', {
+      anchor: 'bottom: 8px; left: 400px',
+    });
+
+    expect(boxOf(dialog)['bottom']).toBeCloseTo(innerHeight, 1);
+  });
+
+  it('should be two thirds of the window tall with 30 results', async () => {
+    const { dialog } = await openZoomed('root', '1.5', {
+      anchor: 'top: 8px; left: 200px',
+      results: 30,
+    });
+
+    expect(dialog.getBoundingClientRect().height).toBeCloseTo(
+      (innerHeight * 2) / 3,
+      1,
+    );
   });
 });

@@ -17,8 +17,14 @@ const ICON_FAMILY = 'Search Icons';
  * The page's rules: the icon font, the bar's width and the docked view's
  * anchor, a `<kbd>` hint in the page's font, no caret, which blinks, and the
  * results on the view's surface, as the documentation sets them.
+ *
+ * A docked view stays in place while the page scrolls, and a screenshot of a
+ * frame scrolls a page that is taller than the window. Without the body's
+ * padding above and below the frame, the page is as tall as the window, so the
+ * bar stays under the view.
  */
 const PAGE_STYLE = `
+  .mx-test-body:has(mx-search-view[layout='docked']) { padding-block: 0; }
   .search-fixture { --md-icon-font: '${ICON_FAMILY}'; }
   .search-fixture mx-search-bar::part(impl) { inline-size: 300px; anchor-name: --site-search; }
   .search-fixture mx-search-view::part(impl) { position-anchor: --site-search; }
