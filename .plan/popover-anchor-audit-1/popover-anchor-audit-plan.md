@@ -30,13 +30,13 @@ The [probe](probes/popover-anchor.browser.test.ts.txt) has 109 readings in each 
 - the snackbar, the dialog and the app bar's scroll marker in each case;
 - every anchored popover in a right-to-left page with room, above or below at the window's bottom or top, and at its anchor after the page scrolls.
 
-**Failures:**
+**Failures,** each registered as a finding, whose body is its contract:
 
-- **A menu or a select's menu near the window's inline end is squeezed** into the space beside its anchor, and its labels are cut, where the other side has room. All three engines.
-- **A left-to-right menu or select in a right-to-left page opens toward the wrong side** in Chromium and WebKit. Firefox misplaces a menu in either mixed direction, which no page says of the menu, or of a left-to-right select.
-- **A docked search view opens partly or wholly outside the window** when its bar is at an edge, low in the window, or scrolled away and the page's shortcut opens it.
-- **A page's `position-area` alone doesn't place a menu opened with no button,** and the menu's documentation says that it does. All three engines.
-- **A tooltip isn't at an anchor that the page takes out of the flow,** and the tooltips' documentation says that it is placed at every anchor. All three engines.
+- [#768](https://github.com/ausginer/material-x/issues/768), tier A. **A menu or a select's menu near the window's inline end is squeezed** into the space beside its anchor, and its labels are cut, where the other side has room. All three engines.
+- [#769](https://github.com/ausginer/material-x/issues/769), tier A. **A left-to-right menu or select in a right-to-left page opens toward the wrong side** in Chromium and WebKit. Firefox misplaces a menu in either mixed direction, which no page says of the menu, or of a left-to-right select.
+- [#770](https://github.com/ausginer/material-x/issues/770), tier A. **A docked search view opens partly or wholly outside the window** when its bar is at an edge, low in the window, or scrolled away and the page's shortcut opens it.
+- [#771](https://github.com/ausginer/material-x/issues/771), tier B. **A page's `position-area` alone doesn't place a menu opened with no button,** and the menu's documentation says that it does. All three engines.
+- [#772](https://github.com/ausginer/material-x/issues/772), tier B. **A tooltip isn't at an anchor that the page takes out of the flow,** and the tooltips' documentation says that it is placed at every anchor. All three engines.
 
 **Known limits that the readings repeat:** in Firefox, a right-to-left select in a left-to-right page, and a tooltip whose direction isn't the page's, are misplaced, as their pages say (Mozilla's bug 2019601).
 
@@ -46,6 +46,12 @@ The [probe](probes/popover-anchor.browser.test.ts.txt) has 109 readings in each 
 - **`mx-split-button` with a menu.** Its page documents no such pairing, so this isn't a failure of one. `source` set to the host puts the menu at the window's corner, as `RD-171` says of a host without a box. With an `anchor-name` on `::part(trailing-impl)`, the menu is at the trailing button in Chromium and WebKit, and at 24 24 in Firefox. `::part(leading-impl)`, the other part that a nested element exports, fails there too. With the name on `::part(impl)`, the split button's own box, the menu is below the split button at its inline start in the three engines. Material aligns the menu with the trailing button when possible, else with a side of the split button (`m3-spec/pages/components/split-button.md`, _Menu placement_).
 - **The rich tooltip with some room at the inline end:** with a long text and 120px beside its anchor, it wraps to 120px wide and 248px tall at its documented corner, and doesn't try the other side. Nothing of it is cut.
 - **The sortable list's lifted item** is a popover at the item's own place. The lift rows of `tests/list/list-roles.browser.test.ts` compare its box before and during the lift, and the probe doesn't read it.
+
+## What follows
+
+Each finding is a unit of its own, or goes with one that changes the same files: #768 and #769 change the same two stylesheets, and #771 changes the section of the menu's page and the JSDoc that #428 changes. #770 needs a plan and an amendment of `repo:RD-113` property 6 first. #731 has nothing else to do.
+
+**A question for the owner:** does the split button's page document how it opens a menu? No page says it today. If it does, the menu is anchored either to the split button's own box, which works in the three engines, or to its trailing button, as Material prefers, which fails in Firefox. The architect recommends the split button's own box, with `repo:RD-171`'s rule on `::part(impl)`.
 
 ## Limits
 
