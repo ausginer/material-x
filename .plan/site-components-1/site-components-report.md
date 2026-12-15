@@ -170,3 +170,47 @@ Nothing works around it: the preview stays outlined as the ruling directs.
 - **#748:** PL-7 and CR3, and PL-4 on `/components/` if the architect puts it under #748.
 - **#741 and #744:** as in the previous section. #744 is on `main` at `6459073c5`, and this task doesn't merge `main`.
 - **The witnesses of `RD-172`'s rows** are still owed before the unit is proposed for merging.
+
+## `main` merged with #741, #744 and #748's repairs, and the witnesses
+
+_Added 2026-12-15 by the implementer,_ on `repo/site-components-1`. `main` is merged twice: at `98a52abcc`, with #741's repair (#750), #744's (#752), #735 and #732, and at `afc31904d`, with #748's (#777). This section closes the _Pending_ lists of the two sections before it. The transcripts are in [`checks/suite-2026-12-15.txt`](checks/suite-2026-12-15.txt) and [`checks/witnesses-2026-12-15.txt`](checks/witnesses-2026-12-15.txt).
+
+### The merge
+
+Six files conflicted, and none needed a meaning that the records don't settle. `RD-139.md`, `Page.astro` and `build-site.node.ts` keep both sides' additions: `RD-139`'s dated notes are in date order, and the page's icon request has the picker's icons and the components'. `spec/copy.ts`, `CoverageMap.astro` and `roadmap.styles.css` keep S3's side, which is `main`'s text with S3's changes. The status glyph's rules are in `glyph.styles.css`, unchanged from `main`'s.
+
+### The rows that waited, in Chromium
+
+| Row | Reading at `ca60c6857` |
+| --- | --- |
+| CG3, unmutated | passes, scripts off and scripts on |
+| CG3, with #741's repair reverted | fails in both states, on `/components/` and `/components/checkbox/` alone, through `mx-checkbox > mx-icon`'s `check-reveal` and `indeterminate-reveal` alone |
+| CR4 | passes for `mx-loading-indicator`, `mx-circular-progress-indicator` and `mx-linear-progress-indicator` |
+| PL-7 and CR3 | pass: the site serializes to the same bytes a second time, and with the network available |
+| PL-4 on `/components/` | passes at 800px and 1280px, with the containers and with the items defined first |
+
+**The full suite passes,** 460 of 460. Before #777, at `e40031d5c`, PL-7 and PL-4's four rows failed as the two sections before this one say, and PL-4 read no animation, which is #741's part of it.
+
+### A row of S6 that changed: PK2
+
+`RD-170`'s row PK2 reads `/components/`, which was a stub on `main`. It read that the picker's script and the schemes aren't requested before a press, and that `mx-connected-button-group`, `mx-switch` and `mx-switch-button` aren't defined. `/components/` now defines the three for its filter and its playgrounds (`RD-172` property 15), so the second reading failed. PK2's property, _"requests neither the picker's script nor the schemes"_, holds there and is unchanged. The requests are now read on `/components/` and on `/roadmap/`, and the elements on `/roadmap/`, which draws none of them. PK2's witness, the picker's module imported at the top of `chrome.ts`, still fails it, through the elements and the first press's requests. The rows of the requests before a press pass with that witness, because the bundler then puts the module in the chrome's own file, so the reading of the elements is the one that finds it.
+
+### Witnesses
+
+[`checks/witnesses.ts`](checks/witnesses.ts) applies one mutation at a time, builds material-x and the site with it, and runs its row. It ran in scratch worktrees of `ca60c6857`. Each of the 31 mutations fails its row:
+
+- **`RD-172`'s rows, 28:** each witness that the plan lists for CP1 to CP5, CC1 to CC12, CS1 and CG1 to CG3, with CC11's six checks made a no-op one at a time.
+- **CR1:** without the exemption the build fails, and names the three pages that CR1 names. No row reads anything then, because the build is the reading.
+- **CR4:** with #744's repair reverted, the circular and the linear indicator fail, and the loading indicator passes. Its own witness is in [_The rest check over every shadow root_](#the-rest-check-over-every-shadow-root-and-the-amended-cr2-and-cr4), with CR2's.
+- **PK2,** above.
+
+Three mutations are the plan's in another form. CC1's page without elements is a copy of Cards' page at `/components/carousel/`, because a component without an entry fails the build before the row reads anything. CC5's listed controls are `color`'s values written in `declarations.ts`. CG3 reverts the change of #750 in material-x's source and leaves its tests.
+
+### Measurements
+
+The largest page after the snapshot is `/components/`, at 1,214,391 B and 74,258 B after gzip, which is under the plan's 150 kB. The table in [_Measurements_](#measurements) is of 2026-12-13 and wasn't read again.
+
+### Open
+
+- **Firefox and WebKit** are CI's: `verify` on this branch's head. The plan asks for PL-4, PL-7 and CR3 on `/components/` in the three engines after #748's repair, and for a feature proof.
+- **Home's eight tiles, with HM8,** go to whichever of S3 and S4 merges second.

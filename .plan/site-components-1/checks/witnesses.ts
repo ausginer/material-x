@@ -447,16 +447,15 @@ for (const { name, rows, revert, edits } of MUTATIONS) {
 
     const output = await test(rows);
     const lines = output.split('\n');
-    const failed = [
-      ...new Set(
-        lines.filter((line) =>
-          /^\s*(?:FAIL |(?:AssertionError|Error): |[+-]\s+"\/)/u.test(line),
-        ),
-      ),
-    ];
+    // A site that doesn't build fails every file, and no row reads anything.
+    const built = !/^\s+Tests\s+no tests/mu.test(output);
+    const pattern = built
+      ? /^\s*(?:FAIL |(?:AssertionError|Error): |[+-]\s+"\/)/u
+      : /Error: |Timeout|still runs/u;
+    const failed = [...new Set(lines.filter((line) => pattern.test(line)))];
 
     process.stdout.write(
-      `== ${name}\n${lines[0]}; ${lines.find((line) => /^\s+Tests\s/u.test(line))?.trim() ?? 'no test ran'}\n${failed.map((line) => `${line.trim().slice(0, 400)}\n`).join('')}`,
+      `== ${name}\n${lines[0]}; ${lines.find((line) => /^\s+Tests\s/u.test(line))?.trim() ?? 'no test ran'}${built ? '' : '; the build failed'}\n${failed.map((line) => `${line.trim().slice(0, 400)}\n`).join('')}`,
     );
   } finally {
     for (const [file, text] of originals) {

@@ -1,0 +1,19 @@
+Read on 2026-12-15 in Chromium, packages/site, MX_TEST_ENGINES=chromium aube exec just test.
+
+== At e40031d5c, main at 98a52abcc merged (#741 and #744 in, #777 not)
+FAIL  |rows| tests/snapshot.node.test.ts:503 > PL-7: the serialization > should serialize the site to the same bytes with the network available
+FAIL  |rows| tests/rows/picker.node.test.ts:323 > PK2: nothing before use > should request neither the picker's script nor the schemes before a press
+FAIL  |rows| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 800px with the containers defined first
+FAIL  |rows| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 800px with the items defined first
+FAIL  |rows| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 1280px with the containers defined first
+FAIL  |rows| tests/rows/snapshot.node.test.ts:378 > PL-4: the upgrade > should keep the layout of /components/ at 1280px with the items defined first
+PL-4: "frame": ["mx-text-field #0"], "microtasks": ["mx-text-field #0"], "animations": []
+PK2: ["mx-connected-button-group", "mx-switch", "mx-switch-button"] are defined on /components/
+      Tests  6 failed | 443 passed (449)
+
+== At ca60c6857, main at afc31904d merged (#777 in), and PK2 read on /roadmap/
+      Tests  460 passed (460)
+   Duration  240.09s
+
+A run at ca60c6857 beside two witness runs read no row: the site's build failed with
+"page.goto: Timeout 30000ms exceeded" while the machine's swap was full.
