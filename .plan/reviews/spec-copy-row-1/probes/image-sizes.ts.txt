@@ -1,0 +1,24 @@
+// From the repository's root, on the built site, saved as a `.ts` in this directory: node image-sizes.ts
+// The first nine images of the copy, as "attributes, box, complete, before the button",
+// with their refusals held and then released.
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+const pw = createRequire(resolve('packages/site/package.json'))('playwright');
+const B = '[data-token="md.comp.nav-rail.collapsed.container.color"]';
+const server = await serveSite(resolve('packages/site/dist')); const { origin } = new URL(server.url);
+for (const engine of ['webkit','firefox','chromium']) {
+  const browser = await pw[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+  const page = await (await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 } })).newPage();
+  const held: Array<() => void> = []; let free = false;
+  await page.route('**/*', async (r: any) => { if (new URL(r.request().url()).origin === origin) return r.continue(); if (r.request().resourceType() === 'image' && !free) await new Promise<void>((s) => held.push(s)); return r.abort('blockedbyclient'); });
+  await page.goto(server.url + 'spec/components/navigation-rail/', { waitUntil: 'domcontentloaded' });
+  await page.waitForFunction(() => customElements.get('mx-text-field'));
+  const read = () => page.evaluate((sel: string) => { const b = document.querySelector(sel)!; return { button: Math.round(b.getBoundingClientRect().top + scrollY), viewport: Math.round(b.getBoundingClientRect().top), imgs: [...document.querySelectorAll('.spec-article img')].slice(0, 9).map((i: any) => [i.getAttribute('width') + 'x' + i.getAttribute('height'), Math.round(i.getBoundingClientRect().width) + 'x' + Math.round(i.getBoundingClientRect().height), i.complete, !!(i.compareDocumentPosition(b) & 4)].join(' ')) }; }, B);
+  await page.locator(B).scrollIntoViewIfNeeded(); await page.waitForTimeout(700);
+  console.log(engine, 'held', held.length, JSON.stringify(await read()));
+  free = true; held.splice(0).forEach((r) => r()); await page.waitForTimeout(700);
+  console.log(engine, 'refused', JSON.stringify(await read()));
+  await browser.close();
+}
+await server.close();

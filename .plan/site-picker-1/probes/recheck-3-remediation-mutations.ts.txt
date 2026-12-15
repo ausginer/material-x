@@ -1,0 +1,73 @@
+/*
+ * The witnesses of the remediation of #732's third recheck (`recheck-5`), in
+ * the engines that the first argument names, separated by commas. PK3's
+ * placement row at 1280px runs alone, except in the `long` runs, which repeat
+ * the rows of PK3 and PK10 as the recheck's runs did. The `width` runs pin the
+ * popover to a width at which Firefox gives a right edge of 1263.9999694824219.
+ * Each edit is written into the source (`just test` builds the site), and the
+ * file is restored. Run from the repository's root, on a clean tree: node recheck-3-remediation-mutations.ts <engines> [name prefix]
+ */
+import { execFile } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
+const SITE = 'packages/site';
+const STYLES = 'src/picker/picker.styles.css';
+const ROWS = 'tests/rows/picker.node.test.ts';
+const TITLE = 'should be below the top app bar at the inline end at 1280px';
+const INSET = '  inset-inline: auto 16px;\n';
+
+type Edit = readonly [file: string, old: string, next: string];
+type Run = Readonly<{ name: string; rows?: string; edits: readonly Edit[] }>;
+
+const NEAR = 'expect(box.right).toBeCloseTo(box.width - 16, 1);';
+const EXACT: Edit = [ROWS, NEAR, 'expect(box.right).toBe(box.width - 16);'];
+const WIDTH: Edit = [STYLES, INSET, `${INSET}  inline-size: 328.9px;\n`];
+const LONG: Omit<Run, 'name'> = {
+  rows: 'PK3:|PK10:',
+  edits: [
+    [ROWS, "describe('PK3: the popover', () => {", "describe('PK3: the popover', { repeats: 19 }, () => {"],
+    [ROWS, "describe('PK10: swatches', () => {", "describe('PK10: swatches', { repeats: 19 }, () => {"],
+  ],
+};
+const REPEAT: Edit = [ROWS, `it('${TITLE}', async`, `it('${TITLE}', { repeats: 99 }, async`];
+
+const RUNS: readonly Run[] = [
+  { name: 'unmutated, 100 times', edits: [REPEAT] },
+  {
+    name: 'exact: the comparison of 8dd7f0be2, 100 times',
+    edits: [REPEAT, EXACT],
+  },
+  { name: 'width: the popover 328.9px wide', edits: [WIDTH] },
+  { name: 'width, exact: the same, with the comparison of 8dd7f0be2', edits: [WIDTH, EXACT] },
+  { name: 'M-17: 17px from the inline end', edits: [[STYLES, INSET, INSET.replace('16px', '17px')]] },
+  { name: 'M-15: 15px from the inline end', edits: [[STYLES, INSET, INSET.replace('16px', '15px')]] },
+  { name: 'M-start: at the inline start', edits: [[STYLES, INSET, INSET.replace('auto 16px', '16px auto')]] },
+  ...[1, 2, 3, 4].map((n) => ({ name: `long ${n}: each row of PK3 and PK10 20 times`, ...LONG })),
+];
+
+const [, , ENGINES, ONLY = ''] = process.argv;
+for (const { name, rows = TITLE, edits } of RUNS) {
+  if (!name.startsWith(ONLY)) continue;
+  const originals = new Map<string, string>();
+  try {
+    for (const [file, old, next] of edits) {
+      const path = `${SITE}/${file}`;
+      const current = await readFile(path, 'utf8');
+      if (current.split(old).length !== 2) throw new Error(`${file}: anchor not once: ${old}`);
+      if (!originals.has(path)) originals.set(path, current);
+      await writeFile(path, current.replace(old, () => next));
+    }
+    const { code, output } = await run('aube', ['exec', 'just', 'test', ROWS, '-t', `'${rows}'`], {
+      cwd: SITE, env: { ...process.env, MX_TEST_ENGINES: ENGINES }, maxBuffer: 64 * 1024 * 1024,
+    }).then(({ stdout }) => ({ code: 0, output: stdout }),
+      (error: { code: number; stdout: string; stderr: string }) => ({ code: error.code, output: error.stdout + error.stderr }));
+    const lines = new Map<string, number>();
+    for (const [line] of output.matchAll(/^ FAIL .*$|^\w*Error: .*$/gmu)) lines.set(line.trim(), (lines.get(line.trim()) ?? 0) + 1);
+    console.log(`== [${ENGINES}] ${name}\nexit ${code}; ${output.match(/^\s+Tests\s+.*$/mu)?.[0].trim() ?? output.slice(-3000)}`);
+    for (const [line, count] of lines) console.log(`${count} x ${line}`);
+  } finally {
+    await Promise.all([...originals].map(([path, text]) => writeFile(path, text)));
+  }
+}

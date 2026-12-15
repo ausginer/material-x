@@ -1,0 +1,79 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button-group/button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/switch-button.ts';
+import '../src/button/switch-icon-button.ts';
+import '../src/chip/filter-chip.ts';
+
+const tick = () => new Promise((resolve) => setTimeout(resolve, 50));
+const TAGS = ['mx-button', 'mx-icon-button', 'mx-switch-button', 'mx-switch-icon-button', 'mx-filter-chip'];
+
+function record(name: string, fn: () => unknown) {
+  it(name, async () => {
+    const value = await fn();
+    console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+  });
+}
+
+const mark = (e: Event) =>
+  (e.defaultPrevented ? ' cancelled' : '') + (e.type === 'click' ? (e.isTrusted ? ' trusted' : '') + ((e as MouseEvent).detail ? ' detail' : '') : '');
+
+// A form around a label and a host; "above" is a capture listener on the form.
+async function scene(tag: string, type: string, how: string, cancel: 'none' | 'first' | 'host', disabledBy = 'none') {
+  const form = document.createElement('form');
+  const label = document.createElement('label');
+  const el = document.createElement(tag);
+  label.htmlFor = 'probe-739';
+  label.textContent = 'label text';
+  el.id = 'probe-739';
+  el.textContent = 'host text';
+  if (tag === 'mx-button' || tag === 'mx-icon-button') el.setAttribute('type', type);
+  let holder: HTMLElement = el;
+  if (disabledBy === 'own') el.toggleAttribute('disabled', true);
+  if (disabledBy === 'fieldset' || disabledBy === 'group') {
+    holder = document.createElement(disabledBy === 'group' ? 'mx-button-group' : 'fieldset');
+    holder.toggleAttribute('disabled', true);
+    holder.append(el);
+  }
+  form.append(label, holder);
+  document.body.append(form);
+  await tick();
+  const seen: string[] = [];
+  form.addEventListener('submit', (e) => { e.preventDefault(); seen.push('submit'); });
+  form.addEventListener('reset', () => seen.push('reset'));
+  let done = false;
+  form.addEventListener('click', (e) => {
+    if (e.target !== el) return;
+    seen.push('above' + mark(e));
+    if (cancel === 'first' && !done) { done = true; e.preventDefault(); }
+  }, { capture: true });
+  for (const t of ['click', 'input', 'change']) el.addEventListener(t, (e) => {
+    seen.push('host ' + t + mark(e));
+    if (cancel === 'host' && t === 'click') e.preventDefault();
+  });
+  form.addEventListener('click', (e) => { if (e.target === el) seen.push('bubble' + mark(e)); });
+  if (how === 'click()') el.click();
+  else if (how === 'dispatchEvent()') el.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true, detail: 3 }));
+  else if (how === 'label.click()') label.click();
+  else if (how === 'label press') await userEvent.click(label);
+  else if (how === 'press') await userEvent.click(el);
+  else if (how === 'Enter') { el.focus(); await userEvent.keyboard('{Enter}'); }
+  await tick();
+  form.remove();
+  return seen;
+}
+
+for (const tag of TAGS) {
+  for (const how of ['click()', 'dispatchEvent()', 'label.click()', 'label press', 'press', 'Enter'])
+    for (const cancel of ['none', 'first', 'host'] as const)
+      record(tag + ' | ' + how + ' | cancelled by: ' + cancel, () => scene(tag, 'submit', how, cancel));
+  for (const by of tag === 'mx-filter-chip' ? ['own', 'fieldset'] : ['own', 'fieldset', 'group'])
+    for (const how of ['click()', 'dispatchEvent()', 'label.click()'])
+      for (const cancel of ['none', 'first'] as const)
+        record(tag + ' | disabled by ' + by + ' | ' + how + ' | cancelled by: ' + cancel, () => scene(tag, 'submit', how, cancel, by));
+}
+for (const tag of ['mx-button', 'mx-icon-button'])
+  for (const cancel of ['none', 'first', 'host'] as const)
+    record(tag + ' type reset | click() | cancelled by: ' + cancel, () => scene(tag, 'reset', 'click()', cancel));

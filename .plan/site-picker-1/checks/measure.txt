@@ -1,0 +1,12 @@
+components/index.html, before                             189239 B   13348 B gz
+components/index.html, after                              212896 B   14553 B gz
+head inline script, before                                   218 B     173 B gz
+head inline script, after                                   1860 B     746 B gz
+index.html, before                                        189194 B   13319 B gz
+index.html, after                                         212851 B   14519 B gz
+
+Requested by the first press:
+  _astro/picker.BOh5TzxQ.js                                16648 B    5642 B gz
+  _astro/switch-button.C5AGe0-x.js                          6145 B    2041 B gz
+  schemes.json                                             14113 B    3693 B gz
+  total                                                    36906 B   11376 B gz

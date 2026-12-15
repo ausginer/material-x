@@ -4,11 +4,11 @@ import { SCHEME_KEY } from './apply-stored-scheme.ts';
 
 type Scheme = 'light' | 'dark';
 
+/** A control of the scheme choice: the top bar's switch, or the picker's. */
+type SchemeControl = Pick<SwitchIconButton, 'checked' | 'addEventListener'>;
+
 const root = document.documentElement;
 const systemQuery = matchMedia('(prefers-color-scheme: dark)');
-const toggle = document.querySelector<SwitchIconButton>(
-  'mx-switch-icon-button.scheme',
-)!;
 
 function toScheme(isDark: boolean): Scheme {
   return isDark ? 'dark' : 'light';
@@ -37,16 +37,12 @@ effect(() => {
   }
 });
 
-effect(() => {
-  toggle.checked = scheme.value === 'dark';
-});
-
 /*
- * Pressing the switch chooses the other scheme. A choice equal to the system's
+ * Pressing a control chooses the other scheme. A choice equal to the system's
  * setting is removed rather than stored, so the page follows the system again
  * (`repo:RD-48` property 4). Without storage the choice holds for the visit.
  */
-toggle.addEventListener('change', () => {
+function chooseOther(): void {
   const next: Scheme = scheme.value === 'dark' ? 'light' : 'dark';
   const stored = next === system.value ? undefined : next;
 
@@ -61,4 +57,20 @@ toggle.addEventListener('change', () => {
   } catch {
     // Without storage the choice holds for the visit.
   }
-});
+}
+
+/**
+ * Makes `control` one more control of the one scheme choice (`repo:RD-109`
+ * property 1): it shows the scheme in effect, and pressing it chooses the
+ * other, as pressing any other control does.
+ */
+export function bindSchemeControl(control: SchemeControl): void {
+  effect(() => {
+    control.checked = scheme.value === 'dark';
+  });
+  control.addEventListener('change', chooseOther);
+}
+
+bindSchemeControl(
+  document.querySelector<SwitchIconButton>('mx-switch-icon-button.scheme')!,
+);

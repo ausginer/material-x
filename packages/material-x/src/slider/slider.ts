@@ -5,10 +5,8 @@ import {
   useAttributes,
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
-import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
@@ -318,84 +316,81 @@ export default class Slider extends SliderConstructor {
         ? null
         : ([...innards.labels] as HTMLLabelElement[]);
     });
-    useSlot(this, labelSlot, resolveReferences);
+    labelSlot.addEventListener('slotchange', resolveReferences);
 
-    useEvents(
-      this,
-      {
-        focus: resolveReferences,
-        input: (event) => {
-          if (press === 'pressed') {
-            press = 'held';
-            event.stopImmediatePropagation();
-          } else if (
-            press === 'cancelled' &&
-            // Firefox puts back the number that it had at the press, which the
-            // bounds may have changed since.
-            (input.value === pressedValue || input.value === this.#shown)
-          ) {
-            event.stopImmediatePropagation();
-            this.#write();
-          } else {
-            press = 'idle';
-            isUncommitted = true;
-            this.#requested = input.valueAsNumber;
-            this.#sync();
-          }
-        },
-        change: () => {
-          // Chromium fires it at the lift after the cancel if a script wrote.
-          if (press !== 'cancelled') {
-            reportHeld();
-            commit();
-          }
-        },
-        // A key after a cancelled press is the user's.
-        keydown: () => {
-          if (press === 'cancelled') {
-            press = 'idle';
-          }
-        },
-        pointerdown: ({ button, isPrimary, pointerId, pointerType }) => {
-          // The tracking and the look ignore another pointer, and the range
-          // doesn't. A primary pointer's press begins anew, in case a release
-          // was missed.
-          if (pointer === null || isPrimary) {
-            press = pointerType === 'mouse' ? 'idle' : 'pressed';
-            pointer = pointerId;
-            pressedValue = input.value;
-            isUncommitted = false;
-            setPressed(button === 0);
-          }
-        },
-        pointermove: ({ pointerId }) => {
-          if (press === 'pressed' && pointerId === pointer) {
-            press = 'idle';
-          }
-        },
-        pointerup: ({ pointerId }) => {
-          if (pointerId === pointer) {
-            reportHeld();
-            press = 'idle';
-            pointer = null;
-            setPressed(false);
-          }
-        },
-        // The browser took the press for a scroll, or the system took a slide.
-        pointercancel: ({ pointerId }) => {
-          if (pointerId === pointer) {
-            endPress();
-            press = 'cancelled';
-            pointer = null;
-
-            if (isUncommitted) {
-              commit();
-            }
-          }
-        },
+    input.addEventListener('focus', resolveReferences);
+    input.addEventListener('input', (event) => {
+      if (press === 'pressed') {
+        press = 'held';
+        event.stopImmediatePropagation();
+      } else if (
+        press === 'cancelled' &&
+        // Firefox puts back the number that it had at the press, which the
+        // bounds may have changed since.
+        (input.value === pressedValue || input.value === this.#shown)
+      ) {
+        event.stopImmediatePropagation();
+        this.#write();
+      } else {
+        press = 'idle';
+        isUncommitted = true;
+        this.#requested = input.valueAsNumber;
+        this.#sync();
+      }
+    });
+    input.addEventListener('change', () => {
+      // Chromium fires it at the lift after the cancel if a script wrote.
+      if (press !== 'cancelled') {
+        reportHeld();
+        commit();
+      }
+    });
+    // A key after a cancelled press is the user's.
+    input.addEventListener('keydown', () => {
+      if (press === 'cancelled') {
+        press = 'idle';
+      }
+    });
+    input.addEventListener(
+      'pointerdown',
+      ({ button, isPrimary, pointerId, pointerType }) => {
+        // The tracking and the look ignore another pointer, and the range
+        // doesn't. A primary pointer's press begins anew, in case a release
+        // was missed.
+        if (pointer === null || isPrimary) {
+          press = pointerType === 'mouse' ? 'idle' : 'pressed';
+          pointer = pointerId;
+          pressedValue = input.value;
+          isUncommitted = false;
+          setPressed(button === 0);
+        }
       },
-      input,
     );
+    input.addEventListener('pointermove', ({ pointerId }) => {
+      if (press === 'pressed' && pointerId === pointer) {
+        press = 'idle';
+      }
+    });
+    input.addEventListener('pointerup', ({ pointerId }) => {
+      if (pointerId === pointer) {
+        reportHeld();
+        press = 'idle';
+        pointer = null;
+        setPressed(false);
+      }
+    });
+    // The browser took the press for a scroll, or the system took a slide.
+    input.addEventListener('pointercancel', ({ pointerId }) => {
+      if (pointerId === pointer) {
+        endPress();
+        press = 'cancelled';
+        pointer = null;
+
+        if (isUncommitted) {
+          commit();
+        }
+      }
+    });
   }
 
   override get value(): number {

@@ -1,0 +1,73 @@
+/*
+ * The mutations of the remediation of #732's recheck, in one engine: R1, R5
+ * and M-close for its three findings, and the earlier M-pointer again. Each is
+ * written into the source, the rows run in the engine named by the first
+ * argument (`just test` builds the site), and the file restored. Run from the
+ * repository's root, on a clean tree:
+ * node recheck-remediation-mutations.ts <chromium|firefox|webkit> [name prefix]
+ */
+import { execFile } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
+const SITE = 'packages/site';
+
+type Edit = readonly [file: string, old: string, next: string];
+type Mutation = Readonly<{ name: string; rows: string; edits: readonly Edit[] }>;
+
+const MUTATIONS: readonly Mutation[] = [
+  {
+    name: "M-close (PK10): the popover's toggle doesn't remove .keyed",
+    rows: 'PK10:',
+    edits: [['src/picker/picker.ts', "  popover.addEventListener('toggle', unkey);\n", '']],
+  },
+  {
+    name: "M-pointer (PK10): the press doesn't remove .keyed",
+    rows: 'PK10:',
+    edits: [['src/picker/picker.ts', "  seeds.addEventListener('pointerdown', unkey);\n", '']],
+  },
+  {
+    name: 'R5 (PK8): the count of names not compared',
+    rows: 'PK8:',
+    edits: [['src/theme/apply-stored-theme.ts', '          names.length !== expected.length ||\n', '']],
+  },
+  {
+    name: 'R1 (PK3): Escape returns no focus to the palette icon',
+    rows: 'PK3:',
+    edits: [['src/picker/palette.ts', '    palette.focus();\n', '']],
+  },
+];
+
+const REVIEW_MUTATIONS: readonly Mutation[] = [];
+
+async function apply(edits: readonly Edit[]): Promise<Map<string, string>> {
+  const originals = new Map<string, string>();
+  for (const [file, old, next] of edits) {
+    const path = `${SITE}/${file}`;
+    const current = await readFile(path, 'utf8');
+    if (!originals.has(path)) originals.set(path, current);
+    if (current.split(old).length !== 2) throw new Error(`${file}: anchor not once: ${old}`);
+    await writeFile(path, current.replace(old, () => next));
+  }
+  return originals;
+}
+
+const ENGINE = process.argv[2]!;
+const ONLY = process.argv[3];
+for (const { name, rows, edits } of [...MUTATIONS, ...REVIEW_MUTATIONS]) {
+  if (ONLY && !name.startsWith(ONLY)) continue;
+  const originals = await apply(edits);
+  try {
+    const result = await run('aube', ['exec', 'just', 'test', 'tests/rows/picker.node.test.ts', '-t', rows], {
+      cwd: SITE, env: { ...process.env, MX_TEST_ENGINES: ENGINE }, maxBuffer: 64 * 1024 * 1024,
+    }).then(({ stdout }) => ({ code: 0, output: stdout }),
+      (error: { code: number; stdout: string; stderr: string }) => ({ code: error.code, output: error.stdout + error.stderr }));
+    const failed = [...result.output.matchAll(/^ FAIL .*$/gmu)].map(([line]) => line.trim());
+    const summary = result.output.match(/^\s+Tests\s+.*$/mu)?.[0].trim();
+    console.log(`== [${ENGINE}] ${name}\nexit ${result.code}; ${summary ?? 'no summary'}`);
+    console.log(failed.length > 0 ? failed.join('\n') + '\n' + result.output.slice(-3000) : result.output.slice(-600));
+  } finally {
+    await Promise.all([...originals].map(([path, text]) => writeFile(path, text)));
+  }
+}

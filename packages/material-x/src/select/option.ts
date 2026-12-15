@@ -1,6 +1,5 @@
 import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
-import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
@@ -87,10 +86,10 @@ export default class Option extends OptionConstructor {
     // property 9, an exception to `repo:RD-125` property 2).
     const text = new MutationObserver(() => notify?.());
 
-    useSlot(this, this.#slot, (_, nodes) => {
+    this.#slot.addEventListener('slotchange', () => {
       text.disconnect();
 
-      for (const node of nodes) {
+      for (const node of this.#slot.assignedNodes()) {
         text.observe(node, {
           characterData: true,
           childList: true,

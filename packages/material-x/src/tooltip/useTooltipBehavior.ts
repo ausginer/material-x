@@ -1,4 +1,3 @@
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { use, type ControlledElement } from '@ydinjs/core/element.js';
 import { nativeElements } from '../core/utils/nativeElements.ts';
 
@@ -172,122 +171,115 @@ export function useTooltipBehavior(
     },
   });
 
-  useEvents(host, {
-    pointerover: ({ pointerType }) => {
-      if (pointerType === 'touch' || hovering || !isTransient()) {
-        return;
-      }
+  host.addEventListener('pointerover', ({ pointerType }) => {
+    if (pointerType === 'touch' || hovering || !isTransient()) {
+      return;
+    }
 
-      hovering = true;
+    hovering = true;
+    update();
+
+    if (!isOpen()) {
+      showTimer = setTimeout(show, HOVER_DELAY);
+    }
+  });
+  // A pointer that moves to an element of the anchor or the tooltip, which
+  // are the host's children or, retargeted, the host, still hovers.
+  host.addEventListener('pointerout', ({ relatedTarget }) => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    if (hovering && !host.contains(relatedTarget as Node | null)) {
+      hovering = false;
+      clearTimeout(showTimer);
       update();
+    }
+  });
+  // The anchor's focus shows the tooltip when its native element, which a
+  // host without a box registers because the host never matches it, or the
+  // anchor matches `:focus-visible`. Focus in the tooltip keeps it open.
+  host.addEventListener('focusin', ({ target }) => {
+    if (!isTransient()) {
+      return;
+    }
 
-      if (!isOpen()) {
-        showTimer = setTimeout(show, HOVER_DELAY);
-      }
-    },
-    // A pointer that moves to an element of the anchor or the tooltip, which
-    // are the host's children or, retargeted, the host, still hovers.
-    pointerout: ({ relatedTarget }) => {
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      if (hovering && !host.contains(relatedTarget as Node | null)) {
-        hovering = false;
-        clearTimeout(showTimer);
-        update();
-      }
-    },
-    // The anchor's focus shows the tooltip when its native element, which a
-    // host without a box registers because the host never matches it, or the
-    // anchor matches `:focus-visible`. Focus in the tooltip keeps it open.
-    focusin: ({ target }) => {
-      if (!isTransient()) {
-        return;
-      }
+    focused =
+      !isInAnchor(target) ||
+      (nativeElements.get(anchor!) ?? anchor!).matches(':focus-visible');
+    update();
 
-      focused =
-        !isInAnchor(target) ||
-        (nativeElements.get(anchor!) ?? anchor!).matches(':focus-visible');
+    if (focused) {
+      show();
+    }
+  });
+  host.addEventListener('focusout', ({ relatedTarget }) => {
+    // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+    if (!host.contains(relatedTarget as Node | null)) {
+      focused = false;
       update();
+    }
+  });
+  host.addEventListener('pointerdown', ({ pointerType, target }) => {
+    if (!isInAnchor(target)) {
+      return;
+    }
 
-      if (focused) {
+    openAtPress = isOpen();
+    held = false;
+
+    if (pointerType === 'touch' && isTransient()) {
+      touching = true;
+      update();
+      showTimer = setTimeout(() => {
+        held = true;
+        show();
+      }, LONG_PRESS);
+    }
+  });
+  host.addEventListener('pointerup', endTouch);
+  host.addEventListener('pointercancel', endTouch);
+  // A long press doesn't click the anchor, and the click doesn't close the
+  // tooltip that the long press showed as a press outside it. A shorter
+  // touch's click reaches the anchor. The listener isn't passive, as no
+  // `touchend` listener on an element is by default.
+  host.addEventListener('touchend', (event) => {
+    if (held) {
+      held = false;
+      event.preventDefault();
+    }
+  });
+  // A click from the keyboard has no press, and reads the open state. A
+  // tooltip that is out of the document can't be shown.
+  host.addEventListener('click', ({ target }) => {
+    const wasOpen = openAtPress ?? isOpen();
+    openAtPress = undefined;
+
+    if (!isTransient() && isInAnchor(target)) {
+      if (wasOpen) {
+        close();
+      } else if (host.isConnected) {
         show();
       }
-    },
-    focusout: ({ relatedTarget }) => {
-      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-      if (!host.contains(relatedTarget as Node | null)) {
-        focused = false;
-        update();
-      }
-    },
-    pointerdown: ({ pointerType, target }) => {
-      if (!isInAnchor(target)) {
-        return;
-      }
-
-      openAtPress = isOpen();
-      held = false;
-
-      if (pointerType === 'touch' && isTransient()) {
-        touching = true;
-        update();
-        showTimer = setTimeout(() => {
-          held = true;
-          show();
-        }, LONG_PRESS);
-      }
-    },
-    pointerup: endTouch,
-    pointercancel: endTouch,
-    // A long press doesn't click the anchor, and the click doesn't close the
-    // tooltip that the long press showed as a press outside it. A shorter
-    // touch's click reaches the anchor. The listener isn't passive, as no
-    // `touchend` listener on an element is by default.
-    touchend: (event) => {
-      if (held) {
-        held = false;
-        event.preventDefault();
-      }
-    },
-    // A click from the keyboard has no press, and reads the open state.
-    click: ({ target }) => {
-      const wasOpen = openAtPress ?? isOpen();
-      openAtPress = undefined;
-
-      if (!isTransient() && isInAnchor(target)) {
-        if (wasOpen) {
-          close();
-        } else {
-          show();
-        }
-      }
-    },
+    }
   });
 
-  useEvents(
-    host,
-    {
-      // The popover's `toggle` doesn't reach the host. A tooltip removed from
-      // the document while open closes with no `close`.
-      beforetoggle: ({ newState }) => {
-        if (
-          newState === 'closed' &&
-          [...textSlots, ...actionSlots].some((slot) =>
-            slot
-              .assignedElements()
-              .some((element) => element.matches(':focus-within')),
-          )
-        ) {
-          anchor?.focus();
-        }
-      },
-      toggle: ({ newState }) => {
-        if (newState === 'closed' && host.isConnected) {
-          host.dispatchEvent(new Event('close'));
-        }
-      },
-    },
-    popover,
-  );
+  // The popover's `toggle` doesn't reach the host. A tooltip removed from
+  // the document while open closes with no `close`.
+  popover.addEventListener('beforetoggle', ({ newState }) => {
+    if (
+      newState === 'closed' &&
+      [...textSlots, ...actionSlots].some((slot) =>
+        slot
+          .assignedElements()
+          .some((element) => element.matches(':focus-within')),
+      )
+    ) {
+      anchor?.focus();
+    }
+  });
+  popover.addEventListener('toggle', ({ newState }) => {
+    if (newState === 'closed' && host.isConnected) {
+      host.dispatchEvent(new Event('close'));
+    }
+  });
 
   return { isOpen, show, close };
 }

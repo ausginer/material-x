@@ -1,4 +1,3 @@
-import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   type ControlledElement,
   internals,
@@ -104,15 +103,17 @@ export function useListItemBehavior(
     },
   });
 
-  useSlot(host, lead, (_, nodes) => {
+  lead.addEventListener('slotchange', () => {
     toggleState(
       internals(host),
       'lead-large',
-      nodes.some((n) => n instanceof HTMLElement && 'large' in n.dataset),
+      lead
+        .assignedNodes()
+        .some((n) => n instanceof HTMLElement && 'large' in n.dataset),
     );
     item?.update();
   });
 
-  useSlot(host, trail, () => item?.update());
-  useSlot(host, actions, () => item?.update());
+  trail.addEventListener('slotchange', () => item?.update());
+  actions.addEventListener('slotchange', () => item?.update());
 }

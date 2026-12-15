@@ -1,0 +1,94 @@
+A click aimed at the host: the architect's reading of 2026-12-15, at e8468b3c9.
+
+Source: ../probes/host-click.browser.test.ts.txt, placed as
+packages/material-x/tests/zz-arch-739-probe.browser.test.ts and run with
+MX_TEST_ENGINES=<engine> aube exec just test <file> --silent=false, then removed.
+
+Each line is PROBE <engine> | <case> | <what the listeners saw, in order>.
+"above" is a capture listener on the form around the host, "host" a listener on
+the host, "bubble" a bubbling listener on the form, "submit" the form's submit.
+probe-head is a host with a native button, the head's useClickActivation and
+useFormActivation. probe-ruled has the same, but its click listener leaves a
+click that is already cancelled alone (RD-176 property 8.2). probe-plain is a
+form-associated element with no listener of its own.
+
+PROBE chromium | mx-button: cancelled above the host in capture, the first click only | ["above","host click","bubble","submit"]
+PROBE chromium | mx-button: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE chromium | mx-icon-button: cancelled above the host in capture, the first click only | ["above","host click","bubble","submit"]
+PROBE chromium | mx-icon-button: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE chromium | mx-switch-button: cancelled above the host in capture, the first click only | ["above","host click","bubble","host input","host change"]
+PROBE chromium | mx-switch-button: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE chromium | mx-filter-chip: cancelled above the host in capture, the first click only | ["above","host click","bubble","host input","host change"]
+PROBE chromium | mx-filter-chip: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE chromium | mx-input-chip: cancelled above the host in capture, the first click only | ["above","host click","bubble"]
+PROBE chromium | mx-input-chip: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE chromium | mx-checkbox: cancelled above the host in capture, the first click only | ["above","host click cancelled","bubble cancelled"]
+PROBE chromium | mx-checkbox: cancelled above the host in capture, every click | ["above","host click cancelled","bubble cancelled"]
+PROBE chromium | probe-head: cancelled above the host in capture, the first click only | ["above","host click","bubble","submit"]
+PROBE chromium | probe-head: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE chromium | probe-ruled: cancelled above the host in capture, the first click only | ["above","host click cancelled","bubble cancelled"]
+PROBE chromium | probe-ruled: cancelled above the host in capture, every click | ["above","host click cancelled","bubble cancelled"]
+PROBE chromium | mx-button disabled by group, click() | ["above"]
+PROBE chromium | mx-button disabled by group, dispatchEvent() | ["above"]
+PROBE chromium | mx-button disabled by group, cancelled above | ["above"]
+PROBE chromium | mx-icon-button disabled by group, click() | ["above"]
+PROBE chromium | mx-icon-button disabled by group, dispatchEvent() | ["above"]
+PROBE chromium | mx-icon-button disabled by group, cancelled above | ["above"]
+PROBE chromium | probe-plain: a person's press on its <label for>, at the host | [{"trusted":true,"detail":1,"at":true,"shift":false}]
+PROBE chromium | mx-button: a person's press on its <label for>, at the host | [{"trusted":false,"detail":0,"at":false,"shift":false}]
+PROBE chromium | mx-checkbox: a person's press on its <label for>, at the host | [{"trusted":false,"detail":0,"at":false,"shift":false}]
+Tests  25 passed (25)
+
+PROBE firefox | mx-button: cancelled above the host in capture, the first click only | ["above","host click","bubble","submit"]
+PROBE firefox | mx-button: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE firefox | mx-icon-button: cancelled above the host in capture, the first click only | ["above","host click","bubble","submit"]
+PROBE firefox | mx-icon-button: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE firefox | mx-switch-button: cancelled above the host in capture, the first click only | ["above","host click","bubble","host input","host change"]
+PROBE firefox | mx-switch-button: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE firefox | mx-filter-chip: cancelled above the host in capture, the first click only | ["above","host click","bubble","host input","host change"]
+PROBE firefox | mx-filter-chip: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE firefox | mx-input-chip: cancelled above the host in capture, the first click only | ["above","host click","bubble"]
+PROBE firefox | mx-input-chip: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE firefox | mx-checkbox: cancelled above the host in capture, the first click only | ["above","host click cancelled","bubble cancelled"]
+PROBE firefox | mx-checkbox: cancelled above the host in capture, every click | ["above","host click cancelled","bubble cancelled"]
+PROBE firefox | probe-head: cancelled above the host in capture, the first click only | ["above","host click","bubble","submit"]
+PROBE firefox | probe-head: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE firefox | probe-ruled: cancelled above the host in capture, the first click only | ["above","host click cancelled","bubble cancelled"]
+PROBE firefox | probe-ruled: cancelled above the host in capture, every click | ["above","host click cancelled","bubble cancelled"]
+PROBE firefox | mx-button disabled by group, click() | ["above"]
+PROBE firefox | mx-button disabled by group, dispatchEvent() | ["above"]
+PROBE firefox | mx-button disabled by group, cancelled above | ["above"]
+PROBE firefox | mx-icon-button disabled by group, click() | ["above"]
+PROBE firefox | mx-icon-button disabled by group, dispatchEvent() | ["above"]
+PROBE firefox | mx-icon-button disabled by group, cancelled above | ["above"]
+PROBE firefox | probe-plain: a person's press on its <label for>, at the host | [{"trusted":true,"detail":1,"at":true,"shift":false}]
+PROBE firefox | mx-button: a person's press on its <label for>, at the host | [{"trusted":false,"detail":0,"at":false,"shift":false}]
+PROBE firefox | mx-checkbox: a person's press on its <label for>, at the host | [{"trusted":false,"detail":0,"at":false,"shift":false}]
+Tests  25 passed (25)
+
+PROBE webkit | mx-button: cancelled above the host in capture, the first click only | ["above","host click","bubble","submit"]
+PROBE webkit | mx-button: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE webkit | mx-icon-button: cancelled above the host in capture, the first click only | ["above","host click","bubble","submit"]
+PROBE webkit | mx-icon-button: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE webkit | mx-switch-button: cancelled above the host in capture, the first click only | ["above","host click","bubble","host input","host change"]
+PROBE webkit | mx-switch-button: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE webkit | mx-filter-chip: cancelled above the host in capture, the first click only | ["above","host click","bubble","host input","host change"]
+PROBE webkit | mx-filter-chip: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE webkit | mx-input-chip: cancelled above the host in capture, the first click only | ["above","host click","bubble"]
+PROBE webkit | mx-input-chip: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE webkit | mx-checkbox: cancelled above the host in capture, the first click only | ["above","host click cancelled","bubble cancelled"]
+PROBE webkit | mx-checkbox: cancelled above the host in capture, every click | ["above","host click cancelled","bubble cancelled"]
+PROBE webkit | probe-head: cancelled above the host in capture, the first click only | ["above","host click","bubble","submit"]
+PROBE webkit | probe-head: cancelled above the host in capture, every click | ["above","above","host click cancelled","bubble cancelled"]
+PROBE webkit | probe-ruled: cancelled above the host in capture, the first click only | ["above","host click cancelled","bubble cancelled"]
+PROBE webkit | probe-ruled: cancelled above the host in capture, every click | ["above","host click cancelled","bubble cancelled"]
+PROBE webkit | mx-button disabled by group, click() | ["above"]
+PROBE webkit | mx-button disabled by group, dispatchEvent() | ["above"]
+PROBE webkit | mx-button disabled by group, cancelled above | ["above"]
+PROBE webkit | mx-icon-button disabled by group, click() | ["above"]
+PROBE webkit | mx-icon-button disabled by group, dispatchEvent() | ["above"]
+PROBE webkit | mx-icon-button disabled by group, cancelled above | ["above"]
+PROBE webkit | probe-plain: a person's press on its <label for>, at the host | [{"trusted":true,"detail":0,"at":true,"shift":false}]
+PROBE webkit | mx-button: a person's press on its <label for>, at the host | [{"trusted":false,"detail":0,"at":false,"shift":false}]
+PROBE webkit | mx-checkbox: a person's press on its <label for>, at the host | [{"trusted":false,"detail":0,"at":false,"shift":false}]
+Tests  25 passed (25)

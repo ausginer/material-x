@@ -1,0 +1,44 @@
+#732 third recheck at 8dd7f0be2, slot b, by the reviewer on 2026-12-15: the unmutated rows that failed in long runs.
+
+== PK10's reopening row alone, 100 times in each engine, DEBUG=pw:api
+firefox, chromium and webkit: 1 passed each (100 of 100)
+
+== PK3's and PK10's rows, each 20 times, DEBUG=pw:api, five runs. 260 pages in each run.
+run 1 firefox: 1 failed | 12 passed. PK3 "should be below the top app bar at the inline end at 1280px" (1st repeat):
+  AssertionError: expected 1263.9999694824219 to be 1264 // Object.is equality, at expect(box.right).toBe(box.width - 16)
+run 2 chromium: 1 failed | 12 passed. PK10's reopening row (9th repeat): Test timed out in 30000ms.
+run 3 firefox: 2 failed | 11 passed. PK3's 1280px row (11th and 13th repeats), the same assertion and value. PK10's ring row (6th, 7th and
+  8th repeats): Test timed out in 30000ms.
+run 4 chromium: 13 passed
+run 5 firefox: 13 passed
+
+== The steps of those runs that took over 3 s. "goto N" is the run's Nth page. Every one is in page.goto.
+long-1-firefox.txt goto 186 20.6 s after:   navigated to "http://127.0.0.1:34323/material-x/components/" | next:   "domcontentloaded" event fired
+long-1-firefox.txt pages 260
+long-2-chromium.txt goto 117 7.4 s after:   navigated to "http://127.0.0.1:41537/material-x/components/" | next:   "domcontentloaded" event fired
+long-2-chromium.txt goto 230 29.9 s after:   navigated to "http://127.0.0.1:41537/material-x/components/" | next: => browser.newContext started
+long-2-chromium.txt pages 260
+long-3-firefox.txt goto 185 19.6 s after:   navigated to "http://127.0.0.1:34627/material-x/components/" | next:   "domcontentloaded" event fired
+long-3-firefox.txt goto 186 18.9 s after:   "networkidle" event fired | next:   "domcontentloaded" event fired
+long-3-firefox.txt goto 186 3.3 s after:   "domcontentloaded" event fired | next:   "load" event fired
+long-3-firefox.txt goto 187 19.7 s after:   navigated to "http://127.0.0.1:34627/material-x/components/" | next:   "domcontentloaded" event fired
+long-3-firefox.txt goto 187 10.2 s after:   "domcontentloaded" event fired | next: => browser.newContext started
+long-3-firefox.txt goto 188 29.9 s after:   navigated to "http://127.0.0.1:34627/material-x/components/" | next: => browser.newContext started
+long-3-firefox.txt goto 189 28.9 s after:   "networkidle" event fired | next: => browser.newContext started
+long-3-firefox.txt pages 260
+long-4-chromium.txt goto 133 11.4 s after:   navigated to "http://127.0.0.1:37241/material-x/components/" | next:   "domcontentloaded" event fired
+long-4-chromium.txt goto 164 11.5 s after:   navigated to "http://127.0.0.1:37241/material-x/components/" | next:   "domcontentloaded" event fired
+long-4-chromium.txt goto 178 20.7 s after:   navigated to "http://127.0.0.1:37241/material-x/components/" | next:   "domcontentloaded" event fired
+long-4-chromium.txt pages 260
+long-5-firefox.txt goto 86 8.7 s after:   navigated to "http://127.0.0.1:34271/material-x/components/" | next:   "domcontentloaded" event fired
+long-5-firefox.txt pages 260
+== P20, 400 loads of /components/ in fresh contexts, with each request's time
+PROBE [firefox] P20 load 204: 39428 ms, loaded; slowest: [[19862,"https://fonts.gstatic.com/l/font?kit=kJF4BvYX7BgnkSrUwT8OhrdQw4oELdPIe"],[19861,"https://fonts.gstatic.com/s/robotoflex/v31/NaNNepOXO_NexZs0b5QrzlOHb8w"],[19861,"https://fonts.gstatic.com/s/robotomono/v31/L0xuDF4xlVMF-BfR8bXMIhJHg45"]]
+PROBE [firefox] P20 load 205: 7631 ms, loaded; slowest: [[7341,"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:ops"],[7324,"https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,"],[228,"https://fonts.gstatic.com/s/robotoflex/v31/NaNNepOXO_NexZs0b5QrzlOHb8w"]]
+PROBE [firefox] P20 load 207: 3836 ms, loaded; slowest: [[3582,"https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,"],[3580,"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:ops"],[189,"https://fonts.gstatic.com/s/robotoflex/v31/NaNNepOXO_NexZs0b5QrzlOHb8w"]]
+PROBE [firefox] P20 3/400 loads over 3 s; requests by host {"127.0.0.1":2000,"fonts.googleapis.com":800,"fonts.gstatic.com":2400}
+PROBE [chromium] P20 load 143: 19992 ms, loaded; slowest: [[19766,"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:ops"],[19765,"https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,"],[187,"https://fonts.gstatic.com/s/robotoflex/v31/NaNNepOXO_NexZs0b5QrzlOHb8w"]]
+PROBE [chromium] P20 load 215: 27011 ms, loaded; slowest: [[26793,"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:ops"],[26792,"https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,"],[178,"https://fonts.gstatic.com/s/robotoflex/v31/NaNNepOXO_NexZs0b5QrzlOHb8w"]]
+PROBE [chromium] P20 load 292: 25022 ms, loaded; slowest: [[24735,"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:ops"],[24734,"https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,"],[238,"https://fonts.gstatic.com/s/robotoflex/v31/NaNNepOXO_NexZs0b5QrzlOHb8w"]]
+PROBE [chromium] P20 load 311: 49643 ms, loaded; slowest: [[49595,"https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,"],[49595,"https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:ops"],[16,"http://127.0.0.1:32855/material-x/components/"]]
+PROBE [chromium] P20 4/400 loads over 3 s; requests by host {"127.0.0.1":2000,"fonts.googleapis.com":800,"fonts.gstatic.com":1596}

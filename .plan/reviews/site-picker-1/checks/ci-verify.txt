@@ -1,0 +1,66 @@
+# verify on the reviewed head
+
+run 49043117228 on aaecb81b7dc4c8f79f7468fc9dda3e24b7e4fb77: failure
+  scope: success
+  static: success
+  system-deps (chromium): success
+  system-deps (webkit): success
+  system-deps (firefox): success
+  records: skipped
+  webkit: failure
+  measurements: success
+  firefox: success
+  chromium: success
+  docs: success
+  deploy: skipped
+  verify: failure
+
+## webkit: the site's row files
+
+2026-12-13T00:12:23.7884813Z  ❯  rows/site/webkit  tests/rows/picker.node.test.ts (33 tests | 1 failed) 23559ms
+2026-12-13T00:12:29.1828243Z  ✓  rows/site/webkit  tests/rows/spec-rendering.node.test.ts (16 tests) 2443ms
+2026-12-13T00:12:47.3923722Z  ✓  rows/site/webkit  tests/rows/spec-page.node.test.ts (39 tests) 45545ms
+2026-12-13T00:13:11.5435651Z  ✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (63 tests) 41382ms
+2026-12-13T00:13:15.6664475Z  ✓  rows/site/webkit  tests/rows/chrome.node.test.ts (76 tests) 27669ms
+2026-12-13T00:13:27.8303930Z  ✓  rows/site/webkit  tests/rows/search.node.test.ts (12 tests) 11463ms
+2026-12-13T00:13:28.7070248Z  ✓  rows/site/webkit  tests/rows/spec-files.node.test.ts (12 tests) 163ms
+2026-12-13T00:13:33.6254826Z  ✓  rows/site/webkit  tests/rows/scheme.node.test.ts (7 tests) 4237ms
+2026-12-13T00:13:34.2348581Z  ✓  rows/site/webkit  tests/rows/output.node.test.ts (2 tests) 118ms
+2026-12-13T00:13:38.6809975Z  ✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (34 tests) 26471ms
+2026-12-13T00:13:38.7006905Z  FAIL   rows/site/webkit  tests/rows/picker.node.test.ts > PK10: swatches > should draw a focus ring on an element that is not clipped
+## webkit: the failure
+
+2026-12-13T00:13:38.6999272Z ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+2026-12-13T00:13:38.6999592Z 
+2026-12-13T00:13:38.7006905Z  FAIL   rows/site/webkit  tests/rows/picker.node.test.ts > PK10: swatches > should draw a focus ring on an element that is not clipped
+2026-12-13T00:13:38.7012562Z AssertionError: expected { focusVisible: false, …(2) } to deeply equal { focusVisible: true, …(2) }
+2026-12-13T00:13:38.7013397Z 
+2026-12-13T00:13:38.7013663Z - Expected
+2026-12-13T00:13:38.7014134Z + Received
+2026-12-13T00:13:38.7014369Z 
+2026-12-13T00:13:38.7014611Z @@ -1,10 +1,10 @@
+2026-12-13T00:13:38.7015048Z   {
+2026-12-13T00:13:38.7015626Z -   "focusVisible": true,
+2026-12-13T00:13:38.7016283Z +   "focusVisible": false,
+2026-12-13T00:13:38.7016812Z     "label": {
+2026-12-13T00:13:38.7017358Z       "clipPath": "none",
+2026-12-13T00:13:38.7017999Z -     "outlineStyle": "solid",
+2026-12-13T00:13:38.7018637Z +     "outlineStyle": "none",
+2026-12-13T00:13:38.7167104Z 
+2026-12-13T00:13:38.7179380Z 
+2026-12-13T00:13:38.7193430Z  Test Files  1 failed | 255 passed | 2 skipped (258)
+2026-12-13T00:13:38.7255732Z       Tests  1 failed | 9702 passed | 3 expected fail | 681 skipped (10387)
+2026-12-13T00:13:38.7256763Z    Start at  00:00:55
+## firefox: the site's row files
+
+2026-12-13T00:24:19.7615759Z  ✓  rows/site/firefox  tests/rows/picker.node.test.ts (33 tests) 29318ms
+2026-12-13T00:24:27.0728712Z  ✓  rows/site/firefox  tests/rows/spec-rendering.node.test.ts (16 tests) 4541ms
+2026-12-13T00:24:38.7750240Z  ✓  rows/site/firefox  tests/rows/spec-page.node.test.ts (39 tests) 46260ms
+2026-12-13T00:25:14.5528743Z  ✓  rows/site/firefox  tests/rows/chrome.node.test.ts (76 tests) 35268ms
+2026-12-13T00:25:24.8625654Z  ✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (63 tests) 57160ms
+2026-12-13T00:25:40.1240065Z  ✓  rows/site/firefox  tests/rows/search.node.test.ts (12 tests) 14700ms
+2026-12-13T00:25:40.8325132Z  ✓  rows/site/firefox  tests/rows/spec-files.node.test.ts (12 tests) 111ms
+2026-12-13T00:25:47.3718422Z  ✓  rows/site/firefox  tests/rows/scheme.node.test.ts (7 tests) 6046ms
+2026-12-13T00:25:48.1122833Z  ✓  rows/site/firefox  tests/rows/output.node.test.ts (2 tests) 133ms
+2026-12-13T00:25:49.2788090Z  ✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (34 tests) 34166ms
+2026-12-13T00:25:49.3017549Z  Test Files  257 passed | 1 skipped (258)

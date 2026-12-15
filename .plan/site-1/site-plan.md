@@ -71,9 +71,9 @@ The probe's `.npmrc` keeps the repository's `strictDepBuilds=true`, `useDefaultT
 
 - **S1 needs** W1, W3 and W7. W7 is #546.
 - **S2, `/spec/`,** needs W7's link icon button for the download, and takes the toolbar (J2) if it has landed. It decides the pages' structure, the Markdown variant, `llms.txt` and `manifest.json`, which `RD-51` left open.
-- **S3 and S4** need tabs (W4) for the section bar and the code tabs, and W5 and W6 for the tiles.
+- **S3 and S4** need tabs (W4) for the section bar and the code tabs, and W5 and W6 for the tiles. _(Dated 2026-12-12.)_ S4 puts the picker's recolour bar on Home if S6 has merged first (`RD-170` property 9).
 - **S5, Roadmap,** needs nothing beyond S1. It decides how the queue reaches the build, which `RD-139` property 8 doesn't allow from the network unless S5's plan decides it.
-- **S6, the picker,** needs W5 for the swatches. Its palette icon goes in S1's top bar, and its recolour bar goes on Home once S4 has merged.
+- **S6, the picker,** needs W5 for the swatches. Its palette icon goes in S1's top bar, and its recolour bar goes on Home once S4 has merged. _(Dated 2026-12-12.)_ The [picker plan](../site-picker-1/site-picker-plan.md) plans it, as [`RD-170`](../decisions/RD-170.md), which has whichever of S4 and S6 merges second put the recolour bar on Home.
 - **S7** comes last, amends `RD-14`, and adds `sitemap.xml` (`RD-139` property 10, amended 2026-12-06).
 
 ## Unit S1: the generator

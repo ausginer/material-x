@@ -1,0 +1,66 @@
+#732 third recheck's remediation (recheck-5), in packages/site of repo/site-picker-1, on cb38942ee with the
+repair, 2026-12-15.
+
+## The right edge by width, from probes/recheck-3-remediation-widths.ts.txt
+Each entry is [step, width, left, right].
+
+firefox odd 64 of 241 max diff 0.000030517578125 [[111,328.8500061035156,935.1500244140625,1264.0000305175781],[112,328.8666687011719,935.13330078125,1263.9999694824219],[113,328.8833312988281,935.11669921875,1264.0000305175781],[114,328.8999938964844,935.0999755859375,1263.9999694824219],[126,329.1000061035156,934.9000244140625,1264.0000305175781],[127,329.1166687011719,934.88330078125,1263.9999694824219],[128,329.1333312988281,934.86669921875,1264.0000305175781],[129,329.1499938964844,934.8499755859375,1263.9999694824219]]
+chromium odd 0 of 241 max diff 0 []
+webkit odd 0 of 241 max diff 0 []
+
+## The row, from probes/recheck-3-remediation-mutations.ts.txt. "|rows|" is Chromium's project.
+The long runs' copy also had a console.log of the edge, which doesn't reach the output. The saved script is without it.
+
+== [firefox] unmutated, 100 times
+exit 0; Tests  1 passed | 38 skipped (39)
+== [firefox] exact: the comparison of 8dd7f0be2, 100 times
+exit 0; Tests  1 passed | 38 skipped (39)
+== [firefox] M-17: 17px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1263 to be close to 1264, received difference is 1, but expected 0.05
+== [firefox] M-15: 15px from the inline end
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1265 to be close to 1264, received difference is 1, but expected 0.05
+== [firefox] M-start: at the inline start
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 344.95001220703125 to be close to 1264, received difference is 919.0499877929688, but expected 0.05
+== [firefox] width: the popover 328.9px wide
+exit 0; Tests  1 passed | 38 skipped (39)
+== [firefox] width, exact: the same, with the comparison of 8dd7f0be2
+exit 1; Tests  1 failed | 38 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+1 x AssertionError: expected 1263.9999694824219 to be 1264 // Object.is equality
+== [firefox] long 1: each row of PK3 and PK10 20 times
+exit 1; Tests  1 failed | 12 passed | 26 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:885 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible (5th repeat)
+1 x Error: Test timed out in 30000ms.
+== [firefox] long 2: each row of PK3 and PK10 20 times
+exit 0; Tests  13 passed | 26 skipped (39)
+== [firefox] long 3: each row of PK3 and PK10 20 times
+exit 0; Tests  13 passed | 26 skipped (39)
+== [firefox] long 4: each row of PK3 and PK10 20 times
+exit 1; Tests  1 failed | 12 passed | 26 skipped (39)
+1 x FAIL  |rows/firefox| tests/rows/picker.node.test.ts:808 > PK10: swatches > should draw a focus ring on an element that is not clipped (2nd repeat)
+1 x Error: Test timed out in 30000ms.
+== [chromium,webkit] unmutated, 100 times
+exit 0; Tests  2 passed | 76 skipped (78)
+== [chromium,webkit] width: the popover 328.9px wide
+exit 0; Tests  2 passed | 76 skipped (78)
+== [chromium,webkit] M-17: 17px from the inline end
+exit 1; Tests  2 failed | 76 skipped (78)
+1 x FAIL  |rows/webkit| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+2 x AssertionError: expected 1263 to be close to 1264, received difference is 1, but expected 0.05
+1 x FAIL  |rows| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+== [chromium,webkit] M-15: 15px from the inline end
+exit 1; Tests  2 failed | 76 skipped (78)
+1 x FAIL  |rows/webkit| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+2 x AssertionError: expected 1265 to be close to 1264, received difference is 1, but expected 0.05
+1 x FAIL  |rows| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+== [chromium,webkit] M-start: at the inline start
+exit 1; Tests  2 failed | 76 skipped (78)
+1 x FAIL  |rows/webkit| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px
+2 x AssertionError: expected 344.96875 to be close to 1264, received difference is 919.03125, but expected 0.05
+1 x FAIL  |rows| tests/rows/picker.node.test.ts:462 > PK3: the popover > should be below the top app bar at the inline end at 1280px

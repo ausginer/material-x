@@ -1,7 +1,6 @@
 import { Str, type ConverterOf } from '@ydinjs/core/attribute.js';
 import { useARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { internals, type ControlledElement } from '@ydinjs/core/element.js';
 import {
@@ -320,9 +319,7 @@ export function useButtonBehavior(
     toggleState(innards, 'focus-visible', target.matches(':focus-visible'));
   };
 
-  useEvents(host, {
-    focusin: updateFocusVisible,
-    focusout: updateFocusVisible,
-    keydown: updateFocusVisible,
-  });
+  host.addEventListener('focusin', updateFocusVisible);
+  host.addEventListener('focusout', updateFocusVisible);
+  host.addEventListener('keydown', updateFocusVisible);
 }

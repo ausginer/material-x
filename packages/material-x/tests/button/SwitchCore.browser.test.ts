@@ -439,3 +439,51 @@ describe.each(SWITCH_TAGS)('%s focus', (tag) => {
     expect(element.shadowRoot?.activeElement).toBe(getHost(element));
   });
 });
+
+describe('mx-switch-button out of the document', () => {
+  it('should report no error at a click()', () => {
+    const element = document.createElement('mx-switch-button');
+    document.body.append(element);
+    element.remove();
+
+    expect(
+      recordErrors(() => {
+        element.click();
+      }),
+    ).toStrictEqual([]);
+  });
+
+  it('should fire one click and no input or change at a click()', () => {
+    const element = document.createElement('mx-switch-button');
+    document.body.append(element);
+    element.remove();
+    const types: string[] = [];
+
+    for (const type of ['click', 'input', 'change']) {
+      element.addEventListener(type, () => {
+        types.push(type);
+      });
+    }
+
+    element.click();
+
+    expect(types).toStrictEqual(['click']);
+  });
+});
+
+/** Records the errors that listeners report while `run` runs. */
+function recordErrors(run: () => void): unknown[] {
+  const errors: unknown[] = [];
+  const onError = (event: ErrorEvent) => {
+    errors.push(event.error);
+  };
+
+  window.addEventListener('error', onError);
+  try {
+    run();
+  } finally {
+    window.removeEventListener('error', onError);
+  }
+
+  return errors;
+}

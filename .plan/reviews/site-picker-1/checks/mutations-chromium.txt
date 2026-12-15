@@ -1,0 +1,49 @@
+== [chromium] PK1: a fourth variant, Content, generated as the starting one
+exit 1; Tests  1 failed | 4 passed | 28 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:267 > PK1: the schemes > should give the starting selection the export's schemes
+== [chromium] PK2: the picker's module imported at the top of chrome.ts
+exit 1; Tests  2 failed | 1 passed | 30 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:323 > PK2: nothing before use > should request neither the picker's script nor the schemes before a press
+FAIL  |rows| tests/rows/picker.node.test.ts:350 > PK2: nothing before use > should load the picker's script and the schemes on the first press
+== [chromium] PK2: the library imported into the picker's script
+exit 1; Tests  1 failed | 2 passed | 30 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:305 > PK2: nothing before use > should have the colour library in no built client file
+== [chromium] PK3: the focus not moved on opening
+exit 1; Tests  1 failed | 5 passed | 27 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:384 > PK3: the popover > should open in the top layer, set aria-expanded and focus the selected swatch
+== [chromium] PK5: the stored entry written but not applied to the root
+exit 1; Tests  1 failed | 1 passed | 31 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:490 > PK5: recolour > should recolour the page, store the entry and show the selection
+== [chromium] PK6: the starting selection stored like any other
+exit 1; Tests  1 failed | 32 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:534 > PK6: reset > should remove the entry and give each role the export's value
+== [chromium] PK7: the entry applied by a script that runs after parsing, not the head's inline script
+exit 1; Tests  1 failed | 32 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:595 > PK7: theme before paint > should draw the first frame with the stored theme's dark surface
+== [chromium] PK7: the entry's style placed where theme.css overrides it
+exit 1; Tests  1 failed | 32 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:595 > PK7: theme before paint > should draw the first frame with the stored theme's dark surface
+== [chromium] PK8: the head script writes the stored values without checking them
+exit 1; Tests  4 failed | 1 passed | 28 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:652 > PK8: the entry is checked > should refuse and remove an entry with another version
+FAIL  |rows| tests/rows/picker.node.test.ts:652 > PK8: the entry is checked > should refuse and remove an entry with a missing role
+FAIL  |rows| tests/rows/picker.node.test.ts:652 > PK8: the entry is checked > should refuse and remove an entry with a value that is CSS
+FAIL  |rows| tests/rows/picker.node.test.ts:652 > PK8: the entry is checked > should refuse and remove an entry with a name outside the roles
+== [chromium] PK9: the popover's Dark switch with a state of its own
+exit 1; Tests  1 failed | 32 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:689 > PK9: one scheme choice > should choose the other scheme with the popover's switch, and show it in both
+== [chromium] PK10: the focus ring drawn on the clipped element
+exit 1; Tests  1 failed | 2 passed | 30 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:749 > PK10: swatches > should draw a focus ring on an element that is not clipped
+== [chromium] R1 (PK3): Escape returns no focus to the palette icon
+exit 1; Tests  1 failed | 5 passed | 27 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:397 > PK3: the popover > should close on Escape and return focus to the palette icon
+== [chromium] R2 (PK3): the icon's press reads the popover's state at click, not at pointerdown
+exit 1; Tests  1 failed | 5 passed | 27 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:419 > PK3: the popover > should close on a press of the palette icon
+== [chromium] R3 (PK3): aria-expanded not updated on toggle
+exit 1; Tests  1 failed | 5 passed | 27 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:384 > PK3: the popover > should open in the top layer, set aria-expanded and focus the selected swatch
+== [chromium] R4 (PK4): the picker ignores the stored selection
+exit 1; Tests  1 failed | 2 passed | 30 skipped (33)
+FAIL  |rows| tests/rows/picker.node.test.ts:472 > PK4: the controls show the state > should show a stored theme's seed and variant

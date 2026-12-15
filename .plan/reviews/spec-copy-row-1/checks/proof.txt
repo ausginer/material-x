@@ -1,0 +1,185 @@
+# The rows, each through `just test tests/rows/spec-page.node.test.ts`, one engine at a time.
+# "## <label> <engine> exit <code> <seconds> <head> <changed files>". The probe's lines are the copy row's press alone.
+
+head-chromium: the head, unmutated
+A, B: the head with .plan/spec-copy-row-1/force-shift.ts
+C: the row without its addStyleTag line, with force-shift.ts
+D, D2: the same, with probes/force-shift-engines.ts.txt
+G, G2: the head, with probes/force-shift-engines.ts.txt
+E: token-copy.ts without its "Copied" announcement
+H: e1be99747, with force-shift.ts copied to its path
+
+The scripts-off rows of D2 and G2 time out in Firefox because the probe exposes a binding to a page
+without scripts. Earlier runs of D and D2 are left out: the probe then also reached the site's own
+snapshot build, which failed, so no row ran.
+
+## head-chromium chromium exit 0 133s 8f7d19c54
+      Tests  39 passed (39)
+## A-head-forced-row webkit exit 0 132s 8f7d19c54 
+      Tests  39 passed (39)
+mousedown on button
+0 refusals held until the press
+mouseup on button
+click on button
+## B-head-forced-file webkit exit 0 135s 8f7d19c54 
+      Tests  39 passed (39)
+mousedown on button
+0 refusals held until the press
+mouseup on button
+click on button
+## C-nohide-forced webkit exit 1 137s 8f7d19c54  M packages/site/tests/rows/spec-page.node.test.ts 
+      Tests  1 failed | 38 passed (39)
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:120 > SP7: a token’s copy button > should copy the token’s full name and say so
+AssertionError: expected '' to be 'Copied md.comp.nav-rail.collapsed.con…' // Object.is equality
+Caused by: Error: Matcher did not succeed in time.
+mousedown on button
+2 refusals held until the press
+mouseup on th
+click on table
+## E-silent webkit exit 1 143s 8f7d19c54  M packages/site/src/spec/token-copy.ts 
+      Tests  1 failed | 38 passed (39)
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:120 > SP7: a token’s copy button > should copy the token’s full name and say so
+AssertionError: expected '' to be 'Copied md.comp.nav-rail.collapsed.con…' // Object.is equality
+Caused by: Error: Matcher did not succeed in time.
+## E-silent-ff firefox exit 1 125s 8f7d19c54  M packages/site/src/spec/token-copy.ts 
+      Tests  1 failed | 38 passed (39)
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:120 > SP7: a token’s copy button > should copy the token’s full name and say so
+AssertionError: expected '' to be 'Copied md.comp.nav-rail.collapsed.con…' // Object.is equality
+Caused by: Error: Matcher did not succeed in time.
+## E-silent-cr chromium exit 1 131s 8f7d19c54  M packages/site/src/spec/token-copy.ts 
+      Tests  1 failed | 38 passed (39)
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:120 > SP7: a token’s copy button > should copy the token’s full name and say so
+AssertionError: expected '' to be 'Copied md.comp.nav-rail.collapsed.con…' // Object.is equality
+Caused by: Error: Matcher did not succeed in time.
+## D-nohide-forced chromium exit 1 157s 8f7d19c54  M packages/site/tests/rows/spec-page.node.test.ts 
+      Tests  1 failed | 38 passed (39)
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:120 > SP7: a token’s copy button > should copy the token’s full name and say so
+AssertionError: expected '' to be 'Copied md.comp.nav-rail.collapsed.con…' // Object.is equality
+Caused by: Error: Matcher did not succeed in time.
+mousedown on button
+3 refusals held until the press
+mouseup on th
+click on table
+## D2-nohide-forced firefox exit 1 386s 8f7d19c54  M packages/site/tests/rows/spec-page.node.test.ts 
+      Tests  8 failed | 31 passed (39)
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:306 > SP9: download and Original > should make the download a link to the page’s Markdown before its element upgrades
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:513 > SP11: columns > should lay out both columns beside the article at 1600px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:513 > SP11: columns > should lay out one column at 599px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:513 > SP11: columns > should lay out one column at 700px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:513 > SP11: columns > should lay out the tree beside the article at 1280px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:513 > SP11: columns > should lay out the tree beside the article at 840px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:714 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:714 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded
+Error: Test timed out in 30000ms.
+mousedown on button
+0 refusals held until the press
+mouseup on button
+click on button
+## G-head-forced chromium exit 0 120s 8f7d19c54 
+      Tests  39 passed (39)
+mousedown on button
+0 refusals held until the press
+mouseup on button
+click on button
+## G2-head-forced firefox exit 1 370s 8f7d19c54 
+      Tests  8 failed | 31 passed (39)
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:307 > SP9: download and Original > should make the download a link to the page’s Markdown before its element upgrades
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:514 > SP11: columns > should lay out both columns beside the article at 1600px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:514 > SP11: columns > should lay out one column at 599px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:514 > SP11: columns > should lay out one column at 700px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:514 > SP11: columns > should lay out the tree beside the article at 1280px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:514 > SP11: columns > should lay out the tree beside the article at 840px, scripts off
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:715 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded
+ FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts:715 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded
+Error: Test timed out in 30000ms.
+mousedown on button
+0 refusals held until the press
+mouseup on button
+click on button
+## H-e1be-forced webkit exit 1 120s e1be99747 
+      Tests  1 failed | 38 passed (39)
+ FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts:113 > SP7: a token’s copy button > should copy the token’s full name and say so
+AssertionError: expected '' to be 'Copied md.comp.nav-rail.collapsed.con…' // Object.is equality
+Caused by: Error: Matcher did not succeed in time.
+mousedown on button
+2 refusals held until the press
+mouseup on th
+click on table
+
+# The committed read-press.ts, WebKit, the head's built page
+
+# committed read-press refuse
+[["place",545,"4508 in the document, 466 in the viewport"],["place",553,"4529 in the document, 466 in the viewport"],["place",594,"4550 in the document, 466 in the viewport"],["place",632,"4550 in the document, 868 in the viewport"],["place",645,"4054 in the document, 867 in the viewport"],["mousedown",665,"html"],["mouseup",666,"button"],["click",666,"html"],["place",678,"3559 in the document, 868 in the viewport"],["status",0,""]]
+[["place",337,"4508 in the document, 466 in the viewport"],["place",350,"4550 in the document, 466 in the viewport"],["place",377,"4550 in the document, 868 in the viewport"],["place",385,"4054 in the document, 867 in the viewport"],["mousedown",387,"button"],["mouseup",390,"html"],["click",390,"html"],["place",401,"3559 in the document, 868 in the viewport"],["status",0,""]]
+[["place",404,"4508 in the document, 466 in the viewport"],["place",415,"4550 in the document, 466 in the viewport"],["place",466,"4550 in the document, 868 in the viewport"],["place",478,"4054 in the document, 867 in the viewport"],["mousedown",484,"button"],["mouseup",489,"html"],["click",489,"html"],["place",495,"3559 in the document, 868 in the viewport"],["status",0,""]]
+[["place",517,"4508 in the document, 466 in the viewport"],["place",530,"4550 in the document, 466 in the viewport"],["place",583,"4550 in the document, 868 in the viewport"],["place",595,"4054 in the document, 867 in the viewport"],["mousedown",602,"button"],["mouseup",611,"html"],["click",611,"html"],["place",618,"3559 in the document, 868 in the viewport"],["status",0,""]]
+[["place",503,"4508 in the document, 466 in the viewport"],["place",516,"4550 in the document, 466 in the viewport"],["place",544,"4550 in the document, 868 in the viewport"],["place",554,"4054 in the document, 867 in the viewport"],["mousedown",558,"button"],["mouseup",562,"html"],["click",562,"html"],["place",573,"3559 in the document, 868 in the viewport"],["status",0,""]]
+[["place",403,"4508 in the document, 466 in the viewport"],["place",415,"4550 in the document, 466 in the viewport"],["place",442,"4550 in the document, 868 in the viewport"],["place",450,"4054 in the document, 867 in the viewport"],["mousedown",454,"button"],["mouseup",459,"html"],["click",459,"html"],["place",468,"3559 in the document, 868 in the viewport"],["status",0,""]]
+[["place",393,"4550 in the document, 466 in the viewport"],["place",415,"4550 in the document, 868 in the viewport"],["place",427,"4054 in the document, 867 in the viewport"],["mousedown",429,"button"],["mouseup",432,"html"],["click",432,"html"],["place",444,"3559 in the document, 868 in the viewport"],["status",0,""]]
+{"mode":"refuse","runs":100,"emptyStatus":7,"releaseOffTheButton":6,"movedAfterTheScroll":99,"movedInTheViewportAfterThePress":0,"longestWriteMs":2}
+# committed read-press hidden
+{"mode":"hidden","runs":60,"emptyStatus":0,"releaseOffTheButton":0,"movedAfterTheScroll":0,"movedInTheViewportAfterThePress":0,"longestWriteMs":3}
+
+# probes/press-order.ts.txt: engine, mode, hold, overflow-anchor
+
+# cause natural
+[["place doc/viewport",408,"4508/466"],["place doc/viewport",419,"4550/466"],["mousedown",427,"button","copy-token"],["mouseup",427,"button","copy-token"],["click",427,"button","copy-token"]]
+webkit refuse hold 0 auto {
+ "{\"empty\":false,\"up\":\"button\",\"moved\":true,\"errBetween\":false,\"supports\":true}": 20
+}
+# cause hold, anchor auto
+[["place doc/viewport",1186,"4508/466"],["place doc/viewport",1287,"4550/466"],["mousedown",1302,"button","copy-token"],["mouseup",1607,"button","copy-token"],["click",1607,"button","copy-token"]]
+webkit refuse hold 300 auto {
+ "{\"empty\":false,\"up\":\"button\",\"moved\":true,\"errBetween\":false,\"supports\":true}": 15
+}
+# cause hold, anchor none
+[["place doc/viewport",457,"4508/466"],["place doc/viewport",468,"4550/508"],["place doc/viewport",512,"4550/868"],["place doc/viewport",523,"4054/372"],["click",842,"button","copy-token"],["place doc/viewport",889,"4054/466"],["mousedown",913,"button","copy-token"],["mouseup",1215,"button","copy-token"],["click",1215,"button","copy-token"]]
+webkit refuse hold 300 none {
+ "{\"empty\":false,\"up\":\"button\",\"moved\":true,\"errBetween\":false,\"supports\":true}": 15
+}
+# cause hidden, hold, none
+[["place doc/viewport",764,"3374/465"],["mousedown",781,"button","copy-token"],["mouseup",1091,"button","copy-token"],["click",1091,"button","copy-token"]]
+webkit hidden hold 300 none {
+ "{\"empty\":false,\"up\":\"button\",\"moved\":false,\"errBetween\":false,\"supports\":true}": 15
+}
+# chromium
+[["img",194,"864x806","864x806","before the button"],["mousedown",255,"button","copy-token"],["mouseup",255,"button","copy-token"],["click",255,"button","copy-token"],["place doc/viewport",261,"5292/466"],["place doc/viewport",281,"5340/466"],["img",281,"864x516","864x516","before the button"],["img",281,"0x0","864x24","before the button"],["img",281,"0x0","864x24","before the button"]]
+chromium refuse hold 0 auto {
+ "{\"empty\":false,\"up\":\"button\",\"moved\":true,\"errBetween\":false,\"supports\":true}": 20
+}
+# firefox
+[["place doc/viewport",1170,"5302/466"],["mousedown",1201,"button","copy-token"],["mouseup",1214,"button","copy-token"],["click",1214,"button","copy-token"]]
+firefox refuse hold 0 auto {
+ "{\"empty\":false,\"up\":\"button\",\"moved\":false,\"errBetween\":false,\"supports\":true}": 20
+}
+
+# probes/image-sizes.ts.txt
+
+webkit held 3 {"button":5293,"viewport":465,"imgs":["1352x1262 864x806 false true","1004x600 864x516 false true","1004x600 864x516 false true","nullxnull 0x0 false true","nullxnull 0x0 false true","nullxnull 0x0 false false","2048x2406 864x1015 false false","nullxnull 0x0 false false","nullxnull 0x0 false false"]}
+webkit refused {"button":4550,"viewport":465,"imgs":["1352x1262 864x21 true true","1004x600 864x516 false true","1004x600 864x516 false true","nullxnull 223x21 true true","nullxnull 352x21 true true","nullxnull 0x0 false false","2048x2406 864x1015 false false","nullxnull 0x0 false false","nullxnull 0x0 false false"]}
+firefox held 0 {"button":5302,"viewport":466,"imgs":["1352x1262 864x806 false true","1004x600 864x516 false true","1004x600 864x516 false true","nullxnull 0x0 false true","nullxnull 0x0 false true","nullxnull 0x0 false false","2048x2406 864x1015 false false","nullxnull 0x0 false false","nullxnull 0x0 false false"]}
+firefox refused {"button":5302,"viewport":466,"imgs":["1352x1262 864x806 false true","1004x600 864x516 false true","1004x600 864x516 false true","nullxnull 0x0 false true","nullxnull 0x0 false true","nullxnull 0x0 false false","2048x2406 864x1015 false false","nullxnull 0x0 false false","nullxnull 0x0 false false"]}
+chromium held 4 {"button":5292,"viewport":466,"imgs":["1352x1262 864x806 false true","1004x600 864x516 false true","1004x600 864x516 false true","nullxnull 0x0 false true","nullxnull 0x0 false true","nullxnull 0x0 false false","2048x2406 864x1015 false false","nullxnull 0x0 false false","nullxnull 0x0 false false"]}
+chromium refused {"button":5340,"viewport":466,"imgs":["1352x1262 864x806 true true","1004x600 864x516 false true","1004x600 864x516 true true","nullxnull 864x24 true true","nullxnull 864x24 true true","nullxnull 0x0 false false","2048x2406 864x1015 false false","nullxnull 0x0 false false","nullxnull 0x0 false false"]}
+
+# The failed runs of verify from 48801388222 to 49467182284: id, length of the failed log, failed rows named spec-page
+
+49467182284 len 52550 fails 0 
+49332915462 len 52453 fails 0 
+49328033752 len 1432675 fails 10 rows/site/webkit tests/rows/spec-page.node.test.ts > SP12: stamps and facts > should show the Material X fact || rows/site/firefox tests/rows/spec-page.node.test.ts > SP12: stamps and facts > should show the Material X fac
+49319017517 len 52821 fails 0 
+49059968454 len 405961 fails 1 rows/site/webkit tests/rows/spec-page.node.test.ts > SP7: a token’s copy button > should copy the token’s ful
+49057006110 len 1436459 fails 10 rows/site/webkit tests/rows/spec-page.node.test.ts > SP12: stamps and facts > should show the Material X fact || rows/site/firefox tests/rows/spec-page.node.test.ts > SP12: stamps and facts > should show the Material X fac
+49050753700 len 575326 fails 1 
+49050679542 len 423529 fails 2 rows/site/webkit tests/rows/spec-page.node.test.ts > SP7: a token’s copy button > should copy the token’s ful
+49047440836 len 641789 fails 1 
+49043117228 len 327804 fails 1 
+49036019941 len 6041 fails 1 
+48916557409 len 421089 fails 1 
+48915823768 len 52531 fails 0 
+48914858656 len 56568 fails 0 
+48906892159 len 566014 fails 1 
+48906054918 len 45 fails 0 
+48900349124 len 568551 fails 1 
+48899766511 len 62245 fails 0 
+48801388222 len 52316 fails 0 

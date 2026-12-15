@@ -1,0 +1,34 @@
+#732 second recheck's remediation (recheck-4), in packages/site of repo/site-picker-1, on the merge
+87e084d70 (origin/main at cbb7c627d) with the repair, 2026-12-15.
+
+## Unmutated and mutations, from probes/recheck-2-remediation-mutations.ts.txt
+(node <copy> chromium,firefox,webkit). "|rows|" is Chromium's project.
+
+== [chromium,firefox,webkit] unmutated, each row of PK3 and PK10 20 times
+exit 0; Tests  39 passed | 78 skipped (117)
+
+== [chromium,firefox,webkit] M-open: .keyed removed on toggle, not on beforetoggle
+exit 1; Tests  4 failed | 14 passed | 99 skipped (117)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:844 > PK10: swatches > should keep the ring of an arrow key that comes before the opening's toggle
+AssertionError: expected [ true, 'none' ] to deeply equal [ true, 'solid' ]
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:805 > PK10: swatches > should draw a focus ring on an element that is not clipped
+AssertionError: expected { Object (focused, label, ...) } to deeply equal { Object (focused, label, ...) }
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:844 > PK10: swatches > should keep the ring of an arrow key that comes before the opening's toggle
+FAIL  |rows| tests/rows/picker.node.test.ts:844 > PK10: swatches > should keep the ring of an arrow key that comes before the opening's toggle
+== [chromium,firefox,webkit] M-close: the popover's beforetoggle doesn't remove .keyed
+exit 1; Tests  3 failed | 15 passed | 99 skipped (117)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:882 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+AssertionError: expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:882 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+FAIL  |rows| tests/rows/picker.node.test.ts:882 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+== [chromium,firefox,webkit] M-pointer: the press doesn't remove .keyed
+exit 1; Tests  3 failed | 15 passed | 99 skipped (117)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:906 > PK10: swatches > should draw no focus ring on a swatch that a pointer chooses after an arrow key
+AssertionError: expected [ true, 'solid' ] to deeply equal [ true, 'none' ]
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:906 > PK10: swatches > should draw no focus ring on a swatch that a pointer chooses after an arrow key
+FAIL  |rows| tests/rows/picker.node.test.ts:906 > PK10: swatches > should draw no focus ring on a swatch that a pointer chooses after an arrow key
+
+## The site's whole suite, unmutated (MX_TEST_ENGINES=chromium aube exec just test)
+
+Test Files  13 passed (13)
+     Tests  369 passed (369)

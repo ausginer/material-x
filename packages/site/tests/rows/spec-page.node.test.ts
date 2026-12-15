@@ -76,6 +76,13 @@ async function openSpec(
   return page;
 }
 
+/**
+ * Hides the copy's images, for a row that they would disturb. `openSpec`
+ * refuses them, and a refused image loses the box of its size, or draws its
+ * alt text when the copy gives it none.
+ */
+const HIDE_IMAGES = '.spec-article img { display: none !important }';
+
 /** Refuses every request to another origin, such as Google's images. */
 async function refuse(context: BrowserContext, origin: string): Promise<void> {
   await context.route('**/*', (route) =>
@@ -114,6 +121,10 @@ describe('SP7: a token’s copy button', () => {
     const page = await openSpec(RAIL);
 
     try {
+      // The click scrolls to the button, which requests the lazy images near
+      // it. Their refusal moves the page under the pointer, and a press or a
+      // release that arrives while the page is moved misses the button (#753).
+      await page.addStyleTag({ content: HIDE_IMAGES });
       await page.locator(`[data-token="${RAIL_TOKEN}"]`).click();
       await expect.poll(() => readStatus(page)).toBe(`Copied ${RAIL_TOKEN}`);
       await expect(readClipboard(page)).resolves.toBe(RAIL_TOKEN);
@@ -666,11 +677,6 @@ describe('SP13: search', () => {
 });
 
 describe('SP16: no jump, no flash, no runtime', () => {
-  // The copy's images are SP6's. A lazy image loads only with scripts on, and
-  // one that the copy gives no size draws its alt text when it fails, so the
-  // row leaves them out of both pages and measures the elements alone.
-  const style = '.spec-article img { display: none !important }';
-
   /**
    * Whether a difference's key is an element of the section's own: the
    * toolbar's, the filter field or the card. The chrome is G5's and PL-3's,
@@ -691,7 +697,9 @@ describe('SP16: no jump, no flash, no runtime', () => {
       `${server.url}${path}`,
       state,
       { width, height: 900 },
-      { style },
+      // The copy's images are SP6's. A lazy image loads only with scripts on,
+      // so the row leaves them out of both pages.
+      { style: HIDE_IMAGES },
     );
 
     return {

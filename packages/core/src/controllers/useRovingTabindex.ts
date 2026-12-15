@@ -1,8 +1,6 @@
 import { setAttribute } from '../attribute.ts';
 import type { ControlledElement } from '../element.ts';
 import { useConnected } from './useConnected.ts';
-import { useEvents } from './useEvents.ts';
-import { useSlot } from './useSlot.ts';
 
 /**
  * The arrow keys that move focus between the items.
@@ -339,7 +337,7 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
     chooseTabStop(items.focused);
   };
 
-  let slot!: HTMLSlotElement;
+  const slot = host.shadowRoot!.querySelector<HTMLSlotElement>(slotSelector)!;
   let assigned: readonly Node[] = [];
   // The names whose definition is awaited. A wait holds the name and not the
   // element, so an element that leaves the items isn't kept reachable when its
@@ -441,87 +439,81 @@ export function useRovingTabindex<T extends HTMLElement = HTMLElement>(
   // While the host was out, no item had a computed `display`.
   useConnected(host, update);
 
-  useSlot(host, slotSelector, (element, nodes) => {
-    slot = element;
-    assigned = nodes;
+  slot.addEventListener('slotchange', () => {
+    assigned = slot.assignedNodes();
     read();
   });
 
-  useEvents(host, {
-    keydown(event) {
-      const { key } = event;
-      const isEdge = key === 'Home' || key === 'End';
-      const isVertical = key === 'ArrowUp' || key === 'ArrowDown';
+  host.addEventListener('keydown', (event) => {
+    const { key } = event;
+    const isEdge = key === 'Home' || key === 'End';
+    const isVertical = key === 'ArrowUp' || key === 'ArrowDown';
 
-      if (
-        (!isEdge &&
-          !isVertical &&
-          key !== 'ArrowLeft' &&
-          key !== 'ArrowRight') ||
-        event.defaultPrevented ||
-        hasKeyModifier(event)
-      ) {
+    if (
+      (!isEdge && !isVertical && key !== 'ArrowLeft' && key !== 'ArrowRight') ||
+      event.defaultPrevented ||
+      hasKeyModifier(event)
+    ) {
+      return;
+    }
+
+    // The target is retargeted to the host's tree, so a key from an item's
+    // shadow tree comes from the item.
+    const from = items.holding(event.target);
+    if (!from) {
+      return;
+    }
+
+    let target: T | undefined;
+
+    if (isEdge) {
+      target = items.eligible.at(key === 'Home' ? 0 : -1);
+    } else {
+      const axis = getAxis?.() ?? 'both';
+
+      if (axis === (isVertical ? 'horizontal' : 'vertical')) {
         return;
       }
 
-      // The target is retargeted to the host's tree, so a key from an item's
-      // shadow tree comes from the item.
-      const from = items.holding(event.target);
-      if (!from) {
+      const isBackward = key === 'ArrowLeft' || key === 'ArrowUp';
+      // Only the horizontal arrows follow the inline direction.
+      const isMirrored =
+        !isVertical && getComputedStyle(host).direction === 'rtl';
+      const step = isBackward === isMirrored ? 1 : -1;
+
+      target = items.step(from, step, stopAtEnds);
+
+      if (!target && stopAtEnds) {
+        onEnd?.(step < 0 ? 'first' : 'last', event);
         return;
       }
+    }
 
-      let target: T | undefined;
+    if (!target) {
+      return;
+    }
 
-      if (isEdge) {
-        target = items.eligible.at(key === 'Home' ? 0 : -1);
-      } else {
-        const axis = getAxis?.() ?? 'both';
+    // Prevent scrolling when moving focus.
+    event.preventDefault();
+    items.choose(target);
+    target.focus();
+    onKeyFocus?.(target);
+  });
+  host.addEventListener('focusin', (event) => {
+    // Clicking an item should update the tab stop immediately.
+    const item = items.holding(event.target);
 
-        if (axis === (isVertical ? 'horizontal' : 'vertical')) {
-          return;
-        }
-
-        const isBackward = key === 'ArrowLeft' || key === 'ArrowUp';
-        // Only the horizontal arrows follow the inline direction.
-        const isMirrored =
-          !isVertical && getComputedStyle(host).direction === 'rtl';
-        const step = isBackward === isMirrored ? 1 : -1;
-
-        target = items.step(from, step, stopAtEnds);
-
-        if (!target && stopAtEnds) {
-          onEnd?.(step < 0 ? 'first' : 'last', event);
-          return;
-        }
-      }
-
-      if (!target) {
-        return;
-      }
-
-      // Prevent scrolling when moving focus.
-      event.preventDefault();
-      items.choose(target);
-      target.focus();
-      onKeyFocus?.(target);
-    },
-    focusin(event) {
-      // Clicking an item should update the tab stop immediately.
-      const item = items.holding(event.target);
-
-      if (item && !item.hasAttribute('disabled')) {
-        items.choose(item);
-      }
-    },
-    focusout(event) {
-      // Focus moving into another item gives it the tab stop at its `focusin`.
-      // The related target is retargeted to the host's tree, and is `null`
-      // when focus leaves the document.
-      if (!items.holding(event.relatedTarget)) {
-        chooseTabStop(undefined);
-      }
-    },
+    if (item && !item.hasAttribute('disabled')) {
+      items.choose(item);
+    }
+  });
+  host.addEventListener('focusout', (event) => {
+    // Focus moving into another item gives it the tab stop at its `focusin`.
+    // The related target is retargeted to the host's tree, and is `null`
+    // when focus leaves the document.
+    if (!items.holding(event.relatedTarget)) {
+      chooseTabStop(undefined);
+    }
   });
 
   return update;

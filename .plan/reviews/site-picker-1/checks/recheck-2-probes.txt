@@ -1,0 +1,51 @@
+#732 second recheck at 72c0e5909, slot b, by the reviewer on 2026-12-14. Each probe was copied into packages/site/tests/rows/,
+run in one engine with MX_TEST_ENGINES=<engine> aube exec just test <file> from packages/site, and removed. The machine is shared with
+other slots; load averages from 4 to 16 during these runs.
+
+== P11 and P13, probes/recheck-2-probe.node.test.ts.txt
+P11 is the first recheck's probe, unchanged: on /components/, a press opens the picker, ArrowRight, then Escape or a press outside, then
+a press reopens it. P13: the icon focused, Enter opens, ArrowRight, Escape, Enter reopens, ArrowRight.
+In Firefox, locator.focus() on the icon leaves the focus on the body, so P13 there starts with a press and Escape, which focus the icon
+(the source kept is that version, with each wait bounded). The first Firefox run of P11 and P13 timed out at 30 s under load, and its
+P11 lines are the same as the second run's.
+PROBE [chromium] P11 Escape: [["press: opened",{"open":true,"focused":"input.green","focusVisible":false,"keyed":false,"labelOutline":"none"}],["ArrowRight",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":true,"labelOutline":"solid"}],["Escape",{"open":false,"focused":"mx-icon-button.palette","focusVisible":false,"keyed":true,"labelOutline":null}],["press: reopened",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":false,"labelOutline":"solid"}]]
+PROBE [chromium] P11 press outside: [["ArrowRight",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":true,"labelOutline":"solid"}],["press outside",{"open":false,"focused":"body.","focusVisible":false,"keyed":true,"labelOutline":null}],["press: reopened",{"open":true,"focused":"input.blue","focusVisible":false,"keyed":false,"labelOutline":"none"}]]
+PROBE [chromium] P13 keyboard: [["Enter: opened",{"open":true,"focused":"input.green","focusVisible":true,"keyed":false,"labelOutline":"solid"}],["ArrowRight",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":true,"labelOutline":"solid"}],["Escape",{"open":false,"focused":"mx-icon-button.palette","focusVisible":false,"keyed":false,"labelOutline":null}],["Enter: reopened",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":false,"labelOutline":"solid"}],["ArrowRight again",{"open":true,"focused":"input.coral","focusVisible":true,"keyed":true,"labelOutline":"solid"}]]
+PROBE [firefox] P11 Escape: [["press: opened",{"open":true,"focused":"input.green","focusVisible":false,"keyed":false,"labelOutline":"none"}],["ArrowRight",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":true,"labelOutline":"solid"}],["Escape",{"open":false,"focused":"mx-icon-button.palette","focusVisible":false,"keyed":false,"labelOutline":null}],["press: reopened",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":false,"labelOutline":"solid"}]]
+PROBE [firefox] P11 press outside: [["ArrowRight",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":true,"labelOutline":"solid"}],["press outside",{"open":false,"focused":"body.","focusVisible":false,"keyed":false,"labelOutline":null}],["press: reopened",{"open":true,"focused":"input.blue","focusVisible":false,"keyed":false,"labelOutline":"none"}]]
+PROBE [webkit] P11 Escape: [["press: opened",{"open":true,"focused":"input.green","focusVisible":false,"keyed":false,"labelOutline":"none"}],["ArrowRight",{"open":true,"focused":"input.blue","focusVisible":false,"keyed":true,"labelOutline":"solid"}],["Escape",{"open":false,"focused":"mx-icon-button.palette","focusVisible":false,"keyed":false,"labelOutline":null}],["press: reopened",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":false,"labelOutline":"solid"}]]
+PROBE [webkit] P11 press outside: [["ArrowRight",{"open":true,"focused":"input.blue","focusVisible":false,"keyed":true,"labelOutline":"solid"}],["press outside",{"open":false,"focused":"body.","focusVisible":false,"keyed":false,"labelOutline":null}],["press: reopened",{"open":true,"focused":"input.blue","focusVisible":false,"keyed":false,"labelOutline":"none"}]]
+PROBE [webkit] P13 keyboard: [["Enter: opened",{"open":true,"focused":"input.green","focusVisible":true,"keyed":false,"labelOutline":"solid"}],["ArrowRight",{"open":true,"focused":"input.blue","focusVisible":false,"keyed":true,"labelOutline":"solid"}],["Escape",{"open":false,"focused":"mx-icon-button.palette","focusVisible":false,"keyed":false,"labelOutline":null}],["Enter: reopened",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":false,"labelOutline":"solid"}],["ArrowRight again",{"open":true,"focused":"input.coral","focusVisible":false,"keyed":true,"labelOutline":"solid"}]]
+PROBE [firefox] P13 keyboard: [["press, Escape: icon focused",{"open":false,"focused":"mx-icon-button.palette","focusVisible":false,"keyed":false,"labelOutline":null}],["Enter: opened",{"open":true,"focused":"input.green","focusVisible":false,"keyed":false,"labelOutline":"none"}],["ArrowRight",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":true,"labelOutline":"solid"}],["Escape",{"open":false,"focused":"mx-icon-button.palette","focusVisible":false,"keyed":false,"labelOutline":null}],["Enter: reopened",{"open":true,"focused":"input.blue","focusVisible":true,"keyed":false,"labelOutline":"solid"}],["ArrowRight again",{"open":true,"focused":"input.coral","focusVisible":true,"keyed":true,"labelOutline":"solid"}]]
+
+== P14, probes/recheck-2-p14.node.test.ts.txt: the order of the arrow key's keydown and the popover's toggle on opening
+A capture keydown listener on document and a toggle listener on #picker, added before the press. 12 fresh pages: a press of the icon,
+waitForFunction for :popover-open (as PK10's openPicker), ArrowRight, read. Then 20 reopenings on one page, each with green checked and
+focused before ArrowRight, closed with Escape. Counts of identical readings:
+PROBE [webkit] P14 6x fresh | {"events":"toggle open,keydown ArrowRight","focused":true,"keyed":true,"outline":"solid"}
+PROBE [webkit] P14 6x fresh | {"events":"keydown ArrowRight,toggle open","focused":true,"keyed":false,"outline":"none"}
+PROBE [webkit] P14 20x reopen | {"events":"toggle open,keydown ArrowRight","focused":true,"keyed":true,"outline":"solid"}
+PROBE [chromium] P14 12x fresh | {"events":"toggle open,keydown ArrowRight","focused":true,"keyed":true,"outline":"solid"}
+PROBE [chromium] P14 9x reopen | {"events":"toggle open,keydown ArrowRight","focused":true,"keyed":true,"outline":"solid"}
+PROBE [chromium] P14 10x reopen | {"events":"keydown ArrowRight","focused":true,"keyed":true,"outline":"solid"}
+PROBE [chromium] P14 1x reopen | {"events":"keydown ArrowRight,toggle open","focused":true,"keyed":false,"outline":"solid"}
+PROBE [firefox] P14 12x fresh | {"events":"toggle open,keydown ArrowRight","focused":true,"keyed":true,"outline":"solid"}
+PROBE [firefox] P14 20x reopen | {"events":"toggle open,keydown ArrowRight","focused":true,"keyed":true,"outline":"solid"}
+In Chromium's 10 reopenings with no toggle in the list, the opening's toggle was dispatched before the list was reset.
+
+== P15, probes/recheck-2-p15.node.test.ts.txt: the time from showPopover to the first toggle, fresh pages, ms / animation frames
+PROBE [webkit] P15 showPopover to toggle (ms/frames), fresh pages: 1ms/0f 1ms/0f 7ms/1f 8ms/1f 0ms/0f 6ms/1f 1ms/0f 1ms/0f 7ms/1f 1ms/0f 1ms/0f 4ms/1f
+PROBE [chromium] P15 showPopover to toggle (ms/frames), fresh pages: 11ms/2f 7ms/1f 8ms/1f 9ms/1f 4ms/0f 5ms/1f 3ms/0f 4ms/0f 7ms/1f 5ms/1f 8ms/1f 6ms/1f
+PROBE [firefox] P15 showPopover to toggle (ms/frames), fresh pages: 6ms/1f 4ms/0f 4ms/0f 6ms/1f 3ms/1f 9ms/1f 4ms/1f 4ms/1f 3ms/0f 3ms/1f 3ms/0f 6ms/1f
+
+== P16, probes/recheck-2-p16.node.test.ts.txt: PK10 ring row's steps alone, 30 fresh pages, WebKit, no listener added before the press
+PROBE [webkit] P16 29/30 {"focused":true,"keyed":true,"outline":"solid"}
+PROBE [webkit] P16 1/30 {"focused":true,"keyed":false,"outline":"none"}
+
+== PK10 unmutated, WebKit, 5 runs of -t PK10 (logs in the reviewer's scratch, not kept)
+run 1:       Tests  5 passed | 33 skipped (38) 
+run 2:       Tests  4 failed | 1 passed | 33 skipped (38) picker.node.test.ts:786 > PK10: swatches > should select the next swatch with an arrow key and recolour the page;picker.node.test.ts:801 > PK10: swatches > should draw a focus ring on an element that is not clipped;picker.node.test.ts:839 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible;picker.node.test.ts:863 > PK10: swatches > should draw no focus ring on a swatch that a pointer chooses after an arrow key;
+run 3:       Tests  5 passed | 33 skipped (38) 
+run 4:       Tests  5 passed | 33 skipped (38) 
+run 5:       Tests  5 passed | 33 skipped (38)
+Run 2's four failures are 30 s test timeouts at a load average above 10, with no assertion reached.
