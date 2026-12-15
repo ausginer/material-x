@@ -74,28 +74,32 @@ test *ARGS: _test-builds
 # project and fails if any did, or if the listing fails or finds none.
 test-safari *ARGS: _test-builds
     #!/usr/bin/env bash
-    # The Safari triage of #210, in place of the recipe. Not for main. A run
-    # on the branch by its name updates Safari first; one on a commit doesn't.
+    # The Safari triage of #210, in place of the recipe. Not for main. Both
+    # projects whole on the runner's Safari, then the open points on the newest.
     set -uo pipefail
     export MX_TEST_ENGINES=safari
     SECONDS=0
     version() { defaults read /Applications/Safari.app/Contents/Info.plist CFBundleShortVersionString; }
     say() { echo "TRIAGE $(date +%T) $*"; }
     run() { say "run $*"; vitest run --reporter=default "$@" < /dev/null; local status=$?; say "status $status"; }
+    T=packages/material-x/tests
     defaults write -g AppleShowScrollBars -string WhenScrolling
     killall cfprefsd; killall Safari; sleep 3
-    if git symbolic-ref -q HEAD > /dev/null; then
-        softwareupdate --list > /tmp/updates.txt 2>&1
-        label="$(sed -n 's/^.*Label: \(Safari.*\)$/\1/p' /tmp/updates.txt | grep -v Preview | tail -1)"
-        (sudo softwareupdate --install "$label" --agree-to-license --verbose < /dev/null > /tmp/install.txt 2>&1; echo "install exit $?" >> /tmp/install.txt) &
-        for i in $(seq 1 100); do sleep 10; if grep -q "install exit" /tmp/install.txt; then break; fi; done
-        say "the install of $label after $SECONDS s"; tail -c 600 /tmp/install.txt
-        sudo safaridriver --enable
-    fi
-    say "Safari $(version)"
-    run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-3.browser.test.ts
+    softwareupdate --list > /tmp/updates.txt 2>&1
+    label="$(sed -n 's/^.*Label: \(Safari.*\)$/\1/p' /tmp/updates.txt | grep -v Preview | tail -1)"
+    say "Safari $(version), and $label on offer"
     run --project spec/material-x/safari --tags-filter '!measurement'
     run --project browser/material-x/safari --tags-filter '!measurement'
+    killall Safari; killall safaridriver; sleep 3
+    (sudo softwareupdate --install "$label" --agree-to-license --verbose < /dev/null > /tmp/install.txt 2>&1; echo "install exit $?" >> /tmp/install.txt) &
+    for i in $(seq 1 40); do sleep 10; if grep -q "install exit" /tmp/install.txt; then break; fi; done
+    tail -c 600 /tmp/install.txt
+    sudo safaridriver --enable
+    say "Safari $(version)"
+    run --project browser/material-x/safari $T/zz-safari-triage-4.browser.test.ts
+    run --project spec/material-x/safari $T/button-group/button-group-focus.spec.browser.test.ts $T/snackbar/snackbar.spec.browser.test.ts
+    run --project browser/material-x/safari $T/dialog/dialog.browser.test.ts $T/menu/menu.browser.test.ts
+    for i in 1 2 3 4 5; do run --project browser/material-x/safari $T/select/select.browser.test.ts; done
     say end
 
 # The packages that tests, stories and the Vite configuration import by name

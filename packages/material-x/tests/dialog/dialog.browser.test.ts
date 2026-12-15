@@ -197,7 +197,11 @@ describe('mx-dialog closing (D13)', () => {
       const dialog = await createDialog();
       const events = recordEvents(dialog);
       dialog.host.addEventListener('cancel', (event) => event.preventDefault());
-      await open(dialog);
+      // Escape closes a dialog that opened without the user's press, whatever
+      // the page's listener does: the browser then fires no cancelable event.
+      dialog.opener.addEventListener('click', () => dialog.host.showModal());
+      await userEvent.click(dialog.opener);
+      await nextFrame();
       await request(dialog);
       await nextFrame();
 

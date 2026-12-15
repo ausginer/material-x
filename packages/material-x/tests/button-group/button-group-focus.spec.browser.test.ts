@@ -123,11 +123,13 @@ beforeAll(async () => {
 /** Clicks a member, and checks that it has focus, but not the keyboard's. */
 async function clickMember(member: HTMLElement): Promise<void> {
   const box = boxOf(member);
-  await click(box);
-  expect(box.matches(':focus')).toBe(
+  // A press focuses an element with a tabindex in every engine. A press on a
+  // roving tab stop's item takes its tabindex away, so it is read before.
+  const isFocused =
     box.hasAttribute('tabindex') ||
-      (box.localName === 'a' ? isLinkFocused : isButtonFocused),
-  );
+    (box.localName === 'a' ? isLinkFocused : isButtonFocused);
+  await click(box);
+  expect(box.matches(':focus')).toBe(isFocused);
   expect(box.matches(':focus-visible')).toBe(false);
 }
 

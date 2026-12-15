@@ -322,8 +322,8 @@ export async function hoverCentre(element: Element): Promise<void> {
  */
 export async function pressFocuses(
   html: string,
-  pressed = '*',
-  control = pressed,
+  pressed: string = '*',
+  control: string = pressed,
 ): Promise<boolean> {
   const box = document.createElement('div');
   box.style.cssText = 'position: fixed; inset: 40px auto auto 40px;';
