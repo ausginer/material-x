@@ -60,7 +60,7 @@ No visual row is expected to change, because the fixtures' docked views have roo
 
 ## The feature proof's findings
 
-For the implementer, on this branch, from the [proof](../reviews/search-view-window-1/feature-proof-claude.md) at `f8ff7ca4f`. #770 r3 has the witnesses.
+For the implementer, on this branch, from the [proof](../reviews/search-view-window-1/feature-proof-claude.md) at `f8ff7ca4f`. #770 r4 has the witnesses.
 
 1. **Merge `origin/main` first.** Its conflict in `src/search/search-view.ts` is #755's. `repo:RD-176` property 2 applies to the view's `keydown` and `close` listeners, which are added once at construction as `main` has them. The window's `resize` listener isn't on the host or in its tree, so it still follows the connection.
 2. **proof-1: the two docked visual rows.** The fixture is what changes, and no baseline does. In the docked rows the page is no taller than the window, so that a screenshot has nothing to scroll. The frame keeps its size of 1152x800. Without the body's padding above and below it, the header is over its bar in the frame, at the same place as in the committed images (_V_ in the [readings](checks/place-settles.txt)). `verify` passes against the committed images, and the pull request takes no `record-baselines` label. If an image still differs, the implementer stops and returns it.
