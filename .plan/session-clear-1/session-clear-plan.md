@@ -1,6 +1,6 @@
 # Role sessions run in tmux, and the coordinator clears them
 
-**Status: decided 2026-12-15 as [`repo:RD-177`](../decisions/RD-177.md), not implemented.** **Implemented** by #763, as the [report](session-clear-report.md) says. The owner has read it and agreed, and property 10 is his addition. `RD-177` has the required properties and the reasons, and this plan has the work, the witnesses and the switch. The evidence is in the [readings](checks/readings.md).
+**Status: decided 2026-12-15 as [`repo:RD-177`](../decisions/RD-177.md), not implemented.** **Implemented** by #763, as the [report](session-clear-report.md) says, except the [second round](#second-round-proof-1). The owner has read it and agreed, and property 10 is his addition. `RD-177` has the required properties and the reasons, and this plan has the work, the witnesses and the switch. The evidence is in the [readings](checks/readings.md).
 
 **Branch:** `repo/clear-automatization`, in the main checkout `/workspaces/material-x`, for this unit only. The owner's uncommitted edits of `.claude/agents/explore.md` and `.devcontainer/devcontainer.json` belong to the unit: commit them as they are.
 
@@ -52,6 +52,31 @@ W-10 is the row that protects the owner's permission prompts. Its mutation, Ente
 `post-create/tmux.sh` is checked by running it where tmux is installed, which does nothing. Its install path runs at the owner's next rebuild.
 
 **Property 10 has no test:** it is text in the coordinator's documents. The feature proof reads that the definition, coordinator-setup.md and agent-workflow.md say the same, and that none of them still has the coordinator read or report its own size. The coordinator moves its present dated note to `.coordinator/resume.md` itself, when it restarts. The implementer doesn't touch `.coordinator/`.
+
+## Second round: proof-1
+
+Added 2026-12-15, after the [feature proof](../reviews/session-clear-1/feature-proof-claude.md) at `65612666e`. `RD-177`'s amendment for `proof-1` has the properties. `proof-2` and `proof-3` need nothing from this plan: their required properties are in the review.
+
+1. **`.devcontainer/tmux.conf`:** `set-environment -g CLAUDE_CODE_DISABLE_AGENT_VIEW 1` and `bind-key -n C-z run-shell true`, each with its reason. The comment that every key reaches Claude Code changes with them.
+2. **`.scripts/clear-session.sh`:** the two new conditions of property 5, read at each check, before the typing and before Enter. A file that can't be read is not a file without `parkedJobId`.
+3. **[coordinator-setup.md](../../.agents/docs/coordinator-setup.md) §tmux:** what is turned off in a role session and where it still works, Ctrl+Z, and the sign that the switch no longer holds. The server reads its configuration only when it starts, so a change of it needs every `mx` session ended first.
+
+| # | Row | Fails when |
+| --- | --- | --- |
+| W-15 | `empty` with `status` `idle` and a `parkedJobId`: refused, nothing sent | the field isn't read |
+| W-16 | `other-session` and `subagent-view`, each with `status` `idle` and no `parkedJobId`: refused, nothing sent | the name in the rule isn't compared |
+| W-17 | after `/clear` is typed, the file gains a `parkedJobId`, or the screen has `/clear` under another session's name: exit 2, and no Enter | either condition is checked only before the typing |
+| W-18 | the asked name is `Mx Reviewer`, and the rule ends with `Mx Reviewer B`; and the reverse: refused | the name is compared in part |
+
+The saved screens have the names of the probe's sessions in their rules. The rows that expect a ready session put the asked name there.
+
+**By hand, against the real Claude Code,** added to the check above, with the shipped configuration and throwaway sessions only:
+
+1. In a terminal attached to the throwaway, press the left arrow on an empty input, and then Ctrl+Z. Nothing happens, the session answers a prompt, and the script clears it.
+2. Open a finished subagent from `/tasks`. The script refuses and types nothing.
+3. Start a throwaway in a server whose configuration lacks the switch, in a `TMUX_TMPDIR` of its own. Press the left arrow, and Esc. The script refuses and types nothing. End that session with `claude stop` and `claude rm`, because `/exit` leaves it running.
+
+The first one is worth repeating after a Claude Code upgrade, because nothing else shows that the switch still holds.
 
 ## For the owner
 

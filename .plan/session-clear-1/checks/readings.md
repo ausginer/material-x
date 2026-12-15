@@ -46,6 +46,30 @@ So neither source is enough alone. The session file misses the states in bold, a
 - The resume picker works in the pane. Enter in its filter goes to the list, and the next Enter resumes.
 - With the probe's [configuration](../probes/tmux.conf.txt), Ctrl+B reached Claude Code. Claude Code draws 256 colors in tmux, and true colors with `CLAUDE_CODE_TMUX_TRUECOLOR=1`.
 
+## What the pane shows, and what its file says
+
+Second readings, 2026-12-15, for `proof-1` of the [feature proof](../../reviews/session-clear-1/feature-proof-claude.md), with the same versions, on throwaway sessions in servers of the probe's own. _Switch_ is `CLAUDE_CODE_DISABLE_AGENT_VIEW=1` in the tmux server's environment. Claude Code's documentation has it as the form for one session of the setting [`disableAgentView`](https://code.claude.com/docs/en/settings-reference#disableagentview). _Right_ means that the file followed the session on the screen: its `sessionId` and `name`, and where a turn was run, `busy` and then `idle`.
+
+| Way | Switch | The pane's file |
+| --- | --- | --- |
+| left arrow on an empty input, then Esc | off | **wrong:** `idle` and the old id for good. It gains `parkedJobId` |
+| another session opened from the agents view | off | **wrong,** as above. The rule above the input has the other session's name |
+| left arrow | on | right: nothing happens |
+| `/bg` | on | right: _Unknown command_ |
+| `/fork say hi` | on | right: it starts a subagent |
+| `/resume` of a session that runs in the background | on | right: refused, with a pointer to `claude attach` |
+| `/resume` of another session, `/branch` | on | right: the new `name` and `sessionId` at once |
+| `/tui classic`, `/tui fullscreen`, which restart Claude Code | on | right: the same pid |
+| a finished subagent opened from `/tasks` | on | **wrong:** `idle`, while the input box is the subagent's. The rule has the subagent's title |
+| the rewind menu | on | right: `waiting`, `dialog open`. Its entry for the session before a clear wasn't chosen |
+| Ctrl+Z sent to the pane | on | `idle`, and Claude Code hangs: the pane has no shell for `fg`. `kill -CONT <pid>` brings it back |
+| Ctrl+Z from an attached terminal, with `bind-key -n C-z run-shell true` | on | right: nothing happens |
+
+- **The shipped script in the subagent's view** typed `/clear` and Enter. Claude Code asked whether to clear the main conversation, with _No_ preselected, and the script ended with exit 2.
+- **A copy of the script with the two checks of property 5** refused with the subagent's view open, with another session open in the pane, and with the pane's own session back after the agents view. The check of the name alone refused the other session too. The copy cleared the ordinary session, also in a pane 30 columns wide.
+- **Background subagents work with the switch on.**
+- **Not read:** `/teleport` and `/desktop`, which leave this machine's session. The check of the name applies to them as to the rest.
+
 ## The permission rule
 
 In code mode (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`), a session in the default mode with the rule `Bash(./allowed.sh *)` ran `./allowed.sh "Mx Implementer B"` without a prompt, and `./other.sh` with the same argument asked. The commands saw `CLAUDE_CODE_AGENT=coordinator`, the value of the session's `--agent`.
@@ -58,7 +82,7 @@ In code mode (`CLAUDE_CODE_EXPERIMENTAL_CODE_MODE=1`), a session in the default 
 
 ## Screens
 
-[`screens/`](screens/) has the output of this command in seven of the states. The first line is the four numbers, and the rest is the screen:
+[`screens/`](screens/) has the output of this command in seven of the states, and in two of the second readings: `other-session`, taken in the pane of `Mx Throwaway V`, and `subagent-view`, taken in the pane of `Mx Throwaway A`. The first line is the four numbers, and the rest is the screen:
 
 ```sh
 tmux display-message -p -t <pane> '#{pane_in_mode} #{cursor_flag} #{cursor_x} #{cursor_y}' \; \
