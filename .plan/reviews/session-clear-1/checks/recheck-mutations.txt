@@ -1,0 +1,27 @@
+Mutations run by the recheck of #763, 2026-12-15, on a scratch copy of 0b8ba4bcf's .scripts, against the two test files
+(69 rows). "own" is a mutation that neither the plan nor the implementer's record has. p is passed, f is failed.
+
+control -> {"p":69,"f":0,"names":[]}
+W-15 parkedJobId not read -> {"p":67,"f":2,"names":["clear-session a session that is not ready should refuse a session that moved to the background","clear-session the check before Enter should not press Enter after the session moved to the background"]}
+W-16 name not compared -> {"p":64,"f":5,"names":["clear-session a session that is not ready should refuse the other-session screen in the pane of the asked session","clear-session a session that is not ready should refuse the subagent-view screen in the pane of the asked session","clear-session a session that is not ready should refuse Mx Reviewer when the screen names Mx Reviewer B","clear-session a session that is not ready should refuse Mx Reviewer B when the screen names Mx Reviewer","clear-session the check before Enter should not press Enter in another session"]}
+W-17 parkedJobId read only before the typing -> {"p":68,"f":1,"names":["clear-session the check before Enter should not press Enter after the session moved to the background"]}
+W-17 name compared only before the typing -> {"p":68,"f":1,"names":["clear-session the check before Enter should not press Enter in another session"]}
+W-18 asked name is a prefix -> {"p":68,"f":1,"names":["clear-session a session that is not ready should refuse Mx Reviewer when the screen names Mx Reviewer B"]}
+W-18 shown name is a prefix -> {"p":68,"f":1,"names":["clear-session a session that is not ready should refuse Mx Reviewer B when the screen names Mx Reviewer"]}
+W-18 either contains the other -> {"p":67,"f":2,"names":["clear-session a session that is not ready should refuse Mx Reviewer when the screen names Mx Reviewer B","clear-session a session that is not ready should refuse Mx Reviewer B when the screen names Mx Reviewer"]}
+W-10 Enter without the second check -> {"p":64,"f":5,"names":["clear-session the check before Enter should not press Enter on a permission prompt","clear-session the check before Enter should not press Enter in a waiting session","clear-session the check before Enter should not press Enter when other text follows /clear","clear-session the check before Enter should not press Enter after the session moved to the background","clear-session the check before Enter should not press Enter in another session"]}
+proof-2 rule below not checked -> {"p":68,"f":1,"names":["clear-session a session that is not ready should refuse a draft whose first line is empty"]}
+proof-2 Enter when the input contains /clear (suffix) -> {"p":69,"f":0,"names":[]}
+proof-2 Enter when the input begins with /clear -> {"p":68,"f":1,"names":["clear-session the check before Enter should not press Enter when other text follows /clear"]}
+proof-2 cursor visibility -> {"p":68,"f":1,"names":["clear-session a session that is not ready should refuse a hidden cursor"]}
+proof-2 cursor column -> {"p":68,"f":1,"names":["clear-session a session that is not ready should refuse an input of spaces"]}
+proof-2 prompt sign -> {"p":68,"f":1,"names":["clear-session a session that is not ready should refuse an input line without the prompt sign"]}
+proof-2 rule above -> {"p":69,"f":0,"names":[]}
+proof-2 empty role -> {"p":68,"f":1,"names":["clear-session the limits should refuse a caller whose role is empty"]}
+own: unreadable file is idle -> {"p":69,"f":0,"names":[]}
+own: the name's end rule not stripped strictly (any suffix) -> {"p":56,"f":13,"names":["clear-session a ready session should type /clear and Enter on the empty screen","clear-session a ready session should type /clear and Enter on the placeholder screen","clear-session a ready session should press only Enter when the input has /clear","clear-session the check before Enter should not press Enter on a permission prompt","clear-session the check before Enter should not press Enter in a waiting session","clear-session the check before Enter should not press Enter when other text follows /clear","clear-session the check before Enter should not press Enter after the session moved to the background","clear-session the check before Enter should not press Enter in another session","clear-session the check before Enter should read again after one inconsistent screen","clear-session the proof should exit 2 when the sessionId stays","clear-session the proof should not take an unreadable session file for a new sessionId","clear-session the limits should accept the coordinator as the caller","clear-session a renamed session should be found by its current name"]}
+proof-3 message without bash -> {"p":68,"f":1,"names":["cl tmux should name a command that runs as it is shown"]}
+proof-3 relative path -> {"p":68,"f":1,"names":["cl tmux should name a command that runs as it is shown"]}
+proof-3 no tmux check -> {"p":66,"f":3,"names":["cl tmux should refuse to start without tmux","cl tmux should name a command that runs as it is shown","cl tmux should create no slot without tmux"]}
+control -> {"p":69,"f":0,"names":[]}
+proof-2 Enter when the input contains /clear anywhere -> {"p":68,"f":1,"names":["clear-session the check before Enter should not press Enter when other text follows /clear"]}
