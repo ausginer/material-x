@@ -1,0 +1,231 @@
+Read on 2026-12-15 with probes/content-width.browser.test.ts.txt. Each host takes its width from its content, in a flex container
+1000px wide. "rest", then focused and typed "Ann", then "Ann Smith-Jones": the host's width x height in px. 76 high is one line of
+supporting text, 92 is two. main is material-x/src of d6ff2dd99, proto is the prototype of 53e452d95 on it, branch is 497901ff6.
+
+== chromium
+mx-text-field "Email address" / "Supporting text"
+    main   rest 120.3x76, three 134.6x76, many 184.3x76
+    proto  rest 139.6x76, three 153.9x76, many 203.6x76
+    branch rest 139.1x76, three 139.1x76, many 161x76
+    filled rest 120.3x76, three 134.6x76, many 184.3x76
+mx-text-field "Email" / "Supporting text"
+    main   rest 120.3x76, three 134.6x76, many 184.3x76
+    proto  rest 120.3x76, three 134.6x76, many 184.3x76
+    branch rest 119.8x92, three 119.8x92, many 163.2x76
+    filled rest 120.3x76, three 134.6x76, many 184.3x76
+mx-text-field "Email address" / "Use your work email"
+    main   rest 147.8x76, three 162.1x76, many 211.8x76
+    proto  rest 147.8x76, three 162.1x76, many 211.8x76
+    branch rest 147.3x92, three 147.3x92, many 161x92
+    filled rest 147.8x76, three 162.1x76, many 211.8x76
+mx-text-field "First and last name" / "As in your passport"
+    main   rest 143.2x76, three 157.5x76, many 207.2x76
+    proto  rest 178.3x76, three 192.6x76, many 242.3x76
+    branch rest 177.8x76, three 177.8x76, many 177.8x92
+    filled rest 143.2x76, three 157.5x76, many 207.2x76
+mx-text-field "Password" / "At least 8 characters"
+    main   rest 150.8x76, three 165.1x76, many 214.8x76
+    proto  rest 150.8x76, three 165.1x76, many 214.8x76
+    branch rest 150.3x92, three 150.3x92, many 177.4x92
+    filled rest 150.8x76, three 165.1x76, many 214.8x76
+mx-text-field "Full name" / "Required" / 0/100
+    main   rest 132.3x76, three 132.3x76, many 161x76
+    proto  rest 155.7x76, three 155.7x76, many 170.3x76
+    branch rest 155.7x76, three 155.7x76, many 183.3x76
+    filled rest 132.3x76, three 132.3x76, many 161x76
+mx-text-field "Message to the team" / "Required field" / 0/100
+    main   rest 160.9x76, three 160.9x76, many 175.4x76
+    proto  rest 241.7x76, three 241.7x76, many 256.2x76
+    branch rest 241.7x76, three 241.7x76, many 241.7x76
+    filled rest 160.9x76, three 160.9x76, many 175.4x76
+mx-multiline-text-field "Email address" / "Supporting text"
+    main   rest 120.3x76, three 134.6x76, many 184.3x76
+    proto  rest 139.6x76, three 153.9x76, many 163.6x76
+    branch rest 139.1x76, three 139.1x76, many 161x76
+    filled rest 120.3x76, three 134.6x76, many 184.3x76
+mx-multiline-text-field "Email" / "Supporting text"
+    main   rest 120.3x76, three 134.6x76, many 184.3x76
+    proto  rest 120.3x76, three 134.6x76, many 175.5x76
+    branch rest 119.8x92, three 119.8x92, many 163.2x76
+    filled rest 120.3x76, three 134.6x76, many 184.3x76
+mx-multiline-text-field "Email address" / "Use your work email"
+    main   rest 147.8x76, three 162.1x76, many 211.8x76
+    proto  rest 147.8x76, three 162.1x76, many 171.7x76
+    branch rest 147.3x92, three 147.3x92, many 161x92
+    filled rest 147.8x76, three 162.1x76, many 211.8x76
+mx-multiline-text-field "First and last name" / "As in your passport"
+    main   rest 143.2x76, three 157.5x76, many 207.3x76
+    proto  rest 178.3x76, three 192.6x76, many 202.2x76
+    branch rest 177.8x76, three 177.8x76, many 177.8x92
+    filled rest 143.2x76, three 157.5x76, many 207.3x76
+mx-multiline-text-field "Password" / "At least 8 characters"
+    main   rest 150.8x76, three 165.1x76, many 214.8x76
+    proto  rest 150.8x76, three 165.1x76, many 189.7x76
+    branch rest 150.3x92, three 150.3x92, many 177.4x92
+    filled rest 150.8x76, three 165.1x76, many 214.8x76
+mx-multiline-text-field "Full name" / "Required" / 0/100
+    main   rest 132.3x76, three 132.3x76, many 161x76
+    proto  rest 155.7x76, three 155.7x76, many 171.1x76
+    branch rest 155.7x76, three 155.7x76, many 183.3x76
+    filled rest 132.3x76, three 132.3x76, many 161x76
+mx-multiline-text-field "Message to the team" / "Required field" / 0/100
+    main   rest 160.9x76, three 160.9x76, many 175.4x76
+    proto  rest 241.7x76, three 241.7x76, many 241.7x76
+    branch rest 241.7x76, three 241.7x76, many 241.7x76
+    filled rest 160.9x76, three 160.9x76, many 175.4x76
+a font that arrives, [notch, label, start padding, end padding], branch: {"mx-text-field":{"before":[88.91,80.91,4,4],"after":[89.05,81.05,4,4]},"mx-multiline-text-field":{"before":[88.91,80.91,4,4],"after":[89.05,81.05,4,4]},"mx-select":{"before":[88.91,80.91,4,4],"after":[89.05,81.05,4,4]}}
+
+== firefox
+mx-text-field "Email address" / "Supporting text"
+    main   rest 119.8x76, three 134.6x76, many 184.3x76
+    proto  rest 139.1x76, three 153.9x76, many 203.5x76
+    branch rest 139.1x76, three 139.1x76, many 161x76
+    filled rest 119.8x76, three 134.6x76, many 184.3x76
+mx-text-field "Email" / "Supporting text"
+    main   rest 119.8x76, three 134.6x76, many 184.3x76
+    proto  rest 119.8x76, three 134.6x76, many 184.3x76
+    branch rest 119.8x76, three 119.8x92, many 163.3x76
+    filled rest 119.8x76, three 134.6x76, many 184.3x76
+mx-text-field "Email address" / "Use your work email"
+    main   rest 147.3x76, three 162.1x76, many 211.8x76
+    proto  rest 147.3x76, three 162.1x76, many 211.8x76
+    branch rest 147.3x76, three 147.3x92, many 161x92
+    filled rest 147.3x76, three 162.1x76, many 211.8x76
+mx-text-field "First and last name" / "As in your passport"
+    main   rest 142.8x76, three 157.6x76, many 207.3x76
+    proto  rest 177.7x76, three 192.5x76, many 242.2x76
+    branch rest 177.7x76, three 177.7x76, many 177.7x92
+    filled rest 142.8x76, three 157.6x76, many 207.3x76
+mx-text-field "Password" / "At least 8 characters"
+    main   rest 150.4x76, three 165.2x76, many 214.9x76
+    proto  rest 150.4x76, three 165.2x76, many 214.9x76
+    branch rest 150.4x76, three 150.4x92, many 177.5x92
+    filled rest 150.4x76, three 165.2x76, many 214.9x76
+mx-text-field "Full name" / "Required" / 0/100
+    main   rest 132.4x76, three 132.4x76, many 161x76
+    proto  rest 155.7x76, three 155.7x76, many 170.3x76
+    branch rest 155.7x76, three 155.7x76, many 183.3x76
+    filled rest 132.4x76, three 132.4x76, many 161x76
+mx-text-field "Message to the team" / "Required field" / 0/100
+    main   rest 160.9x76, three 160.9x76, many 175.4x76
+    proto  rest 241.7x76, three 241.7x76, many 256.2x76
+    branch rest 241.7x76, three 241.7x76, many 241.7x76
+    filled rest 160.9x76, three 160.9x76, many 175.4x76
+mx-multiline-text-field "Email address" / "Supporting text"
+    main   rest 119.8x76, three 134.6x76, many 184.3x76
+    proto  rest 139.1x76, three 153.9x76, many 203.5x76
+    branch rest 139.1x76, three 139.1x76, many 161x76
+    filled rest 119.8x76, three 134.6x76, many 184.3x76
+mx-multiline-text-field "Email" / "Supporting text"
+    main   rest 119.8x76, three 134.6x76, many 184.3x76
+    proto  rest 119.8x76, three 134.6x76, many 184.3x76
+    branch rest 119.8x76, three 119.8x92, many 163.3x76
+    filled rest 119.8x76, three 134.6x76, many 184.3x76
+mx-multiline-text-field "Email address" / "Use your work email"
+    main   rest 147.3x76, three 162.1x76, many 211.8x76
+    proto  rest 147.3x76, three 162.1x76, many 211.8x76
+    branch rest 147.3x76, three 147.3x92, many 161x92
+    filled rest 147.3x76, three 162.1x76, many 211.8x76
+mx-multiline-text-field "First and last name" / "As in your passport"
+    main   rest 142.8x76, three 157.6x76, many 207.3x76
+    proto  rest 177.7x76, three 192.5x76, many 242.2x76
+    branch rest 177.7x76, three 177.7x76, many 177.7x92
+    filled rest 142.8x76, three 157.6x76, many 207.3x76
+mx-multiline-text-field "Password" / "At least 8 characters"
+    main   rest 150.4x76, three 165.2x76, many 214.9x76
+    proto  rest 150.4x76, three 165.2x76, many 214.9x76
+    branch rest 150.4x76, three 150.4x92, many 177.5x92
+    filled rest 150.4x76, three 165.2x76, many 214.9x76
+mx-multiline-text-field "Full name" / "Required" / 0/100
+    main   rest 132.4x76, three 132.4x76, many 161x76
+    proto  rest 155.7x76, three 155.7x76, many 170.3x76
+    branch rest 155.7x76, three 155.7x76, many 183.3x76
+    filled rest 132.4x76, three 132.4x76, many 161x76
+mx-multiline-text-field "Message to the team" / "Required field" / 0/100
+    main   rest 160.9x76, three 160.9x76, many 175.4x76
+    proto  rest 241.7x76, three 241.7x76, many 256.2x76
+    branch rest 241.7x76, three 241.7x76, many 241.7x76
+    filled rest 160.9x76, three 160.9x76, many 175.4x76
+a font that arrives, [notch, label, start padding, end padding], branch: {"mx-text-field":{"before":[87.47,79.47,4,4],"after":[89.03,81.03,4,4]},"mx-multiline-text-field":{"before":[87.47,79.47,4,4],"after":[89.03,81.03,4,4]},"mx-select":{"before":[87.47,79.47,4,4],"after":[89.03,81.03,4,4]}}
+
+== webkit
+mx-text-field "Email address" / "Supporting text"
+    main   rest 120.3x76, three 134.6x76, many 184.3x76
+    proto  rest 139.6x76, three 153.9x76, many 203.6x76
+    branch rest 139.1x76, three 139.1x76, many 161x76
+    filled rest 120.3x76, three 134.6x76, many 184.3x76
+mx-text-field "Email" / "Supporting text"
+    main   rest 120.3x76, three 134.6x76, many 184.3x76
+    proto  rest 120.3x76, three 134.6x76, many 184.3x76
+    branch rest 119.8x92, three 119.8x92, many 163.2x76
+    filled rest 120.3x76, three 134.6x76, many 184.3x76
+mx-text-field "Email address" / "Use your work email"
+    main   rest 147.8x76, three 162.1x76, many 211.8x76
+    proto  rest 147.8x76, three 162.1x76, many 211.8x76
+    branch rest 147.3x92, three 147.3x92, many 161x92
+    filled rest 147.8x76, three 162.1x76, many 211.8x76
+mx-text-field "First and last name" / "As in your passport"
+    main   rest 143.2x76, three 157.5x76, many 207.2x76
+    proto  rest 178.3x76, three 192.6x76, many 242.3x76
+    branch rest 177.8x76, three 177.8x76, many 177.8x92
+    filled rest 143.2x76, three 157.5x76, many 207.2x76
+mx-text-field "Password" / "At least 8 characters"
+    main   rest 150.8x76, three 165.1x76, many 214.8x76
+    proto  rest 150.8x76, three 165.1x76, many 214.8x76
+    branch rest 150.3x92, three 150.3x92, many 177.4x92
+    filled rest 150.8x76, three 165.1x76, many 214.8x76
+mx-text-field "Full name" / "Required" / 0/100
+    main   rest 132.3x76, three 132.3x76, many 161x76
+    proto  rest 155.7x76, three 155.7x76, many 170.3x76
+    branch rest 155.7x76, three 155.7x76, many 183.3x76
+    filled rest 132.3x76, three 132.3x76, many 161x76
+mx-text-field "Message to the team" / "Required field" / 0/100
+    main   rest 160.9x76, three 160.9x76, many 175.4x76
+    proto  rest 241.7x76, three 241.7x76, many 256.2x76
+    branch rest 241.7x76, three 241.7x76, many 241.7x76
+    filled rest 160.9x76, three 160.9x76, many 175.4x76
+mx-multiline-text-field "Email address" / "Supporting text"
+    main   rest 120.3x76, three 134.6x76, many 184.3x76
+    proto  rest 139.6x76, three 153.9x76, many 163.6x76
+    branch rest 139.1x76, three 139.1x76, many 161x76
+    filled rest 120.3x76, three 134.6x76, many 184.3x76
+mx-multiline-text-field "Email" / "Supporting text"
+    main   rest 120.3x76, three 134.6x76, many 184.3x76
+    proto  rest 120.3x76, three 134.6x76, many 175.5x76
+    branch rest 119.8x92, three 119.8x92, many 163.2x76
+    filled rest 120.3x76, three 134.6x76, many 184.3x76
+mx-multiline-text-field "Email address" / "Use your work email"
+    main   rest 147.8x76, three 162.1x76, many 211.8x76
+    proto  rest 147.8x76, three 162.1x76, many 171.7x76
+    branch rest 147.3x92, three 147.3x92, many 161x92
+    filled rest 147.8x76, three 162.1x76, many 211.8x76
+mx-multiline-text-field "First and last name" / "As in your passport"
+    main   rest 143.2x76, three 157.5x76, many 207.3x76
+    proto  rest 178.3x76, three 192.6x76, many 202.2x76
+    branch rest 177.8x76, three 177.8x76, many 177.8x92
+    filled rest 143.2x76, three 157.5x76, many 207.3x76
+mx-multiline-text-field "Password" / "At least 8 characters"
+    main   rest 150.8x76, three 165.1x76, many 214.8x76
+    proto  rest 150.8x76, three 165.1x76, many 189.7x76
+    branch rest 150.3x92, three 150.3x92, many 177.4x92
+    filled rest 150.8x76, three 165.1x76, many 214.8x76
+mx-multiline-text-field "Full name" / "Required" / 0/100
+    main   rest 132.3x76, three 132.3x76, many 161x76
+    proto  rest 155.7x76, three 155.7x76, many 171.1x76
+    branch rest 155.7x76, three 155.7x76, many 183.3x76
+    filled rest 132.3x76, three 132.3x76, many 161x76
+mx-multiline-text-field "Message to the team" / "Required field" / 0/100
+    main   rest 160.9x76, three 160.9x76, many 175.4x76
+    proto  rest 241.7x76, three 241.7x76, many 241.7x76
+    branch rest 241.7x76, three 241.7x76, many 241.7x76
+    filled rest 160.9x76, three 160.9x76, many 175.4x76
+a font that arrives, [notch, label, start padding, end padding], branch: {"mx-text-field":{"before":[87.41,79.41,4,4],"after":[89.05,81.04,4,4.01]},"mx-multiline-text-field":{"before":[87.41,79.41,4,4],"after":[89.05,81.04,4,4.01]},"mx-select":{"before":[87.41,79.41,4,4],"after":[89.05,81.04,4,4.01]}}
+
+chromium sel-outlined-rest-fit "Email address" / "Supporting text": main 155.78x76, branch 175.11x76
+chromium sel-outlined-pop-fit "Email address" / "Supporting text": main 177.45x76, branch 175.11x92
+
+firefox sel-outlined-rest-fit "Email address" / "Supporting text": main 155.82x76, branch 175.05x76
+firefox sel-outlined-pop-fit "Email address" / "Supporting text": main 177.47x76, branch 175.05x92
+
+webkit sel-outlined-rest-fit "Email address" / "Supporting text": main 155.78x76, branch 175.11x76
+webkit sel-outlined-pop-fit "Email address" / "Supporting text": main 177.45x76, branch 175.11x92

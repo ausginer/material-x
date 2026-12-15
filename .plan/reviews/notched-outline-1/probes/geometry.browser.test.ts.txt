@@ -1,0 +1,70 @@
+import { it } from 'vitest';
+import { commands, page, server, userEvent } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+const TAGS = { tf: 'mx-text-field', ml: 'mx-multiline-text-field', sel: 'mx-select' } as const;
+const L = (t: string, a = '') => '<span slot="label" ' + a + '>' + t + '</span>';
+const SUP = '<span slot="support">Supporting text</span>';
+const IC = '<svg slot="lead" width=24 height=24></svg>', TR = '<svg slot="trail" width=24 height=24></svg>';
+const PRE = '<span slot="prefix">USD</span>', SUF = '<span slot="suffix">.00</span>';
+const cases: Record<string, string> = {};
+for (const [k, tag] of Object.entries(TAGS)) for (const out of ['', 'outlined']) for (const pop of [false, true]) {
+  const opt = k === 'sel' ? '<mx-option value="a">Alpha</mx-option><mx-option value="b">Beta</mx-option>' : '';
+  const val = pop ? (k === 'sel' ? ' value="a"' : ' value="Some text"') : '';
+  const n = (x: string) => [k, out || 'fill', pop ? 'pop' : 'rest', x].join('-');
+  const el = (inner: string, style = 'inline-size:300px', attrs = '') => '<' + tag + ' ' + out + val + ' ' + attrs + ' style="' + style + '">' + inner + opt + '</' + tag + '>';
+  cases[n('vis')] = el(L('Fruit') + SUP, 'inline-size:200px');
+  cases[n('visLabel')] = el(L('Label') + SUP, 'inline-size:200px');
+  cases[n('mid')] = el(L('A label here'), 'inline-size:200px');
+  cases[n('err')] = el(L('Email') + SUP, 'inline-size:200px', 'error');
+  cases[n('dis')] = el(L('Email') + SUP, 'inline-size:200px', 'disabled');
+  cases[n('zoom')] = '<div style="zoom:1.5">' + el(L('Email') + SUP, 'inline-size:200px') + '</div>';
+  cases[n('scale')] = '<div style="transform:scale(1.5);transform-origin:0 0">' + el(L('Email'), 'inline-size:200px') + '</div>';
+  cases[n('vert')] = '<div style="writing-mode:vertical-rl">' + el(L('Email') + SUP, 'inline-size:200px') + '</div>';
+  cases[n('rtl')] = '<div dir=rtl>' + el(L('Email') + SUP, 'inline-size:200px') + '</div>';
+  cases[n('nolabel')] = el(SUP);
+  cases[n('emptylabel')] = el(L(''));
+  cases[n('wrap')] = el(L('A label that wraps', 'style="text-wrap:wrap;display:block"'));
+  cases[n('pad')] = el(L('Email', 'style="padding-inline:6px;letter-spacing:2px"'));
+  cases[n('two')] = el(L('Email') + L('*'));
+  cases[n('bigfont')] = el(L('Email', 'style="font-size:24px"'));
+  cases[n('pads')] = el(L('Email') + IC + TR, 'inline-size:300px;--md-text-field-container-padding-inline:24px;--md-text-field-container-icon-padding-inline:20px;--md-text-field-leading-icon-size:32px');
+  cases[n('hid')] = '<div class="hid" style="display:none">' + el(L('Email')) + '</div>';
+  cases[n('cq')] = '<div style="container-type:inline-size;width:300px">' + el(L('Email'), 'inline-size:100%') + '</div>';
+  cases[n('minw')] = '<div style="display:flex">' + el(L('Email'), 'min-inline-size:210px') + '</div>';
+  cases[n('pct')] = '<div style="width:260px">' + el(L('Email') + IC, 'inline-size:100%') + '</div>';
+  if (k !== 'sel') {
+    cases[n('pre')] = el(L('Email') + PRE + SUF);
+    cases[n('preonly')] = el(L('Email') + PRE);
+    cases[n('preic')] = el(L('Email') + PRE + SUF + IC + TR);
+    cases[n('prelong')] = el(L('A label longer than the prefix') + '<span slot="prefix">A long prefix</span>', 'inline-size:200px');
+    cases[n('prewide')] = el(L('Em') + '<span slot="prefix">A very long prefix that is wide</span>', 'inline-size:160px');
+    cases[n('premax')] = el(L('Email address') + PRE + SUF, 'inline-size:max-content');
+  }
+  cases[n('max')] = el(L('Email address'), 'inline-size:max-content');
+  cases[n('maxic')] = el(L('Email address') + IC, 'inline-size:max-content');
+  cases[n('fit')] = '<div style="display:inline-block">' + el(L('Email address') + SUP, '') + '</div>';
+}
+it('probe', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const names = Object.keys(cases);
+  document.body.innerHTML = names.map((k) => '<div data-testid="' + k + '" style="position:relative;width:340px;height:' + (k.includes('vert') ? 330 : 130) + 'px;padding:10px;box-sizing:border-box;overflow:hidden">' + cases[k] + '</div>').join('');
+  for (let i = 0; i < 4; i++) await nextPaint();
+  for (const h of document.querySelectorAll<HTMLElement>('.hid')) h.style.display = '';
+  for (let i = 0; i < 4; i++) await nextPaint();
+  await Promise.allSettled(document.getAnimations().map((a) => a.finished));
+  const res: Record<string, unknown> = {};
+  for (const k of names) {
+    const c = document.querySelector('[data-testid="' + k + '"]')!;
+    const e = c.querySelector<HTMLElement>('mx-text-field,mx-multiline-text-field,mx-select')!;
+    const r = e.shadowRoot!, h = e.getBoundingClientRect();
+    const f = (x: Element | null) => { if (!x) return null; const b = x.getBoundingClientRect(); return [b.x - h.x, b.y - h.y, b.width, b.height].map((v) => Math.round(v * 100) / 100); };
+    const o = r.querySelector('.notched-outline')!;
+    res[k] = { cols: getComputedStyle(e).gridTemplateColumns, host: [h.width, h.height].map((v) => Math.round(v * 100) / 100), outline: f(o), s1: f(o.children[0]!), notch: f(o.children[1]!), s3: f(o.children[2]!), labelText: f(e.querySelector('[slot=label]')), prefixText: f(e.querySelector('[slot=prefix]')), suffixText: f(e.querySelector('[slot=suffix]')), input: f(r.querySelector('.input')), support: f(e.querySelector('[slot=support]')), lead: f(e.querySelector('[slot=lead]')), trail: f(e.querySelector('[slot=trail]')) };
+  }
+  const v = '__VARIANT__';
+  await commands.writeFile('__OUT__/geo-' + v + '-' + server.browser + '.json', JSON.stringify(res));
+  if (__SHOTS__) for (const k of names) await page.getByTestId(k).screenshot({ path: '__OUT__/shots/' + v + '/' + k + '.png' });
+}, 300000);

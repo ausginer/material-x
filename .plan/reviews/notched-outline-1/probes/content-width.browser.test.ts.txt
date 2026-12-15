@@ -1,0 +1,34 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+it('live', async () => {
+  document.body.style.cssText='margin:0;font-family:sans-serif';
+  const out: unknown[] = [];
+  const wrap = (inner: string) => { document.body.innerHTML = '<div style="width:1000px;display:flex;align-items:start">' + inner + '</div>'; return document.body.querySelector<HTMLElement>('mx-text-field,mx-multiline-text-field,mx-select')!; };
+  const size = (e: HTMLElement) => { const b = e.getBoundingClientRect(); const s = e.querySelector('[slot=support]')?.getBoundingClientRect(); const c = e.querySelector('[slot=counter]')?.getBoundingClientRect(); return [b.width, b.height, s?.width ?? 0, s?.height ?? 0, c?.height ?? 0].map((v) => Math.round(v * 10) / 10); };
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field']) for (const variant of ['', 'outlined']) for (const [label, support, counter] of [['Email address', 'Supporting text', ''], ['Email', 'Supporting text', ''], ['Email address', 'Use your work email', ''], ['First and last name', 'As in your passport', ''], ['Password', 'At least 8 characters', ''], ['Full name', 'Required', '0/100'], ['Message to the team', 'Required field', '0/100']]) {
+    const e = wrap('<' + tag + ' ' + variant + '><span slot="label">' + label + '</span><span slot="support">' + support + '</span>' + (counter ? '<span slot="counter">' + counter + '</span>' : '') + '</' + tag + '>');
+    await nextPaint(); await nextPaint();
+    const rest = size(e);
+    e.focus(); await nextPaint(); const focused = size(e);
+    await userEvent.keyboard('Ann'); await nextPaint(); await nextPaint(); const three = size(e);
+    await userEvent.keyboard(' Smith-Jones'); await nextPaint(); await nextPaint(); const many = size(e);
+    out.push({ tag, variant, label, support, counter, rest, focused, three, many });
+  }
+  // a font that arrives
+  const font: Record<string, unknown> = {};
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) {
+    const e = wrap('<' + tag + ' outlined style="width:300px" value="a"><span slot="label" style="font-family:Late, sans-serif">Email address</span>' + (tag === 'mx-select' ? '<mx-option value="a">A</mx-option>' : '') + '</' + tag + '>');
+    await nextPaint(); await nextPaint();
+    const n = e.shadowRoot!.querySelector('.notched-outline')!.children[1]!; const l = e.querySelector('[slot=label]')!;
+    await Promise.allSettled(e.getAnimations({ subtree: true }).map((a) => a.finished)); for (let i=0;i<30;i++) await nextPaint();
+    const rd = () => { const a = n.getBoundingClientRect(), b = l.getBoundingClientRect(); return [a.width, b.width, b.left - a.left, a.right - b.right].map((v) => Math.round(v * 100) / 100); };
+    const before = rd();
+    const face = new FontFace('Late', 'url(__FONT__)'); await face.load(); document.fonts.add(face); await document.fonts.ready; await nextPaint(); await nextPaint();
+    font[tag] = { before, after: rd() }; document.fonts.delete(face);
+  }
+  await commands.writeFile('zz-out/live-__VARIANT__-' + server.browser + '.json', JSON.stringify({ out, font }));
+}, 300000);
