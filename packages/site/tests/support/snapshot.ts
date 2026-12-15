@@ -38,6 +38,8 @@ declare global {
     __release?: (order: Order) => string[];
     __readBoxes?: () => Boxes;
     __readAnimations?: () => string[];
+    /** What `recordAnimations` has found so far. */
+    __recorded?: Set<string>;
   }
 }
 
@@ -136,6 +138,8 @@ export type StateOptions = Readonly<{
    * a row doesn't measure.
    */
   style?: string;
+  /** Whether the page runs `recordAnimations` from its start. */
+  isRecording?: boolean;
 }>;
 
 /** Opens `url` in `state`, in a context of its own that reads no network. */
@@ -144,7 +148,7 @@ export async function openState(
   url: string,
   state: LoadState,
   viewport: ViewportSize,
-  { style }: StateOptions = {},
+  { style, isRecording = false }: StateOptions = {},
 ): Promise<Page> {
   const page = await openPage(browser, {
     viewport,
@@ -154,6 +158,10 @@ export async function openState(
 
   if (state === 'held') {
     await page.addInitScript(holdDefinitions);
+  }
+
+  if (isRecording) {
+    await page.addInitScript(recordAnimations);
   }
 
   await page.goto(url);
@@ -216,6 +224,50 @@ export function readAnimations(): string[] {
 
       return `${host?.localName ?? '?'} > ${target?.localName ?? '?'}: ${property}`;
     });
+}
+
+/**
+ * Records each animation of the document and of every shadow root in each
+ * frame, whatever its play state, as `readAnimations` names it, into
+ * `window.__recorded`. As an init script, it reads from the page's first
+ * frame. A finished animation that no fill keeps leaves the lists, so the
+ * reads each frame find one that runs between two reads of a row.
+ */
+function recordAnimations(): void {
+  const recorded = new Set<string>();
+  window.__recorded = recorded;
+
+  const read = () => {
+    const roots: Array<Document | ShadowRoot> = [document];
+
+    for (const root of roots) {
+      for (const element of root.querySelectorAll('*')) {
+        if (element.shadowRoot) {
+          roots.push(element.shadowRoot);
+        }
+      }
+    }
+
+    for (const animation of roots.flatMap((root) => root.getAnimations())) {
+      const target = (animation.effect as KeyframeEffect | null)?.target;
+      const root = target?.getRootNode();
+      const host = root instanceof ShadowRoot ? root.host : target;
+      const property =
+        animation instanceof CSSTransition
+          ? animation.transitionProperty
+          : animation instanceof CSSAnimation
+            ? animation.animationName
+            : animation.constructor.name;
+
+      recorded.add(
+        `${host?.localName ?? '?'} > ${target?.localName ?? '?'}: ${property}`,
+      );
+    }
+
+    requestAnimationFrame(read);
+  };
+
+  requestAnimationFrame(read);
 }
 
 /** `[x, y, width, height]`, in the document's coordinates. */

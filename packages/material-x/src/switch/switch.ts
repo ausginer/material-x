@@ -108,7 +108,7 @@ export default class Switch extends SwitchConstructor {
     // The handle's size follows a press of the activator or `Space` held on
     // the host, and the press ends when the switch is disabled
     // (`repo:RD-165`). The activator is disabled with the switch.
-    const press = usePress(this, activator, () => activator.disabled);
+    const press = usePress(this, this, activator, () => activator.disabled);
     useCheckableBehavior(this, activator, handle, ['Enter'], true, {
       space: press.key,
       disabled(disabled) {

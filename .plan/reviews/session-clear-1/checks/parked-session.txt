@@ -1,0 +1,75 @@
+Feature proof of #763, the session that the left arrow moved to the background, 2026-12-15, Claude Code 2.1.347.
+Same throwaway and server as by-hand.txt. Both sessions below were started by the reviewer and removed after the reading.
+"dry" is the shipped script with each send-keys replaced by a line that says what it would type.
+Rows of other sessions in the agents view are left out.
+
+# 1. Left on the empty input of "Mx Throwaway Proof" opens the agents view
+
+screen: "Your session moved to the background · enter to open · esc to return · ctrl+c twice to exit and keep it running"
+pane: %0 2998098 (unchanged)
+sessions/2998098.json: {"name":"Mx Throwaway Proof","status":"idle","waitingFor":null,"sessionId":"6a78ef36-…","kind":"interactive"}
+dry: Refused, nothing typed: the screen shows no one-line input box. [exit 1]
+
+The box in the view, with escapes. Its rules are faint, so the script removes their text:
+42: "\x1b[2m\x1b[39m──────────…"
+43: "\x1b[0m\x1b[38;5;246m❯\x1b[39m \x1b[38;5;246mdescribe a task for a new session\x1b[39m"
+44: "\x1b[2m──────────…"
+
+# 2. Another session, opened in the same pane from the view
+
+The reviewer started "ok reply test" in the view's box and opened it with Enter.
+screen: the input's upper rule reads "<134 ─> ok reply test ─", the status line "Opus 5.5 | effort: high | claude | tokens: 50,035"
+pane: %0 2998098
+sessions/2998098.json: {"name":"Mx Throwaway Proof","status":"idle","sessionId":"6a78ef36-…"}
+
+$ .scripts/clear-session.sh "Mx Throwaway Proof"
+Not proved: Enter is pressed and the sessionId did not change in 10 s. [exit 2]
+screen after: ok reply test shows "❯ /clear", an empty input and "tokens: 0"
+sessions/2998098.json: sessionId 6a78ef36-… (unchanged)
+
+# 3. Back in "Mx Throwaway Proof", with a turn running
+
+The upper rule reads "Mx Throwaway Proof" again. The turn runs "sleep 45".
+pane's file, sessions/2998098.json: "status":"idle", "sessionId":"6a78ef36-…", "parkedJobId":"2a50f4e6", statusUpdatedAt not moved since the view opened
+running process, sessions/3007481.json: "status":"busy", "kind":"bg", "name":"Mx Throwaway Proof", "jobId":"2a50f4e6", "sessionId":"2a50f4e6-…"
+dry: WOULD TYPE /clear
+
+$ .scripts/clear-session.sh "Mx Throwaway Proof"
+Not proved: Enter is pressed and the sessionId did not change in 10 s. [exit 2]
+screen after:
+● Running sleep 45
+  ⎿  $ sleep 45 (19s)
+❯ /clear
+  ⎿  Queued · ctrl+x ctrl+s to send now
+✽ Manifesting… (21s · ↓ 299 tokens)
+status line: tokens: 37,161
+
+When the turn ended, the queued /clear ran: tokens: 0
+pane's file: "sessionId":"6a78ef36-…" (unchanged). Running process's file: "sessionId":"bc32a368-…" (new)
+
+# 4. The same session with a permission prompt open
+
+pane's file: "status":"idle". Running process's file: "status":"waiting","waitingFor":"permission prompt"
+$ .scripts/clear-session.sh "Mx Throwaway Proof"
+Refused, nothing typed: the screen shows no one-line input box. [exit 1]
+The prompt stayed open and its command didn't run. The screen alone refused.
+
+# 5. /exit in this state
+
+The session went on: the agents view came back with "session still running · ctrl+x to stop · enter to return".
+
+# The live sessions of the machine at 06:23
+
+None of the 11 Mx sessions had a parkedJobId.
+
+# Other states, read with dry
+
+prompt suggestion after a turn                          WOULD TYPE /clear
+draft stashed with Ctrl+S, empty input                  WOULD TYPE /clear; a real run exited 0 and the stashed draft came back into the input
+shortcut help open (?)                                  WOULD TYPE /clear
+draft whose first line is empty, cursor on that line    Refused, nothing typed: the screen shows no one-line input box. [exit 1]
+  the same with the check of the rule below removed     WOULD TYPE /clear
+long paste ([Pasted text #1 +39 lines])                 Refused, nothing typed: the input has text. [exit 1]
+"/cl" with the command menu                             Refused, nothing typed: the input has text. [exit 1]
+history search (Ctrl+R), transcript view (Ctrl+O)       Refused, nothing typed: the screen shows no one-line input box. [exit 1]
+background subagent running, turn ended                 Refused, nothing typed: the session's status is 'busy', not idle. [exit 1]

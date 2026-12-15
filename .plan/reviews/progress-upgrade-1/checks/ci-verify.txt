@@ -1,0 +1,48 @@
+# verify on the reviewed head
+
+run 49303350112 on bc684ae7ed3892fe0a9cba082ec539b1e9d61d1c: success
+  scope, static, system-deps (chromium, firefox, webkit), chromium, firefox, webkit, measurements, docs: success
+  records, deploy: skipped
+
+The progress indicators' files in each job's log, with the terminal escapes removed:
+
+chromium:
+ ✓  browser/material-x (chromium)  tests/progress-indicator/circular-progress-indicator.browser.test.ts (51 tests) 7849ms
+   ✓ mx-circular-progress-indicator (51)
+ ✓  browser/material-x (chromium)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (45 tests) 6113ms
+   ✓ mx-linear-progress-indicator (45)
+ ✓  browser/material-x (chromium)  tests/progress-indicator/progress-indicator-upgrade.browser.test.ts (6 tests) 902ms
+ ✓  browser/material-x (chromium)  tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts (7 tests) 438ms
+ ✓  browser/material-x (chromium)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests) 440ms
+ ✓  spec/material-x (chromium)  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts (32 tests) 3256ms
+ ✓  spec/material-x (chromium)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (28 tests) 2029ms
+ ✓  visual/material-x (chromium)  tests/progress-indicator/circular-progress-indicator.visual.browser.test.ts (1 test) 153ms
+ ✓  visual/material-x (chromium)  tests/progress-indicator/linear-progress-indicator.visual.browser.test.ts (1 test) 250ms
+ ✓  node/material-x  tests/progress-indicator/circular-template.node.test.ts (7 tests) 20ms
+ ✓  node/material-x  tests/progress-indicator/wave.node.test.ts (1 test) 7ms
+
+firefox:
+ ✓  browser/material-x/firefox (firefox)  tests/progress-indicator/circular-progress-indicator.browser.test.ts (51 tests) 6625ms
+   ✓ mx-circular-progress-indicator (51)
+ ✓  browser/material-x/firefox (firefox)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (45 tests) 5117ms
+   ✓ mx-linear-progress-indicator (45)
+ ✓  browser/material-x/firefox (firefox)  tests/progress-indicator/progress-indicator-upgrade.browser.test.ts (6 tests) 767ms
+ ✓  browser/material-x/firefox (firefox)  tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 275ms
+ ✓  browser/material-x/firefox (firefox)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 275ms
+ ✓  spec/material-x/firefox (firefox)  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts (32 tests) 2865ms
+ ✓  spec/material-x/firefox (firefox)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (28 tests) 1885ms
+ Test Files  266 passed | 1 skipped (267)
+      Tests  10148 passed | 12 expected fail | 446 skipped (10606)
+
+webkit:
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/circular-progress-indicator.browser.test.ts (51 tests | 1 skipped) 6507ms
+   ✓ mx-circular-progress-indicator (51)
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator.browser.test.ts (45 tests) 4961ms
+   ✓ mx-linear-progress-indicator (45)
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/progress-indicator-upgrade.browser.test.ts (6 tests) 871ms
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/circular-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 268ms
+ ✓  browser/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator-a11y.browser.test.ts (7 tests | 2 skipped) 268ms
+ ✓  spec/material-x/webkit (webkit)  tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts (32 tests | 2 skipped) 2676ms
+ ✓  spec/material-x/webkit (webkit)  tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts (28 tests | 2 skipped) 1671ms
+ Test Files  265 passed | 2 skipped (267)
+      Tests  9900 passed | 3 expected fail | 703 skipped (10606)

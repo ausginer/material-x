@@ -6,6 +6,7 @@ import '../../src/button/button.ts';
 import '../../src/button/switch-button.ts';
 import { nextFrame, settleAnimations, slotChanged } from '../browser.ts';
 import { focusFirst, TAB } from '../focus-indicator.ts';
+import { countDrawnSizes } from '../support/drawn-sizes.ts';
 
 const SIZE_STATE_CASES = [
   { attribute: 'xsmall' },
@@ -204,8 +205,12 @@ describe('mx-button-group with whitespace between its buttons', () => {
       await commands.pointerRelease();
     });
     await settleAnimations(document.body);
+    // The press and the squeezes move on each member's `.host`
+    // (`repo:RD-168` properties 2 and 3).
     const read = (element: HTMLElement, name: string) =>
-      getComputedStyle(element).getPropertyValue(name);
+      getComputedStyle(
+        element.shadowRoot!.querySelector('.host')!,
+      ).getPropertyValue(name);
 
     expect([
       read(first!, '--_squeeze-after'),
@@ -649,5 +654,86 @@ describe('mx-connected-button-group selection', () => {
     group.setAttribute('value', 'two');
 
     expect(group.children[1]!.matches(':state(checked)')).toBe(true);
+  });
+});
+
+describe('#728: a standard group’s widths drawn at each frame', () => {
+  // `repo:RD-168` properties 1 and 3. The squeezes move on each member's
+  // native element, which has a box, so Firefox draws the neighbours' widths
+  // at each frame, as the other engines do. The count starts once the pressed
+  // member's own animations have ended: while its press runs, Firefox draws
+  // the squeezes at each frame wherever they move. Nothing reads style during
+  // the count.
+  it('should draw the first and the last members’ widths in at least 20 of 40 frames of their squeezes, after the middle member’s press settles', async () => {
+    const group = createStandard();
+    const [first, middle, last] = [
+      ...group.querySelectorAll<HTMLElement>('mx-button'),
+    ];
+
+    for (const member of [first!, last!]) {
+      // A slowed spring, about 4.6 s to settle. The middle member's spring
+      // is as it ships.
+      member.style.setProperty('--_press-stiffness', '4');
+      member.style.setProperty('--_press-damping', '1');
+    }
+
+    await nextFrame();
+    await settleAnimations(group);
+    const boxOf = (member: HTMLElement) =>
+      member.shadowRoot!.querySelector<HTMLElement>('.host')!;
+    const rect = boxOf(middle!).getBoundingClientRect();
+    onTestFinished(async () => {
+      await commands.pointerRelease();
+    });
+    const runningOf = (member: HTMLElement) =>
+      [...member.getAnimations(), ...member.shadowRoot!.getAnimations()].filter(
+        ({ playState }) => playState === 'running',
+      );
+
+    await commands.pointerPress(
+      rect.left + rect.width / 2,
+      rect.top + rect.height / 2,
+    );
+
+    while (runningOf(middle!).length > 0) {
+      // oxlint-disable-next-line no-await-in-loop -- each frame follows the last
+      await nextFrame();
+    }
+
+    // What runs now is the first and the last members' squeezes alone,
+    // wherever they move.
+    const squeezes = [first!, middle!, last!]
+      .flatMap(runningOf)
+      .map((animation) => {
+        const { target } = animation.effect as KeyframeEffect;
+        const member = [first!, last!].find(
+          (candidate) =>
+            candidate === target || candidate.shadowRoot!.contains(target),
+        );
+        const names = Object.keys(
+          (animation.effect as KeyframeEffect).getKeyframes()[0]!,
+        )
+          .map(String)
+          .filter((name) => name.startsWith('--'));
+
+        return (
+          member !== undefined &&
+          names.length > 0 &&
+          names.every(
+            (name) =>
+              name === '--_squeeze-before' || name === '--_squeeze-after',
+          )
+        );
+      });
+
+    expect(squeezes.length > 0 && squeezes.every(Boolean)).toBe(true);
+
+    const counts = await countDrawnSizes(
+      [boxOf(first!), boxOf(last!)],
+      async () => {},
+      40,
+    );
+
+    expect(counts.map((count) => count >= 20)).toEqual([true, true]);
   });
 });

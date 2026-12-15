@@ -1,0 +1,974 @@
+/*
+ * The seed picker's rows, PK1 to PK11 (`repo:RD-170`,
+ * `.plan/site-picker-1/site-picker-plan.md`). PK1 reads the generated schemes
+ * in Node, and the others drive the built site served at its base.
+ */
+import { createHash } from 'node:crypto';
+import { readdir } from 'node:fs/promises';
+import type { Browser, BrowserContextOptions, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import theme from '../../material-theme.json' with { type: 'json' };
+import type { ColorPair, Schemes } from '../../src/theme/schemes.ts';
+import {
+  schemeKey,
+  SEEDS,
+  STARTING_SEED,
+  STARTING_VARIANT,
+  THEME_KEY,
+  VARIANTS,
+} from '../../src/theme/seeds.ts';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import {
+  DIST,
+  launchBrowser,
+  openPage,
+  readBuiltFile,
+  waitForChrome,
+  waitForFonts,
+} from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+let data: Schemes;
+
+beforeAll(async () => {
+  [browser, server, data] = await Promise.all([
+    launchBrowser(),
+    serveSite(DIST),
+    readBuiltFile('schemes.json').then((text) => JSON.parse(text) as Schemes),
+  ]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+function kebabCase(name: string): string {
+  return name.replaceAll(/[A-Z]/gu, (letter) => `-${letter.toLowerCase()}`);
+}
+
+function toRGB(hex: string): string {
+  const [red, green, blue] = [1, 3, 5].map((start) =>
+    Number.parseInt(hex.slice(start, start + 2), 16),
+  );
+
+  return `rgb(${red}, ${green}, ${blue})`;
+}
+
+type Mode = 'light' | 'dark';
+
+/** Each role's colour under `mode`, as `rgb()`, by role. */
+function expectedColors(
+  pairs: readonly ColorPair[],
+  mode: Mode,
+): Record<string, string> {
+  return Object.fromEntries(
+    data.roles.map((role, index) => [
+      role,
+      toRGB(pairs[index]![mode === 'light' ? 0 : 1]),
+    ]),
+  );
+}
+
+function schemeOf(seed: string, variant: string): readonly ColorPair[] {
+  return data.schemes[schemeKey(seed, variant)]!;
+}
+
+/** The export's roles under `mode`, as `rgb()`, by role. */
+function exportColors(mode: Mode): Record<string, string> {
+  return Object.fromEntries(
+    Object.entries(theme.schemes[mode]).map(([name, hex]) => [
+      kebabCase(name),
+      toRGB(hex),
+    ]),
+  );
+}
+
+/** A stored entry, as the picker writes it. */
+function entryOf(seed: string, variant: string): string {
+  const pairs = schemeOf(seed, variant);
+
+  return JSON.stringify({
+    version: data.version,
+    seed,
+    variant,
+    colors: Object.fromEntries(
+      data.roles.map((role, index) => [role, pairs[index]]),
+    ),
+  });
+}
+
+type OpenOptions = Readonly<{
+  path?: string;
+  context?: BrowserContextOptions;
+  /** The stored entry's text. */
+  entry?: string;
+  hasStorage?: boolean;
+}>;
+
+async function open({
+  path = 'components/',
+  context = {},
+  entry,
+  hasStorage = true,
+}: OpenOptions = {}): Promise<Page> {
+  const page = await openPage(browser, {
+    viewport: { width: 1280, height: 800 },
+    colorScheme: 'light',
+    ...context,
+  });
+
+  if (entry !== undefined) {
+    await page.addInitScript(
+      ([key, value]) => {
+        // Once, so that a reload reads what the page stored.
+        if (!sessionStorage.getItem('stored')) {
+          sessionStorage.setItem('stored', '1');
+          localStorage.setItem(key, value);
+        }
+      },
+      [THEME_KEY, entry] as const,
+    );
+  }
+
+  if (!hasStorage) {
+    await page.addInitScript(() => {
+      Object.defineProperty(window, 'localStorage', {
+        get() {
+          throw new DOMException('Storage is disabled', 'SecurityError');
+        },
+      });
+    });
+  }
+
+  await page.goto(`${server.url}${path}`);
+  await waitForChrome(page);
+  return page;
+}
+
+/** Each colour role on the root as the page draws it, as `rgb()`. */
+function readColors(page: Page): Promise<Record<string, string>> {
+  return page.evaluate((roles) => {
+    const probe = document.createElement('div');
+    document.body.append(probe);
+    const colors = Object.fromEntries(
+      roles.map((role) => {
+        probe.style.color = `var(--md-sys-color-${role})`;
+        return [role, getComputedStyle(probe).color];
+      }),
+    );
+    probe.remove();
+    return colors;
+  }, data.roles);
+}
+
+/** The `--md-sys-color-` properties that the root's style sets. */
+function readRootRoles(page: Page): Promise<string[]> {
+  return page.evaluate(() =>
+    [...document.documentElement.style].filter((name) =>
+      name.startsWith('--md-sys-color-'),
+    ),
+  );
+}
+
+function readEntry(page: Page): Promise<string | null> {
+  return page.evaluate((key) => localStorage.getItem(key), THEME_KEY);
+}
+
+function isOpen(page: Page): Promise<boolean> {
+  return page
+    .locator('#picker')
+    .evaluate((popover) => popover.matches(':popover-open'));
+}
+
+async function openPicker(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() =>
+    document.querySelector('#picker')!.matches(':popover-open'),
+  );
+}
+
+/** The focused element, by its local name and its `value` or class. */
+function readFocus(page: Page): Promise<string> {
+  return page.evaluate(() => {
+    const focused = document.activeElement!;
+    const detail =
+      focused.getAttribute('value') ?? focused.getAttribute('class') ?? '';
+
+    return `${focused.localName}.${detail}`;
+  });
+}
+
+type Controls = Readonly<{
+  seed: string | undefined;
+  variant: string | null;
+  dark: boolean;
+  text: string | null;
+}>;
+
+function readControls(page: Page): Promise<Controls> {
+  return page.locator('#picker').evaluate((popover) => ({
+    seed: popover.querySelector<HTMLInputElement>('input[name="seed"]:checked')
+      ?.value,
+    variant: popover.querySelector('mx-connected-button-group')!.value,
+    dark: popover.querySelector('mx-switch')!.checked,
+    text: popover.querySelector('.selection')!.textContent,
+  }));
+}
+
+async function chooseSeed(page: Page, seed: string): Promise<void> {
+  await page.locator(`#picker input[value="${seed}"]`).click();
+}
+
+async function chooseVariant(page: Page, variant: string): Promise<void> {
+  await page.locator(`#picker mx-switch-button[value="${variant}"]`).click();
+}
+
+async function withPage(
+  page: Page,
+  test: (page: Page) => Promise<void>,
+): Promise<void> {
+  try {
+    await test(page);
+  } finally {
+    await page.context().close();
+  }
+}
+
+describe('PK1: the schemes', () => {
+  it('should have a scheme for each seed and variant', () => {
+    expect(Object.keys(data.schemes).sort()).toEqual(
+      SEEDS.flatMap((seed) =>
+        VARIANTS.map((variant) => schemeKey(seed.id, variant.id)),
+      ).sort(),
+    );
+  });
+
+  it("should have exactly the export's roles", () => {
+    expect(data.roles).toEqual(Object.keys(theme.schemes.light).map(kebabCase));
+    expect(Object.keys(theme.schemes.dark)).toEqual(
+      Object.keys(theme.schemes.light),
+    );
+  });
+
+  it('should give each role a #rrggbb colour in light and dark', () => {
+    for (const pairs of Object.values(data.schemes)) {
+      expect(pairs).toHaveLength(data.roles.length);
+
+      for (const pair of pairs) {
+        expect(pair).toEqual([
+          expect.stringMatching(/^#[\da-f]{6}$/u),
+          expect.stringMatching(/^#[\da-f]{6}$/u),
+        ]);
+      }
+    }
+  });
+
+  it("should give the starting selection the export's schemes", () => {
+    const pairs = schemeOf(STARTING_SEED, STARTING_VARIANT);
+
+    expect(expectedColors(pairs, 'light')).toEqual(exportColors('light'));
+    expect(expectedColors(pairs, 'dark')).toEqual(exportColors('dark'));
+  });
+
+  it('should derive the version from the schemes', async () => {
+    const { roles, schemes } = data;
+    const html = await readBuiltFile('components/index.html');
+
+    expect(data.version).toBe(
+      createHash('sha256')
+        .update(JSON.stringify({ roles, schemes }))
+        .digest('hex')
+        .slice(0, 12),
+    );
+    expect(html).toContain(JSON.stringify(data.version));
+  });
+});
+
+/** Strings of the colour library that a minifier keeps: its colours' names. */
+const LIBRARY_MARKERS = ['primary_palette_key_color', 'surface_container_low'];
+
+async function listClientFiles(dir: string): Promise<string[]> {
+  const entries = await readdir(dir, { recursive: true });
+
+  return entries.filter((entry) => /\.(?:js|html|css)$/u.test(entry));
+}
+
+/** The elements that only the picker's module defines. */
+const PICKER_ELEMENTS = [
+  'mx-connected-button-group',
+  'mx-switch',
+  'mx-switch-button',
+];
+
+describe('PK2: nothing before use', () => {
+  it('should have the colour library in no built client file', async () => {
+    const files = await listClientFiles(DIST);
+    const found: string[] = [];
+
+    await Promise.all(
+      files.map(async (path) => {
+        const text = await readBuiltFile(path);
+
+        if (LIBRARY_MARKERS.some((marker) => text.includes(marker))) {
+          found.push(path);
+        }
+      }),
+    );
+
+    expect(files.length).toBeGreaterThan(0);
+    expect(found).toEqual([]);
+  });
+
+  it("should request neither the picker's script nor the schemes before a press", async () => {
+    const start = server.requests.length;
+
+    await withPage(await open(), async (page) => {
+      await page.waitForLoadState('networkidle');
+
+      const requests = server.requests.slice(start);
+
+      expect(requests.filter((path) => path.startsWith('_astro/'))).not.toEqual(
+        [],
+      );
+      expect(
+        requests.filter(
+          (path) =>
+            path === 'schemes.json' || /\/picker\.[^/]*\.js$/u.test(path),
+        ),
+      ).toEqual([]);
+      // The elements that only the picker uses are undefined.
+      await expect(
+        page.evaluate(
+          (names) => names.filter((name) => customElements.get(name)),
+          PICKER_ELEMENTS,
+        ),
+      ).resolves.toEqual([]);
+    });
+  });
+
+  it("should load the picker's script and the schemes on the first press", async () => {
+    const start = server.requests.length;
+
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+
+      const requests = server.requests.slice(start);
+
+      expect(requests).toContain('schemes.json');
+      expect(requests.some((path) => /\/picker\.[^/]*\.js$/u.test(path))).toBe(
+        true,
+      );
+    });
+  });
+});
+
+type Box = Readonly<{
+  left: number;
+  top: number;
+  right: number;
+  bottom: number;
+}>;
+
+function readPopoverBox(page: Page): Promise<Box & { width: number }> {
+  return page.evaluate(() => {
+    const { left, top, right, bottom } = document
+      .querySelector('#picker')!
+      .getBoundingClientRect();
+
+    return { left, top, right, bottom, width: innerWidth };
+  });
+}
+
+describe('PK3: the popover', () => {
+  it('should open in the top layer, set aria-expanded and focus the selected swatch', async () => {
+    await withPage(await open(), async (page) => {
+      const palette = page.locator('mx-icon-button.palette');
+
+      await expect(palette.getAttribute('aria-expanded')).resolves.toBe(
+        'false',
+      );
+      await openPicker(page);
+      // `toggle`, which updates the attribute, is dispatched in a task after
+      // the popover is shown.
+      await expect
+        .poll(() => palette.getAttribute('aria-expanded'))
+        .toBe('true');
+      await expect(readFocus(page)).resolves.toBe(`input.${STARTING_SEED}`);
+    });
+  });
+
+  // The icon has focus when the popover opens, so each engine's popover
+  // returns focus to it on Escape, with or without the picker's
+  // `palette.focus()`. The next row is the one that needs the call.
+  it('should close on Escape and return focus to the palette icon', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.keyboard.press('Escape');
+
+      await expect(isOpen(page)).resolves.toBe(false);
+      await expect(readFocus(page)).resolves.toBe('mx-icon-button.palette');
+      // `toggle`, which updates the attribute, is dispatched in a task after
+      // the popover closes.
+      await expect
+        .poll(() =>
+          page.locator('mx-icon-button.palette').getAttribute('aria-expanded'),
+        )
+        .toBe('false');
+    });
+  });
+
+  // An activation that doesn't focus the icon, as a press doesn't in Safari,
+  // leaves the popover no element to return focus to, so the picker's
+  // `palette.focus()` returns it to the icon.
+  it('should return focus to the palette icon on Escape when the icon had no focus at the opening', async () => {
+    await withPage(await open(), async (page) => {
+      await page
+        .locator('mx-icon-button.palette')
+        .evaluate((palette: HTMLElement) => {
+          palette.click();
+        });
+      await page.waitForFunction(() =>
+        document.querySelector('#picker')!.matches(':popover-open'),
+      );
+      await expect(readFocus(page)).resolves.toBe(`input.${STARTING_SEED}`);
+      await page.keyboard.press('Escape');
+
+      await expect(isOpen(page)).resolves.toBe(false);
+      // The picker returns focus in `toggle`, which is dispatched in a task
+      // after the popover closes.
+      await expect.poll(() => readFocus(page)).toBe('mx-icon-button.palette');
+    });
+  });
+
+  it('should close on a press outside it', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.mouse.click(400, 600);
+
+      await expect(isOpen(page)).resolves.toBe(false);
+    });
+  });
+
+  it('should close on a press of the palette icon', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.locator('mx-icon-button.palette').click();
+
+      await expect(isOpen(page)).resolves.toBe(false);
+    });
+  });
+
+  it('should be below the top app bar at the inline end at 1280px', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+
+      const box = await readPopoverBox(page);
+
+      expect(box.top).toBe(64);
+      // The popover's width is fractional, so an engine can give the right edge
+      // a rounding error away from the exact 16px.
+      expect(box.right).toBeCloseTo(box.width - 16, 1);
+      expect(box.left).toBeGreaterThan(box.width / 2);
+    });
+  });
+
+  it("should span the window's width below the top app bar at 599px", async () => {
+    await withPage(
+      await open({ context: { viewport: { width: 599, height: 800 } } }),
+      async (page) => {
+        await openPicker(page);
+
+        const box = await readPopoverBox(page);
+
+        expect([box.left, box.top, box.right]).toEqual([0, 64, box.width]);
+      },
+    );
+  });
+});
+
+const STARTING_TEXT = '#63A002 · Tonal spot';
+
+describe('PK4: the controls show the state', () => {
+  for (const colorScheme of ['light', 'dark'] as const) {
+    it(`should show the starting selection with the system ${colorScheme}`, async () => {
+      await withPage(await open({ context: { colorScheme } }), async (page) => {
+        await openPicker(page);
+
+        await expect(readControls(page)).resolves.toEqual({
+          seed: STARTING_SEED,
+          variant: STARTING_VARIANT,
+          dark: colorScheme === 'dark',
+          text: STARTING_TEXT,
+        });
+      });
+    });
+  }
+
+  it("should show a stored theme's seed and variant", async () => {
+    await withPage(
+      await open({ entry: entryOf('violet', 'vibrant') }),
+      async (page) => {
+        await openPicker(page);
+
+        await expect(readControls(page)).resolves.toEqual({
+          seed: 'violet',
+          variant: 'vibrant',
+          dark: false,
+          text: '#8A4DFF · Vibrant',
+        });
+      },
+    );
+  });
+});
+
+describe('PK5: recolour', () => {
+  it('should recolour the page, store the entry and show the selection', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await chooseSeed(page, 'blue');
+      await chooseVariant(page, 'expressive');
+
+      const pairs = schemeOf('blue', 'expressive');
+
+      await expect(readColors(page)).resolves.toEqual(
+        expectedColors(pairs, 'light'),
+      );
+      await expect(readEntry(page)).resolves.toBe(
+        entryOf('blue', 'expressive'),
+      );
+      await expect(readControls(page)).resolves.toMatchObject({
+        seed: 'blue',
+        variant: 'expressive',
+        text: '#2F6BFF · Expressive',
+      });
+
+      await page.keyboard.press('Escape');
+      await page.locator('mx-switch-icon-button.scheme').click();
+
+      await expect(readColors(page)).resolves.toEqual(
+        expectedColors(pairs, 'dark'),
+      );
+    });
+  });
+
+  it('should keep the theme on the next page', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await chooseSeed(page, 'coral');
+      await page.goto(`${server.url}roadmap/`);
+      await waitForChrome(page);
+
+      await expect(readColors(page)).resolves.toEqual(
+        expectedColors(schemeOf('coral', STARTING_VARIANT), 'light'),
+      );
+    });
+  });
+});
+
+describe('PK6: reset', () => {
+  it("should remove the entry and give each role the export's value", async () => {
+    await withPage(
+      await open({ entry: entryOf('blue', 'vibrant') }),
+      async (page) => {
+        await openPicker(page);
+        await chooseSeed(page, STARTING_SEED);
+        await chooseVariant(page, STARTING_VARIANT);
+
+        await expect(readEntry(page)).resolves.toBeNull();
+        await expect(readRootRoles(page)).resolves.toEqual([]);
+        await expect(readColors(page)).resolves.toEqual(exportColors('light'));
+      },
+    );
+  });
+});
+
+declare global {
+  interface Window {
+    /** The body's background at the first frame that has a body. */
+    firstBackground?: string;
+    /** The root's `--md-sys-color-surface` when the body is inserted. */
+    surfaceAtBody?: string;
+  }
+}
+
+/**
+ * Records the body's background at the first animation frame that has a
+ * body, the first frame that the visitor can see.
+ */
+function recordFirstBackground(): void {
+  const read = (): void => {
+    const body = document.querySelector('body');
+
+    if (body) {
+      window.firstBackground = getComputedStyle(body).backgroundColor;
+    } else {
+      requestAnimationFrame(read);
+    }
+  };
+
+  requestAnimationFrame(read);
+}
+
+/**
+ * Records the root's own `--md-sys-color-surface` once the parser has
+ * inserted the body, before the scripts that wait for the end of parsing.
+ */
+function recordSurfaceAtBody(): void {
+  const observer = new MutationObserver(() => {
+    if (document.querySelector('body')) {
+      window.surfaceAtBody = document.documentElement.style.getPropertyValue(
+        '--md-sys-color-surface',
+      );
+      observer.disconnect();
+    }
+  });
+
+  observer.observe(document, { childList: true, subtree: true });
+}
+
+describe('PK7: theme before paint', () => {
+  it("should draw the first frame with the stored theme's dark surface", async () => {
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 800 },
+      colorScheme: 'dark',
+    });
+
+    await withPage(page, async () => {
+      const surface = data.roles.indexOf('surface');
+      const [light, dark] = schemeOf('blue', 'vibrant')[surface]!;
+
+      await page.addInitScript(
+        ([key, value]) => {
+          localStorage.setItem(key, value);
+        },
+        [THEME_KEY, entryOf('blue', 'vibrant')] as const,
+      );
+      await page.addInitScript(recordFirstBackground);
+      await page.addInitScript(recordSurfaceAtBody);
+      await page.goto(`${server.url}components/`);
+      await page.waitForFunction(
+        () => window.firstBackground && window.surfaceAtBody !== undefined,
+      );
+
+      await expect(page.evaluate(() => window.firstBackground)).resolves.toBe(
+        toRGB(dark),
+      );
+      await expect(page.evaluate(() => window.surfaceAtBody)).resolves.toBe(
+        `light-dark(${light}, ${dark})`,
+      );
+    });
+  });
+});
+
+type StoredEntry = Readonly<{ colors: Readonly<Record<string, unknown>> }>;
+
+/** Each change that makes the head's script refuse an entry, by its name. */
+const BAD_ENTRIES: Readonly<Record<string, (entry: StoredEntry) => object>> = {
+  'another version': (entry) => ({ ...entry, version: 'earlier' }),
+  'a missing role': ({ colors: { surface: _, ...colors }, ...entry }) => ({
+    ...entry,
+    colors,
+  }),
+  // The names that remain are the build's roles in order, so only the count
+  // of names refuses it.
+  'a missing last role': ({ colors, ...entry }) => ({
+    ...entry,
+    colors: Object.fromEntries(Object.entries(colors).slice(0, -1)),
+  }),
+  'a value that is CSS': (entry) => ({
+    ...entry,
+    colors: {
+      ...entry.colors,
+      surface: ['red;} body{display:none', '#000000'],
+    },
+  }),
+  // A comma-joined comparison would take the name for the two roles.
+  'two roles in one name': ({ colors, ...entry }) => {
+    const [[first, pair], [second], ...rest] = Object.entries(colors) as [
+      [string, unknown],
+      [string, unknown],
+      ...Array<[string, unknown]>,
+    ];
+
+    return {
+      ...entry,
+      colors: Object.fromEntries([[`${first},${second}`, pair], ...rest]),
+    };
+  },
+  'a name outside the roles': (entry) => ({
+    ...entry,
+    colors: { ...entry.colors, 'Surface;x': ['#000000', '#000000'] },
+  }),
+};
+
+describe('PK8: the entry is checked', () => {
+  for (const [name, change] of Object.entries(BAD_ENTRIES)) {
+    it(`should refuse and remove an entry with ${name}`, async () => {
+      const entry = JSON.stringify(
+        change(JSON.parse(entryOf('blue', 'vibrant')) as StoredEntry),
+      );
+
+      await withPage(await open({ entry }), async (page) => {
+        await expect(readRootRoles(page)).resolves.toEqual([]);
+        await expect(readEntry(page)).resolves.toBeNull();
+        await expect(readColors(page)).resolves.toEqual(exportColors('light'));
+      });
+    });
+  }
+
+  it('should recolour the page for the visit when storage throws', async () => {
+    await withPage(await open({ hasStorage: false }), async (page) => {
+      await openPicker(page);
+      await chooseSeed(page, 'blue');
+
+      await expect(readColors(page)).resolves.toEqual(
+        expectedColors(schemeOf('blue', STARTING_VARIANT), 'light'),
+      );
+    });
+  });
+});
+
+function readSwitches(page: Page): Promise<readonly [boolean, boolean]> {
+  return page.evaluate(() => [
+    document.querySelector<HTMLElementTagNameMap['mx-switch-icon-button']>(
+      'mx-switch-icon-button.scheme',
+    )!.checked,
+    document.querySelector<HTMLElementTagNameMap['mx-switch']>(
+      '#picker mx-switch',
+    )!.checked,
+  ]);
+}
+
+describe('PK9: one scheme choice', () => {
+  it("should choose the other scheme with the popover's switch, and show it in both", async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.locator('#picker mx-switch').click();
+
+      await expect(
+        page.evaluate(() => document.documentElement.dataset['scheme']),
+      ).resolves.toBe('dark');
+      await expect(readColors(page)).resolves.toEqual(exportColors('dark'));
+      await expect(readSwitches(page)).resolves.toEqual([true, true]);
+
+      await page.keyboard.press('Escape');
+      await page.locator('mx-switch-icon-button.scheme').click();
+
+      await expect(readSwitches(page)).resolves.toEqual([false, false]);
+      await expect(
+        page.evaluate(() => document.documentElement.dataset['scheme']),
+      ).resolves.toBeUndefined();
+    });
+  });
+});
+
+describe('PK10: swatches', () => {
+  it("should be a radio group named 'Seed colour' of radios named as the board labels them", async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+
+      const group = page.getByRole('radiogroup', { name: 'Seed colour' });
+
+      await expect(
+        group
+          .getByRole('radio')
+          .evaluateAll((radios) =>
+            radios.map((radio) => radio.getAttribute('value')),
+          ),
+      ).resolves.toEqual(SEEDS.map(({ id }) => id));
+
+      for (const { name, hex } of SEEDS) {
+        // oxlint-disable-next-line no-await-in-loop -- one name at a time
+        await expect(
+          group
+            .getByRole('radio', { name: `${name} seed ${hex}`, exact: true })
+            .count(),
+        ).resolves.toBe(1);
+      }
+    });
+  });
+
+  it('should select the next swatch with an arrow key and recolour the page', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.keyboard.press('ArrowRight');
+
+      await expect(readControls(page)).resolves.toMatchObject({ seed: 'blue' });
+      await expect(readColors(page)).resolves.toEqual(
+        expectedColors(schemeOf('blue', STARTING_VARIANT), 'light'),
+      );
+    });
+  });
+
+  // Chromium and Firefox match `:focus-visible` on the radio after the arrow
+  // key, and WebKit doesn't, so the picker's `.keyed` draws the ring there:
+  // without it the row fails in WebKit alone.
+  it('should draw a focus ring on an element that is not clipped', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.keyboard.press('ArrowRight');
+
+      // The label draws the ring, and the shape, which is clipped, doesn't.
+      const ring = await page
+        .locator('#picker input[value="blue"]')
+        .evaluate((radio) => {
+          const read = (element: Element) => {
+            const { outlineStyle, outlineWidth, clipPath } =
+              getComputedStyle(element);
+
+            return { outlineStyle, outlineWidth, clipPath };
+          };
+
+          return {
+            focused: document.activeElement === radio,
+            label: read(radio.closest('label')!),
+            shape: read(radio.parentElement!.querySelector('.shape')!),
+          };
+        });
+
+      expect(ring).toEqual({
+        focused: true,
+        label: { outlineStyle: 'solid', outlineWidth: '3px', clipPath: 'none' },
+        shape: {
+          outlineStyle: 'none',
+          outlineWidth: expect.any(String),
+          clipPath: expect.stringMatching(/^polygon\(/u),
+        },
+      });
+    });
+  });
+
+  // The opening's `toggle` is dispatched in a task after the popover is shown,
+  // so a key can come before it. The row dispatches the key as the opening
+  // focuses the swatch, which is always before that task. A dispatched key moves
+  // no focus, so the ring is the focused swatch's.
+  it("should keep the ring of an arrow key that comes before the opening's toggle", async () => {
+    await withPage(await open(), async (page) => {
+      await page.locator('#picker').evaluate((popover) => {
+        popover.addEventListener(
+          'focusin',
+          ({ target }) => {
+            target!.dispatchEvent(
+              new KeyboardEvent('keydown', {
+                key: 'ArrowRight',
+                bubbles: true,
+              }),
+            );
+          },
+          { once: true },
+        );
+      });
+      await openPicker(page);
+      // The opening's `toggle` sets the attribute.
+      await expect
+        .poll(() =>
+          page.locator('mx-icon-button.palette').getAttribute('aria-expanded'),
+        )
+        .toBe('true');
+
+      await expect(
+        page
+          .locator(`#picker input[value="${STARTING_SEED}"]`)
+          .evaluate((radio) => [
+            document.activeElement === radio,
+            getComputedStyle(radio.closest('label')!).outlineStyle,
+          ]),
+      ).resolves.toEqual([true, 'solid']);
+    });
+  });
+
+  // After a press outside and a press of the palette icon, the swatch that the
+  // opening focuses has the engine's ring alone: an arrow key in the earlier
+  // opening doesn't give it one.
+  it('should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.keyboard.press('ArrowRight');
+      await page.mouse.click(400, 600);
+      await expect(isOpen(page)).resolves.toBe(false);
+      await openPicker(page);
+
+      const swatch = await page
+        .locator('#picker input[value="blue"]')
+        .evaluate((radio) => ({
+          focused: document.activeElement === radio,
+          focusVisible: radio.matches(':focus-visible'),
+          outlineStyle: getComputedStyle(radio.closest('label')!).outlineStyle,
+        }));
+
+      expect(swatch).toEqual({
+        focused: true,
+        focusVisible: swatch.focusVisible,
+        outlineStyle: swatch.focusVisible ? 'solid' : 'none',
+      });
+    });
+  });
+
+  it('should draw no focus ring on a swatch that a pointer chooses after an arrow key', async () => {
+    await withPage(await open(), async (page) => {
+      await openPicker(page);
+      await page.keyboard.press('ArrowRight');
+      await chooseSeed(page, 'violet');
+
+      await expect(
+        page
+          .locator('#picker input[value="violet"]')
+          .evaluate((radio) => [
+            document.activeElement === radio,
+            getComputedStyle(radio.closest('label')!).outlineStyle,
+          ]),
+      ).resolves.toEqual([true, 'none']);
+    });
+  });
+});
+
+function readPaletteBox(page: Page): Promise<readonly number[]> {
+  return page.locator('mx-icon-button.palette').evaluate((element) => {
+    const drawn =
+      getComputedStyle(element).display === 'contents'
+        ? [...element.shadowRoot!.children].find(
+            ({ localName }) => localName !== 'style',
+          )!
+        : element;
+    const { left, top, right, bottom } = drawn.getBoundingClientRect();
+
+    return [left, top, right, bottom].map((edge) => Math.round(edge));
+  });
+}
+
+/** The palette icon's box with scripts disabled, and once defined. */
+async function readPaletteBoxes(
+  width: number,
+): Promise<readonly [readonly number[], readonly number[]]> {
+  const viewport = { width, height: 800 };
+  const before = await openPage(browser, {
+    javaScriptEnabled: false,
+    viewport,
+  });
+  const after = await open({ context: { viewport } });
+
+  try {
+    await before.goto(`${server.url}components/`);
+    await waitForFonts(before);
+
+    return await Promise.all([readPaletteBox(before), readPaletteBox(after)]);
+  } finally {
+    await Promise.all([before.context().close(), after.context().close()]);
+  }
+}
+
+describe('PK11: no shift', () => {
+  for (const width of [599, 700, 1280]) {
+    it(`should keep the palette icon's box on upgrade at ${width}px`, async () => {
+      const [boxBefore, boxAfter] = await readPaletteBoxes(width);
+
+      expect(boxAfter[2]! - boxAfter[0]!).toBeGreaterThan(0);
+      expect(
+        boxAfter.every(
+          (edge, index) => Math.abs(edge - boxBefore[index]!) <= 1,
+        ),
+      ).toBe(true);
+    });
+  }
+});

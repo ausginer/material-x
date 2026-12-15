@@ -1,0 +1,63 @@
+# The Work Queue board, read for S5 on 2026-12-12 by the architect
+
+Commands, run in slot c with the owner's `gh` login:
+
+    gh project list --owner ausginer --format json
+    gh project field-list 1 --owner ausginer --format json
+    gh project item-list 1 --owner ausginer --limit 1000 --format json
+    gh issue list --state all --limit 1000 --json number,state,stateReason,closedAt,title
+
+## The project
+
+title: Work Queue
+number: 1
+owner: ausginer (Organization)
+public: false
+items: 445
+
+## Status's options
+
+Waiting on owner, Next, Queued, Not urgent, In progress, Done
+
+## An item's keys in item-list
+
+content, id, labels, linked pull requests, repository, status, title
+(content holds type, number, title, url, repository and body; no closing date and no state reason)
+
+## Items by Status
+
+Done: 359
+In progress: 18
+Waiting on owner: 5
+Queued: 36
+Not urgent: 27
+
+In progress, by kind: 14 issues and 4 pull requests.
+
+## The issues that the plan's first entries name
+
+number	Status	state	state reason	closed	title
+#531	In progress	OPEN	-	-	Tabs, primary and secondary, including tabs that are links
+#520	In progress	OPEN	-	-	Spring motion from the Material 3 spring tokens, interruptible at runtime
+#174	In progress	OPEN	-	-	repo: a seed-colour theme picker on the landing page
+#682	Queued	OPEN	-	-	material-x: bottom sheets
+#512	Queued	OPEN	-	-	Release `@ydinjs/core`
+#57	Queued	OPEN	-	-	Release `@ydinjs/drag`
+#251	Not urgent	OPEN	-	-	A range slider, a slider with stops and a vertical slider
+#685	Not urgent	OPEN	-	-	material-x: link forms of the assist and suggestion chips
+#571	Not urgent	OPEN	-	-	material-x: a skeleton element, which Material 3 doesn't specify
+#150	Not urgent	OPEN	-	-	Test material-x with screen readers
+#111	Not urgent	OPEN	-	-	@ydinjs/signals — a signals package with declared dependencies, to replace core's event emitter
+#418	Waiting on owner	OPEN	-	-	mx-select: one element with the text field's input as its face and an optional filter
+#680	Done	CLOSED	COMPLETED	2026-12-12	material-x: tooltips
+#190	Done	CLOSED	COMPLETED	2026-12-12	repo:RD-51 — A Material specification section on the landing page, for developers and AI tools
+#681	Done	CLOSED	COMPLETED	2026-12-11	material-x: chips
+#669	Done	CLOSED	COMPLETED	2026-12-10	material-x: the snackbar
+#659	Done	CLOSED	COMPLETED	2026-12-10	material-x: the basic and full-screen dialogs
+#534	Done	CLOSED	COMPLETED	2026-12-06	The icon button and the FAB as links
+#533	Done	CLOSED	COMPLETED	2026-12-05	An interactive card: a whole card that is a link or a button
+#532	Done	CLOSED	COMPLETED	2026-12-05	Material's shape library as a material-x module
+#530	Done	CLOSED	COMPLETED	2026-12-06	Search: the search bar and a view for its results
+#521	Done	CLOSED	COMPLETED	2026-12-05	Navigation rail, collapsed and expanded
+#488	Done	CLOSED	COMPLETED	2026-12-04	material-x: the navigation bar and the navigation item
+#487	Done	CLOSED	COMPLETED	2026-12-04	material-x: the badge, mx-badge

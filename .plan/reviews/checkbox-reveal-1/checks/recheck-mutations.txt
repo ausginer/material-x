@@ -1,0 +1,189 @@
+# The recheck's mutations of #741's checkbox rows, slot d at c28005c56, from packages/material-x, one engine at a time
+# Command: MX_TEST_ENGINES=<engine> aube exec just test --project browser[/<engine>] tests/checkbox/checkbox.browser.test.ts
+# M1: src/checkbox/styles/default/main.styles.css as at 2488572dd.
+# M5: checkbox.ts without the animationend and animationcancel listeners that call endReveal.
+# M6: checkbox.ts without the animationend listener only.
+# M7: checkbox.ts without the animationcancel listener only.
+# Each is restored with git checkout HEAD after its run.
+# A first Firefox and WebKit batch was discarded: the review's P2 script edited checkbox.ts while it ran. The runs
+# below ran alone, and each checked after its run that its mutation was still in place.
+
+== [chromium] none (exit 0; diff: none)
+Test Files  1 passed (1)
+Tests  35 passed (35)
+
+== [chromium] M1 (exit 1; diff: 1 file changed, 18 insertions(+), 18 deletions(-))
+× should run no animation on a box checked in the page's markup
+× should run no animation on a box that a script creates checked before connecting it
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets checked in the task that connects it
+× should run no animation on a box checked that upgrades with a declarative root
+× should run no animation on a box indeterminate in the page's markup
+× should run no animation on a box that a script creates indeterminate before connecting it
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets indeterminate in the task that connects it
+× should run no animation on a box indeterminate that upgrades with a declarative root
+× should run no animation on a box set checked under its own display: none when it shows again
+× should run no animation on a box set checked under its parent's display: none when it shows again
+× should run no animation on a box set indeterminate under its own display: none when it shows again
+× should run no animation on a box set indeterminate under its parent's display: none when it shows again
+× should run no animation on a box whose reveal of checked has ended when it is hidden and shown again
+× should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again
+Test Files  1 failed (1)
+Tests  16 failed | 19 passed (35)
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+
+== [chromium] M5 (exit 1; diff: 1 file changed, 2 deletions(-))
+× should run no animation on a box whose reveal of checked has ended when it is hidden and shown again
+× should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again
+Test Files  1 failed (1)
+Tests  2 failed | 33 passed (35)
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+
+== [chromium] M6 (exit 1; diff: 1 file changed, 1 deletion(-))
+× should run no animation on a box whose reveal of checked has ended when it is hidden and shown again
+× should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again
+Test Files  1 failed (1)
+Tests  2 failed | 33 passed (35)
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+
+== [chromium] M7 (exit 0; diff: 1 file changed, 1 deletion(-))
+Test Files  1 passed (1)
+Tests  35 passed (35)
+
+== [firefox] none (exit 0; diff: none)
+Test Files  1 passed (1)
+Tests  35 passed (35)
+
+== [firefox] M1 (exit 1; diff: 1 file changed, 18 insertions(+), 18 deletions(-))
+× should run no animation on a box checked in the page's markup
+× should run no animation on a box that a script creates checked before connecting it
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets checked in the task that connects it
+× should run no animation on a box checked that upgrades with a declarative root
+× should run no animation on a box indeterminate in the page's markup
+× should run no animation on a box that a script creates indeterminate before connecting it
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets indeterminate in the task that connects it
+× should run no animation on a box indeterminate that upgrades with a declarative root
+× should run no animation on a box set checked under its own display: none when it shows again
+× should run no animation on a box set checked under its parent's display: none when it shows again
+× should run no animation on a box set indeterminate under its own display: none when it shows again
+× should run no animation on a box set indeterminate under its parent's display: none when it shows again
+× should run no animation on a box whose reveal of checked has ended when it is hidden and shown again
+× should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again
+Test Files  1 failed (1)
+Tests  16 failed | 19 passed (35)
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+
+== [firefox] M5 (exit 1; diff: 1 file changed, 2 deletions(-))
+× should run no animation on a box whose reveal of checked has ended when it is hidden and shown again
+× should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again
+Test Files  1 failed (1)
+Tests  2 failed | 33 passed (35)
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+
+== [firefox] M6 (exit 1; diff: 1 file changed, 1 deletion(-))
+× should run no animation on a box whose reveal of checked has ended when it is hidden and shown again
+× should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again
+Test Files  1 failed (1)
+Tests  2 failed | 33 passed (35)
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+
+== [firefox] M7 (exit 0; diff: 1 file changed, 1 deletion(-))
+Test Files  1 passed (1)
+Tests  35 passed (35)
+
+== [webkit] none (exit 0; diff: none)
+Test Files  1 passed (1)
+Tests  35 passed (35)
+
+== [webkit] M1 (exit 1; diff: 1 file changed, 18 insertions(+), 18 deletions(-))
+× should run no animation on a box checked in the page's markup
+× should run no animation on a box that a script creates checked before connecting it
+× should run no animation on a box checked that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets checked in the task that connects it
+× should run no animation on a box checked that upgrades with a declarative root
+× should run no animation on a box indeterminate in the page's markup
+× should run no animation on a box that a script creates indeterminate before connecting it
+× should run no animation on a box indeterminate that is taken out during its reveal and connected again
+× should run no animation on a box that a script sets indeterminate in the task that connects it
+× should run no animation on a box indeterminate that upgrades with a declarative root
+× should run no animation on a box set checked under its own display: none when it shows again
+× should run no animation on a box set checked under its parent's display: none when it shows again
+× should run no animation on a box set indeterminate under its own display: none when it shows again
+× should run no animation on a box set indeterminate under its parent's display: none when it shows again
+× should run no animation on a box whose reveal of checked has ended when it is hidden and shown again
+× should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again
+Test Files  1 failed (1)
+Tests  16 failed | 19 passed (35)
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+
+== [webkit] M5 (exit 1; diff: 1 file changed, 2 deletions(-))
+× should run no animation on a box whose reveal of checked has ended when it is hidden and shown again
+× should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again
+Test Files  1 failed (1)
+Tests  2 failed | 33 passed (35)
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+
+== [webkit] M6 (exit 1; diff: 1 file changed, 1 deletion(-))
+× should run no animation on a box whose reveal of checked has ended when it is hidden and shown again
+× should run no animation on a box whose reveal of indeterminate has ended when it is hidden and shown again
+Test Files  1 failed (1)
+Tests  2 failed | 33 passed (35)
+AssertionError: expected [ 'check-reveal' ] to deeply equal []
+AssertionError: expected [ 'indeterminate-reveal' ] to deeply equal []
+
+== [webkit] M7 (exit 0; diff: 1 file changed, 1 deletion(-))
+Test Files  1 passed (1)
+Tests  35 passed (35)

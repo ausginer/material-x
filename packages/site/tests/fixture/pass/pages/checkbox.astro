@@ -1,0 +1,25 @@
+---
+// #741's boxes: a checked and an indeterminate mx-checkbox, whose marks are
+// drawn at rest before the upgrade and after it. Each host has the tabindex
+// that the checkbox would write, because the snapshot refuses a page whose
+// script adds an attribute to a host.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Checkbox</title>
+  </head>
+  <body>
+    <mx-checkbox checked aria-label="Checked" tabindex="0"></mx-checkbox>
+    <mx-checkbox
+      indeterminate
+      aria-label="Indeterminate"
+      tabindex="0"
+    ></mx-checkbox>
+    <script>
+      import '@ydinjs/material-x/checkbox/checkbox.js';
+    </script>
+  </body>
+</html>

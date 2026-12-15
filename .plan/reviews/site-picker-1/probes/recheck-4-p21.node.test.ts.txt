@@ -1,0 +1,47 @@
+/*
+ * The fourth recheck's P21: on the built site, the picker's popover at 1280px
+ * at 1201 widths from 320px to 340px in steps of 1/60 px, Firefox's layout
+ * unit, and its box at 599px as PK3's other placement row reads it. Copied into
+ * packages/site/tests/rows/, run in one engine, and removed.
+ */
+import { appendFileSync } from 'node:fs';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => { [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]); });
+afterAll(async () => { await Promise.all([browser.close(), server.close()]); });
+const log = (text: string) => appendFileSync(process.env['PROBE_OUT']!, `PROBE [${ENGINE}] ${text}\n`);
+
+it('P21', async () => {
+  for (const width of [1280, 599]) {
+    const page = await openPage(browser, { viewport: { width, height: 800 }, colorScheme: 'light' });
+    await page.goto(server.url + 'components/');
+    await waitForChrome(page);
+    await page.locator('mx-icon-button.palette').click();
+    await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+    const result = await page.evaluate(() => {
+      const picker = document.querySelector<HTMLElement>('#picker')!;
+      const read = () => { const { left, top, right, width: size } = picker.getBoundingClientRect(); return { left, top, right, size }; };
+      const natural = { ...read(), innerWidth };
+      if (innerWidth < 600) return { natural };
+      let inexact = 0, max = 0, tops = 0;
+      const sizes = new Set<number>();
+      for (let i = 0; i <= 1200; i++) {
+        picker.style.inlineSize = `${320 + i / 60}px`;
+        const { top, right, size } = read();
+        sizes.add(size);
+        if (top !== 64) tops++;
+        if (right !== innerWidth - 16) inexact++;
+        max = Math.max(max, Math.abs(right - (innerWidth - 16)));
+      }
+      return { natural, sizes: sizes.size, inexact, max, topsNot64: tops };
+    });
+    log(`P21 ${width}px ${JSON.stringify(result)}`);
+    await page.context().close();
+  }
+  expect(true).toBe(true);
+}, 300_000);

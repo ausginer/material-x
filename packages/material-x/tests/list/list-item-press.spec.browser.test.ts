@@ -238,7 +238,14 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
     it('should transition the corner at rest and pressed on the fast spatial row, and not the corner', async () => {
       const item = await mountItem(tag, { actions });
       const style = getComputedStyle(containerOf(item));
-      const properties = style.transitionProperty.split(', ');
+      const durations = style.transitionDuration.split(', ');
+      const easings = style.transitionTimingFunction.split(/, (?![^(]*\))/u);
+      // The host of an item with actions also transitions its elevation, which
+      // the sortable list's rows read.
+      const transitions = style.transitionProperty
+        .split(', ')
+        .map((property, i) => [property, durations[i], easings[i]])
+        .filter(([property]) => property !== '--_level');
       const duration = resolveComputed(
         'transition-duration',
         motionEffects[`${CORNER_MOTION}.duration`],
@@ -248,15 +255,10 @@ describe.each(ITEM_CASES)('%s', (_, tag, actions) => {
         motionEffects[CORNER_MOTION],
       );
 
-      expect({
-        properties,
-        durations: style.transitionDuration.split(', '),
-        easings: style.transitionTimingFunction.split(/, (?![^(]*\))/u),
-      }).toEqual({
-        properties: ['--_rest-container-shape', '--_pressed-container-shape'],
-        durations: [duration, duration],
-        easings: [easing, easing],
-      });
+      expect(transitions).toEqual([
+        ['--_rest-container-shape', duration, easing],
+        ['--_pressed-container-shape', duration, easing],
+      ]);
     });
   });
 });
@@ -304,10 +306,18 @@ describe('repo:RD-164 property 2: a release mid-flight', () => {
 });
 
 describe('repo:RD-164 property 2: the spring', () => {
-  /** The duration of a press of the element, whose press is its host's. */
-  async function pressDuration(host: HTMLElement): Promise<number> {
+  /**
+   * The duration of a press of the element, whose press moves on `element`:
+   * an item's host, or a button's `.host` (`repo:RD-168` property 2).
+   */
+  async function pressDuration(
+    host: HTMLElement,
+    element: Element = host,
+  ): Promise<number> {
     await pointerPress(implementationOf(host));
-    const duration = Number(pressOf(host).effect!.getComputedTiming().duration);
+    const duration = Number(
+      pressOf(element).effect!.getComputedTiming().duration,
+    );
     await commands.pointerRelease();
 
     return duration;
@@ -337,7 +347,7 @@ describe('repo:RD-164 property 2: the spring', () => {
     }
 
     await nextFrame();
-    const expected = await pressDuration(button);
+    const expected = await pressDuration(button, implementationOf(button));
 
     expect([expected === 348, await pressDuration(item)]).toEqual([
       false,

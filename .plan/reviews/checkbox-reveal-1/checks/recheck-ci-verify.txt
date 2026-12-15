@@ -1,0 +1,36 @@
+# verify on the rechecked head
+
+run 49321977245 on c28005c565f31940a22d0001d7a44ec0f0df92f4: success
+  scope, static, system-deps (chromium, firefox, webkit), chromium, firefox, webkit, measurements, docs, verify: success
+  records, deploy: skipped
+
+The affected files and the #741 groups in each job's log, with the timestamps and terminal escapes removed:
+
+chromium:
+ ✓  browser/material-x (chromium)  tests/reduced-motion.browser.test.ts (95 tests) 16793ms
+ ✓  browser/material-x (chromium)  tests/checkbox/checkbox.browser.test.ts (35 tests) 7209ms
+   ✓ #741: the mark at rest when the box is first drawn (10)
+   ✓ #741: the mark at rest when a hidden box returns (6)
+ ✓  spec/material-x (chromium)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2975ms
+ ✓  spec/material-x (chromium)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 341ms
+ ✓  visual/material-x (chromium)  tests/checkbox/checkbox.visual.browser.test.ts (5 tests) 914ms
+ ✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (36 tests) 22902ms
+   ✓ #741: the marks of a checked and an indeterminate checkbox, on the fixture (2)
+firefox:
+ ✓  browser/material-x/firefox (firefox)  tests/reduced-motion.browser.test.ts (95 tests) 13059ms
+ ✓  browser/material-x/firefox (firefox)  tests/checkbox/checkbox.browser.test.ts (35 tests) 7262ms
+   ✓ #741: the mark at rest when the box is first drawn (10)
+   ✓ #741: the mark at rest when a hidden box returns (6)
+ ✓  spec/material-x/firefox (firefox)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2740ms
+ ✓  spec/material-x/firefox (firefox)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 405ms
+ ✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (36 tests) 34833ms
+   ✓ #741: the marks of a checked and an indeterminate checkbox, on the fixture (2)
+webkit:
+ ✓  browser/material-x/webkit (webkit)  tests/reduced-motion.browser.test.ts (95 tests) 17650ms
+ ✓  browser/material-x/webkit (webkit)  tests/checkbox/checkbox.browser.test.ts (35 tests) 7412ms
+   ✓ #741: the mark at rest when the box is first drawn (10)
+   ✓ #741: the mark at rest when a hidden box returns (6)
+ ✓  spec/material-x/webkit (webkit)  tests/checkbox/checkbox.spec.browser.test.ts (31 tests) 2648ms
+ ✓  spec/material-x/webkit (webkit)  tests/core/elements/checkbox-radio.spec.browser.test.ts (6 tests) 385ms
+ ✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (36 tests) 29892ms
+   ✓ #741: the marks of a checked and an indeterminate checkbox, on the fixture (2)

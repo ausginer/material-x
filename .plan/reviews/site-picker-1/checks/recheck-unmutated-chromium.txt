@@ -1,0 +1,15 @@
+# Unmutated, in Chromium, slot b at 100a421e6, from packages/site
+
+MX_TEST_ENGINES=chromium aube exec just test tests/rows/picker.node.test.ts
+
+ Test Files  1 passed (1)
+      Tests  35 passed (35)
+   Start at  13:13:15
+   Duration  82.81s (tests 98%, import 1%)
+
+MX_TEST_ENGINES=chromium aube exec just test
+
+ Test Files  12 passed (12)
+      Tests  331 passed (331)
+   Start at  13:19:42
+   Duration  269.08s (tests 98%, import 2%)

@@ -2,7 +2,6 @@ import { Bool } from '@ydinjs/core/attribute.js';
 import { setOwnARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
   internals,
@@ -60,7 +59,10 @@ const FilterChipConstructor: Composed<
  * @csspart impl - The native toggle button: the chip's box and its focus
  * target.
  *
- * @event click - Fired when the chip is activated.
+ * @event click - Fired when the chip is activated. A disabled chip fires none.
+ *   A `click` aimed at the element itself, such as the page's `click()`, is
+ *   replaced unless a listener has cancelled it, so a capture listener above
+ *   the element sees it and then its replacement.
  * @event input - Fired after `click` when the chip is activated, unless a
  *   listener prevented the `click`'s default. The chip doesn't change
  *   `selected`.
@@ -89,22 +91,19 @@ export default class FilterChip extends FilterChipConstructor {
     // The button's command runs as its activation behaviour: after `click`
     // has finished dispatching, and only if no listener cancelled it. So
     // `input` and `change` follow `click`, as they follow it on a native
-    // checkbox.
+    // checkbox, and not while the chip is out of the document, where a native
+    // checkbox fires neither.
     target.commandForElement = target;
     target.command = '--activate';
 
-    useEvents(
-      this,
-      {
-        command: () => {
-          this.dispatchEvent(
-            new Event('input', { bubbles: true, composed: true }),
-          );
-          this.dispatchEvent(new Event('change', { bubbles: true }));
-        },
-      },
-      target,
-    );
+    target.addEventListener('command', () => {
+      if (!this.isConnected) {
+        return;
+      }
+
+      this.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+      this.dispatchEvent(new Event('change', { bubbles: true }));
+    });
 
     useClickActivation(this, target);
   }

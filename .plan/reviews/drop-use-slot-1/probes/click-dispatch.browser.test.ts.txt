@@ -1,0 +1,76 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/button-group/button-group.ts';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+
+const tick = () => new Promise((resolve) => setTimeout(resolve));
+
+function record(name: string, fn: () => unknown) {
+  it(name, async () => {
+    const value = await fn();
+    console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+  });
+}
+
+for (const tag of ['mx-button', 'mx-icon-button'] as const) {
+  record(tag + ': clicks an ancestor sees at a click() of the host', () => {
+    const wrap = document.createElement('div');
+    const b = document.createElement(tag);
+    wrap.append(b);
+    document.body.append(wrap);
+    const seen: string[] = [];
+    wrap.addEventListener('click', (e) => seen.push('capture:' + e.isTrusted), { capture: true });
+    wrap.addEventListener('click', (e) => seen.push('bubble:' + e.isTrusted));
+    b.addEventListener('click', (e) => seen.push('host:' + e.isTrusted));
+    b.click();
+    wrap.remove();
+    return seen;
+  });
+}
+
+record('mx-button: clicks the document sees at a label activation', () => {
+  const label = document.createElement('label');
+  label.htmlFor = 'probe-739';
+  label.textContent = 'x';
+  const b = document.createElement('mx-button');
+  b.id = 'probe-739';
+  document.body.append(label, b);
+  const seen: string[] = [];
+  const f = (e: Event) => seen.push(e.target === b ? 'button' : (e.target as Element).localName);
+  document.addEventListener('click', f, { capture: true });
+  label.click();
+  document.removeEventListener('click', f, { capture: true });
+  label.remove();
+  b.remove();
+  return seen;
+});
+
+for (const how of ['attribute', 'group'] as const) {
+  record('mx-button disabled by ' + how + ': host clicks and submissions at click()', async () => {
+    const form = document.createElement('form');
+    const b = document.createElement('mx-button');
+    b.setAttribute('type', 'submit');
+    let submits = 0;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      submits += 1;
+    });
+    if (how === 'attribute') {
+      b.disabled = true;
+      form.append(b);
+    } else {
+      const group = document.createElement('mx-button-group');
+      group.setAttribute('disabled', '');
+      group.append(b);
+      form.append(group);
+    }
+    document.body.append(form);
+    await tick();
+    let clicks = 0;
+    b.addEventListener('click', () => (clicks += 1));
+    b.click();
+    form.remove();
+    return { clicks, submits, disabledState: b.matches(':state(disabled)') };
+  });
+}

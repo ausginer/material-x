@@ -30,8 +30,8 @@ afterEach(async () => {
 });
 
 // A link that the pointer moves off while pressed starts the browser's drag of
-// the link, which cancels the pointer, and the press ends at that
-// `pointercancel`. So the row presses the button item only.
+// the link, which ends the press (`repo:RD-166`). So the row presses the button
+// item only.
 describe.each([false, true])(
   'repo:RD-164 property 3: a pointer held off mx-list-button-item, with actions %s',
   (actions) => {
@@ -218,14 +218,21 @@ describe('repo:RD-164 property 3: an action’s press', () => {
     const item = await mountItem('mx-list-button-item', { actions: true });
     await pointerPress(implementationOf(actionOf(item)));
 
-    expect([pressesOf(item), targetOf(actionOf(item))]).toEqual([[], 1]);
+    // The action's press moves on its `.host` (`repo:RD-168` property 2).
+    expect([
+      pressesOf(item),
+      targetOf(implementationOf(actionOf(item))),
+    ]).toEqual([[], 1]);
   });
 
   it('should not press the action for a press on the item', async () => {
     const item = await mountItem('mx-list-button-item', { actions: true });
     await pointerPress(implementationOf(item));
 
-    expect([targetOf(item), pressesOf(actionOf(item))]).toEqual([1, []]);
+    expect([
+      targetOf(item),
+      pressesOf(implementationOf(actionOf(item))),
+    ]).toEqual([1, []]);
   });
 });
 
@@ -293,27 +300,113 @@ describe('repo:RD-164 property 7: the static item', () => {
   });
 });
 
+/**
+ * Presses `item`'s link and moves the pointer 400px off it, which starts the
+ * browser's drag of the link.
+ */
+async function dragLinkOff(item: HTMLElement): Promise<void> {
+  const [x, y] = centerOf(implementationOf(item));
+  await commands.pointerPress(x, y);
+  await commands.pointerMove(x, y + 400, 5);
+  await nextFrame();
+}
+
+/**
+ * The listeners of `types` that the document is given, by call: each one's
+ * type and options, and whether its signal is aborted, which releases it.
+ */
+function watchDocument(
+  types: readonly string[] = ['pointerup', 'pointercancel'],
+) {
+  const add = vi.spyOn(document, 'addEventListener');
+  const calls = () => add.mock.calls.filter(([type]) => types.includes(type));
+
+  return {
+    added: () => calls().map(([type, , options]) => [type, options]),
+    aborted: () =>
+      calls().map(
+        ([, , options]) =>
+          (options as AddEventListenerOptions | undefined)?.signal?.aborted,
+      ),
+  };
+}
+
+const LISTENED = [
+  ['pointerup', { capture: true, signal: expect.any(AbortSignal) }],
+  ['pointercancel', { capture: true, signal: expect.any(AbortSignal) }],
+];
+
+describe('repo:RD-166 property 2: the start of a drag', () => {
+  it('should end the press of mx-list-link-item when the browser starts the drag of its link', async () => {
+    const item = await mountItem('mx-list-link-item');
+
+    await dragLinkOff(item);
+    const moved = targetOf(item);
+    await commands.pointerRelease();
+    await nextFrame();
+
+    expect([moved, targetOf(item)]).toEqual([0, 0]);
+  });
+
+  it('should not press for a touch in its delay when the drag of the link starts, nor after its cancel', async () => {
+    const item = await mountItem('mx-list-link-item');
+    const link = implementationOf(item);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    touch(link, 'pointerdown');
+    vi.advanceTimersByTime(50);
+    // Playwright drives no touch drag, so the row dispatches the drag's start.
+    link.dispatchEvent(
+      new DragEvent('dragstart', {
+        bubbles: true,
+        cancelable: true,
+        composed: true,
+      }),
+    );
+    vi.advanceTimersByTime(200);
+    const afterDelay = pressesOf(item).length;
+    touch(document, 'pointercancel');
+
+    expect([afterDelay, pressesOf(item).length]).toEqual([0, 0]);
+  });
+
+  it('should keep the press of mx-list-link-item until the release when a listener cancels the drag', async () => {
+    const item = await mountItem('mx-list-link-item');
+    const controller = new AbortController();
+    onTestFinished(() => controller.abort());
+    document.addEventListener('dragstart', (event) => event.preventDefault(), {
+      signal: controller.signal,
+    });
+
+    await dragLinkOff(item);
+    const moved = targetOf(item);
+    await commands.pointerRelease();
+    await nextFrame();
+
+    expect([moved, targetOf(item)]).toEqual([1, 0]);
+  });
+
+  it('should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts', async () => {
+    const item = await mountItem('mx-list-link-item');
+    const watch = watchDocument();
+
+    await dragLinkOff(item);
+
+    expect([watch.added(), watch.aborted()]).toEqual([LISTENED, [true, true]]);
+  });
+});
+
+describe('repo:RD-166 property 3: the drag’s listener', () => {
+  it('should add no dragstart listener to the document for a press of mx-list-link-item and the drag of its link', async () => {
+    const watch = watchDocument(['dragstart']);
+    const item = await mountItem('mx-list-link-item');
+
+    await dragLinkOff(item);
+
+    expect(watch.added()).toEqual([]);
+  });
+});
+
 describe('repo:RD-164 property 9: the document’s listeners', () => {
-  /** The document's listeners of `pointerup` and `pointercancel`, by call. */
-  function watchDocument() {
-    const add = vi.spyOn(document, 'addEventListener');
-    const remove = vi.spyOn(document, 'removeEventListener');
-    const pointerEnds = (spy: typeof add) =>
-      spy.mock.calls
-        .filter(([type]) => type === 'pointerup' || type === 'pointercancel')
-        .map(([type, , options]) => [type, options]);
-
-    return {
-      added: () => pointerEnds(add),
-      removed: () => pointerEnds(remove),
-    };
-  }
-
-  const LISTENED = [
-    ['pointerup', true],
-    ['pointercancel', true],
-  ];
-
   it('should add no listener at construction', async () => {
     const watch = watchDocument();
     await mountItem('mx-list-button-item');
@@ -325,19 +418,27 @@ describe('repo:RD-164 property 9: the document’s listeners', () => {
     const item = await mountItem('mx-list-button-item');
     const watch = watchDocument();
     await pointerPress(implementationOf(item));
-    const during = [watch.added(), watch.removed()];
+    const during = [watch.added(), watch.aborted()];
     await commands.pointerRelease();
 
-    expect([during, watch.removed()]).toEqual([[LISTENED, []], LISTENED]);
+    expect([during, watch.aborted()]).toEqual([
+      [LISTENED, [false, false]],
+      [true, true],
+    ]);
   });
 
   it('should remove the listeners when the item disconnects while pressed', async () => {
     const item = await mountItem('mx-list-button-item');
     const watch = watchDocument();
     await pointerPress(implementationOf(item));
+    const during = watch.aborted();
     item.remove();
 
-    expect([watch.added(), watch.removed()]).toEqual([LISTENED, LISTENED]);
+    expect([watch.added(), during, watch.aborted()]).toEqual([
+      LISTENED,
+      [false, false],
+      [true, true],
+    ]);
   });
 
   it('should add no listener for a press by Space', async () => {

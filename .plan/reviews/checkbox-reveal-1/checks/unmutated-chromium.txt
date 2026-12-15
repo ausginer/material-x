@@ -1,0 +1,20 @@
+# Unmutated, in Chromium, slot d at e776904e0
+
+packages/material-x: MX_TEST_ENGINES=chromium aube exec just test --project browser --project spec tests/checkbox/ tests/reduced-motion.browser.test.ts
+ Test Files  3 passed (3)
+      Tests  160 passed (160)
+
+packages/site: MX_TEST_ENGINES=chromium aube exec just test (the whole suite), with the host's load average about 23
+     × should pass a clean .astro script through lint 30012ms
+     × should find no result that marks "Storybook", which is only in the chrome 11577ms
+     × should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 14650ms
+ FAIL  |rows| tests/gates.node.test.ts:77 > G13: the gates reach the site > should pass a clean .astro script through lint
+ FAIL  |rows| tests/rows/search.node.test.ts:216 > G9: results from content only > should find no result that marks "Storybook", which is only in the chrome
+ FAIL  |rows| tests/rows/spec-page.node.test.ts:707 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded
+ Test Files  3 failed | 8 passed (11)
+      Tests  3 failed | 295 passed (298)
+
+The three files that failed, alone:
+MX_TEST_ENGINES=chromium aube exec just test tests/gates.node.test.ts tests/rows/search.node.test.ts tests/rows/spec-page.node.test.ts
+ Test Files  3 passed (3)
+      Tests  56 passed (56)

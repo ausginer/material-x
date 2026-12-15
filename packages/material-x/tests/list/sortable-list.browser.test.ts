@@ -1221,6 +1221,47 @@ describe('mx-sortable-list lifted item in a pointer drag', () => {
     ).toContain('--_level');
   });
 
+  it.each(['mx-list-button-item', 'mx-list-link-item'] as const)(
+    "should raise the elevation of an %s with its handle in actions through a running transition with the landing's timing",
+    async (item) => {
+      const [, [a]] = await createList(['A', 'B'], {
+        item,
+        handles: true,
+        tokenLanding: true,
+      });
+
+      await lift(handleOf(a!));
+
+      const level = a!
+        .getAnimations()
+        .find(
+          (animation) =>
+            (animation as CSSTransition).transitionProperty === '--_level',
+        );
+      const effect = level?.effect as KeyframeEffect | undefined;
+      const timing = effect?.getTiming();
+      const [from] = effect?.getKeyframes() ?? [];
+      const easing = (value: string): string =>
+        new KeyframeEffect(null, null, { easing: value }).getTiming().easing!;
+
+      expect({
+        dragged: isDragged(a!),
+        duration: timing?.duration,
+        // An engine puts a transition's timing function on the effect or on
+        // its keyframe, and the other one is linear.
+        easings: [timing?.easing, from?.easing].filter(
+          (value) => value !== 'linear',
+        ),
+      }).toEqual({
+        dragged: true,
+        duration: Number.parseFloat(
+          motionEffects['expressive.slow-spatial.duration'],
+        ),
+        easings: [easing(motionEffects['expressive.slow-spatial'])],
+      });
+    },
+  );
+
   it("should apply a page's background-color and color on an mx-list-item", async () => {
     const style = document.createElement('style');
     style.textContent =
@@ -3068,6 +3109,35 @@ describe('mx-sortable-list neighbors', () => {
         readRow(c!, slotB!),
         order(list),
       ]).toEqual([MOVING, MOVING, PLACED, PLACED, ['B', 'C', 'A']]);
+    });
+
+    // The read that removes C gives the list the parent's own array, and drag
+    // measures it at the nudge. D's join by announcement then appends to the
+    // parent's array in place, so the list keeps a copy of its own for the drag
+    // that holds its items until the drop (#738).
+    it('should animate an item appended during a pointer drag when the drag displaces it', async () => {
+      const [list, [a, , c]] = await createSlow();
+      commitOnReorder(list);
+      const [x] = await lift(visualOf(a!));
+      c!.remove();
+      await nextFrame();
+      await nextFrame();
+      await commands.pointerMove(x, centerOf(visualOf(a!))[1] + 4, 2);
+      await nextFrame();
+      await nextFrame();
+      const d = createItem('mx-list-item', 'D', false);
+      list.append(d);
+      await nextFrame();
+      await nextFrame();
+      const slotD = topOf(d);
+
+      await commands.pointerMove(x, centerOf(visualOf(d))[1] + 10, 4);
+      await nextFrame();
+      const moving = readRow(d, slotD);
+      await commands.pointerRelease();
+      await whenSettled(list, a!);
+
+      expect([moving, order(list)]).toEqual([MOVING, ['B', 'D', 'A']]);
     });
 
     it('should keep animating the neighbor of a key move that the page commits 100 ms later', async () => {

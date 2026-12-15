@@ -2,7 +2,6 @@ import { Bool, setAttribute } from '@ydinjs/core/attribute.js';
 import { setOwnARIA } from '@ydinjs/core/controllers/useARIA.js';
 import { useAttributes, via } from '@ydinjs/core/controllers/useAttributes.js';
 import { useClickActivation } from '@ydinjs/core/controllers/useClickActivation.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   internals,
   use,
@@ -108,22 +107,19 @@ export function useSwitchBehavior(
   // A button fires no `input` or `change`. The button's command runs as its
   // activation behaviour: after `click` has finished dispatching, and only if
   // no listener cancelled it. So `input` and `change` follow `click` as they
-  // follow it on a native checkbox.
+  // follow it on a native checkbox, and not while the host is out of the
+  // document, where a native checkbox fires neither.
   target.commandForElement = target;
   target.command = '--activate';
 
-  useEvents(
-    host,
-    {
-      command() {
-        host.dispatchEvent(
-          new Event('input', { bubbles: true, composed: true }),
-        );
-        host.dispatchEvent(new Event('change', { bubbles: true }));
-      },
-    },
-    target,
-  );
+  target.addEventListener('command', () => {
+    if (!host.isConnected) {
+      return;
+    }
+
+    host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    host.dispatchEvent(new Event('change', { bubbles: true }));
+  });
 
   useClickActivation(host, target);
 }

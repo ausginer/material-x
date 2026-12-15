@@ -1,0 +1,55 @@
+# #730's feature proof: the affected files unmutated, in Chromium, at f11ff24ce in slot f, on 2026-12-12.
+# From packages/material-x: aube exec just test <the 50 files below>
+#   tests/button-group/button-group-disabled.browser.test.ts
+#   tests/button-group/button-group-first-frame.browser.test.ts
+#   tests/button-group/button-group-focus.spec.browser.test.ts
+#   tests/button-group/button-group-late-switch.browser.test.ts
+#   tests/button-group/button-group-leave.browser.test.ts
+#   tests/button-group/button-group-order.browser.test.ts
+#   tests/button-group/button-group-rtl.browser.test.ts
+#   tests/button-group/button-group-rtl.spec.browser.test.ts
+#   tests/button-group/button-group-switch-order.browser.test.ts
+#   tests/button-group/button-group-target.browser.test.ts
+#   tests/button-group/button-group.browser.test.ts
+#   tests/button-group/button-group.spec.browser.test.ts
+#   tests/button/SwitchCore.browser.test.ts
+#   tests/button/button-disabled-press.browser.test.ts
+#   tests/button/button-label-breaks.browser.test.ts
+#   tests/button/button.browser.test.ts
+#   tests/button/button.color.spec.browser.test.ts
+#   tests/button/button.override.spec.browser.test.ts
+#   tests/button/button.spec.browser.test.ts
+#   tests/button/link-icon-button.browser.test.ts
+#   tests/button/link-icon-button.spec.browser.test.ts
+#   tests/button/outline-width.spec.browser.test.ts
+#   tests/button/press-wave.spec.browser.test.ts
+#   tests/button/press.browser.test.ts
+#   tests/button/press.node.test.ts
+#   tests/button/press.spec.browser.test.ts
+#   tests/button/split-button.browser.test.ts
+#   tests/button/split-button.spec.browser.test.ts
+#   tests/core/animations/ripple-wiring.browser.test.ts
+#   tests/core/animations/ripple.browser.test.ts
+#   tests/core/elevation.spec.browser.test.ts
+#   tests/fab/fab-disabled-press.browser.test.ts
+#   tests/fab/fab-extended-transition.browser.test.ts
+#   tests/fab/fab-hover.browser.test.ts
+#   tests/fab/fab.spec.browser.test.ts
+#   tests/fab/link-fab.browser.test.ts
+#   tests/fab/link-fab.spec.browser.test.ts
+#   tests/list/list-item-actions.browser.test.ts
+#   tests/list/list-item-opacity-tokens.node.test.ts
+#   tests/list/list-item-overflow.spec.browser.test.ts
+#   tests/list/list-item-press.browser.test.ts
+#   tests/list/list-item-press.spec.browser.test.ts
+#   tests/list/list-item-selected.browser.test.ts
+#   tests/list/list-item.browser.test.ts
+#   tests/list/list-item.spec.browser.test.ts
+#   tests/list/press-registration.browser.test.ts
+#   tests/list/press.node.test.ts
+#   tests/private-properties.browser.test.ts
+#   tests/reduced-motion.browser.test.ts
+#   tests/settle-animations.browser.test.ts
+ Test Files  50 passed (50)
+      Tests  2338 passed (2338)
+   Duration  154.00s (tests 95%, import 4%, worker 1%)

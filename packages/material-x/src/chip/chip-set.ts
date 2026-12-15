@@ -1,4 +1,3 @@
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import {
   ControlledElement,
@@ -59,14 +58,11 @@ export default class ChipSet extends ChipSetConstructor {
     // remove button.
     let isBackward = false;
 
-    useEvents(this, {
-      keydown: (event) => {
-        const { key } = event;
-        isBackward =
-          (key === 'ArrowLeft' || key === 'ArrowRight') &&
-          (key === 'ArrowLeft') ===
-            (getComputedStyle(this).direction !== 'rtl');
-      },
+    this.addEventListener('keydown', (event) => {
+      const { key } = event;
+      isBackward =
+        (key === 'ArrowLeft' || key === 'ArrowRight') &&
+        (key === 'ArrowLeft') === (getComputedStyle(this).direction !== 'rtl');
     });
 
     const updateTabStop = useRovingTabindex(this, {
@@ -108,24 +104,22 @@ export default class ChipSet extends ChipSetConstructor {
       { capture: true },
     );
 
-    useEvents(this, {
-      // Focus that leaves the chip ends the record, after the task: Chromium
-      // fires `focusout` during the removal of a focused element, and the
-      // removal's slot change reads the record first.
-      focusout(event) {
-        const record = removed;
+    // Focus that leaves the chip ends the record, after the task: Chromium
+    // fires `focusout` during the removal of a focused element, and the
+    // removal's slot change reads the record first.
+    this.addEventListener('focusout', (event) => {
+      const record = removed;
 
-        if (
-          record?.chip === event.target &&
-          !record.chip.contains(event.relatedTarget as Node | null)
-        ) {
-          setTimeout(() => {
-            if (removed === record) {
-              removed = undefined;
-            }
-          });
-        }
-      },
+      if (
+        record?.chip === event.target &&
+        !record.chip.contains(event.relatedTarget as Node | null)
+      ) {
+        setTimeout(() => {
+          if (removed === record) {
+            removed = undefined;
+          }
+        });
+      }
     });
 
     useChildren(this, root.querySelector('slot')!, chipActions, {

@@ -1,0 +1,61 @@
+/*
+ * The third recheck's probe of the merge 87e084d70 (#732 with #735): on
+ * /roadmap/, the Roadmap's content and the picker in one page, and a seed and a
+ * variant picked there recolour the Roadmap's own parts. Copied into
+ * packages/site/tests/rows/, run in one engine, and removed.
+ */
+import { appendFileSync } from 'node:fs';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => { [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]); });
+afterAll(async () => { await Promise.all([browser.close(), server.close()]); });
+
+const log = (value: unknown) => appendFileSync(process.env['PROBE_OUT']!, `PROBE [${ENGINE}] P17 ${JSON.stringify(value)}\n`);
+
+it('P17', async () => {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+  await page.goto(server.url + 'roadmap/');
+  await waitForChrome(page);
+  const read = () => page.evaluate(() => {
+    const icon = document.querySelector('.roadmap-card[data-place="shipped"] .card-icon')!;
+    const probe = document.createElement('i');
+    probe.style.color = 'var(--md-sys-color-primary)';
+    document.body.append(probe);
+    const primary = getComputedStyle(probe).color;
+    probe.remove();
+    return {
+      cards: document.querySelectorAll('.roadmap-card').length,
+      headings: [...document.querySelectorAll('main h2')].map((h) => h.textContent!.trim().replaceAll(/\s+/gu, ' ')),
+      primary,
+      shippedIcon: getComputedStyle(icon).backgroundColor,
+    };
+  });
+  const start = await read();
+  const icons = await page.evaluate(() => {
+    const asked = new Set(new URL([...document.querySelectorAll<HTMLLinkElement>('link[rel="stylesheet"]')].find(({ href }) => href.includes('icon_names'))!.href).searchParams.get('icon_names')!.split(','));
+    const used = [...document.querySelectorAll('mx-icon')].map((i) => i.textContent!.trim()).concat([...document.querySelectorAll<HTMLElement>('[data-icon]')].map((e) => e.dataset['icon']!), [...document.querySelector('template')!.content.querySelectorAll('mx-icon')].map((i) => i.textContent!.trim()));
+    return { asked: asked.size, sorted: [...asked].join() === [...asked].sort().join(), missing: [...new Set(used)].filter((name) => !asked.has(name)) };
+  });
+  await page.screenshot({ path: process.env['PROBE_OUT']! + '.' + ENGINE + '.start.png' });
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+  await page.keyboard.press('ArrowRight');
+  const picked = await read();
+  await page.screenshot({ path: process.env['PROBE_OUT']! + '.' + ENGINE + '.picked.png' });
+  await page.reload();
+  await waitForChrome(page);
+  const reloaded = await read();
+  log({ start, icons, picked: [picked.primary, picked.shippedIcon], reloaded: [reloaded.primary, reloaded.shippedIcon] });
+  await page.context().close();
+  expect(start.cards).toBeGreaterThan(0);
+  expect(icons).toMatchObject({ sorted: true, missing: [] });
+  expect(start.shippedIcon).toBe(start.primary);
+  expect(picked.primary).not.toBe(start.primary);
+  expect(picked.shippedIcon).toBe(picked.primary);
+  expect([reloaded.primary, reloaded.shippedIcon]).toEqual([picked.primary, picked.primary]);
+}, 120_000);

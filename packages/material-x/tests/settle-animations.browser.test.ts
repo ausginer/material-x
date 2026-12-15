@@ -3,7 +3,8 @@
  * itself, which no shadow root's `getAnimations()` lists (#633).
  */
 import { expect, it } from 'vitest';
-import '../src/fab/fab.ts';
+import '../src/list/list-button-item.ts';
+import '../src/list/sortable-list.ts';
 import { nextFrame, settleAnimations } from './browser.ts';
 
 /** The shadow roots under `node`, nested ones included. */
@@ -14,21 +15,23 @@ function shadowRoots(node: Node): ShadowRoot[] {
   return root ? [root, ...shadowRoots(root), ...children] : children;
 }
 
-// The FAB's `:host` rule transitions `--_level`, with the unfold duration.
+// A list item's `:host` rule transitions `--_level`, which follows
+// `--_container-elevation`, with the sortable list's drag duration.
 it('should run no finite animation a frame after settling an element whose host transitions after its first style read', async () => {
-  const fab = document.createElement('mx-fab');
-  fab.setAttribute('aria-label', 'Add');
-  document.body.append(fab);
-  getComputedStyle(fab).getPropertyValue('--_level');
-  fab.style.setProperty('--md-fab-level', '3');
-  getComputedStyle(fab).getPropertyValue('--_level');
+  const list = document.createElement('mx-sortable-list');
+  list.innerHTML = '<mx-list-button-item>A</mx-list-button-item>';
+  document.body.append(list);
+  const item = list.firstElementChild as HTMLElement;
+  getComputedStyle(item).getPropertyValue('--_level');
+  item.style.setProperty('--_container-elevation', '8');
+  getComputedStyle(item).getPropertyValue('--_level');
 
-  await settleAnimations(fab);
+  await settleAnimations(item);
   await nextFrame();
 
   const running = [
-    ...fab.getAnimations({ subtree: true }),
-    ...shadowRoots(fab).flatMap((root) => root.getAnimations()),
+    ...item.getAnimations({ subtree: true }),
+    ...shadowRoots(item).flatMap((root) => root.getAnimations()),
   ]
     .filter(
       (animation) =>
@@ -40,7 +43,7 @@ it('should run no finite animation a frame after settling an element whose host 
         ? animation.transitionProperty
         : animation.id,
     );
-  fab.remove();
+  list.remove();
 
   expect(running).toEqual([]);
 });
