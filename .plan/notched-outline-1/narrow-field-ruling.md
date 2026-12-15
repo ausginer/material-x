@@ -2,6 +2,8 @@
 
 Written 2026-12-15 by the architect, on `material-x/notched-outline-1` at `e71dad413`, on the case that [the report](notched-outline-report.md) returns in _For the architect_. #748 holds the contract. This file holds the ruling, its reason and the readings.
 
+**Its first point has one exception since,** an outlined field with a prefix and a supporting text, and its readings had no such field. The [ruling on proof-1](content-width-ruling.md) has both, and what the `0%` column needs in a field that takes its width from its content.
+
 ## The ruling
 
 1. **The drawing at `e71dad413` stands.** An outlined element whose notch ends past its edge has the columns of the filled element with the same content. #748's property 3 now says so and names the value's column, and its property 4 names what moves by it.
