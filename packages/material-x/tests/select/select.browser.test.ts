@@ -683,7 +683,11 @@ describe('mx-select keyboard while open', () => {
     const events = recordChoices();
 
     await focusAndOpen(select);
-    await userEvent.keyboard('{ArrowDown}{Shift>}{Tab}{/Shift}');
+    await userEvent.keyboard(
+      server.browser === 'safari'
+        ? '{ArrowDown}{Alt>}{Shift>}{Tab}{/Shift}{/Alt}'
+        : '{ArrowDown}{Shift>}{Tab}{/Shift}',
+    );
 
     expect([isOpen(select), events.length, document.activeElement]).toEqual([
       false,

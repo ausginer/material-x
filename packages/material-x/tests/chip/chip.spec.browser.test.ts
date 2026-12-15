@@ -5,15 +5,7 @@ import '../../src/chip/chip-set.ts';
 import '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
 import '../../src/chip/suggestion-chip.ts';
-import {
-  expectedColor,
-  paintedColor,
-  pixels,
-  resolveComputed,
-  settleAnimations,
-  slotChanged,
-  srgb,
-} from '../browser.ts';
+import { expectedColor, paintedColor, pixels, resolveComputed, settleAnimations, slotChanged, srgb, hoverCentre } from '../browser.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
@@ -365,7 +357,7 @@ const STATES: readonly StateCase[] = [
   {
     state: 'hovered',
     enter: async (chip) => {
-      await userEvent.hover(actionOf(chip));
+      await hoverCentre(actionOf(chip));
     },
   },
   { state: 'focused', enter: focusByKeyboard },

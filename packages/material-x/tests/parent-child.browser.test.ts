@@ -425,7 +425,7 @@ describe('a member’s keyboard focus', () => {
     before.focus();
     const away = button!.matches(':state(focus-visible)');
 
-    await userEvent.click(button!);
+    await userEvent.click(button!.shadowRoot!.querySelector('button')!);
 
     expect([keyboard, away, button!.matches(':state(focus-visible)')]).toEqual([
       true,

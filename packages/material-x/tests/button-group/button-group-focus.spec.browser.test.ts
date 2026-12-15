@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import '../../src/button-group/connected-button-group.ts';
 import '../../src/button/button.ts';
@@ -7,7 +7,7 @@ import '../../src/button/link-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/button/switch-button.ts';
 import '../../src/button/switch-icon-button.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, pressFocuses } from '../browser.ts';
 import {
   coveredIndicator,
   type Edge,
@@ -112,11 +112,21 @@ async function click(box: Element): Promise<void> {
   await userEvent.click(page.elementLocator(box));
 }
 
+let isButtonFocused = true;
+let isLinkFocused = true;
+
+beforeAll(async () => {
+  isButtonFocused = await pressFocuses('<button>B</button>');
+  isLinkFocused = await pressFocuses('<a href="#x">L</a>');
+});
+
 /** Clicks a member, and checks that it has focus, but not the keyboard's. */
 async function clickMember(member: HTMLElement): Promise<void> {
   const box = boxOf(member);
   await click(box);
-  expect(box.matches(':focus')).toBe(true);
+  expect(box.matches(':focus')).toBe(
+    box.localName === 'a' ? isLinkFocused : isButtonFocused,
+  );
   expect(box.matches(':focus-visible')).toBe(false);
 }
 

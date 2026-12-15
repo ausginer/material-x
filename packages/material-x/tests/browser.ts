@@ -288,3 +288,46 @@ export function expectedColor(
     Number(opacity),
   );
 }
+
+function centreOf(element: Element): readonly [number, number] {
+  const { left, top, width, height } = element.getBoundingClientRect();
+
+  return [left + width / 2, top + height / 2];
+}
+
+/**
+ * Presses and releases the left button at the element's centre. For an element
+ * that `userEvent.click` can't name or won't click in Safari: one of two
+ * siblings directly in a shadow root, or one without a box.
+ */
+export async function clickCentre(element: Element): Promise<void> {
+  await commands.pointerPress(...centreOf(element));
+  await commands.pointerRelease();
+  await nextFrame();
+}
+
+/** Moves the pointer to the element's centre, as {@link clickCentre} does. */
+export async function hoverCentre(element: Element): Promise<void> {
+  await commands.pointerMove(...centreOf(element), 1);
+  await nextFrame();
+}
+
+/**
+ * Whether a press on native content gives focus to its control in this engine:
+ * Safari on macOS focuses no button, link, checkbox or range that way.
+ */
+export async function pressFocuses(
+  html: string,
+  pressed = '*',
+  control = pressed,
+): Promise<boolean> {
+  const box = document.createElement('div');
+  box.style.cssText = 'position: fixed; inset: 40px auto auto 40px;';
+  box.innerHTML = html;
+  document.body.append(box);
+  await clickCentre(box.querySelector(pressed)!);
+  const isFocused = document.activeElement === box.querySelector(control);
+  box.remove();
+
+  return isFocused;
+}

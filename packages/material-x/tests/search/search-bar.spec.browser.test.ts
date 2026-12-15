@@ -1,12 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
-import {
-  expectedColor,
-  nextFrame,
-  paintedColor,
-  pixels,
-  resolveComputed,
-} from '../browser.ts';
+import { expectedColor, nextFrame, paintedColor, pixels, resolveComputed, pressFocuses, clickCentre } from '../browser.ts';
 import { focusFirst } from '../focus-indicator.ts';
 import { createBar, part } from './search.fixtures.ts';
 
@@ -351,10 +345,11 @@ describe('mx-search-bar states', () => {
 
   it('should draw no focus indicator on focus by a click', async () => {
     const { bar, button } = await createBar();
-    await userEvent.click(bar);
+    const isFocused = await pressFocuses('<button>B</button>');
+    await clickCentre(button);
 
     expect([
-      button.matches(':focus'),
+      button.matches(':focus') === isFocused,
       getComputedStyle(button).outlineStyle,
     ]).toEqual([true, 'none']);
   });

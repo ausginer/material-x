@@ -4,13 +4,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, page, server, userEvent } from 'vitest/browser';
-import {
-  expectedColor,
-  nextFrame,
-  paintedColor,
-  pixels,
-  resolveComputed,
-} from '../browser.ts';
+import { expectedColor, nextFrame, paintedColor, pixels, resolveComputed, hoverCentre } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
   createSnackbar,
@@ -300,6 +294,21 @@ async function enterState(
 
   if (state === 'hover') {
     await userEvent.hover(target);
+    const at = (when: string) => {
+      const { left, top, width, height } = target.getBoundingClientRect();
+      const hit = document.elementFromPoint(left + width / 2, top + height / 2);
+      console.warn(
+        `PROBE snackbar hover ${when}: ${JSON.stringify([target.matches(':hover'), hit?.localName, left, top, width, height, scrollX, scrollY])}`,
+      );
+    };
+    at('at once');
+    await nextFrame();
+    await nextFrame();
+    at('after two frames');
+    if (!target.matches(':hover')) {
+      await hoverCentre(target);
+      at('after hoverCentre');
+    }
   } else if (state === 'focus') {
     await userEvent.keyboard(TAB);
     expect(button.matches(':focus-within')).toBe(true);

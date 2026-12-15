@@ -2262,8 +2262,8 @@ describe('mx-list-item focus', () => {
     const a = await createStatic('mx-sortable-list');
     const [, after] = surround(a);
 
-    await userEvent.tab();
-    await userEvent.tab();
+    await userEvent.keyboard(TAB);
+    await userEvent.keyboard(TAB);
 
     expect(document.activeElement).toBe(after);
   });
@@ -2291,7 +2291,7 @@ describe('mx-list-item focus', () => {
     const a = await createStatic('mx-list');
     const [, after] = surround(a);
 
-    await userEvent.tab();
+    await userEvent.keyboard(TAB);
 
     expect(document.activeElement).toBe(after);
   });

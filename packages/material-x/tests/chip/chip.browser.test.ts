@@ -16,12 +16,7 @@ import type InputChip from '../../src/chip/input-chip.ts';
 import '../../src/chip/suggestion-chip.ts';
 import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
-import {
-  nextFrame,
-  setReducedMotion,
-  settleAnimations,
-  slotChanged,
-} from '../browser.ts';
+import { nextFrame, setReducedMotion, settleAnimations, slotChanged, clickCentre } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
@@ -262,7 +257,7 @@ describe.each(CHIPS)('%s activation', (tag) => {
     const chip = await createChip(tag);
     const log = recordEvents(chip);
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
 
     expect(log).toEqual(expected);
   });
@@ -298,7 +293,7 @@ describe.each(CHIPS)('%s activation', (tag) => {
       { signal: listeners.signal },
     );
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
 
     expect(targets).toEqual([chip]);
   });
@@ -392,7 +387,7 @@ describe('mx-filter-chip activation', () => {
       );
 
       if (input === 'a real click') {
-        await userEvent.click(buttonOf(chip));
+        await clickCentre(buttonOf(chip));
       } else {
         chip.focus();
         await userEvent.keyboard(input === 'Enter' ? '{Enter}' : ' ');
@@ -413,7 +408,7 @@ describe('mx-filter-chip activation', () => {
       { signal: listeners.signal },
     );
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
 
     expect(log).toEqual(['click']);
   });
@@ -442,7 +437,7 @@ describe('mx-input-chip removal', () => {
     const chip = await createChip('mx-input-chip');
     const removes = recordRemoves(chip);
 
-    await userEvent.click(removeButtonOf(chip));
+    await clickCentre(removeButtonOf(chip));
 
     expect(removes).toEqual([
       { target: chip, bubbles: true, cancelable: false },
@@ -453,7 +448,7 @@ describe('mx-input-chip removal', () => {
     const chip = await createChip('mx-input-chip');
     const log = recordEvents(chip);
 
-    await userEvent.click(removeButtonOf(chip));
+    await clickCentre(removeButtonOf(chip));
 
     expect(log).toEqual(['remove']);
   });
@@ -515,7 +510,7 @@ describe('mx-input-chip removal', () => {
   it('should leave the chip in the document after remove', async () => {
     const chip = await createChip('mx-input-chip');
 
-    await userEvent.click(removeButtonOf(chip));
+    await clickCentre(removeButtonOf(chip));
 
     expect(chip.isConnected).toBe(true);
   });
@@ -904,7 +899,7 @@ describe('mx-assist-chip menu', () => {
     await slotChanged();
     await nextFrame();
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
     await nextFrame();
 
     const anchor = buttonOf(chip).getBoundingClientRect();

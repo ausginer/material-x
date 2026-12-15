@@ -76,6 +76,18 @@ function isOpen(menu: HTMLElement): boolean {
 }
 
 /** Opens the menu by a press on its button, and waits for its `toggle`. */
+/** Opens the menu with the keyboard, which leaves focus on the button first. */
+async function openByKey(button: HTMLButtonElement, menu: Menu): Promise<void> {
+  button.focus();
+  const toggled = new Promise((resolve) => {
+    menu.addEventListener('toggle', resolve, { once: true });
+  });
+  await userEvent.keyboard('{Enter}');
+  await toggled;
+  finishEntry(menu);
+  await nextFrame();
+}
+
 async function open(button: HTMLButtonElement, menu: Menu): Promise<void> {
   const toggled = new Promise((resolve) => {
     menu.addEventListener('toggle', resolve, { once: true });
@@ -288,7 +300,7 @@ describe('mx-menu activation and closing', () => {
     'should close and return focus to the button on %s',
     async (key) => {
       const { button, menu } = createMenu();
-      await open(button, menu);
+      await openByKey(button, menu);
 
       await userEvent.keyboard(key);
       await afterDispatch();
@@ -382,7 +394,7 @@ describe('mx-menu activation and closing', () => {
 
   it('should close and return focus to the button on Escape', async () => {
     const { button, menu } = createMenu();
-    await open(button, menu);
+    await openByKey(button, menu);
 
     await userEvent.keyboard('{Escape}');
 

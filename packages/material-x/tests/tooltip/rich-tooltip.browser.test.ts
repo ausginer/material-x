@@ -5,7 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, slotChanged } from '../browser.ts';
+import { nextFrame, slotChanged, pressFocuses } from '../browser.ts';
 import { findRole } from '../search/search.a11y.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import {
@@ -379,8 +379,12 @@ describe('mx-rich-tooltip focus order (T14)', () => {
     await click(anchorOf(host));
     actionsOf(host)[0]!.focus();
     await click(outside);
+    const isFocused = focusedHost() === outside;
 
-    expect([host.open, focusedHost()]).toEqual([false, outside]);
+    expect([host.open, isFocused]).toEqual([
+      false,
+      await pressFocuses('<button>B</button>'),
+    ]);
   });
 });
 

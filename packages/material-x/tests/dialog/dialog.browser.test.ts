@@ -534,7 +534,11 @@ describe('mx-dialog Tab (D15)', () => {
 
     for (let step = 0; step < 2; step += 1) {
       // oxlint-disable-next-line no-await-in-loop -- one key press at a time
-      await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
+      await userEvent.keyboard(
+        server.browser === 'safari'
+          ? '{Alt>}{Shift>}{Tab}{/Shift}{/Alt}'
+          : '{Shift>}{Tab}{/Shift}',
+      );
       order.push(focusedHost());
     }
 
