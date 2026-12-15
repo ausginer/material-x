@@ -4,6 +4,8 @@
 
 **Corrected 2026-12-15 by the architect,** on #773's [feature proof](../reviews/popover-anchor-audit-1/feature-proof-claude.md), proof-1 to proof-5, relayed by the coordinator. The proof found two failures that the audit didn't read, now #775 and #776, and the architect read their cause ([fallbacks](checks/fallback-limit.txt)) and a candidate repair ([base place](checks/base-size.txt)). The plan no longer gives 24 24 as the window's corner, and it names the places that only the proof read. The owner answered the plan's question.
 
+**Added 2026-12-15 by the architect,** on the [recheck](../reviews/popover-anchor-audit-1/feature-proof-recheck-claude.md) of #773, proof-6 to proof-8, relayed by the coordinator: [what the recheck added](#what-the-recheck-added).
+
 ## What is read
 
 The scope is each element of `packages/material-x/src` that uses `popover`, `showPopover()`, `showModal()` or CSS anchor positioning, and each pairing that a component's page, its stories or its JSDoc shows.
@@ -59,6 +61,18 @@ The [probe](probes/popover-anchor.browser.test.ts.txt) has 109 readings in each 
 Each finding is a unit of its own, or goes with one that changes the same files. #768, #769, #775 and #776 change the same placement rules in two stylesheets, and Chromium's limit of five fallbacks binds them together, so one unit takes the four, with #365, which the same rules repair. The owner answered [`repo:RD-178`](../decisions/RD-178.md)'s Q1 (a) on 2026-12-15 ([reading](checks/answered-order.txt)). The unit needs a plan first, because the widths of #768 and the heights of `RD-178` share Chromium's five fallbacks. #771 and #774 go with #428: they document how a page anchors a menu. #770 needs a plan and an amendment of `repo:RD-113` property 6 first. #731 has nothing else to do.
 
 **A question for the owner, answered (a) on 2026-12-15,** relayed by the coordinator: yes, with the menu at the split button's own box. [#774](https://github.com/ausginer/material-x/issues/774) is the finding. The question was: does the split button's page document how it opens a menu? No page says it today. If it does, the menu is anchored either to the split button's own box, which works in the three engines, or to its trailing button, as Material prefers, which fails in Firefox. The architect recommends the split button's own box, with `repo:RD-171`'s rule on `::part(impl)`.
+
+## What the recheck added
+
+**A menu whose list scrolls can leave the focused item cut in Firefox** (proof-6). It isn't a failure of a place. `mx-menu` and `mx-search-view` move focus by `focus()` and leave the scroll to the browser, and Firefox doesn't scroll to an item of which enough is in view. It cuts an item by up to 24px in a menu and 36px in a search view, with any order of the places ([probe](probes/focus-reveal.browser.test.ts.txt), [readings](checks/focus-reveal.txt)). Rulings:
+
+- **The cut is a finding of its own, [#780](https://github.com/ausginer/material-x/issues/780), tier A,** and a unit of its own, before or after the one that implements `RD-178`. Its cause and its files aren't #776's, and the search view has it with no change of a place.
+- **#776's row doesn't read the focus.** It reads that the last item is whole once the list is scrolled to its end. That is what the menu's place and height decide, and it holds in the three engines with `RD-178`'s order alone.
+- **The limit isn't accepted as Firefox's.** A repair of a few lines holds in the three engines: the list's scroll position, set from the item's box and the list's ([patch](probes/focus-reveal.patch.txt)), as the select and the tabs do it. `scrollIntoView({ block: 'nearest' })` [doesn't repair it](probes/focus-reveal-into-view.patch.txt).
+
+**In WebKit, a shrunk `mx-menu` loses its scroll position,** as the select's menu does in [#365](https://github.com/ausginer/material-x/issues/365), which now has both. With 30 items, the list is back at the top 500ms after <kbd>End</kbd>, 10 times out of 10. With `RD-178`'s order, it keeps its position each time ([probe](probes/focus-hold.browser.test.ts.txt), [readings](checks/focus-hold.txt)).
+
+**#775's row names the field's top edge** (proof-7), because with its bottom edge 140px from the window's bottom, three options fit below and Chromium passes.
 
 ## Limits
 

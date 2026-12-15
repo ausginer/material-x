@@ -1,0 +1,33 @@
+diff --git a/packages/material-x/src/menu/menu.ts b/packages/material-x/src/menu/menu.ts
+index 11cc6c972..f0424c9d5 100644
+--- a/packages/material-x/src/menu/menu.ts
++++ b/packages/material-x/src/menu/menu.ts
+@@ -211,6 +211,12 @@ export default class Menu extends MenuConstructor {
+ 
+         event.preventDefault();
+         next?.focus();
++
++        if (next) {
++          const view = slot.getBoundingClientRect();
++          const box = next.getBoundingClientRect();
++          slot.scrollTop += Math.min(0, Math.floor(box.top - view.top)) + Math.max(0, Math.ceil(box.bottom - view.bottom));
++        }
+       },
+       // Focus that moves to an element of the menu's flat tree, at any depth
+       // and through a composing element's slot, fires `focusin` at the host
+diff --git a/packages/material-x/src/search/search-view.ts b/packages/material-x/src/search/search-view.ts
+index d832217c9..a535c8a67 100644
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -160,6 +160,11 @@ export default class SearchView extends SearchViewConstructor {
+       nested: true,
+       getAxis: () => 'vertical',
+       stopAtEnds: true,
++      onKeyFocus: (item) => {
++        const view = results.getBoundingClientRect();
++        const box = item.getBoundingClientRect();
++        results.scrollTop += Math.min(0, Math.floor(box.top - view.top)) + Math.max(0, Math.ceil(box.bottom - view.bottom));
++      },
+       onEnd: (end, event) => {
+         if (end === 'first') {
+           event.preventDefault();

@@ -1,0 +1,30 @@
+// Copied to packages/material-x/tests/menu/ and run with
+// MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('hold', { timeout: 400000 }, async () => {
+  await page.viewport(1280, 720);
+  const lines = ['# hold ' + navigator.userAgent];
+  document.body.style.margin = '0'; document.body.style.padding = '0';
+  for (const [key, count] of [['{ArrowDown}', 8], ['{ArrowDown}', 15], ['{ArrowDown}', 25], ['{End}', 1]] as const) {
+    const runs: string[] = []; let held = 0;
+    for (let k = 0; k < 10; k++) {
+      document.body.innerHTML = '<button id="b" popovertarget="m" style="position: fixed; left: 200px; block-size: 24px; bottom: 300px">More</button><mx-menu id="m">' + '<mx-menu-item>Item</mx-menu-item>'.repeat(30) + '</mx-menu>';
+      await nextFrame(); await nextFrame(); await userEvent.click($('#b')); await wait(100);
+      await Promise.all($('#m').getAnimations({ subtree: true }).map((a: any) => a.finished.catch(() => null))); await nextFrame();
+      const s = $('#m').shadowRoot.querySelector('slot');
+      for (let i = 0; i < count; i++) await userEvent.keyboard(key);
+      const before = s.scrollTop; await wait(500);
+      const b = document.activeElement!.getBoundingClientRect(); const v = s.getBoundingClientRect(); const middle = (b.top + b.bottom) / 2;
+      const inView = middle > v.top && middle < v.bottom; if (inView) held++;
+      runs.push(Math.round(before) + '>' + Math.round(s.scrollTop));
+    }
+    lines.push('menu below, 30 items, ' + count + ' ' + key + ': the middle of the focused item in view 500 ms later ' + held + ' of 10; scroll at once > 500 ms later: ' + runs.join(' '));
+  }
+  document.body.innerHTML = '';
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+});
