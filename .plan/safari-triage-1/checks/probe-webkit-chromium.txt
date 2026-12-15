@@ -1,0 +1,119 @@
+The probe at 98a52abcc, Playwright 1.65.0 in the Linux devcontainer. Not Safari.
+To run it: copy probes/safari-triage.browser.test.ts.txt to packages/material-x/tests/zz-safari-triage.browser.test.ts, and in packages/material-x run
+MX_TEST_ENGINES=<engine> aube exec just test --reporter=default tests/zz-safari-triage.browser.test.ts
+
+== webkit (its build reports Safari 27.2)
+PROBE canvas frame 1 default: ["ok",[10,200,30,255],1]
+PROBE canvas frame 1 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas frame 300 default: ["ok",[10,200,30,255],11]
+PROBE canvas frame 300 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas top 1 default: ["ok",[10,200,30,255],0]
+PROBE canvas top 1 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas top 300 default: ["ok",[10,200,30,255],1]
+PROBE canvas top 300 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas toDataURL: ["ok",170,0]
+PROBE canvas offscreen: ["ok",[10,200,30,255],0]
+PROBE webgl: ["ok","WebKit WebGL",24]
+PROBE environment: {"agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15","scrollbar":0,"hint":"hint","closedBy":true,"CloseWatcher":true,"inner":[1280,720],"top":[1280,720],"page":[768,720]}
+PROBE focus after a press on #button: "button#button"
+PROBE focus after a press on #link: "a#link"
+PROBE focus after a press on #checkbox: "input#checkbox"
+PROBE focus after a press on #range: "input#range"
+PROBE focus after a press on #label: "input#labelled"
+PROBE focus after a press on #switch: "mx-switch#switch"
+PROBE focus after a press on #slider-label: "mx-slider#slider > input#input"
+PROBE focus after a press on #slider: "mx-slider#slider > input#input"
+PROBE focus after a press on mx-button: "mx-button#mx-button > button"
+PROBE driver click mx-button host: ["ok",null,63]
+PROBE driver click a light display: contents: ["ok",null,62]
+PROBE driver click a covered button: ["threw","TimeoutError: locator.click: Timeout 3000ms exceeded. Call log: \u001b[2m - waiting for locator('[data-vitest=\"true\"]').contentFrame().getByRole(",3011]
+PROBE driver click the second of two light buttons: ["ok",null,56]
+PROBE driver click the second of two shadow buttons: ["ok",null,47]
+PROBE display of mx-button: "contents"
+PROBE native drag of #link: {"before":["pointerdown","mousedown","dragstart"],"events":["pointerdown","mousedown","dragstart","dragend"],"moves":19}
+PROBE native drag of #draggable: {"before":["mousedown","dragstart"],"events":["mousedown","dragstart","dragend"],"moves":7}
+PROBE selection in #p over 6px: "S"
+PROBE selection in #p over 12px: "S"
+PROBE selection in #p over 60px: "Some pl"
+PROBE selection in #item over 6px: "S"
+PROBE selection in #item over 12px: "S"
+PROBE selection in #item over 60px: "Some te"
+PROBE keys {Alt>}{ArrowDown}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","ArrowDown","ArrowDown",true],["keyup","ArrowDown","ArrowDown",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Alt>}{ArrowUp}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","ArrowUp","ArrowUp",true],["keyup","ArrowUp","ArrowUp",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Shift>}{ArrowDown}{/Shift}: [["keydown","Shift","ShiftLeft",false],["keydown","ArrowDown","ArrowDown",false],["keyup","ArrowDown","ArrowDown",false],["keyup","Shift","ShiftLeft",false]]
+PROBE keys {ArrowDown}: [["keydown","ArrowDown","ArrowDown",false],["keyup","ArrowDown","ArrowDown",false]]
+PROBE keys {Escape}: [["keydown","Escape","Escape",false],["keyup","Escape","Escape",false]]
+PROBE keys {Alt>}{Tab}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","Tab","Tab",true]]
+PROBE select after Alt+ArrowDown: true
+PROBE select after a synthetic Alt+ArrowDown: true
+PROBE escape: {"native popover in a dialog, focus outside it":[false,true],"native popover in a dialog, focus in it":[false,true],"mx-select in mx-dialog":[true,false,true,[]],"mx-menu in mx-dialog":[true,false,true,["close"]]}
+PROBE menu opened by press, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by press, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by keyboard, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by keyboard, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE native popover opened by press, closed by Escape: {"open":false,"inside":"button#inner","after":"button#nb"}
+PROBE vibrant, menu open false: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE vibrant, menu open true: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE scroll container ltr slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container ltr plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE page overflow: {"before":[1280,1280,768,720,1280,720],"open":[1280,1280,768,720,1280,720],"full":[1280,1280,768,720,1280,720],"later":[1280,1280,768,720,1280,720],"width":1280,"engine":"webkit"}
+
+== chromium
+PROBE canvas frame 1 default: ["ok",[10,200,30,255],1]
+PROBE canvas frame 1 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas frame 300 default: ["ok",[10,200,30,255],0]
+PROBE canvas frame 300 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas top 1 default: ["ok",[10,200,30,255],0]
+PROBE canvas top 1 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas top 300 default: ["ok",[10,200,30,255],0]
+PROBE canvas top 300 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas toDataURL: ["ok",170,1]
+PROBE canvas offscreen: ["ok",[10,200,30,255],11]
+PROBE webgl: ["ok","WebKit WebGL",10]
+PROBE environment: {"agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36","scrollbar":0,"hint":"hint","closedBy":true,"CloseWatcher":true,"inner":[1280,720],"top":[1280,720],"page":[768,720]}
+PROBE focus after a press on #button: "button#button"
+PROBE focus after a press on #link: "a#link"
+PROBE focus after a press on #checkbox: "input#checkbox"
+PROBE focus after a press on #range: "input#range"
+PROBE focus after a press on #label: "input#labelled"
+PROBE focus after a press on #switch: "mx-switch#switch"
+PROBE focus after a press on #slider-label: "mx-slider#slider > input#input"
+PROBE focus after a press on #slider: "mx-slider#slider > input#input"
+PROBE focus after a press on mx-button: "mx-button#mx-button > button"
+PROBE driver click mx-button host: ["ok",null,62]
+PROBE driver click a light display: contents: ["ok",null,55]
+PROBE driver click a covered button: ["threw","TimeoutError: locator.click: Timeout 3000ms exceeded. Call log: \u001b[2m - waiting for locator('[data-vitest=\"true\"]').contentFrame().getByRole(",3012]
+PROBE driver click the second of two light buttons: ["ok",null,70]
+PROBE driver click the second of two shadow buttons: ["ok",null,50]
+PROBE display of mx-button: "contents"
+PROBE native drag of #link: {"before":["pointerdown","mousedown","dragstart","pointercancel"],"events":["pointerdown","mousedown","dragstart","pointercancel","dragend"],"moves":7}
+PROBE native drag of #draggable: {"before":["pointerdown","mousedown","dragstart","pointercancel"],"events":["pointerdown","mousedown","dragstart","pointercancel","dragend"],"moves":7}
+PROBE selection in #p over 6px: "S"
+PROBE selection in #p over 12px: "S"
+PROBE selection in #p over 60px: "Some pl"
+PROBE selection in #item over 6px: "S"
+PROBE selection in #item over 12px: "S"
+PROBE selection in #item over 60px: "Some te"
+PROBE keys {Alt>}{ArrowDown}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","ArrowDown","ArrowDown",true],["keyup","ArrowDown","ArrowDown",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Alt>}{ArrowUp}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","ArrowUp","ArrowUp",true],["keyup","ArrowUp","ArrowUp",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Shift>}{ArrowDown}{/Shift}: [["keydown","Shift","ShiftLeft",false],["keydown","ArrowDown","ArrowDown",false],["keyup","ArrowDown","ArrowDown",false],["keyup","Shift","ShiftLeft",false]]
+PROBE keys {ArrowDown}: [["keydown","ArrowDown","ArrowDown",false],["keyup","ArrowDown","ArrowDown",false]]
+PROBE keys {Escape}: [["keydown","Escape","Escape",false],["keyup","Escape","Escape",false]]
+PROBE keys {Alt>}{Tab}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","Tab","Tab",true],["keyup","Tab","Tab",true],["keyup","Alt","AltLeft",false]]
+PROBE select after Alt+ArrowDown: true
+PROBE select after a synthetic Alt+ArrowDown: true
+PROBE escape: {"native popover in a dialog, focus outside it":[false,true],"native popover in a dialog, focus in it":[false,true],"mx-select in mx-dialog":[true,false,true,[]],"mx-menu in mx-dialog":[true,false,true,["close"]]}
+PROBE menu opened by press, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by press, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by keyboard, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by keyboard, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE native popover opened by press, closed by Escape: {"open":false,"inside":"button#inner","after":"button#nb"}
+PROBE vibrant, menu open false: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE vibrant, menu open true: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE scroll container ltr slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container ltr plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE page overflow: {"before":[1280,1280,768,720,1280,720],"open":[1280,1280,768,720,1280,720],"full":[1280,1280,768,720,1280,720],"later":[1280,1280,768,720,1280,720],"width":1280,"engine":"chromium"}

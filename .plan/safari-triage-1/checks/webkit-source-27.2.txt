@@ -1,0 +1,89 @@
+WebKit's source at the tag WebKit-7625.2.8.18.3. The runner's Safari 27.2 is build 21625.2.8.18.4, one patch later.
+
+Escape. Source/WebCore/page/EventHandler.cpp, lines 4647-4656:
+        if (event.key() == "Escape"_s) {
+            if (frame->settings().closeWatcherEnabled()) {
+                if (event.isTrusted())
+                    protect(frame->document())->window()->closeWatcherManager().processCloseWatchers();
+            } else {
+                if (RefPtr activeModalDialog = protect(frame->document())->activeModalDialog())
+                    activeModalDialog->queueCancelTask();
+                if (RefPtr topmostAutoPopover = frame->document()->topmostAutoPopover())
+                    topmostAutoPopover->hidePopover();
+            }
+Close watchers are off. Source/WTF/Scripts/Preferences/UnifiedWebPreferences.yaml, lines 1889-1901:
+CloseWatcherEnabled:
+  type: bool
+  status: preview
+  category: html
+  humanReadableName: "Close Watcher API"
+  humanReadableDescription: "Enable Close Watcher API including dialog closedby attribute"
+  defaultValue:
+    WebKitLegacy:
+      default: false
+    WebKit:
+      default: false
+    WebCore:
+      default: false
+popover has auto and manual only. Source/WebCore/html/HTMLElement.cpp, lines 1385-1393:
+    auto computePopoverState = [](const AtomString& value) -> PopoverState {
+        if (!value || value.isNull())
+            return PopoverState::None;
+
+        if (value == emptyString() || equalIgnoringASCIICase(value, autoAtom()))
+            return PopoverState::Auto;
+
+        return PopoverState::Manual;
+    };
+A press focuses no form control without a tabindex. Source/WebCore/html/HTMLFormControlElement.cpp, lines 229-240:
+bool HTMLFormControlElement::isMouseFocusable() const
+{
+#if (PLATFORM(GTK) || PLATFORM(WPE))
+    return HTMLElement::isMouseFocusable();
+#else
+    // FIXME: We can remove needsFormControlToBeMouseFocusable if there are no more quirks
+    // or if we decide to change the default behavior and make form control elements focusable
+    if (!!tabIndexSetExplicitly() || protect(document())->quirks().needsFormControlToBeMouseFocusable())
+        return HTMLElement::isMouseFocusable();
+    return false;
+#endif
+}
+A press focuses no link without a tabindex. Source/WebCore/html/HTMLAnchorElement.cpp, lines 111-120:
+bool HTMLAnchorElement::isMouseFocusable() const
+{
+#if !(PLATFORM(GTK) || PLATFORM(WPE))
+    // Only allow links with tabIndex or contentEditable to be mouse focusable.
+    if (isLink() && !protect(document())->quirks().needsAnchorToBeMouseFocusable())
+        return HTMLElement::supportsFocus();
+#endif
+
+    return HTMLElement::isMouseFocusable();
+}
+A mouse drag from automation selects no text. Source/WebCore/page/EventHandler.cpp, lines 1024-1031:
+    Ref frame = m_frame.get();
+
+    if (handleDrag(event, checkDragHysteresis))
+        return true;
+
+    if (event.event().inputSource() == MouseEventInputSource::Automation)
+        return false;
+getImageData throws when the engine has no pixel buffer. Source/WebCore/html/canvas/CanvasRenderingContext2DBase.cpp, lines 2700-2710:
+    RefPtr<ImageBuffer> buffer = protect(canvasBase())->makeRenderingResultsAvailable();
+    if (!buffer)
+        return ImageData::create(imageDataRect.width(), imageDataRect.height(), m_settings.colorSpace, settings);
+
+    PixelBufferFormat format { AlphaPremultiplication::Unpremultiplied, outputPixelFormat, toDestinationColorSpace(computedColorSpace) };
+    RefPtr pixelBuffer = buffer->getPixelBuffer(format, imageDataRect);
+    if (!pixelBuffer) {
+        scriptContext->addConsoleMessage(MessageSource::Rendering, MessageLevel::Error,
+            makeString("Unable to get image data from canvas. Requested size was "_s, imageDataRect.width(), " x "_s, imageDataRect.height()));
+        return Exception { ExceptionCode::InvalidStateError };
+    }
+An element without a box, or covered at its centre, isn't clickable. Source/WebKit/WebProcess/Automation/WebAutomationSessionProxy.cpp, lines 835-840 and 873:
+    RefPtr firstElementRect = containerElement->getClientRects()->item(0);
+    if (!firstElementRect) {
+        String elementNotInteractableErrorType = Inspector::Protocol::AutomationHelpers::getEnumConstantValue(Inspector::Protocol::Automation::ErrorMessage::ElementNotInteractable);
+        completionHandler(elementNotInteractableErrorType, resultElementBounds, resultInViewCenterPoint, isObscured);
+        return;
+    }
+    isObscured = elementList[0].ptr() != containerElement && !elementList[0]->isShadowIncludingDescendantOf(containerElement.get());
