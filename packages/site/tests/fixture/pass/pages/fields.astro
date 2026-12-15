@@ -1,0 +1,63 @@
+---
+// #748's fields: each outlined kind with a label, with a width of its own and
+// with the width that its content gives it, and a filled mx-text-field. Each
+// kind is there twice, with labels of two lengths. The select has the tabindex
+// that its script would write, because the snapshot refuses a page whose script
+// adds an attribute to a host.
+const LABELS = ['Name', 'The name on your passport'];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Fields</title>
+    <style>
+      body {
+        margin: 8px;
+        font-family: sans-serif;
+      }
+      section {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: start;
+        gap: 8px;
+        margin-block-end: 8px;
+      }
+      .sized {
+        inline-size: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    {LABELS.map((label) =>
+      ['sized', undefined].map((name) => (
+        <section>
+          <mx-text-field outlined class={name}>
+            <span slot="label">{label}</span>
+          </mx-text-field>
+          <mx-multiline-text-field outlined class={name}>
+            <span slot="label">{label}</span>
+          </mx-multiline-text-field>
+          <mx-select outlined class={name} tabindex="0">
+            <span slot="label">{label}</span>
+            <mx-option value="a">Apple</mx-option>
+          </mx-select>
+        </section>
+      )),
+    )}
+    <section>
+      {LABELS.map((label) => (
+        <mx-text-field class="sized">
+          <span slot="label">{label}</span>
+        </mx-text-field>
+      ))}
+    </section>
+    <script>
+      import '@ydinjs/material-x/select/option.js';
+      import '@ydinjs/material-x/select/select.js';
+      import '@ydinjs/material-x/text-field/multiline-text-field.js';
+      import '@ydinjs/material-x/text-field/text-field.js';
+    </script>
+  </body>
+</html>

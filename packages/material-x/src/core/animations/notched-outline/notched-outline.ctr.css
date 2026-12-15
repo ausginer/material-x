@@ -13,11 +13,27 @@
   * where (for outlined text field without icon):
   * - a (--_notched-outline-start-width)
   * - o (--_notched-outline-border)
-  * - b (--_notched-outline-padding)
-  * - w (--_notched-outline-notch-width) - computed in JS.
+  * - b (--_notched-outline-notch-padding)
+  * - w (the inline size of the label, at --_notched-outline-notch-scale)
+  *
+  * The component names its label's box `--label`, as an anchor. The notch takes
+  * w from that box, so it follows the label in the font that the engine draws,
+  * before the component's script runs and without it. A component that names no
+  * label gets a closed outline.
+  *
+  * `anchor-size()` applies to an absolutely positioned box only, and only to an
+  * anchor inside the box's containing block. So the notch and the last section
+  * are positioned in the host, against the outline's own box, `--field`. The
+  * first section stays in flow.
 */
 
 .notched-outline {
+  --_notch-gap-inline-size: calc(
+    anchor-size(--label inline, 0px) * var(--_notched-outline-notch-scale, 1) +
+      2 * var(--_notched-outline-notch-padding, 0px)
+  );
+
+  anchor-name: --field;
   display: flex;
   align-items: stretch;
   pointer-events: none;
@@ -38,19 +54,18 @@
     border-inline-end: none;
   }
 
-  :nth-child(2) {
-    --_notch-gap-inline-size: calc(
-      var(--_notched-outline-notch-width, 0) *
-        var(--_notched-outline-notch-scale, 1) + 2 *
-        var(--_notched-outline-notch-padding)
-    );
+  :nth-child(n + 2) {
+    position: absolute;
+    inset-block: anchor(--field start) anchor(--field end);
+  }
 
-    flex: 0 0 auto;
+  :nth-child(2) {
+    inset-inline-start: calc(
+      anchor(--field start) + var(--_notched-outline-start-width, 0px)
+    );
     border-inline: none;
     border-block-start: none;
-    position: relative;
     inline-size: var(--_notch-gap-inline-size);
-    max-inline-size: var(--_notch-gap-inline-size);
     border-radius: 0;
 
     &::before,
@@ -77,9 +92,11 @@
   }
 
   :last-child {
-    flex: 1 1 auto;
-    min-inline-size: 0;
-    inline-size: var(--_notched-outline-end-width, 0);
+    inset-inline: calc(
+        anchor(--field start) + var(--_notched-outline-start-width, 0px) +
+          var(--_notch-gap-inline-size)
+      )
+      anchor(--field end);
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
     border-inline-start: none;
@@ -94,11 +111,9 @@
     --_notch-gap-inline-size: initial;
     --_notched-outline-border: initial;
     --_notched-outline-border-radius: initial;
-    --_notched-outline-end-width: initial;
     --_notched-outline-notch-open: initial;
     --_notched-outline-notch-padding: initial;
     --_notched-outline-notch-scale: initial;
-    --_notched-outline-notch-width: initial;
     --_notched-outline-start-width: initial;
     --_notched-outline-transition-duration: initial;
     --_notched-outline-transition-easing: initial;

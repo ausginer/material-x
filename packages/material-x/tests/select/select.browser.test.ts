@@ -3,7 +3,7 @@ import { commands, server, userEvent } from 'vitest/browser';
 import type Option from '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import type Select from '../../src/select/select.ts';
-import { nextFrame, settleAnimations } from '../browser.ts';
+import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
@@ -1446,5 +1446,104 @@ describe('mx-select notched outline part', () => {
       [...outline.children].map((section) => section.localName),
       outline.querySelectorAll('*').length,
     ]).toEqual(['notched-outline', ['div', 'div', 'div'], 3]);
+  });
+});
+
+describe('mx-select outlined label and notch (#748)', () => {
+  const LONG_LABEL = 'A label that is as long as the whole field and then some';
+
+  function createOutlined(init: SelectInit, inlineSize = '300px'): Select {
+    const select = createSelect(init);
+    select.setAttribute('outlined', '');
+    select.style.inlineSize = inlineSize;
+    return select;
+  }
+
+  /** The room between the notch's sides and the drawn label's. */
+  function getNotchPaddings(select: Select): readonly [number, number] {
+    const notch = containerOf(select).children[1]!.getBoundingClientRect();
+    const label = select.querySelector('[slot=label]')!.getBoundingClientRect();
+
+    return [label.left - notch.left, notch.right - label.right];
+  }
+
+  /** The room after the value's cell, which the arrow's column takes. */
+  function getValueEnd(select: Select): number {
+    return (
+      select.getBoundingClientRect().right -
+      fieldOf(select).getBoundingClientRect().right
+    );
+  }
+
+  /** The inline offset of the value's cell from the select's start. */
+  function getValueStart(select: Select): number {
+    return (
+      fieldOf(select).getBoundingClientRect().left -
+      select.getBoundingClientRect().left
+    );
+  }
+
+  it("should fit the notch to the label after the label's text changes", async () => {
+    const select = createOutlined({ value: 'Apple' });
+    await nextPaint();
+
+    select.querySelector('[slot=label]')!.textContent = 'Another, longer label';
+
+    const { values } = await commands.resolveTokenContract({
+      contract: 'text-field.outlined',
+      state: 'default',
+      tokens: ['label.populated.padding'],
+    });
+    const padding = Number.parseFloat(
+      String(values['label.populated.padding']),
+    );
+    const [start, end] = getNotchPaddings(select);
+
+    expect(start).toBeCloseTo(padding, 1);
+    expect(end).toBeCloseTo(padding, 1);
+  }, 120_000);
+
+  it('should place the arrow of a select without a value where a label of one letter does, with a label as long as the field', async () => {
+    const short = createOutlined({ label: 'A' });
+    const long = createOutlined({ label: LONG_LABEL });
+    await nextPaint();
+
+    expect(getValueEnd(long)).toBeCloseTo(getValueEnd(short), 1);
+  });
+
+  it('should place the arrow of a select without a value where the filled select does', async () => {
+    const filled = createSelect();
+    filled.style.inlineSize = '300px';
+    const outlined = createOutlined({});
+    await nextPaint();
+
+    expect(getValueEnd(outlined)).toBeCloseTo(getValueEnd(filled), 1);
+  });
+
+  it('should place the value after a leading icon where a label of one letter does, with a label as long as the field', async () => {
+    const [short, long] = ['A', LONG_LABEL].map((label) => {
+      const select = createOutlined({ label, value: 'Apple' });
+      const icon = document.createElement('span');
+      icon.slot = 'lead';
+      icon.style.cssText =
+        'display: inline-block; inline-size: 24px; block-size: 24px;';
+      select.append(icon);
+      return select;
+    });
+    await nextPaint();
+
+    expect(getValueStart(long!)).toBeCloseTo(getValueStart(short!), 1);
+  });
+
+  it('should have room for the label at rest before the arrow when its content gives its width', async () => {
+    const select = createOutlined({ label: 'A label at rest' }, 'max-content');
+    await nextPaint();
+
+    const label = select.querySelector('[slot=label]')!.getBoundingClientRect();
+
+    expect(label.width).toBeGreaterThan(0);
+    expect(label.right).toBeLessThanOrEqual(
+      fieldOf(select).getBoundingClientRect().right + 0.5,
+    );
   });
 });

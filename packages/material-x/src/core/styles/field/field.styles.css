@@ -64,16 +64,17 @@
   * - S = suffix
   *
   * Grid setup of the field.
-  * ┌───┬───┬───┬─────────┬─────────┬───┬───┬───┐
-  * │ a │ L │ P │    I    │    I    │ S │ T │ z │
-  * ├───┼───┼───┼─────────┼─────────┼───┼───┼───┤
-  * │ s │ s │ s │    s    │    c    │ c │ c │ c │
-  * └───┴───┴───┴─────────┴─────────┴───┴───┴───┘
+  * ┌───┬───┬───┬───┬─────────┬─────────┬───┬───┬───┐
+  * │ a │ L │ P │ I │    I    │    I    │ S │ T │ z │
+  * ├───┼───┼───┼───┼─────────┼─────────┼───┼───┼───┤
+  * │ s │ s │ s │ s │    s    │    c    │ c │ c │ c │
+  * └───┴───┴───┴───┴─────────┴─────────┴───┴───┴───┘
   * where:
   * - a — the inline-start padding
   * - L — leading icon (optional)
   * - P — prefix (optional)
-  * - I — Input field
+  * - I — Input field. Its first column has no width once the field is laid out,
+  *   and an outlined field's label sizes the field by it
   * - S — suffix (optional)
   * - T — trailing icon (optional)
   * - z — the inline-end padding
@@ -116,11 +117,12 @@
   position: relative;
   display: grid;
   grid-template:
-    'a L P I I S T z'
-    's s s s c c c c' 0 /
+    'a L P I I I S T z'
+    's s s s s c c c c' 0 /
     var(--_padding-inline-start) /* a */
     var(--_lead-column-size, 0) /* L */
     var(--_prefix-column-size, 0) /* P */
+    var(--_label-column-size, 0) /* I */
     auto /* I */
     auto /* I */
     var(--_suffix-column-size, 0) /* S */

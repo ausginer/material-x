@@ -1,0 +1,109 @@
+Read on 2026-12-15, in Chromium. "main" is the branch's tests with packages/material-x/src at d6ff2dd99.
+
+== tests/text-field/text-field.browser.test.ts tests/select/select.browser.test.ts
+branch:
+0
+Test Files  2 passed (2)
+Tests  200 passed | 1 skipped (201)
+main:
+1
+Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser (chromium)| tests/select/select.browser.test.ts:1506 > mx-select outlined label and notch (#748) > should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+AssertionError: expected 103.453125 to be 52 // Object.is equality
+FAIL  |browser (chromium)| tests/select/select.browser.test.ts:1523 > mx-select outlined label and notch (#748) > should place the value after a leading icon where a label of one letter does, with a label as long as the field
+AssertionError: expected 98.875 to be 52 // Object.is equality
+FAIL  |browser (chromium)| tests/select/select.browser.test.ts:1538 > mx-select outlined label and notch (#748) > should have room for the label at rest before the arrow when its content gives its width
+AssertionError: expected 144.984375 to be less than or equal to 64.3125
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:824 > mx-text-field outlined label and notch (#748) > should fit
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:841 > mx-text-field outlined label and notch (#748) > should place the suffix where a label of one letter does, with a label as long as the field
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:841 > mx-multiline-text-field outlined label and notch (#748) > should place the suffix where a label of one letter does, with a label as long as the field
+AssertionError: expected 208.28125 to be 260 // Object.is equality
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:841 > mx-text-field outlined label and notch (#748) > should place the trailing icon where a label of one letter does, with a label as long as the field
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:841 > mx-multiline-text-field outlined label and notch (#748) > should place the trailing icon where a label of one letter does, with a label as long as the field
+AssertionError: expected 215.609375 to be 264 // Object.is equality
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:882 > mx-text-field outlined label and notch (#748) > should have room for the label at rest when its content gives its width
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:882 > mx-multiline-text-field outlined label and notch (#748) > should have room for the label at rest when its content gives its width
+AssertionError: expected 144.984375 to be less than or equal to 112.234375
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:895 > mx-text-field outlined label and notch (#748) > should have room for the label at rest before a trailing icon when its content gives its width
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:895 > mx-multiline-text-field outlined label and notch (#748) > should have room for the label at rest before a trailing icon when its content gives its width
+AssertionError: expected 144.984375 to be less than or equal to 80.65625
+Test Files  2 failed (2)
+Tests  17 failed | 183 passed | 1 skipped (201)
+
+== Mutations of outlined.styles.css, the same files (read before the rows waited for a painted frame)
+without block-size: 0: 2 rows fail, the height with a taller label line, in both fields
+the prefix's column at min-content: 2 rows fail, the value after a prefix, in both fields
+--_label-column-size: auto: 2 rows fail, the second row's share, in both fields
+
+== packages/site tests/rows/snapshot-fixture.node.test.ts
+branch: 45 passed
+main:
+1 undefined
+× should keep the layout of /fields/ with the containers defined first 258ms
+× should keep the layout of /fields/ with the items defined first 450ms
+× should serialize the same root for two fields that differ in their label's length 23ms
+Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:339 > PL-4: the upgrade, on the fixture > should keep the layout of /fields/ with the containers defined first
+FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:339 > PL-4: the upgrade, on the fixture > should keep the layout of /fields/ with the items defined first
+AssertionError: expected { animations: [], …(2) } to deeply equal { Object (animations, microtasks, ...) }
+-   "frame": [],
+-   "microtasks": [],
++   "frame": [
++     "mx-text-field #0 notch",
++     "mx-multiline-text-field #0 notch",
++     "mx-select #0 notch",
++     "mx-text-field #1",
++     "mx-text-field #1 notch",
++     "mx-multiline-text-field #1",
++     "mx-multiline-text-field #1 notch",
++     "mx-select #1",
++     "mx-select #1 notch",
++     "mx-text-field #2 notch",
++     "mx-multiline-text-field #2 notch",
++     "mx-select #2 notch",
++     "mx-text-field #3",
++     "mx-text-field #3 notch",
++     "mx-multiline-text-field #3",
++     "mx-multiline-text-field #3 notch",
++     "mx-select #3",
++     "mx-select #3 notch",
++   ],
++   "microtasks": [
++     "mx-text-field #0 notch",
++     "mx-multiline-text-field #0 notch",
++     "mx-select #0 notch",
++     "mx-text-field #1",
++     "mx-text-field #1 notch",
++     "mx-multiline-text-field #1",
++     "mx-multiline-text-field #1 notch",
++     "mx-select #1",
++     "mx-select #1 notch",
++     "mx-text-field #2 notch",
++     "mx-multiline-text-field #2 notch",
++     "mx-select #2 notch",
++     "mx-text-field #3",
++     "mx-text-field #3 notch",
++     "mx-multiline-text-field #3",
++     "mx-multiline-text-field #3 notch",
++     "mx-select #3",
++     "mx-select #3 notch",
++   ],
+FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts:397 > #748: the notch of an outlined field, on the fixture > should serialize the same root for two fields that differ in their label's length
+AssertionError: expected [ { …(3) }, { …(3) }, { …(3) }, …(1) ] to deeply equal [ { …(3) }, { …(3) }, { …(3) }, …(1) ]
+-     "isSame": true,
++     "isSame": false,
+-     "isSame": true,
++     "isSame": false,
+-     "isSame": true,
++     "isSame": false,
+-     "isSame": true,
++     "isSame": false,
+Test Files  1 failed (1)
+Tests  3 failed | 42 passed (45)
+
+== The size rows, Brotli bytes, main => branch
+select/select 9430 => 9420
+text-field/multiline-text-field 5365 => 5354
+text-field/text-field 11363 => 11391
+complete 54717 => 54667
+The other rows move by -41 to +24, because the private properties' short names are numbered anew.

@@ -276,9 +276,10 @@ export type Box = readonly [number, number, number, number];
 export type Boxes = Readonly<Record<string, Box>>;
 
 /**
- * The border box of each element of the light DOM that has a root, and of
- * each anchor in its root, keyed by the element's name and index. An element
- * that draws no box is left out.
+ * The border box of each element of the light DOM that has a root, of each
+ * anchor in its root, and of an outlined field's notch, the gap in its
+ * outline's top edge, keyed by the element's name and index. An element that
+ * draws no box is left out.
  */
 export function readBoxes(): Boxes {
   const boxes: Record<string, Box> = {};
@@ -302,6 +303,14 @@ export function readBoxes(): Boxes {
         .querySelectorAll('a')
         .entries()) {
         read(link, `${key} a #${anchor}`);
+      }
+
+      const notch = host.shadowRoot.querySelector(
+        '.notched-outline > :nth-child(2)',
+      );
+
+      if (notch && host.hasAttribute('outlined')) {
+        read(notch, `${key} notch`);
       }
     }
   }

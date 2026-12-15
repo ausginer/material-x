@@ -43,7 +43,7 @@ import {
 } from '@ydinjs/core/traits/validatable.js';
 import type { Valuable, ValuableProps } from '@ydinjs/core/traits/valuable.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
-import { useNotchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
+import notchedOutlineStyles from '../core/animations/notched-outline/notched-outline.ctr.css' with { type: 'css' };
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useCore } from '../core/utils/useCore.ts';
 import defaultStyles from './styles/default/main.css.ts' with { type: 'css' };
@@ -195,7 +195,7 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       this,
       [template, textFieldCoreTemplate],
       {},
-      [defaultStyles, outlinedStyles],
+      [defaultStyles, outlinedStyles, notchedOutlineStyles],
       { delegatesFocus: true },
     );
 
@@ -259,11 +259,6 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       support: root.querySelector<HTMLSlotElement>('#support slot')!,
       counter: root.querySelector<HTMLSlotElement>('#counter slot')!,
     });
-    useNotchedOutline(
-      this,
-      label,
-      root.querySelector<HTMLElement>('.notched-outline')!,
-    );
 
     useEvents(
       this,

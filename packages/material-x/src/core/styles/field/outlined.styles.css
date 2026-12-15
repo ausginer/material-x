@@ -75,6 +75,29 @@
     margin-block: var(--_default-margin-block);
   }
 
+  /*
+   * The label is in the grid, so that a field that takes its width from its
+   * content has room for the label at rest. The label spans the prefix's column
+   * and this one. A percentage column is `auto` while the grid takes its width
+   * from its content, and `0%` is zero once the grid is laid out. So the label
+   * doesn't change the columns of a laid-out field, whatever its length. Its
+   * zero block size keeps its line height out of the row's.
+   */
+  --_label-column-size: 0%;
+
+  .label {
+    position: relative;
+    grid-area: 1 / P-start / auto / span 2;
+    place-self: start;
+    min-inline-size: 0;
+    block-size: 0;
+    anchor-name: --label;
+  }
+
+  .prefix {
+    min-inline-size: min-content;
+  }
+
   .notched-outline {
     --_notched-outline-border: var(--_outline-width) solid
       color-mix(
@@ -92,6 +115,14 @@
     background: none;
     border: none;
   }
+}
+
+/*
+ * The prefix's own minimum sizes its column. `min-content` would also take the
+ * label's, which spans the column.
+ */
+:host(:state(outlined)):has(.prefix:has-slotted) {
+  --_prefix-column-size: minmax(auto, 0px);
 }
 
 :host([outlined]:focus-within),

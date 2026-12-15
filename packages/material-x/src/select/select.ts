@@ -28,10 +28,8 @@ import { ActiveDescendant } from '@ydinjs/core/utils/ActiveDescendant.js';
 import { AttributeClaimer } from '@ydinjs/core/utils/AttributeClaimer.js';
 import { toggleState } from '@ydinjs/core/utils/DOM.js';
 import { Typeahead } from '@ydinjs/core/utils/Typeahead.js';
-import {
-  useNotchedOutline,
-  $notchedOutline,
-} from '../core/animations/notched-outline/notched-outline.ts';
+import notchedOutlineStyles from '../core/animations/notched-outline/notched-outline.ctr.css' with { type: 'css' };
+import { $notchedOutline } from '../core/animations/notched-outline/notched-outline.ts';
 import { useHasSlottedPolyfill } from '../core/polyfills/has-slotted.ts';
 import { useChildren } from '../core/utils/useChildren.ts';
 import { useCore } from '../core/utils/useCore.ts';
@@ -227,7 +225,7 @@ export default class Select extends SelectConstructor {
       this,
       [selectTemplate],
       { role: 'combobox', ariaHasPopup: 'listbox', ariaExpanded: 'false' },
-      [defaultStyles, outlinedStyles],
+      [defaultStyles, outlinedStyles, notchedOutlineStyles],
     );
 
     const innards = internals(this);
@@ -333,16 +331,12 @@ export default class Select extends SelectConstructor {
       }
     };
 
-    const outline = root.querySelector<HTMLElement>('.notched-outline')!;
-
-    useNotchedOutline(
-      this,
-      root.querySelector<HTMLElement>('.label')!,
-      outline,
-    );
-
     // The field's container, which the reported message points at.
-    useValidatable(this, innards, outline);
+    useValidatable(
+      this,
+      innards,
+      root.querySelector<HTMLElement>('.notched-outline')!,
+    );
 
     // The label slot names the combobox only while the host has no name of
     // its own: the internals' references are the default for
