@@ -1,6 +1,6 @@
 # `@ydinjs/core` without `useEvents`, `useSlot` and `useKeyboard` — plan
 
-**Status: decided as [`repo:RD-176`](../decisions/RD-176.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-13 for [`repo:RD-174`](../decisions/RD-174.md), and revised on 2026-12-14, on the coordinator's task, after the owner widened #739 to remove `useEvents` as well. `RD-176` supersedes `RD-174`, and this plan replaces the one for `RD-174` alone, which is at `6e13eb868`. The branch is `core/drop-use-slot-1`, from `origin/main` at `ee813207c`, with `origin/main` at `e1be99747` merged as `535fc62f7`. Where `RD-176` and this plan differ, the decision governs. Size: _large_ by the work queue's table, because it spans `@ydinjs/core` and `@ydinjs/material-x` and a decision came first. The plan and its implementation share this branch.
+**Status: decided as [`repo:RD-176`](../decisions/RD-176.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-13 for [`repo:RD-174`](../decisions/RD-174.md), and revised on 2026-12-14, on the coordinator's task, after the owner widened #739 to remove `useEvents` as well. `RD-176` supersedes `RD-174`, and this plan replaces the one for `RD-174` alone, which is at `6e13eb868`. The branch is `core/drop-use-slot-1`, from `origin/main` at `ee813207c`, with `origin/main` at `e1be99747` merged as `535fc62f7`. **Amended 2026-12-15,** on #755's feature proof, with `RD-176` property 8: rows W-9 to W-11 and [_The amendment's work_](#the-amendments-work) are new and wait for the implementer. Where `RD-176` and this plan differ, the decision governs. Size: _large_ by the work queue's table, because it spans `@ydinjs/core` and `@ydinjs/material-x` and a decision came first. The plan and its implementation share this branch.
 
 ## Input
 
@@ -94,7 +94,7 @@ The owner's four, and the others whose order a page can see. _Today_ is with `us
 | Listener | Today | After | Ruling |
 | --- | --- | --- | --- |
 | `useCheckableBehavior`'s, `useSwitchBehavior`'s and `mx-filter-chip`'s `command` on the activator | runs as the button's activation behaviour, after the `click`'s dispatch, whatever the order of the listeners | the same | unchanged |
-| `useClickActivation`'s and `useCheckableBehavior`'s capture `click` on the host | after each capture listener that the page added to the host before the connection, or before a move. That listener sees the `click` aimed at the host and then its replacement | before every listener that the page adds to the host. A listener on the host sees the replacement once | after, as `useCheckableBehavior`'s JSDoc says: every listener sees one `click`. W-2 |
+| `useClickActivation`'s and `useCheckableBehavior`'s capture `click` on the host | after each capture listener that the page added to the host before the connection, or before a move. That listener sees the `click` aimed at the host and then its replacement | before every listener that the page adds to the host. A listener on the host sees the replacement once | after, as `useCheckableBehavior`'s JSDoc says: every listener sees one `click`. W-2. _(2026-12-15:)_ That is every listener on the host and every bubbling one above it. A capture listener above the host sees the `click` and its replacement, and `mx-button` and `mx-icon-button`, which call the hook since item 3, gain that second `click`: `RD-176` property 8, W-9 to W-11 |
 | `useFormActivation`'s `click` on the host | reads `defaultPrevented`, which shows only the cancellations of the listeners that ran before it | no listener that the page adds to the host runs before it, and core's row of a consumer's cancellation fails | moves to the native button's command (property 4). W-3 |
 | the ripple's `click` on the host | reads forced colours, the host's disabled state and its own state, none of which a page's `click` listener changes | the same | unchanged |
 | `useRovingTabindex`'s `keydown` on the host, which skips a key whose default was prevented | after a bubbling listener that the page added to the host before the connection | before it. The page cancels the controller's move from the item, as core's row _"should leave an arrow that an item prevented to the item"_ does, or in the capture phase | after |
@@ -130,23 +130,40 @@ The rows name no engine. Each is owed in Chromium, Firefox and WebKit: the imple
 | W-6 | `RD-176` properties 2 to 6: nothing else changes | Core's whole suite, and material-x's whole browser suite without the visual project, pass. The only rows that change are those that this table names and the four removed files | They pass at `e1be99747` |
 | W-7 | `RD-176` property 1 | `rg -n 'useEvents\|useSlot\|useKeyboard' packages --glob '!**/node_modules/**'` finds nothing in source, tests, manifests or READMEs. `aube exec just typecheck`, `typecheck-declarations` and the docs build pass | A reading in the report |
 | W-8 | The size | `aube exec just size` in `packages/core` and in `packages/material-x`, at the head and at its merge base with `origin/main`, in one run. The report gives each row that moves, in Brotli bytes, with its reason | A reading with no ceiling. The joint figure is booked (`CONTRIBUTING.md` §15) |
+| W-9 | `RD-176` property 8.1 | **New, in material-x,** for `mx-button` and `mx-icon-button`: at a `click()` of the host, a capture listener on an ancestor sees two `click` events, and a listener on the host and a bubbling listener on the ancestor see one each | **Mutation per component:** its call of `useClickActivation` removed. The row fails, with one `click` at the capture listener |
+| W-10 | `RD-176` properties 4 and 8.2 | **New, in core:** when a capture listener on the host's parent cancels the first `click` only, a `click()` of the host gives the target no `click`, and the parent's bubbling listener sees one `click`, cancelled. **New, in material-x:** with the same listener around an `mx-button` of type `submit`, the form isn't submitted. **The listener must cancel the first `click` only:** one that cancels each `click` also cancels the replacement, so the form isn't submitted with the defect either | **Mutation:** `useClickActivation` replaces a cancelled `click`, as at `850f1126e`. Both rows fail |
+| W-11 | `RD-176` property 8.3 | **New, in material-x,** for `mx-button` and `mx-icon-button` of type `submit` in an `mx-button-group` with `disabled`, with no `disabled` of their own: a `click()` of the host fires no `click` at a listener on the host and submits nothing | **Mutation per component:** as W-9's. The row fails by the `click` at the host |
 
 **No row is owed for a listener that the first table rules _as in the document_.** Each becomes an `addEventListener` at its call, read in review, and W-6 holds what it does in the document. `RD-174`'s ruling on the `slotchange` listeners that no row reaches stands.
+
+## The amendment's work
+
+Added 2026-12-15, for the implementer, on #755. `RD-176` property 8 is the contract, and the [reading](checks/host-click.txt) ([probe](probes/host-click.browser.test.ts.txt)) has each case at the head and with the repaired hook.
+
+1. **`useClickActivation` leaves a `click` aimed at the host alone when it is already cancelled,** as `useCheckableBehavior`'s listener does. Nothing else in the hook changes. Its JSDoc states properties 8.1 to 8.3. Its sentence _"so consumers observe one native event sequence"_ goes, because a capture listener above the host sees both clicks.
+2. **The `@event click` of `mx-button`, `mx-icon-button`, `mx-switch-button`, `mx-switch-icon-button` and `mx-filter-chip`** tells a page's author, in terms of the element and not of the hook:
+   - a `click` aimed at the element itself, a `<label>`'s or the page's `click()`, is replaced unless a listener has cancelled it, so a capture listener above the element sees it and then its replacement. `mx-switch`'s JSDoc has this sentence;
+   - a disabled element fires no `click`, and for the four that a button group can hold, also when its group disables it.
+3. **Rows W-9 to W-11,** with their mutations added to [`witnesses.mutations.ts`](witnesses.mutations.ts) and run in Chromium. CI and the recheck read the other engines.
+4. **W-6 and W-8 again:** the suites that reach the hook pass, with no change to an existing row, and the report gives the size rows that move from `c9abb435b`.
+5. **The records:** the report gains the amendment's results, and `RD-176`'s amendment paragraph gains its status sentence, naming #755. `reviewer-1`'s two JSON files go in the same push, so that `verify` can pass on the head.
+
+No other component changes. `mx-input-chip`'s own listener stays (`RD-176` property 8).
 
 ## Stopping boundary
 
 The implementer stops and returns to the architect, with the reading, if:
 
-- a row that passes at `e1be99747` fails at the head, other than the four removed files and the fixture of W-3. A row of `mx-button` or `mx-icon-button` that reads the `click` of a host that is disabled, or what a capture listener above the host sees, is such a row;
+- a row that passes at `e1be99747` fails at the head, other than the four removed files and the fixture of W-3. A row of `mx-button` or `mx-icon-button` that reads the `click` of a host that is disabled, or what a capture listener above the host sees, is such a row. _(2026-12-15: the feature proof reached this case with no row, and `RD-176` property 8 decides it. An existing row that fails against property 8 still returns here;)_
 - a mutation fails none of its rows in an engine where the table says that it should;
 - a caller of a removed hook that the tables don't have is on `main` when the implementation starts, and it needs something other than a listener at its call.
 
-The unit ends when W-1 to W-7 hold at the head in Chromium and in CI's `verify`, the mutations fail their rows, W-8 is in the report, `RD-176`'s status sentence names the pull request, and the pull request is open with `Closes #739`.
+The unit ends when W-1 to W-7 and W-9 to W-11 hold at the head in Chromium and in CI's `verify`, the mutations fail their rows, W-8 is in the report, `RD-176`'s status sentence names the pull request, and the pull request is open with `Closes #739`.
 
 ## Not in this unit
 
 - **The documentation unit** of `RD-176` property 7, with its own pull request, which merges with or after this unit's:
-  - `CONTRIBUTING.md` Part I gains a section on a component's listeners, after _Component encapsulation_. It states `RD-176` properties 2 to 5 as source conventions: where each listener goes and how long it lives; that the component's listeners on its host come first, so a page cancels a component's handling from the event's target or in the capture phase; that work in place of a native control's activation behaviour runs at a native button's command; and what a listener does while the host is out. It names `RD-176`, and the change record gains an entry.
+  - `CONTRIBUTING.md` Part I gains a section on a component's listeners, after _Component encapsulation_. It states `RD-176` properties 2 to 5 as source conventions: where each listener goes and how long it lives; that the component's listeners on its host come first, so a page cancels a component's handling from the event's target or in the capture phase; that work in place of a native control's activation behaviour runs at a native button's command; and what a listener does while the host is out. _(2026-12-15:)_ It also states property 8: a `click` aimed at the host is replaced by the native button's, unless it is cancelled, and a capture listener above the host sees both. It names `RD-176`, and the change record gains an entry.
   - `.agents/docs/architecture.md`'s _Controllers_ names no controller for events, slots or keys, and points to that section.
   - `.agents/docs/accessibility.md:183` no longer lists `packages/core/src/controllers/useSlot.ts` among the text field's sources.
 - `useConnected`, the observers' hooks and `use` itself, which aren't listeners.
