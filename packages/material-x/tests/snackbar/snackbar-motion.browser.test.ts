@@ -8,6 +8,7 @@
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it, onTestFinished } from 'vitest';
+import { server } from 'vitest/browser';
 import { capture, setReducedMotion } from '../browser.ts';
 import {
   createSnackbar,
@@ -146,24 +147,27 @@ describe('mx-snackbar fade (S15)', () => {
     },
   );
 
-  it('should keep the durations under reduced motion', async () => {
-    await reduceMotion();
-    const snackbar = await createSnackbar();
-    snackbar.host.show();
-    const entered = transitions(snackbar);
-    await Promise.all(
-      snackbar.host
-        .shadowRoot!.getAnimations()
-        .map(async (animation) => await animation.finished),
-    );
-    snackbar.host.close();
-    const closed = getComputedStyle(snackbar.container).transitionDuration;
+  it.skipIf(server.provider !== 'playwright')(
+    'should keep the durations under reduced motion',
+    async () => {
+      await reduceMotion();
+      const snackbar = await createSnackbar();
+      snackbar.host.show();
+      const entered = transitions(snackbar);
+      await Promise.all(
+        snackbar.host
+          .shadowRoot!.getAnimations()
+          .map(async (animation) => await animation.finished),
+      );
+      snackbar.host.close();
+      const closed = getComputedStyle(snackbar.container).transitionDuration;
 
-    expect([entered, closed]).toEqual([
-      [fade(ENTER)],
-      Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
-    ]);
-  });
+      expect([entered, closed]).toEqual([
+        [fade(ENTER)],
+        Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
+      ]);
+    },
+  );
 });
 
 describe.runIf(TRANSITIONS_OVERLAY)('mx-snackbar exit (S15)', () => {

@@ -74,42 +74,28 @@ test *ARGS: _test-builds
 # project and fails if any did, or if the listing fails or finds none.
 test-safari *ARGS: _test-builds
     #!/usr/bin/env bash
-    # The Safari triage of #210, in place of the recipe. Not for main.
+    # The Safari triage of #210, in place of the recipe. Not for main. A run
+    # on the branch by its name updates Safari first; one on a commit doesn't.
     set -uo pipefail
     export MX_TEST_ENGINES=safari
     SECONDS=0
     version() { defaults read /Applications/Safari.app/Contents/Info.plist CFBundleShortVersionString; }
     say() { echo "TRIAGE $(date +%T) $*"; }
-    tests=packages/material-x/tests
     run() { say "run $*"; vitest run --reporter=default "$@" < /dev/null; local status=$?; say "status $status"; }
-    bars() { run --project browser/material-x/safari "$tests/zz-safari-triage-2.browser.test.ts" -t bars; }
-    say "Safari $(version)"
-    softwareupdate --list > /tmp/updates.txt 2>&1
-    label="$(sed -n 's/^.*Label: \(Safari.*\)$/\1/p' /tmp/updates.txt | grep -v Preview | tail -1)"
-    say "label: $label"
-    (sudo softwareupdate --download "$label" --agree-to-license --verbose < /dev/null > /tmp/download.txt 2>&1; echo "download exit $?" >> /tmp/download.txt) &
-    say "bars 0: as it is"; bars
     defaults write -g AppleShowScrollBars -string WhenScrolling
     killall cfprefsd; killall Safari; sleep 3
-    say "bars 1: the global domain, with Safari and cfprefsd ended"; bars
-    defaults write com.apple.Safari AppleShowScrollBars -string WhenScrolling
-    killall cfprefsd; killall Safari; sleep 3
-    say "bars 2: Safari's domain: $(defaults read com.apple.Safari AppleShowScrollBars 2>&1 | tail -1)"; bars
-    say "the second probe"; run --project browser/material-x/safari "$tests/zz-safari-triage-2.browser.test.ts"
-    say "the repaired files, Safari $(version)"
-    run --project browser/material-x/safari $tests/button/link-icon-button.browser.test.ts $tests/parent-child.browser.test.ts $tests/chip/chip.browser.test.ts $tests/chip/chip-set.browser.test.ts $tests/chip/chip.spec.browser.test.ts $tests/navigation/navigation-item.browser.test.ts $tests/navigation/navigation-rail.browser.test.ts $tests/search/search-bar.spec.browser.test.ts $tests/search/search-view.spec.browser.test.ts $tests/search/search-view.browser.test.ts $tests/card/interactive-card.spec.browser.test.ts $tests/button-group/button-group-focus.spec.browser.test.ts $tests/slider/slider.browser.test.ts $tests/menu/menu.browser.test.ts $tests/tooltip/rich-tooltip.browser.test.ts $tests/tooltip/tooltip.browser.test.ts $tests/list/sortable-list.browser.test.ts $tests/list/list-item.spec.browser.test.ts $tests/switch/switch.browser.test.ts $tests/select/select.browser.test.ts $tests/dialog/dialog.browser.test.ts $tests/dialog/dialog.spec.browser.test.ts $tests/snackbar/snackbar.browser.test.ts $tests/snackbar/snackbar.spec.browser.test.ts
-    run --project spec/material-x/safari $tests/button/link-icon-button.browser.test.ts $tests/parent-child.browser.test.ts $tests/chip/chip.browser.test.ts $tests/chip/chip-set.browser.test.ts $tests/chip/chip.spec.browser.test.ts $tests/navigation/navigation-item.browser.test.ts $tests/navigation/navigation-rail.browser.test.ts $tests/search/search-bar.spec.browser.test.ts $tests/search/search-view.spec.browser.test.ts $tests/search/search-view.browser.test.ts $tests/card/interactive-card.spec.browser.test.ts $tests/button-group/button-group-focus.spec.browser.test.ts $tests/slider/slider.browser.test.ts $tests/menu/menu.browser.test.ts $tests/tooltip/rich-tooltip.browser.test.ts $tests/tooltip/tooltip.browser.test.ts $tests/list/sortable-list.browser.test.ts $tests/list/list-item.spec.browser.test.ts $tests/switch/switch.browser.test.ts $tests/select/select.browser.test.ts $tests/dialog/dialog.browser.test.ts $tests/dialog/dialog.spec.browser.test.ts $tests/snackbar/snackbar.browser.test.ts $tests/snackbar/snackbar.spec.browser.test.ts
-    say "the download after $SECONDS s"; tail -c 1500 /tmp/download.txt
-    killall Safari; killall safaridriver; sleep 2
-    (sudo softwareupdate --install "$label" --agree-to-license --verbose < /dev/null > /tmp/install.txt 2>&1; echo "install exit $?" >> /tmp/install.txt) &
-    for i in $(seq 1 72); do sleep 10; if grep -q "install exit" /tmp/install.txt || [ "$(version)" != 27.2 ]; then break; fi; done
-    sleep 5
-    say "the install after $SECONDS s, Safari $(version)"; tail -c 2500 /tmp/install.txt; tail -40 /var/log/install.log | cut -c1-300
-    if [ "$(version)" = 27.2 ]; then say end; exit 0; fi
-    sudo safaridriver --enable
-    run --project browser/material-x/safari "$tests/zz-safari-triage.browser.test.ts" "$tests/zz-safari-triage-2.browser.test.ts"
-    run --project browser/material-x/safari $tests/button/link-icon-button.browser.test.ts $tests/parent-child.browser.test.ts $tests/chip/chip.browser.test.ts $tests/chip/chip-set.browser.test.ts $tests/chip/chip.spec.browser.test.ts $tests/navigation/navigation-item.browser.test.ts $tests/navigation/navigation-rail.browser.test.ts $tests/search/search-bar.spec.browser.test.ts $tests/search/search-view.spec.browser.test.ts $tests/search/search-view.browser.test.ts $tests/card/interactive-card.spec.browser.test.ts $tests/button-group/button-group-focus.spec.browser.test.ts $tests/slider/slider.browser.test.ts $tests/menu/menu.browser.test.ts $tests/tooltip/rich-tooltip.browser.test.ts $tests/tooltip/tooltip.browser.test.ts $tests/list/sortable-list.browser.test.ts $tests/list/list-item.spec.browser.test.ts $tests/switch/switch.browser.test.ts $tests/select/select.browser.test.ts $tests/dialog/dialog.browser.test.ts $tests/dialog/dialog.spec.browser.test.ts $tests/snackbar/snackbar.browser.test.ts $tests/snackbar/snackbar.spec.browser.test.ts
-    run --project spec/material-x/safari $tests/button/link-icon-button.browser.test.ts $tests/parent-child.browser.test.ts $tests/chip/chip.browser.test.ts $tests/chip/chip-set.browser.test.ts $tests/chip/chip.spec.browser.test.ts $tests/navigation/navigation-item.browser.test.ts $tests/navigation/navigation-rail.browser.test.ts $tests/search/search-bar.spec.browser.test.ts $tests/search/search-view.spec.browser.test.ts $tests/search/search-view.browser.test.ts $tests/card/interactive-card.spec.browser.test.ts $tests/button-group/button-group-focus.spec.browser.test.ts $tests/slider/slider.browser.test.ts $tests/menu/menu.browser.test.ts $tests/tooltip/rich-tooltip.browser.test.ts $tests/tooltip/tooltip.browser.test.ts $tests/list/sortable-list.browser.test.ts $tests/list/list-item.spec.browser.test.ts $tests/switch/switch.browser.test.ts $tests/select/select.browser.test.ts $tests/dialog/dialog.browser.test.ts $tests/dialog/dialog.spec.browser.test.ts $tests/snackbar/snackbar.browser.test.ts $tests/snackbar/snackbar.spec.browser.test.ts
+    if git symbolic-ref -q HEAD > /dev/null; then
+        softwareupdate --list > /tmp/updates.txt 2>&1
+        label="$(sed -n 's/^.*Label: \(Safari.*\)$/\1/p' /tmp/updates.txt | grep -v Preview | tail -1)"
+        (sudo softwareupdate --install "$label" --agree-to-license --verbose < /dev/null > /tmp/install.txt 2>&1; echo "install exit $?" >> /tmp/install.txt) &
+        for i in $(seq 1 100); do sleep 10; if grep -q "install exit" /tmp/install.txt; then break; fi; done
+        say "the install of $label after $SECONDS s"; tail -c 600 /tmp/install.txt
+        sudo safaridriver --enable
+    fi
+    say "Safari $(version)"
+    run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-3.browser.test.ts
+    run --project spec/material-x/safari --tags-filter '!measurement'
+    run --project browser/material-x/safari --tags-filter '!measurement'
     say end
 
 # The packages that tests, stories and the Vite configuration import by name

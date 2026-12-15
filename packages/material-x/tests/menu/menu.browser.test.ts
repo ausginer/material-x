@@ -642,6 +642,7 @@ describe('mx-menu composed by another element', () => {
   it('should pass the vibrant colour style to foreign content', () => {
     const composing = createComposing(1);
     const content = composing.querySelector('div')!;
+    composing.menu.showPopover();
     const standard = getComputedStyle(content).color;
 
     composing.menu.setAttribute('color', 'vibrant');

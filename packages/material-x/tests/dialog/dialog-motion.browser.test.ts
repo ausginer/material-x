@@ -8,6 +8,7 @@
  */
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
 import { describe, expect, it, onTestFinished } from 'vitest';
+import { server } from 'vitest/browser';
 import { setReducedMotion } from '../browser.ts';
 import { createDialog, open, type Dialog } from './dialog.fixtures.ts';
 
@@ -143,24 +144,27 @@ describe('mx-dialog fade (D18)', () => {
     },
   );
 
-  it('should keep the durations under reduced motion', async () => {
-    await reduceMotion();
-    const dialog = await createDialog();
-    dialog.host.showModal();
-    const entered = transitions(dialog);
-    await Promise.all(
-      dialog.host
-        .shadowRoot!.getAnimations()
-        .map(async (animation) => await animation.finished),
-    );
-    dialog.host.close();
-    const closed = getComputedStyle(dialog.dialog).transitionDuration;
+  it.skipIf(server.provider !== 'playwright')(
+    'should keep the durations under reduced motion',
+    async () => {
+      await reduceMotion();
+      const dialog = await createDialog();
+      dialog.host.showModal();
+      const entered = transitions(dialog);
+      await Promise.all(
+        dialog.host
+          .shadowRoot!.getAnimations()
+          .map(async (animation) => await animation.finished),
+      );
+      dialog.host.close();
+      const closed = getComputedStyle(dialog.dialog).transitionDuration;
 
-    expect([entered, closed]).toEqual([
-      fades(ENTER),
-      Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
-    ]);
-  });
+      expect([entered, closed]).toEqual([
+        fades(ENTER),
+        Array.from({ length: 3 }, () => `${duration(EXIT) / 1000}s`).join(', '),
+      ]);
+    },
+  );
 });
 
 describe.runIf(TRANSITIONS_OVERLAY)('mx-dialog exit (D18)', () => {

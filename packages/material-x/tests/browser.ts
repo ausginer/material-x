@@ -199,11 +199,15 @@ export async function slotChanged(): Promise<void> {
  * a row can read what the engine painted rather than a box it laid out.
  */
 export async function capture(frame: HTMLElement): Promise<ImageData> {
+  // safaridriver's picture of an element also holds what overflows it.
+  const { contain } = frame.style;
+  frame.style.contain = 'paint';
   await nextFrame();
   await nextFrame();
   const image = new Image();
   image.src = `data:image/png;base64,${await page.screenshot({ element: frame, save: false })}`;
   await image.decode();
+  frame.style.contain = contain;
   const canvas = document.createElement('canvas');
   canvas.width = image.width;
   canvas.height = image.height;

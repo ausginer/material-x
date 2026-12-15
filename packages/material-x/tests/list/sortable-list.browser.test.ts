@@ -658,7 +658,9 @@ describe('mx-list-link-item native drag outside mx-sortable-list', () => {
   ] as const;
 
   // WebKit's driver starts no native drag of a link, inside the list or out.
-  it.skipIf(server.browser === 'webkit').each(PLACES)(
+  it
+    .skipIf(server.browser === 'webkit' || server.browser === 'safari')
+    .each(PLACES)(
     "should start the browser's own drag of a link item %s",
     async (_, place) => {
       const anchor = await place();
@@ -2961,18 +2963,22 @@ describe('mx-sortable-list text selection', () => {
     });
   });
 
-  it('should still select text by a mouse press that moves less than the threshold', async () => {
-    const [, [a]] = await createList(LABELS);
-    document.getSelection()!.removeAllRanges();
-    const { left, top, height } = textBoxOf(a!);
-    const y = top + height / 2;
-    await commands.pointerPress(left + 1, y);
-    await commands.pointerMove(left + 7, y, 3);
-    await commands.pointerRelease();
+  // WebKit selects no text for a mouse drag from WebDriver.
+  it.skipIf(server.browser === 'safari')(
+    'should still select text by a mouse press that moves less than the threshold',
+    async () => {
+      const [, [a]] = await createList(LABELS);
+      document.getSelection()!.removeAllRanges();
+      const { left, top, height } = textBoxOf(a!);
+      const y = top + height / 2;
+      await commands.pointerPress(left + 1, y);
+      await commands.pointerMove(left + 7, y, 3);
+      await commands.pointerRelease();
 
-    expect(isDragged(a!)).toBe(false);
-    expect(selectedText()).not.toBe('');
-  });
+      expect(isDragged(a!)).toBe(false);
+      expect(selectedText()).not.toBe('');
+    },
+  );
 
   it('should select no text when the held mouse leaves the list over page text', async () => {
     const [list, [, b, c]] = await createList(LABELS);

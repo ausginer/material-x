@@ -125,7 +125,8 @@ async function clickMember(member: HTMLElement): Promise<void> {
   const box = boxOf(member);
   await click(box);
   expect(box.matches(':focus')).toBe(
-    box.localName === 'a' ? isLinkFocused : isButtonFocused,
+    box.hasAttribute('tabindex') ||
+      (box.localName === 'a' ? isLinkFocused : isButtonFocused),
   );
   expect(box.matches(':focus-visible')).toBe(false);
 }

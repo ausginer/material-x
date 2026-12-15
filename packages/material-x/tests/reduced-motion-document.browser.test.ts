@@ -40,7 +40,9 @@ beforeAll(async () => {
 });
 
 afterAll(async () => {
-  await setReducedMotion(false);
+  if (server.provider === 'playwright') {
+    await setReducedMotion(false);
+  }
 });
 
 type Kind = Readonly<{
