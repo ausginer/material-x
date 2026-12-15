@@ -1,0 +1,63 @@
+// Copied to packages/material-x/tests/menu/ and run with
+// MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const show = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const items = (tag: string, c: number, wide = false) => Array.from({ length: c }, (_, i) => '<' + tag + ' value="' + i + '"' + (wide && i === 0 ? ' style="inline-size: 300px; box-sizing: border-box"' : '') + '>Item ' + i + '</' + tag + '>').join('');
+const lines: string[] = [];
+async function settle(m: any) { await wait(300); for (let i = 0; i < 40; i++) { const a = [...m.getAnimations({ subtree: true }), ...(m.shadowRoot?.getAnimations?.() ?? [])].filter((x: any) => x.playState === 'running'); if (!a.length) break; await wait(100); } await wait(300); }
+async function open(kind: 'select' | 'menu', css: string, count: number, wide = false, extra = '') {
+  document.body.innerHTML = ''; document.body.style.margin = '0'; document.body.style.padding = '0'; scrollTo(0, 0);
+  document.body.innerHTML = kind === 'select'
+    ? '<mx-select style="position: fixed; inline-size: 200px; ' + css + '"><span slot="label">F</span>' + items('mx-option', count, wide) + '</mx-select>' + extra
+    : '<button id="b" popovertarget="m" style="position: fixed; block-size: 24px; inline-size: 60px; ' + css + '">More</button><mx-menu id="m">' + items('mx-menu-item', count, wide) + '</mx-menu>' + extra;
+  await nextFrame(); await nextFrame();
+  if (kind === 'select') { $('mx-select').focus(); await userEvent.keyboard('{Enter}'); } else await userEvent.click($('#b'));
+  const host = kind === 'select' ? $('mx-select') : $('#m');
+  const m = kind === 'select' ? host.shadowRoot.querySelector('.menu') : host;
+  const a = kind === 'select' ? host.shadowRoot.querySelector('.notched-outline') : $('#b');
+  await settle(m);
+  const s = kind === 'select' ? [...host.shadowRoot.querySelectorAll('.menu slot')].find((x: any) => !x.name) as any : m.shadowRoot.querySelector('slot');
+  return { m, a, s, host };
+}
+function read(name: string, o: any, kind: string) {
+  const mb = o.m.getBoundingClientRect(); const ab = o.a.getBoundingClientRect();
+  const opts = [...document.querySelectorAll(kind === 'select' ? 'mx-option' : 'mx-menu-item')].map((x) => x.getBoundingClientRect());
+  const t = Math.max(mb.top, 0); const bt = Math.min(mb.bottom, innerHeight);
+  const whole = opts.filter((r) => r.top >= t - 0.5 && r.bottom <= bt + 0.5 && (r.bottom <= ab.top + 0.5 || r.top >= ab.bottom - 0.5)).length;
+  const side = mb.top >= ab.bottom - 0.5 ? 'below' : mb.bottom <= ab.top + 0.5 ? 'above' : 'OVER';
+  const edge = (Math.abs(mb.left - ab.left) < 1 ? 'start' : '') + (Math.abs(mb.right - ab.right) < 1 ? 'end' : '');
+  const inside = mb.top >= -0.5 && mb.bottom <= innerHeight + 0.5 && mb.left >= -0.5 && mb.right <= innerWidth + 0.5;
+  lines.push(name + ': anchor ' + show(o.a) + '; menu ' + show(o.m) + '; ' + side + ' ' + edge + '; in window ' + inside + '; whole items in view ' + whole + '; scroll ' + n(o.s.scrollTop) + ' of ' + (o.s.scrollHeight - o.s.clientHeight));
+}
+async function end(name: string, o: any, kind: string) {
+  await userEvent.keyboard('{End}'); await wait(700);
+  const l = [...document.querySelectorAll(kind === 'select' ? 'mx-option' : 'mx-menu-item')].at(-1)!.getBoundingClientRect(); const mb = o.m.getBoundingClientRect();
+  lines.push(name + ', after End: scroll ' + n(o.s.scrollTop) + ' of ' + (o.s.scrollHeight - o.s.clientHeight) + '; last item in menu and window ' + (l.bottom <= mb.bottom + 1 && l.top >= mb.top - 1 && l.bottom <= innerHeight + 1));
+}
+it('recheck', { timeout: 240000 }, async () => {
+  await page.viewport(1280, 720);
+  lines.push('# recheck ' + navigator.userAgent);
+  for (const kind of ['select', 'menu'] as const) {
+    // #775 and #776 witnesses, and the two readings of "140px from the window's bottom".
+    for (const css of kind === 'select' ? ['left: 20px; top: 580px;', 'left: 20px; bottom: 140px;'] : ['left: 200px; bottom: 40px;']) { const nm = kind + ', ' + css + ' ' + (kind === 'select' ? 60 : 15) + ' items'; const o = await open(kind, css, kind === 'select' ? 60 : 15); read(nm, o, kind); await end(nm, o, kind); }
+    // The four places, the content 300px wide at the window's inline end.
+    for (const [p, css] of [['inline start', 'left: 200px;'], ['inline end', 'right: 10px;']] as const) for (const bottom of [400, 40]) for (const count of [2, 5, 60]) { const nm = kind + ', 300px wide, ' + p + ', bottom ' + bottom + 'px, ' + count + ' items'; const o = await open(kind, css + ' bottom: ' + bottom + 'px;', count, true); read(nm, o, kind); }
+  }
+  // Each side's height, around three items.
+  for (const room of [134, 136, 138]) { const o = await open('menu', 'left: 200px; bottom: ' + room + 'px;', 8); read('menu, ' + room + 'px below, 8 items', o, 'menu'); }
+  // A phone on its side, and a window where no side has room.
+  await page.viewport(740, 360);
+  { const o = await open('menu', 'left: 200px; bottom: 40px;', 8); read('menu, 740x360, bottom 40px, 8 items', o, 'menu'); await end('menu, 740x360, bottom 40px, 8 items', o, 'menu'); }
+  await page.viewport(1280, 260);
+  for (const kind of ['select', 'menu'] as const) for (const count of [3, 60]) for (const p of ['left: 200px;', 'right: 10px;']) { const nm = kind + ', window 260px high, ' + p + ' ' + count + ' items'; const o = await open(kind, p + ' top: ' + (kind === 'select' ? 100 : 118) + 'px;', count, true); read(nm, o, kind); if (count === 60) await end(nm, o, kind); }
+  await page.viewport(1280, 720);
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+  document.body.innerHTML = '';
+});
