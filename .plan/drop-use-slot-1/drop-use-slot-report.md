@@ -171,6 +171,51 @@ The same `size` configuration, before and after the amendment in one session. Be
 
 The check is the only change, and it adds 20 minified bytes to each. The rest of each Brotli figure is how Brotli encodes the changed bundle, so the rows that shrink aren't a saving.
 
+## The merge of `origin/main` on 2026-12-15
+
+`c29bbc5ae` merges `origin/main` at `e148763e1` into `0d12dc5b3`. The merge base was `e1be99747`, so the merge brings #735, #750, #752, #756 and #757. Every local run is Chromium's, at the merge.
+
+### The conflict
+
+There was one, in `packages/material-x/tests/checkbox/checkbox.browser.test.ts`. Both sides had added rows at the end of the file: this unit its W-2, W-4 and W-5 rows with their two helpers, and #750 the `#741` rows with theirs. **Both are kept whole,** this unit's first, with no row changed. #750's `afterEach`, which empties the document's body, now also runs after this unit's rows in the file.
+
+Git merged every other file without a conflict. These were read for a clash of behaviour:
+
+- **No new use of a removed hook.** The search of W-7 over the merged `packages` finds no `useEvents`, `useSlot` or `useKeyboard`.
+- **`checkbox.ts` (#750)** adds its `animationend` and `animationcancel` listeners to its own icon once, in the constructor, as `RD-176` property 2 asks. Its connection callbacks add no listener.
+- **`press.ts` (#757)** adds the document's listeners for one press and releases them by a signal. The document is outside the component's tree, so property 2 doesn't cover them. Its listeners on the target are added once, as before.
+- **The progress indicators (#752)** add no listener.
+
+### What was rerun
+
+- **Core's whole suite:** 574 of 574 rows passed.
+- **material-x's browser project:** 104 files, 4334 rows passed, 16 skipped, none failed. **Its spec project:** 50 files, 3967 rows passed, 1 skipped.
+- **The site's suite,** which reads material-x's build: 332 of 332 rows passed.
+- **The mutations,** the whole [`witnesses.mutations.ts`](witnesses.mutations.ts), unchanged ([summary](checks/witnesses-merge-chromium.md), [JSON](checks/witnesses-merge-chromium.json)). Unmutated: 600 rows ran, 0 failed, 1 skipped. Each of the 17 mutations fails as many rows as before the merge.
+- **Checks:** `fmt`, `lint-fix`, `fmt` and `lint` on the resolved file, the format check of `core`, `material-x`, `site` and the repository-level files, the typecheck of `core`, `material-x` and `site`, and `typecheck-declarations` pass.
+
+Not rerun: the visual project.
+
+### Size against the new merge base
+
+`aube exec just size` at `c29bbc5ae` and at `e148763e1`, in a scratch worktree with the same builds. Core's `element` reads 285 at both. In material-x, the 44 rows that moved in [W-8](#w-8-size) move, and the other 12 don't. These 13 have a different Δ from the one before the merge, with the amendment. They are also the only ones of the 44 whose base figure changed with `main`:
+
+| Row | `e148763e1` | `c29bbc5ae` | Δ Brotli | Δ before the merge |
+| --- | --: | --: | --: | --: |
+| `button/button` | 7508 | 7546 | +38 | +30 |
+| `button/icon-button` | 7781 | 7789 | +8 | 0 |
+| `button/link-button` | 7520 | 7452 | -68 | -50 |
+| `button/link-icon-button` | 7900 | 7870 | -30 | -54 |
+| `button/switch-button` | 8047 | 8035 | -12 | -37 |
+| `button/switch-icon-button` | 8442 | 8467 | +25 | -89 |
+| `button/split-button` | 11168 | 11160 | -8 | -20 |
+| `checkbox/checkbox` | 5579 | 5539 | -40 | -44 |
+| `list/list-button-item` | 7447 | 7340 | -107 | -78 |
+| `list/list-link-item` | 7679 | 7597 | -82 | -101 |
+| `switch/switch` | 6927 | 6842 | -85 | -128 |
+| `text-field/text-field` | 11363 | 11376 | +13 | -5 |
+| `complete` | 54717 | 54648 | -69 | -66 |
+
 ## Verification
 
 - `fmt`, `lint-fix`, `fmt` and `lint` on every changed `.ts` file of `packages/core` and `packages/material-x`: no lint error. The mutation file and the README were formatted with `oxfmt`. `oxlint` finds no lintable file under `.plan/`.
@@ -184,4 +229,4 @@ The check is the only change, and it adds 20 minified bytes to each. The rest of
 
 ## Next
 
-A recheck of the [feature proof](../reviews/drop-use-slot-1/feature-proof-claude.md) at the pull request's head, which reads W-9 to W-11 and their mutations in Firefox and WebKit too. #749, the documentation unit, merges with this unit or after it.
+A recheck of the [feature proof](../reviews/drop-use-slot-1/feature-proof-claude.md) at the pull request's head, which reads the amendment and the merge of `origin/main`, with W-9 to W-11 and their mutations in Firefox and WebKit too. #749, the documentation unit, merges with this unit or after it.
