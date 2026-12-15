@@ -17,14 +17,8 @@ const ICON_FAMILY = 'Search Icons';
  * The page's rules: the icon font, the bar's width and the docked view's
  * anchor, a `<kbd>` hint in the page's font, no caret, which blinks, and the
  * results on the view's surface, as the documentation sets them.
- *
- * A docked view stays in place while the page scrolls, and a screenshot of a
- * frame scrolls a page that is taller than the window. Without the body's
- * padding above and below the frame, the page is as tall as the window, so the
- * bar stays under the view.
  */
 const PAGE_STYLE = `
-  .mx-test-body:has(mx-search-view[layout='docked']) { padding-block: 0; }
   .search-fixture { --md-icon-font: '${ICON_FAMILY}'; }
   .search-fixture mx-search-bar::part(impl) { inline-size: 300px; anchor-name: --site-search; }
   .search-fixture mx-search-view::part(impl) { position-anchor: --site-search; }
@@ -120,12 +114,26 @@ async function settle(fixture: Fixture): Promise<void> {
   await nextFrame();
 }
 
-/** V3: the docked view open on the bar, with the text `but` typed. */
+/**
+ * V3: the docked view open on the bar, with the text `but` typed, in a page
+ * scrolled to the frame's top.
+ */
 async function openDocked(): Promise<Fixture> {
   await page.viewport(1200, 800);
   const fixture = await createFixture(undefined, 'docked');
   fixture.view.prepend(createIcon('lead'));
   fixture.view.append(createIconButton('trail', 'Clear'));
+
+  // The body's padding makes the page taller than the window, so a screenshot
+  // scrolls the page to the frame's top. An open docked view stays in place
+  // while the page scrolls, and the bar would move from under it. So the page
+  // is scrolled there before the view opens, and the top app bar has the
+  // colour of its state `scrolled` by then.
+  fixture.frame.scrollIntoView({ block: 'start', behavior: 'instant' });
+  const appBar = fixture.frame.querySelector('mx-top-app-bar')!;
+  await expect.poll(() => appBar.matches(':state(scrolled)')).toBe(true);
+  await settleAnimations(appBar);
+
   fixture.view.showModal();
   await userEvent.keyboard('but');
   // A field without focus draws no caret. Forced colors force `caret-color`,
@@ -142,6 +150,7 @@ describe('mx-search-bar and mx-search-view visual regression', () => {
   });
 
   afterEach(async () => {
+    scrollTo({ top: 0, behavior: 'instant' });
     await commands.emulateForcedColors(false);
     await page.viewport(1280, 720);
   });

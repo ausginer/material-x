@@ -2,7 +2,7 @@
 
 **Implemented on 2026-12-15 by the implementer,** on `material-x/search-view-window-1`, for [#770](https://github.com/ausginer/material-x/issues/770) r2, from the [plan](search-view-window-plan.md) and [`repo:RD-113`](../decisions/RD-113.md) property 6 at `d7be3ac4b`. **Changed the same day** for #770 r4 and the plan's [_The feature proof's findings_](search-view-window-plan.md#the-feature-proofs-findings) at `6a95926b0`.
 
-**One point is open: the docked visual row doesn't match its committed image with the fixture that the plan rules.** See [_The stop on the docked visual row_](#the-stop-on-the-docked-visual-row).
+**Changed again the same day** for the plan's ruling at `2f4c6059b` on the two docked visual rows. See [_The stop on the docked visual row_](#the-stop-on-the-docked-visual-row).
 
 ## What is implemented
 
@@ -17,23 +17,26 @@ Choices that the plan didn't name:
 ## The feature proof's findings
 
 - **The merge of `origin/main`** at `325b52aae` is `39a29e7ae`. Its one conflict was the imports of `search-view.ts`. The `keydown` and `close` listeners are `main`'s, added once at construction, and the window's `resize` listener follows the connection.
-- **proof-1:** the docked rows' page has no padding above and below the frame. The header is over its bar, at the same place as in the committed images, and the docked row's image still differs. That is the stop below.
+- **proof-1:** both docked rows open the view over a page that is already scrolled to the frame's top, by 24px, with the top app bar in its state `scrolled` and its colour settled. The body keeps its padding, and no baseline changed.
 - **proof-2:** the lengths that the view reads are divided by the dialog's zoom, which is the measured element's width over 100px. The height's bound is `200%`. Four rows.
 - **proof-3:** the place is read in the next frame and in the one after, after an opening, a docking and a `resize` event. An opening and a docking also read it at once. Four rows.
 - **proof-4:** the row that docks the view in the task that scrolled the page reads the header in that task. Its comment says why WebKit passes it when the element keeps its box.
 
 ## The stop on the docked visual row
 
-**`search-view-docked.png` can't match the ruled fixture.** In the committed image the page is scrolled by 24px, because the screenshot scrolled it, so the top app bar is in its state `scrolled` and has that state's colour. The ruled fixture has nothing to scroll, so the app bar has its colour at rest. The plan's reading _V_ is of places, and not of colours. The plan has the implementer stop here, and no baseline was changed. The fixture on the branch is the ruled one.
+**Both docked rows failed at `cd9ab22aa`, with the fixture that the plan first ruled,** which had no padding above and below the frame. `verify` run 49529584482 counts 54799 pixels in `search-view-docked.png` and 1682 in `search-view-docked-forced-colors.png`. This report first named the first row alone.
 
-Read on this machine, with each unequal pixel counted ([readings](checks/docked-visual-rows.txt), [probe](probes/docked-visual-rows.browser.test.ts.txt)):
+- **`search-view-docked.png`:** in the committed image the page is scrolled by 24px, because the screenshot scrolled it, so the top app bar has the colour of its state `scrolled`. A page without the padding has nothing to scroll, and the app bar has its colour at rest.
+- **`search-view-docked-forced-colors.png`:** the state has no colour there. Chromium draws the results' text with subpixel antialiasing over a page at rest, and in greyscale over a scrolled one. This machine draws all text in greyscale, so the first readings here didn't show it ([readings](checks/docked-visual-rows.txt), [probe](probes/docked-visual-rows.browser.test.ts.txt)). That is also why they count unequal pixels in rows 22 to 41, the bar's line of text, with every fixture.
+
+**The candidate that this report proposed isn't the fixture.** It kept the padding and scrolled the page to its end, at 48px. The report said that the screenshot then has nothing left to scroll, which is wrong: the screenshot scrolls the page back to 24px.
+
+**The plan's second ruling is what the rows have now:** the page is scrolled by 24px before the view opens, and the screenshot scrolls nothing ([the architect's readings](checks/docked-visual-scroll.txt)). Read again here with the rows' own code, in a scratch copy of the file whose two docked rows count the unequal pixels of their first capture, with the architect's [font configuration](probes/docked-visual-scroll.fonts.conf.txt) ([readings](checks/docked-visual-fixture.txt)):
 
 | Fixture | `search-view-docked.png` | `search-view-docked-forced-colors.png` |
 | --- | --- | --- |
-| as ruled | 53874, in rows 0 to 264 | 1743, in rows 4 to 268 |
-| the body's padding kept, and the page scrolled to its end before the view opens | 1587, in rows 22 to 41 | 1713, in rows 22 to 41 |
-
-Rows 22 to 41 are the line of text in the bar, where this machine may draw the glyphs unlike GitHub's runner. That cause wasn't read. The second fixture is a candidate for the architect and isn't on the branch. It keeps the app bar's state `scrolled`, and the screenshot has nothing left to scroll. In the forced colors row the two fixtures differ by 30 pixels outside those rows, and why wasn't read. Only `verify` can say whether either passes.
+| as ruled, in each of 3 runs | 0 | 0 |
+| the same, without the scroll before the view opens | 75233 | 7339 |
 
 ## The stop at `28dbbc0e1`
 
@@ -80,7 +83,7 @@ Before the findings the two differences were 224 and 186. Rows whose source didn
 
 ## Not run
 
-- The visual rows as such, which run only in CI. The stop above has what was read of the docked ones here.
+- The visual rows as such, which run only in CI. The section on the docked visual row has what was read of the docked ones here.
 - Firefox and WebKit after the findings, which CI runs.
 - The suites outside the files above, which CI runs.
 - Safari, a window with classic scrollbars, the browser's page zoom and pinch zoom.
