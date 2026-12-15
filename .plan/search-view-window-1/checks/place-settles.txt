@@ -1,0 +1,577 @@
+The architect's readings for proof-2, proof-3 and proof-4 of #779's feature proof.
+Read 2026-12-15 in slot d at e5ee7b869, whose src/search is f8ff7ca4f's, with a scratch patch that isn't on the branch.
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux, one at a time.
+Probe: ../probes/place-settles.browser.test.ts.txt. Differences are in px of the window, the header's centre less the bar's.
+
+Z: a CSS zoom. The header's place against the bar's place bounded by the window, the view whole, and its height at most two thirds of the window or its least height.
+P: a real change of the window from 1280 to 900, with the bar moved by 200px in the way named. S: the documented snippets of navigation-rail.mdx and search.mdx.
+K: a scroll of 250px, then a read in the same task, with the measured element's box kept between reads or not. O: the bar moved as the view opens.
+V: the frame of the docked visual rows around a screenshot.
+In WebKit a real change of the window can give two resize events, so a P line of "event" can be right there by the second.
+O's scroll lock was read in WebKit only in the mode "event". In its mode "settle" the scrollbar took no room, so nothing moved.
+
+== The decided design
+event: the place is read in the resize event, at the opening and when layout docks, as at f8ff7ca4f.
+settle: it is read at the opening and when layout docks, and after each of the three in the next frame and in the one after.
+In both, the zoom is the measured element's width over the 100px that the sheet gives it, and the height's bound is 200% in place of 200dvh.
+
+# Chrome/158.0.0.0 Safari/537.36
+Z | 0.67 on html | 84 cases, 0 with a fault
+Z | 1.1 on html | 84 cases, 0 with a fault
+Z | 1.5 on html | 84 cases, 0 with a fault
+Z | 2 on html | 84 cases, 0 with a fault
+Z | 0.67 on body | 84 cases, 0 with a fault
+Z | 1.1 on body | 84 cases, 0 with a fault
+Z | 1.5 on body | 84 cases, 0 with a fault
+Z | 2 on body | 84 cases, 0 with a fault
+Z | 0.67 on view | 84 cases, 0 with a fault
+Z | 1.1 on view | 84 cases, 0 with a fault
+Z | 1.5 on view | 84 cases, 0 with a fault
+Z | 2 on view | 84 cases, 0 with a fault
+Z | 0.67 on bar | 84 cases, 0 with a fault
+Z | 1.1 on bar | 84 cases, 0 with a fault
+Z | 1.5 on bar | 84 cases, 0 with a fault
+Z | 2 on bar | 84 cases, 0 with a fault
+Z | 0.67 on html and view | 84 cases, 0 with a fault
+Z | 1.1 on html and view | 84 cases, 0 with a fault
+Z | 1.5 on html and view | 84 cases, 0 with a fault
+Z | 2 on html and view | 84 cases, 0 with a fault
+P | event | matchMedia | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | resize | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | a microtask of matchMedia | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | a frame callback of matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | ResizeObserver | in the frames: bar not moved, bar not moved, 200, 200, 200 | at the end: 200
+P | event | a message after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 0 after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+P | settle | matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | settle | resize | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | settle | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | settle | a frame callback of matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | settle | ResizeObserver | in the frames: bar not moved, bar not moved, 0, 0, 0 | at the end: 0
+P | settle | a message after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | settle | a timer of 0 after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | settle | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+S | event | the rail first | in the frames: 0, 0 | at the end: 0
+S | event | the view first | in the frames: -64, -64 | at the end: -64
+S | settle | the rail first | in the frames: 0, 0 | at the end: 0
+S | settle | the view first | in the frames: 0, 0 | at the end: 0
+K | event | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | layout off and on | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | a resize event | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | a resize event | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | closed, scrolled and opened again | box kept | in the task 400 | at the end 400 | the bar 150
+K | settle | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | settle | layout off and on | box kept | in the task 400 | at the end 150 | the bar 150
+K | settle | a resize event | as shipped | in the task 400 | at the end 150 | the bar 150
+K | settle | a resize event | box kept | in the task 400 | at the end 150 | the bar 150
+K | settle | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | settle | closed, scrolled and opened again | box kept | in the task 400 | at the end 150 | the bar 150
+O | event | in the task, after showModal() | the bar moved by -140 | at the end: 140
+O | event | in a microtask | the bar moved by -140 | at the end: 140
+O | event | in a message | the bar moved by -140 | at the end: 140
+O | event | a scroll lock, with scrollbars that take room | the bar moved by 0 | at the end: 0
+O | settle | in the task, after showModal() | the bar moved by -140 | at the end: 0
+O | settle | in a microtask | the bar moved by -140 | at the end: 0
+O | settle | in a message | the bar moved by -140 | at the end: 0
+O | settle | a scroll lock, with scrollbars that take room | the bar moved by 0 | at the end: 0
+V | body padding 24px | before: page 0, in the frame: bar 700,4 header 670,4, frame 1152x800 | after: page 24, in the frame: bar 700,4 header 670,28, frame 1152x800
+V | body padding 0 24px | before: page 0, in the frame: bar 700,4 header 670,4, frame 1152x800 | after: page 0, in the frame: bar 700,4 header 670,4, frame 1152x800
+
+# Firefox/159.0
+Z | 0.67 on html | 84 cases, 0 with a fault
+Z | 1.1 on html | 84 cases, 0 with a fault
+Z | 1.5 on html | 84 cases, 0 with a fault
+Z | 2 on html | 84 cases, 0 with a fault
+Z | 0.67 on body | 84 cases, 0 with a fault
+Z | 1.1 on body | 84 cases, 0 with a fault
+Z | 1.5 on body | 84 cases, 0 with a fault
+Z | 2 on body | 84 cases, 0 with a fault
+Z | 0.67 on view | 84 cases, 0 with a fault
+Z | 1.1 on view | 84 cases, 0 with a fault
+Z | 1.5 on view | 84 cases, 0 with a fault
+Z | 2 on view | 84 cases, 0 with a fault
+Z | 0.67 on bar | 84 cases, 0 with a fault
+Z | 1.1 on bar | 84 cases, 0 with a fault
+Z | 1.5 on bar | 84 cases, 0 with a fault
+Z | 2 on bar | 84 cases, 0 with a fault
+Z | 0.67 on html and view | 84 cases, 0 with a fault
+Z | 1.1 on html and view | 84 cases, 0 with a fault
+Z | 1.5 on html and view | 84 cases, 0 with a fault
+Z | 2 on html and view | 84 cases, 0 with a fault
+P | event | matchMedia | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | resize | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | a microtask of matchMedia | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | a frame callback of matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | ResizeObserver | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | event | a message after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 0 after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+P | settle | matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | settle | resize | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | settle | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | settle | a frame callback of matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | settle | ResizeObserver | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | settle | a message after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | settle | a timer of 0 after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | settle | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+S | event | the rail first | in the frames: 0, 0 | at the end: 0
+S | event | the view first | in the frames: -64, -64 | at the end: -64
+S | settle | the rail first | in the frames: 0, 0 | at the end: 0
+S | settle | the view first | in the frames: 0, 0 | at the end: 0
+K | event | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | layout off and on | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | a resize event | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | a resize event | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150
+K | settle | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | settle | layout off and on | box kept | in the task 400 | at the end 150 | the bar 150
+K | settle | a resize event | as shipped | in the task 400 | at the end 150 | the bar 150
+K | settle | a resize event | box kept | in the task 400 | at the end 150 | the bar 150
+K | settle | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | settle | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150
+O | event | in the task, after showModal() | the bar moved by -140 | at the end: 140
+O | event | in a microtask | the bar moved by -140 | at the end: 140
+O | event | in a message | the bar moved by -140 | at the end: 140
+O | event | a scroll lock, with scrollbars that take room | the bar moved by 0 | at the end: 0
+O | settle | in the task, after showModal() | the bar moved by -140 | at the end: 0
+O | settle | in a microtask | the bar moved by -140 | at the end: 0
+O | settle | in a message | the bar moved by -140 | at the end: 0
+O | settle | a scroll lock, with scrollbars that take room | the bar moved by 0 | at the end: 0
+V | body padding 24px | before: page 0, in the frame: bar 700,4 header 670,4, frame 1152x800 | after: page 24, in the frame: bar 700,4 header 670,28, frame 1152x800
+V | body padding 0 24px | before: page 0, in the frame: bar 700,4 header 670,4, frame 1152x800 | after: page 0, in the frame: bar 700,4 header 670,4, frame 1152x800
+
+# Version/27.2 Safari/605.1.15
+Z | 0.67 on html | 84 cases, 0 with a fault
+Z | 1.1 on html | 84 cases, 0 with a fault
+Z | 1.5 on html | 84 cases, 0 with a fault
+Z | 2 on html | 84 cases, 0 with a fault
+Z | 0.67 on body | 84 cases, 0 with a fault
+Z | 1.1 on body | 84 cases, 0 with a fault
+Z | 1.5 on body | 84 cases, 0 with a fault
+Z | 2 on body | 84 cases, 0 with a fault
+Z | 0.67 on view | 84 cases, 0 with a fault
+Z | 1.1 on view | 84 cases, 0 with a fault
+Z | 1.5 on view | 84 cases, 0 with a fault
+Z | 2 on view | 84 cases, 0 with a fault
+Z | 0.67 on bar | 84 cases, 0 with a fault
+Z | 1.1 on bar | 84 cases, 0 with a fault
+Z | 1.5 on bar | 84 cases, 0 with a fault
+Z | 2 on bar | 84 cases, 0 with a fault
+Z | 0.67 on html and view | 84 cases, 0 with a fault
+Z | 1.1 on html and view | 84 cases, 0 with a fault
+Z | 1.5 on html and view | 84 cases, 0 with a fault
+Z | 2 on html and view | 84 cases, 0 with a fault
+P | event | matchMedia | in the frames: 200 | at the end: 0
+P | event | resize | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | event | a frame callback of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | event | ResizeObserver | in the frames: bar not moved | at the end: 0
+P | event | a message after matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | event | a timer of 0 after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+P | settle | matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | settle | resize | in the frames: bar not moved | at the end: 0
+P | settle | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | settle | a frame callback of matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | settle | ResizeObserver | in the frames: bar not moved | at the end: 0
+P | settle | a message after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | settle | a timer of 0 after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | settle | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+S | event | the rail first | in the frames: 0, 0 | at the end: 0
+S | event | the view first | in the frames: -64, 0 | at the end: 0
+S | settle | the rail first | in the frames: 0, 0 | at the end: 0
+S | settle | the view first | in the frames: 0, 0 | at the end: 0
+K | event | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | layout off and on | box kept | in the task 150 | at the end 150 | the bar 150
+K | event | a resize event | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | a resize event | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150
+K | settle | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | settle | layout off and on | box kept | in the task 150 | at the end 150 | the bar 150
+K | settle | a resize event | as shipped | in the task 400 | at the end 150 | the bar 150
+K | settle | a resize event | box kept | in the task 400 | at the end 150 | the bar 150
+K | settle | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | settle | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150
+O | event | in the task, after showModal() | the bar moved by -130 | at the end: 130
+O | event | in a microtask | the bar moved by -130 | at the end: 130
+O | event | in a message | the bar moved by -130 | at the end: 130
+O | event | a scroll lock, with scrollbars that take room | the bar moved by 10 | at the end: -10
+O | settle | in the task, after showModal() | the bar moved by -140 | at the end: 0
+O | settle | in a microtask | the bar moved by -140 | at the end: 0
+O | settle | in a message | the bar moved by -140 | at the end: 0
+O | settle | a scroll lock, with scrollbars that take room | the bar moved by 0 | at the end: 0
+V | body padding 24px | before: page 0, in the frame: bar 700,4 header 670,4, frame 1152x800 | after: page 24, in the frame: bar 700,4 header 670,28, frame 1152x800
+V | body padding 0 24px | before: page 0, in the frame: bar 700,4 header 670,4, frame 1152x800 | after: page 0, in the frame: bar 700,4 header 670,4, frame 1152x800
+
+== tests/search: search-view-window, search-view and search-view.spec, with the decided design and no other change
+chromium: 219 passed (219)
+firefox: 216 passed | 3 skipped (219)
+webkit: 215 passed | 4 skipped (219)
+
+== The first run, with two other choices
+The probe was the same but for its modes, its zooms and places of the bar, and O and V, which it didn't have.
+The zoom is dialog.currentCSSZoom, or 1 where there is none, and the height's bound is 200dvh. "zoom read" is that value.
+event: as above. frame: a read in the next frame only. frame+next: in the next frame and in the one after.
+The opening had no later read in any of the three.
+
+# Chrome/158.0.0.0 Safari/537.36
+Z | 0.5 on html | 176 cases, 0 with a fault
+Z | 1.25 on html | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 200,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 400,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 900,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+Z | 1.5 on html | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+Z | 2 on html | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+Z | 0.5 on body | 176 cases, 0 with a fault
+Z | 1.25 on body | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 200,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 400,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 900,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+Z | 1.5 on body | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+Z | 2 on body | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+Z | 0.5 on view | 176 cases, 0 with a fault
+Z | 1.25 on view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 200,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 400,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 900,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+Z | 1.5 on view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+Z | 2 on view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+Z | 0.5 on bar | 176 cases, 0 with a fault
+Z | 1.25 on bar | 176 cases, 0 with a fault
+Z | 1.5 on bar | 176 cases, 0 with a fault
+Z | 2 on bar | 176 cases, 0 with a fault
+Z | 0.5 on html and view | 176 cases, 0 with a fault
+Z | 1.25 on html and view | 176 cases, 0 with a fault
+Z | 1.5 on html and view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.2000000476837158: TALLER THAN TWO THIRDS 576
+    ltr scroll 0 bar 200,8 30 results zoom read 1.2000000476837158: TALLER THAN TWO THIRDS 576
+    ltr scroll 0 bar 400,8 30 results zoom read 1.2000000476837158: TALLER THAN TWO THIRDS 576
+    ltr scroll 0 bar 900,8 30 results zoom read 1.2000000476837158: TALLER THAN TWO THIRDS 576
+Z | 2 on html and view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.600000023841858: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 1.600000023841858: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 1.600000023841858: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 1.600000023841858: TALLER THAN TWO THIRDS 712
+P | event | matchMedia | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | resize | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | a microtask of matchMedia | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | a frame callback of matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | ResizeObserver | in the frames: bar not moved, bar not moved, 200, 200, 200 | at the end: 200
+P | event | a message after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 0 after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+P | frame | matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | resize | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | a frame callback of matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | frame | ResizeObserver | in the frames: bar not moved, bar not moved, 200, 200, 200 | at the end: 200
+P | frame | a message after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | frame | a timer of 0 after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | frame | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+P | frame+next | matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | resize | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a frame callback of matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | frame+next | ResizeObserver | in the frames: bar not moved, bar not moved, 0, 0, 0 | at the end: 0
+P | frame+next | a message after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a timer of 0 after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+S | event | the rail first | in the frames: 0, 0 | at the end: 0
+S | event | the view first | in the frames: -64, -64 | at the end: -64
+S | frame | the rail first | in the frames: 0, 0 | at the end: 0
+S | frame | the view first | in the frames: 0, 0 | at the end: 0
+S | frame+next | the rail first | in the frames: 0, 0 | at the end: 0
+S | frame+next | the view first | in the frames: 0, 0 | at the end: 0
+K | event | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | layout off and on | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | a resize event | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | a resize event | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | closed, scrolled and opened again | box kept | in the task 400 | at the end 400 | the bar 150
+K | frame | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame | layout off and on | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame | a resize event | as shipped | in the task 400 | at the end 150 | the bar 150
+K | frame | a resize event | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame | closed, scrolled and opened again | box kept | in the task 400 | at the end 400 | the bar 150
+K | frame+next | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame+next | layout off and on | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame+next | a resize event | as shipped | in the task 400 | at the end 150 | the bar 150
+K | frame+next | a resize event | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame+next | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame+next | closed, scrolled and opened again | box kept | in the task 400 | at the end 400 | the bar 150
+
+# Firefox/159.0
+Z | 0.5 on html | 176 cases, 0 with a fault
+Z | 1.25 on html | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 200,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 400,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 900,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+Z | 1.5 on html | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+Z | 2 on html | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+Z | 0.5 on body | 176 cases, 0 with a fault
+Z | 1.25 on body | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 200,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 400,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 900,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+Z | 1.5 on body | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+Z | 2 on body | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+Z | 0.5 on view | 176 cases, 0 with a fault
+Z | 1.25 on view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 200,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 400,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 900,8 30 results zoom read 1.25: TALLER THAN TWO THIRDS 600
+Z | 1.5 on view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 1.5: TALLER THAN TWO THIRDS 712
+Z | 2 on view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 2: TALLER THAN TWO THIRDS 712
+Z | 0.5 on bar | 176 cases, 0 with a fault
+Z | 1.25 on bar | 176 cases, 0 with a fault
+Z | 1.5 on bar | 176 cases, 0 with a fault
+Z | 2 on bar | 176 cases, 0 with a fault
+Z | 0.5 on html and view | 176 cases, 0 with a fault
+Z | 1.25 on html and view | 176 cases, 0 with a fault
+Z | 1.5 on html and view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.2000000476837158: TALLER THAN TWO THIRDS 576
+    ltr scroll 0 bar 200,8 30 results zoom read 1.2000000476837158: TALLER THAN TWO THIRDS 576
+    ltr scroll 0 bar 400,8 30 results zoom read 1.2000000476837158: TALLER THAN TWO THIRDS 576
+    ltr scroll 0 bar 900,8 30 results zoom read 1.2000000476837158: TALLER THAN TWO THIRDS 576
+Z | 2 on html and view | 176 cases, 40 with a fault
+    ltr scroll 0 bar 8,8 30 results zoom read 1.600000023841858: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 200,8 30 results zoom read 1.600000023841858: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 400,8 30 results zoom read 1.600000023841858: TALLER THAN TWO THIRDS 712
+    ltr scroll 0 bar 900,8 30 results zoom read 1.600000023841858: TALLER THAN TWO THIRDS 712
+P | event | matchMedia | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | resize | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | a microtask of matchMedia | in the frames: 200, 200, 200, 200, 200 | at the end: 200
+P | event | a frame callback of matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | ResizeObserver | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | event | a message after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 0 after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+P | frame | matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | resize | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | a frame callback of matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | frame | ResizeObserver | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | a message after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | frame | a timer of 0 after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | frame | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+P | frame+next | matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | resize | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a frame callback of matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | frame+next | ResizeObserver | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a message after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a timer of 0 after matchMedia | in the frames: bar not moved, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+S | event | the rail first | in the frames: 0, 0 | at the end: 0
+S | event | the view first | in the frames: -64, -64 | at the end: -64
+S | frame | the rail first | in the frames: 0, 0 | at the end: 0
+S | frame | the view first | in the frames: 0, 0 | at the end: 0
+S | frame+next | the rail first | in the frames: 0, 0 | at the end: 0
+S | frame+next | the view first | in the frames: 0, 0 | at the end: 0
+K | event | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | layout off and on | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | a resize event | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | a resize event | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150
+K | frame | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame | layout off and on | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame | a resize event | as shipped | in the task 400 | at the end 150 | the bar 150
+K | frame | a resize event | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150
+K | frame+next | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame+next | layout off and on | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame+next | a resize event | as shipped | in the task 400 | at the end 150 | the bar 150
+K | frame+next | a resize event | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame+next | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame+next | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150
+
+# Version/27.2 Safari/605.1.15
+Z | 0.5 on html | 176 cases, 172 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 0,4 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 0,4 not 0,8
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 47.5,4 not 185,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 47.5,4 not 185,8
+Z | 1.25 on html | 176 cases, 175 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 19.38,10 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 19.38,10 not 0,8; TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 259.38,10 not 162.5,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 259.38,10 not 162.5,8; TALLER THAN TWO THIRDS 600
+Z | 1.5 on html | 176 cases, 175 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 79.5,12 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 79.5,12 not 0,8; TALLER THAN TWO THIRDS 708
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 367.5,12 not 155,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 367.5,12 not 155,8; TALLER THAN TWO THIRDS 708
+Z | 2 on html | 176 cases, 175 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 256,16 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 256,16 not 0,8; TALLER THAN TWO THIRDS 704
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 560,16 not 140,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 560,16 not 140,8; TALLER THAN TWO THIRDS 704
+Z | 0.5 on body | 176 cases, 173 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 0,4 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 0,4 not 0,8
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 47.5,4 not 185,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 47.5,4 not 185,8
+Z | 1.25 on body | 176 cases, 174 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 19.38,10 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 19.38,10 not 0,8; TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 259.38,10 not 162.5,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 259.38,10 not 162.5,8; TALLER THAN TWO THIRDS 600
+Z | 1.5 on body | 176 cases, 174 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 79.5,12 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 79.5,12 not 0,8; TALLER THAN TWO THIRDS 708
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 367.5,12 not 155,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 367.5,12 not 155,8; TALLER THAN TWO THIRDS 708
+Z | 2 on body | 176 cases, 174 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 256,16 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 256,16 not 0,8; TALLER THAN TWO THIRDS 704
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 560,16 not 140,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 560,16 not 140,8; TALLER THAN TWO THIRDS 704
+Z | 0.5 on view | 176 cases, 176 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 0,4 not 2,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 0,4 not 2,8
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 19,4 not 194,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 19,4 not 194,8
+Z | 1.25 on view | 176 cases, 174 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 0,10 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 0,10 not 0,8; TALLER THAN TWO THIRDS 600
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 212.5,10 not 125,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 212.5,10 not 125,8; TALLER THAN TWO THIRDS 600
+Z | 1.5 on view | 176 cases, 173 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 0,12 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 0,12 not 0,8; TALLER THAN TWO THIRDS 708
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 255,12 not 80,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 255,12 not 80,8; TALLER THAN TWO THIRDS 708
+Z | 2 on view | 176 cases, 173 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 0,16 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 0,16 not 0,8; TALLER THAN TWO THIRDS 704
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 340,16 not 0,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 340,16 not 0,8; TALLER THAN TWO THIRDS 704
+Z | 0.5 on bar | 176 cases, 0 with a fault
+Z | 1.25 on bar | 176 cases, 0 with a fault
+Z | 1.5 on bar | 176 cases, 0 with a fault
+Z | 2 on bar | 176 cases, 0 with a fault
+Z | 0.5 on html and view | 176 cases, 176 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 0,3.19 not 3.2,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 0,3.19 not 3.2,8
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 30.19,3.19 not 195.2,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 30.19,3.19 not 195.2,8
+Z | 1.25 on html and view | 176 cases, 0 with a fault
+Z | 1.5 on html and view | 176 cases, 174 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 40.19,9.59 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 40.19,9.59 not 0,8; TALLER THAN TWO THIRDS 576
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 270.59,9.59 not 185.6,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 270.59,9.59 not 185.6,8; TALLER THAN TWO THIRDS 576
+Z | 2 on html and view | 176 cases, 174 with a fault
+    ltr scroll 0 bar 8,8 0 results zoom read 1: AT 173.59,12.8 not 0,8
+    ltr scroll 0 bar 8,8 30 results zoom read 1: AT 173.59,12.8 not 0,8; TALLER THAN TWO THIRDS 707.19
+    ltr scroll 0 bar 200,8 0 results zoom read 1: AT 480.8,12.8 not 180.8,8
+    ltr scroll 0 bar 200,8 30 results zoom read 1: AT 480.8,12.8 not 180.8,8; TALLER THAN TWO THIRDS 707.19
+P | event | matchMedia | in the frames: 200 | at the end: 0
+P | event | resize | in the frames: bar not moved | at the end: 200
+P | event | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | event | a frame callback of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | event | ResizeObserver | in the frames: bar not moved | at the end: 0
+P | event | a message after matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | event | a timer of 0 after matchMedia | in the frames: bar not moved, 200, 200, 200, 200 | at the end: 200
+P | event | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+P | frame | matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | resize | in the frames: bar not moved | at the end: 0
+P | frame | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | a frame callback of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | ResizeObserver | in the frames: bar not moved | at the end: 0
+P | frame | a message after matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | a timer of 0 after matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+P | frame+next | matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | resize | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a microtask of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a frame callback of matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | ResizeObserver | in the frames: bar not moved | at the end: 0
+P | frame+next | a message after matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a timer of 0 after matchMedia | in the frames: 0, 0, 0, 0, 0 | at the end: 0
+P | frame+next | a timer of 100 after matchMedia | in the frames: bar not moved, bar not moved, bar not moved, bar not moved, bar not moved | at the end: 200
+S | event | the rail first | in the frames: 0, 0 | at the end: 0
+S | event | the view first | in the frames: -64, 0 | at the end: 0
+S | frame | the rail first | in the frames: 0, 0 | at the end: 0
+S | frame | the view first | in the frames: 0, 0 | at the end: 0
+S | frame+next | the rail first | in the frames: 0, 0 | at the end: 0
+S | frame+next | the view first | in the frames: 0, 0 | at the end: 0
+K | event | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | layout off and on | box kept | in the task 150 | at the end 150 | the bar 150
+K | event | a resize event | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | a resize event | box kept | in the task 400 | at the end 400 | the bar 150
+K | event | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | event | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150
+K | frame | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame | layout off and on | box kept | in the task 150 | at the end 150 | the bar 150
+K | frame | a resize event | as shipped | in the task 400 | at the end 150 | the bar 150
+K | frame | a resize event | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150
+K | frame+next | layout off and on | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame+next | layout off and on | box kept | in the task 150 | at the end 150 | the bar 150
+K | frame+next | a resize event | as shipped | in the task 400 | at the end 150 | the bar 150
+K | frame+next | a resize event | box kept | in the task 400 | at the end 150 | the bar 150
+K | frame+next | closed, scrolled and opened again | as shipped | in the task 150 | at the end 150 | the bar 150
+K | frame+next | closed, scrolled and opened again | box kept | in the task 150 | at the end 150 | the bar 150

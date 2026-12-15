@@ -1,6 +1,6 @@
 # The docked search view stays in the window
 
-**Status: decided as the third amendment of [`repo:RD-113`](../decisions/RD-113.md), property 6, with no question open. Ready for an implementer.** Written by the architect on 2026-12-15, on `material-x/search-view-window-1` from `origin/main` at `d6ff2dd99`, on the coordinator's task for [#770](https://github.com/ausginer/material-x/issues/770). **Changed the same day by the architect,** on the stop that the [report](search-view-window-report.md) returned at `28dbbc0e1`: an element of the view's own is measured, and not the dialog. What the plan said is at the end. The issue's body is the contract and has the witnesses, the decision has the properties, and this plan has the readings, the design and the work. Between `e148763e1`, which the issue was read at, and `d6ff2dd99`, nothing changed in `src/search` or `tests/search`.
+**Status: decided as the third and fourth amendments of [`repo:RD-113`](../decisions/RD-113.md), property 6, with no question open. Ready for an implementer.** Written by the architect on 2026-12-15, on `material-x/search-view-window-1` from `origin/main` at `d6ff2dd99`, on the coordinator's task for [#770](https://github.com/ausginer/material-x/issues/770). **Changed the same day by the architect,** on the stop that the [report](search-view-window-report.md) returned at `28dbbc0e1`: an element of the view's own is measured, and not the dialog. What the plan said is at the end. **Changed again the same day by the architect,** on #779's [feature proof](../reviews/search-view-window-1/feature-proof-claude.md): `RD-113`'s fourth amendment, and [_The feature proof's findings_](#the-feature-proofs-findings), which is the work that is left. The issue's body is the contract and has the witnesses, the decision has the properties, and this plan has the readings, the design and the work. Between `e148763e1`, which the issue was read at, and `d6ff2dd99`, nothing changed in `src/search` or `tests/search`.
 
 ## Readings
 
@@ -23,16 +23,23 @@
 
 **Chromium's old place after a scroll** ([probe](probes/kept-element.browser.test.ts.txt), [readings](checks/kept-element.txt)). An element that is anchored keeps the scroll offset that its anchor had when the element began to have a box, and takes it anew only when it begins to have one again ([CSS Anchor Positioning, section 3.3](https://www.w3.org/TR/css-anchor-position-1/#scroll)). The dialog has its box for as long as the view is open, so Chromium reads the old place from it. An element that has a box only during the read gives the bar's place in each of the 85 cases in Chromium, which include a view opened again and two reads in one task. It needs no popover, and it can be the same element each time.
 
+**The place after the page's own handling of a change, and a CSS `zoom`** ([probe](probes/place-settles.browser.test.ts.txt), [patch](probes/place-settles.patch.txt), [readings](checks/place-settles.txt)). With the design below, the header is on its bar in the three engines after each way of moving the bar but a timer of 100ms, and in each engine's 1680 cases of a zoom on the page, the body, the view, the bar, or the page and the view. The 219 rows of the view's three files pass with it, but for the skipped ones. What the readings say of the choices:
+
+- **`currentCSSZoom` can't be used in WebKit 27.2.** There the dialog has none, or 1, under any zoom, and the faults of proof-2 stay. `ripple.ts` reads it.
+- **A read in the next frame alone** leaves Chromium's view 200px off a bar that a `ResizeObserver` moves.
+- **`dvh` is multiplied by the zoom,** so `200dvh` gives a view of 600px in a 720px window at a zoom of 1.25. A percentage isn't.
+- **With the later reads, a kept box gives the right place in the end.** It is wrong only in the task of the read, in Chromium at an opening and in Chromium and Firefox at a docking. So the row of proof-4 has to read in that task.
+
 ## Design
 
 What the decision leaves to the implementation, and why this shape:
 
-1. **The place is read from an element of the view's own,** after `showModal()`, in the same task. The template keeps the element in the dialog (`repo:RD-129` property 3). It is fixed, takes the anchor that the page names on the dialog, with `position-anchor: inherit`, and lies at the anchor's top and centre. **It has a box only during a read,** which is what makes the read fresh in Chromium, so nothing paints it and it takes no part in the dialog's layout. A closed dialog gives it no box, so the place can't be read before the view opens. The dialog itself isn't measured.
-2. **The stylesheet places the dialog by the two lengths read,** the anchor's top and its centre, each inset bounded by the window. With plain lengths no engine moves the box with the page's scroll, and the bounds follow the window's size without a script.
+1. **The place is read from an element of the view's own,** after `showModal()`, in the same task. The template keeps the element in the dialog (`repo:RD-129` property 3). It is fixed and 100px wide, takes the anchor that the page names on the dialog, with `position-anchor: inherit`, and lies at the anchor's top and centre. **It has a box only during a read,** which is what makes the read fresh in Chromium, so nothing paints it and it takes no part in the dialog's layout. A closed dialog gives it no box, so the place can't be read before the view opens. The dialog itself isn't measured.
+2. **The stylesheet places the dialog by the two lengths read,** the anchor's top and its centre, each inset bounded by the window. **The read is in the window's pixels and the lengths are in the dialog's,** so each is divided by the dialog's zoom, which is the measured element's width over the width that the sheet gives it. That works in each engine, and 100px makes an engine's rounding of the width too small to matter. With plain lengths no engine moves the box with the page's scroll, and the bounds follow the window's size without a script.
 3. **Before a read, the bounded `anchor()` is the fallback.** It places the view where the view can't be read, such as one that the page opens while it is `hidden`. A view without a box isn't read, and keeps the place that it had.
 4. **The dialog's own insets are always bounded,** also while it takes focus. Chromium and WebKit scroll the page to a field that is outside the window when `showModal()` focuses it.
-5. **The place is read again** when the window's size changes and when `layout` becomes `docked`, while the view is open. A page that follows the documented `matchMedia` snippet docks an open view after the window's `resize` event, so the resize alone doesn't cover it. No listener on the window is left by a view that is removed. `showModal()` on an open view isn't an opening, and doesn't read the place.
-6. **The height** is the lesser of two thirds of the window and the room below the view's top, under the existing `min-block-size`. **Firefox rounds `min(100dvh * 2 / 3, …)` down to 479.98px in a 720px window,** which fails the existing row. With the division outside `min()` it gives 480px: `calc(min(200dvh, (100% - <the top>) * 3) / 3)` ([readings](checks/two-thirds.txt)).
+5. **The place is read again** when the window's size changes and when `layout` becomes `docked`, while the view is open. **After each of these and after the opening, it is read in the next frame and in the one after,** which is when the page's own handling has moved the bar. The opening and the docking also read it at once. A resize needs no read in its event, because nothing is painted before the next frame's callbacks. A page that follows the documented `matchMedia` snippet docks an open view after the window's `resize` event, so the resize alone doesn't cover it. No listener on the window is left by a view that is removed. `showModal()` on an open view isn't an opening, and doesn't read the place.
+6. **The height** is the lesser of two thirds of the window and the room below the view's top, under the existing `min-block-size`. **Firefox rounds `min(100dvh * 2 / 3, …)` down to 479.98px in a 720px window,** which fails the existing row. With the division outside `min()` it gives 480px: `calc(min(200%, (100% - <the top>) * 3) / 3)` ([readings](checks/two-thirds.txt), which have `200dvh`). The percentage is of the window, and a CSS `zoom` doesn't multiply it.
 7. **New private properties** that the sheet reads are unset in its `@layer`, as its comment there says.
 
 ## Work
@@ -51,17 +58,30 @@ No visual row is expected to change, because the fixtures' docked views have roo
 
 **Stopping boundary.** If an engine can't hold a property of the decision, the implementer returns with the probe.
 
+## The feature proof's findings
+
+For the implementer, on this branch, from the [proof](../reviews/search-view-window-1/feature-proof-claude.md) at `f8ff7ca4f`. #770 r3 has the witnesses.
+
+1. **Merge `origin/main` first.** Its conflict in `src/search/search-view.ts` is #755's. `repo:RD-176` property 2 applies to the view's `keydown` and `close` listeners, which are added once at construction as `main` has them. The window's `resize` listener isn't on the host or in its tree, so it still follows the connection.
+2. **proof-1: the two docked visual rows.** The fixture is what changes, and no baseline does. In the docked rows the page is no taller than the window, so that a screenshot has nothing to scroll. The frame keeps its size of 1152x800. Without the body's padding above and below it, the header is over its bar in the frame, at the same place as in the committed images (_V_ in the [readings](checks/place-settles.txt)). `verify` passes against the committed images, and the pull request takes no `record-baselines` label. If an image still differs, the implementer stops and returns it.
+3. **proof-2: a CSS `zoom`.** It is a property: `RD-113` property 6, its bullet on `zoom`, with _Design_ 2 and 6 here.
+4. **proof-3: a bar that the page moves in the same change.** It is a property: `RD-113` property 6, its bullet on when the view takes its place, with _Design_ 5 here. The documentation doesn't change.
+5. **proof-4: the fresh read.** The row that docks the view in the task that scrolled the page reads the header in that task, before any frame. After a frame it would pass in every engine with a kept box. It still passes in WebKit with one, and a comment on the row says why: there, the change of `layout` invalidates the element's styles, and WebKit then takes the anchor's new place for a box that it has kept. The `resize` event that the proof names no longer tells the two apart, because the view doesn't read in that event.
+6. **The report,** with the mutations of 3 to 5 and the two size rows, and the status sentence of `RD-113`'s fourth amendment.
+
+A recheck by the reviewer follows, as the proof's _Next_ says. It covers the merge too.
+
 ## Costs and limits
 
 - **Size:** `search/search-view` is 233 bytes larger after Brotli than before the unit, 4234 to 4467, and `complete` 140 bytes, 54717 to 54857. The read from the view's own element is 2 bytes of the first ([readings](checks/kept-element.txt)). The first scratch patch read 130 ([reading](checks/size.txt)), and why the implementation is larger wasn't read. The unit has no ceiling.
 - **One more element in the view's shadow tree,** with no box but during a read.
-- **Opening** computes the page's layout once more, and so does each `resize` event while the view is open.
+- **Opening** computes the page's layout up to three times more, and a docking too. Each `resize` event while the view is open does so twice. The size of this wasn't read.
 - **A bar low in the window, or below it, gives a view of 240px,** of which the results have 182px and scroll.
-- **The view doesn't follow a bar that the page moves while the view is open,** by a scroll or by a change of the page's layout, until the window's size changes.
+- **The view doesn't follow a bar that the page moves later than two frames after the view took its place,** by a scroll or by a change of the page's layout, until the window's size changes. A CSS `zoom` that the page changes under the open view is the same.
 - **In Firefox, with the bar in a transformed ancestor,** the view is whole in the window but is off its bar by the transform. Firefox's `anchor()` leaves the transform out, and the shipped rule reads the same `anchor()`.
 - **A view opened while `hidden` and shown later** has the fallback's place, which in Firefox is outside the window when the page is scrolled, until the window's size changes.
 - **In WebKit, with the bar in a pane,** once both the pane and the page have scrolled under the open view, placing the view again can move the page by the pane's scroll: in 2 of 10 runs with a real change of the window's size. The view is whole in the window and off its bar until the next read. WebKit's scroll anchoring does it, and `overflow-anchor: none` on the page's scrollers stops it ([readings](checks/page-scroll.txt)). The view doesn't work around it. Opening, docking and closing a view don't move the page.
-- **Not read:** Safari, a window with classic scrollbars, page zoom and pinch zoom.
+- **Not read:** Safari, a window with classic scrollbars, the browser's page zoom and pinch zoom. A page that takes its scrollbar away as it opens the view was read off its bar at `f8ff7ca4f` in WebKit, and not with the design.
 
 ## What the change of 2026-12-15 replaced
 
@@ -69,3 +89,8 @@ No visual row is expected to change, because the fixtures' docked views have roo
 - _Design_ 2 named no lengths, 4 opened with _"The unbounded style never applies while the dialog takes focus."_, and 5 said nothing of `showModal()` on an open view.
 - _Work_ 2 said nothing of the row for a removed view.
 - _Costs and limits_ had the first scratch patch's 130 and 148 bytes as the size, and neither the added element nor WebKit's pane.
+
+**The second change of 2026-12-15 replaced:**
+
+- _Design_ 1 gave the element no width, 2 said nothing of a zoom, and 5 read the place once at each time. 6 had `200dvh`.
+- _Costs and limits_ said that opening and each `resize` event compute the layout once more, and that the view doesn't follow a bar that the page moves while the view is open.
