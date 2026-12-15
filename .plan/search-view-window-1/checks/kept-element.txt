@@ -1,0 +1,807 @@
+Readings of a docked view's anchor from an element that the dialog keeps, for #770.
+Read 2026-12-15 by the architect on material-x/search-view-window-1 at 28dbbc0e1, with the package's source unchanged.
+The probe is ../probes/kept-element.browser.test.ts.txt. It was copied to packages/material-x/tests/search/ and run once per engine with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. The window is 1280x720.
+Each line: the page's direction, the bar, when the page scrolled, the way of the read; then the bar's centre and top, and those read.
+The dialog: as the implementation at 28dbbc0e1 reads it. A kept fixed element: one `position: fixed` element in the dialog, with `hidden`
+but during a read. A kept popover: the same element as a manual popover, shown for a read.
+The times are those of repeated-read.txt, and: reopened later: closed, a frame, scrolled, a frame, opened again. read twice in a task: a read,
+a scroll and a read in one task. docked: opened full-screen, scrolled, then docked by `layout`.
+WRONG for WebKit's bar "in a pane" isn't a wrong read: the page moves after the read, as page-scroll.txt says. Its lines where the bar is
+166px lower than in the other engines have the page at 34 from before the opening, which page-scroll.txt covers too.
+
+Lines that aren't ok, of 85 for each way:
+engine     the dialog   a kept fixed element   a kept popover
+chromium           52                      0                0
+firefox            17                     17               17   (each the transformed bar, a limit that the plan names)
+webkit              3                      5                5   (each the bar in a pane)
+
+The rows and the size, with a scratch patch that reads the kept fixed element in place of the dialog. The patch isn't committed.
+Two rows were added to tests/search/search-view-window.browser.test.ts: the anchor is covered when the window narrows after the page
+scrolled, and when `layout` docks the view after it.
+                                         chromium              firefox     webkit
+that file at 28dbbc0e1, with the rows    34 passed, 2 failed   36 passed   36 passed
+that file with the patch                 36 passed             36 passed   36 passed
+tests/search, tests/core/hidden and tests/private-properties, without the visual rows, with the patch:
+chromium 679 passed; firefox 673 passed, 6 skipped; webkit 672 passed, 7 skipped
+In Chromium at 28dbbc0e1 the two rows read the view's top at 400 where the bar is at 150.
+
+Bytes after Brotli, `aube exec just size --json` in packages/material-x after `aube exec just build` in packages/core:
+row                  28dbbc0e1  patched  difference
+search/search-view        4465     4467           2
+complete                 54877    54857         -20
+
+== chromium
+Chrome/158.0.0.0 Safari/537.36
+ltr | in the page | before | the dialog: bar 600,200 read 600,200 ok
+ltr | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | before | a kept popover: bar 600,200 read 600,200 ok
+ltr | in the page | after | the dialog: bar 600,200 read 600,400 WRONG
+ltr | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | after | a kept popover: bar 600,200 read 600,200 ok
+ltr | in the page | twice | the dialog: bar 600,280 read 600,400 WRONG
+ltr | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+ltr | in the page | twice | a kept popover: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | the dialog: bar 450,200 read 600,400 WRONG
+ltr | in the page | sideways | a kept fixed element: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | a kept popover: bar 450,200 read 450,200 ok
+ltr | in the page | read between | the dialog: bar 600,340 read 600,400 WRONG
+ltr | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+ltr | in the page | read between | a kept popover: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | the dialog: bar 600,310 read 600,400 WRONG
+ltr | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | a kept popover: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | the dialog: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | a kept popover: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | the dialog: bar 600,310 read 600,400 WRONG
+ltr | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | a kept popover: bar 600,310 read 600,310 ok
+ltr | in the page | docked | the dialog: bar 600,200 read 600,400 WRONG
+ltr | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | docked | a kept popover: bar 600,200 read 600,200 ok
+ltr | in a pane | before | the dialog: bar 500,50 read 500,50 ok
+ltr | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | before | a kept popover: bar 500,50 read 500,50 ok
+ltr | in a pane | after | the dialog: bar 500,50 read 500,350 WRONG
+ltr | in a pane | after | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | after | a kept popover: bar 500,50 read 500,50 ok
+ltr | in a pane | twice | the dialog: bar 500,170 read 500,350 WRONG
+ltr | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | a kept popover: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | the dialog: bar 350,50 read 500,350 WRONG
+ltr | in a pane | sideways | a kept fixed element: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | a kept popover: bar 350,50 read 350,50 ok
+ltr | in a pane | read between | the dialog: bar 500,260 read 500,350 WRONG
+ltr | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | a kept popover: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | the dialog: bar 500,215 read 500,350 WRONG
+ltr | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | a kept popover: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | the dialog: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | a kept popover: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | the dialog: bar 500,215 read 500,350 WRONG
+ltr | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | a kept popover: bar 500,215 read 500,215 ok
+ltr | in a pane | docked | the dialog: bar 500,50 read 500,350 WRONG
+ltr | in a pane | docked | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | docked | a kept popover: bar 500,50 read 500,50 ok
+ltr | in a fixed app bar | before | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | a kept popover: bar 600,104 read 600,104 ok
+ltr | sticky | before | the dialog: bar 624,134 read 624,134 ok
+ltr | sticky | before | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | before | a kept popover: bar 624,134 read 624,134 ok
+ltr | sticky | after | the dialog: bar 624,134 read 624,334 WRONG
+ltr | sticky | after | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | after | a kept popover: bar 624,134 read 624,134 ok
+ltr | sticky | twice | the dialog: bar 624,214 read 624,334 WRONG
+ltr | sticky | twice | a kept fixed element: bar 624,214 read 624,214 ok
+ltr | sticky | twice | a kept popover: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | the dialog: bar 474,134 read 624,334 WRONG
+ltr | sticky | sideways | a kept fixed element: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | a kept popover: bar 474,134 read 474,134 ok
+ltr | sticky | read between | the dialog: bar 624,274 read 624,334 WRONG
+ltr | sticky | read between | a kept fixed element: bar 624,274 read 624,274 ok
+ltr | sticky | read between | a kept popover: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | the dialog: bar 624,244 read 624,334 WRONG
+ltr | sticky | reopened | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | a kept popover: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | the dialog: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | a kept popover: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | the dialog: bar 624,244 read 624,334 WRONG
+ltr | sticky | read twice in a task | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | a kept popover: bar 624,244 read 624,244 ok
+ltr | sticky | docked | the dialog: bar 624,134 read 624,334 WRONG
+ltr | sticky | docked | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | docked | a kept popover: bar 624,134 read 624,134 ok
+ltr | transformed | before | the dialog: bar 620,210 read 620,210 ok
+ltr | transformed | before | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | before | a kept popover: bar 620,210 read 620,210 ok
+ltr | transformed | after | the dialog: bar 620,210 read 620,410 WRONG
+ltr | transformed | after | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | after | a kept popover: bar 620,210 read 620,210 ok
+ltr | transformed | twice | the dialog: bar 620,290 read 620,410 WRONG
+ltr | transformed | twice | a kept fixed element: bar 620,290 read 620,290 ok
+ltr | transformed | twice | a kept popover: bar 620,290 read 620,290 ok
+ltr | transformed | sideways | the dialog: bar 470,210 read 620,410 WRONG
+ltr | transformed | sideways | a kept fixed element: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | a kept popover: bar 470,210 read 470,210 ok
+ltr | transformed | read between | the dialog: bar 620,350 read 620,410 WRONG
+ltr | transformed | read between | a kept fixed element: bar 620,350 read 620,350 ok
+ltr | transformed | read between | a kept popover: bar 620,350 read 620,350 ok
+ltr | transformed | reopened | the dialog: bar 620,320 read 620,410 WRONG
+ltr | transformed | reopened | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | reopened | a kept popover: bar 620,320 read 620,320 ok
+ltr | transformed | reopened later | the dialog: bar 620,320 read 620,320 ok
+ltr | transformed | reopened later | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | reopened later | a kept popover: bar 620,320 read 620,320 ok
+ltr | transformed | read twice in a task | the dialog: bar 620,320 read 620,410 WRONG
+ltr | transformed | read twice in a task | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | read twice in a task | a kept popover: bar 620,320 read 620,320 ok
+ltr | transformed | docked | the dialog: bar 620,210 read 620,410 WRONG
+ltr | transformed | docked | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | docked | a kept popover: bar 620,210 read 620,210 ok
+rtl | in the page | before | the dialog: bar 600,200 read 600,200 ok
+rtl | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | before | a kept popover: bar 600,200 read 600,200 ok
+rtl | in the page | after | the dialog: bar 600,200 read 600,400 WRONG
+rtl | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | after | a kept popover: bar 600,200 read 600,200 ok
+rtl | in the page | twice | the dialog: bar 600,280 read 600,400 WRONG
+rtl | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+rtl | in the page | twice | a kept popover: bar 600,280 read 600,280 ok
+rtl | in the page | read between | the dialog: bar 600,340 read 600,400 WRONG
+rtl | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+rtl | in the page | read between | a kept popover: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | the dialog: bar 600,310 read 600,400 WRONG
+rtl | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | a kept popover: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | the dialog: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | a kept popover: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | the dialog: bar 600,310 read 600,400 WRONG
+rtl | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | a kept popover: bar 600,310 read 600,310 ok
+rtl | in the page | docked | the dialog: bar 600,200 read 600,400 WRONG
+rtl | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | docked | a kept popover: bar 600,200 read 600,200 ok
+rtl | in a pane | before | the dialog: bar 500,50 read 500,50 ok
+rtl | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | before | a kept popover: bar 500,50 read 500,50 ok
+rtl | in a pane | after | the dialog: bar 500,50 read 500,350 WRONG
+rtl | in a pane | after | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | after | a kept popover: bar 500,50 read 500,50 ok
+rtl | in a pane | twice | the dialog: bar 500,170 read 500,350 WRONG
+rtl | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | a kept popover: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | the dialog: bar 500,260 read 500,350 WRONG
+rtl | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | a kept popover: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | the dialog: bar 500,215 read 500,350 WRONG
+rtl | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | a kept popover: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | the dialog: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | a kept popover: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | the dialog: bar 500,215 read 500,350 WRONG
+rtl | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | a kept popover: bar 500,215 read 500,215 ok
+rtl | in a pane | docked | the dialog: bar 500,50 read 500,350 WRONG
+rtl | in a pane | docked | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | docked | a kept popover: bar 500,50 read 500,50 ok
+rtl | in a fixed app bar | before | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | a kept popover: bar 600,104 read 600,104 ok
+rtl | sticky | before | the dialog: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | a kept popover: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | the dialog: bar 1056,134 read 1056,334 WRONG
+rtl | sticky | after | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a kept popover: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | the dialog: bar 1056,214 read 1056,334 WRONG
+rtl | sticky | twice | a kept fixed element: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | a kept popover: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | the dialog: bar 1056,274 read 1056,334 WRONG
+rtl | sticky | read between | a kept fixed element: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | a kept popover: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | the dialog: bar 1056,244 read 1056,334 WRONG
+rtl | sticky | reopened | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | a kept popover: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | the dialog: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | a kept popover: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | the dialog: bar 1056,244 read 1056,334 WRONG
+rtl | sticky | read twice in a task | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | a kept popover: bar 1056,244 read 1056,244 ok
+rtl | sticky | docked | the dialog: bar 1056,134 read 1056,334 WRONG
+rtl | sticky | docked | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | docked | a kept popover: bar 1056,134 read 1056,134 ok
+rtl | transformed | before | the dialog: bar 620,210 read 620,210 ok
+rtl | transformed | before | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | before | a kept popover: bar 620,210 read 620,210 ok
+rtl | transformed | after | the dialog: bar 620,210 read 620,410 WRONG
+rtl | transformed | after | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | after | a kept popover: bar 620,210 read 620,210 ok
+rtl | transformed | twice | the dialog: bar 620,290 read 620,410 WRONG
+rtl | transformed | twice | a kept fixed element: bar 620,290 read 620,290 ok
+rtl | transformed | twice | a kept popover: bar 620,290 read 620,290 ok
+rtl | transformed | read between | the dialog: bar 620,350 read 620,410 WRONG
+rtl | transformed | read between | a kept fixed element: bar 620,350 read 620,350 ok
+rtl | transformed | read between | a kept popover: bar 620,350 read 620,350 ok
+rtl | transformed | reopened | the dialog: bar 620,320 read 620,410 WRONG
+rtl | transformed | reopened | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | reopened | a kept popover: bar 620,320 read 620,320 ok
+rtl | transformed | reopened later | the dialog: bar 620,320 read 620,320 ok
+rtl | transformed | reopened later | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | reopened later | a kept popover: bar 620,320 read 620,320 ok
+rtl | transformed | read twice in a task | the dialog: bar 620,320 read 620,410 WRONG
+rtl | transformed | read twice in a task | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | read twice in a task | a kept popover: bar 620,320 read 620,320 ok
+rtl | transformed | docked | the dialog: bar 620,210 read 620,410 WRONG
+rtl | transformed | docked | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | docked | a kept popover: bar 620,210 read 620,210 ok
+
+== firefox
+Firefox/159.0
+ltr | in the page | before | the dialog: bar 600,200 read 600,200 ok
+ltr | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | before | a kept popover: bar 600,200 read 600,200 ok
+ltr | in the page | after | the dialog: bar 600,200 read 600,200 ok
+ltr | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | after | a kept popover: bar 600,200 read 600,200 ok
+ltr | in the page | twice | the dialog: bar 600,280 read 600,280 ok
+ltr | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+ltr | in the page | twice | a kept popover: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | the dialog: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | a kept fixed element: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | a kept popover: bar 450,200 read 450,200 ok
+ltr | in the page | read between | the dialog: bar 600,340 read 600,340 ok
+ltr | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+ltr | in the page | read between | a kept popover: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | the dialog: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | a kept popover: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | the dialog: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | a kept popover: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | the dialog: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | a kept popover: bar 600,310 read 600,310 ok
+ltr | in the page | docked | the dialog: bar 600,200 read 600,200 ok
+ltr | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | docked | a kept popover: bar 600,200 read 600,200 ok
+ltr | in a pane | before | the dialog: bar 500,50 read 500,50 ok
+ltr | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | before | a kept popover: bar 500,50 read 500,50 ok
+ltr | in a pane | after | the dialog: bar 500,50 read 500,50 ok
+ltr | in a pane | after | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | after | a kept popover: bar 500,50 read 500,50 ok
+ltr | in a pane | twice | the dialog: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | a kept popover: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | the dialog: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | a kept fixed element: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | a kept popover: bar 350,50 read 350,50 ok
+ltr | in a pane | read between | the dialog: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | a kept popover: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | the dialog: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | a kept popover: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | the dialog: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | a kept popover: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | the dialog: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | a kept popover: bar 500,215 read 500,215 ok
+ltr | in a pane | docked | the dialog: bar 500,50 read 500,50 ok
+ltr | in a pane | docked | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | docked | a kept popover: bar 500,50 read 500,50 ok
+ltr | in a fixed app bar | before | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | a kept popover: bar 600,104 read 600,104 ok
+ltr | sticky | before | the dialog: bar 624,134 read 624,134 ok
+ltr | sticky | before | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | before | a kept popover: bar 624,134 read 624,134 ok
+ltr | sticky | after | the dialog: bar 624,134 read 624,134 ok
+ltr | sticky | after | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | after | a kept popover: bar 624,134 read 624,134 ok
+ltr | sticky | twice | the dialog: bar 624,214 read 624,214 ok
+ltr | sticky | twice | a kept fixed element: bar 624,214 read 624,214 ok
+ltr | sticky | twice | a kept popover: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | the dialog: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | a kept fixed element: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | a kept popover: bar 474,134 read 474,134 ok
+ltr | sticky | read between | the dialog: bar 624,274 read 624,274 ok
+ltr | sticky | read between | a kept fixed element: bar 624,274 read 624,274 ok
+ltr | sticky | read between | a kept popover: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | the dialog: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | a kept popover: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | the dialog: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | a kept popover: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | the dialog: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | a kept popover: bar 624,244 read 624,244 ok
+ltr | sticky | docked | the dialog: bar 624,134 read 624,134 ok
+ltr | sticky | docked | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | docked | a kept popover: bar 624,134 read 624,134 ok
+ltr | transformed | before | the dialog: bar 620,210 read 600,200 WRONG
+ltr | transformed | before | a kept fixed element: bar 620,210 read 600,200 WRONG
+ltr | transformed | before | a kept popover: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | the dialog: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | a kept fixed element: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | a kept popover: bar 620,210 read 600,200 WRONG
+ltr | transformed | twice | the dialog: bar 620,290 read 600,280 WRONG
+ltr | transformed | twice | a kept fixed element: bar 620,290 read 600,280 WRONG
+ltr | transformed | twice | a kept popover: bar 620,290 read 600,280 WRONG
+ltr | transformed | sideways | the dialog: bar 470,210 read 450,200 WRONG
+ltr | transformed | sideways | a kept fixed element: bar 470,210 read 450,200 WRONG
+ltr | transformed | sideways | a kept popover: bar 470,210 read 450,200 WRONG
+ltr | transformed | read between | the dialog: bar 620,350 read 600,340 WRONG
+ltr | transformed | read between | a kept fixed element: bar 620,350 read 600,340 WRONG
+ltr | transformed | read between | a kept popover: bar 620,350 read 600,340 WRONG
+ltr | transformed | reopened | the dialog: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened | a kept fixed element: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened | a kept popover: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened later | the dialog: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened later | a kept fixed element: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened later | a kept popover: bar 620,320 read 600,310 WRONG
+ltr | transformed | read twice in a task | the dialog: bar 620,320 read 600,310 WRONG
+ltr | transformed | read twice in a task | a kept fixed element: bar 620,320 read 600,310 WRONG
+ltr | transformed | read twice in a task | a kept popover: bar 620,320 read 600,310 WRONG
+ltr | transformed | docked | the dialog: bar 620,210 read 600,200 WRONG
+ltr | transformed | docked | a kept fixed element: bar 620,210 read 600,200 WRONG
+ltr | transformed | docked | a kept popover: bar 620,210 read 600,200 WRONG
+rtl | in the page | before | the dialog: bar 600,200 read 600,200 ok
+rtl | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | before | a kept popover: bar 600,200 read 600,200 ok
+rtl | in the page | after | the dialog: bar 600,200 read 600,200 ok
+rtl | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | after | a kept popover: bar 600,200 read 600,200 ok
+rtl | in the page | twice | the dialog: bar 600,280 read 600,280 ok
+rtl | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+rtl | in the page | twice | a kept popover: bar 600,280 read 600,280 ok
+rtl | in the page | read between | the dialog: bar 600,340 read 600,340 ok
+rtl | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+rtl | in the page | read between | a kept popover: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | the dialog: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | a kept popover: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | the dialog: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | a kept popover: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | the dialog: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | a kept popover: bar 600,310 read 600,310 ok
+rtl | in the page | docked | the dialog: bar 600,200 read 600,200 ok
+rtl | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | docked | a kept popover: bar 600,200 read 600,200 ok
+rtl | in a pane | before | the dialog: bar 500,50 read 500,50 ok
+rtl | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | before | a kept popover: bar 500,50 read 500,50 ok
+rtl | in a pane | after | the dialog: bar 500,50 read 500,50 ok
+rtl | in a pane | after | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | after | a kept popover: bar 500,50 read 500,50 ok
+rtl | in a pane | twice | the dialog: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | a kept popover: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | the dialog: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | a kept popover: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | the dialog: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | a kept popover: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | the dialog: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | a kept popover: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | the dialog: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | a kept popover: bar 500,215 read 500,215 ok
+rtl | in a pane | docked | the dialog: bar 500,50 read 500,50 ok
+rtl | in a pane | docked | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | docked | a kept popover: bar 500,50 read 500,50 ok
+rtl | in a fixed app bar | before | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | a kept popover: bar 600,104 read 600,104 ok
+rtl | sticky | before | the dialog: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | a kept popover: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | the dialog: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a kept popover: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | the dialog: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | a kept fixed element: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | a kept popover: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | the dialog: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | a kept fixed element: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | a kept popover: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | the dialog: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | a kept popover: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | the dialog: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | a kept popover: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | the dialog: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | a kept popover: bar 1056,244 read 1056,244 ok
+rtl | sticky | docked | the dialog: bar 1056,134 read 1056,134 ok
+rtl | sticky | docked | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | docked | a kept popover: bar 1056,134 read 1056,134 ok
+rtl | transformed | before | the dialog: bar 620,210 read 600,200 WRONG
+rtl | transformed | before | a kept fixed element: bar 620,210 read 600,200 WRONG
+rtl | transformed | before | a kept popover: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | the dialog: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | a kept fixed element: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | a kept popover: bar 620,210 read 600,200 WRONG
+rtl | transformed | twice | the dialog: bar 620,290 read 600,280 WRONG
+rtl | transformed | twice | a kept fixed element: bar 620,290 read 600,280 WRONG
+rtl | transformed | twice | a kept popover: bar 620,290 read 600,280 WRONG
+rtl | transformed | read between | the dialog: bar 620,350 read 600,340 WRONG
+rtl | transformed | read between | a kept fixed element: bar 620,350 read 600,340 WRONG
+rtl | transformed | read between | a kept popover: bar 620,350 read 600,340 WRONG
+rtl | transformed | reopened | the dialog: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened | a kept fixed element: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened | a kept popover: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened later | the dialog: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened later | a kept fixed element: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened later | a kept popover: bar 620,320 read 600,310 WRONG
+rtl | transformed | read twice in a task | the dialog: bar 620,320 read 600,310 WRONG
+rtl | transformed | read twice in a task | a kept fixed element: bar 620,320 read 600,310 WRONG
+rtl | transformed | read twice in a task | a kept popover: bar 620,320 read 600,310 WRONG
+rtl | transformed | docked | the dialog: bar 620,210 read 600,200 WRONG
+rtl | transformed | docked | a kept fixed element: bar 620,210 read 600,200 WRONG
+rtl | transformed | docked | a kept popover: bar 620,210 read 600,200 WRONG
+
+== webkit
+Version/27.2 Safari/605.1.15
+ltr | in the page | before | the dialog: bar 600,200 read 600,200 ok
+ltr | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | before | a kept popover: bar 600,200 read 600,200 ok
+ltr | in the page | after | the dialog: bar 600,200 read 600,200 ok
+ltr | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | after | a kept popover: bar 600,200 read 600,200 ok
+ltr | in the page | twice | the dialog: bar 600,280 read 600,280 ok
+ltr | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+ltr | in the page | twice | a kept popover: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | the dialog: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | a kept fixed element: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | a kept popover: bar 450,200 read 450,200 ok
+ltr | in the page | read between | the dialog: bar 600,340 read 600,340 ok
+ltr | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+ltr | in the page | read between | a kept popover: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | the dialog: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | a kept popover: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | the dialog: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | a kept popover: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | the dialog: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | a kept popover: bar 600,310 read 600,310 ok
+ltr | in the page | docked | the dialog: bar 600,200 read 600,200 ok
+ltr | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | docked | a kept popover: bar 600,200 read 600,200 ok
+ltr | in a pane | before | the dialog: bar 500,50 read 500,50 ok
+ltr | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | before | a kept popover: bar 500,50 read 500,50 ok
+ltr | in a pane | after | the dialog: bar 500,150 read 500,50 WRONG
+ltr | in a pane | after | a kept fixed element: bar 500,150 read 500,50 WRONG
+ltr | in a pane | after | a kept popover: bar 500,150 read 500,50 WRONG
+ltr | in a pane | twice | the dialog: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | a kept popover: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | the dialog: bar 350,150 read 350,50 WRONG
+ltr | in a pane | sideways | a kept fixed element: bar 350,150 read 350,50 WRONG
+ltr | in a pane | sideways | a kept popover: bar 350,150 read 350,50 WRONG
+ltr | in a pane | read between | the dialog: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | a kept popover: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | the dialog: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | a kept popover: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | the dialog: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | a kept popover: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | the dialog: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | a kept popover: bar 500,215 read 500,215 ok
+ltr | in a pane | docked | the dialog: bar 500,150 read 500,150 ok
+ltr | in a pane | docked | a kept fixed element: bar 500,150 read 500,50 WRONG
+ltr | in a pane | docked | a kept popover: bar 500,150 read 500,50 WRONG
+ltr | in a fixed app bar | before | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | a kept popover: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | the dialog: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | a kept popover: bar 600,104 read 600,104 ok
+ltr | sticky | before | the dialog: bar 624,134 read 624,134 ok
+ltr | sticky | before | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | before | a kept popover: bar 624,134 read 624,134 ok
+ltr | sticky | after | the dialog: bar 624,134 read 624,134 ok
+ltr | sticky | after | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | after | a kept popover: bar 624,134 read 624,134 ok
+ltr | sticky | twice | the dialog: bar 624,214 read 624,214 ok
+ltr | sticky | twice | a kept fixed element: bar 624,214 read 624,214 ok
+ltr | sticky | twice | a kept popover: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | the dialog: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | a kept fixed element: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | a kept popover: bar 474,134 read 474,134 ok
+ltr | sticky | read between | the dialog: bar 624,274 read 624,274 ok
+ltr | sticky | read between | a kept fixed element: bar 624,274 read 624,274 ok
+ltr | sticky | read between | a kept popover: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | the dialog: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | a kept popover: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | the dialog: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | a kept popover: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | the dialog: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | a kept popover: bar 624,244 read 624,244 ok
+ltr | sticky | docked | the dialog: bar 624,134 read 624,134 ok
+ltr | sticky | docked | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | docked | a kept popover: bar 624,134 read 624,134 ok
+ltr | transformed | before | the dialog: bar 620,210 read 620,210 ok
+ltr | transformed | before | a kept fixed element: bar 620,376 read 620,376 ok
+ltr | transformed | before | a kept popover: bar 620,210 read 620,210 ok
+ltr | transformed | after | the dialog: bar 620,210 read 620,210 ok
+ltr | transformed | after | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | after | a kept popover: bar 620,210 read 620,210 ok
+ltr | transformed | twice | the dialog: bar 620,290 read 620,290 ok
+ltr | transformed | twice | a kept fixed element: bar 620,290 read 620,290 ok
+ltr | transformed | twice | a kept popover: bar 620,290 read 620,290 ok
+ltr | transformed | sideways | the dialog: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | a kept fixed element: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | a kept popover: bar 470,210 read 470,210 ok
+ltr | transformed | read between | the dialog: bar 620,350 read 620,350 ok
+ltr | transformed | read between | a kept fixed element: bar 620,350 read 620,350 ok
+ltr | transformed | read between | a kept popover: bar 620,350 read 620,350 ok
+ltr | transformed | reopened | the dialog: bar 620,320 read 620,320 ok
+ltr | transformed | reopened | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | reopened | a kept popover: bar 620,320 read 620,320 ok
+ltr | transformed | reopened later | the dialog: bar 620,320 read 620,320 ok
+ltr | transformed | reopened later | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | reopened later | a kept popover: bar 620,320 read 620,320 ok
+ltr | transformed | read twice in a task | the dialog: bar 620,320 read 620,320 ok
+ltr | transformed | read twice in a task | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | read twice in a task | a kept popover: bar 620,320 read 620,320 ok
+ltr | transformed | docked | the dialog: bar 620,210 read 620,210 ok
+ltr | transformed | docked | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | docked | a kept popover: bar 620,210 read 620,210 ok
+rtl | in the page | before | the dialog: bar 600,200 read 600,200 ok
+rtl | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | before | a kept popover: bar 600,200 read 600,200 ok
+rtl | in the page | after | the dialog: bar 600,200 read 600,200 ok
+rtl | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | after | a kept popover: bar 600,200 read 600,200 ok
+rtl | in the page | twice | the dialog: bar 600,280 read 600,280 ok
+rtl | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+rtl | in the page | twice | a kept popover: bar 600,280 read 600,280 ok
+rtl | in the page | read between | the dialog: bar 600,340 read 600,340 ok
+rtl | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+rtl | in the page | read between | a kept popover: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | the dialog: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | a kept popover: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | the dialog: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | a kept popover: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | the dialog: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | a kept popover: bar 600,310 read 600,310 ok
+rtl | in the page | docked | the dialog: bar 600,200 read 600,200 ok
+rtl | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | docked | a kept popover: bar 600,200 read 600,200 ok
+rtl | in a pane | before | the dialog: bar 500,50 read 500,50 ok
+rtl | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | before | a kept popover: bar 500,216 read 500,216 ok
+rtl | in a pane | after | the dialog: bar 500,150 read 500,50 WRONG
+rtl | in a pane | after | a kept fixed element: bar 500,150 read 500,50 WRONG
+rtl | in a pane | after | a kept popover: bar 500,150 read 500,50 WRONG
+rtl | in a pane | twice | the dialog: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | a kept popover: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | the dialog: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | a kept popover: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | the dialog: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | a kept popover: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | the dialog: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | a kept popover: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | the dialog: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | a kept popover: bar 500,215 read 500,215 ok
+rtl | in a pane | docked | the dialog: bar 500,150 read 500,150 ok
+rtl | in a pane | docked | a kept fixed element: bar 500,150 read 500,50 WRONG
+rtl | in a pane | docked | a kept popover: bar 500,150 read 500,50 WRONG
+rtl | in a fixed app bar | before | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | a kept popover: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | the dialog: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | a kept popover: bar 600,104 read 600,104 ok
+rtl | sticky | before | the dialog: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | a kept popover: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | the dialog: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a kept popover: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | the dialog: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | a kept fixed element: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | a kept popover: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | the dialog: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | a kept fixed element: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | a kept popover: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | the dialog: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | a kept popover: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | the dialog: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | a kept popover: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | the dialog: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | a kept popover: bar 1056,244 read 1056,244 ok
+rtl | sticky | docked | the dialog: bar 1056,134 read 1056,134 ok
+rtl | sticky | docked | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | docked | a kept popover: bar 1056,134 read 1056,134 ok
+rtl | transformed | before | the dialog: bar 620,210 read 620,210 ok
+rtl | transformed | before | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | before | a kept popover: bar 620,210 read 620,210 ok
+rtl | transformed | after | the dialog: bar 620,210 read 620,210 ok
+rtl | transformed | after | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | after | a kept popover: bar 620,210 read 620,210 ok
+rtl | transformed | twice | the dialog: bar 620,290 read 620,290 ok
+rtl | transformed | twice | a kept fixed element: bar 620,290 read 620,290 ok
+rtl | transformed | twice | a kept popover: bar 620,290 read 620,290 ok
+rtl | transformed | read between | the dialog: bar 620,350 read 620,350 ok
+rtl | transformed | read between | a kept fixed element: bar 620,350 read 620,350 ok
+rtl | transformed | read between | a kept popover: bar 620,350 read 620,350 ok
+rtl | transformed | reopened | the dialog: bar 620,320 read 620,320 ok
+rtl | transformed | reopened | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | reopened | a kept popover: bar 620,320 read 620,320 ok
+rtl | transformed | reopened later | the dialog: bar 620,320 read 620,320 ok
+rtl | transformed | reopened later | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | reopened later | a kept popover: bar 620,320 read 620,320 ok
+rtl | transformed | read twice in a task | the dialog: bar 620,320 read 620,320 ok
+rtl | transformed | read twice in a task | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | read twice in a task | a kept popover: bar 620,320 read 620,320 ok
+rtl | transformed | docked | the dialog: bar 620,210 read 620,210 ok
+rtl | transformed | docked | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | docked | a kept popover: bar 620,210 read 620,210 ok

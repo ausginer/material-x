@@ -1,0 +1,31 @@
+// Probe for #770, saved as .plan/search-view-window-1/probes/pane-scroll.browser.test.ts.txt.
+// It reads the page's scroll position when a view is placed again, or another box is laid out, after
+// both the page and a pane that holds the bar scrolled, 10 times for each way.
+import { it } from 'vitest';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+it('reads', async () => {
+  const out = [navigator.userAgent];
+  const count: Record<string, number> = {};
+  for (const way of ['view resize', 'no view, nothing', 'no view, a fixed box moves', 'no view, a hidden box shows', 'no view, a text changes', 'view resize, overflow-anchor none', 'no view, a fixed box moves, overflow-anchor none']) for (let i = 0; i < 10; i++) {
+    const bar = '<div style="position: absolute; top: 250px; left: 100px"><mx-search-bar>S</mx-search-bar></div>';
+    document.body.innerHTML = '<style>' + (way.includes('none') ? 'html, .pane { overflow-anchor: none; }' : '') + 'mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } mx-search-view::part(impl) { position-anchor: --s; }</style><div style="height: 10px"></div><div class="pane" style="position: absolute; top: 100px; left: 200px; width: 900px; height: 500px; overflow: auto"><div style="position: relative; height: 3000px">' + bar + '</div></div><div style="height: 4000px"></div><div class="f" style="position: fixed; top: 0; width: 9px; height: 9px"></div><div class="h" style="position: fixed; top: 0; width: 9px; height: 9px" hidden></div><p class="t" style="position: fixed; top: 0">a</p>' + (way.startsWith('view') ? '<mx-search-view layout="docked" placeholder="Search"></mx-search-view>' : '');
+    const p = document.querySelector('.pane')!;
+    const v = document.querySelector('mx-search-view');
+    const st = () => scrollY + '/' + p.scrollTop + '/bar ' + document.querySelector('mx-search-bar')!.shadowRoot!.querySelector('.host')!.getBoundingClientRect().top;
+    const s: string[] = [];
+    await nextPaint();
+    v?.showModal(); await nextPaint(); s.push(st());
+    scrollTo(0, 200); p.scrollTop = 100; s.push(st()); await nextPaint(); s.push(st());
+    if (v) dispatchEvent(new Event('resize'));
+    if (way.includes('fixed box')) document.querySelector<HTMLElement>('.f')!.style.top = '50px';
+    if (way.includes('hidden box')) document.querySelector<HTMLElement>('.h')!.hidden = false;
+    if (way.includes('text')) document.querySelector<HTMLElement>('.t')!.textContent = 'bcd';
+    s.push('act ' + st()); await nextPaint(); s.push(st());
+    v?.close(); scrollTo(0, 0);
+    const k = way + ': ' + s.join(' > ');
+    count[k] = (count[k] ?? 0) + 1;
+  }
+  console.log('@@' + out.concat(Object.entries(count).map(([k, n]) => n + 'x ' + k)).join('\n') + '@@');
+}, 120_000);
