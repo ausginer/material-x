@@ -206,3 +206,12 @@ FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn'
 AssertionError: expected +0 to be 3 // Object.is equality
 FAIL  |rows| tests/rows/snapshot-rest.node.test.ts:340 > CR4: the upgrade doesn't restart the animation > should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade
 AssertionError: expected +0 to be 4 // Object.is equality
+
+CP3 again at e33b9e544, with its row of the tab stops and the names split in two:
+
+== CP3: a preview without inert
+exit 1; Tests  2 failed | 2 passed | 457 skipped (461)
+FAIL  |rows| tests/rows/components.node.test.ts:245 > CP3: previews > should hold each page's entry's preview in its tile, inert, and the placeholder with its icon in each other tile
+AssertionError: expected [ { inert: false, …(1) }, …(35) ] to deeply equal [ { inert: true, …(1) }, …(35) ]
+FAIL  |rows| tests/rows/components.node.test.ts:267 > CP3: previews > should keep each preview's elements out of the tab order
+AssertionError: expected [ 'mx-switch-button', …(38) ] to deeply equal []

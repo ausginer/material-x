@@ -189,7 +189,7 @@ Six files conflicted, and none needed a meaning that the records don't settle. `
 | PL-7 and CR3 | pass: the site serializes to the same bytes a second time, and with the network available |
 | PL-4 on `/components/` | passes at 800px and 1280px, with the containers and with the items defined first |
 
-**The full suite passes,** 460 of 460. Before #777, at `e40031d5c`, PL-7 and PL-4's four rows failed as the two sections before this one say, and PL-4 read no animation, which is #741's part of it.
+**The full suite passes,** 460 of 460, and 461 of 461 after the change in [_The rows had never run in CI_](#the-rows-had-never-run-in-ci). Before #777, at `e40031d5c`, PL-7 and PL-4's four rows failed as the two sections before this one say, and PL-4 read no animation, which is #741's part of it.
 
 ### A row of S6 that changed: PK2
 
@@ -205,6 +205,14 @@ Six files conflicted, and none needed a meaning that the records don't settle. `
 - **PK2,** above.
 
 Three mutations are the plan's in another form. CC1's page without elements is a copy of Cards' page at `/components/carousel/`, because a component without an entry fails the build before the row reads anything. CC5's listed controls are `color`'s values written in `declarations.ts`. CG3 reverts the change of #750 in material-x's source and leaves its tests.
+
+### The rows had never run in CI
+
+`verify` on `d3ceb22f9` failed in Chromium and in WebKit, through `components.node.test.ts` and SP12's row of the _Material X_ fact: both read the spec copy by a path from the current directory. `verify` runs Vitest from the repository's root, and this report's earlier runs were from `packages/site`, so the file had read nothing in CI in any engine. The rows now give each reader its path, as S5's do, and `src/spec/copy.ts` exports `readCopy`, which takes the copy's directory. The build reads the copy as before.
+
+CP3's row of the tab stops and the tiles' names is now two rows, because the names came from Chromium's own accessibility tree, through CDP, which the other engines don't have. In Firefox and WebKit the row reads the names that Playwright computes, so **the engine's own name of a tile is read in Chromium alone**. CP3's witness fails the row of the tab stops and the row of the HTML, as before.
+
+Run from the repository's root: 461 of 461 rows in Chromium, and `components.node.test.ts`, 69 rows, in Firefox and in WebKit.
 
 ### Measurements
 

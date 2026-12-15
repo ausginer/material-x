@@ -17,3 +17,15 @@ PK2: ["mx-connected-button-group", "mx-switch", "mx-switch-button"] are defined 
 
 A run at ca60c6857 beside two witness runs read no row: the site's build failed with
 "page.goto: Timeout 30000ms exceeded" while the machine's swap was full.
+
+== verify on d3ceb22f9, run 49563095827: the Chromium and the WebKit job's failures
+ FAIL tests/rows/components.node.test.ts [ packages/site/tests/rows/components.node.test.ts ]
+ FAIL tests/rows/spec-page.node.test.ts > SP12: stamps and facts > should show the Material X fact on the components’ pages alone
+Error: ENOENT: no such file or directory, open '/home/runner/work/m3-spec/manifest.json'
+
+== At e33b9e544, from the repository's root
+MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site
+      Tests  461 passed (461)
+MX_TEST_ENGINES=firefox,webkit aube exec -- vitest run --project 'rows/site/*' packages/site/tests/rows/components.node.test.ts
+ Test Files  2 passed (2)
+      Tests  138 passed (138)
