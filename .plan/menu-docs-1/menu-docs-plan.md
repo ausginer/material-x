@@ -1,0 +1,111 @@
+# The documentation of how a page opens a menu
+
+**Planned 2026-12-15 by the architect, on `material-x/menu-docs-1` from `origin/main` at `98a52abcc`,** on the coordinator's task. The unit is #428, #771, #772 and #774, on this branch, with one pull request. Their bodies are the contract, with [`repo:RD-179`](../decisions/RD-179.md), which supersedes `RD-171`. The unit changes documentation, stories, JSDoc and rows, and no code that a page runs.
+
+## Why #772 is in the unit
+
+It is the same subject, which is what a page has to know so that a popover is at its anchor. It is small, it has no row, and no open branch changes its four files. By itself it would cost a branch, a run of `verify` and a review for a few sentences. It waits for nothing here and blocks nothing.
+
+## The pattern
+
+The readings are of these listeners. The names are the page's.
+
+```css
+#share::part(impl) {
+  anchor-name: --share;
+}
+#share-menu {
+  position-anchor: --share;
+}
+```
+
+```js
+const button = document.getElementById('share');
+const menu = document.getElementById('share-menu');
+let wasOpen = false;
+
+// A press closes an open menu before its `click`.
+for (const type of ['pointerdown', 'keydown']) {
+  button.addEventListener(type, () => {
+    wasOpen = menu.matches(':popover-open');
+  });
+}
+
+button.addEventListener('click', () => {
+  if (!wasOpen) {
+    menu.togglePopover({ source: button });
+  }
+  wasOpen = false;
+});
+```
+
+For the split button, the last listener is for `secondaryaction`, and one more sets `open`:
+
+```js
+menu.addEventListener('toggle', (event) => {
+  splitButton.open = event.newState === 'open';
+});
+```
+
+Another form that has `RD-179`'s properties is as good. The reset at the end is for a `click()` with no pointer and no key after a press that closed the menu.
+
+## Readings
+
+The [probe](probes/second-press.browser.test.ts.txt) presses a native button, the chip, the button, the icon button and the split button's trailing button, with each way of opening a menu ([readings](checks/second-press.txt)). A [first form](probes/second-press-first-guard.browser.test.ts.txt) of the guard, with `pointerdown` alone, lost an `Enter` ([readings](checks/second-press-first-guard.txt)).
+
+| Way of opening | After a second press with a mouse, in the three engines |
+| --- | --- |
+| Native button, `popovertarget` or `commandfor` | The menu closes and opens again. The defect is #786's |
+| `click` or `secondaryaction`, `showPopover({ source })` | The menu closes and opens again |
+| The same, `togglePopover({ source })` | The menu closes and opens again |
+| The pattern above | The menu closes |
+
+The probe also reads the split button's whole pattern in one run: the placement at the part `impl` with `source` set, the leading button's press, which opens nothing, `aria-expanded` before, during and after, and focus on the trailing button after <kbd>Escape</kbd>.
+
+## The work
+
+| File, under `packages/material-x/` | Change | Finding |
+| --- | --- | --- |
+| `src/menu/menu.mdx`, _Opening and placement_ | The package's buttons, with the rule and the listeners in snippets. The paragraph on a page's own placement rules | #428, #771 |
+| `src/menu/menu.ts`, JSDoc | **Opening.** and **Placement.** | #428, #771 |
+| `src/chip/assist-chip.mdx`, _Opening a menu_ | The listeners, and the sentence on `source` | #428, #771 |
+| `src/chip/assist-chip.stories.tsx`, `WithMenu` | The listeners | #428 |
+| `src/button/split-button.mdx` | The section _Opening a menu_, and the delta | #774 |
+| `src/button/split-button.stories.tsx` | The story `WithMenu` | #774 |
+| `src/tooltip/tooltip.mdx`, `src/tooltip/rich-tooltip.mdx`, `src/tooltip/tooltip.ts`, `src/tooltip/rich-tooltip.ts` | Where `position` goes | #772 |
+| `tests/menu/menu-anchor.browser.test.ts`, new | Rows for `mx-button` and `mx-icon-button` | #428 |
+| `tests/chip/chip.browser.test.ts`, _mx-assist-chip menu_ | The row's listeners, and the second press | #428 |
+| `tests/button/split-button.browser.test.ts` | Rows for the menu | #774 |
+
+Size: medium. No visual row changes, so the pull request needs no `record-baselines` label. The rows turn on focus, popovers and the pointer, which engines implement differently, so the unit owes a feature proof.
+
+**For the rows:**
+
+- A press is `commands.pointerPress` and `commands.pointerRelease`, or `userEvent.click`. A wait after it covers a task as well as a frame, because the menu closes in a task.
+- The anchor is away from the menu's place in the page's flow, as in the chip's row. Firefox and WebKit can otherwise open a menu with no anchor at the anchor's edge.
+- The press that ends away from the element is `pointerPress`, `pointerMove` and `pointerRelease`.
+
+**For the pages:** #786 is open, so no page says that a second press on a native button closes the menu.
+
+## The units beside this one
+
+**The placement unit,** #768, #769, #775, #776 and #365 on `material-x/menu-placement-1`, shares these files:
+
+- `src/menu/menu.mdx`, section _Opening and placement_, for #769 and #776;
+- `src/menu/menu.ts`, the JSDoc's **Placement.** paragraph, if its plan changes what that paragraph says of the sides.
+
+It also changes the menu's and the select's styles, `select.mdx`, `tests/menu/menu.browser.test.ts` and `tests/select/select.browser.test.ts`, which this unit doesn't touch. This unit's menu rows are in a file of their own for that reason.
+
+**This unit merges first.** Its contract is settled and the other's plan isn't. The placement unit then merges `main` and writes its sentences into the text that is there. To keep the conflict small, this unit leaves two sentences as they are, the one in `menu.mdx` and the one in the JSDoc that say on which side the menu opens, and adds its text in paragraphs of its own. If the placement unit is ready first, the order can turn, and the same two files are merged by hand. Neither unit's rows depend on the other: each button here has room below and beside it, where the menu's place stays the same.
+
+**#786** changes `src/menu/menu.ts`'s code and `tests/menu/menu.browser.test.ts`. It needs a decision first, and no order with this unit.
+
+## `material-x/button-invoker-1`
+
+Its one commit, `e2441eece`, has #428's probe and its readings, which `main` didn't have. Both files are on this branch, unchanged, in [`.plan/button-invoker-1/`](../button-invoker-1/). The branch has nothing else, and #428 links this branch instead. So `material-x/button-invoker-1` can be deleted now, local and remote.
+
+## Limits
+
+- A touch is read in Chromium alone, and a pen and Safari aren't read.
+- Two presses that each begin on the leading button aren't read. A press there with the menu open closes the menu, and the leading button acts.
+- Whether `mx-button`, `mx-icon-button` or the chip tells assistive technology that its menu is open isn't read. They have no property for it.
