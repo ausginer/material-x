@@ -163,6 +163,19 @@
   }
 }
 
+/*
+ * The supporting text spans the label's column, which has no width once the
+ * field is laid out. So the input's cell leaves that column, and a field that
+ * takes its width from its content adds the label's room to the room of its
+ * other content. Without a supporting text, the value and the label at rest
+ * share that room.
+ */
+:host(:state(outlined)):has(.support :has-slotted) {
+  .input {
+    grid-column: span 2 / I-end;
+  }
+}
+
 @media (forced-colors: active) {
   :host(:state(outlined):state(error):not(:disabled)) .notched-outline {
     --_notched-outline-border: var(--_outline-width) dashed CanvasText;

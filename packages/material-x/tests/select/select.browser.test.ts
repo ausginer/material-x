@@ -1459,6 +1459,29 @@ describe('mx-select outlined label and notch (#748)', () => {
     return select;
   }
 
+  /** No value, one shorter than the label and one longer than it. */
+  const CONTENT_VALUES = [undefined, 'Ann', 'Ann Smith-Jones'] as const;
+
+  /**
+   * A select that takes its width from its content, in a container with room
+   * for it.
+   */
+  function createContentSized(value?: string, isOutlined = true): Select {
+    const parent = document.createElement('div');
+    parent.style.cssText =
+      'display: flex; align-items: start; inline-size: 1000px;';
+    document.body.append(parent);
+
+    const select = createSelect({
+      label: 'Email address',
+      options: ['Ann', 'Ann Smith-Jones'],
+      value,
+      parent,
+    });
+    select.toggleAttribute('outlined', isOutlined);
+    return select;
+  }
+
   /** The room between the notch's sides and the drawn label's. */
   function getNotchPaddings(select: Select): readonly [number, number] {
     const notch = containerOf(select).children[1]!.getBoundingClientRect();
@@ -1551,6 +1574,45 @@ describe('mx-select outlined label and notch (#748)', () => {
     expect(label.width).toBeGreaterThan(0);
     expect(label.right).toBeLessThanOrEqual(
       fieldOf(select).getBoundingClientRect().right + 0.5,
+    );
+  });
+
+  it('should be as high as the filled select, and wider by at most its label, with a supporting text when its content gives its width', async () => {
+    const pairs = CONTENT_VALUES.map((value) =>
+      [true, false].map((isOutlined) => {
+        const select = createContentSized(value, isOutlined);
+        const support = document.createElement('span');
+        support.slot = 'support';
+        support.textContent = 'Supporting text';
+        select.append(support);
+        return select;
+      }),
+    );
+    await nextPaint();
+
+    const labelWidth = pairs[0]![0]!
+      .querySelector('[slot=label]')!
+      .getBoundingClientRect().width;
+
+    for (const [outlined, filled] of pairs) {
+      const box = outlined!.getBoundingClientRect();
+      const filledBox = filled!.getBoundingClientRect();
+
+      expect(box.height).toBeCloseTo(filledBox.height, 1);
+      expect(box.width).toBeGreaterThanOrEqual(filledBox.width - 0.5);
+      expect(box.width).toBeLessThanOrEqual(filledBox.width + labelWidth + 0.5);
+    }
+  });
+
+  it('should be as wide with a value shorter than its label as without one when its content gives its width', async () => {
+    const [empty, populated] = [undefined, 'Ann'].map((value) =>
+      createContentSized(value),
+    );
+    await nextPaint();
+
+    expect(populated!.getBoundingClientRect().width).toBeCloseTo(
+      empty!.getBoundingClientRect().width,
+      1,
     );
   });
 });

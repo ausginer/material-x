@@ -744,17 +744,21 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
     inlineSize?: string;
     isOutlined?: boolean;
     slots?: readonly string[];
+    /** The text of each slot that has one, by the slot's name. */
+    texts?: Readonly<Record<string, string>>;
+    parent?: HTMLElement;
   }>;
 
   let padding: number;
   let notchPadding: number;
+  let prefixGap: number;
 
   beforeAll(async () => {
     const [field, outlined] = await Promise.all([
       commands.resolveTokenContract({
         contract: 'text-field.default',
         state: 'default',
-        tokens: ['container.padding.inline'],
+        tokens: ['container.padding.inline', 'input-text.prefix.gap'],
       }),
       commands.resolveTokenContract({
         contract: 'text-field.outlined',
@@ -764,6 +768,7 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
     ]);
 
     padding = pixels(field.values['container.padding.inline']!);
+    prefixGap = pixels(field.values['input-text.prefix.gap']!);
     notchPadding = pixels(outlined.values['label.populated.padding']!);
   }, 120_000);
 
@@ -773,6 +778,8 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
     inlineSize = '300px',
     isOutlined = true,
     slots = [],
+    texts = {},
+    parent = document.body,
   }: OutlinedInit): Promise<FieldElement> {
     const field = createField(tag);
     field.toggleAttribute('outlined', isOutlined);
@@ -783,11 +790,15 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
       addSlottedBox(field, slot);
     }
 
+    for (const [slot, text] of Object.entries(texts)) {
+      addSlottedContent(field, slot, text);
+    }
+
     if (value != null) {
       field.value = value;
     }
 
-    document.body.append(field);
+    parent.append(field);
     await nextPaint();
 
     return field;
@@ -817,6 +828,39 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
     return (
       field.getBoundingClientRect().right -
       getShadowElement(field, `[part=${part}]`).getBoundingClientRect().right
+    );
+  }
+
+  /** The inline offset of the slotted label's start from the host's start. */
+  function getLabelStart(field: HTMLElement): number {
+    return (
+      field.querySelector('[slot=label]')!.getBoundingClientRect().left -
+      field.getBoundingClientRect().left
+    );
+  }
+
+  /**
+   * Renders a field that takes its width from its content, in a container with
+   * room for it, for each of `values`.
+   */
+  async function renderContentSized(
+    values: ReadonlyArray<string | undefined>,
+    init: OutlinedInit,
+  ): Promise<readonly FieldElement[]> {
+    return await Promise.all(
+      values.map(async (value) => {
+        const parent = document.createElement('div');
+        parent.style.cssText =
+          'display: flex; align-items: start; inline-size: 1000px;';
+        document.body.append(parent);
+
+        return await renderOutlined({
+          ...init,
+          value,
+          inlineSize: 'auto',
+          parent,
+        });
+      }),
     );
   }
 
@@ -885,6 +929,29 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
     );
   });
 
+  it("should start the value at the prefix's gap after the prefix or later", async () => {
+    const field = await renderOutlined({
+      label: 'Email',
+      value: 'a',
+      slots: ['prefix'],
+    });
+    const prefix = field.querySelector('[slot=prefix]')!;
+
+    expect(
+      getInput(field).getBoundingClientRect().left -
+        prefix.getBoundingClientRect().right,
+    ).toBeGreaterThanOrEqual(prefixGap - 0.1);
+  });
+
+  it('should start the label at rest where it starts without a prefix', async () => {
+    const [plain, prefixed] = await Promise.all([
+      renderOutlined({ label: 'Email' }),
+      renderOutlined({ label: 'Email', slots: ['prefix'] }),
+    ]);
+
+    expect(getLabelStart(prefixed)).toBeCloseTo(getLabelStart(plain), 1);
+  });
+
   it('should share the second row between the supporting text and the counter as the filled field does', async () => {
     const read = async (isOutlined: boolean) => {
       const field = await renderOutlined({ label: LONG_LABEL, isOutlined });
@@ -938,6 +1005,49 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
       field.querySelector('[slot=label]')!.getBoundingClientRect().right,
     ).toBeLessThanOrEqual(
       field.querySelector('[slot=trail]')!.getBoundingClientRect().left + 0.5,
+    );
+  });
+
+  it.each([
+    ['a supporting text', { support: 'Supporting text' }],
+    [
+      'a supporting text and a counter',
+      { support: 'Supporting text', counter: '0/100' },
+    ],
+  ])(
+    'should be as high as the filled field, and wider by at most its label, with %s when its content gives its width',
+    async (_, texts) => {
+      const values = [undefined, 'Ann', 'Ann Smith-Jones'];
+      const init = { label: 'Name', texts };
+      const [outlined, filled] = await Promise.all([
+        renderContentSized(values, init),
+        renderContentSized(values, { ...init, isOutlined: false }),
+      ]);
+      const labelWidth = outlined[0]!
+        .querySelector('[slot=label]')!
+        .getBoundingClientRect().width;
+
+      for (const [index, field] of outlined.entries()) {
+        const box = field.getBoundingClientRect();
+        const filledBox = filled[index]!.getBoundingClientRect();
+
+        expect(box.height).toBeCloseTo(filledBox.height, 1);
+        expect(box.width).toBeGreaterThanOrEqual(filledBox.width - 0.5);
+        expect(box.width).toBeLessThanOrEqual(
+          filledBox.width + labelWidth + 0.5,
+        );
+      }
+    },
+  );
+
+  it('should be as wide with a value shorter than its label as without one when its content gives its width', async () => {
+    const [empty, populated] = await renderContentSized([undefined, 'Ann'], {
+      label: 'Email address',
+    });
+
+    expect(populated!.getBoundingClientRect().width).toBeCloseTo(
+      empty!.getBoundingClientRect().width,
+      1,
     );
   });
 });
