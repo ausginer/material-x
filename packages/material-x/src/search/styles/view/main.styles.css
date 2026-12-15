@@ -148,27 +148,26 @@
       var(--_docked-container-max-width)
     );
 
+    --_docked-max-top: calc(100% - var(--_docked-container-min-height));
+
+    inset: auto;
+    /*
+     * The view reads the anchor's place into `--_anchor-top` and
+     * `--_anchor-center`. `anchor()` places the view until the first read.
+     */
+    inset-block-start: clamp(
+      0px,
+      var(--_anchor-top, anchor(top)),
+      var(--_docked-max-top)
+    );
     /*
      * A physical inset from the anchor's centre places the view in either
      * direction. Firefox places a right-to-left `justify-self: anchor-center`
      * box off the window.
      */
-    --_docked-left: calc(anchor(center) - var(--_docked-inline-size) / 2);
-    --_docked-max-top: calc(100% - var(--_docked-container-min-height));
-
-    inset: auto;
-    /*
-     * The view reads the anchor's place into `--_anchored-top` and
-     * `--_anchored-left`. `anchor()` places the view until the first read.
-     */
-    inset-block-start: clamp(
-      0px,
-      var(--_anchored-top, anchor(top)),
-      var(--_docked-max-top)
-    );
     left: clamp(
       0px,
-      var(--_anchored-left, var(--_docked-left)),
+      var(--_anchor-center, anchor(center)) - var(--_docked-inline-size) / 2,
       100% - var(--_docked-inline-size)
     );
     inline-size: var(--_docked-inline-size);
@@ -181,20 +180,24 @@
     max-block-size: calc(
       min(
           200dvh,
-          (
-              100% -
-                clamp(0px, var(--_anchored-top, 0px), var(--_docked-max-top))
-            ) *
+          (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) *
             3
         ) /
         3
     );
   }
 
-  /* The anchor's own place, for the view to read. It is never painted. */
-  .host.measuring {
-    inset-block-start: anchor(top);
-    left: var(--_docked-left);
+  /*
+   * Lies on the centre of the anchor's top, for the view to read. It has a box
+   * only during a read, so it is never painted.
+   */
+  .anchor {
+    position: fixed;
+    position-anchor: inherit;
+    top: anchor(top);
+    left: anchor(center);
+    inline-size: 1px;
+    block-size: 1px;
   }
 
   .host::backdrop {
@@ -238,10 +241,9 @@
  * declaration of the element stands above the layer (#217). */
 @layer {
   :host {
-    --_anchored-left: initial;
-    --_anchored-top: initial;
+    --_anchor-center: initial;
+    --_anchor-top: initial;
     --_docked-inline-size: initial;
-    --_docked-left: initial;
     --_docked-max-top: initial;
     --_height: initial;
     --_shape: initial;

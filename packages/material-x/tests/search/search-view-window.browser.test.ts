@@ -1,7 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { page, userEvent } from 'vitest/browser';
 import { nextPaint } from '../browser.ts';
-import { createResults, createView, type View } from './search.fixtures.ts';
+import {
+  createResults,
+  createView,
+  part,
+  type View,
+} from './search.fixtures.ts';
 
 /** The least height of a docked view (`search-view.spec.browser.test.ts`). */
 const MIN_HEIGHT = 240;
@@ -266,6 +271,51 @@ describe('mx-search-view docked again while it is open', () => {
     expect(boxOf(view.dialog)).toEqual(before);
   });
 
+  it('should cover the anchor’s new place when the window narrows after the page scrolled', async () => {
+    const { header, opener } = await openPlaced({
+      anchor: 'top: 400px; left: calc(50% - 200px)',
+    });
+    scrollTo(0, 250);
+    await nextPaint();
+    await page.viewport(900, 720);
+    await nextPaint();
+
+    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
+      150,
+      centreOf(opener),
+    ]);
+  });
+
+  it('should cover the anchor’s new place when layout docks it after the page scrolled', async () => {
+    const { view, header, opener } = await openFullScreen({
+      anchor: 'top: 400px; left: 400px',
+    });
+    scrollTo(0, 250);
+    await nextPaint();
+    view.setAttribute('layout', 'docked');
+    await nextPaint();
+
+    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
+      150,
+      centreOf(opener),
+    ]);
+  });
+
+  it('should cover the anchor’s new place when layout docks it again in the task that scrolled the page', async () => {
+    const { view, header, opener } = await openPlaced({
+      anchor: 'top: 400px; left: 400px',
+    });
+    scrollTo(0, 250);
+    view.removeAttribute('layout');
+    view.setAttribute('layout', 'docked');
+    await nextPaint();
+
+    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
+      150,
+      centreOf(opener),
+    ]);
+  });
+
   it('should take its place at a resize after it shows, when it opened hidden', async () => {
     const view = await createPlaced({
       anchor: 'top: 16px; left: calc(50% - 200px)',
@@ -296,11 +346,9 @@ describe('mx-search-view docked again while it is open', () => {
   });
 
   it('should not read its place at a resize after the page removes it', async () => {
-    const { view, dialog } = await openPlaced({
-      anchor: 'top: 100px; left: 400px',
-    });
+    const { view } = await openPlaced({ anchor: 'top: 100px; left: 400px' });
     view.remove();
-    const read = vi.spyOn(dialog, 'getBoundingClientRect');
+    const read = vi.spyOn(part(view, '.anchor'), 'getBoundingClientRect');
     dispatchEvent(new Event('resize'));
 
     expect(read).not.toHaveBeenCalled();

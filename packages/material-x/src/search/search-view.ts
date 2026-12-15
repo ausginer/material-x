@@ -129,6 +129,7 @@ export default class SearchView extends SearchViewConstructor {
 
     const dialog = root.querySelector<HTMLDialogElement>('.host')!;
     const field = root.querySelector<HTMLInputElement>('.field')!;
+    const anchor = root.querySelector<HTMLElement>('.anchor')!;
 
     this.#dialog = dialog;
     this.#field = field;
@@ -146,19 +147,25 @@ export default class SearchView extends SearchViewConstructor {
     // Takes the docked dialog's place from the page's anchor, as two lengths in
     // the window, which the sheet bounds. With `anchor()` itself, Chromium and
     // Firefox move the dialog with the page's scroll, past any bound (RD-113).
+    //
+    // The lengths are read from an element that has a box only during the read.
+    // An anchored element keeps the scroll offset that its anchor had when its
+    // box began, so in Chromium an open dialog gives the anchor's place from
+    // before the page scrolled.
     const place = () => {
       if (!dialog.open || this.layout !== 'docked') {
         return;
       }
 
-      dialog.classList.add('measuring');
-      const { top, left, width } = dialog.getBoundingClientRect();
-      dialog.classList.remove('measuring');
+      anchor.hidden = false;
+      const { top, left, width } = anchor.getBoundingClientRect();
+      anchor.hidden = true;
 
-      // Under `hidden` the dialog has no box, and keeps the place it had.
+      // Under the host's `hidden` nothing has a box, and the dialog keeps the
+      // place it had.
       if (width > 0) {
-        dialog.style.setProperty('--_anchored-top', `${top}px`);
-        dialog.style.setProperty('--_anchored-left', `${left}px`);
+        dialog.style.setProperty('--_anchor-top', `${top}px`);
+        dialog.style.setProperty('--_anchor-center', `${left}px`);
       }
     };
 

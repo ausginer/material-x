@@ -1,0 +1,525 @@
+Readings of the view's element for the anchor, with its box only during a read and with a box that it keeps, for #770.
+Read 2026-12-15 on material-x/search-view-window-1, with the implementation over d7be3ac4b.
+The probe is ../probes/kept-box.browser.test.ts.txt. It was copied to packages/material-x/tests/search/ and run once per engine with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. The window is 1280x720.
+The lines and the times are those of kept-element.txt.
+
+== chromium
+# Chrome/158.0.0.0 Safari/537.36
+ltr | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | before | the same, with its box between reads: bar 600,200 read 600,200 ok
+ltr | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | after | the same, with its box between reads: bar 600,200 read 600,200 ok
+ltr | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+ltr | in the page | twice | the same, with its box between reads: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | a kept fixed element: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | the same, with its box between reads: bar 450,200 read 450,200 ok
+ltr | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+ltr | in the page | read between | the same, with its box between reads: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | the same, with its box between reads: bar 600,310 read 600,400 WRONG
+ltr | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | the same, with its box between reads: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | the same, with its box between reads: bar 600,310 read 600,200 WRONG
+ltr | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | docked | the same, with its box between reads: bar 600,200 read 600,200 ok
+ltr | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | before | the same, with its box between reads: bar 500,50 read 500,50 ok
+ltr | in a pane | after | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | after | the same, with its box between reads: bar 500,50 read 500,50 ok
+ltr | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | the same, with its box between reads: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | a kept fixed element: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | the same, with its box between reads: bar 350,50 read 350,50 ok
+ltr | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | the same, with its box between reads: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | the same, with its box between reads: bar 500,215 read 500,350 WRONG
+ltr | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | the same, with its box between reads: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | the same, with its box between reads: bar 500,215 read 500,50 WRONG
+ltr | in a pane | docked | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | docked | the same, with its box between reads: bar 500,50 read 500,50 ok
+ltr | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | sticky | before | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | before | the same, with its box between reads: bar 624,134 read 624,134 ok
+ltr | sticky | after | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | after | the same, with its box between reads: bar 624,134 read 624,134 ok
+ltr | sticky | twice | a kept fixed element: bar 624,214 read 624,214 ok
+ltr | sticky | twice | the same, with its box between reads: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | a kept fixed element: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | the same, with its box between reads: bar 474,134 read 474,134 ok
+ltr | sticky | read between | a kept fixed element: bar 624,274 read 624,274 ok
+ltr | sticky | read between | the same, with its box between reads: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | the same, with its box between reads: bar 624,244 read 624,334 WRONG
+ltr | sticky | reopened later | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | the same, with its box between reads: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | the same, with its box between reads: bar 624,244 read 624,134 WRONG
+ltr | sticky | docked | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | docked | the same, with its box between reads: bar 624,134 read 624,134 ok
+ltr | transformed | before | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | before | the same, with its box between reads: bar 620,210 read 620,210 ok
+ltr | transformed | after | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | after | the same, with its box between reads: bar 620,210 read 620,210 ok
+ltr | transformed | twice | a kept fixed element: bar 620,290 read 620,290 ok
+ltr | transformed | twice | the same, with its box between reads: bar 620,290 read 620,290 ok
+ltr | transformed | sideways | a kept fixed element: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | the same, with its box between reads: bar 470,210 read 470,210 ok
+ltr | transformed | read between | a kept fixed element: bar 620,350 read 620,350 ok
+ltr | transformed | read between | the same, with its box between reads: bar 620,350 read 620,350 ok
+ltr | transformed | reopened | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | reopened | the same, with its box between reads: bar 620,320 read 620,410 WRONG
+ltr | transformed | reopened later | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | reopened later | the same, with its box between reads: bar 620,320 read 620,320 ok
+ltr | transformed | read twice in a task | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | read twice in a task | the same, with its box between reads: bar 620,320 read 620,210 WRONG
+ltr | transformed | docked | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | docked | the same, with its box between reads: bar 620,210 read 620,210 ok
+rtl | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | before | the same, with its box between reads: bar 600,200 read 600,200 ok
+rtl | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | after | the same, with its box between reads: bar 600,200 read 600,200 ok
+rtl | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+rtl | in the page | twice | the same, with its box between reads: bar 600,280 read 600,280 ok
+rtl | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+rtl | in the page | read between | the same, with its box between reads: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | the same, with its box between reads: bar 600,310 read 600,400 WRONG
+rtl | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | the same, with its box between reads: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | the same, with its box between reads: bar 600,310 read 600,200 WRONG
+rtl | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | docked | the same, with its box between reads: bar 600,200 read 600,200 ok
+rtl | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | before | the same, with its box between reads: bar 500,50 read 500,50 ok
+rtl | in a pane | after | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | after | the same, with its box between reads: bar 500,50 read 500,50 ok
+rtl | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | the same, with its box between reads: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | the same, with its box between reads: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | the same, with its box between reads: bar 500,215 read 500,350 WRONG
+rtl | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | the same, with its box between reads: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | the same, with its box between reads: bar 500,215 read 500,50 WRONG
+rtl | in a pane | docked | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | docked | the same, with its box between reads: bar 500,50 read 500,50 ok
+rtl | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | sticky | before | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | the same, with its box between reads: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | the same, with its box between reads: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | a kept fixed element: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | the same, with its box between reads: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | a kept fixed element: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | the same, with its box between reads: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | the same, with its box between reads: bar 1056,244 read 1056,334 WRONG
+rtl | sticky | reopened later | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | the same, with its box between reads: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | the same, with its box between reads: bar 1056,244 read 1056,134 WRONG
+rtl | sticky | docked | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | docked | the same, with its box between reads: bar 1056,134 read 1056,134 ok
+rtl | transformed | before | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | before | the same, with its box between reads: bar 620,210 read 620,210 ok
+rtl | transformed | after | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | after | the same, with its box between reads: bar 620,210 read 620,210 ok
+rtl | transformed | twice | a kept fixed element: bar 620,290 read 620,290 ok
+rtl | transformed | twice | the same, with its box between reads: bar 620,290 read 620,290 ok
+rtl | transformed | read between | a kept fixed element: bar 620,350 read 620,350 ok
+rtl | transformed | read between | the same, with its box between reads: bar 620,350 read 620,350 ok
+rtl | transformed | reopened | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | reopened | the same, with its box between reads: bar 620,320 read 620,410 WRONG
+rtl | transformed | reopened later | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | reopened later | the same, with its box between reads: bar 620,320 read 620,320 ok
+rtl | transformed | read twice in a task | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | read twice in a task | the same, with its box between reads: bar 620,320 read 620,210 WRONG
+rtl | transformed | docked | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | docked | the same, with its box between reads: bar 620,210 read 620,210 ok
+
+== firefox
+# Firefox/159.0
+ltr | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | before | the same, with its box between reads: bar 600,200 read 600,200 ok
+ltr | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | after | the same, with its box between reads: bar 600,200 read 600,200 ok
+ltr | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+ltr | in the page | twice | the same, with its box between reads: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | a kept fixed element: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | the same, with its box between reads: bar 450,200 read 450,200 ok
+ltr | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+ltr | in the page | read between | the same, with its box between reads: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | the same, with its box between reads: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | the same, with its box between reads: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | the same, with its box between reads: bar 600,310 read 600,200 WRONG
+ltr | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | docked | the same, with its box between reads: bar 600,200 read 600,200 ok
+ltr | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | before | the same, with its box between reads: bar 500,50 read 500,50 ok
+ltr | in a pane | after | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | after | the same, with its box between reads: bar 500,50 read 500,50 ok
+ltr | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | the same, with its box between reads: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | a kept fixed element: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | the same, with its box between reads: bar 350,50 read 350,50 ok
+ltr | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | the same, with its box between reads: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | the same, with its box between reads: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | the same, with its box between reads: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | the same, with its box between reads: bar 500,215 read 500,50 WRONG
+ltr | in a pane | docked | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | docked | the same, with its box between reads: bar 500,50 read 500,50 ok
+ltr | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | sticky | before | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | before | the same, with its box between reads: bar 624,134 read 624,134 ok
+ltr | sticky | after | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | after | the same, with its box between reads: bar 624,134 read 624,134 ok
+ltr | sticky | twice | a kept fixed element: bar 624,214 read 624,214 ok
+ltr | sticky | twice | the same, with its box between reads: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | a kept fixed element: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | the same, with its box between reads: bar 474,134 read 474,134 ok
+ltr | sticky | read between | a kept fixed element: bar 624,274 read 624,274 ok
+ltr | sticky | read between | the same, with its box between reads: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | the same, with its box between reads: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | the same, with its box between reads: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | the same, with its box between reads: bar 624,244 read 624,134 WRONG
+ltr | sticky | docked | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | docked | the same, with its box between reads: bar 624,134 read 624,134 ok
+ltr | transformed | before | a kept fixed element: bar 620,210 read 600,200 WRONG
+ltr | transformed | before | the same, with its box between reads: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | a kept fixed element: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | the same, with its box between reads: bar 620,210 read 600,200 WRONG
+ltr | transformed | twice | a kept fixed element: bar 620,290 read 600,280 WRONG
+ltr | transformed | twice | the same, with its box between reads: bar 620,290 read 600,280 WRONG
+ltr | transformed | sideways | a kept fixed element: bar 470,210 read 450,200 WRONG
+ltr | transformed | sideways | the same, with its box between reads: bar 470,210 read 450,200 WRONG
+ltr | transformed | read between | a kept fixed element: bar 620,350 read 600,340 WRONG
+ltr | transformed | read between | the same, with its box between reads: bar 620,350 read 600,340 WRONG
+ltr | transformed | reopened | a kept fixed element: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened | the same, with its box between reads: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened later | a kept fixed element: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened later | the same, with its box between reads: bar 620,320 read 600,310 WRONG
+ltr | transformed | read twice in a task | a kept fixed element: bar 620,320 read 600,310 WRONG
+ltr | transformed | read twice in a task | the same, with its box between reads: bar 620,320 read 600,200 WRONG
+ltr | transformed | docked | a kept fixed element: bar 620,210 read 600,200 WRONG
+ltr | transformed | docked | the same, with its box between reads: bar 620,210 read 600,200 WRONG
+rtl | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | before | the same, with its box between reads: bar 600,200 read 600,200 ok
+rtl | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | after | the same, with its box between reads: bar 600,200 read 600,200 ok
+rtl | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+rtl | in the page | twice | the same, with its box between reads: bar 600,280 read 600,280 ok
+rtl | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+rtl | in the page | read between | the same, with its box between reads: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | the same, with its box between reads: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | the same, with its box between reads: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | the same, with its box between reads: bar 600,310 read 600,200 WRONG
+rtl | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | docked | the same, with its box between reads: bar 600,200 read 600,200 ok
+rtl | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | before | the same, with its box between reads: bar 500,50 read 500,50 ok
+rtl | in a pane | after | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | after | the same, with its box between reads: bar 500,50 read 500,50 ok
+rtl | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | the same, with its box between reads: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | the same, with its box between reads: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | the same, with its box between reads: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | the same, with its box between reads: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | the same, with its box between reads: bar 500,215 read 500,50 WRONG
+rtl | in a pane | docked | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | docked | the same, with its box between reads: bar 500,50 read 500,50 ok
+rtl | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | sticky | before | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | the same, with its box between reads: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | the same, with its box between reads: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | a kept fixed element: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | the same, with its box between reads: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | a kept fixed element: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | the same, with its box between reads: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | the same, with its box between reads: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | the same, with its box between reads: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | the same, with its box between reads: bar 1056,244 read 1056,134 WRONG
+rtl | sticky | docked | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | docked | the same, with its box between reads: bar 1056,134 read 1056,134 ok
+rtl | transformed | before | a kept fixed element: bar 620,210 read 600,200 WRONG
+rtl | transformed | before | the same, with its box between reads: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | a kept fixed element: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | the same, with its box between reads: bar 620,210 read 600,200 WRONG
+rtl | transformed | twice | a kept fixed element: bar 620,290 read 600,280 WRONG
+rtl | transformed | twice | the same, with its box between reads: bar 620,290 read 600,280 WRONG
+rtl | transformed | read between | a kept fixed element: bar 620,350 read 600,340 WRONG
+rtl | transformed | read between | the same, with its box between reads: bar 620,350 read 600,340 WRONG
+rtl | transformed | reopened | a kept fixed element: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened | the same, with its box between reads: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened later | a kept fixed element: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened later | the same, with its box between reads: bar 620,320 read 600,310 WRONG
+rtl | transformed | read twice in a task | a kept fixed element: bar 620,320 read 600,310 WRONG
+rtl | transformed | read twice in a task | the same, with its box between reads: bar 620,320 read 600,200 WRONG
+rtl | transformed | docked | a kept fixed element: bar 620,210 read 600,200 WRONG
+rtl | transformed | docked | the same, with its box between reads: bar 620,210 read 600,200 WRONG
+
+== webkit
+# Version/27.2 Safari/605.1.15
+ltr | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | before | the same, with its box between reads: bar 600,200 read 600,200 ok
+ltr | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | after | the same, with its box between reads: bar 600,200 read 600,200 ok
+ltr | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+ltr | in the page | twice | the same, with its box between reads: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | a kept fixed element: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | the same, with its box between reads: bar 450,200 read 450,200 ok
+ltr | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+ltr | in the page | read between | the same, with its box between reads: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | the same, with its box between reads: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | reopened later | the same, with its box between reads: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+ltr | in the page | read twice in a task | the same, with its box between reads: bar 600,310 read 600,200 WRONG
+ltr | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+ltr | in the page | docked | the same, with its box between reads: bar 600,200 read 600,200 ok
+ltr | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | before | the same, with its box between reads: bar 500,50 read 500,50 ok
+ltr | in a pane | after | a kept fixed element: bar 500,50 read 500,50 ok
+ltr | in a pane | after | the same, with its box between reads: bar 500,50 read 500,50 ok
+ltr | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | the same, with its box between reads: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | a kept fixed element: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | the same, with its box between reads: bar 350,50 read 350,50 ok
+ltr | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | the same, with its box between reads: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | the same, with its box between reads: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened later | the same, with its box between reads: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+ltr | in a pane | read twice in a task | the same, with its box between reads: bar 500,215 read 500,215 ok
+ltr | in a pane | docked | a kept fixed element: bar 500,150 read 500,150 ok
+ltr | in a pane | docked | the same, with its box between reads: bar 500,150 read 500,150 ok
+ltr | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened later | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read twice in a task | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | docked | the same, with its box between reads: bar 600,104 read 600,104 ok
+ltr | sticky | before | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | before | the same, with its box between reads: bar 624,134 read 624,134 ok
+ltr | sticky | after | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | after | the same, with its box between reads: bar 624,134 read 624,134 ok
+ltr | sticky | twice | a kept fixed element: bar 624,214 read 624,214 ok
+ltr | sticky | twice | the same, with its box between reads: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | a kept fixed element: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | the same, with its box between reads: bar 474,134 read 474,134 ok
+ltr | sticky | read between | a kept fixed element: bar 624,274 read 624,274 ok
+ltr | sticky | read between | the same, with its box between reads: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | the same, with its box between reads: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | reopened later | the same, with its box between reads: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | a kept fixed element: bar 624,244 read 624,244 ok
+ltr | sticky | read twice in a task | the same, with its box between reads: bar 624,244 read 624,134 WRONG
+ltr | sticky | docked | a kept fixed element: bar 624,134 read 624,134 ok
+ltr | sticky | docked | the same, with its box between reads: bar 624,134 read 624,134 ok
+ltr | transformed | before | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | before | the same, with its box between reads: bar 620,210 read 620,210 ok
+ltr | transformed | after | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | after | the same, with its box between reads: bar 620,210 read 620,210 ok
+ltr | transformed | twice | a kept fixed element: bar 620,290 read 620,290 ok
+ltr | transformed | twice | the same, with its box between reads: bar 620,290 read 620,290 ok
+ltr | transformed | sideways | a kept fixed element: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | the same, with its box between reads: bar 470,210 read 470,210 ok
+ltr | transformed | read between | a kept fixed element: bar 620,350 read 620,350 ok
+ltr | transformed | read between | the same, with its box between reads: bar 620,350 read 620,350 ok
+ltr | transformed | reopened | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | reopened | the same, with its box between reads: bar 620,320 read 620,320 ok
+ltr | transformed | reopened later | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | reopened later | the same, with its box between reads: bar 620,320 read 620,320 ok
+ltr | transformed | read twice in a task | a kept fixed element: bar 620,320 read 620,320 ok
+ltr | transformed | read twice in a task | the same, with its box between reads: bar 620,320 read 620,210 WRONG
+ltr | transformed | docked | a kept fixed element: bar 620,210 read 620,210 ok
+ltr | transformed | docked | the same, with its box between reads: bar 620,210 read 620,210 ok
+rtl | in the page | before | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | before | the same, with its box between reads: bar 600,200 read 600,200 ok
+rtl | in the page | after | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | after | the same, with its box between reads: bar 600,200 read 600,200 ok
+rtl | in the page | twice | a kept fixed element: bar 600,280 read 600,280 ok
+rtl | in the page | twice | the same, with its box between reads: bar 600,280 read 600,280 ok
+rtl | in the page | read between | a kept fixed element: bar 600,340 read 600,340 ok
+rtl | in the page | read between | the same, with its box between reads: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | the same, with its box between reads: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | reopened later | the same, with its box between reads: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | a kept fixed element: bar 600,310 read 600,310 ok
+rtl | in the page | read twice in a task | the same, with its box between reads: bar 600,310 read 600,200 WRONG
+rtl | in the page | docked | a kept fixed element: bar 600,200 read 600,200 ok
+rtl | in the page | docked | the same, with its box between reads: bar 600,200 read 600,200 ok
+rtl | in a pane | before | a kept fixed element: bar 500,50 read 500,50 ok
+rtl | in a pane | before | the same, with its box between reads: bar 500,50 read 500,50 ok
+rtl | in a pane | after | a kept fixed element: bar 500,150 read 500,50 WRONG
+rtl | in a pane | after | the same, with its box between reads: bar 500,50 read 500,50 ok
+rtl | in a pane | twice | a kept fixed element: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | the same, with its box between reads: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | a kept fixed element: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | the same, with its box between reads: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | the same, with its box between reads: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened later | the same, with its box between reads: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | a kept fixed element: bar 500,215 read 500,215 ok
+rtl | in a pane | read twice in a task | the same, with its box between reads: bar 500,215 read 500,215 ok
+rtl | in a pane | docked | a kept fixed element: bar 500,150 read 500,150 ok
+rtl | in a pane | docked | the same, with its box between reads: bar 500,150 read 500,150 ok
+rtl | in a fixed app bar | before | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened later | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read twice in a task | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | a kept fixed element: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | docked | the same, with its box between reads: bar 600,104 read 600,104 ok
+rtl | sticky | before | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | the same, with its box between reads: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | the same, with its box between reads: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | a kept fixed element: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | the same, with its box between reads: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | a kept fixed element: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | the same, with its box between reads: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | the same, with its box between reads: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened later | the same, with its box between reads: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | a kept fixed element: bar 1056,244 read 1056,244 ok
+rtl | sticky | read twice in a task | the same, with its box between reads: bar 1056,244 read 1056,134 WRONG
+rtl | sticky | docked | a kept fixed element: bar 1056,134 read 1056,134 ok
+rtl | sticky | docked | the same, with its box between reads: bar 1056,134 read 1056,134 ok
+rtl | transformed | before | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | before | the same, with its box between reads: bar 620,210 read 620,210 ok
+rtl | transformed | after | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | after | the same, with its box between reads: bar 620,210 read 620,210 ok
+rtl | transformed | twice | a kept fixed element: bar 620,290 read 620,290 ok
+rtl | transformed | twice | the same, with its box between reads: bar 620,290 read 620,290 ok
+rtl | transformed | read between | a kept fixed element: bar 620,350 read 620,350 ok
+rtl | transformed | read between | the same, with its box between reads: bar 620,350 read 620,350 ok
+rtl | transformed | reopened | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | reopened | the same, with its box between reads: bar 620,320 read 620,320 ok
+rtl | transformed | reopened later | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | reopened later | the same, with its box between reads: bar 620,320 read 620,320 ok
+rtl | transformed | read twice in a task | a kept fixed element: bar 620,320 read 620,320 ok
+rtl | transformed | read twice in a task | the same, with its box between reads: bar 620,320 read 620,210 WRONG
+rtl | transformed | docked | a kept fixed element: bar 620,210 read 620,210 ok
+rtl | transformed | docked | the same, with its box between reads: bar 620,210 read 620,210 ok
