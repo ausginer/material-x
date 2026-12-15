@@ -1526,6 +1526,22 @@ describe('mx-select outlined label and notch (#748)', () => {
     expect(getValueStart(long!)).toBeCloseTo(getValueStart(short!), 1);
   });
 
+  it('should place the value where the filled select does when its notch ends past its edge', async () => {
+    const init = { label: LONG_LABEL, value: 'Apple' };
+    const outlined = createOutlined(init, '200px');
+    const filled = createSelect(init);
+    filled.style.inlineSize = '200px';
+    await nextPaint();
+
+    const notch = containerOf(outlined).children[1]!;
+
+    expect(notch.getBoundingClientRect().right).toBeGreaterThan(
+      outlined.getBoundingClientRect().right,
+    );
+    expect(getValueStart(outlined)).toBeCloseTo(getValueStart(filled), 1);
+    expect(getValueEnd(outlined)).toBeCloseTo(getValueEnd(filled), 1);
+  });
+
   it('should have room for the label at rest before the arrow when its content gives its width', async () => {
     const select = createOutlined({ label: 'A label at rest' }, 'max-content');
     await nextPaint();

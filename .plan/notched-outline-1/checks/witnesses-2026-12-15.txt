@@ -108,3 +108,54 @@ text-field/multiline-text-field 5365 => 5354
 text-field/text-field 11363 => 11391
 complete 54717 => 54667
 The other rows move by -41 to +24, because the private properties' short names are numbered anew.
+
+== The rows that property 3 gained at #748 r4, in Chromium, Firefox and WebKit
+tests/text-field/text-field.browser.test.ts tests/select/select.browser.test.ts -t when.its.notch.ends.past.its.edge
+branch, with the source of 14130af21, which is that of e71dad413:
+chromium
+Test Files  2 passed (2)
+Tests  3 passed | 200 skipped (203)
+firefox
+Test Files  2 passed (2)
+Tests  3 passed | 200 skipped (203)
+webkit
+Test Files  2 passed (2)
+Tests  3 passed | 200 skipped (203)
+main:
+chromium
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser (chromium)| tests/select/select.browser.test.ts:1529 > mx-select outlined label and notch (#748) > should place the value where the filled select does when its notch ends past its edge
+AssertionError: expected -10.96875 to be close to 52, received difference is 62.96875, but expected 0.05
+❯ tests/select/select.browser.test.ts:1542:35
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:864 > mx-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:864 > mx-multiline-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+AssertionError: expected -122.828125 to be close to 16, received difference is 138.828125, but expected 0.05
+❯ tests/text-field/text-field.browser.test.ts:882:43
+Test Files  2 failed (2)
+Tests  3 failed | 200 skipped (203)
+firefox
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser/firefox (firefox)| tests/select/select.browser.test.ts:1529 > mx-select outlined label and notch (#748) > should place the value where the filled select does when its notch ends past its edge
+AssertionError: expected -10.933334350585938 to be close to 52, received difference is 62.93333435058594, but expected 0.05
+❯ tests/select/select.browser.test.ts:1542:35
+FAIL  |browser/firefox (firefox)| tests/text-field/text-field.browser.test.ts:864 > mx-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+FAIL  |browser/firefox (firefox)| tests/text-field/text-field.browser.test.ts:864 > mx-multiline-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+AssertionError: expected -122.75 to be close to 16, received difference is 138.75, but expected 0.05
+❯ tests/text-field/text-field.browser.test.ts:882:43
+Test Files  2 failed (2)
+Tests  3 failed | 200 skipped (203)
+webkit
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  |browser/webkit (webkit)| tests/select/select.browser.test.ts:1529 > mx-select outlined label and notch (#748) > should place the value where the filled select does when its notch ends past its edge
+AssertionError: expected -10.984375 to be close to 52, received difference is 62.984375, but expected 0.05
+❯ tests/select/select.browser.test.ts:1542:35
+FAIL  |browser/webkit (webkit)| tests/text-field/text-field.browser.test.ts:864 > mx-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+FAIL  |browser/webkit (webkit)| tests/text-field/text-field.browser.test.ts:864 > mx-multiline-text-field outlined label and notch (#748) > should place the value where the filled field does when its notch ends past its edge
+AssertionError: expected -122.828125 to be close to 16.015625, received difference is 138.84375, but expected 0.05
+❯ tests/text-field/text-field.browser.test.ts:882:43
+Test Files  2 failed (2)
+Tests  3 failed | 200 skipped (203)
+The two text fields fail with one error, which the reporter prints once.
+branch, both files whole, in Chromium:
+Test Files  2 passed (2)
+Tests  202 passed | 1 skipped (203)

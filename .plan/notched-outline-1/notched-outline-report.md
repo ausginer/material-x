@@ -1,15 +1,17 @@
 # The outlined field's notch without a script: the report
 
-**Implemented 2026-12-15 by the implementer, on `material-x/notched-outline-1`,** on the coordinator's task for #748 r3, decisions at `cbb7c627d`, from `origin/main` at `d6ff2dd99`. The design starts from the [ruling](https://github.com/ausginer/material-x/blob/53e452d95/.plan/site-components-1/notched-outline-ruling.md) at `53e452d95`. The readings are in [`witnesses-2026-12-15.txt`](checks/witnesses-2026-12-15.txt) and [`notch-compare-2026-12-15.txt`](checks/notch-compare-2026-12-15.txt).
+**Implemented 2026-12-15 by the implementer, on `material-x/notched-outline-1`,** on the coordinator's task for #748 r3, decisions at `cbb7c627d`, from `origin/main` at `d6ff2dd99`. The rows that r4 adds followed on the same day. The design starts from the [ruling](https://github.com/ausginer/material-x/blob/53e452d95/.plan/site-components-1/notched-outline-ruling.md) at `53e452d95`. The readings are in [`witnesses-2026-12-15.txt`](checks/witnesses-2026-12-15.txt) and [`notch-compare-2026-12-15.txt`](checks/notch-compare-2026-12-15.txt).
 
-## For the architect: a case of property 4
+## A field narrower than its notch: the architect's ruling
 
-**A field narrower than its own notch doesn't draw as at `cbb7c627d`.** The notch is then wider than the field, because the label at its populated scale is. On main, the notch widened the input's columns past the field's edge. Now they end at the field's padding, as the filled field's do. Property 4 says that an element with less room than its label needs draws as before, and property 3 lists the columns that the label and the notch don't widen, without the input's. Keeping main's drawing would move the suffix, the trailing icon and the arrow, which property 3 forbids. The differences that were read, in the three engines:
+**The drawing at `e71dad413` stands,** and so does the `0%` column. The architect's [ruling](narrow-field-ruling.md) settles the case that this section returned, and #748 r4 has it: an outlined element whose notch ends past its edge has the columns of the filled element with the same content (property 3), and property 4 names what moves by it. The production code doesn't change.
+
+The notch is wider than such a field, because the label at its populated scale is. On main, the notch widened the input's columns past the field's edge. Now they end at the field's padding, as the filled field's do. The differences that were read, in the three engines:
 
 - In a populated field 60px wide, the value is cut at the padding. The multiline field's value wraps more, and the field is 104px high in place of 80px.
 - In a field 200px wide with a label of about 330px and a supporting text, the text wraps inside the field in place of running past its edge. The field is then one line higher in most of these cases.
 
-The ruling's 96 cases have no such field: its narrowest is 80px wide, with a notch that fits.
+**The rows that property 3 gained at r4** are in `text-field.browser.test.ts`, for both text fields, and in `select.browser.test.ts`. Each reads a populated outlined element 200px wide, whose notch ends past its edge, and the filled one with the same content: the value's cell starts and ends at the same places. They pass in Chromium, Firefox and WebKit. With main's source, each fails in the three engines by the cell's end, which is 63px past the filled select's and 139px past the filled field's.
 
 ## What changed
 
@@ -35,7 +37,7 @@ The label's block size is 0. Otherwise a label's line that is taller than the in
 
 ## Limits
 
-- **Firefox and WebKit ran the comparison only,** because the ruling hadn't read a `0%` column in them. The rows there are `verify`'s.
+- **Firefox and WebKit ran the comparison and r4's three rows only.** The comparison ran there because the ruling of `53e452d95` hadn't read a `0%` column in them. The other rows there are `verify`'s.
 - **No visual row ran.** They run on GitHub's runner. The images of an outlined select without a value are expected to change, those of the select and of forced colors.
 - **A font that arrives** wasn't read. The notch follows the label's layout, which the text's change reads.
 - `useResizeObserver` of `@ydinjs/core` has no user in the workspace now. It is public, and this unit leaves it.

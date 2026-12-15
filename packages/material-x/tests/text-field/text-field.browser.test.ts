@@ -812,6 +812,14 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
     );
   }
 
+  /** The inline offset of `part`'s end from the host's end. */
+  function getPartEnd(field: HTMLElement, part: string): number {
+    return (
+      field.getBoundingClientRect().right -
+      getShadowElement(field, `[part=${part}]`).getBoundingClientRect().right
+    );
+  }
+
   it('should fit the notch to the drawn label of a populated field', async () => {
     const [start, end] = getNotchPaddings(
       await renderOutlined({ label: 'Email', value: 'a' }),
@@ -852,6 +860,30 @@ describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
       );
     },
   );
+
+  it('should place the value where the filled field does when its notch ends past its edge', async () => {
+    const init = { label: LONG_LABEL, value: 'a', inlineSize: '200px' };
+    const [outlined, filled] = await Promise.all([
+      renderOutlined(init),
+      renderOutlined({ ...init, isOutlined: false }),
+    ]);
+    const notch = getShadowElement(
+      outlined,
+      '.notched-outline > :nth-child(2)',
+    );
+
+    expect(notch.getBoundingClientRect().right).toBeGreaterThan(
+      outlined.getBoundingClientRect().right,
+    );
+    expect(getPartStart(outlined, 'field')).toBeCloseTo(
+      getPartStart(filled, 'field'),
+      1,
+    );
+    expect(getPartEnd(outlined, 'field')).toBeCloseTo(
+      getPartEnd(filled, 'field'),
+      1,
+    );
+  });
 
   it('should share the second row between the supporting text and the counter as the filled field does', async () => {
     const read = async (isOutlined: boolean) => {
