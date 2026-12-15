@@ -1,0 +1,31 @@
+#732 third recheck at 8dd7f0be2, slot b, by the reviewer on 2026-12-15: firefox.
+The first four runs are .plan/site-picker-1/probes/recheck-2-remediation-mutations.ts.txt, unchanged. The last two are
+probes/recheck-3-mutations.ts.txt. "|rows|" is Chromium's project.
+The unmutated run's timeouts are Google Fonts' stalls: checks/recheck-3-stalls.txt.
+
+# load before: 5.30 5.54 8.27
+== [firefox] unmutated, each row of PK3 and PK10 20 times
+exit 1; Tests  1 failed | 12 passed | 26 skipped (39)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:882 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible (5th repeat, 6th repeat, 7th repeat, 8th repeat)
+Error: Test timed out in 30000ms.
+== [firefox] M-open: .keyed removed on toggle, not on beforetoggle
+exit 1; Tests  1 failed | 5 passed | 33 skipped (39)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:844 > PK10: swatches > should keep the ring of an arrow key that comes before the opening's toggle
+AssertionError: expected [ true, 'none' ] to deeply equal [ true, 'solid' ]
+== [firefox] M-close: the popover's beforetoggle doesn't remove .keyed
+exit 1; Tests  1 failed | 5 passed | 33 skipped (39)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:882 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+AssertionError: expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+== [firefox] M-pointer: the press doesn't remove .keyed
+exit 1; Tests  1 failed | 5 passed | 33 skipped (39)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:906 > PK10: swatches > should draw no focus ring on a swatch that a pointer chooses after an arrow key
+AssertionError: expected [ true, 'solid' ] to deeply equal [ true, 'none' ]
+== [firefox] M-expanded: the popover's toggle doesn't set aria-expanded
+exit 1; Tests  1 failed | 6 passed | 32 skipped (39)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:384 > PK3: the popover > should open in the top layer, set aria-expanded and focus the selected swatch
+AssertionError: expected 'false' to be 'true' // Object.is equality
+== [firefox] M-keyed: an arrow key adds no .keyed
+exit 1; Tests  1 failed | 5 passed | 33 skipped (39)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:844 > PK10: swatches > should keep the ring of an arrow key that comes before the opening's toggle
+AssertionError: expected [ true, 'none' ] to deeply equal [ true, 'solid' ]
+# load after: 7.08 5.81 6.41

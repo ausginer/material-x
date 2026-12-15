@@ -1,0 +1,33 @@
+import { appendFileSync } from 'node:fs';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { ENGINE, DIST, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => { [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]); });
+afterAll(async () => { await Promise.all([browser.close(), server.close()]); });
+
+it('P15', async () => {
+  const delays: string[] = [];
+  for (let i = 0; i < 12; i++) {
+    const page = await openPage(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+    await page.goto(server.url + 'components/');
+    await waitForChrome(page);
+    await page.evaluate(() => {
+      const w = window as unknown as { shown?: number; toggled?: number; frames: number };
+      w.frames = 0;
+      const show = HTMLElement.prototype.showPopover;
+      HTMLElement.prototype.showPopover = function (this: HTMLElement, ...args: []) { w.shown = performance.now(); const count = () => { if (w.toggled === undefined) { w.frames++; requestAnimationFrame(count); } }; requestAnimationFrame(count); return show.apply(this, args); };
+      document.querySelector('#picker')!.addEventListener('toggle', () => { w.toggled ??= performance.now(); });
+    });
+    await page.locator('mx-icon-button.palette').click();
+    await page.waitForFunction(() => (window as unknown as { toggled?: number }).toggled !== undefined, undefined, { timeout: 10000 });
+    const r = await page.evaluate(() => { const w = window as unknown as { shown: number; toggled: number; frames: number }; return [Math.round(w.toggled - w.shown), w.frames]; });
+    delays.push(r[0] + 'ms/' + r[1] + 'f');
+    await page.context().close();
+  }
+  appendFileSync(process.env['PROBE_OUT']!, 'PROBE [' + ENGINE + '] P15 showPopover to toggle (ms/frames), fresh pages: ' + delays.join(' ') + '\n');
+  expect(true).toBe(true);
+}, 400_000);

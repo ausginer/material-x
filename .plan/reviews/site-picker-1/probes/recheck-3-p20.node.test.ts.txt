@@ -1,0 +1,41 @@
+/*
+ * The third recheck's P20: 400 loads of /components/ in fresh contexts, with
+ * each request's time. It logs each load over 3 s with its slowest requests.
+ * Copied into packages/site/tests/rows/, run in one engine, and removed.
+ */
+import { appendFileSync } from 'node:fs';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => { [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]); });
+afterAll(async () => { await Promise.all([browser.close(), server.close()]); });
+const log = (text: string) => appendFileSync(process.env['PROBE_OUT']!, `PROBE [${ENGINE}] ${text}\n`);
+
+it('P20', async () => {
+  let slow = 0;
+  const hosts: Record<string, number> = {};
+  for (let i = 0; i < 400; i++) {
+    const page = await openPage(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+    const started = new Map<unknown, number>();
+    const times: Array<readonly [number, string]> = [];
+    page.on('request', (request) => { started.set(request, performance.now()); hosts[new URL(request.url()).host.replace(/:.*/u, '')] = (hosts[new URL(request.url()).host.replace(/:.*/u, '')] ?? 0) + 1; });
+    const end = (request: { url(): string }) => { times.push([Math.round(performance.now() - started.get(request)!), request.url().slice(0, 70)]); started.delete(request); };
+    page.on('requestfinished', end);
+    page.on('requestfailed', end);
+    const from = performance.now();
+    const outcome = await page.goto(server.url + 'components/', { timeout: 60_000 }).then(() => 'loaded', () => 'timed out at 60 s');
+    const ms = Math.round(performance.now() - from);
+    if (ms > 3000) {
+      slow += 1;
+      const pending = [...started].map(([request, at]) => [Math.round(performance.now() - at), (request as { url(): string }).url().slice(0, 70) + ' (pending)'] as const);
+      log(`P20 load ${i}: ${ms} ms, ${outcome}; slowest: ${JSON.stringify([...times, ...pending].sort((a, b) => b[0] - a[0]).slice(0, 3))}`);
+    }
+    await page.context().close();
+  }
+  log(`P20 ${slow}/400 loads over 3 s; requests by host ${JSON.stringify(hosts)}`);
+  expect(true).toBe(true);
+}, 3_000_000);

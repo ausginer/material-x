@@ -1,0 +1,35 @@
+---
+import { SEEDS, VARIANTS } from '../theme/seeds.ts';
+
+/*
+ * The picker's controls, which the popover holds (`repo:RD-170` property 8).
+ * The picker's script sets their state when it loads.
+ */
+---
+
+<div class="controls">
+  <div class="seeds" role="radiogroup" aria-label="Seed colour">
+    {SEEDS.map(({ id, name, hex }) => (
+      <label class="swatch" style={`--seed: ${hex}`}>
+        <input
+          type="radio"
+          name="seed"
+          value={id}
+          aria-label={`${name} seed ${hex}`}
+        />
+        <span class="shape" />
+        <mx-icon aria-hidden="true">check</mx-icon>
+      </label>
+    ))}
+  </div>
+  <mx-connected-button-group aria-label="Scheme">
+    {VARIANTS.map(({ id, label }) => (
+      <mx-switch-button value={id}>{label}</mx-switch-button>
+    ))}
+  </mx-connected-button-group>
+  <label class="dark">
+    <mx-switch />
+    Dark
+  </label>
+  <p class="selection" />
+</div>

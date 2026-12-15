@@ -1,0 +1,6 @@
+vitest run -c vitest.config.ts 
+ RUN  v5.1.0 /workspaces/worktrees/g/packages/site
+ Test Files  12 passed (12)
+      Tests  329 passed (329)
+   Start at  23:41:49
+   Duration  173.81s (tests 96%, import 4%)

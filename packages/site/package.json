@@ -22,6 +22,7 @@
     "@astrojs/check": "0.9.12",
     "@astrojs/compiler-rs": "0.5.3",
     "@astrojs/markdown-satteri": "0.4.10",
+    "@material/material-color-utilities": "0.4.0",
     "@types/pngjs": "6.0.5",
     "@ydinjs/tproc": "0.1.0",
     "astro": "7.4.13",

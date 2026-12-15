@@ -1,0 +1,30 @@
+#732 third recheck at 8dd7f0be2, slot b, by the reviewer on 2026-12-15: chromium.
+The first four runs are .plan/site-picker-1/probes/recheck-2-remediation-mutations.ts.txt, unchanged. The last two are
+probes/recheck-3-mutations.ts.txt. "|rows|" is Chromium's project.
+An earlier Chromium run isn't kept: it outlived its time limit, and the next engine's run started on the same tree.
+
+# load before: 6.69 9.46 10.68
+== [chromium] unmutated, each row of PK3 and PK10 20 times
+exit 0; Tests  13 passed | 26 skipped (39)
+
+== [chromium] M-open: .keyed removed on toggle, not on beforetoggle
+exit 1; Tests  1 failed | 5 passed | 33 skipped (39)
+FAIL  |rows| tests/rows/picker.node.test.ts:844 > PK10: swatches > should keep the ring of an arrow key that comes before the opening's toggle
+AssertionError: expected [ true, 'none' ] to deeply equal [ true, 'solid' ]
+== [chromium] M-close: the popover's beforetoggle doesn't remove .keyed
+exit 1; Tests  1 failed | 5 passed | 33 skipped (39)
+FAIL  |rows| tests/rows/picker.node.test.ts:882 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+AssertionError: expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+== [chromium] M-pointer: the press doesn't remove .keyed
+exit 1; Tests  1 failed | 5 passed | 33 skipped (39)
+FAIL  |rows| tests/rows/picker.node.test.ts:906 > PK10: swatches > should draw no focus ring on a swatch that a pointer chooses after an arrow key
+AssertionError: expected [ true, 'solid' ] to deeply equal [ true, 'none' ]
+== [chromium] M-expanded: the popover's toggle doesn't set aria-expanded
+exit 1; Tests  1 failed | 6 passed | 32 skipped (39)
+FAIL  |rows| tests/rows/picker.node.test.ts:384 > PK3: the popover > should open in the top layer, set aria-expanded and focus the selected swatch
+AssertionError: expected 'false' to be 'true' // Object.is equality
+== [chromium] M-keyed: an arrow key adds no .keyed
+exit 1; Tests  1 failed | 5 passed | 33 skipped (39)
+FAIL  |rows| tests/rows/picker.node.test.ts:844 > PK10: swatches > should keep the ring of an arrow key that comes before the opening's toggle
+AssertionError: expected [ true, 'none' ] to deeply equal [ true, 'solid' ]
+# load after: 5.16 8.38 10.59

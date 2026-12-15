@@ -1,0 +1,16 @@
+#732 second recheck at 72c0e5909, slot b, by the reviewer on 2026-12-14.
+== Unmutated, chromium, from packages/site: MX_TEST_ENGINES=chromium aube exec just test tests/rows/picker.node.test.ts
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+
+== CI: verify run 49314907582 on 72c0e5909a4e6cd99c2235bc4559e6a1ae040e5f success
+chromium:
+ ✓  rows/site  tests/rows/picker.node.test.ts (38 tests) 19735ms
+ Test Files  375 passed (375)
+firefox:
+ ✓  rows/site/firefox  tests/rows/picker.node.test.ts (38 tests) 22097ms
+ Test Files  266 passed | 1 skipped (267)
+webkit:
+ ✓  rows/site/webkit  tests/rows/picker.node.test.ts (38 tests) 18047ms
+ Test Files  265 passed | 2 skipped (267)
+scope, static, docs, measurements, system-deps: success; records, deploy: skipped.

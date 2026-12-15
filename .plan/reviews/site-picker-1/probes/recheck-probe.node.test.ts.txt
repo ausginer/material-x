@@ -1,0 +1,95 @@
+/*
+ * The recheck's probe (review of #732 at 100a421e6): whether the seeds' .keyed
+ * outlives the popover, so that a swatch that the popover's opening focuses
+ * after a press of the palette icon draws the ring. Copied into
+ * packages/site/tests/rows/ as recheck-probe.node.test.ts, run in one engine,
+ * and removed.
+ */
+import { appendFileSync } from 'node:fs';
+import type { Browser, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+
+beforeAll(async () => {
+  [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]);
+});
+
+afterAll(async () => {
+  await Promise.all([browser.close(), server.close()]);
+});
+
+function log(name: string, value: unknown): void {
+  appendFileSync(process.env['PROBE_OUT']!, `PROBE [${ENGINE}] ${name}: ${JSON.stringify(value)}\n`);
+}
+
+function read(page: Page): Promise<unknown> {
+  return page.evaluate(() => {
+    const focused = document.activeElement as HTMLElement;
+    const label = focused.closest('label');
+    return {
+      open: document.querySelector('#picker')!.matches(':popover-open'),
+      focused: `${focused.localName}.${focused.getAttribute('value') ?? focused.getAttribute('class') ?? ''}`,
+      focusVisible: focused.matches(':focus-visible'),
+      keyed: document.querySelector('#picker .seeds')?.classList.contains('keyed') ?? null,
+      labelOutline: label ? getComputedStyle(label).outlineStyle : null,
+    };
+  });
+}
+
+async function press(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+  await page.waitForFunction(() => document.activeElement?.localName === 'input');
+}
+
+async function closed(page: Page): Promise<void> {
+  await page.waitForFunction(() => !document.querySelector('#picker')!.matches(':popover-open'));
+}
+
+async function withPage(run: (page: Page) => Promise<void>): Promise<void> {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+  try {
+    await page.goto(`${server.url}components/`);
+    await waitForChrome(page);
+    await run(page);
+  } finally {
+    await page.context().close();
+  }
+}
+
+describe('recheck probe', () => {
+  it('P11: a press reopens the popover after an arrow key', async () => {
+    await withPage(async (page) => {
+      const steps: unknown[] = [];
+      await press(page);
+      steps.push(['press: opened', await read(page)]);
+      await page.keyboard.press('ArrowRight');
+      steps.push(['ArrowRight', await read(page)]);
+      await page.keyboard.press('Escape');
+      await closed(page);
+      steps.push(['Escape', await read(page)]);
+      await press(page);
+      steps.push(['press: reopened', await read(page)]);
+      log('P11 Escape', steps);
+    });
+
+    await withPage(async (page) => {
+      const steps: unknown[] = [];
+      await press(page);
+      await page.keyboard.press('ArrowRight');
+      steps.push(['ArrowRight', await read(page)]);
+      await page.mouse.click(20, 780);
+      await closed(page);
+      steps.push(['press outside', await read(page)]);
+      await press(page);
+      steps.push(['press: reopened', await read(page)]);
+      log('P11 press outside', steps);
+    });
+
+    expect(true).toBe(true);
+  });
+});
