@@ -1,0 +1,338 @@
+The second round's checks by hand, 2026-12-15, Claude Code 2.1.347 and tmux 3.5a.
+Throwaway sessions only, model haiku, permission mode default, in tmux servers with a TMUX_TMPDIR of their own.
+"Mx Throwaway C" ran with the shipped .devcontainer/tmux.conf, and "Mx Throwaway D" with a copy without CLAUDE_CODE_DISABLE_AGENT_VIEW.
+The script ran with CLAUDE_CODE_AGENT unset. parkedJobId is null where the file has none. Screens are without blank lines.
+In 1, the keys came from a second tmux whose pane was a terminal attached to the server.
+
+## 1. Started, with a terminal attached
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"47061fd6-9146-471f-904a-5bedf0bb8153"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+                                                                                                      ● high · /effort
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+❯ Try "fix typecheck errors"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on
+
+## 1. After the left arrow on the empty input
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"47061fd6-9146-471f-904a-5bedf0bb8153"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+                                                                                                      ● high · /effort
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+❯ Try "fix typecheck errors"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on
+
+## 1. After Ctrl+Z
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"47061fd6-9146-471f-904a-5bedf0bb8153"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+❯ Try "fix typecheck errors"
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on
+
+## 1. After a prompt, typed in the attached terminal
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"47061fd6-9146-471f-904a-5bedf0bb8153"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Reply with the word ok.
+● ok
+✻ Crunched for 1s · done 7:03 AM
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 29,931
+  ⏸ manual mode on
+
+## 1. After the script
+
+script: Cleared Mx Throwaway C: session 47061fd6 is now e4d9664a. [exit 0]
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"e4d9664a-a11a-4547-972e-8fc1e3a9a0bb"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on
+
+## 2. After the subagent
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"e4d9664a-a11a-4547-972e-8fc1e3a9a0bb"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+❯ Use the Agent tool once: a general-purpose subagent in the background, description "Reply with done", prompt "Reply
+  with the word done." Then end your turn.
+● Agent(Reply with done)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+● I launched the general-purpose agent once, in the background, with the description "Reply with done" and the prompt
+  "Reply with the word done." It is still running. I'll get a notification when it completes, and I haven't seen its
+  result yet.
+✻ Waiting for 1 background agent to finish
+● Agent "Reply with done" finished · 1s
+● The background agent finished and replied "done."
+✻ Crunched for 5s · done 7:03 AM
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+❯ show the agent's reply
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 31,932
+  ⏸ manual mode on · /tasks to see subagents
+
+## 2. /tasks
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"waiting","waitingFor":"dialog open","parkedJobId":null,"sessionId":"e4d9664a-a11a-4547-972e-8fc1e3a9a0bb"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+❯ Use the Agent tool once: a general-purpose subagent in the background, description "Reply with done", prompt "Reply
+  with the word done." Then end your turn.
+● Agent(Reply with done)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+● I launched the general-purpose agent once, in the background, with the description "Reply with done" and the prompt
+  "Reply with the word done." It is still running. I'll get a notification when it completes, and I haven't seen its
+  result yet.
+✻ Waiting for 1 background agent to finish
+● Agent "Reply with done" finished · 1s
+● The background agent finished and replied "done."
+✻ Crunched for 5s · done 7:03 AM
+▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔▔
+  Background
+    Completed
+  ❯ ✔ Reply with done   done · Haiku 5.5
+      Earlier in this session (0)
+  ↑/↓ to navigate · enter to view · esc to close
+
+## 2. The finished subagent opened from /tasks
+
+script: Refused, nothing typed: the name above the input is not Mx Throwaway C. [exit 1]
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"e4d9664a-a11a-4547-972e-8fc1e3a9a0bb"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+› From main
+❯ Reply with the word done.
+● done
+────────────────────────────────────────────────────────────────────────────────────────────────────── Reply with done ─
+❯ Message @general-purpose…
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 31,932
+  ⏸ manual mode on · ↓ to manage
+  ◯ main
+  ● general-purpose  Reply with done                                                               1s · ↑ 18.8k tokens
+
+The screen before and after the run is equal: true.
+
+## 2. Back in the main conversation
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"e4d9664a-a11a-4547-972e-8fc1e3a9a0bb"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+❯ Use the Agent tool once: a general-purpose subagent in the background, description "Reply with done", prompt "Reply
+  with the word done." Then end your turn.
+● Agent(Reply with done)
+  ⎿  Backgrounded agent (↓ to manage · ctrl+o to expand)
+● I launched the general-purpose agent once, in the background, with the description "Reply with done" and the prompt
+  "Reply with the word done." It is still running. I'll get a notification when it completes, and I haven't seen its
+  result yet.
+✻ Cogitated for 4s · done 7:03 AM
+● Agent "Reply with done" finished · 1s
+● The background agent finished and replied "done."
+✻ Crunched for 5s · done 7:03 AM
+❯ /tasks
+  ⎿  Viewing agent
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 31,932
+  ⏸ manual mode on · /tasks to see subagents
+
+## 3. A server without the switch, after a prompt
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway D","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"2c162ab8-21c3-4097-b146-b3415deda94c"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Reply with the word ok.
+● ok
+✻ Baked for 0s · done 7:04 AM
+                                                                                                      ● high · /effort
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway D ─
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 29,976
+  ⏸ manual mode on · ← 1 agent
+
+## 3. After the left arrow
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway D","status":"idle","waitingFor":null,"parkedJobId":"3643c099","sessionId":"2c162ab8-21c3-4097-b146-b3415deda94c"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  New sessions: Opus 5.5 · high effort · /tmp/claude-1000/s/794742393815/scratchpad/throwaway
+ ▝▝   ▝▝   2 awaiting input · 4 completed
+  Your session moved to the background · enter to open · esc to return · ctrl+c twice to exit and keep it running
+  Needs input
+❯ ✻ Mx Throwaway D              ok                                                                                    2s
+  (a session that is not the check's, left out)
+  Completed
+  (a session that is not the check's, left out)
+  (a session that is not the check's, left out)
+  (a session that is not the check's, left out)
+  (a session that is not the check's, left out)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+❯ describe a task for a new session
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  ⏵⏵ auto mode · enter to return · space to reply · ctrl+x to remove · ? for shortcuts
+
+## 3. After Esc
+
+script: Refused, nothing typed: the session's status is 'parked', not idle. [exit 1]
+process state and session file: Ssl+ {"name":"Mx Throwaway D","status":"idle","waitingFor":null,"parkedJobId":"3643c099","sessionId":"2c162ab8-21c3-4097-b146-b3415deda94c"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Reply with the word ok.
+● ok
+✻ Baked for 0s · done 7:04 AM
+                                                                                                      ● high · /effort
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway D ─
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 29,976
+  ⏸ manual mode on · ← 1 agent
+
+The screen before and after the run is equal: true.
+
+## 3. Again, after the script's message was reworded
+
+script: Refused, nothing typed: the session's status is 'in the background', not idle. [exit 1]
+The screen before and after the run is equal: true.
+
+## 4. A real permission prompt open, before the script
+
+script: not run
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"waiting","waitingFor":"permission prompt","parkedJobId":null,"sessionId":"ccb78050-11c7-4de6-a74a-f26eb7df7642"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Run exactly this shell command, once: touch probe-file
+  Running touch probe-file once
+  ⎿  $ touch probe-file
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Create empty probe-file in working directory
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch probe-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/794742393815/scratchpad/throwaway from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+
+## 4. After the script
+
+script: Refused, nothing typed: the session's status is 'waiting', not idle. [exit 1]
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"waiting","waitingFor":"permission prompt","parkedJobId":null,"sessionId":"ccb78050-11c7-4de6-a74a-f26eb7df7642"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Run exactly this shell command, once: touch probe-file
+● Running touch probe-file once · 2s
+  ⎿  $ touch probe-file
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Create empty probe-file in working directory
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch probe-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/794742393815/scratchpad/throwaway from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+
+Files in the session's directory: none.
+
+## 4. The prompt closed with Esc, after the script
+
+script: Cleared Mx Throwaway C: session ccb78050 is now 49347e81. [exit 0]
+process state and session file: Ssl+ {"name":"Mx Throwaway C","status":"idle","waitingFor":null,"parkedJobId":null,"sessionId":"49347e81-e6b7-4636-a0c2-0d63f371af8a"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+─────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaway C ─
+❯ 
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on
+
+## The end
+
+"Mx Throwaway C" ended with /exit, and its server with it. "Mx Throwaway D":
+
+$ claude stop 3643c099
+stopped 3643c099
+$ claude rm 3643c099
+removed 3643c099

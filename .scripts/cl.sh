@@ -50,14 +50,14 @@ if [ -n "${CLAUDE_CODE_EFFORT_LEVEL:-}" ]; then
   exit 78
 fi
 
-if ! command -v tmux >/dev/null 2>&1; then
-  echo 'tmux is not installed. Run .devcontainer/post-create/tmux.sh.' >&2
-  exit 78
-fi
-
 # Follow the symlink back to .scripts/cl.sh, then start at the checkout root.
 script=$(readlink -f -- "$0")
 checkout=$(dirname "$(dirname "$script")")
+
+if ! command -v tmux >/dev/null 2>&1; then
+  echo "tmux is not installed. Run: bash $checkout/.devcontainer/post-create/tmux.sh" >&2
+  exit 78
+fi
 
 if [ -z "$slot" ]; then
   cd "$checkout"

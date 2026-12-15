@@ -64,21 +64,27 @@ session_id() {
 }
 
 # Prints the input of an idle session whose screen shows a one-line input box
-# with the cursor at the input's end. Prints the reason and fails otherwise.
+# under the asked name, with the cursor at the input's end. Prints the reason
+# and fails otherwise.
 #
 # Neither source is enough: the file says `idle` for unsent text, and the
-# screen of a session with a background command looks idle. One tmux command
-# reads the cursor and the screen, so both are from the same moment. The C
-# locale makes awk compare bytes.
+# screen of a session with a background command looks idle. The file also keeps
+# its last state when the session moves to the background, which `parkedJobId`
+# shows, and when the pane shows a subagent. Only the name in the rule above the
+# box says whose input it is.
+#
+# One tmux command reads the cursor and the screen, so both are from the same
+# moment. The C locale makes awk compare bytes.
 read_input() {
-  status=$(jq -r .status "$file" 2>/dev/null) || status=unreadable
+  status=$(jq -r 'if has("parkedJobId") then "in the background" else .status end' \
+    "$file" 2>/dev/null) || status=unreadable
   if [ "$status" != idle ]; then
     echo "the session's status is '$status', not idle"
     return 1
   fi
   mx display-message -p -t "$pane" \
     '#{pane_in_mode} #{cursor_flag} #{cursor_x} #{cursor_y}' \; \
-    capture-pane -p -e -t "$pane" | LC_ALL=C awk '
+    capture-pane -p -e -t "$pane" | LC_ALL=C asked=$name awk '
       NR == 1 { typing = $1 == "0" && $2 == "1"; x = $3; y = $4; next }
       {
         gsub(/\033\[2m[^\033]*/, "")   # faint text is a placeholder
@@ -87,11 +93,17 @@ read_input() {
         line[NR - 2] = $0
       }
       END {
-        rule = "^──────────"
+        shown = line[y - 1]
         input = line[y]
-        if (!typing || line[y - 1] !~ rule || line[y + 1] !~ rule ||
+        if (!typing || shown !~ /^─/ || line[y + 1] !~ /^──────────/ ||
             input !~ /^❯( |$)/) {
           print "the screen shows no one-line input box"
+          exit 1
+        }
+        sub(/^(─)+ /, "", shown)
+        sub(/ (─)+$/, "", shown)
+        if (shown != ENVIRON["asked"]) {
+          print "the name above the input is not " ENVIRON["asked"]
           exit 1
         }
         sub(/^❯ ?/, "", input)

@@ -12,7 +12,7 @@ import {
   writeFile,
 } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 
 const CL = join(import.meta.dirname, 'cl.sh');
@@ -307,6 +307,17 @@ describe('cl', () => {
       expect(run.code).toBe(78);
       expect(run.stdout).toBe('');
       expect(run.stderr).toContain('.devcontainer/post-create/tmux.sh');
+    });
+
+    it('should name a command that runs as it is shown', async () => {
+      const script = join(checkout, '.devcontainer/post-create/tmux.sh');
+      await mkdir(dirname(script), { recursive: true });
+      // Not executable, as the repository's own.
+      await writeFile(script, 'echo installed\n', { mode: 0o644 });
+      const { stderr } = await cl(['architect'], { tmux: false });
+      const command = stderr.trim().replace(/^.* Run: /u, '');
+      const run = await exec('sh', ['-c', command], tmpdir());
+      expect(run).toEqual({ code: 0, stdout: 'installed\n', stderr: '' });
     });
 
     it('should create no slot without tmux', async () => {

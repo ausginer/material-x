@@ -73,12 +73,16 @@ cl implementer b         # resumes it, or attaches to it when it runs
 
 ### tmux
 
-Every session runs in the tmux server `mx`, which lets the coordinator clear it (`repo:RD-177`). [`.devcontainer/tmux.conf`](../../.devcontainer/tmux.conf) is the server's configuration: it has no status bar and no prefix key, so every key reaches Claude Code.
+Every session runs in the tmux server `mx`, which lets the coordinator clear it (`repo:RD-177`). [`.devcontainer/tmux.conf`](../../.devcontainer/tmux.conf) is the server's configuration: it has no status bar and no prefix key, so every key but Ctrl+Z reaches Claude Code.
 
 - **A closed terminal tab doesn't end the session.** It runs on in tmux, and the same `cl <profile> [<slot>]` attaches to it again. A second terminal can attach to it too.
 - **`/exit` ends a session.**
+- **A role session can't move to the background.** The server sets `CLAUDE_CODE_DISABLE_AGENT_VIEW=1`, because a session that leaves its pane for a background process can't be cleared safely. The left arrow on an empty input does nothing, `/background` is an unknown command, `/fork` starts a subagent, and the footer counts no background sessions. Background subagents and commands work. `claude agents` and `claude --bg` work in a terminal outside `mx`.
+- **Ctrl+Z does nothing.** It would suspend Claude Code in a pane that has no shell to resume it.
+- **When the left arrow on an empty input of a role session opens a list of sessions,** the switch no longer holds, such as after a Claude Code upgrade. Tell the coordinator to stop using `clear-session.sh` until it is repaired, and clear sessions by hand.
+- **The server reads its configuration only when it starts.** After a change of `tmux.conf`, end every `mx` session with `/exit` before you start the first one again.
 - **`cl --init` refuses the name of a running session,** because tmux does.
-- **Without tmux, `cl` refuses to start** and names [`.devcontainer/post-create/tmux.sh`](../../.devcontainer/post-create/tmux.sh), which installs it. A rebuild of the container runs that script.
+- **Without tmux, `cl` refuses to start** and prints the command that runs [`.devcontainer/post-create/tmux.sh`](../../.devcontainer/post-create/tmux.sh), which installs it. A rebuild of the container runs that script.
 - **A session started without `cl`,** or before `cl` used tmux, can't be cleared by the coordinator. Type `/exit` in it, and resume it with `cl`.
 
 ### Slots

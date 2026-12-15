@@ -1,6 +1,6 @@
 # Role sessions run in tmux, and the coordinator clears them
 
-**Status: decided 2026-12-15 as [`repo:RD-177`](../decisions/RD-177.md), not implemented.** **Implemented** by #763, as the [report](session-clear-report.md) says, except the [second round](#second-round-proof-1). The owner has read it and agreed, and property 10 is his addition. `RD-177` has the required properties and the reasons, and this plan has the work, the witnesses and the switch. The evidence is in the [readings](checks/readings.md).
+**Status: decided 2026-12-15 as [`repo:RD-177`](../decisions/RD-177.md), not implemented.** **Implemented** by #763, as the [report](session-clear-report.md) says, the [second round](#second-round-proof-1) included. The owner has read it and agreed, and property 10 is his addition. `RD-177` has the required properties and the reasons, and this plan has the work, the witnesses and the switch. The evidence is in the [readings](checks/readings.md).
 
 **Branch:** `repo/clear-automatization`, in the main checkout `/workspaces/material-x`, for this unit only. The owner's uncommitted edits of `.claude/agents/explore.md` and `.devcontainer/devcontainer.json` belong to the unit: commit them as they are.
 

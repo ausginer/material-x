@@ -73,7 +73,13 @@ type Run = Readonly<{
 }>;
 
 /** A session file's fields. A test drops one by setting it to `undefined`. */
-type Session = Readonly<{ name?: string; status?: string; sessionId?: string }>;
+type Session = Readonly<{
+  name?: string;
+  status?: string;
+  sessionId?: string;
+  /** Only a session that moved to the background has it. */
+  parkedJobId?: string;
+}>;
 
 const READY: Session = { name: NAME, status: 'idle', sessionId: 'before' };
 
@@ -83,8 +89,10 @@ let bin: string;
 /** The `sessions` directory of the scratch `CLAUDE_CONFIG_DIR`. */
 let sessions: string;
 
-async function screen(name: string): Promise<string> {
-  return await readFile(join(SCREENS, `${name}.txt`), 'utf8');
+/** A saved screen, with `session` in place of the name of the probe's session. */
+async function screen(name: string, session = NAME): Promise<string> {
+  const text = await readFile(join(SCREENS, `${name}.txt`), 'utf8');
+  return text.replace(/Mx (?:Probe [XY]|Throwaway C)(?= ─)/u, session);
 }
 
 /** Makes the next readings return `screens`, and then the last one. */
@@ -135,6 +143,16 @@ async function answerEnter(json: string): Promise<void> {
   );
 }
 
+/** An idle session `name` with an empty input, which answers /clear and Enter. */
+async function prepare(name: string, tmuxName = name): Promise<void> {
+  const fields = { ...READY, name };
+  await writePanes(`%1|101|${tmuxName}`);
+  await writeSession(fields);
+  await show([await screen('empty', name)]);
+  await answerTyped([await screen('typed-clear', name)], fields);
+  await answerEnter(JSON.stringify({ ...fields, sessionId: 'after' }));
+}
+
 async function clear(
   args: readonly string[] = [NAME],
   agent?: string,
@@ -176,12 +194,7 @@ beforeEach(async () => {
   await writeFile(join(bin, 'sleep'), STUB_SLEEP);
   await chmod(join(bin, 'tmux'), 0o755);
   await chmod(join(bin, 'sleep'), 0o755);
-  // An idle session with an empty input, which answers /clear and Enter.
-  await writePanes(`%1|101|${NAME}`);
-  await writeSession(READY);
-  await show([await screen('empty')]);
-  await answerTyped([await screen('typed-clear')]);
-  await answerEnter(JSON.stringify({ ...READY, sessionId: 'after' }));
+  await prepare(NAME);
 });
 
 afterEach(async () => {
@@ -228,6 +241,52 @@ describe('clear-session', () => {
       },
     );
 
+    // The rule below the box is the one sign that the draft goes on.
+    it('should refuse a draft whose first line is empty', async () => {
+      await show([await screen('empty-first-line')]);
+      expectRefusal(await clear());
+    });
+
+    it('should refuse an input of spaces', async () => {
+      const empty = await screen('empty');
+      await show([empty.replace(/^0 1 2 /u, '0 1 5 ')]);
+      expectRefusal(await clear());
+    });
+
+    it('should refuse a hidden cursor', async () => {
+      const empty = await screen('empty');
+      await show([empty.replace(/^0 1 /u, '0 0 ')]);
+      expectRefusal(await clear());
+    });
+
+    it('should refuse an input line without the prompt sign', async () => {
+      const empty = await screen('empty');
+      await show([empty.replace(/❯(?=.\n)/u, ' ')]);
+      expectRefusal(await clear());
+    });
+
+    it('should refuse a session that moved to the background', async () => {
+      await writeSession({ ...READY, parkedJobId: 'e7dfac11' });
+      expectRefusal(await clear());
+    });
+
+    it.each(['other-session', 'subagent-view'])(
+      'should refuse the %s screen in the pane of the asked session',
+      async (name) => {
+        await show([await screen(name)]);
+        expectRefusal(await clear());
+      },
+    );
+
+    it.each([
+      ['Mx Reviewer', 'Mx Reviewer B'],
+      ['Mx Reviewer B', 'Mx Reviewer'],
+    ])('should refuse %s when the screen names %s', async (asked, shown) => {
+      await prepare(asked);
+      await show([await screen('empty', shown)]);
+      expectRefusal(await clear([asked]));
+    });
+
     it('should refuse a pane in copy mode', async () => {
       const empty = await screen('empty');
       await show([empty.replace(/^0/u, '1')]);
@@ -253,6 +312,30 @@ describe('clear-session', () => {
         ...READY,
         status: 'waiting',
       });
+      const run = await clear();
+      expect(run.keys).toEqual([TYPE_CLEAR]);
+      expect(run.code).toBe(2);
+    });
+
+    it('should not press Enter when other text follows /clear', async () => {
+      await answerTyped([await screen('typed-clear-and-text')]);
+      const run = await clear();
+      expect(run.keys).toEqual([TYPE_CLEAR]);
+      expect(run.code).toBe(2);
+    });
+
+    it('should not press Enter after the session moved to the background', async () => {
+      await answerTyped([await screen('typed-clear')], {
+        ...READY,
+        parkedJobId: 'e7dfac11',
+      });
+      const run = await clear();
+      expect(run.keys).toEqual([TYPE_CLEAR]);
+      expect(run.code).toBe(2);
+    });
+
+    it('should not press Enter in another session', async () => {
+      await answerTyped([await screen('typed-clear', 'Mx Throwaway B')]);
       const run = await clear();
       expect(run.keys).toEqual([TYPE_CLEAR]);
       expect(run.code).toBe(2);
@@ -287,8 +370,7 @@ describe('clear-session', () => {
     it.each(['Mx Coordinator', 'Mx Architect Explainer', 'RM Dev'])(
       'should refuse the ready session %s',
       async (name) => {
-        await writePanes(`%1|101|${name}`);
-        await writeSession({ ...READY, name });
+        await prepare(name);
         expectRefusal(await clear([name]));
       },
     );
@@ -308,6 +390,10 @@ describe('clear-session', () => {
       expectRefusal(await clear([NAME], 'architect'));
     });
 
+    it('should refuse a caller whose role is empty', async () => {
+      expectRefusal(await clear([NAME], ''));
+    });
+
     it('should accept the coordinator as the caller', async () => {
       expect((await clear([NAME], 'coordinator')).code).toBe(0);
     });
@@ -324,11 +410,7 @@ describe('clear-session', () => {
 
   describe('a renamed session', () => {
     beforeEach(async () => {
-      await writePanes('%1|101|Mx Architect');
-      await writeSession({ ...READY, name: 'Mx Architect B' });
-      const renamed = { ...READY, name: 'Mx Architect B' };
-      await answerTyped([await screen('typed-clear')], renamed);
-      await answerEnter(JSON.stringify({ ...renamed, sessionId: 'after' }));
+      await prepare('Mx Architect B', 'Mx Architect');
     });
 
     it('should be found by its current name', async () => {
