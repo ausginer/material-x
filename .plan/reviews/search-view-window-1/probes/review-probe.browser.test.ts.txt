@@ -1,0 +1,190 @@
+// Review probe for #770, at f8ff7ca4f. Copied to packages/material-x/tests/search/ and run once per engine by run.sh.
+import { expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import '../../src/navigation/navigation-rail.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const box = (e: Element) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.right, b.bottom].map(n).join(','); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+
+type Options = { bar?: string; width?: number; results?: number; css?: string; wrap?: (b: string) => string; layout?: boolean; tall?: string };
+function build({ bar = 'position: absolute; top: 100px; left: 400px', width = 400, results = 3, css = '', wrap = (b) => b, layout = true, tall = 'height: 4000px' }: Options = {}) {
+  document.body.innerHTML = '<style>body { margin: 0; } mx-search-bar::part(impl) { anchor-name: --s; inline-size: ' + width + 'px; } mx-search-view::part(impl) { position-anchor: --s; } ' + css + '</style>' + wrap('<div class="bar" style="' + bar + '"><mx-search-bar>Search</mx-search-bar></div>') + '<button class="far" style="position: absolute; top: 2000px">far</button><div style="' + tall + '"></div><mx-search-view' + (layout ? ' layout="docked"' : '') + ' placeholder="Search">' + '<p style="margin: 0; height: 56px">Result</p>'.repeat(results) + '</mx-search-view>';
+  const view = document.querySelector('mx-search-view')!;
+  return { view, dialog: part(view) as HTMLDialogElement, header: part(view, '.header'), results: part(view, '.results'), bar: part(document.querySelector('mx-search-bar')!) };
+}
+async function clean() {
+  document.querySelector('mx-search-view')?.close();
+  document.body.innerHTML = ''; document.documentElement.removeAttribute('dir'); document.documentElement.removeAttribute('style');
+  scrollTo({ left: 0, top: 0, behavior: 'instant' });
+  if (innerWidth !== 1280 || innerHeight !== 720) await page.viewport(1280, 720);
+  await nextPaint();
+}
+function whole(dialog: Element) {
+  const b = dialog.getBoundingClientRect(); const w = document.documentElement.clientWidth; const h = document.documentElement.clientHeight;
+  return b.width > 0 && b.left >= -0.02 && b.top >= -0.02 && b.right <= w + 0.02 && b.bottom <= h + 0.02;
+}
+
+it('1 a kept box, read in the task that scrolled the page', async () => {
+  for (const way of ['layout off and on', 'the same, with the styles flushed between', 'a resize event', 'a resize event after an unrelated style of .anchor', 'a resize event after an unrelated attribute of the host', 'closed, scrolled and opened again', 'a resize event a frame later']) for (const kept of [false, true]) {
+    const { view, header, dialog } = build({ bar: 'position: absolute; top: 400px; left: 400px' });
+    const a = part(view, '.anchor');
+    if (kept) { const s = new CSSStyleSheet(); s.replaceSync('.anchor[hidden] { display: block !important; }'); view.shadowRoot!.adoptedStyleSheets.push(s); }
+    await nextPaint(); view.showModal(); await nextPaint();
+    if (way.startsWith('closed')) view.close();
+    scrollTo(0, 250);
+    if (way.startsWith('layout')) { view.removeAttribute('layout'); view.setAttribute('layout', 'docked'); }
+    else if (way.startsWith('the same')) { view.removeAttribute('layout'); dialog.getBoundingClientRect(); view.setAttribute('layout', 'docked'); }
+    else if (way.startsWith('closed')) view.showModal();
+    else {
+      if (way.includes('.anchor')) a.style.color = 'red';
+      if (way.includes('host')) view.setAttribute('placeholder', 'Other');
+      if (way.includes('later')) await nextPaint();
+      dispatchEvent(new Event('resize'));
+    }
+    await nextPaint();
+    const top = header.getBoundingClientRect().top;
+    lines.push('1 | ' + way + ' | ' + (kept ? 'box kept' : 'as shipped') + ' | header top ' + n(top) + (Math.abs(top - 150) < 0.02 ? ' ok' : ' STALE, the bar is at 150'));
+    await clean();
+  }
+}, 120_000);
+
+it('2 places, scrolls, sizes: whole, over the bar where it has room, and the page stays', async () => {
+  let cases = 0; let bad = 0;
+  for (const size of [[1280, 720], [700, 400], [360, 240]] as const) {
+    await page.viewport(...size);
+    for (const dir of ['ltr', 'rtl']) for (const scroll of [0, 1500]) for (const top of [-1400, -30, 0, 100, size[1] * 0.5, size[1] - 60, 900]) for (const left of [-200, 8, size[0] / 2 - 150, size[0] - 308, size[0] + 100]) for (const results of [0, 30]) for (const focus of ['body', 'far']) {
+      if (focus === 'far' && (results || left !== 8)) continue;
+      if (top + scroll < 0) continue;
+      document.documentElement.dir = dir;
+      const { view, dialog, header, bar } = build({ bar: 'position: absolute; top: ' + (top + scroll) + 'px; left: ' + left + 'px', width: 300, results, css: 'html { overflow-x: clip; }' });
+      if (focus === 'far') document.querySelector<HTMLElement>('.far')!.focus({ preventScroll: true });
+      scrollTo(0, scroll); await nextPaint();
+      const y = scrollY; const b = bar.getBoundingClientRect();
+      view.showModal(); await nextPaint();
+      const h = header.getBoundingClientRect(); const d = dialog.getBoundingClientRect();
+      const wantTop = Math.max(0, Math.min(b.top, size[1] - 240));
+      const wantLeft = Math.max(0, Math.min(b.left + b.width / 2 - d.width / 2, size[0] - d.width));
+      const faults = [whole(dialog) ? '' : 'NOT WHOLE ' + box(dialog), Math.abs(h.top - wantTop) < 0.05 && Math.abs(h.left - wantLeft) < 0.05 ? '' : 'AT ' + n(h.left) + ',' + n(h.top) + ' not ' + n(wantLeft) + ',' + n(wantTop), scrollY === y && scrollX === 0 ? '' : 'OPENING SCROLLED ' + y + ' to ' + scrollY + ',' + scrollX];
+      view.close(); await nextPaint();
+      faults.push(scrollY === y ? '' : 'CLOSING SCROLLED ' + y + ' to ' + scrollY);
+      cases += 1;
+      if (faults.some(Boolean)) { bad += 1; if (bad < 25) lines.push('2 | ' + [size.join('x'), dir, 'scroll ' + scroll, 'bar ' + n(b.left) + ',' + n(b.top), results + ' results', 'focus ' + focus].join(' | ') + ' | ' + faults.filter(Boolean).join('; ')); }
+    }
+  }
+  lines.push('2 | ' + cases + ' cases, ' + bad + ' with a fault');
+  await clean();
+}, 500_000);
+
+it('3 a real wheel over the results and over the scrim', async () => {
+  for (const over of ['results', 'scrim']) {
+    const { view, dialog, results } = build({ bar: 'position: absolute; top: 300px; left: 400px', results: 12 });
+    await nextPaint(); view.showModal(); await nextPaint();
+    const before = box(dialog);
+    for (let i = 0; i < 8; i += 1) { await userEvent.wheel(over === 'results' ? results : document.documentElement, { delta: { y: 150 } }); await wait(400); }
+    lines.push('3 | over the ' + over + ' | page at ' + n(scrollY) + ', results at ' + n(results.scrollTop) + ' | view ' + (box(dialog) === before ? 'in place' : 'MOVED from ' + before + ' to ' + box(dialog)));
+    await clean();
+  }
+}, 60_000);
+
+it('4 CSS zoom', async () => {
+  for (const where of ['html', 'body', 'the view', 'the bar']) for (const zoom of [1, 1.5]) {
+    const { view, dialog, header, bar } = build({ bar: 'position: absolute; top: 100px; left: 100px', width: 400 });
+    const el = where === 'html' ? document.documentElement : where === 'body' ? document.body : where === 'the view' ? view : document.querySelector<HTMLElement>('.bar')!;
+    (el as HTMLElement).style.setProperty('zoom', String(zoom));
+    await nextPaint(); view.showModal(); await nextPaint();
+    lines.push('4 | zoom ' + zoom + ' on ' + where + ' | bar ' + box(bar) + ' | header ' + box(header) + ' | dialog ' + box(dialog) + (whole(dialog) ? ' whole' : ' NOT WHOLE'));
+    (el as HTMLElement).style.removeProperty('zoom');
+    await clean();
+  }
+}, 60_000);
+
+it('5 the page places the bar again after the resize event', async () => {
+  for (const way of ['a media query in the sheet', 'a matchMedia listener', 'a later resize listener', 'a ResizeObserver']) {
+    const { view, header, bar } = build({ css: way.startsWith('a media') ? '@media (width < 1000px) { .bar { left: 200px !important; } }' : '' });
+    const host = document.querySelector<HTMLElement>('.bar')!;
+    const move = () => { if (innerWidth < 1000) host.style.left = '200px'; };
+    const stop = new AbortController(); const ro = new ResizeObserver(move);
+    if (way.includes('matchMedia')) matchMedia('(width < 1000px)').addEventListener('change', move, { signal: stop.signal });
+    if (way.includes('later')) addEventListener('resize', move, { signal: stop.signal });
+    if (way.includes('Observer')) ro.observe(document.documentElement);
+    await nextPaint(); view.showModal(); await nextPaint();
+    await page.viewport(900, 720); await nextPaint(); await nextPaint();
+    const c = (e: Element) => { const b = e.getBoundingClientRect(); return n(b.left + b.width / 2); };
+    lines.push('5 | ' + way + ' | bar centre ' + c(bar) + ', header centre ' + c(header) + (c(bar) === c(header) ? ' ok' : ' OFF'));
+    stop.abort(); ro.disconnect();
+    await clean();
+  }
+}, 60_000);
+
+it('6 the documented matchMedia snippet, with one change of the window that docks', async () => {
+  await page.viewport(500, 720);
+  const { view, dialog, header, bar } = build({ layout: false, bar: 'position: absolute; top: 400px; left: calc(50% - 200px)' });
+  const medium = matchMedia('(width >= 600px)'); const stop = new AbortController();
+  const update = () => { if (medium.matches) view.setAttribute('layout', 'docked'); else view.removeAttribute('layout'); };
+  medium.addEventListener('change', update, { signal: stop.signal }); update();
+  await nextPaint(); view.showModal(); await nextPaint();
+  scrollTo(0, 250); await nextPaint();
+  for (const w of [900, 500, 1100]) { await page.viewport(w, 720); await nextPaint(); await nextPaint(); lines.push('6 | to ' + w + ' | layout ' + view.getAttribute('layout') + ' | bar ' + box(bar) + ' | header ' + box(header) + (whole(dialog) ? ' whole' : ' NOT WHOLE')); }
+  stop.abort(); await clean();
+}, 60_000);
+
+it('7 a window whose scrollbars take room', async () => {
+  for (const dir of ['ltr', 'rtl']) for (const bar of ['position: absolute; top: 100px; left: 8px', 'position: absolute; top: 100px; left: calc(100% - 308px)', 'position: fixed; bottom: 8px; left: 300px']) {
+    document.documentElement.dir = dir;
+    const { view, dialog } = build({ bar, width: 300, results: 30, css: 'html { overflow: scroll; } html::-webkit-scrollbar { width: 20px; height: 20px; background: gray; }' });
+    await nextPaint(); view.showModal(); await nextPaint();
+    lines.push('7 | ' + dir + ' | ' + bar + ' | window ' + innerWidth + 'x' + innerHeight + ', without scrollbars ' + document.documentElement.clientWidth + 'x' + document.documentElement.clientHeight + ' | dialog ' + box(dialog));
+    await clean();
+  }
+}, 60_000);
+
+it('8 an open view with the bar in other boxes, after a scroll and a resize event', async () => {
+  const WRAPS: Record<string, Options> = {
+    'fixed app bar': { bar: 'position: fixed; top: 4px; left: 400px' },
+    'sticky app bar': { bar: 'position: sticky; top: 4px; margin: 100px 0 0 400px; width: 400px' },
+    'a scrolled pane': { bar: 'position: absolute; top: 250px; left: 100px', wrap: (b) => '<div class="pane" style="position: absolute; top: 100px; left: 200px; width: 900px; height: 500px; overflow: auto; overflow-anchor: none"><div style="position: relative; height: 3000px">' + b + '</div></div>' },
+    'a modal dialog': { bar: 'position: absolute; top: 60px; left: 50px', wrap: (b) => '<dialog class="outer" style="position: fixed; inset: 50px auto auto 100px; margin: 0; padding: 0; border: 0; width: 800px; height: 400px">' + b + '</dialog>' },
+    'a page scrolled sideways': { bar: 'position: absolute; top: 400px; left: 700px', tall: 'height: 4000px; width: 4000px' },
+    'a smooth scroll': { bar: 'position: absolute; top: 400px; left: 400px', css: 'html { scroll-behavior: smooth; }' },
+  };
+  for (const [name, options] of Object.entries(WRAPS)) {
+    const { view, dialog, header, bar } = build(options);
+    if (name === 'a page scrolled sideways') scrollTo(300, 0);
+    if (name === 'a modal dialog') { const o = document.querySelector<HTMLDialogElement>('.outer')!; o.showModal(); o.append(view); }
+    const pane = document.querySelector('.pane'); if (pane) pane.scrollTop = 80;
+    await nextPaint(); view.showModal(); await nextPaint();
+    const at = () => { const b = bar.getBoundingClientRect(); const h = header.getBoundingClientRect(); return 'bar ' + n(b.left + b.width / 2) + ',' + n(b.top) + ' header ' + n(h.left + h.width / 2) + ',' + n(h.top) + (whole(dialog) ? '' : ' NOT WHOLE'); };
+    const opened = at();
+    scrollTo(scrollX, 150); await wait(700); const scrolled = at();
+    dispatchEvent(new Event('resize')); await nextPaint();
+    lines.push('8 | ' + name + ' | opened: ' + opened + ' | scrolled: ' + scrolled + ' | resized: ' + at());
+    await clean();
+  }
+}, 60_000);
+
+it('9 the documented snippets of navigation-rail.mdx and search.mdx in one page, with the window widened over 600px', async () => {
+  for (const first of ['the rail first', 'the view first']) {
+    await page.viewport(500, 720);
+    document.body.innerHTML = '<style>body { margin: 0; padding: 0; } .page { display: flex; } mx-navigation-rail { position: sticky; inset-block-start: 0; flex: none; block-size: 100dvh; } main { flex: 1; min-inline-size: 0; } mx-search-bar::part(impl) { anchor-name: --s; } mx-search-view::part(impl) { position-anchor: --s; }</style><div class="page"><mx-navigation-rail></mx-navigation-rail><main><mx-search-bar>Search</mx-search-bar></main></div><mx-search-view placeholder="Search"></mx-search-view>';
+    const view = document.querySelector('mx-search-view')!; const rail = document.querySelector<HTMLElement>('mx-navigation-rail')!;
+    const medium = matchMedia('(width >= 600px)'); const stop = new AbortController();
+    const updates = [() => { rail.hidden = !medium.matches; }, () => { if (medium.matches) view.setAttribute('layout', 'docked'); else view.removeAttribute('layout'); }];
+    if (first === 'the view first') updates.reverse();
+    for (const update of updates) { medium.addEventListener('change', update, { signal: stop.signal }); update(); }
+    await nextPaint(); view.showModal(); await nextPaint();
+    await page.viewport(800, 720); await nextPaint(); await nextPaint();
+    const c = (e: Element) => { const b = e.getBoundingClientRect(); return n(b.left + b.width / 2); };
+    const bar = part(document.querySelector('mx-search-bar')!); const header = part(view, '.header');
+    lines.push('9 | ' + first + ' | bar centre ' + c(bar) + ', header centre ' + c(header) + (c(bar) === c(header) ? ' ok' : ' OFF'));
+    stop.abort(); await clean();
+  }
+}, 60_000);
+
+it('prints', () => { console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });

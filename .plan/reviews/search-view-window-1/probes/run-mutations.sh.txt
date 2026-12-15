@@ -1,0 +1,111 @@
+#!/usr/bin/env bash
+# #770 feature proof: the mutations of src/search, in one engine. run-mutations.sh <engine>, from slot d at f8ff7ca4f.
+# Each mutation runs the window rows and the spec rows of the view, and src/search is restored after it.
+set -uo pipefail
+e=${1:?engine}
+W=/workspaces/worktrees/d
+pkg="${W:?}/packages/material-x"
+ts="${pkg:?}/src/search/search-view.ts"
+css="${pkg:?}/src/search/styles/view/main.styles.css"
+probe="${pkg:?}/tests/search/review-probe.browser.test.ts"
+cd "${pkg:?}"
+restore() { git -C "${W:?}" checkout -q HEAD -- packages/material-x/src/search; }
+trap 'restore; rm -f "${probe:?}"' EXIT
+replace() { python3 -I -c 'import sys
+p, a, b = sys.argv[1:]
+s = open(p).read()
+assert s.count(a) == 1, (p, a, s.count(a))
+open(p, "w").write(s.replace(a, b))' "$1" "$2" "$3" || { echo "MUTATION NOT APPLIED"; }; }
+clean() { sed -E 's/\x1b\[[0-9;]*m//g'; }
+run() { MX_TEST_ENGINES=$e aube exec vitest run -c vitest.config.ts --reporter=verbose "$@" 2>&1 | clean | grep -E '^ +Test Files |^ +Tests |^ +Errors |^ +× |Unhandled' | sed -E 's/ [0-9]+ms$//; s/^( +×) .*(tests\/search)/\1 \2/'; }
+rows() { run tests/search/search-view-window.browser.test.ts tests/search/search-view.spec.browser.test.ts; restore; }
+only=${2:-}
+want() { [ -z "$only" ] || [[ " $only " == *" $1 "* ]]; }
+if want M0; then echo "### $e unmutated"; rows; fi
+if want B; then echo "### $e B (every property): src/search as at d6ff2dd99, the merge base"
+git -C "${W:?}" checkout -q d6ff2dd99 -- packages/material-x/src/search; rows; fi
+if want M1; then echo "### $e M1 (whole in the window): the insets without bounds"
+replace "$css" '    inset-block-start: clamp(
+      0px,
+      var(--_anchor-top, anchor(top)),
+      var(--_docked-max-top)
+    );' '    inset-block-start: var(--_anchor-top, anchor(top));'
+replace "$css" '    left: clamp(
+      0px,
+      var(--_anchor-center, anchor(center)) - var(--_docked-inline-size) / 2,
+      100% - var(--_docked-inline-size)
+    );' '    left: calc(var(--_anchor-center, anchor(center)) - var(--_docked-inline-size) / 2);'; rows; fi
+if want M2; then echo "### $e M2 (the room limits the height): two thirds of the window alone"
+replace "$css" '    max-block-size: calc(
+      min(
+          200dvh,
+          (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) *
+            3
+        ) /
+        3
+    );' '    max-block-size: calc(100dvh * 2 / 3);'; rows; fi
+if want M3; then echo "### $e M3 (placed when it opens): no read at the opening"
+replace "$ts" '    if (!wasOpen) {
+      this.#place();
+    }' '    void wasOpen;'; rows; fi
+if want M4; then echo "### $e M4 (placed when layout docks it): no read at the attribute"
+replace "$ts" "        );
+        place();" "        );"; rows; fi
+if want M5; then echo "### $e M5 (placed when the window changes): no read at a resize"
+replace "$ts" "addEventListener('resize', place," "addEventListener('resize', () => {},"; rows; fi
+if want M6; then echo "### $e M6 (in place at any other time): showModal() on an open view reads"
+replace "$ts" 'if (!wasOpen) {' 'if (wasOpen || !wasOpen) {'; rows; fi
+if want M7; then echo "### $e M7 (a fresh read): the element keeps its box between reads"
+replace "$ts" '      anchor.hidden = true;
+' ''; rows; fi
+if want M8; then echo "### $e M8 (a fresh read): the dialog is measured, src/search at 28dbbc0e1"
+git -C "${W:?}" checkout -q 28dbbc0e1 -- packages/material-x/src/search; rows; fi
+if want M9; then echo "### $e M9 (opening doesn't scroll the page): the bounds apply only after the read"
+replace "$css" '      var(--_anchor-top, anchor(top)),
+      var(--_docked-max-top)
+    );' '      var(--_anchor-top, anchor(top)),
+      var(--_docked-max-top)
+    );
+    inset-block-start: var(--_read, anchor(top));'
+replace "$ts" "        dialog.style.setProperty('--_anchor-center'," "        dialog.style.setProperty('--_read', 'clamp(0px, ' + top + 'px, 100% - 240px)');
+        dialog.style.setProperty('--_anchor-center',"; rows; fi
+if want M10; then echo "### $e M10 (the results don't move the view): the view moves up to fit two thirds of the window"
+replace "$css" '    max-block-size: calc(
+      min(
+          200dvh,
+          (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) *
+            3
+        ) /
+        3
+    );' '    max-block-size: calc(100dvh * 2 / 3);'
+replace "$ts" '    this.#place = place;' "    this.#place = place;
+    new ResizeObserver(() => {
+      const { top, bottom } = dialog.getBoundingClientRect();
+      if (this.layout === 'docked' && bottom > innerHeight) {
+        dialog.style.setProperty('--_anchor-top', top - (bottom - innerHeight) + 'px');
+      }
+    }).observe(dialog);"; rows; fi
+if want M11; then echo "### $e M11 (a hidden view): a view without a box is read"
+replace "$ts" 'if (width > 0) {' 'if (width >= 0) {'; rows; fi
+if want M12; then echo "### $e M12 (a removed view): the listener stays"
+replace "$ts" '        resizing.abort();
+' ''; rows; fi
+if want M13; then echo "### $e M13 (two thirds of the window): the division inside min()"
+replace "$css" '      min(
+          200dvh,
+          (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) *
+            3
+        ) /
+        3
+    );' '      min(
+          100dvh * 2 / 3,
+          100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))
+        )
+    );'; rows; fi
+if want P7; then echo "### $e the review probe's test 1 under M7: each line says what the mutated source reads"
+cp "${W:?}/.plan/reviews/search-view-window-1/probes/review-probe.browser.test.ts.txt" "$probe"
+replace "$ts" '      anchor.hidden = true;
+' ''
+MX_TEST_ENGINES=$e aube exec vitest run -c vitest.config.ts tests/search/review-probe.browser.test.ts -t '^(1|prints)' --silent=false 2>&1 | clean | grep -E '^(@@#|1 \|)' | grep -v 'box kept' | sed -E 's/as shipped/M7/; s/@@//g'
+restore; rm -f "${probe:?}"; fi
+git -C "${W:?}" status --short

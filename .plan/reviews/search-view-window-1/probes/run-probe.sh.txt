@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# #770 feature proof: the reviewer's probe in one engine, at the checked-out source. run-probe.sh <engine> [head|base] [the pattern of the tests], from slot d.
+# base reads src/search as at d6ff2dd99, the merge base.
+set -uo pipefail
+e=${1:?engine}
+at=${2:-head}
+t=${3:-.}
+W=/workspaces/worktrees/d
+pkg="${W:?}/packages/material-x"
+probe="${pkg:?}/tests/search/review-probe.browser.test.ts"
+cd "${pkg:?}"
+restore() { git -C "${W:?}" checkout -q HEAD -- packages/material-x/src/search; rm -f "${probe:?}"; }
+trap restore EXIT
+[ "$at" = base ] && git -C "${W:?}" checkout -q d6ff2dd99 -- packages/material-x/src/search
+cp "${W:?}/.plan/reviews/search-view-window-1/probes/review-probe.browser.test.ts.txt" "$probe"
+MX_TEST_ENGINES=$e aube exec vitest run -c vitest.config.ts tests/search/review-probe.browser.test.ts -t "$t" --silent=false 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | awk '/@@#/{f=1} f{l=$0; e=sub(/@@$/,"",l); sub(/^.*@@#/,"#",l); print l; if(e) f=0} /^ +(Test Files|Tests|Errors) /{print} /^ +(×|✗)|Error:/{print}'
