@@ -1,0 +1,9 @@
+// Takes the place of notch-compare.node.ts.txt from its loop over the engines on. It reads that probe's cases.
+for (const k of Object.keys(cases)) if(/-(shrink|shrinkrest|flexmin|grid|supword|prefixlong)$/.test(k)) delete cases[k];
+for (const engine of ['chromium','firefox','webkit']) { const b=await pw[engine].launch();
+ for (const v of ['base','proto']) { const p=await b.newPage({viewport:{width:700,height:900}});
+  await p.setContent('<!doctype html><style>body{margin:20px;font-family:sans-serif}</style>'+Object.entries(cases).map(([k,h],i)=>'<div style="position:absolute;left:20px;width:640px;top:'+(i*300)+'px;margin:0" data-k="'+k+'">'+h+'</div>').join(''));
+  await p.addScriptTag({type:'module',content:readFileSync(SP+'/'+v+'.js','utf8')}); await p.waitForTimeout(1200);
+  const x:any=await p.evaluate(read); let n=0,same=0,over=0,overDiff=0; const bad:string[]=[];
+  for (const k of Object.keys(x)) if(k.includes('-out-')) { const f=x[k.replace('-out-','-fill-')]; n++; const c=x[k].cols.split(' ').map(Number),d=f.cols.split(' ').map(Number); const m=c.length===d.length?Math.max(...c.map((q:number,i:number)=>Math.abs(q-d[i]))):99; const past=x[k].gap[0]+x[k].gap[2]>x[k].host[0]; if(past)over++; if(m<=0.1)same++; else { if(past)overDiff++; bad.push(k+' '+m.toFixed(2)+(past?' past':'')) } }
+  console.log(engine,v,'outlined with own width',n,'columns as filled',same,'notch past the edge',over,'of them not as filled',overDiff,v==='proto'?bad.join('; '):''); await p.close(); } await b.close(); }

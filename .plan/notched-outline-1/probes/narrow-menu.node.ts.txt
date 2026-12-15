@@ -1,0 +1,9 @@
+// basem.js and protom.js: the same bundles with the built menu module.
+import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs';
+const require = createRequire('/workspaces/worktrees/e/packages/site/package.json'); const pw=require('playwright'); const SP='/path/to/scratch';
+for (const engine of ['chromium','firefox','webkit']) { const b=await pw[engine].launch();
+ for (const v of ['base','proto']) for (const o of ['outlined','']) { const p=await b.newPage({viewport:{width:700,height:600}});
+  await p.setContent('<!doctype html><div style="padding:60px"><mx-select '+o+' value="a" style="width:200px"><span slot="label">A label that is as long as both of them and more</span><mx-option value="a">Alpha</mx-option><mx-option value="b">Beta</mx-option></mx-select></div>');
+  await p.addScriptTag({type:'module',content:readFileSync(SP+'/'+v+'m.js','utf8')}); await p.waitForTimeout(500);
+  const errs:string[]=[];p.on('pageerror',(e:any)=>errs.push(String(e))); await p.locator('mx-select').click({position:{x:30,y:28}}); await p.waitForTimeout(900);
+  if(errs.length)console.log(errs[0]);console.log(engine,v,o||'filled','menu x/width',await p.evaluate(()=>{const s=document.querySelector('mx-select')!;const m=s.shadowRoot!.querySelector('.menu')!.getBoundingClientRect(),h=s.getBoundingClientRect();return [m.x-h.x,m.width,s.ariaExpanded??'', h.width].join(' ')})); await p.close(); } await b.close(); }
