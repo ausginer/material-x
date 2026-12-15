@@ -122,8 +122,8 @@ describe('SP7: a token’s copy button', () => {
 
     try {
       // The click scrolls to the button, which requests the lazy images near
-      // it. When they are refused between the press and the release, the page
-      // moves and the release misses the button (#753).
+      // it. Their refusal moves the page under the pointer, and a press or a
+      // release that arrives while the page is moved misses the button (#753).
       await page.addStyleTag({ content: HIDE_IMAGES });
       await page.locator(`[data-token="${RAIL_TOKEN}"]`).click();
       await expect.poll(() => readStatus(page)).toBe(`Copied ${RAIL_TOKEN}`);

@@ -1,16 +1,16 @@
 /**
- * Forces #753's cause in the site's rows: the images that a row refuses fail
- * between the press and the release of a click, so the page moves under the
- * pointer. A preload of the run, from `packages/site`:
+ * Forces one case of #753's cause in the site's rows: the images that a row
+ * refuses fail between the press and the release of a click, so the page moves
+ * under the pointer and the release misses the button. A preload of the run, from `packages/site`:
  *
  *   FORCE_SHIFT_LOG=/tmp/force-shift.log MX_TEST_ENGINES=webkit \
  *   NODE_OPTIONS="--import=$PWD/../../.plan/spec-copy-row-1/force-shift.ts" \
  *   aube exec just test tests/rows/spec-page.node.test.ts -t "should copy the token"
  *
- * Unforced, the release misses the button only when it arrives after the
- * images collapse and before WebKit's scroll anchoring moves the page back,
- * which is less than a frame. The probe keeps that state for the whole press:
- * it turns scroll anchoring off, holds each image's refusal after the page's
+ * Unforced, the press or the release misses the button when it arrives after
+ * the images collapse and before WebKit's scroll anchoring moves the page back,
+ * which is less than a frame. The probe forces the release's case alone, and
+ * keeps the page moved until the release: it turns scroll anchoring off, holds each image's refusal after the page's
  * load until a `mousedown`, and keeps the button down for `HOLD` ms. It
  * changes no wait of the row. Vitest hides what a passing row prints, so the
  * probe appends what it did to `FORCE_SHIFT_LOG`.

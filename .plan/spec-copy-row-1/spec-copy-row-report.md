@@ -4,10 +4,11 @@
 
 ## Cause
 
-**No click reached the article's listener, because the page moved between the press and the release.** The row refuses every request to another origin, so the copy's images fail. The press scrolls to the token's button, which requests the lazy images near it, and each one that is refused loses the box of its size or draws its alt text. When that happens between `mousedown` and `mouseup`, the release lands on another element, the browser sends `click` to an ancestor of both, and `token-copy.ts` finds no `.copy-token`.
+**No click reached the article's listener, because the page moved under the pointer, and the press or the release missed the button.** The row refuses every request to another origin, so the copy's images fail. The press scrolls to the token's button, which requests the lazy images near it, and each one that is refused loses the box of its size or draws its alt text. While the page is moved, either `mousedown` or `mouseup` can land on another element. The browser then sends `click` to an ancestor of both, and `token-copy.ts` finds no `.copy-token`.
 
 - [`read-press.ts`](read-press.ts) caught it without any forcing, in 1 run of 60: `mousedown` on the button, `mouseup` and `click` on `html` 7 ms later, no write, and the button 495 px higher in the document. The page moved after the scroll in 53 of the 60.
-- **The window is short, so the failure is rare.** WebKit scrolls to make up for the move, and the button is at the same place in the viewport in the next reading. Only a release between the two misses. This order is inferred from the events and the button's places, not read in WebKit's source.
+- **The press can miss too.** [The review's reading 1](../reviews/spec-copy-row-1/feature-proof-claude.md#readings) has an empty status in 7 runs of 100 with the same probe. In 6 of them the release missed the button. In 1 the press missed it: `mousedown` on `html`, and `mouseup` on the button 1 ms later.
+- **The window is short, so the failure is rare.** WebKit scrolls to make up for the move, and the button is at the same place in the viewport in the next reading. A press or a release between the two misses. This order is inferred from the events and the button's places, not read in WebKit's source.
 - **The clipboard's write isn't the cause.** It settled within 12 ms in each run of these readings, and within 16 ms in 25 runs under a load of 24 busy processes.
 - **The listener isn't late.** In the built page, one chunk, `spec-entry`, defines the four elements that `openSpec` waits for and adds the listener, in one task.
 
