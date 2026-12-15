@@ -74,22 +74,38 @@ test *ARGS: _test-builds
 # project and fails if any did, or if the listing fails or finds none.
 test-safari *ARGS: _test-builds
     #!/usr/bin/env bash
+    # The Safari triage of #210, in place of the recipe. Not for main. The rich
+    # tooltip's file 10 times each: without the window's trial repair, with it,
+    # and with it and two frames after the pointer's move.
     set -uo pipefail
     export MX_TEST_ENGINES=safari
-    listing="$(vitest list --filesOnly --json --project '*/safari')" || { echo "The Safari project listing failed"; exit 1; }
-    # One name per line. macOS's bash is 3.2, which has no `mapfile`.
-    projects="$(node -e 'const s = require("fs").readFileSync(0, "utf8"); for (const name of new Set(JSON.parse(s).map((e) => e.projectName))) console.log(name);' <<< "$listing")" || { echo "The Safari project listing isn't readable"; exit 1; }
-    if [ -z "$projects" ]; then echo "The listing found no Safari project"; exit 1; fi
-    failed=0
-    while IFS= read -r project; do
-        echo "::group::$project"
-        vitest run --project "$project" {{ ARGS }} < /dev/null
-        status=$?
-        echo "::endgroup::"
-        echo "$project exited with $status"
-        [ "$status" -eq 0 ] || failed=1
-    done <<< "$projects"
-    exit "$failed"
+    SECONDS=0
+    version() { defaults read /Applications/Safari.app/Contents/Info.plist CFBundleShortVersionString; }
+    say() { echo "TRIAGE $(date +%T) $*"; }
+    run() { say "run $*"; vitest run --reporter=default "$@" < /dev/null; local status=$?; say "status $status"; }
+    T=packages/material-x/tests
+    F=$T/tooltip/rich-tooltip.spec.browser.test.ts
+    P=.plan/safari-triage-1/probes
+    git apply $P/trial-repairs.patch.txt || exit 1
+    perl -0pi -e 's/(await commands\.pointerMove\(left \+ width \/ 2, top \+ height \/ 2, 1\);\n)(\s*await settleAnimations\(action\);\n)/$1 await tooltipFrames();\n$2 tooltipLog(action);\n/' $F
+    cat $P/rich-tooltip-hover.ts.txt >> $F
+    defaults write -g AppleShowScrollBars -string WhenScrolling
+    killall cfprefsd; killall Safari; sleep 3
+    softwareupdate --list > /tmp/updates.txt 2>&1
+    label="$(sed -n 's/^.*Label: \(Safari.*\)$/\1/p' /tmp/updates.txt | grep -v Preview | tail -1)"
+    (sudo softwareupdate --install "$label" --agree-to-license --verbose < /dev/null > /tmp/install.txt 2>&1; echo "install exit $?" >> /tmp/install.txt) &
+    for i in $(seq 1 60); do sleep 10; if grep -q "install exit" /tmp/install.txt; then break; fi; done
+    sudo safaridriver --enable
+    say "Safari $(version)"
+    say "variant without the window's repair"
+    for i in $(seq 1 10); do run --project spec/material-x/safari $F; done
+    cp $P/safari-window.browser.ts.txt .scripts/safari-window.browser.ts
+    say "variant with the window's repair"
+    for i in $(seq 1 10); do run --project spec/material-x/safari $F; done
+    perl -pi -e 's/const TOOLTIP_FRAMES = 0/const TOOLTIP_FRAMES = 2/' $F
+    say "variant with the window's repair and two frames"
+    for i in $(seq 1 10); do run --project spec/material-x/safari $F; done
+    say end
 
 # The packages that tests, stories and the Vite configuration import by name
 # resolve to their builds, as a consumer's do: material-x's sortable list imports
