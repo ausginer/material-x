@@ -1,62 +1,99 @@
 # The Safari run's failures of 2026-12-14
 
-Triage of [run 49402212210](https://github.com/ausginer/material-x/actions/runs/49402212210), reported in #210: `cbb7c627d`, Safari 27.2, macOS 26.7.3. 396 tests fail, 114 in `browser/material-x/safari` and 282 in `spec/material-x/safari`. One suite also fails as a whole, `reduced-motion-document.browser.test.ts`, and isn't a test. The architect read it on 2026-12-15 at `98a52abcc`.
+Triage of [run 49402212210](https://github.com/ausginer/material-x/actions/runs/49402212210), reported in #210: `cbb7c627d`, Safari 27.2, macOS 26.7.3. 396 tests fail, 114 in `browser/material-x/safari` and 282 in `spec/material-x/safari`. One suite also fails as a whole, `reduced-motion-document.browser.test.ts`, and isn't a test. The architect read it on 2026-12-15 at `98a52abcc`, first from the log and [WebKit's source](checks/webkit-source-27.2.txt), then in real Safari.
 
-**No new reading in real Safari was made.** The run that would settle the open points was prepared and not sent: see [What isn't established](#what-isnt-established). The causes rest on the run's log, on [WebKit's source](checks/webkit-source-27.2.txt) for Safari 27.2 and on Apple's release notes, and each says which.
+**Two of the causes reach a person in the current Safari or an older one:** #365, and what Safari got only in 27.3 (#787). Everything else is in the tests, the harness or the job.
 
 ## The causes
 
-In order of consequence for a person who uses Safari. [`failures-by-cause.txt`](checks/failures-by-cause.txt) puts every test under its cause.
+In order of consequence for a person who uses Safari. [`failures-by-cause.txt`](checks/failures-by-cause.txt) puts every test under its cause, and [`safari-runs.txt`](checks/safari-runs.txt) has the readings in real Safari.
 
-|  | Cause | Tests | Whose fault | Issue |
-| --- | --- | --- | --- | --- |
-| 1 | Safari before 27.3 has no close watchers, no `closedby` and no `hint` popover | 13 | Safari, repaired in 27.3 | [#787](https://github.com/ausginer/material-x/issues/787); five rows are `repo:RD-155` property 12's |
-| 2 | A shrunk menu loses its scroll position | 3 | Product | [#365](https://github.com/ausginer/material-x/issues/365) |
-| 3 | Foreign content in a menu keeps its colour when the menu turns vibrant | 1 | Not established | [#788](https://github.com/ausginer/material-x/issues/788) |
-| 4 | A press focuses `mx-switch`, where it doesn't focus a native checkbox | 2 | Product or the row: a question | [#789](https://github.com/ausginer/material-x/issues/789) |
-| 5 | Every canvas read throws `InvalidStateError` | 138 | The run's environment; why isn't established | [#790](https://github.com/ausginer/material-x/issues/790) |
-| 6 | The test calls a command that needs Playwright | 176 | Tests | [#650](https://github.com/ausginer/material-x/issues/650), which came back |
-| 7 | The test expects a click or Tab to focus a control that Safari doesn't focus | 25 | Tests | [#791](https://github.com/ausginer/material-x/issues/791) |
-| 8 | The test's input doesn't arrive through `safaridriver` | 23 | Tests and driver; 8 rows not established | [#792](https://github.com/ausginer/material-x/issues/792) |
-| 9 | The runner's scroll bars take 17 px of the width | 15 | The job's environment | [#793](https://github.com/ausginer/material-x/issues/793) |
-|  | **Sum** | **396** |  |  |
+|  | Cause | Tests | Whose fault | The repair, tried in Safari | Issue |
+| --- | --- | --- | --- | --- | --- |
+| 1 | A shrunk menu loses its scroll position | 3 | Product | `repo:RD-178` property 2: 5 runs of 5 pass on 27.3 | [#365](https://github.com/ausginer/material-x/issues/365) |
+| 2 | Safari before 27.3 has no close watchers, no `closedby` and no `hint` popover | 13 | Safari | Safari 27.3: all pass, with no change of ours | [#787](https://github.com/ausginer/material-x/issues/787) |
+| 3 | A press focuses `mx-switch`, where it doesn't focus a native checkbox | 2 | Tests, by the owner's answer | Compare with a native checkbox that has a `tabindex`: passes | [#789](https://github.com/ausginer/material-x/issues/789) |
+| 4 | The row reads the colour in a closed menu, which WebKit doesn't update | 1 | Tests | Read an open menu: passes | [#788](https://github.com/ausginer/material-x/issues/788) |
+| 5 | Every canvas read throws `InvalidStateError` | 138 | The runner's Safari 27.2, and for 10 rows also the driver's picture | `willReadFrequently`, and a frame that contains its paint: passes | [#790](https://github.com/ausginer/material-x/issues/790) |
+| 6 | The test calls a command that needs Playwright | 176 | Tests | Reset only under Playwright, and limit 9 rows | [#650](https://github.com/ausginer/material-x/issues/650) |
+| 7 | The test expects a click or Tab to focus a control that Safari doesn't focus | 25 | Tests | Focus by the keyboard, or compare with the native control: passes | [#791](https://github.com/ausginer/material-x/issues/791) |
+| 8 | The test's input doesn't arrive through `safaridriver` | 23 | Tests and driver | 14 rows click another way and pass, 9 are limited | [#792](https://github.com/ausginer/material-x/issues/792) |
+| 9 | The runner's scroll bars take 17 px of the width | 15 | The job | The macOS setting, with Safari ended after it: passes | [#793](https://github.com/ausginer/material-x/issues/793) |
+|  | **Sum** | **396** |  |  |  |
 
-### 1. Safari before 27.3
+## What the runs show
 
-- **A click outside closes nothing.** `mx-dialog closedby="any"` (4 rows) and the docked `mx-search-view` (3 rows) stay open. Both give the native dialog `closedby`, which Safari 27.2 doesn't have.
-- **Escape closes a menu and its dialog together** (1 row, the select). WebKit 27.2 cancels the active modal dialog and hides the topmost `auto` popover at the same key. The source has no condition on the element, so a native popover and `mx-menu` in a dialog are affected too. A person who closes a list with Escape loses the dialog.
-- **Two tooltips can be open, and Escape or a press outside doesn't close one** (5 rows). `repo:RD-155` property 12 accepts this until 27.3.
+Four runs on the `macos-26` runner read Safari, with temporary commits on this branch that are taken out again. The repairs are kept as [a patch](probes/trial-repairs.patch.txt). They show that a repair works and aren't the repair: a unit writes its own.
 
-Apple's notes for Safari 27.3, released 2026-12-14, list close watchers, `closedby` and `popover=hint`. So the current stable Safari, which is the one that material-x supports before 1.0.0, has none of these faults by its notes. The runner doesn't have it: the `macos-26` image of 2026-12-08 still carries 27.2. `repo:RD-151` read `closedby` in Playwright's WebKit, which has it under the version name 27.2, and so didn't see the gap. Playwright's WebKit isn't evidence for what released Safari supports.
+| State | `spec/material-x/safari` | `browser/material-x/safari` |
+| --- | --- | --- |
+| The scheduled run, Safari 27.2 | 282 failed, 3441 passed | 114 failed, 3567 passed |
+| With the trial repairs, Safari 27.2 ([49572733883](https://github.com/ausginer/material-x/actions/runs/49572733883)) | 4 failed, 3714 passed | 13 failed, 3718 passed |
+| With the trial repairs, Safari 27.3 ([49564829746](https://github.com/ausginer/material-x/actions/runs/49564829746)) | 5 failed, 3713 passed | 5 failed, 3725 passed |
 
-### 2 to 4. Other behaviour in Safari
+- **On 27.2,** the 13 rows are cause 2's, and the 4 are the hover of the snackbar's buttons (below).
+- **18 rows are newly limited,** by `repo:RD-12` property 5: 9 that set reduced motion or forced colours, and 9 of cause 8.
+- **On 27.3,** the 10 failures are the snackbar's 4, #365's 4 without `repo:RD-178`'s CSS, 1 of the button group, whose trial repair was wrong, and 1 of the dialog ([below](#new-with-safari-273)). With that CSS and two corrected repairs, run 49572733883 repeated the five files on 27.3: only the snackbar's 4 fail. No single run has had every repair on 27.3.
+- **In the passed counts are the probes' own tests:** 1 in the second line and 3 in the third.
 
-- **#365:** the three rows expect to fail in `webkit` only, so in Safari they count as failures. They are the first readings of that fault in real Safari.
-- **Vibrant:** the row reads the colour in the task that sets the attribute. The log can't tell a late update from a colour that never comes.
-- **The switch:** its host has `tabindex="0"`, which makes an element focusable by a press in WebKit. A native checkbox has none and isn't. No ring shows. [#789](https://github.com/ausginer/material-x/issues/789) asks which of the two is meant.
+### What the masked rows hid
+
+The 172 spec rows of cause 6 and the 138 rows of cause 5 failed before they read anything. With those repaired:
+
+- **Scroll bars, 18 rows** of `snackbar.spec` and `dialog.spec`: cause 9.
+- **The sortable list's focus indicator, 10 rows.** It is drawn whole. The driver's picture of an element includes what overflows it, here the list's live region at the window's corner, so the rows looked at the wrong place. This is in #790.
+- **The snackbar's hover, 4 rows.** WebDriver delivers no pointer move below what Safari's window shows. The setup makes the window high enough for the test frame, but each `page.viewport` call sets the window's size again and loses that height: 668 px of 720 are visible, and the buttons are at 672. A probe that doesn't call it hovers the same buttons. This is [#796](https://github.com/ausginer/material-x/issues/796).
+- **No fault of a component.**
+
+### New with Safari 27.3
+
+One row fails on 27.3 only: the dialog that stays open on Escape when the page prevents `cancel`. Its script opens the dialog without a user's press. Such a dialog closes on Escape whatever the page does, and a native `<dialog>` does the same. Opened by a press, both stay open on the first Escape. The row is at fault, and #787 has it.
+
+## The causes in detail
+
+### 1. The menu's scroll position
+
+The three rows expect to fail in `webkit` only, so in Safari they count as failures. They are the first readings of #365 in real Safari, and the fault is there on 27.3 too. With the CSS of `repo:RD-178` property 2, the whole select file passes 5 times of 5.
+
+### 2. Safari before 27.3
+
+- **A click outside closes nothing.** `mx-dialog closedby="any"` (4 rows) and the docked `mx-search-view` (3 rows) stay open.
+- **Escape closes a menu and its dialog together** (1 row, the select). `mx-menu` and a native popover in a dialog do the same. A person who closes a list with Escape loses the dialog.
+- **Two tooltips can be open, and Escape or a press outside doesn't close one** (5 rows). `repo:RD-155` property 12 accepts this.
+
+Safari 27.3 came out on 2026-12-14 and is the version that material-x supports before 1.0.0. By the owner's answer, older versions get documentation and no code. The `macos-26` image of 2026-12-08 still carries 27.2, so the weekly run stays red on these 13 rows until the image is updated. `repo:RD-151` read `closedby` in Playwright's WebKit, which has it under the version name 27.2. Playwright's WebKit isn't evidence for what released Safari supports.
+
+### 3. The switch
+
+Its host has `tabindex="0"`, which makes an element focusable by a press in WebKit, a native checkbox included. No ring shows.
+
+### 4. The vibrant menu
+
+WebKit 27.2 keeps the old computed colour of slotted content in a box of `display: none`. An open menu has the right colour at once, so a person sees no fault.
 
 ### 5. Canvas
 
-Each of the 138 rows throws at `getImageData`, in `capture()` of `tests/browser.ts` or in `channels()` of `tests/focus-indicator.ts`. The second draws one pixel on a canvas of 1 by 1 with no component involved, and throws too. WebKit throws this error when it can't get a pixel buffer. No material-x row that reads a canvas has passed in the scheduled runs: the first came with `01ccdcb84` (2026-11-24, #231), and the next run failed on it.
+Safari 27.2 on the runner can't read back a canvas of the default kind, nor an `OffscreenCanvas`, in a test's frame or in the top-level page. A context with `willReadFrequently` works. On 27.3 all of them work. No material-x row that reads a canvas had ever passed in the scheduled runs: the first came with `01ccdcb84` (2026-11-24, #231).
 
 ### 6. #650 again
 
-#656 limited 15 files on 2026-12-09. Eight files with the same fault came after it: the dialog's, the snackbar's and the tooltips' spec and motion files, and `reduced-motion-document`. Nothing in the gate reads Safari, so nothing stopped them. The four spec files reset forced colours in a top-level `afterEach`, so all of their 172 rows fail. **Those rows verify nothing in Safari, and what they would show is unknown.**
+#656 limited 15 files on 2026-12-09. Eight files with the same fault came after it, and nothing in the gate reads Safari. `RD-12` property 4 wants a command without a counterpart to throw, so the repair is a condition on the rows and the resets. The patch's silent reset in `input-commands.node.ts` served the trial only.
 
 ### 7. Focus
 
-Safari on macOS focuses no button, link, range or checkbox on a press, and its Tab skips buttons. 20 rows click first and expect focus. Five press a plain Tab or Shift+Tab, where `repo:RD-12` property 10 says Option-Tab. The components do what native controls do here.
+Safari on macOS focuses no button, link, range or checkbox on a press, and its Tab skips buttons. 20 rows click first and expect focus. Five press a plain Tab or Shift+Tab, where `repo:RD-12` property 10 says Option-Tab. The components do what native controls do.
 
 ### 8. Input
 
-- 8 rows: Vitest's generated selector doesn't tell the input chip's two buttons apart (`StrictSelectorError`).
-- 6 rows: the driver refuses to click a host of `display: contents` or a covered element.
-- 1 row: WebKit selects no text for a mouse drag from automation.
-- 6 rows expect a native drag of a link, and 2 press Alt with an arrow. **Not established:** the log shows that the drag and the key had no effect, not whether the driver or the component is the cause.
+- 8 rows: Vitest's generated selector doesn't tell the input chip's two buttons apart.
+- 6 rows: the driver refuses to click a host of `display: contents`. A press at the element's centre works for these 14.
+- 1 row: WebKit selects no text for a mouse drag from automation, in plain text either.
+- 6 rows: the driver starts no native drag, of a plain link or of a `draggable` element either.
+- 2 rows: the driver names an arrow key pressed with Alt by a control character. A synthetic key with the right name opens the select.
 
 ### 9. Scroll bars
 
-The window is 17 px narrower in the dialog's, the snackbar's and the search view's rows, and the slider's eight rows differ by the same 17 px. macOS shows scroll bars that take space when a mouse is attached. The other engines' test browsers show none. That the slider's rows have this cause is inferred from the number.
+macOS shows scroll bars that take space when a mouse is attached. `defaults write -g AppleShowScrollBars -string WhenScrolling` works only once `cfprefsd` and Safari are ended. Before that it reads back as set and changes nothing.
 
 ## What first went red
 
@@ -67,20 +104,9 @@ The window is 17 px narrower in the dialog's, the snackbar's and the search view
 
 ## The ten commits since
 
-None changes a cause, read from their diffs and not from a run. They add no call of a Playwright command, canvas read, Tab or `closedby`, and no existing row of the nine causes is changed to avoid its cause. `e148763e1` changes the menu's spec rows, none of which fails here.
+None changes a cause. This is read from their diffs, and the runs above, at `98a52abcc` with the trials, agree.
 
 ## What isn't established
 
-The architect prepared one dispatch of the Safari workflow. It needed a commit on this branch that replaced the recipe `test-safari`, changed test helpers, set the runner's scroll-bar preference and installed Safari's update. Claude Code's permission check refused that script before any of it ran, and it wasn't sent another way. These readings stay open:
-
-| Open point | The reading that settles it |
-| --- | --- |
-| Why a canvas read throws | [The probe](probes/safari-triage.browser.test.ts.txt) in Safari: `willReadFrequently`, an `OffscreenCanvas`, the top-level page |
-| Whether a link's native drag starts, and so whether `repo:RD-166` holds for a person | The probe: a plain `<a href>` and a `draggable` element, dragged by the same commands |
-| Why Alt with an arrow does nothing in the select | The probe: the `key`, `code` and `altKey` that the page gets |
-| Whether the vibrant colour comes late or never | The probe: the colour at once, after a frame and after 600 ms |
-| Whether the slider's eight rows are the scroll bars' | The probe: the slider and a plain box in the same container |
-| Whether 27.3 repairs cause 1 | The 13 rows on an image with Safari 27.3 |
-| What the 172 masked spec rows show | A Safari run after #650's repair |
-
-The probe passes in Playwright's WebKit and Chromium ([readings](checks/probe-webkit-chromium.txt)), where every one of these works. It hasn't run in Safari.
+- **Input by a person's hand:** whether a press on a link ends when its native drag starts (`repo:RD-166` property 2), and Alt with an arrow in the select. No automation in Safari gives either.
+- **The repair of #796 in Safari.** [A trial](probes/safari-window.browser.ts.txt) is prepared with a [probe](probes/safari-triage-5.browser.test.ts.txt) and a whole run on 27.3, at `cc438cd53`. GitHub had no macOS runner for it: three dispatches ended after 15 minutes without one.

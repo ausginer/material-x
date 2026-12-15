@@ -84,13 +84,14 @@
     flip-block,
     flip-inline,
     flip-block flip-inline,
+    --shrunk,
+    --shrunk flip-inline,
+    --shrunk flip-block,
+    --shrunk flip-block flip-inline,
     --fit,
     --fit flip-inline;
   min-inline-size: anchor-size(width);
-  max-block-size: min(
-    max(100%, var(--_menu-min-block-size)),
-    var(--md-select-menu-max-block-size, 100vh)
-  );
+  max-block-size: var(--md-select-menu-max-block-size, none);
 }
 
 /* The select's slot is the options' scroll container, inside the menu's own,

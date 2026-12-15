@@ -722,46 +722,47 @@ describe('mx-dialog full-screen content (D9)', () => {
 });
 
 // Playwright doesn't emulate forced colors in WebKit.
-describe.skipIf(
-  server.browser === 'webkit' || server.provider !== 'playwright',
-)('mx-dialog forced colors (D19)', () => {
-  it('should draw a 1px CanvasText edge along the basic container', async () => {
-    await commands.emulateForcedColors(true);
-    const { dialog } = await openDialog();
-    const style = getComputedStyle(dialog);
+describe.skipIf(server.browser === 'webkit')(
+  'mx-dialog forced colors (D19)',
+  () => {
+    it('should draw a 1px CanvasText edge along the basic container', async () => {
+      await commands.emulateForcedColors(true);
+      const { dialog } = await openDialog();
+      const style = getComputedStyle(dialog);
 
-    expect([
-      style.outlineStyle,
-      style.outlineWidth,
-      style.outlineOffset,
-      style.outlineColor,
-    ]).toEqual([
-      'solid',
-      '1px',
-      '-1px',
-      resolveComputed('color', 'CanvasText'),
-    ]);
-  });
-
-  it('should draw a 1px CanvasText edge at the full-screen header’s block end while the content is scrolled', async () => {
-    await commands.emulateForcedColors(true);
-    const { host, dialog } = await openFullScreen({
-      content: createParagraph(200),
+      expect([
+        style.outlineStyle,
+        style.outlineWidth,
+        style.outlineOffset,
+        style.outlineColor,
+      ]).toEqual([
+        'solid',
+        '1px',
+        '-1px',
+        resolveComputed('color', 'CanvasText'),
+      ]);
     });
-    const edge = (): unknown => {
-      const style = getComputedStyle(dialog, '::before');
-      return [
-        style.borderBottomStyle,
-        style.borderBottomWidth,
-        style.borderBottomColor,
-      ];
-    };
-    const before = edge();
-    await wheel(part(host, '.content'), 200, 200);
 
-    expect([before, edge()]).toEqual([
-      ['none', '0px', expect.any(String)],
-      ['solid', '1px', resolveComputed('color', 'CanvasText')],
-    ]);
-  });
-});
+    it('should draw a 1px CanvasText edge at the full-screen header’s block end while the content is scrolled', async () => {
+      await commands.emulateForcedColors(true);
+      const { host, dialog } = await openFullScreen({
+        content: createParagraph(200),
+      });
+      const edge = (): unknown => {
+        const style = getComputedStyle(dialog, '::before');
+        return [
+          style.borderBottomStyle,
+          style.borderBottomWidth,
+          style.borderBottomColor,
+        ];
+      };
+      const before = edge();
+      await wheel(part(host, '.content'), 200, 200);
+
+      expect([before, edge()]).toEqual([
+        ['none', '0px', expect.any(String)],
+        ['solid', '1px', resolveComputed('color', 'CanvasText')],
+      ]);
+    });
+  },
+);

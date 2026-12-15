@@ -507,23 +507,24 @@ describe('mx-rich-tooltip placement in a right-to-left page (T7)', () => {
 });
 
 // Playwright doesn't emulate forced colors in WebKit.
-describe.skipIf(
-  server.browser === 'webkit' || server.provider !== 'playwright',
-)('mx-rich-tooltip forced colors (T4)', () => {
-  it('should draw a 1px CanvasText edge along the container', async () => {
-    await commands.emulateForcedColors(true);
-    const style = getComputedStyle(popoverOf(await showRich()));
+describe.skipIf(server.browser === 'webkit')(
+  'mx-rich-tooltip forced colors (T4)',
+  () => {
+    it('should draw a 1px CanvasText edge along the container', async () => {
+      await commands.emulateForcedColors(true);
+      const style = getComputedStyle(popoverOf(await showRich()));
 
-    expect([
-      style.outlineStyle,
-      style.outlineWidth,
-      style.outlineOffset,
-      style.outlineColor,
-    ]).toEqual([
-      'solid',
-      '1px',
-      '-1px',
-      resolveComputed('color', 'CanvasText'),
-    ]);
-  });
-});
+      expect([
+        style.outlineStyle,
+        style.outlineWidth,
+        style.outlineOffset,
+        style.outlineColor,
+      ]).toEqual([
+        'solid',
+        '1px',
+        '-1px',
+        resolveComputed('color', 'CanvasText'),
+      ]);
+    });
+  },
+);

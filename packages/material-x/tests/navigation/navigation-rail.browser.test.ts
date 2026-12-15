@@ -113,8 +113,8 @@ describe('mx-navigation-rail state', () => {
         fab: true,
       });
 
-      await userEvent.click(menu!.shadowRoot!.querySelector('button')!);
-      await userEvent.click(fab!.shadowRoot!.querySelector('button')!);
+      await userEvent.click(menu!);
+      await userEvent.click(fab!);
 
       expect(rail.hasAttribute('expanded')).toBe(expanded);
     },

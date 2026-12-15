@@ -209,7 +209,7 @@ describe('mx-navigation-item keyboard', () => {
     anchorOf(items[2]!).focus();
 
     await userEvent.keyboard('{Enter}');
-    await userEvent.click(anchorOf(items[3]!));
+    await userEvent.click(items[3]!);
 
     expect(items.map((item) => item.hasAttribute('selected'))).toEqual([
       true,

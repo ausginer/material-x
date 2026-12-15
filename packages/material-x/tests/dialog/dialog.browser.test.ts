@@ -197,11 +197,7 @@ describe('mx-dialog closing (D13)', () => {
       const dialog = await createDialog();
       const events = recordEvents(dialog);
       dialog.host.addEventListener('cancel', (event) => event.preventDefault());
-      // Escape closes a dialog that opened without the user's press, whatever
-      // the page's listener does: the browser then fires no cancelable event.
-      dialog.opener.addEventListener('click', () => dialog.host.showModal());
-      await userEvent.click(dialog.opener);
-      await nextFrame();
+      await open(dialog);
       await request(dialog);
       await nextFrame();
 
@@ -538,11 +534,7 @@ describe('mx-dialog Tab (D15)', () => {
 
     for (let step = 0; step < 2; step += 1) {
       // oxlint-disable-next-line no-await-in-loop -- one key press at a time
-      await userEvent.keyboard(
-        server.browser === 'safari'
-          ? '{Alt>}{Shift>}{Tab}{/Shift}{/Alt}'
-          : '{Shift>}{Tab}{/Shift}',
-      );
+      await userEvent.keyboard('{Shift>}{Tab}{/Shift}');
       order.push(focusedHost());
     }
 

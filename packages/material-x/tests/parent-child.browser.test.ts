@@ -16,7 +16,6 @@ import '../src/tabs/tab-panel.ts';
 import '../src/tabs/tab.ts';
 import '../src/tabs/tabs.ts';
 import { nextFrame, slotChanged } from './browser.ts';
-import { TAB } from './focus-indicator.ts';
 
 // A parent finds its children among its slot's elements and gives them its
 // values, and an element that stops being a child loses them (`repo:RD-126`).
@@ -420,13 +419,13 @@ describe('a member’s keyboard focus', () => {
     );
     const before = document.querySelector('button')!;
     before.focus();
-    await userEvent.keyboard(TAB);
+    await userEvent.keyboard('{Tab}');
     const keyboard = button!.matches(':state(focus-visible)');
 
     before.focus();
     const away = button!.matches(':state(focus-visible)');
 
-    await userEvent.click(button!.shadowRoot!.querySelector('button')!);
+    await userEvent.click(button!);
 
     expect([keyboard, away, button!.matches(':state(focus-visible)')]).toEqual([
       true,

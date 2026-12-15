@@ -8,7 +8,15 @@ import '../../src/card/card.ts';
 import '../../src/card/link-card.ts';
 import '../../src/checkbox/checkbox.ts';
 import '../../src/divider/divider.ts';
-import { capture, expectedColor, paintedColor, pixels, resolveComputed, settleAnimations, srgb, pressFocuses } from '../browser.ts';
+import {
+  capture,
+  expectedColor,
+  paintedColor,
+  pixels,
+  resolveComputed,
+  settleAnimations,
+  srgb,
+} from '../browser.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
@@ -547,18 +555,13 @@ describe.each(CASES)('$tag $name states (IC-3)', (testCase) => {
     const card = createCard(testCase);
     card.addEventListener('click', (event) => event.preventDefault());
 
-    const isFocused = await pressFocuses(
-      getNative(card).localName === 'a'
-        ? '<a href="#x">L</a>'
-        : '<button>B</button>',
-    );
     await userEvent.click(getNative(card));
 
     expect({
       focused: card.shadowRoot!.activeElement === getNative(card),
       outline: getComputedStyle(getNative(card)).outlineStyle,
     }).toEqual({
-      focused: isFocused,
+      focused: true,
       outline: 'none',
     });
   });

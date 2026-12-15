@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, clickCentre } from './browser.ts';
+import { nextFrame } from './browser.ts';
 import { TAB } from './focus-indicator.ts';
 import type { AccessibilityNode } from './support/accessibility-commands.node.ts';
 
@@ -160,8 +160,9 @@ export function describeLinkForm(tag: string, content: string): void {
       const { element } = await mount();
       const clicks = countClicks(element);
 
-      // The press target lies over the icon, so the click goes to the point.
-      await clickCentre(element.querySelector('mx-icon')!);
+      // The press target lies over the icon, so the click skips Playwright's
+      // actionability checks and lands at the icon's centre.
+      await userEvent.click(element.querySelector('mx-icon')!, { force: true });
 
       expect(clicks).toHaveLength(1);
     });

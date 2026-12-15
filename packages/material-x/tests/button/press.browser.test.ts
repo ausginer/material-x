@@ -118,14 +118,11 @@ async function dragLink(
   return [moved, targetOf(host)];
 }
 
-// WebDriver starts no native drag in Safari.
 describe('repo:RD-166 property 2: the start of a drag', () => {
-  it
-    .skipIf(server.browser === 'safari')
-    .each([
-      '<mx-link-button href="#press">Label</mx-link-button>',
-      '<mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button>',
-    ])(
+  it.each([
+    '<mx-link-button href="#press">Label</mx-link-button>',
+    '<mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button>',
+  ])(
     'should end the press of %s when the browser starts the drag of its link',
     async (html) => {
       const host = await mountButton(html);

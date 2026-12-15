@@ -24,12 +24,6 @@
     flip-block flip-inline,
     --fit,
     --fit flip-inline;
-  max-block-size: max(
-    100%,
-    calc(
-      3 * var(--_menu-item-height) + 2 * var(--_menu-container-padding-block)
-    )
-  );
   position-visibility: anchors-visible;
   border-radius: var(--_menu-container-shape);
   background-color: var(--_menu-container-color);

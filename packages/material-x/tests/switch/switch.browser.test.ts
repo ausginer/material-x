@@ -4,7 +4,6 @@ import '../../src/icon/icon.ts';
 import '../../src/switch/switch.ts';
 import type Switch from '../../src/switch/switch.ts';
 import { nextFrame, pixels } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
 
 function createSwitch(
   attributes: Readonly<Record<string, string>> = {},
@@ -477,7 +476,6 @@ describe('mx-switch click', () => {
   it('should take focus on a press where a native checkbox does, with no ring', async () => {
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
-    checkbox.tabIndex = 0;
     checkbox.style.margin = '24px';
     document.body.append(checkbox);
     const element = createSpaced();
@@ -503,7 +501,6 @@ describe('mx-switch click', () => {
   it('should fire focus and focusin on a press, at itself and the document, as a native checkbox does', async () => {
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
-    checkbox.tabIndex = 0;
     checkbox.style.margin = '24px';
     document.body.append(checkbox);
     const element = createSpaced();
@@ -673,7 +670,7 @@ describe('mx-switch focus', () => {
     document.body.append(after);
 
     element.focus();
-    await userEvent.keyboard(TAB);
+    await userEvent.tab();
 
     expect(document.activeElement).toBe(after);
   });

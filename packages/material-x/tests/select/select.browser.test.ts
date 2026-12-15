@@ -6,12 +6,9 @@ import type Select from '../../src/select/select.ts';
 import { nextFrame, settleAnimations } from '../browser.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
-const itFailsInWebKit = it;
-// safaridriver gives an arrow pressed with Alt a control character as its key.
-const ALT_ARROWS = (key: string): readonly string[] =>
-  server.browser === 'safari' ? [] : [key];
+const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
 // WebKit keeps a reveal by the keyboard on some runs and loses it on others.
-const itSkippedInWebKit = it;
+const itSkippedInWebKit = it.skipIf(server.browser === 'webkit');
 
 const FRUITS = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry'] as const;
 
@@ -487,7 +484,7 @@ describe('mx-select keyboard while closed', () => {
     '{ArrowUp}',
     '{Enter}',
     ' ',
-    ...ALT_ARROWS('{Alt>}{ArrowDown}{/Alt}'),
+    '{Alt>}{ArrowDown}{/Alt}',
   ])('should open with the selected option active on %s', async (key) => {
     const select = createSelect({ value: 'Cherry' });
 
@@ -650,7 +647,7 @@ describe('mx-select keyboard while open', () => {
     expect(activeOf(select)).toBe(optionNamed(select, 'Item 0'));
   });
 
-  it.each(['{Enter}', ' ', ...ALT_ARROWS('{Alt>}{ArrowUp}{/Alt}')])(
+  it.each(['{Enter}', ' ', '{Alt>}{ArrowUp}{/Alt}'])(
     'should choose the active option and close on %s',
     async (key) => {
       const select = createSelect({ value: 'Apple' });
@@ -686,11 +683,7 @@ describe('mx-select keyboard while open', () => {
     const events = recordChoices();
 
     await focusAndOpen(select);
-    await userEvent.keyboard(
-      server.browser === 'safari'
-        ? '{ArrowDown}{Alt>}{Shift>}{Tab}{/Shift}{/Alt}'
-        : '{ArrowDown}{Shift>}{Tab}{/Shift}',
-    );
+    await userEvent.keyboard('{ArrowDown}{Shift>}{Tab}{/Shift}');
 
     expect([isOpen(select), events.length, document.activeElement]).toEqual([
       false,

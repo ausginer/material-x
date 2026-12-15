@@ -629,27 +629,28 @@ describe.each(['ltr', 'rtl'] as const)(
 );
 
 // Playwright doesn't emulate forced colors in WebKit.
-describe.skipIf(
-  server.browser === 'webkit' || server.provider !== 'playwright',
-)('mx-snackbar forced colors (S7)', () => {
-  it('should draw a 1px CanvasText edge along the container', async () => {
-    await commands.emulateForcedColors(true);
-    const { container } = await openSnackbar();
-    const style = getComputedStyle(container);
+describe.skipIf(server.browser === 'webkit')(
+  'mx-snackbar forced colors (S7)',
+  () => {
+    it('should draw a 1px CanvasText edge along the container', async () => {
+      await commands.emulateForcedColors(true);
+      const { container } = await openSnackbar();
+      const style = getComputedStyle(container);
 
-    expect([
-      style.outlineStyle,
-      style.outlineWidth,
-      style.outlineOffset,
-      style.outlineColor,
-    ]).toEqual([
-      'solid',
-      '1px',
-      '-1px',
-      resolveComputed('color', 'CanvasText'),
-    ]);
-  });
-});
+      expect([
+        style.outlineStyle,
+        style.outlineWidth,
+        style.outlineOffset,
+        style.outlineColor,
+      ]).toEqual([
+        'solid',
+        '1px',
+        '-1px',
+        resolveComputed('color', 'CanvasText'),
+      ]);
+    });
+  },
+);
 
 /** The width of `60ch` in the text's font. */
 function textMaxWidth(host: Element): number {

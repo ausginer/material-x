@@ -2,10 +2,9 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type Slider from '../../src/slider/slider.ts';
 import '../../src/slider/slider.ts';
-import { nextFrame, pressFocuses } from '../browser.ts';
+import { nextFrame } from '../browser.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
-const NATIVE_LABEL = '<label><span>Label</span><input type="range"></label>';
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 const isWebKit = server.browser === 'webkit' || server.browser === 'safari';
 
@@ -1532,14 +1531,12 @@ describe('mx-slider name', () => {
   });
 
   it('should focus its input on a click on the slot content', async () => {
-    const isFocused = await pressFocuses(NATIVE_LABEL, 'span', 'input');
     const slider = createSlider();
 
     await userEvent.click(addLabelContent(slider, 'Label'));
 
-    expect(slider.shadowRoot!.activeElement === getInput(slider)).toBe(
-      isFocused,
-    );
+    expect(document.activeElement).toBe(slider);
+    expect(slider.shadowRoot!.activeElement).toBe(getInput(slider));
   });
 
   it.each([
@@ -1558,7 +1555,6 @@ describe('mx-slider name', () => {
       },
     ],
   ])('should focus its input on a click on a %s', async (_, place) => {
-    const isFocused = await pressFocuses(NATIVE_LABEL, 'span', 'input');
     const label = document.createElement('label');
     const text = document.createElement('span');
     text.textContent = 'Label';
@@ -1568,9 +1564,8 @@ describe('mx-slider name', () => {
 
     await userEvent.click(text);
 
-    expect(slider.shadowRoot!.activeElement === getInput(slider)).toBe(
-      isFocused,
-    );
+    expect(document.activeElement).toBe(slider);
+    expect(slider.shadowRoot!.activeElement).toBe(getInput(slider));
   });
 });
 

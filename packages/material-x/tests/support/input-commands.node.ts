@@ -128,10 +128,6 @@ export const inputBrowserCommands: Readonly<
       const { provider, page } = context as unknown as Context;
 
       if (provider.name !== 'playwright') {
-        if (!reduced) {
-          return;
-        }
-
         throw new Error('emulateReducedMotion needs Playwright');
       }
 
@@ -146,10 +142,6 @@ export const inputBrowserCommands: Readonly<
       const { provider, page } = context as unknown as Context;
 
       if (provider.name !== 'playwright') {
-        if (!forced) {
-          return;
-        }
-
         throw new Error('emulateForcedColors needs Playwright');
       }
 
