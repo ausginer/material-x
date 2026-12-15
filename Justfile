@@ -74,22 +74,29 @@ test *ARGS: _test-builds
 # project and fails if any did, or if the listing fails or finds none.
 test-safari *ARGS: _test-builds
     #!/usr/bin/env bash
+    # The Safari triage of #210, in place of the recipe. Not for main.
     set -uo pipefail
     export MX_TEST_ENGINES=safari
-    listing="$(vitest list --filesOnly --json --project '*/safari')" || { echo "The Safari project listing failed"; exit 1; }
-    # One name per line. macOS's bash is 3.2, which has no `mapfile`.
-    projects="$(node -e 'const s = require("fs").readFileSync(0, "utf8"); for (const name of new Set(JSON.parse(s).map((e) => e.projectName))) console.log(name);' <<< "$listing")" || { echo "The Safari project listing isn't readable"; exit 1; }
-    if [ -z "$projects" ]; then echo "The listing found no Safari project"; exit 1; fi
-    failed=0
-    while IFS= read -r project; do
-        echo "::group::$project"
-        vitest run --project "$project" {{ ARGS }} < /dev/null
-        status=$?
-        echo "::endgroup::"
-        echo "$project exited with $status"
-        [ "$status" -eq 0 ] || failed=1
-    done <<< "$projects"
-    exit "$failed"
+    version() { defaults read /Applications/Safari.app/Contents/Info.plist CFBundleShortVersionString; }
+    tests=packages/material-x/tests
+    run() { echo "TRIAGE $(date +%T) run $*"; vitest run --reporter=default "$@" < /dev/null; echo "TRIAGE $(date +%T) status $?"; }
+    echo "TRIAGE stage 1: the probe, Safari $(version), scroll bars: $(defaults read -g AppleShowScrollBars 2>&1 | tail -1)"
+    run --project browser/material-x/safari "$tests/zz-safari-triage.browser.test.ts"
+    defaults write -g AppleShowScrollBars -string WhenScrolling
+    echo "TRIAGE stage 2: scroll bars $(defaults read -g AppleShowScrollBars), Safari $(version)"
+    run --project browser/material-x/safari "$tests/zz-safari-triage.browser.test.ts" -t "environment|scroll container|page overflow"
+    run --project browser/material-x/safari --project spec/material-x/safari "$tests/slider/slider.browser.test.ts" "$tests/dialog/dialog.browser.test.ts" "$tests/snackbar/snackbar.browser.test.ts" "$tests/search/search-view.spec.browser.test.ts"
+    echo "TRIAGE stage 3: Safari's update"
+    perl -e 'alarm 300; exec @ARGV' softwareupdate --list 2>&1 | tee /tmp/updates.txt
+    label="$(sed -n 's/^.*Label: \(Safari.*\)$/\1/p' /tmp/updates.txt | grep -v Preview | tail -1)"
+    echo "TRIAGE label: $label"
+    if [ -n "$label" ]; then perl -e 'alarm 900; exec @ARGV' sudo softwareupdate --install "$label" --agree-to-license 2>&1 | tail -20; sudo safaridriver --enable; fi
+    echo "TRIAGE stage 3: the probe, Safari $(version)"
+    run --project browser/material-x/safari "$tests/zz-safari-triage.browser.test.ts"
+    echo "TRIAGE stage 4: both projects, Safari $(version)"
+    run --project spec/material-x/safari --tags-filter '!measurement'
+    run --project browser/material-x/safari --tags-filter '!measurement'
+    echo "TRIAGE end"
 
 # The packages that tests, stories and the Vite configuration import by name
 # resolve to their builds, as a consumer's do: material-x's sortable list imports

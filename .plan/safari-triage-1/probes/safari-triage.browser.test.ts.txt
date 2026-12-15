@@ -5,7 +5,7 @@
  * "To run the probe again".
  */
 import { afterEach, it } from 'vitest';
-import { commands, server, userEvent } from 'vitest/browser';
+import { commands, page, server, userEvent } from 'vitest/browser';
 import '../src/button/button.ts';
 import '../src/dialog/dialog.ts';
 import '../src/list/list-item.ts';
@@ -125,6 +125,23 @@ it('canvas', async () => {
       return [...context.getImageData(0, 0, 1, 1).data];
     }),
   );
+  const box = html('<div style="width: 20px; height: 20px; background: rgb(10, 200, 30)"></div>');
+  const shot = new Image();
+  shot.src = `data:image/png;base64,${await page.screenshot({ element: box.firstElementChild!, save: false })}`;
+  await shot.decode();
+  for (const willReadFrequently of [false, true]) {
+    log(
+      `canvas of a screenshot, willReadFrequently ${willReadFrequently}`,
+      await attempt(() => {
+        const canvas = document.createElement('canvas');
+        canvas.width = shot.width;
+        canvas.height = shot.height;
+        const context = canvas.getContext('2d', { willReadFrequently })!;
+        context.drawImage(shot, 0, 0);
+        return [shot.width, ...context.getImageData(5, 5, 1, 1).data];
+      }),
+    );
+  }
   log(
     'webgl',
     await attempt(() => {
@@ -156,7 +173,7 @@ it('environment', async () => {
 
 it('focus of a press', async () => {
   const box = html(
-    '<button id="button">Button</button> <a id="link" href="#x">Link</a> <input id="checkbox" type="checkbox"> <input id="range" type="range"> <label id="label">Label <input id="labelled" type="range"></label> <mx-switch id="switch" aria-label="S"></mx-switch> <mx-button id="mx-button">Button</mx-button> <mx-slider id="slider" style="inline-size: 200px"><span slot="label" id="slider-label">Label</span></mx-slider>',
+    '<button id="button">Button</button> <a id="link" href="#x">Link</a> <input id="checkbox" type="checkbox"> <input id="stop" type="checkbox" tabindex="0"> <input id="range" type="range"> <label id="label">Label <input id="labelled" type="range"></label> <mx-switch id="switch" aria-label="S"></mx-switch> <mx-button id="mx-button">Button</mx-button> <mx-slider id="slider" style="inline-size: 200px"><span slot="label" id="slider-label">Label</span></mx-slider>',
   );
   await frame();
   const field = document.createElement('input');
@@ -165,6 +182,7 @@ it('focus of a press', async () => {
     '#button',
     '#link',
     '#checkbox',
+    '#stop',
     '#range',
     '#label',
     '#switch',
