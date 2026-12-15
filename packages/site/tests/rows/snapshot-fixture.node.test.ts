@@ -1,9 +1,12 @@
 /**
  * `repo:RD-143`'s rows on the snapshot's fixture, in the project's engine:
  * the link elements and the contexts that the site's pages don't hold, the
- * popover that an element opens on its connection, and PL-4's witness.
+ * popover that an element opens on its connection, the fields, and PL-4's
+ * witness.
  */
+import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
+import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { serveSite, type SiteServer } from '../support/serve.ts';
@@ -109,6 +112,50 @@ async function readTabOrder(page: Page): Promise<string[]> {
   return order;
 }
 
+type Element5 = DefaultTreeAdapterMap['element'];
+
+/**
+ * The bytes of each declarative root of `html` on a field in the page's light
+ * DOM, with the field's kind: its name, and whether it is outlined.
+ */
+function fieldRootsOf(
+  html: string,
+): ReadonlyArray<Readonly<{ kind: string; root: string }>> {
+  const walk = (
+    element: Element5,
+  ): ReadonlyArray<Readonly<{ kind: string; root: string }>> =>
+    element.childNodes.flatMap((node) => {
+      if (!('tagName' in node)) {
+        return [];
+      }
+
+      // A template's content isn't among its child nodes, so the walk stays in
+      // the light DOM.
+      const root = node.childNodes.find(
+        (child) => 'tagName' in child && child.tagName === 'template',
+      )?.sourceCodeLocation;
+
+      return [
+        ...(root && /^mx-(?:.*text-field|select)$/u.test(node.tagName)
+          ? [
+              {
+                kind: node.attrs.some(({ name }) => name === 'outlined')
+                  ? `${node.tagName} outlined`
+                  : node.tagName,
+                root: html.slice(root.startOffset, root.endOffset),
+              },
+            ]
+          : []),
+        ...walk(node),
+      ];
+    });
+
+  // oxlint-disable-next-line typescript/no-unsafe-type-assertion -- the parsed document is a parent
+  return walk(
+    parse(html, { sourceCodeLocationInfo: true }) as unknown as Element5,
+  );
+}
+
 describe('PL-1: a link before the upgrade, on the fixture', () => {
   for (const state of ['off', 'held'] as const) {
     describe(state, () => {
@@ -210,7 +257,7 @@ describe('PL-1: a link before the upgrade, on the fixture', () => {
 });
 
 describe('PL-2: one tree, on the fixture', () => {
-  for (const path of ['links/', 'contexts/', 'edge/']) {
+  for (const path of ['links/', 'contexts/', 'edge/', 'fields/']) {
     it(`should upgrade each root of /${path} to the root of the page without the snapshot`, async () => {
       const read = (page: Page) =>
         page.evaluate(() =>
@@ -239,7 +286,7 @@ describe('PL-2: one tree, on the fixture', () => {
 });
 
 describe('PL-3: no jump and no flash, on the fixture', () => {
-  for (const path of ['links/', 'contexts/', 'edge/']) {
+  for (const path of ['links/', 'contexts/', 'edge/', 'fields/']) {
     for (const state of ['off', 'held'] as const) {
       it(`should draw /${path}, ${state}, as upgraded`, async () => {
         await expect(compare(path, state)).resolves.toEqual({
@@ -288,24 +335,26 @@ describe('PL-3: no jump and no flash, on the fixture', () => {
 
 describe('PL-4: the upgrade, on the fixture', () => {
   for (const order of ['containers', 'items'] as const) {
-    it(`should keep the layout of /contexts/ with the ${order} defined first`, async () => {
-      const page = await open('contexts/', 'held');
+    for (const path of ['contexts/', 'fields/']) {
+      it(`should keep the layout of /${path} with the ${order} defined first`, async () => {
+        const page = await open(path, 'held');
 
-      try {
-        const { animations, before, microtasks, frame } = await defineAndRead(
-          page,
-          order,
-        );
+        try {
+          const { animations, before, microtasks, frame } = await defineAndRead(
+            page,
+            order,
+          );
 
-        expect({
-          animations,
-          microtasks: compareBoxes(before, microtasks),
-          frame: compareBoxes(before, frame),
-        }).toEqual({ animations: [], microtasks: [], frame: [] });
-      } finally {
-        await page.context().close();
-      }
-    });
+          expect({
+            animations,
+            microtasks: compareBoxes(before, microtasks),
+            frame: compareBoxes(before, frame),
+          }).toEqual({ animations: [], microtasks: [], frame: [] });
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
   }
 
   it('should find the element that writes its state in a later task, and only it', async () => {
@@ -318,6 +367,56 @@ describe('PL-4: the upgrade, on the fixture', () => {
     } finally {
       await page.context().close();
     }
+  });
+});
+
+describe('#748: the notch of an outlined field, on the fixture', () => {
+  for (const state of ['off', 'held', 'on'] as const) {
+    it(`should give each outlined field a notch, ${state}`, async () => {
+      const page = await open('fields/', state);
+
+      try {
+        const [boxes, count] = await page.evaluate(
+          () =>
+            [
+              window.__readBoxes!(),
+              document.querySelectorAll('[outlined]').length,
+            ] as const,
+        );
+
+        expect(count).toBeGreaterThan(0);
+        expect(
+          Object.keys(boxes).filter((key) => key.endsWith(' notch')),
+        ).toHaveLength(count);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it("should serialize the same root for two fields that differ in their label's length", async () => {
+    const html = await readFile(
+      resolve(BUILDS, 'pass/fields/index.html'),
+      'utf8',
+    );
+    const roots = new Map<string, string[]>();
+
+    for (const { kind, root } of fieldRootsOf(html)) {
+      roots.set(kind, [...(roots.get(kind) ?? []), root]);
+    }
+
+    expect(
+      [...roots].map(([kind, [first, ...rest]]) => ({
+        kind,
+        others: rest.length,
+        isSame: rest.every((root) => root === first),
+      })),
+    ).toEqual([
+      { kind: 'mx-text-field outlined', others: 3, isSame: true },
+      { kind: 'mx-multiline-text-field outlined', others: 3, isSame: true },
+      { kind: 'mx-select outlined', others: 3, isSame: true },
+      { kind: 'mx-text-field', others: 1, isSame: true },
+    ]);
   });
 });
 

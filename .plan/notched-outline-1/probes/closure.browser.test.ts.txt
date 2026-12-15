@@ -1,0 +1,49 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+// Property 6 of #748 at r6: what a value adds to the width beside a prefix, the height against the filled element's at other
+// line and container heights, and #766's table of the label and the gap in right-to-left text.
+const r = (x: number) => Math.round(x * 100) / 100;
+const TAGS = ['mx-text-field', 'mx-multiline-text-field', 'mx-select'];
+const html = (tag: string, outlined: boolean, o: { label?: string; value?: string; slots?: string; css?: string; wrap?: string }) =>
+  '<div style="width:1400px;display:flex;align-items:start;' + (o.wrap ?? '') + '"><' + tag + (outlined ? ' outlined' : '') + ' style="' + (o.css ?? '') + '"' + (o.value ? ' value="' + o.value + '"' : '') + '><span slot="label">' + (o.label ?? 'Email address') + '</span>' + (o.slots ?? '') + (tag === 'mx-select' && o.value ? '<mx-option value="' + o.value + '">' + o.value + '</mx-option>' : '') + '</' + tag + '></div>';
+const show = async (h: string, tag: string) => { document.body.innerHTML = h; await nextPaint(); await nextPaint(); return document.body.querySelector<HTMLElement>(tag)!; };
+it('reads', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const out: string[] = [];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field']) for (const prefix of ['', '$', 'USD', 'https://', 'https://www.example.com/']) for (const suffix of ['', 'kg']) for (const icons of ['', 'lead', 'trail']) {
+    const slots = (icons && '<span slot="' + icons + '" style="display:block;width:24px;height:24px"></span>') + (prefix && '<span slot="prefix">' + prefix + '</span>') + (suffix && '<span slot="suffix">' + suffix + '</span>');
+    const cells: string[] = [];
+    let off = 0;
+    for (const value of ['', 'A', 'Ann', 'Ann Smith', 'Ann Smith-J', 'Ann Smith-Jones']) {
+      const f = r((await show(html(tag, false, { value, slots }), tag)).getBoundingClientRect().width);
+      const e = await show(html(tag, true, { value, slots }), tag);
+      const w = e.getBoundingClientRect().width;
+      // The paddings, the icon's column and the suffix's column, as the filled element without a prefix and a value has them.
+      const bare = (await show(html(tag, false, { slots: slots.replace(/<span slot="prefix">.*?<\/span>/u, '') }), tag)).getBoundingClientRect().width - 1;
+      const label = (await show(html(tag, true, { slots }), tag)).querySelector('[slot=label]')!.getBoundingClientRect().width;
+      if (Math.abs(w - Math.max(f, bare + label)) > 1) off++;
+      cells.push((value || 'none') + ' ' + f + '/' + r(w));
+    }
+    out.push(['width filled/outlined', tag, 'prefix ' + (prefix || '-'), 'suffix ' + (suffix || '-'), 'icon ' + (icons || '-'), 'off the wider of the two: ' + off, ...cells].join(' | '));
+  }
+  for (const tag of TAGS) for (const [name, css] of [['default', ''], ['line 30', '--md-text-field-input-line-height:30px'], ['line 16', '--md-text-field-input-line-height:16px'], ['container 40', '--md-text-field-container-height:40px'], ['container 72', '--md-text-field-container-height:72px']] as const) for (const support of ['', 'Supporting text']) {
+    const read = async (outlined: boolean) => { const hs = new Set<string>(); for (const value of ['', 'Ann', 'Ann Smith-Jones']) { const e = await show(html(tag, outlined, { value, css, slots: support && '<span slot="support">' + support + '</span>' }), tag); hs.add(r(e.getBoundingClientRect().height) + (support ? ' text ' + r(e.querySelector('[slot=support]')!.getBoundingClientRect().height) : '')); } return [...hs].join(' and '); };
+    out.push(['height', tag, name, support || '-', 'filled ' + await read(false), 'outlined ' + await read(true)].join(' | '));
+  }
+  for (const tag of TAGS) for (const outlined of [false, true]) for (const icon of [false, true]) {
+    const cells: string[] = [];
+    for (const dir of ['ltr', 'rtl']) {
+      const e = await show(html(tag, outlined, { label: 'A label', value: 'a', css: 'inline-size:300px', wrap: 'direction:' + dir, slots: icon ? '<span slot="lead" style="display:block;width:24px;height:24px"></span>' : '' }).replace('<' + tag, '<' + tag + ' dir="' + dir + '"'), tag);
+      await Promise.all(e.shadowRoot!.getAnimations().map((a) => a.finished)); await new Promise((d) => setTimeout(d, 700));
+      const b = e.getBoundingClientRect(); const ends = (x: DOMRect) => dir === 'ltr' ? r(x.left - b.left) + ' to ' + r(x.right - b.left) : r(b.right - x.right) + ' to ' + r(b.right - x.left);
+      cells.push(dir, 'label ' + ends(e.querySelector('[slot=label]')!.getBoundingClientRect()), 'gap ' + (outlined ? ends(e.shadowRoot!.querySelector('.notched-outline > :nth-child(2)')!.getBoundingClientRect()) : '-'));
+      if (outlined) { const [a, , c] = [...e.shadowRoot!.querySelectorAll('.notched-outline > *')].map((x) => getComputedStyle(x)); cells.push('outer corners ' + (dir === 'ltr' ? [a!.borderTopLeftRadius, c!.borderTopRightRadius] : [a!.borderTopRightRadius, c!.borderTopLeftRadius]).join(' ')); }
+    }
+    out.push(['rtl', tag, outlined ? 'outlined' : 'filled', icon ? 'icon' : '-', ...cells].join(' | '));
+  }
+  await commands.writeFile('zz-out/closure-' + server.browser + '.txt', out.join('\n'));
+}, 300000);

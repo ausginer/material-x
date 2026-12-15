@@ -1,0 +1,191 @@
+Read on 2026-12-15 by the architect in slot e, one engine at a time, while other slots' sessions ran. The branch's material-x is
+that of ae6a708c2, which is 497901ff6's, and main's is d6ff2dd99's. Sizes are in px.
+
+1. probes/content-columns.browser.test.ts.txt, summarized by probes/content-columns-read.node.ts.txt
+   Text fields, multiline text fields and selects: 4 labels, 6 supporting texts, 3 counters, 4 values, with and without an icon, a
+   prefix and a suffix; 3648 cases in a flex container 1000 wide, and 10944 in a container 300, 200 or 120 wide that gives the width.
+   Each outlined element is compared with the filled one that has the same content.
+   branch: as committed. every: the input's cell never spans the label's 0% column. texts: it doesn't while the element has a
+   supporting text or a counter. "higher" and "lower": the element's height. "narrower": its width.
+
+== chromium, the branch
+branch, width from the content, room: {"cases":3648,"higher":480,"lower":0,"narrower":627,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 344.3 filled 298.5 widest over filled 313.4
+    neither text: mean width 277.2
+branch, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.0
+every, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 395.1 filled 298.5 widest over filled 313.4
+    neither text: mean width 344.4
+every, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.0
+texts, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 391.0 filled 298.5 widest over filled 313.4
+    neither text: mean width 277.2
+texts, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.0
+one-line fields and selects whose height changes with the value alone: {"filled w300":"100 of 480","filled w200":"104 of 480","filled w120":"24 of 480","branch w300":"100 of 480","branch w200":"104 of 480","branch w120":"24 of 480"}
+300px, support "": the resting label after an icon starts at filled 52, branch 52 ; the value after a prefix at filled 49.88, branch 49.88
+300px, support "Required": the resting label after an icon starts at filled 58.95, branch 58.95 ; the value after a prefix at filled 50.73, branch 49.88
+300px, support "Supporting text": the resting label after an icon starts at filled 65.06, branch 65.06 ; the value after a prefix at filled 56.86, branch 49.88
+300px, support "Zugangsberechtigungsnachweis": the resting label after an icon starts at filled 125.91, branch 125.91 ; the value after a prefix at filled 117.7, branch 49.88
+
+== chromium, main
+main, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":391,"of them without support":106} mean width 308.0 filled 298.5 widest over filled 227.1
+    neither text: mean width 235.3
+main, a width of its own, boxes that differ from the filled: {"cases":10944,"height":1133,"input":2546,"support":2381,"counter":2316,"lead":381,"trail":710,"prefix":354,"suffix":732,"input without prefix and support together":1998} value starts earlier by at most 0.0
+one-line fields and selects whose height changes with the value alone: {"filled w300":"100 of 480","filled w200":"104 of 480","filled w120":"24 of 480","main w300":"100 of 480","main w200":"103 of 480","main w120":"50 of 480"}
+300px, support "": the resting label after an icon starts at filled 52, main 52 ; the value after a prefix at filled 49.88, main 49.88
+300px, support "Required": the resting label after an icon starts at filled 58.95, main 58.95 ; the value after a prefix at filled 50.73, main 50.73
+300px, support "Supporting text": the resting label after an icon starts at filled 65.06, main 65.06 ; the value after a prefix at filled 56.86, main 56.86
+300px, support "Zugangsberechtigungsnachweis": the resting label after an icon starts at filled 125.91, main 125.91 ; the value after a prefix at filled 117.7, main 117.7
+
+== firefox, the branch
+branch, width from the content, room: {"cases":3648,"higher":402,"lower":0,"narrower":627,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 344.4 filled 298.5 widest over filled 313.4
+    neither text: mean width 277.2
+branch, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.3
+every, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 395.0 filled 298.5 widest over filled 313.4
+    neither text: mean width 344.1
+every, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.3
+texts, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 390.9 filled 298.5 widest over filled 313.4
+    neither text: mean width 277.2
+texts, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.3
+one-line fields and selects whose height changes with the value alone: {"filled w300":"100 of 480","filled w200":"104 of 480","filled w120":"36 of 480","branch w300":"100 of 480","branch w200":"104 of 480","branch w120":"36 of 480"}
+300px, support "": the resting label after an icon starts at filled 52, branch 52 ; the value after a prefix at filled 49.88, branch 49.88
+300px, support "Required": the resting label after an icon starts at filled 59.2, branch 59.2 ; the value after a prefix at filled 50.75, branch 49.88
+300px, support "Supporting text": the resting label after an icon starts at filled 65.33, branch 65.33 ; the value after a prefix at filled 56.87, branch 49.88
+300px, support "Zugangsberechtigungsnachweis": the resting label after an icon starts at filled 126.2, branch 126.2 ; the value after a prefix at filled 117.73, branch 49.88
+
+== firefox, main
+main, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":391,"of them without support":106} mean width 308.0 filled 298.5 widest over filled 228.1
+    neither text: mean width 235.2
+main, a width of its own, boxes that differ from the filled: {"cases":10944,"height":1121,"input":2546,"support":2381,"counter":2316,"lead":381,"trail":710,"prefix":354,"suffix":732,"input without prefix and support together":1998} value starts earlier by at most 0.0
+one-line fields and selects whose height changes with the value alone: {"filled w300":"100 of 480","filled w200":"104 of 480","filled w120":"36 of 480","main w300":"100 of 480","main w200":"103 of 480","main w120":"56 of 480"}
+300px, support "": the resting label after an icon starts at filled 52, main 52 ; the value after a prefix at filled 49.88, main 49.88
+300px, support "Required": the resting label after an icon starts at filled 59.2, main 59.2 ; the value after a prefix at filled 50.75, main 50.75
+300px, support "Supporting text": the resting label after an icon starts at filled 65.33, main 65.33 ; the value after a prefix at filled 56.87, main 56.87
+300px, support "Zugangsberechtigungsnachweis": the resting label after an icon starts at filled 126.2, main 126.2 ; the value after a prefix at filled 117.73, main 117.73
+
+== webkit, the branch
+branch, width from the content, room: {"cases":3648,"higher":480,"lower":0,"narrower":627,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 344.3 filled 298.5 widest over filled 313.4
+    neither text: mean width 277.2
+branch, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.0
+every, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 395.1 filled 298.5 widest over filled 313.4
+    neither text: mean width 344.4
+every, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.0
+texts, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 391.0 filled 298.5 widest over filled 313.4
+    neither text: mean width 277.2
+texts, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.0
+one-line fields and selects whose height changes with the value alone: {"filled w300":"100 of 480","filled w200":"104 of 480","filled w120":"24 of 480","branch w300":"100 of 480","branch w200":"104 of 480","branch w120":"24 of 480"}
+300px, support "": the resting label after an icon starts at filled 52, branch 52 ; the value after a prefix at filled 49.88, branch 49.88
+300px, support "Required": the resting label after an icon starts at filled 58.95, branch 58.95 ; the value after a prefix at filled 50.73, branch 49.88
+300px, support "Supporting text": the resting label after an icon starts at filled 65.06, branch 65.06 ; the value after a prefix at filled 56.86, branch 49.88
+300px, support "Zugangsberechtigungsnachweis": the resting label after an icon starts at filled 125.91, branch 125.91 ; the value after a prefix at filled 117.7, branch 49.88
+
+== webkit, main
+main, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":391,"of them without support":106} mean width 308.0 filled 298.5 widest over filled 227.1
+    neither text: mean width 235.3
+main, a width of its own, boxes that differ from the filled: {"cases":10944,"height":1133,"input":2546,"support":2381,"counter":2316,"lead":381,"trail":710,"prefix":354,"suffix":732,"input without prefix and support together":1998} value starts earlier by at most 0.0
+one-line fields and selects whose height changes with the value alone: {"filled w300":"100 of 480","filled w200":"104 of 480","filled w120":"24 of 480","main w300":"100 of 480","main w200":"103 of 480","main w120":"50 of 480"}
+300px, support "": the resting label after an icon starts at filled 52, main 52 ; the value after a prefix at filled 49.88, main 49.88
+300px, support "Required": the resting label after an icon starts at filled 58.95, main 58.95 ; the value after a prefix at filled 50.73, main 50.73
+300px, support "Supporting text": the resting label after an icon starts at filled 65.06, main 65.06 ; the value after a prefix at filled 56.86, main 56.86
+300px, support "Zugangsberechtigungsnachweis": the resting label after an icon starts at filled 125.91, main 125.91 ; the value after a prefix at filled 117.7, main 117.7
+
+2. An earlier run of the same probe in Chromium, with 5 supporting texts, on two other designs
+   cur: the branch. P: the label over the prefix's column and the first auto column, as the prototype of 53e452d95 has it.
+   F: the label over a last column that is minmax(0%, 0.00001fr). labelCut isn't exact for a populated element.
+fit cur {"n":3040,"higher":474,"lower":0,"narrower":439,"maxWider":313,"sumW":342,"labelCut":136,"input":0,"support":0,"counter":0,"lead":0,"trail":0,"prefix":0,"suffix":0}
+fit P {"n":3040,"higher":0,"lower":0,"narrower":122,"maxWider":313,"sumW":350,"labelCut":0,"input":0,"support":0,"counter":0,"lead":0,"trail":0,"prefix":0,"suffix":0}
+fit F {"n":3040,"higher":0,"lower":0,"narrower":504,"maxWider":0,"sumW":287,"labelCut":872,"input":0,"support":0,"counter":0,"lead":0,"trail":0,"prefix":0,"suffix":0}
+w300 cur {"n":3040,"higher":0,"lower":0,"narrower":0,"maxWider":0,"sumW":300,"labelCut":760,"input":168,"support":0,"counter":0,"lead":0,"trail":0,"prefix":168,"suffix":0}
+w300 P {"n":3040,"higher":204,"lower":10,"narrower":0,"maxWider":0,"sumW":300,"labelCut":760,"input":366,"support":1556,"counter":1481,"lead":168,"trail":0,"prefix":168,"suffix":30}
+w300 F {"n":3040,"higher":0,"lower":32,"narrower":0,"maxWider":0,"sumW":300,"labelCut":760,"input":960,"support":480,"counter":480,"lead":144,"trail":0,"prefix":960,"suffix":0}
+w200 cur {"n":3040,"higher":0,"lower":0,"narrower":0,"maxWider":0,"sumW":200,"labelCut":975,"input":168,"support":0,"counter":0,"lead":0,"trail":0,"prefix":168,"suffix":0}
+w200 P {"n":3040,"higher":36,"lower":33,"narrower":0,"maxWider":0,"sumW":200,"labelCut":975,"input":366,"support":1093,"counter":1037,"lead":168,"trail":0,"prefix":168,"suffix":30}
+w200 F {"n":3040,"higher":56,"lower":160,"narrower":0,"maxWider":0,"sumW":200,"labelCut":1005,"input":960,"support":520,"counter":520,"lead":264,"trail":120,"prefix":960,"suffix":120}
+w120 cur {"n":3040,"higher":0,"lower":0,"narrower":0,"maxWider":0,"sumW":120,"labelCut":2267,"input":168,"support":0,"counter":0,"lead":0,"trail":0,"prefix":168,"suffix":0}
+w120 P {"n":3040,"higher":30,"lower":0,"narrower":0,"maxWider":0,"sumW":120,"labelCut":2255,"input":366,"support":286,"counter":264,"lead":168,"trail":0,"prefix":168,"suffix":30}
+w120 F {"n":3040,"higher":96,"lower":232,"narrower":0,"maxWider":0,"sumW":120,"labelCut":2307,"input":960,"support":584,"counter":584,"lead":224,"trail":480,"prefix":960,"suffix":480}
+
+3. The review's typing probe, probes/content-width.browser.test.ts.txt of the review, with "texts" in outlined.styles.css
+== chromium
+  filled, "Email address" / "Supporting text": rest 120.3x76, focused 120.3x76, "Ann" 134.6x76, "Ann Smith-Jones" 184.3x76
+  filled, "Email" / "Supporting text": rest 120.3x76, focused 120.3x76, "Ann" 134.6x76, "Ann Smith-Jones" 184.3x76
+  filled, "Email address" / "Use your work email": rest 147.8x76, focused 147.8x76, "Ann" 162.1x76, "Ann Smith-Jones" 211.8x76
+  filled, "First and last name" / "As in your passport": rest 143.2x76, focused 143.2x76, "Ann" 157.5x76, "Ann Smith-Jones" 207.2x76
+  filled, "Password" / "At least 8 characters": rest 150.8x76, focused 150.8x76, "Ann" 165.1x76, "Ann Smith-Jones" 214.8x76
+  filled, "Full name" / "Required" / 0/100: rest 132.3x76, focused 132.3x76, "Ann" 132.3x76, "Ann Smith-Jones" 161x76
+  filled, "Message to the team" / "Required field" / 0/100: rest 160.9x76, focused 160.9x76, "Ann" 160.9x76, "Ann Smith-Jones" 175.4x76
+  outlined, "Email address" / "Supporting text": rest 140.1x76, focused 140.1x76, "Ann" 168.7x76, "Ann Smith-Jones" 268.1x76
+  outlined, "Email" / "Supporting text": rest 120.3x76, focused 120.3x76, "Ann" 134.6x76, "Ann Smith-Jones" 203.1x76
+  outlined, "Email address" / "Use your work email": rest 147.8x76, focused 147.8x76, "Ann" 168.7x76, "Ann Smith-Jones" 268.1x76
+  outlined, "First and last name" / "As in your passport": rest 178.8x76, focused 178.8x76, "Ann" 207.4x76, "Ann Smith-Jones" 306.8x76
+  outlined, "Password" / "At least 8 characters": rest 150.8x76, focused 150.8x76, "Ann" 165.1x76, "Ann Smith-Jones" 235.7x76
+  outlined, "Full name" / "Required" / 0/100: rest 156.2x76, focused 156.2x76, "Ann" 170.5x76, "Ann Smith-Jones" 234.8x76
+  outlined, "Message to the team" / "Required field" / 0/100: rest 242.2x76, focused 242.2x76, "Ann" 256.5x76, "Ann Smith-Jones" 320.7x76
+== firefox
+  filled, "Email address" / "Supporting text": rest 119.8x76, focused 119.8x76, "Ann" 134.6x76, "Ann Smith-Jones" 184.3x76
+  filled, "Email" / "Supporting text": rest 119.8x76, focused 119.8x76, "Ann" 134.6x76, "Ann Smith-Jones" 184.3x76
+  filled, "Email address" / "Use your work email": rest 147.3x76, focused 147.3x76, "Ann" 162.1x76, "Ann Smith-Jones" 211.8x76
+  filled, "First and last name" / "As in your passport": rest 142.8x76, focused 142.8x76, "Ann" 157.6x76, "Ann Smith-Jones" 207.3x76
+  filled, "Password" / "At least 8 characters": rest 150.4x76, focused 150.4x76, "Ann" 165.2x76, "Ann Smith-Jones" 214.9x76
+  filled, "Full name" / "Required" / 0/100: rest 132.4x76, focused 132.4x76, "Ann" 132.4x76, "Ann Smith-Jones" 161x76
+  filled, "Message to the team" / "Required field" / 0/100: rest 160.9x76, focused 160.9x76, "Ann" 160.9x76, "Ann Smith-Jones" 175.4x76
+  outlined, "Email address" / "Supporting text": rest 139.1x76, focused 139.1x76, "Ann" 168.6x76, "Ann Smith-Jones" 268x76
+  outlined, "Email" / "Supporting text": rest 119.8x76, focused 119.8x76, "Ann" 134.6x76, "Ann Smith-Jones" 203.1x76
+  outlined, "Email address" / "Use your work email": rest 147.3x76, focused 147.3x76, "Ann" 168.6x76, "Ann Smith-Jones" 268x76
+  outlined, "First and last name" / "As in your passport": rest 177.7x76, focused 177.7x76, "Ann" 207.3x76, "Ann Smith-Jones" 306.7x76
+  outlined, "Password" / "At least 8 characters": rest 150.4x76, focused 150.4x76, "Ann" 165.2x76, "Ann Smith-Jones" 235.6x76
+  outlined, "Full name" / "Required" / 0/100: rest 155.7x76, focused 155.7x76, "Ann" 170.5x76, "Ann Smith-Jones" 234.8x76
+  outlined, "Message to the team" / "Required field" / 0/100: rest 241.7x76, focused 241.7x76, "Ann" 256.5x76, "Ann Smith-Jones" 320.7x76
+== webkit
+  filled, "Email address" / "Supporting text": rest 120.3x76, focused 120.3x76, "Ann" 134.6x76, "Ann Smith-Jones" 184.3x76
+  filled, "Email" / "Supporting text": rest 120.3x76, focused 120.3x76, "Ann" 134.6x76, "Ann Smith-Jones" 184.3x76
+  filled, "Email address" / "Use your work email": rest 147.8x76, focused 147.8x76, "Ann" 162.1x76, "Ann Smith-Jones" 211.8x76
+  filled, "First and last name" / "As in your passport": rest 143.2x76, focused 143.2x76, "Ann" 157.5x76, "Ann Smith-Jones" 207.2x76
+  filled, "Password" / "At least 8 characters": rest 150.8x76, focused 150.8x76, "Ann" 165.1x76, "Ann Smith-Jones" 214.8x76
+  filled, "Full name" / "Required" / 0/100: rest 132.3x76, focused 132.3x76, "Ann" 132.3x76, "Ann Smith-Jones" 161x76
+  filled, "Message to the team" / "Required field" / 0/100: rest 160.9x76, focused 160.9x76, "Ann" 160.9x76, "Ann Smith-Jones" 175.4x76
+  outlined, "Email address" / "Supporting text": rest 140.1x76, focused 140.1x76, "Ann" 168.7x76, "Ann Smith-Jones" 268.1x76
+  outlined, "Email" / "Supporting text": rest 120.3x76, focused 120.3x76, "Ann" 134.6x76, "Ann Smith-Jones" 203.1x76
+  outlined, "Email address" / "Use your work email": rest 147.8x76, focused 147.8x76, "Ann" 168.7x76, "Ann Smith-Jones" 268.1x76
+  outlined, "First and last name" / "As in your passport": rest 178.8x76, focused 178.8x76, "Ann" 207.4x76, "Ann Smith-Jones" 306.8x76
+  outlined, "Password" / "At least 8 characters": rest 150.8x76, focused 150.8x76, "Ann" 165.1x76, "Ann Smith-Jones" 235.7x76
+  outlined, "Full name" / "Required" / 0/100: rest 156.2x76, focused 156.2x76, "Ann" 170.5x76, "Ann Smith-Jones" 234.8x76
+  outlined, "Message to the team" / "Required field" / 0/100: rest 242.2x76, focused 242.2x76, "Ann" 256.5x76, "Ann Smith-Jones" 320.7x76
+   mx-multiline-text-field and mx-text-field, outlined: no height other than 76 in any engine.
+
+4. The rows, in Chromium, with "texts" in outlined.styles.css
+   tests/text-field, tests/select, tests/forced-colors and tests/private-properties.browser.test.ts, without the visual rows:
+   10 files, 1128 passed, 1 skipped.
+   packages/site tests/rows/snapshot-fixture.node.test.ts: 45 passed.
+
+5. probes/typed-support.browser.test.ts.txt, with main's material-x: a field with a width of its own
+== chromium
+  filled, 200px, "At least 8 characters": 76px high empty, 92px from character 13, 92px at the end
+  filled, 280px, "As it is written in your passport": 76px high empty, 92px from character 19, 92px at the end
+  filled, 300px, with a leading icon: the label starts at 52px, and at 59px once the supporting text "Required" is added
+  filled, 300px, with a leading icon: the label starts at 52px, and at 65.1px once the supporting text "Supporting text" is added
+  filled, 300px, with a leading icon: the label starts at 52px, and at 125.9px once the supporting text "Zugangsberechtigungsnachweis" is added
+  outlined, 200px, "At least 8 characters": 76px high empty, 92px from character 13, 92px at the end
+  outlined, 280px, "As it is written in your passport": 76px high empty, 92px from character 19, 92px at the end
+  outlined, 300px, with a leading icon: the label starts at 52px, and at 59px once the supporting text "Required" is added
+  outlined, 300px, with a leading icon: the label starts at 52px, and at 65.1px once the supporting text "Supporting text" is added
+  outlined, 300px, with a leading icon: the label starts at 52px, and at 125.9px once the supporting text "Zugangsberechtigungsnachweis" is added
+== firefox
+  filled, 200px, "At least 8 characters": 76px high empty, 92px from character 13, 92px at the end
+  filled, 280px, "As it is written in your passport": 76px high empty, 92px from character 19, 92px at the end
+  filled, 300px, with a leading icon: the label starts at 52px, and at 59.2px once the supporting text "Required" is added
+  filled, 300px, with a leading icon: the label starts at 52px, and at 65.3px once the supporting text "Supporting text" is added
+  filled, 300px, with a leading icon: the label starts at 52px, and at 126.2px once the supporting text "Zugangsberechtigungsnachweis" is added
+  outlined, 200px, "At least 8 characters": 76px high empty, 92px from character 13, 92px at the end
+  outlined, 280px, "As it is written in your passport": 76px high empty, 92px from character 19, 92px at the end
+  outlined, 300px, with a leading icon: the label starts at 52px, and at 59.2px once the supporting text "Required" is added
+  outlined, 300px, with a leading icon: the label starts at 52px, and at 65.3px once the supporting text "Supporting text" is added
+  outlined, 300px, with a leading icon: the label starts at 52px, and at 126.2px once the supporting text "Zugangsberechtigungsnachweis" is added
+== webkit
+  filled, 200px, "At least 8 characters": 76px high empty, 92px from character 13, 92px at the end
+  filled, 280px, "As it is written in your passport": 76px high empty, 92px from character 19, 92px at the end
+  filled, 300px, with a leading icon: the label starts at 52px, and at 59px once the supporting text "Required" is added
+  filled, 300px, with a leading icon: the label starts at 52px, and at 65.1px once the supporting text "Supporting text" is added
+  filled, 300px, with a leading icon: the label starts at 52px, and at 125.9px once the supporting text "Zugangsberechtigungsnachweis" is added
+  outlined, 200px, "At least 8 characters": 76px high empty, 92px from character 13, 92px at the end
+  outlined, 280px, "As it is written in your passport": 76px high empty, 92px from character 19, 92px at the end
+  outlined, 300px, with a leading icon: the label starts at 52px, and at 59px once the supporting text "Required" is added
+  outlined, 300px, with a leading icon: the label starts at 52px, and at 65.1px once the supporting text "Supporting text" is added
+  outlined, 300px, with a leading icon: the label starts at 52px, and at 125.9px once the supporting text "Zugangsberechtigungsnachweis" is added

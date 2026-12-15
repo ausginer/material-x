@@ -1,0 +1,321 @@
+Read on 2026-12-15 by the architect in slot e at b4910d142, whose source is b4ac1d715's, one engine at a time, while other slots'
+sessions ran, with probes/closure.browser.test.ts.txt. Sizes are in px.
+
+width: an element sized by its content in a container 1400 wide, with the label "Email address" and neither a supporting text nor a
+       counter, for six values. "off the wider of the two" counts the values whose outlined width is more than 1 away from the
+       greater of the filled element's width and the label's width at rest with the paddings, the icon's and the suffix's columns.
+height: every height that the element has with no value, "Ann" and "Ann Smith-Jones", and its supporting text's, with the default
+       container height and input line height, and with another value of one of the two.
+rtl:   #766's table, for an element 300 wide with the label "A label" and a value: the distances from the inline start edge.
+
+== chromium
+width filled/outlined | mx-text-field | prefix - | suffix - | icon - | off the wider of the two: 0 | none 33/139.11 | A 42.94/139.11 | Ann 61.61/139.11 | Ann Smith 110.05/139.11 | Ann Smith-J 124.3/139.11 | Ann Smith-Jones 161/161
+width filled/outlined | mx-text-field | prefix - | suffix - | icon lead | off the wider of the two: 0 | none 69/175.11 | A 78.94/175.11 | Ann 97.61/175.11 | Ann Smith 146.05/175.11 | Ann Smith-J 160.3/175.11 | Ann Smith-Jones 197/197
+width filled/outlined | mx-text-field | prefix - | suffix - | icon trail | off the wider of the two: 0 | none 69/175.11 | A 78.94/175.11 | Ann 97.61/175.11 | Ann Smith 146.05/175.11 | Ann Smith-J 160.3/175.11 | Ann Smith-Jones 197/197
+width filled/outlined | mx-text-field | prefix - | suffix kg | icon - | off the wider of the two: 0 | none 52.94/159.05 | A 62.88/159.05 | Ann 81.55/159.05 | Ann Smith 129.98/159.05 | Ann Smith-J 144.23/159.05 | Ann Smith-Jones 180.94/180.94
+width filled/outlined | mx-text-field | prefix - | suffix kg | icon lead | off the wider of the two: 0 | none 88.94/195.05 | A 98.88/195.05 | Ann 117.55/195.05 | Ann Smith 165.98/195.05 | Ann Smith-J 180.23/195.05 | Ann Smith-Jones 216.94/216.94
+width filled/outlined | mx-text-field | prefix - | suffix kg | icon trail | off the wider of the two: 0 | none 88.94/195.05 | A 98.88/195.05 | Ann 117.55/195.05 | Ann Smith 165.98/195.05 | Ann Smith-J 180.23/195.05 | Ann Smith-Jones 216.94/216.94
+width filled/outlined | mx-text-field | prefix $ | suffix - | icon - | off the wider of the two: 0 | none 44.5/139.11 | A 54.44/139.11 | Ann 73.11/139.11 | Ann Smith 121.55/139.11 | Ann Smith-J 135.8/139.11 | Ann Smith-Jones 172.5/172.5
+width filled/outlined | mx-text-field | prefix $ | suffix - | icon lead | off the wider of the two: 0 | none 80.5/175.11 | A 90.44/175.11 | Ann 109.11/175.11 | Ann Smith 157.55/175.11 | Ann Smith-J 171.8/175.11 | Ann Smith-Jones 208.5/208.5
+width filled/outlined | mx-text-field | prefix $ | suffix - | icon trail | off the wider of the two: 0 | none 80.5/175.11 | A 90.44/175.11 | Ann 109.11/175.11 | Ann Smith 157.55/175.11 | Ann Smith-J 171.8/175.11 | Ann Smith-Jones 208.5/208.5
+width filled/outlined | mx-text-field | prefix $ | suffix kg | icon - | off the wider of the two: 0 | none 64.44/159.05 | A 74.38/159.05 | Ann 93.05/159.05 | Ann Smith 141.48/159.05 | Ann Smith-J 155.73/159.05 | Ann Smith-Jones 192.44/192.44
+width filled/outlined | mx-text-field | prefix $ | suffix kg | icon lead | off the wider of the two: 0 | none 100.44/195.05 | A 110.38/195.05 | Ann 129.05/195.05 | Ann Smith 177.48/195.05 | Ann Smith-J 191.73/195.05 | Ann Smith-Jones 228.44/228.44
+width filled/outlined | mx-text-field | prefix $ | suffix kg | icon trail | off the wider of the two: 0 | none 100.44/195.05 | A 110.38/195.05 | Ann 129.05/195.05 | Ann Smith 177.48/195.05 | Ann Smith-J 191.73/195.05 | Ann Smith-Jones 228.44/228.44
+width filled/outlined | mx-text-field | prefix USD | suffix - | icon - | off the wider of the two: 0 | none 66.88/139.11 | A 76.81/139.11 | Ann 95.48/139.11 | Ann Smith 143.92/143.92 | Ann Smith-J 158.17/158.17 | Ann Smith-Jones 194.88/194.88
+width filled/outlined | mx-text-field | prefix USD | suffix - | icon lead | off the wider of the two: 0 | none 102.88/175.11 | A 112.81/175.11 | Ann 131.48/175.11 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.88/230.88
+width filled/outlined | mx-text-field | prefix USD | suffix - | icon trail | off the wider of the two: 0 | none 102.88/175.11 | A 112.81/175.11 | Ann 131.48/175.11 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.88/230.88
+width filled/outlined | mx-text-field | prefix USD | suffix kg | icon - | off the wider of the two: 0 | none 86.81/159.05 | A 96.75/159.05 | Ann 115.42/159.05 | Ann Smith 163.86/163.86 | Ann Smith-J 178.11/178.11 | Ann Smith-Jones 214.81/214.81
+width filled/outlined | mx-text-field | prefix USD | suffix kg | icon lead | off the wider of the two: 0 | none 122.81/195.05 | A 132.75/195.05 | Ann 151.42/195.05 | Ann Smith 199.86/199.86 | Ann Smith-J 214.11/214.11 | Ann Smith-Jones 250.81/250.81
+width filled/outlined | mx-text-field | prefix USD | suffix kg | icon trail | off the wider of the two: 0 | none 122.81/195.05 | A 132.75/195.05 | Ann 151.42/195.05 | Ann Smith 199.86/199.86 | Ann Smith-J 214.11/214.11 | Ann Smith-Jones 250.81/250.81
+width filled/outlined | mx-text-field | prefix https:// | suffix - | icon - | off the wider of the two: 0 | none 90.86/139.11 | A 100.8/139.11 | Ann 119.47/139.11 | Ann Smith 167.91/167.91 | Ann Smith-J 182.16/182.16 | Ann Smith-Jones 218.86/218.86
+width filled/outlined | mx-text-field | prefix https:// | suffix - | icon lead | off the wider of the two: 0 | none 126.86/175.11 | A 136.8/175.11 | Ann 155.47/175.11 | Ann Smith 203.91/203.91 | Ann Smith-J 218.16/218.16 | Ann Smith-Jones 254.86/254.86
+width filled/outlined | mx-text-field | prefix https:// | suffix - | icon trail | off the wider of the two: 0 | none 126.86/175.11 | A 136.8/175.11 | Ann 155.47/175.11 | Ann Smith 203.91/203.91 | Ann Smith-J 218.16/218.16 | Ann Smith-Jones 254.86/254.86
+width filled/outlined | mx-text-field | prefix https:// | suffix kg | icon - | off the wider of the two: 0 | none 110.8/159.05 | A 120.73/159.05 | Ann 139.41/159.05 | Ann Smith 187.84/187.84 | Ann Smith-J 202.09/202.09 | Ann Smith-Jones 238.8/238.8
+width filled/outlined | mx-text-field | prefix https:// | suffix kg | icon lead | off the wider of the two: 0 | none 146.8/195.05 | A 156.73/195.05 | Ann 175.41/195.05 | Ann Smith 223.84/223.84 | Ann Smith-J 238.09/238.09 | Ann Smith-Jones 274.8/274.8
+width filled/outlined | mx-text-field | prefix https:// | suffix kg | icon trail | off the wider of the two: 0 | none 146.8/195.05 | A 156.73/195.05 | Ann 175.41/195.05 | Ann Smith 223.84/223.84 | Ann Smith-J 238.09/238.09 | Ann Smith-Jones 274.8/274.8
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix - | icon - | off the wider of the two: 0 | none 241.05/241.05 | A 250.98/250.98 | Ann 269.66/269.66 | Ann Smith 318.09/318.09 | Ann Smith-J 332.34/332.34 | Ann Smith-Jones 369.05/369.05
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix - | icon lead | off the wider of the two: 0 | none 277.05/277.05 | A 286.98/286.98 | Ann 305.66/305.66 | Ann Smith 354.09/354.09 | Ann Smith-J 368.34/368.34 | Ann Smith-Jones 405.05/405.05
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix - | icon trail | off the wider of the two: 0 | none 277.05/277.05 | A 286.98/286.98 | Ann 305.66/305.66 | Ann Smith 354.09/354.09 | Ann Smith-J 368.34/368.34 | Ann Smith-Jones 405.05/405.05
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix kg | icon - | off the wider of the two: 0 | none 260.98/260.98 | A 270.92/270.92 | Ann 289.59/289.59 | Ann Smith 338.03/338.03 | Ann Smith-J 352.28/352.28 | Ann Smith-Jones 388.98/388.98
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix kg | icon lead | off the wider of the two: 0 | none 296.98/296.98 | A 306.92/306.92 | Ann 325.59/325.59 | Ann Smith 374.03/374.03 | Ann Smith-J 388.28/388.28 | Ann Smith-Jones 424.98/424.98
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix kg | icon trail | off the wider of the two: 0 | none 296.98/296.98 | A 306.92/306.92 | Ann 325.59/325.59 | Ann Smith 374.03/374.03 | Ann Smith-J 388.28/388.28 | Ann Smith-Jones 424.98/424.98
+width filled/outlined | mx-multiline-text-field | prefix - | suffix - | icon - | off the wider of the two: 0 | none 33/139.11 | A 42.94/139.11 | Ann 61.61/139.11 | Ann Smith 110.05/139.11 | Ann Smith-J 124.3/139.11 | Ann Smith-Jones 161/161
+width filled/outlined | mx-multiline-text-field | prefix - | suffix - | icon lead | off the wider of the two: 0 | none 69/175.11 | A 78.94/175.11 | Ann 97.61/175.11 | Ann Smith 146.05/175.11 | Ann Smith-J 160.3/175.11 | Ann Smith-Jones 197/197
+width filled/outlined | mx-multiline-text-field | prefix - | suffix - | icon trail | off the wider of the two: 0 | none 69/175.11 | A 78.94/175.11 | Ann 97.61/175.11 | Ann Smith 146.05/175.11 | Ann Smith-J 160.3/175.11 | Ann Smith-Jones 197/197
+width filled/outlined | mx-multiline-text-field | prefix - | suffix kg | icon - | off the wider of the two: 0 | none 52.94/159.05 | A 62.88/159.05 | Ann 81.55/159.05 | Ann Smith 129.98/159.05 | Ann Smith-J 144.23/159.05 | Ann Smith-Jones 180.94/180.94
+width filled/outlined | mx-multiline-text-field | prefix - | suffix kg | icon lead | off the wider of the two: 0 | none 88.94/195.05 | A 98.88/195.05 | Ann 117.55/195.05 | Ann Smith 165.98/195.05 | Ann Smith-J 180.23/195.05 | Ann Smith-Jones 216.94/216.94
+width filled/outlined | mx-multiline-text-field | prefix - | suffix kg | icon trail | off the wider of the two: 0 | none 88.94/195.05 | A 98.88/195.05 | Ann 117.55/195.05 | Ann Smith 165.98/195.05 | Ann Smith-J 180.23/195.05 | Ann Smith-Jones 216.94/216.94
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix - | icon - | off the wider of the two: 0 | none 44.5/139.11 | A 54.44/139.11 | Ann 73.11/139.11 | Ann Smith 121.55/139.11 | Ann Smith-J 135.8/139.11 | Ann Smith-Jones 172.5/172.5
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix - | icon lead | off the wider of the two: 0 | none 80.5/175.11 | A 90.44/175.11 | Ann 109.11/175.11 | Ann Smith 157.55/175.11 | Ann Smith-J 171.8/175.11 | Ann Smith-Jones 208.5/208.5
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix - | icon trail | off the wider of the two: 0 | none 80.5/175.11 | A 90.44/175.11 | Ann 109.11/175.11 | Ann Smith 157.55/175.11 | Ann Smith-J 171.8/175.11 | Ann Smith-Jones 208.5/208.5
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix kg | icon - | off the wider of the two: 0 | none 64.44/159.05 | A 74.38/159.05 | Ann 93.05/159.05 | Ann Smith 141.48/159.05 | Ann Smith-J 155.73/159.05 | Ann Smith-Jones 192.44/192.44
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix kg | icon lead | off the wider of the two: 0 | none 100.44/195.05 | A 110.38/195.05 | Ann 129.05/195.05 | Ann Smith 177.48/195.05 | Ann Smith-J 191.73/195.05 | Ann Smith-Jones 228.44/228.44
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix kg | icon trail | off the wider of the two: 0 | none 100.44/195.05 | A 110.38/195.05 | Ann 129.05/195.05 | Ann Smith 177.48/195.05 | Ann Smith-J 191.73/195.05 | Ann Smith-Jones 228.44/228.44
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix - | icon - | off the wider of the two: 0 | none 66.88/139.11 | A 76.81/139.11 | Ann 95.48/139.11 | Ann Smith 143.92/143.92 | Ann Smith-J 158.17/158.17 | Ann Smith-Jones 194.88/194.88
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix - | icon lead | off the wider of the two: 0 | none 102.88/175.11 | A 112.81/175.11 | Ann 131.48/175.11 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.88/230.88
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix - | icon trail | off the wider of the two: 0 | none 102.88/175.11 | A 112.81/175.11 | Ann 131.48/175.11 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.88/230.88
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix kg | icon - | off the wider of the two: 0 | none 86.81/159.05 | A 96.75/159.05 | Ann 115.42/159.05 | Ann Smith 163.86/163.86 | Ann Smith-J 178.11/178.11 | Ann Smith-Jones 214.81/214.81
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix kg | icon lead | off the wider of the two: 0 | none 122.81/195.05 | A 132.75/195.05 | Ann 151.42/195.05 | Ann Smith 199.86/199.86 | Ann Smith-J 214.11/214.11 | Ann Smith-Jones 250.81/250.81
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix kg | icon trail | off the wider of the two: 0 | none 122.81/195.05 | A 132.75/195.05 | Ann 151.42/195.05 | Ann Smith 199.86/199.86 | Ann Smith-J 214.11/214.11 | Ann Smith-Jones 250.81/250.81
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix - | icon - | off the wider of the two: 0 | none 90.86/139.11 | A 100.8/139.11 | Ann 119.47/139.11 | Ann Smith 167.91/167.91 | Ann Smith-J 182.16/182.16 | Ann Smith-Jones 218.86/218.86
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix - | icon lead | off the wider of the two: 0 | none 126.86/175.11 | A 136.8/175.11 | Ann 155.47/175.11 | Ann Smith 203.91/203.91 | Ann Smith-J 218.16/218.16 | Ann Smith-Jones 254.86/254.86
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix - | icon trail | off the wider of the two: 0 | none 126.86/175.11 | A 136.8/175.11 | Ann 155.47/175.11 | Ann Smith 203.91/203.91 | Ann Smith-J 218.16/218.16 | Ann Smith-Jones 254.86/254.86
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix kg | icon - | off the wider of the two: 0 | none 110.8/159.05 | A 120.73/159.05 | Ann 139.41/159.05 | Ann Smith 187.84/187.84 | Ann Smith-J 202.09/202.09 | Ann Smith-Jones 238.8/238.8
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix kg | icon lead | off the wider of the two: 0 | none 146.8/195.05 | A 156.73/195.05 | Ann 175.41/195.05 | Ann Smith 223.84/223.84 | Ann Smith-J 238.09/238.09 | Ann Smith-Jones 274.8/274.8
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix kg | icon trail | off the wider of the two: 0 | none 146.8/195.05 | A 156.73/195.05 | Ann 175.41/195.05 | Ann Smith 223.84/223.84 | Ann Smith-J 238.09/238.09 | Ann Smith-Jones 274.8/274.8
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix - | icon - | off the wider of the two: 0 | none 241.05/241.05 | A 250.98/250.98 | Ann 269.66/269.66 | Ann Smith 318.09/318.09 | Ann Smith-J 332.34/332.34 | Ann Smith-Jones 369.05/369.05
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix - | icon lead | off the wider of the two: 0 | none 277.05/277.05 | A 286.98/286.98 | Ann 305.66/305.66 | Ann Smith 354.09/354.09 | Ann Smith-J 368.34/368.34 | Ann Smith-Jones 405.05/405.05
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix - | icon trail | off the wider of the two: 0 | none 277.05/277.05 | A 286.98/286.98 | Ann 305.66/305.66 | Ann Smith 354.09/354.09 | Ann Smith-J 368.34/368.34 | Ann Smith-Jones 405.05/405.05
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix kg | icon - | off the wider of the two: 0 | none 260.98/260.98 | A 270.92/270.92 | Ann 289.59/289.59 | Ann Smith 338.03/338.03 | Ann Smith-J 352.28/352.28 | Ann Smith-Jones 388.98/388.98
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix kg | icon lead | off the wider of the two: 0 | none 296.98/296.98 | A 306.92/306.92 | Ann 325.59/325.59 | Ann Smith 374.03/374.03 | Ann Smith-J 388.28/388.28 | Ann Smith-Jones 424.98/424.98
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix kg | icon trail | off the wider of the two: 0 | none 296.98/296.98 | A 306.92/306.92 | Ann 325.59/325.59 | Ann Smith 374.03/374.03 | Ann Smith-J 388.28/388.28 | Ann Smith-Jones 424.98/424.98
+height | mx-text-field | default | - | filled 56 | outlined 56
+height | mx-text-field | default | Supporting text | filled 76 text 14 | outlined 76 text 14
+height | mx-text-field | line 30 | - | filled 59 | outlined 56
+height | mx-text-field | line 30 | Supporting text | filled 79 text 14 | outlined 76 text 14
+height | mx-text-field | line 16 | - | filled 55 | outlined 59
+height | mx-text-field | line 16 | Supporting text | filled 75 text 14 | outlined 79 text 14
+height | mx-text-field | container 40 | - | filled 48 | outlined 40
+height | mx-text-field | container 40 | Supporting text | filled 68 text 14 | outlined 60 text 14
+height | mx-text-field | container 72 | - | filled 64 | outlined 72
+height | mx-text-field | container 72 | Supporting text | filled 84 text 14 | outlined 92 text 14
+height | mx-multiline-text-field | default | - | filled 56 | outlined 56
+height | mx-multiline-text-field | default | Supporting text | filled 76 text 14 | outlined 76 text 14
+height | mx-multiline-text-field | line 30 | - | filled 59 | outlined 56
+height | mx-multiline-text-field | line 30 | Supporting text | filled 79 text 14 | outlined 76 text 14
+height | mx-multiline-text-field | line 16 | - | filled 52 | outlined 56
+height | mx-multiline-text-field | line 16 | Supporting text | filled 72 text 14 | outlined 76 text 14
+height | mx-multiline-text-field | container 40 | - | filled 48 | outlined 40
+height | mx-multiline-text-field | container 40 | Supporting text | filled 68 text 14 | outlined 60 text 14
+height | mx-multiline-text-field | container 72 | - | filled 64 | outlined 72
+height | mx-multiline-text-field | container 72 | Supporting text | filled 84 text 14 | outlined 92 text 14
+height | mx-select | default | - | filled 56 | outlined 56
+height | mx-select | default | Supporting text | filled 76 text 14 | outlined 76 text 14
+height | mx-select | line 30 | - | filled 59 | outlined 56
+height | mx-select | line 30 | Supporting text | filled 79 text 14 | outlined 76 text 14
+height | mx-select | line 16 | - | filled 64 | outlined 64
+height | mx-select | line 16 | Supporting text | filled 84 text 14 | outlined 84 text 14
+height | mx-select | container 40 | - | filled 48 | outlined 40
+height | mx-select | container 40 | Supporting text | filled 68 text 14 | outlined 60 text 14
+height | mx-select | container 72 | - | filled 72 | outlined 72
+height | mx-select | container 72 | Supporting text | filled 92 text 14 | outlined 92 text 14
+rtl | mx-text-field | filled | - | ltr | label 16 to 54.89 | gap - | rtl | label 28.96 to 67.86 | gap -
+rtl | mx-text-field | filled | icon | ltr | label 52 to 90.89 | gap - | rtl | label 64.96 to 103.86 | gap -
+rtl | mx-text-field | outlined | - | ltr | label 20 to 58.89 | gap 16 to 62.89 | outer corners 4px 4px | rtl | label 24.96 to 63.86 | gap 16 to 62.89 | outer corners 0px 0px
+rtl | mx-text-field | outlined | icon | ltr | label 16 to 54.89 | gap 12 to 58.89 | outer corners 4px 4px | rtl | label 100.96 to 139.86 | gap 12 to 58.89 | outer corners 0px 0px
+rtl | mx-multiline-text-field | filled | - | ltr | label 16 to 54.89 | gap - | rtl | label 28.96 to 67.86 | gap -
+rtl | mx-multiline-text-field | filled | icon | ltr | label 52 to 90.89 | gap - | rtl | label 64.96 to 103.86 | gap -
+rtl | mx-multiline-text-field | outlined | - | ltr | label 20 to 58.89 | gap 16 to 62.89 | outer corners 4px 4px | rtl | label 24.96 to 63.86 | gap 16 to 62.89 | outer corners 0px 0px
+rtl | mx-multiline-text-field | outlined | icon | ltr | label 16 to 54.89 | gap 12 to 58.89 | outer corners 4px 4px | rtl | label 100.96 to 139.86 | gap 12 to 58.89 | outer corners 0px 0px
+rtl | mx-select | filled | - | ltr | label 16 to 54.89 | gap - | rtl | label 28.96 to 67.86 | gap -
+rtl | mx-select | filled | icon | ltr | label 52 to 90.89 | gap - | rtl | label 64.96 to 103.86 | gap -
+rtl | mx-select | outlined | - | ltr | label 20 to 58.89 | gap 16 to 62.89 | outer corners 4px 4px | rtl | label 24.96 to 63.86 | gap 16 to 62.89 | outer corners 0px 0px
+rtl | mx-select | outlined | icon | ltr | label 16 to 54.89 | gap 12 to 58.89 | outer corners 4px 4px | rtl | label 100.96 to 139.86 | gap 12 to 58.89 | outer corners 0px 0px
+
+== firefox
+width filled/outlined | mx-text-field | prefix - | suffix - | icon - | off the wider of the two: 0 | none 32/139.05 | A 42.93/139.05 | Ann 61.6/139.05 | Ann Smith 110.03/139.05 | Ann Smith-J 124.28/139.05 | Ann Smith-Jones 160.98/160.98
+width filled/outlined | mx-text-field | prefix - | suffix - | icon lead | off the wider of the two: 0 | none 68/175.05 | A 78.93/175.05 | Ann 97.6/175.05 | Ann Smith 146.03/175.05 | Ann Smith-J 160.28/175.05 | Ann Smith-Jones 196.98/196.98
+width filled/outlined | mx-text-field | prefix - | suffix - | icon trail | off the wider of the two: 0 | none 68/175.05 | A 78.93/175.05 | Ann 97.6/175.05 | Ann Smith 146.03/175.05 | Ann Smith-J 160.28/175.05 | Ann Smith-Jones 196.98/196.98
+width filled/outlined | mx-text-field | prefix - | suffix kg | icon - | off the wider of the two: 0 | none 51.93/158.98 | A 62.87/158.98 | Ann 81.53/158.98 | Ann Smith 129.97/158.98 | Ann Smith-J 144.22/158.98 | Ann Smith-Jones 180.92/180.92
+width filled/outlined | mx-text-field | prefix - | suffix kg | icon lead | off the wider of the two: 0 | none 87.93/194.98 | A 98.87/194.98 | Ann 117.53/194.98 | Ann Smith 165.97/194.98 | Ann Smith-J 180.22/194.98 | Ann Smith-Jones 216.92/216.92
+width filled/outlined | mx-text-field | prefix - | suffix kg | icon trail | off the wider of the two: 0 | none 87.93/194.98 | A 98.87/194.98 | Ann 117.53/194.98 | Ann Smith 165.97/194.98 | Ann Smith-J 180.22/194.98 | Ann Smith-Jones 216.92/216.92
+width filled/outlined | mx-text-field | prefix $ | suffix - | icon - | off the wider of the two: 0 | none 43.5/139.05 | A 54.43/139.05 | Ann 73.1/139.05 | Ann Smith 121.53/139.05 | Ann Smith-J 135.78/139.05 | Ann Smith-Jones 172.48/172.48
+width filled/outlined | mx-text-field | prefix $ | suffix - | icon lead | off the wider of the two: 0 | none 79.5/175.05 | A 90.43/175.05 | Ann 109.1/175.05 | Ann Smith 157.53/175.05 | Ann Smith-J 171.78/175.05 | Ann Smith-Jones 208.48/208.48
+width filled/outlined | mx-text-field | prefix $ | suffix - | icon trail | off the wider of the two: 0 | none 79.5/175.05 | A 90.43/175.05 | Ann 109.1/175.05 | Ann Smith 157.53/175.05 | Ann Smith-J 171.78/175.05 | Ann Smith-Jones 208.48/208.48
+width filled/outlined | mx-text-field | prefix $ | suffix kg | icon - | off the wider of the two: 0 | none 63.43/158.98 | A 74.37/158.98 | Ann 93.03/158.98 | Ann Smith 141.47/158.98 | Ann Smith-J 155.72/158.98 | Ann Smith-Jones 192.42/192.42
+width filled/outlined | mx-text-field | prefix $ | suffix kg | icon lead | off the wider of the two: 0 | none 99.43/194.98 | A 110.37/194.98 | Ann 129.03/194.98 | Ann Smith 177.47/194.98 | Ann Smith-J 191.72/194.98 | Ann Smith-Jones 228.42/228.42
+width filled/outlined | mx-text-field | prefix $ | suffix kg | icon trail | off the wider of the two: 0 | none 99.43/194.98 | A 110.37/194.98 | Ann 129.03/194.98 | Ann Smith 177.47/194.98 | Ann Smith-J 191.72/194.98 | Ann Smith-Jones 228.42/228.42
+width filled/outlined | mx-text-field | prefix USD | suffix - | icon - | off the wider of the two: 0 | none 65.88/139.05 | A 76.82/139.05 | Ann 95.48/139.05 | Ann Smith 143.92/143.92 | Ann Smith-J 158.17/158.17 | Ann Smith-Jones 194.87/194.87
+width filled/outlined | mx-text-field | prefix USD | suffix - | icon lead | off the wider of the two: 0 | none 101.88/175.05 | A 112.82/175.05 | Ann 131.48/175.05 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.87/230.87
+width filled/outlined | mx-text-field | prefix USD | suffix - | icon trail | off the wider of the two: 0 | none 101.88/175.05 | A 112.82/175.05 | Ann 131.48/175.05 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.87/230.87
+width filled/outlined | mx-text-field | prefix USD | suffix kg | icon - | off the wider of the two: 0 | none 85.82/158.98 | A 96.75/158.98 | Ann 115.42/158.98 | Ann Smith 163.85/163.85 | Ann Smith-J 178.1/178.1 | Ann Smith-Jones 214.8/214.8
+width filled/outlined | mx-text-field | prefix USD | suffix kg | icon lead | off the wider of the two: 0 | none 121.82/194.98 | A 132.75/194.98 | Ann 151.42/194.98 | Ann Smith 199.85/199.85 | Ann Smith-J 214.1/214.1 | Ann Smith-Jones 250.8/250.8
+width filled/outlined | mx-text-field | prefix USD | suffix kg | icon trail | off the wider of the two: 0 | none 121.82/194.98 | A 132.75/194.98 | Ann 151.42/194.98 | Ann Smith 199.85/199.85 | Ann Smith-J 214.1/214.1 | Ann Smith-Jones 250.8/250.8
+width filled/outlined | mx-text-field | prefix https:// | suffix - | icon - | off the wider of the two: 0 | none 89.85/139.05 | A 100.78/139.05 | Ann 119.45/139.05 | Ann Smith 167.88/167.88 | Ann Smith-J 182.13/182.13 | Ann Smith-Jones 218.83/218.83
+width filled/outlined | mx-text-field | prefix https:// | suffix - | icon lead | off the wider of the two: 0 | none 125.85/175.05 | A 136.78/175.05 | Ann 155.45/175.05 | Ann Smith 203.88/203.88 | Ann Smith-J 218.13/218.13 | Ann Smith-Jones 254.83/254.83
+width filled/outlined | mx-text-field | prefix https:// | suffix - | icon trail | off the wider of the two: 0 | none 125.85/175.05 | A 136.78/175.05 | Ann 155.45/175.05 | Ann Smith 203.88/203.88 | Ann Smith-J 218.13/218.13 | Ann Smith-Jones 254.83/254.83
+width filled/outlined | mx-text-field | prefix https:// | suffix kg | icon - | off the wider of the two: 0 | none 109.78/158.98 | A 120.72/158.98 | Ann 139.38/158.98 | Ann Smith 187.82/187.82 | Ann Smith-J 202.07/202.07 | Ann Smith-Jones 238.77/238.77
+width filled/outlined | mx-text-field | prefix https:// | suffix kg | icon lead | off the wider of the two: 0 | none 145.78/194.98 | A 156.72/194.98 | Ann 175.38/194.98 | Ann Smith 223.82/223.82 | Ann Smith-J 238.07/238.07 | Ann Smith-Jones 274.77/274.77
+width filled/outlined | mx-text-field | prefix https:// | suffix kg | icon trail | off the wider of the two: 0 | none 145.78/194.98 | A 156.72/194.98 | Ann 175.38/194.98 | Ann Smith 223.82/223.82 | Ann Smith-J 238.07/238.07 | Ann Smith-Jones 274.77/274.77
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix - | icon - | off the wider of the two: 0 | none 240.02/240.02 | A 250.95/250.95 | Ann 269.62/269.62 | Ann Smith 318.05/318.05 | Ann Smith-J 332.3/332.3 | Ann Smith-Jones 369/369
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix - | icon lead | off the wider of the two: 0 | none 276.02/276.02 | A 286.95/286.95 | Ann 305.62/305.62 | Ann Smith 354.05/354.05 | Ann Smith-J 368.3/368.3 | Ann Smith-Jones 405/405
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix - | icon trail | off the wider of the two: 0 | none 276.02/276.02 | A 286.95/286.95 | Ann 305.62/305.62 | Ann Smith 354.05/354.05 | Ann Smith-J 368.3/368.3 | Ann Smith-Jones 405/405
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix kg | icon - | off the wider of the two: 0 | none 259.95/259.95 | A 270.88/270.88 | Ann 289.55/289.55 | Ann Smith 337.98/337.98 | Ann Smith-J 352.23/352.23 | Ann Smith-Jones 388.93/388.93
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix kg | icon lead | off the wider of the two: 0 | none 295.95/295.95 | A 306.88/306.88 | Ann 325.55/325.55 | Ann Smith 373.98/373.98 | Ann Smith-J 388.23/388.23 | Ann Smith-Jones 424.93/424.93
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix kg | icon trail | off the wider of the two: 0 | none 295.95/295.95 | A 306.88/306.88 | Ann 325.55/325.55 | Ann Smith 373.98/373.98 | Ann Smith-J 388.23/388.23 | Ann Smith-Jones 424.93/424.93
+width filled/outlined | mx-multiline-text-field | prefix - | suffix - | icon - | off the wider of the two: 0 | none 32/139.05 | A 42.93/139.05 | Ann 61.6/139.05 | Ann Smith 110.03/139.05 | Ann Smith-J 124.28/139.05 | Ann Smith-Jones 160.98/160.98
+width filled/outlined | mx-multiline-text-field | prefix - | suffix - | icon lead | off the wider of the two: 0 | none 68/175.05 | A 78.93/175.05 | Ann 97.6/175.05 | Ann Smith 146.03/175.05 | Ann Smith-J 160.28/175.05 | Ann Smith-Jones 196.98/196.98
+width filled/outlined | mx-multiline-text-field | prefix - | suffix - | icon trail | off the wider of the two: 0 | none 68/175.05 | A 78.93/175.05 | Ann 97.6/175.05 | Ann Smith 146.03/175.05 | Ann Smith-J 160.28/175.05 | Ann Smith-Jones 196.98/196.98
+width filled/outlined | mx-multiline-text-field | prefix - | suffix kg | icon - | off the wider of the two: 0 | none 51.93/158.98 | A 62.87/158.98 | Ann 81.53/158.98 | Ann Smith 129.97/158.98 | Ann Smith-J 144.22/158.98 | Ann Smith-Jones 180.92/180.92
+width filled/outlined | mx-multiline-text-field | prefix - | suffix kg | icon lead | off the wider of the two: 0 | none 87.93/194.98 | A 98.87/194.98 | Ann 117.53/194.98 | Ann Smith 165.97/194.98 | Ann Smith-J 180.22/194.98 | Ann Smith-Jones 216.92/216.92
+width filled/outlined | mx-multiline-text-field | prefix - | suffix kg | icon trail | off the wider of the two: 0 | none 87.93/194.98 | A 98.87/194.98 | Ann 117.53/194.98 | Ann Smith 165.97/194.98 | Ann Smith-J 180.22/194.98 | Ann Smith-Jones 216.92/216.92
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix - | icon - | off the wider of the two: 0 | none 43.5/139.05 | A 54.43/139.05 | Ann 73.1/139.05 | Ann Smith 121.53/139.05 | Ann Smith-J 135.78/139.05 | Ann Smith-Jones 172.48/172.48
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix - | icon lead | off the wider of the two: 0 | none 79.5/175.05 | A 90.43/175.05 | Ann 109.1/175.05 | Ann Smith 157.53/175.05 | Ann Smith-J 171.78/175.05 | Ann Smith-Jones 208.48/208.48
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix - | icon trail | off the wider of the two: 0 | none 79.5/175.05 | A 90.43/175.05 | Ann 109.1/175.05 | Ann Smith 157.53/175.05 | Ann Smith-J 171.78/175.05 | Ann Smith-Jones 208.48/208.48
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix kg | icon - | off the wider of the two: 0 | none 63.43/158.98 | A 74.37/158.98 | Ann 93.03/158.98 | Ann Smith 141.47/158.98 | Ann Smith-J 155.72/158.98 | Ann Smith-Jones 192.42/192.42
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix kg | icon lead | off the wider of the two: 0 | none 99.43/194.98 | A 110.37/194.98 | Ann 129.03/194.98 | Ann Smith 177.47/194.98 | Ann Smith-J 191.72/194.98 | Ann Smith-Jones 228.42/228.42
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix kg | icon trail | off the wider of the two: 0 | none 99.43/194.98 | A 110.37/194.98 | Ann 129.03/194.98 | Ann Smith 177.47/194.98 | Ann Smith-J 191.72/194.98 | Ann Smith-Jones 228.42/228.42
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix - | icon - | off the wider of the two: 0 | none 65.88/139.05 | A 76.82/139.05 | Ann 95.48/139.05 | Ann Smith 143.92/143.92 | Ann Smith-J 158.17/158.17 | Ann Smith-Jones 194.87/194.87
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix - | icon lead | off the wider of the two: 0 | none 101.88/175.05 | A 112.82/175.05 | Ann 131.48/175.05 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.87/230.87
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix - | icon trail | off the wider of the two: 0 | none 101.88/175.05 | A 112.82/175.05 | Ann 131.48/175.05 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.87/230.87
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix kg | icon - | off the wider of the two: 0 | none 85.82/158.98 | A 96.75/158.98 | Ann 115.42/158.98 | Ann Smith 163.85/163.85 | Ann Smith-J 178.1/178.1 | Ann Smith-Jones 214.8/214.8
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix kg | icon lead | off the wider of the two: 0 | none 121.82/194.98 | A 132.75/194.98 | Ann 151.42/194.98 | Ann Smith 199.85/199.85 | Ann Smith-J 214.1/214.1 | Ann Smith-Jones 250.8/250.8
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix kg | icon trail | off the wider of the two: 0 | none 121.82/194.98 | A 132.75/194.98 | Ann 151.42/194.98 | Ann Smith 199.85/199.85 | Ann Smith-J 214.1/214.1 | Ann Smith-Jones 250.8/250.8
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix - | icon - | off the wider of the two: 0 | none 89.85/139.05 | A 100.78/139.05 | Ann 119.45/139.05 | Ann Smith 167.88/167.88 | Ann Smith-J 182.13/182.13 | Ann Smith-Jones 218.83/218.83
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix - | icon lead | off the wider of the two: 0 | none 125.85/175.05 | A 136.78/175.05 | Ann 155.45/175.05 | Ann Smith 203.88/203.88 | Ann Smith-J 218.13/218.13 | Ann Smith-Jones 254.83/254.83
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix - | icon trail | off the wider of the two: 0 | none 125.85/175.05 | A 136.78/175.05 | Ann 155.45/175.05 | Ann Smith 203.88/203.88 | Ann Smith-J 218.13/218.13 | Ann Smith-Jones 254.83/254.83
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix kg | icon - | off the wider of the two: 0 | none 109.78/158.98 | A 120.72/158.98 | Ann 139.38/158.98 | Ann Smith 187.82/187.82 | Ann Smith-J 202.07/202.07 | Ann Smith-Jones 238.77/238.77
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix kg | icon lead | off the wider of the two: 0 | none 145.78/194.98 | A 156.72/194.98 | Ann 175.38/194.98 | Ann Smith 223.82/223.82 | Ann Smith-J 238.07/238.07 | Ann Smith-Jones 274.77/274.77
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix kg | icon trail | off the wider of the two: 0 | none 145.78/194.98 | A 156.72/194.98 | Ann 175.38/194.98 | Ann Smith 223.82/223.82 | Ann Smith-J 238.07/238.07 | Ann Smith-Jones 274.77/274.77
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix - | icon - | off the wider of the two: 0 | none 240.02/240.02 | A 250.95/250.95 | Ann 269.62/269.62 | Ann Smith 318.05/318.05 | Ann Smith-J 332.3/332.3 | Ann Smith-Jones 369/369
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix - | icon lead | off the wider of the two: 0 | none 276.02/276.02 | A 286.95/286.95 | Ann 305.62/305.62 | Ann Smith 354.05/354.05 | Ann Smith-J 368.3/368.3 | Ann Smith-Jones 405/405
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix - | icon trail | off the wider of the two: 0 | none 276.02/276.02 | A 286.95/286.95 | Ann 305.62/305.62 | Ann Smith 354.05/354.05 | Ann Smith-J 368.3/368.3 | Ann Smith-Jones 405/405
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix kg | icon - | off the wider of the two: 0 | none 259.95/259.95 | A 270.88/270.88 | Ann 289.55/289.55 | Ann Smith 337.98/337.98 | Ann Smith-J 352.23/352.23 | Ann Smith-Jones 388.93/388.93
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix kg | icon lead | off the wider of the two: 0 | none 295.95/295.95 | A 306.88/306.88 | Ann 325.55/325.55 | Ann Smith 373.98/373.98 | Ann Smith-J 388.23/388.23 | Ann Smith-Jones 424.93/424.93
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix kg | icon trail | off the wider of the two: 0 | none 295.95/295.95 | A 306.88/306.88 | Ann 325.55/325.55 | Ann Smith 373.98/373.98 | Ann Smith-J 388.23/388.23 | Ann Smith-Jones 424.93/424.93
+height | mx-text-field | default | - | filled 56 | outlined 56
+height | mx-text-field | default | Supporting text | filled 76 text 15 | outlined 76 text 15
+height | mx-text-field | line 30 | - | filled 59 | outlined 56
+height | mx-text-field | line 30 | Supporting text | filled 79 text 15 | outlined 76 text 15
+height | mx-text-field | line 16 | - | filled 55 | outlined 59
+height | mx-text-field | line 16 | Supporting text | filled 75 text 15 | outlined 79 text 15
+height | mx-text-field | container 40 | - | filled 48 | outlined 40
+height | mx-text-field | container 40 | Supporting text | filled 68 text 15 | outlined 60 text 15
+height | mx-text-field | container 72 | - | filled 64 | outlined 72
+height | mx-text-field | container 72 | Supporting text | filled 84 text 15 | outlined 92 text 15
+height | mx-multiline-text-field | default | - | filled 56 | outlined 56
+height | mx-multiline-text-field | default | Supporting text | filled 76 text 15 | outlined 76 text 15
+height | mx-multiline-text-field | line 30 | - | filled 59 | outlined 56
+height | mx-multiline-text-field | line 30 | Supporting text | filled 79 text 15 | outlined 76 text 15
+height | mx-multiline-text-field | line 16 | - | filled 52 | outlined 56
+height | mx-multiline-text-field | line 16 | Supporting text | filled 72 text 15 | outlined 76 text 15
+height | mx-multiline-text-field | container 40 | - | filled 48 | outlined 40
+height | mx-multiline-text-field | container 40 | Supporting text | filled 68 text 15 | outlined 60 text 15
+height | mx-multiline-text-field | container 72 | - | filled 64 | outlined 72
+height | mx-multiline-text-field | container 72 | Supporting text | filled 84 text 15 | outlined 92 text 15
+height | mx-select | default | - | filled 56 | outlined 56
+height | mx-select | default | Supporting text | filled 76 text 15 | outlined 76 text 15
+height | mx-select | line 30 | - | filled 59 | outlined 56
+height | mx-select | line 30 | Supporting text | filled 79 text 15 | outlined 76 text 15
+height | mx-select | line 16 | - | filled 64 | outlined 64
+height | mx-select | line 16 | Supporting text | filled 84 text 15 | outlined 84 text 15
+height | mx-select | container 40 | - | filled 48 | outlined 40
+height | mx-select | container 40 | Supporting text | filled 68 text 15 | outlined 60 text 15
+height | mx-select | container 72 | - | filled 72 | outlined 72
+height | mx-select | container 72 | Supporting text | filled 92 text 15 | outlined 92 text 15
+rtl | mx-text-field | filled | - | ltr | label 16 to 54.88 | gap - | rtl | label 28.95 to 67.83 | gap -
+rtl | mx-text-field | filled | icon | ltr | label 52 to 90.88 | gap - | rtl | label 64.95 to 103.83 | gap -
+rtl | mx-text-field | outlined | - | ltr | label 20 to 58.88 | gap 16 to 62.88 | outer corners 4px 4px | rtl | label 24.95 to 63.83 | gap 16 to 62.88 | outer corners 0px 0px
+rtl | mx-text-field | outlined | icon | ltr | label 16 to 54.88 | gap 12 to 58.88 | outer corners 4px 4px | rtl | label 100.95 to 139.83 | gap 12 to 58.88 | outer corners 0px 0px
+rtl | mx-multiline-text-field | filled | - | ltr | label 16 to 54.88 | gap - | rtl | label 28.95 to 67.83 | gap -
+rtl | mx-multiline-text-field | filled | icon | ltr | label 52 to 90.88 | gap - | rtl | label 64.95 to 103.83 | gap -
+rtl | mx-multiline-text-field | outlined | - | ltr | label 20 to 58.88 | gap 16 to 62.88 | outer corners 4px 4px | rtl | label 24.95 to 63.83 | gap 16 to 62.88 | outer corners 0px 0px
+rtl | mx-multiline-text-field | outlined | icon | ltr | label 16 to 54.88 | gap 12 to 58.88 | outer corners 4px 4px | rtl | label 100.95 to 139.83 | gap 12 to 58.88 | outer corners 0px 0px
+rtl | mx-select | filled | - | ltr | label 16 to 54.88 | gap - | rtl | label 28.95 to 67.83 | gap -
+rtl | mx-select | filled | icon | ltr | label 52 to 90.88 | gap - | rtl | label 64.95 to 103.83 | gap -
+rtl | mx-select | outlined | - | ltr | label 20 to 58.88 | gap 16 to 62.88 | outer corners 4px 4px | rtl | label 24.95 to 63.83 | gap 16 to 62.88 | outer corners 0px 0px
+rtl | mx-select | outlined | icon | ltr | label 16 to 54.88 | gap 12 to 58.88 | outer corners 4px 4px | rtl | label 100.95 to 139.83 | gap 12 to 58.88 | outer corners 0px 0px
+
+== webkit
+width filled/outlined | mx-text-field | prefix - | suffix - | icon - | off the wider of the two: 0 | none 33/139.11 | A 42.94/139.11 | Ann 61.61/139.11 | Ann Smith 110.05/139.11 | Ann Smith-J 124.3/139.11 | Ann Smith-Jones 161/161
+width filled/outlined | mx-text-field | prefix - | suffix - | icon lead | off the wider of the two: 0 | none 69/175.11 | A 78.94/175.11 | Ann 97.61/175.11 | Ann Smith 146.05/175.11 | Ann Smith-J 160.3/175.11 | Ann Smith-Jones 197/197
+width filled/outlined | mx-text-field | prefix - | suffix - | icon trail | off the wider of the two: 0 | none 69/175.11 | A 78.94/175.11 | Ann 97.61/175.11 | Ann Smith 146.05/175.11 | Ann Smith-J 160.3/175.11 | Ann Smith-Jones 197/197
+width filled/outlined | mx-text-field | prefix - | suffix kg | icon - | off the wider of the two: 0 | none 52.94/159.05 | A 62.88/159.05 | Ann 81.55/159.05 | Ann Smith 129.98/159.05 | Ann Smith-J 144.23/159.05 | Ann Smith-Jones 180.94/180.94
+width filled/outlined | mx-text-field | prefix - | suffix kg | icon lead | off the wider of the two: 0 | none 88.94/195.05 | A 98.88/195.05 | Ann 117.55/195.05 | Ann Smith 165.98/195.05 | Ann Smith-J 180.23/195.05 | Ann Smith-Jones 216.94/216.94
+width filled/outlined | mx-text-field | prefix - | suffix kg | icon trail | off the wider of the two: 0 | none 88.94/195.05 | A 98.88/195.05 | Ann 117.55/195.05 | Ann Smith 165.98/195.05 | Ann Smith-J 180.23/195.05 | Ann Smith-Jones 216.94/216.94
+width filled/outlined | mx-text-field | prefix $ | suffix - | icon - | off the wider of the two: 0 | none 44.5/139.11 | A 54.44/139.11 | Ann 73.11/139.11 | Ann Smith 121.55/139.11 | Ann Smith-J 135.8/139.11 | Ann Smith-Jones 172.5/172.5
+width filled/outlined | mx-text-field | prefix $ | suffix - | icon lead | off the wider of the two: 0 | none 80.5/175.11 | A 90.44/175.11 | Ann 109.11/175.11 | Ann Smith 157.55/175.11 | Ann Smith-J 171.8/175.11 | Ann Smith-Jones 208.5/208.5
+width filled/outlined | mx-text-field | prefix $ | suffix - | icon trail | off the wider of the two: 0 | none 80.5/175.11 | A 90.44/175.11 | Ann 109.11/175.11 | Ann Smith 157.55/175.11 | Ann Smith-J 171.8/175.11 | Ann Smith-Jones 208.5/208.5
+width filled/outlined | mx-text-field | prefix $ | suffix kg | icon - | off the wider of the two: 0 | none 64.44/159.05 | A 74.38/159.05 | Ann 93.05/159.05 | Ann Smith 141.48/159.05 | Ann Smith-J 155.73/159.05 | Ann Smith-Jones 192.44/192.44
+width filled/outlined | mx-text-field | prefix $ | suffix kg | icon lead | off the wider of the two: 0 | none 100.44/195.05 | A 110.38/195.05 | Ann 129.05/195.05 | Ann Smith 177.48/195.05 | Ann Smith-J 191.73/195.05 | Ann Smith-Jones 228.44/228.44
+width filled/outlined | mx-text-field | prefix $ | suffix kg | icon trail | off the wider of the two: 0 | none 100.44/195.05 | A 110.38/195.05 | Ann 129.05/195.05 | Ann Smith 177.48/195.05 | Ann Smith-J 191.73/195.05 | Ann Smith-Jones 228.44/228.44
+width filled/outlined | mx-text-field | prefix USD | suffix - | icon - | off the wider of the two: 0 | none 66.88/139.11 | A 76.81/139.11 | Ann 95.48/139.11 | Ann Smith 143.92/143.92 | Ann Smith-J 158.17/158.17 | Ann Smith-Jones 194.88/194.88
+width filled/outlined | mx-text-field | prefix USD | suffix - | icon lead | off the wider of the two: 0 | none 102.88/175.11 | A 112.81/175.11 | Ann 131.48/175.11 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.88/230.88
+width filled/outlined | mx-text-field | prefix USD | suffix - | icon trail | off the wider of the two: 0 | none 102.88/175.11 | A 112.81/175.11 | Ann 131.48/175.11 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.88/230.88
+width filled/outlined | mx-text-field | prefix USD | suffix kg | icon - | off the wider of the two: 0 | none 86.81/159.05 | A 96.75/159.05 | Ann 115.42/159.05 | Ann Smith 163.86/163.86 | Ann Smith-J 178.11/178.11 | Ann Smith-Jones 214.81/214.81
+width filled/outlined | mx-text-field | prefix USD | suffix kg | icon lead | off the wider of the two: 0 | none 122.81/195.05 | A 132.75/195.05 | Ann 151.42/195.05 | Ann Smith 199.86/199.86 | Ann Smith-J 214.11/214.11 | Ann Smith-Jones 250.81/250.81
+width filled/outlined | mx-text-field | prefix USD | suffix kg | icon trail | off the wider of the two: 0 | none 122.81/195.05 | A 132.75/195.05 | Ann 151.42/195.05 | Ann Smith 199.86/199.86 | Ann Smith-J 214.11/214.11 | Ann Smith-Jones 250.81/250.81
+width filled/outlined | mx-text-field | prefix https:// | suffix - | icon - | off the wider of the two: 0 | none 90.86/139.11 | A 100.8/139.11 | Ann 119.47/139.11 | Ann Smith 167.91/167.91 | Ann Smith-J 182.16/182.16 | Ann Smith-Jones 218.86/218.86
+width filled/outlined | mx-text-field | prefix https:// | suffix - | icon lead | off the wider of the two: 0 | none 126.86/175.11 | A 136.8/175.11 | Ann 155.47/175.11 | Ann Smith 203.91/203.91 | Ann Smith-J 218.16/218.16 | Ann Smith-Jones 254.86/254.86
+width filled/outlined | mx-text-field | prefix https:// | suffix - | icon trail | off the wider of the two: 0 | none 126.86/175.11 | A 136.8/175.11 | Ann 155.47/175.11 | Ann Smith 203.91/203.91 | Ann Smith-J 218.16/218.16 | Ann Smith-Jones 254.86/254.86
+width filled/outlined | mx-text-field | prefix https:// | suffix kg | icon - | off the wider of the two: 0 | none 110.8/159.05 | A 120.73/159.05 | Ann 139.41/159.05 | Ann Smith 187.84/187.84 | Ann Smith-J 202.09/202.09 | Ann Smith-Jones 238.8/238.8
+width filled/outlined | mx-text-field | prefix https:// | suffix kg | icon lead | off the wider of the two: 0 | none 146.8/195.05 | A 156.73/195.05 | Ann 175.41/195.05 | Ann Smith 223.84/223.84 | Ann Smith-J 238.09/238.09 | Ann Smith-Jones 274.8/274.8
+width filled/outlined | mx-text-field | prefix https:// | suffix kg | icon trail | off the wider of the two: 0 | none 146.8/195.05 | A 156.73/195.05 | Ann 175.41/195.05 | Ann Smith 223.84/223.84 | Ann Smith-J 238.09/238.09 | Ann Smith-Jones 274.8/274.8
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix - | icon - | off the wider of the two: 0 | none 241.05/241.05 | A 250.98/250.98 | Ann 269.66/269.66 | Ann Smith 318.09/318.09 | Ann Smith-J 332.34/332.34 | Ann Smith-Jones 369.05/369.05
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix - | icon lead | off the wider of the two: 0 | none 277.05/277.05 | A 286.98/286.98 | Ann 305.66/305.66 | Ann Smith 354.09/354.09 | Ann Smith-J 368.34/368.34 | Ann Smith-Jones 405.05/405.05
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix - | icon trail | off the wider of the two: 0 | none 277.05/277.05 | A 286.98/286.98 | Ann 305.66/305.66 | Ann Smith 354.09/354.09 | Ann Smith-J 368.34/368.34 | Ann Smith-Jones 405.05/405.05
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix kg | icon - | off the wider of the two: 0 | none 260.98/260.98 | A 270.92/270.92 | Ann 289.59/289.59 | Ann Smith 338.03/338.03 | Ann Smith-J 352.28/352.28 | Ann Smith-Jones 388.98/388.98
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix kg | icon lead | off the wider of the two: 0 | none 296.98/296.98 | A 306.92/306.92 | Ann 325.59/325.59 | Ann Smith 374.03/374.03 | Ann Smith-J 388.28/388.28 | Ann Smith-Jones 424.98/424.98
+width filled/outlined | mx-text-field | prefix https://www.example.com/ | suffix kg | icon trail | off the wider of the two: 0 | none 296.98/296.98 | A 306.92/306.92 | Ann 325.59/325.59 | Ann Smith 374.03/374.03 | Ann Smith-J 388.28/388.28 | Ann Smith-Jones 424.98/424.98
+width filled/outlined | mx-multiline-text-field | prefix - | suffix - | icon - | off the wider of the two: 0 | none 33/139.11 | A 42.94/139.11 | Ann 61.61/139.11 | Ann Smith 110.05/139.11 | Ann Smith-J 124.3/139.11 | Ann Smith-Jones 161/161
+width filled/outlined | mx-multiline-text-field | prefix - | suffix - | icon lead | off the wider of the two: 0 | none 69/175.11 | A 78.94/175.11 | Ann 97.61/175.11 | Ann Smith 146.05/175.11 | Ann Smith-J 160.3/175.11 | Ann Smith-Jones 197/197
+width filled/outlined | mx-multiline-text-field | prefix - | suffix - | icon trail | off the wider of the two: 0 | none 69/175.11 | A 78.94/175.11 | Ann 97.61/175.11 | Ann Smith 146.05/175.11 | Ann Smith-J 160.3/175.11 | Ann Smith-Jones 197/197
+width filled/outlined | mx-multiline-text-field | prefix - | suffix kg | icon - | off the wider of the two: 0 | none 52.94/159.05 | A 62.88/159.05 | Ann 81.55/159.05 | Ann Smith 129.98/159.05 | Ann Smith-J 144.23/159.05 | Ann Smith-Jones 180.94/180.94
+width filled/outlined | mx-multiline-text-field | prefix - | suffix kg | icon lead | off the wider of the two: 0 | none 88.94/195.05 | A 98.88/195.05 | Ann 117.55/195.05 | Ann Smith 165.98/195.05 | Ann Smith-J 180.23/195.05 | Ann Smith-Jones 216.94/216.94
+width filled/outlined | mx-multiline-text-field | prefix - | suffix kg | icon trail | off the wider of the two: 0 | none 88.94/195.05 | A 98.88/195.05 | Ann 117.55/195.05 | Ann Smith 165.98/195.05 | Ann Smith-J 180.23/195.05 | Ann Smith-Jones 216.94/216.94
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix - | icon - | off the wider of the two: 0 | none 44.5/139.11 | A 54.44/139.11 | Ann 73.11/139.11 | Ann Smith 121.55/139.11 | Ann Smith-J 135.8/139.11 | Ann Smith-Jones 172.5/172.5
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix - | icon lead | off the wider of the two: 0 | none 80.5/175.11 | A 90.44/175.11 | Ann 109.11/175.11 | Ann Smith 157.55/175.11 | Ann Smith-J 171.8/175.11 | Ann Smith-Jones 208.5/208.5
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix - | icon trail | off the wider of the two: 0 | none 80.5/175.11 | A 90.44/175.11 | Ann 109.11/175.11 | Ann Smith 157.55/175.11 | Ann Smith-J 171.8/175.11 | Ann Smith-Jones 208.5/208.5
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix kg | icon - | off the wider of the two: 0 | none 64.44/159.05 | A 74.38/159.05 | Ann 93.05/159.05 | Ann Smith 141.48/159.05 | Ann Smith-J 155.73/159.05 | Ann Smith-Jones 192.44/192.44
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix kg | icon lead | off the wider of the two: 0 | none 100.44/195.05 | A 110.38/195.05 | Ann 129.05/195.05 | Ann Smith 177.48/195.05 | Ann Smith-J 191.73/195.05 | Ann Smith-Jones 228.44/228.44
+width filled/outlined | mx-multiline-text-field | prefix $ | suffix kg | icon trail | off the wider of the two: 0 | none 100.44/195.05 | A 110.38/195.05 | Ann 129.05/195.05 | Ann Smith 177.48/195.05 | Ann Smith-J 191.73/195.05 | Ann Smith-Jones 228.44/228.44
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix - | icon - | off the wider of the two: 0 | none 66.88/139.11 | A 76.81/139.11 | Ann 95.48/139.11 | Ann Smith 143.92/143.92 | Ann Smith-J 158.17/158.17 | Ann Smith-Jones 194.88/194.88
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix - | icon lead | off the wider of the two: 0 | none 102.88/175.11 | A 112.81/175.11 | Ann 131.48/175.11 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.88/230.88
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix - | icon trail | off the wider of the two: 0 | none 102.88/175.11 | A 112.81/175.11 | Ann 131.48/175.11 | Ann Smith 179.92/179.92 | Ann Smith-J 194.17/194.17 | Ann Smith-Jones 230.88/230.88
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix kg | icon - | off the wider of the two: 0 | none 86.81/159.05 | A 96.75/159.05 | Ann 115.42/159.05 | Ann Smith 163.86/163.86 | Ann Smith-J 178.11/178.11 | Ann Smith-Jones 214.81/214.81
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix kg | icon lead | off the wider of the two: 0 | none 122.81/195.05 | A 132.75/195.05 | Ann 151.42/195.05 | Ann Smith 199.86/199.86 | Ann Smith-J 214.11/214.11 | Ann Smith-Jones 250.81/250.81
+width filled/outlined | mx-multiline-text-field | prefix USD | suffix kg | icon trail | off the wider of the two: 0 | none 122.81/195.05 | A 132.75/195.05 | Ann 151.42/195.05 | Ann Smith 199.86/199.86 | Ann Smith-J 214.11/214.11 | Ann Smith-Jones 250.81/250.81
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix - | icon - | off the wider of the two: 0 | none 90.86/139.11 | A 100.8/139.11 | Ann 119.47/139.11 | Ann Smith 167.91/167.91 | Ann Smith-J 182.16/182.16 | Ann Smith-Jones 218.86/218.86
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix - | icon lead | off the wider of the two: 0 | none 126.86/175.11 | A 136.8/175.11 | Ann 155.47/175.11 | Ann Smith 203.91/203.91 | Ann Smith-J 218.16/218.16 | Ann Smith-Jones 254.86/254.86
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix - | icon trail | off the wider of the two: 0 | none 126.86/175.11 | A 136.8/175.11 | Ann 155.47/175.11 | Ann Smith 203.91/203.91 | Ann Smith-J 218.16/218.16 | Ann Smith-Jones 254.86/254.86
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix kg | icon - | off the wider of the two: 0 | none 110.8/159.05 | A 120.73/159.05 | Ann 139.41/159.05 | Ann Smith 187.84/187.84 | Ann Smith-J 202.09/202.09 | Ann Smith-Jones 238.8/238.8
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix kg | icon lead | off the wider of the two: 0 | none 146.8/195.05 | A 156.73/195.05 | Ann 175.41/195.05 | Ann Smith 223.84/223.84 | Ann Smith-J 238.09/238.09 | Ann Smith-Jones 274.8/274.8
+width filled/outlined | mx-multiline-text-field | prefix https:// | suffix kg | icon trail | off the wider of the two: 0 | none 146.8/195.05 | A 156.73/195.05 | Ann 175.41/195.05 | Ann Smith 223.84/223.84 | Ann Smith-J 238.09/238.09 | Ann Smith-Jones 274.8/274.8
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix - | icon - | off the wider of the two: 0 | none 241.05/241.05 | A 250.98/250.98 | Ann 269.66/269.66 | Ann Smith 318.09/318.09 | Ann Smith-J 332.34/332.34 | Ann Smith-Jones 369.05/369.05
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix - | icon lead | off the wider of the two: 0 | none 277.05/277.05 | A 286.98/286.98 | Ann 305.66/305.66 | Ann Smith 354.09/354.09 | Ann Smith-J 368.34/368.34 | Ann Smith-Jones 405.05/405.05
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix - | icon trail | off the wider of the two: 0 | none 277.05/277.05 | A 286.98/286.98 | Ann 305.66/305.66 | Ann Smith 354.09/354.09 | Ann Smith-J 368.34/368.34 | Ann Smith-Jones 405.05/405.05
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix kg | icon - | off the wider of the two: 0 | none 260.98/260.98 | A 270.92/270.92 | Ann 289.59/289.59 | Ann Smith 338.03/338.03 | Ann Smith-J 352.28/352.28 | Ann Smith-Jones 388.98/388.98
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix kg | icon lead | off the wider of the two: 0 | none 296.98/296.98 | A 306.92/306.92 | Ann 325.59/325.59 | Ann Smith 374.03/374.03 | Ann Smith-J 388.28/388.28 | Ann Smith-Jones 424.98/424.98
+width filled/outlined | mx-multiline-text-field | prefix https://www.example.com/ | suffix kg | icon trail | off the wider of the two: 0 | none 296.98/296.98 | A 306.92/306.92 | Ann 325.59/325.59 | Ann Smith 374.03/374.03 | Ann Smith-J 388.28/388.28 | Ann Smith-Jones 424.98/424.98
+height | mx-text-field | default | - | filled 56 | outlined 56
+height | mx-text-field | default | Supporting text | filled 76 text 14 | outlined 76 text 14
+height | mx-text-field | line 30 | - | filled 59 | outlined 56
+height | mx-text-field | line 30 | Supporting text | filled 79 text 14 | outlined 76 text 14
+height | mx-text-field | line 16 | - | filled 55 | outlined 59
+height | mx-text-field | line 16 | Supporting text | filled 75 text 14 | outlined 79 text 14
+height | mx-text-field | container 40 | - | filled 48 | outlined 40
+height | mx-text-field | container 40 | Supporting text | filled 68 text 14 | outlined 60 text 14
+height | mx-text-field | container 72 | - | filled 64 | outlined 72
+height | mx-text-field | container 72 | Supporting text | filled 84 text 14 | outlined 92 text 14
+height | mx-multiline-text-field | default | - | filled 56 | outlined 56
+height | mx-multiline-text-field | default | Supporting text | filled 76 text 14 | outlined 76 text 14
+height | mx-multiline-text-field | line 30 | - | filled 59 | outlined 56
+height | mx-multiline-text-field | line 30 | Supporting text | filled 79 text 14 | outlined 76 text 14
+height | mx-multiline-text-field | line 16 | - | filled 52 | outlined 56
+height | mx-multiline-text-field | line 16 | Supporting text | filled 72 text 14 | outlined 76 text 14
+height | mx-multiline-text-field | container 40 | - | filled 48 | outlined 40
+height | mx-multiline-text-field | container 40 | Supporting text | filled 68 text 14 | outlined 60 text 14
+height | mx-multiline-text-field | container 72 | - | filled 64 | outlined 72
+height | mx-multiline-text-field | container 72 | Supporting text | filled 84 text 14 | outlined 92 text 14
+height | mx-select | default | - | filled 56 | outlined 56
+height | mx-select | default | Supporting text | filled 76 text 14 | outlined 76 text 14
+height | mx-select | line 30 | - | filled 59 | outlined 56
+height | mx-select | line 30 | Supporting text | filled 79 text 14 | outlined 76 text 14
+height | mx-select | line 16 | - | filled 64 | outlined 64
+height | mx-select | line 16 | Supporting text | filled 84 text 14 | outlined 84 text 14
+height | mx-select | container 40 | - | filled 48 | outlined 40
+height | mx-select | container 40 | Supporting text | filled 68 text 14 | outlined 60 text 14
+height | mx-select | container 72 | - | filled 72 | outlined 72
+height | mx-select | container 72 | Supporting text | filled 92 text 14 | outlined 92 text 14
+rtl | mx-text-field | filled | - | ltr | label 16 to 54.89 | gap - | rtl | label 28.96 to 67.86 | gap -
+rtl | mx-text-field | filled | icon | ltr | label 52 to 90.89 | gap - | rtl | label 64.96 to 103.86 | gap -
+rtl | mx-text-field | outlined | - | ltr | label 20 to 58.89 | gap 16 to 62.89 | outer corners 4px 4px | rtl | label 24.96 to 63.86 | gap 16 to 62.89 | outer corners 0px 0px
+rtl | mx-text-field | outlined | icon | ltr | label 16 to 54.89 | gap 12 to 58.89 | outer corners 4px 4px | rtl | label 100.96 to 139.86 | gap 12 to 58.89 | outer corners 0px 0px
+rtl | mx-multiline-text-field | filled | - | ltr | label 16 to 54.89 | gap - | rtl | label 28.96 to 67.86 | gap -
+rtl | mx-multiline-text-field | filled | icon | ltr | label 52 to 90.89 | gap - | rtl | label 64.96 to 103.86 | gap -
+rtl | mx-multiline-text-field | outlined | - | ltr | label 20 to 58.89 | gap 16 to 62.89 | outer corners 4px 4px | rtl | label 24.96 to 63.86 | gap 16 to 62.89 | outer corners 0px 0px
+rtl | mx-multiline-text-field | outlined | icon | ltr | label 16 to 54.89 | gap 12 to 58.89 | outer corners 4px 4px | rtl | label 100.96 to 139.86 | gap 12 to 58.89 | outer corners 0px 0px
+rtl | mx-select | filled | - | ltr | label 16 to 54.89 | gap - | rtl | label 28.96 to 67.86 | gap -
+rtl | mx-select | filled | icon | ltr | label 52 to 90.89 | gap - | rtl | label 64.96 to 103.86 | gap -
+rtl | mx-select | outlined | - | ltr | label 20 to 58.89 | gap 16 to 62.89 | outer corners 4px 4px | rtl | label 24.96 to 63.86 | gap 16 to 62.89 | outer corners 0px 0px
+rtl | mx-select | outlined | icon | ltr | label 16 to 54.89 | gap 12 to 58.89 | outer corners 4px 4px | rtl | label 100.96 to 139.86 | gap 12 to 58.89 | outer corners 0px 0px

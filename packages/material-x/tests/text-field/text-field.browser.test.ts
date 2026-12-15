@@ -2,7 +2,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { commands, userEvent } from 'vitest/browser';
 import '../../src/text-field/multiline-text-field.ts';
 import '../../src/text-field/text-field.ts';
-import { nextFrame, pixels } from '../browser.ts';
+import { nextFrame, nextPaint, pixels } from '../browser.ts';
 
 type FieldTag = 'mx-text-field' | 'mx-multiline-text-field';
 type FieldElement = HTMLElement & {
@@ -730,5 +730,324 @@ describe.each(FIELD_TAGS)('%s notched outline part', (tag) => {
       [...outline.children].map((section) => section.localName),
       outline.querySelectorAll('*').length,
     ]).toEqual(['notched-outline', ['div', 'div', 'div'], 3]);
+  });
+});
+
+/** A label that needs more room than a field 300px wide has. */
+const LONG_LABEL = 'A label that is as long as the whole field and then some';
+
+describe.each(FIELD_TAGS)('%s outlined label and notch (#748)', (tag) => {
+  type OutlinedInit = Readonly<{
+    label: string;
+    value?: string;
+    /** The host's inline size, 300px by default. */
+    inlineSize?: string;
+    isOutlined?: boolean;
+    slots?: readonly string[];
+    /** The text of each slot that has one, by the slot's name. */
+    texts?: Readonly<Record<string, string>>;
+    parent?: HTMLElement;
+  }>;
+
+  let padding: number;
+  let notchPadding: number;
+  let prefixGap: number;
+
+  beforeAll(async () => {
+    const [field, outlined] = await Promise.all([
+      commands.resolveTokenContract({
+        contract: 'text-field.default',
+        state: 'default',
+        tokens: ['container.padding.inline', 'input-text.prefix.gap'],
+      }),
+      commands.resolveTokenContract({
+        contract: 'text-field.outlined',
+        state: 'default',
+        tokens: ['label.populated.padding'],
+      }),
+    ]);
+
+    padding = pixels(field.values['container.padding.inline']!);
+    prefixGap = pixels(field.values['input-text.prefix.gap']!);
+    notchPadding = pixels(outlined.values['label.populated.padding']!);
+  }, 120_000);
+
+  async function renderOutlined({
+    label,
+    value,
+    inlineSize = '300px',
+    isOutlined = true,
+    slots = [],
+    texts = {},
+    parent = document.body,
+  }: OutlinedInit): Promise<FieldElement> {
+    const field = createField(tag);
+    field.toggleAttribute('outlined', isOutlined);
+    field.style.inlineSize = inlineSize;
+    addSlottedContent(field, 'label', label);
+
+    for (const slot of slots) {
+      addSlottedBox(field, slot);
+    }
+
+    for (const [slot, text] of Object.entries(texts)) {
+      addSlottedContent(field, slot, text);
+    }
+
+    if (value != null) {
+      field.value = value;
+    }
+
+    parent.append(field);
+    await nextPaint();
+
+    return field;
+  }
+
+  /** The room between the notch's sides and the drawn label's. */
+  function getNotchPaddings(field: HTMLElement): readonly number[] {
+    const notch = getShadowElement(
+      field,
+      '.notched-outline > :nth-child(2)',
+    ).getBoundingClientRect();
+    const label = field.querySelector('[slot=label]')!.getBoundingClientRect();
+
+    return [label.left - notch.left, notch.right - label.right];
+  }
+
+  /** The inline offset of `part`'s start from the host's start. */
+  function getPartStart(field: HTMLElement, part: string): number {
+    return (
+      getShadowElement(field, `[part=${part}]`).getBoundingClientRect().left -
+      field.getBoundingClientRect().left
+    );
+  }
+
+  /** The inline offset of `part`'s end from the host's end. */
+  function getPartEnd(field: HTMLElement, part: string): number {
+    return (
+      field.getBoundingClientRect().right -
+      getShadowElement(field, `[part=${part}]`).getBoundingClientRect().right
+    );
+  }
+
+  /** The inline offset of the slotted label's start from the host's start. */
+  function getLabelStart(field: HTMLElement): number {
+    return (
+      field.querySelector('[slot=label]')!.getBoundingClientRect().left -
+      field.getBoundingClientRect().left
+    );
+  }
+
+  /**
+   * Renders a field that takes its width from its content, in a container with
+   * room for it, for each of `values`.
+   */
+  async function renderContentSized(
+    values: ReadonlyArray<string | undefined>,
+    init: OutlinedInit,
+  ): Promise<readonly FieldElement[]> {
+    return await Promise.all(
+      values.map(async (value) => {
+        const parent = document.createElement('div');
+        parent.style.cssText =
+          'display: flex; align-items: start; inline-size: 1000px;';
+        document.body.append(parent);
+
+        return await renderOutlined({
+          ...init,
+          value,
+          inlineSize: 'auto',
+          parent,
+        });
+      }),
+    );
+  }
+
+  it('should fit the notch to the drawn label of a populated field', async () => {
+    const [start, end] = getNotchPaddings(
+      await renderOutlined({ label: 'Email', value: 'a' }),
+    );
+
+    expect(start).toBeCloseTo(notchPadding, 1);
+    expect(end).toBeCloseTo(notchPadding, 1);
+  });
+
+  it("should fit the notch to the label after the label's text changes", async () => {
+    const field = await renderOutlined({ label: 'Email', value: 'a' });
+
+    field.querySelector('[slot=label]')!.textContent = 'Another, longer label';
+
+    const [start, end] = getNotchPaddings(field);
+
+    expect(start).toBeCloseTo(notchPadding, 1);
+    expect(end).toBeCloseTo(notchPadding, 1);
+  });
+
+  it.each([
+    ['the value after a prefix', 'field', ['prefix']],
+    ['the value after a leading icon', 'field', ['lead']],
+    ['the suffix', 'suffix', ['suffix']],
+    ['the trailing icon', 'trail', ['trail']],
+  ] as const)(
+    'should place %s where a label of one letter does, with a label as long as the field',
+    async (_, part, slots) => {
+      const init = { value: 'a', slots };
+      const [short, long] = await Promise.all([
+        renderOutlined({ ...init, label: 'A' }),
+        renderOutlined({ ...init, label: LONG_LABEL }),
+      ]);
+
+      expect(getPartStart(long, part)).toBeCloseTo(
+        getPartStart(short, part),
+        1,
+      );
+    },
+  );
+
+  it('should place the value where the filled field does when its notch ends past its edge', async () => {
+    const init = { label: LONG_LABEL, value: 'a', inlineSize: '200px' };
+    const [outlined, filled] = await Promise.all([
+      renderOutlined(init),
+      renderOutlined({ ...init, isOutlined: false }),
+    ]);
+    const notch = getShadowElement(
+      outlined,
+      '.notched-outline > :nth-child(2)',
+    );
+
+    expect(notch.getBoundingClientRect().right).toBeGreaterThan(
+      outlined.getBoundingClientRect().right,
+    );
+    expect(getPartStart(outlined, 'field')).toBeCloseTo(
+      getPartStart(filled, 'field'),
+      1,
+    );
+    expect(getPartEnd(outlined, 'field')).toBeCloseTo(
+      getPartEnd(filled, 'field'),
+      1,
+    );
+  });
+
+  it("should start the value at the prefix's gap after the prefix or later", async () => {
+    const field = await renderOutlined({
+      label: 'Email',
+      value: 'a',
+      slots: ['prefix'],
+    });
+    const prefix = field.querySelector('[slot=prefix]')!;
+
+    expect(
+      getInput(field).getBoundingClientRect().left -
+        prefix.getBoundingClientRect().right,
+    ).toBeGreaterThanOrEqual(prefixGap - 0.1);
+  });
+
+  it('should start the label at rest where it starts without a prefix', async () => {
+    const [plain, prefixed] = await Promise.all([
+      renderOutlined({ label: 'Email' }),
+      renderOutlined({ label: 'Email', slots: ['prefix'] }),
+    ]);
+
+    expect(getLabelStart(prefixed)).toBeCloseTo(getLabelStart(plain), 1);
+  });
+
+  it('should share the second row between the supporting text and the counter as the filled field does', async () => {
+    const read = async (isOutlined: boolean) => {
+      const field = await renderOutlined({ label: LONG_LABEL, isOutlined });
+
+      addSlottedContent(field, 'support', 'A supporting text');
+      addSlottedContent(
+        field,
+        'counter',
+        '12 of 100 characters, and more words than one line holds',
+      );
+      await nextFrame();
+
+      return getPartStart(field, 'counter');
+    };
+
+    expect(await read(true)).toBeCloseTo(await read(false), 1);
+  });
+
+  it("should keep its height without a label when the label's line is taller than the input's", async () => {
+    const field = await renderOutlined({ label: 'Email' });
+    field.style.setProperty('--md-text-field-input-line-height', '16px');
+    const { height } = field.getBoundingClientRect();
+
+    field.querySelector('[slot=label]')!.remove();
+    await nextFrame();
+
+    expect(field.getBoundingClientRect().height).toBe(height);
+  });
+
+  it('should have room for the label at rest when its content gives its width', async () => {
+    const field = await renderOutlined({
+      label: 'A label at rest',
+      inlineSize: 'max-content',
+    });
+    const label = field.querySelector('[slot=label]')!.getBoundingClientRect();
+
+    expect(label.width).toBeGreaterThan(0);
+    expect(label.right).toBeLessThanOrEqual(
+      field.getBoundingClientRect().right - padding + 0.5,
+    );
+  });
+
+  it('should have room for the label at rest before a trailing icon when its content gives its width', async () => {
+    const field = await renderOutlined({
+      label: 'A label at rest',
+      inlineSize: 'max-content',
+      slots: ['trail'],
+    });
+
+    expect(
+      field.querySelector('[slot=label]')!.getBoundingClientRect().right,
+    ).toBeLessThanOrEqual(
+      field.querySelector('[slot=trail]')!.getBoundingClientRect().left + 0.5,
+    );
+  });
+
+  it.each([
+    ['a supporting text', { support: 'Supporting text' }],
+    [
+      'a supporting text and a counter',
+      { support: 'Supporting text', counter: '0/100' },
+    ],
+  ])(
+    'should be as high as the filled field, and wider by at most its label, with %s when its content gives its width',
+    async (_, texts) => {
+      const values = [undefined, 'Ann', 'Ann Smith-Jones'];
+      const init = { label: 'Name', texts };
+      const [outlined, filled] = await Promise.all([
+        renderContentSized(values, init),
+        renderContentSized(values, { ...init, isOutlined: false }),
+      ]);
+      const labelWidth = outlined[0]!
+        .querySelector('[slot=label]')!
+        .getBoundingClientRect().width;
+
+      for (const [index, field] of outlined.entries()) {
+        const box = field.getBoundingClientRect();
+        const filledBox = filled[index]!.getBoundingClientRect();
+
+        expect(box.height).toBeCloseTo(filledBox.height, 1);
+        expect(box.width).toBeGreaterThanOrEqual(filledBox.width - 0.5);
+        expect(box.width).toBeLessThanOrEqual(
+          filledBox.width + labelWidth + 0.5,
+        );
+      }
+    },
+  );
+
+  it('should be as wide with a value shorter than its label as without one when its content gives its width', async () => {
+    const [empty, populated] = await renderContentSized([undefined, 'Ann'], {
+      label: 'Email address',
+    });
+
+    expect(populated!.getBoundingClientRect().width).toBeCloseTo(
+      empty!.getBoundingClientRect().width,
+      1,
+    );
   });
 });

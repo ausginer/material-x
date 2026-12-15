@@ -1,0 +1,13 @@
+// node content-columns-texts.node.ts <readings.json>: splits one engine's readings of content-columns.browser.test.ts.txt by
+// the texts that each element has. 'support only' is variant A of that run and 'as ruled' is variant C.
+import { readFile } from 'node:fs/promises';
+const { rows } = JSON.parse(await readFile(process.argv[2]!, 'utf8'));
+const textsOf = (r: any) => (r.k[1] ? (r.k[2] ? 'both' : 'support') : r.k[2] ? 'counter' : 'none');
+for (const texts of ['none', 'support', 'counter', 'both']) {
+  const cases = rows.filter((r: any) => r.mode === 'fit' && textsOf(r) === texts);
+  for (const [v, name] of [[1, 'no rule'], [2, 'support only'], [3, 'as ruled']] as const) {
+    const count = (test: (own: number[], filled: number[]) => boolean) => cases.filter((r: any) => test(r.r[v], r.r[0])).length;
+    const width = cases.reduce((sum: number, r: any) => sum + r.r[v][0], 0) / cases.length;
+    console.log(texts, name, 'cases', cases.length, 'higher', count((x, f) => x[1]! > f[1]! + 0.6), 'lower', count((x, f) => x[1]! < f[1]! - 0.6), 'narrower', count((x, f) => x[0]! < f[0]! - 0.6), 'mean width', width.toFixed(1));
+  }
+}

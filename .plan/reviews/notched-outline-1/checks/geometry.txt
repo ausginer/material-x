@@ -1,0 +1,107 @@
+Read on 2026-12-15 with probes/geometry.browser.test.ts.txt: 324 fields, main (material-x/src of d6ff2dd99) against 497901ff6.
+Columns are px. "vis" is the fixture of select.visual.browser.test.ts ("Fruit" / "Supporting text", 200px), "visLabel" that of forced-colors ("Label").
+
+== The empty outlined select's columns
+chromium sel-outlined-rest-vis: main 16px 0px 0px 109.891px 22.1094px 0px 40px 12px | branch 16px 0px 0px 0px 109.891px 22.1094px 0px 40px 12px
+chromium sel-outlined-rest-visLabel: main 16px 0px 0px 109.891px 22.1094px 0px 40px 12px | branch 16px 0px 0px 0px 109.891px 22.1094px 0px 40px 12px
+chromium sel-outlined-rest-mid: main 16px 0px 0px 61.9844px 62px 0px 48.0156px 12px | branch 16px 0px 0px 0px 66px 66px 0px 40px 12px
+firefox sel-outlined-rest-vis: main 16px 0px 0px 109.917px 22.0833px 0px 40px 12px | branch 16px 0px 0px 0px 109.917px 22.0833px 0px 40px 12px
+firefox sel-outlined-rest-visLabel: main 16px 0px 0px 109.917px 22.0833px 0px 40px 12px | branch 16px 0px 0px 0px 109.917px 22.0833px 0px 40px 12px
+firefox sel-outlined-rest-mid: main 16px 0px 0px 62.0167px 61.9833px 0px 48px 12px | branch 16px 0px 0px 0px 66px 66px 0px 40px 12px
+webkit sel-outlined-rest-vis: main 16px 0px 0px 109.890625px 22.109375px 0px 40px 12px | branch 16px 0px 0px 0px 109.890625px 22.109375px 0px 40px 12px
+webkit sel-outlined-rest-visLabel: main 16px 0px 0px 109.890625px 22.109375px 0px 40px 12px | branch 16px 0px 0px 0px 109.890625px 22.109375px 0px 40px 12px
+webkit sel-outlined-rest-mid: main 16px 0px 0px 61.984375px 62px 0px 48.015625px 12px | branch 16px 0px 0px 0px 66px 66px 0px 40px 12px
+
+== Boxes that differ by more than 0.1px, main => branch. Left out: the outline and its first and last sections, and a filled field's notch,
+which has no width and is 1px higher.
+-- chromium
+tf-outlined-rest-prelong: input [133.11,16,50.89,24]→[113.84,16,70.16,24]
+tf-outlined-rest-premax: host [105.33,56]→[164.81,56] | suffixText [62.44,40,23.7,0]→[125.11,40,23.7,0] | input [53.06,16,7.38,24]→[49.88,16,73.23,24]
+tf-outlined-rest-max: host [105.33,56]→[139.11,56] | input [16,16,73.33,24]→[16,16,107.11,24]
+tf-outlined-rest-maxic: host [101.33,56]→[175.11,56] | labelText [62.77,18,107.11,19]→[52,18,107.11,19] | input [62.77,16,22.56,24]→[52,16,107.11,24]
+tf-outlined-rest-fit: host [120.28,76]→[139.11,76] | input [16,16,88.28,24]→[16,16,107.11,24]
+tf-outlined-pop-max: host [108.5,56]→[139.11,56] | input [16,16,76.5,24]→[16,16,107.11,24]
+tf-outlined-pop-maxic: host [144.5,56]→[175.11,56] | input [52,16,76.5,24]→[52,16,107.11,24]
+tf-outlined-pop-fit: host [158.03,76]→[139.11,92] | input [16,16,126.03,24]→[16,16,107.11,24] | support [16,61,87.78,14]→[16,61,62.64,30]
+ml-outlined-rest-prelong: input [133.11,16,50.89,24]→[113.84,16,70.16,24]
+ml-outlined-rest-premax: host [105.33,56]→[164.81,56] | suffixText [62.44,40,23.7,0]→[125.11,40,23.7,0] | input [53.06,16,7.38,24]→[49.88,16,73.23,24]
+ml-outlined-rest-max: host [105.33,56]→[139.11,56] | input [16,16,73.33,24]→[16,16,107.11,24]
+ml-outlined-rest-maxic: host [101.33,56]→[175.11,56] | labelText [62.77,18,107.11,19]→[52,18,107.11,19] | input [62.77,16,22.56,24]→[52,16,107.11,24]
+ml-outlined-rest-fit: host [120.28,76]→[139.11,76] | input [16,16,88.28,24]→[16,16,107.11,24]
+ml-outlined-pop-max: host [108.5,56]→[139.11,56] | input [16,16,76.5,24]→[16,16,107.11,24]
+ml-outlined-pop-maxic: host [144.5,56]→[175.11,56] | input [52,16,76.5,24]→[52,16,107.11,24]
+ml-outlined-pop-fit: host [158.05,76]→[139.11,92] | input [16,16,126.05,24]→[16,16,107.11,24] | support [16,61,87.78,14]→[16,61,62.64,30]
+sel-outlined-rest-mid: input [16,16,123.98,24]→[16,16,132,24]
+sel-outlined-rest-pad: input [16,16,230.92,24]→[16,16,232,24]
+sel-outlined-rest-bigfont: input [16,16,230.84,24]→[16,16,232,24]
+sel-outlined-rest-max: host [105.33,56]→[175.11,56] | input [16,16,24.88,24]→[16,16,107.11,24]
+sel-outlined-rest-maxic: host [104,56]→[211.11,56] | input [52,16,0,24]→[52,16,107.11,24]
+sel-outlined-rest-fit: host [155.78,76]→[175.11,76] | input [16,16,87.78,24]→[16,16,107.11,24]
+sel-outlined-pop-max: host [111.33,56]→[175.11,56] | input [16,16,43.33,24]→[16,16,107.11,24]
+sel-outlined-pop-maxic: host [147.33,56]→[211.11,56] | input [52,16,43.33,24]→[52,16,107.11,24]
+sel-outlined-pop-fit: host [177.45,76]→[175.11,92] | input [16,16,109.45,24]→[16,16,107.11,24] | support [16,61,87.78,14]→[16,61,62.64,30]
+-- firefox
+tf-outlined-rest-prelong: input [133.43,16,50.57,24]→[113.82,16,70.18,24]
+tf-outlined-rest-premax: host [105.28,56]→[164.77,56] | suffixText [62.15,40,23.72,0]→[125.05,40,23.72,0] | input [53.32,16,6.83,24]→[49.88,16,73.17,24]
+tf-outlined-rest-max: host [105.28,56]→[139.05,56] | input [16,16,73.28,24]→[16,16,107.05,24]
+tf-outlined-rest-maxic: host [101.28,56]→[175.05,56] | labelText [63.1,18.5,107.05,19]→[52,18.5,107.05,19] | input [63.1,16,22.18,24]→[52,16,107.05,24]
+tf-outlined-rest-fit: host [119.82,76]→[139.05,76] | input [16,16,87.82,24]→[16,16,107.05,24]
+tf-outlined-pop-max: host [108.5,56]→[139.05,56] | input [16,16,76.5,24]→[16,16,107.05,24]
+tf-outlined-pop-maxic: host [144.5,56]→[175.05,56] | input [52,16,76.5,24]→[52,16,107.05,24]
+tf-outlined-pop-fit: host [158.07,76]→[139.05,92] | input [16,16,126.07,24]→[16,16,107.05,24] | support [16,60.5,87.82,15]→[16,60.5,62.65,31]
+ml-outlined-rest-prelong: input [133.43,16,50.57,24]→[113.82,16,70.18,24]
+ml-outlined-rest-premax: host [105.28,56]→[164.77,56] | suffixText [62.15,40,23.72,0]→[125.05,40,23.72,0] | input [53.32,16,6.83,24]→[49.88,16,73.17,24]
+ml-outlined-rest-max: host [105.28,56]→[139.05,56] | input [16,16,73.28,24]→[16,16,107.05,24]
+ml-outlined-rest-maxic: host [101.28,56]→[175.05,56] | labelText [63.1,18.5,107.05,19]→[52,18.5,107.05,19] | input [63.1,16,22.18,24]→[52,16,107.05,24]
+ml-outlined-rest-fit: host [119.82,76]→[139.05,76] | input [16,16,87.82,24]→[16,16,107.05,24]
+ml-outlined-pop-max: host [108.5,56]→[139.05,56] | input [16,16,76.5,24]→[16,16,107.05,24]
+ml-outlined-pop-maxic: host [144.5,56]→[175.05,56] | input [52,16,76.5,24]→[52,16,107.05,24]
+ml-outlined-pop-fit: host [158.07,76]→[139.05,92] | input [16,16,126.07,24]→[16,16,107.05,24] | support [16,60.5,87.82,15]→[16,60.5,62.65,31]
+sel-outlined-rest-mid: input [16,16,124,24]→[16,16,132,24]
+sel-outlined-rest-pad: input [16,16,230.93,24]→[16,16,232,24]
+sel-outlined-rest-bigfont: input [16,16,230.87,24]→[16,16,232,24]
+sel-outlined-rest-max: host [105.28,56]→[175.05,56] | input [16,16,24.87,24]→[16,16,107.05,24]
+sel-outlined-rest-maxic: host [104,56]→[211.05,56] | input [52,16,0,24]→[52,16,107.05,24]
+sel-outlined-rest-fit: host [155.82,76]→[175.05,76] | input [16,16,87.82,24]→[16,16,107.05,24]
+sel-outlined-pop-max: host [111.32,56]→[175.05,56] | input [16,16,43.32,24]→[16,16,107.05,24]
+sel-outlined-pop-maxic: host [147.32,56]→[211.05,56] | input [52,16,43.32,24]→[52,16,107.05,24]
+sel-outlined-pop-fit: host [177.47,76]→[175.05,92] | input [16,16,109.47,24]→[16,16,107.05,24] | support [16,60.5,87.82,15]→[16,60.5,62.65,31]
+-- webkit
+tf-outlined-rest-prelong: input [133.11,16,50.88,24]→[113.84,16,70.16,24]
+tf-outlined-rest-premax: host [105.33,56]→[164.81,56] | suffixText [62.44,40,23.7,0]→[125.09,40,23.7,0] | input [53.06,16,7.38,24]→[49.88,16,73.22,24]
+tf-outlined-rest-max: host [105.33,56]→[139.11,56] | input [16,16,73.33,24]→[16,16,107.09,24]
+tf-outlined-rest-maxic: host [101.33,56]→[175.11,56] | labelText [62.77,18.5,107.1,19]→[52,18.5,107.1,19] | input [62.77,16,22.56,24]→[52,16,107.09,24]
+tf-outlined-rest-fit: host [120.28,76]→[139.11,76] | input [16,16,88.28,24]→[16,16,107.09,24]
+tf-outlined-pop-max: host [108.5,56]→[139.11,56] | input [16,16,76.5,24]→[16,16,107.09,24]
+tf-outlined-pop-maxic: host [144.5,56]→[175.11,56] | input [52,16,76.5,24]→[52,16,107.09,24]
+tf-outlined-pop-fit: host [158.03,76]→[139.11,92] | input [16,16,126.03,24]→[16,16,107.11,24] | support [16,61,87.77,14]→[16,61,62.63,30]
+ml-outlined-rest-prelong: input [133.11,16,50.88,24]→[113.84,16,70.16,24]
+ml-outlined-rest-premax: host [105.33,56]→[164.81,56] | suffixText [62.44,40,23.7,0]→[125.09,40,23.7,0] | input [53.06,16,7.38,24]→[49.88,16,73.22,24]
+ml-outlined-rest-max: host [105.33,56]→[139.11,56] | input [16,16,73.33,24]→[16,16,107.09,24]
+ml-outlined-rest-maxic: host [101.33,56]→[175.11,56] | labelText [62.77,18.5,107.1,19]→[52,18.5,107.1,19] | input [62.77,16,22.56,24]→[52,16,107.09,24]
+ml-outlined-rest-fit: host [120.28,76]→[139.11,76] | input [16,16,88.28,24]→[16,16,107.09,24]
+ml-outlined-pop-max: host [108.5,56]→[139.11,56] | input [16,16,76.5,24]→[16,16,107.09,24]
+ml-outlined-pop-maxic: host [144.5,56]→[175.11,56] | input [52,16,76.5,24]→[52,16,107.09,24]
+ml-outlined-pop-fit: host [158.05,76]→[139.11,92] | input [16,16,126.05,24]→[16,16,107.11,24] | support [16,61,87.77,14]→[16,61,62.63,30]
+sel-outlined-rest-mid: input [16,16,123.98,24]→[16,16,132,24]
+sel-outlined-rest-pad: input [16,16,230.91,24]→[16,16,232,24]
+sel-outlined-rest-bigfont: input [16,16,230.84,24]→[16,16,232,24]
+sel-outlined-rest-max: host [105.33,56]→[175.11,56] | input [16,16,24.88,24]→[16,16,107.09,24]
+sel-outlined-rest-maxic: host [104,56]→[211.11,56] | input [52,16,0,24]→[52,16,107.09,24]
+sel-outlined-rest-fit: host [155.78,76]→[175.11,76] | input [16,16,87.78,24]→[16,16,107.09,24]
+sel-outlined-pop-max: host [111.33,56]→[175.11,56] | input [16,16,43.33,24]→[16,16,107.11,24]
+sel-outlined-pop-maxic: host [147.33,56]→[211.11,56] | input [52,16,43.33,24]→[52,16,107.11,24]
+sel-outlined-pop-fit: host [177.45,76]→[175.11,92] | input [16,16,109.45,24]→[16,16,107.11,24] | support [16,61,87.77,14]→[16,61,62.63,30]
+
+== Pixels, Chromium: 301 of 324 are the same. The others, all outlined:
+sized by their content: tf and ml pop-fit, pop-max, pop-maxic, rest-fit, rest-max, rest-maxic, rest-premax; sel pop-fit, pop-max, pop-maxic,
+rest-fit, rest-max, rest-maxic. With a width of their own: sel rest-mid, rest-pad, rest-bigfont, by the arrow.
+
+== Mutations that no row catches, fields whose boxes change
+G_no_prefix_min chromium: 24, such as tf-outlined-pop-pre: input [49.88,16,208.42,24]→[18,16,240.3,24], prefix [16,18,31.88,19]
+G_no_prefix_min firefox: 24, such as tf-outlined-pop-pre: input [49.88,16,208.4,24]→[18,16,240.28,24], prefix [16,18.5,31.88,19]
+G_no_prefix_min webkit: 24, such as tf-outlined-pop-pre: input [49.88,16,208.41,24]→[18,16,240.28,24], prefix [16,18.5,31.88,19]
+J_no_label_min chromium: 0
+J_no_label_min firefox: 0
+J_no_label_min webkit: 0
+K_label_no_prefix_span chromium: 24, such as tf-outlined-rest-pre: labelText [16,18,42.11,19]→[49.88,18,42.11,19], prefix [16,40,31.88,0]
