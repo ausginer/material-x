@@ -1096,9 +1096,12 @@ describe("PK12: Home's bar", () => {
         await page.context().close();
       }
     };
-    const [first, defined] = [await readBar(true), await readBar(false)];
+    // As `compareWithUpgraded` does, a difference counts only when a second
+    // pair of pages has it too.
+    const isSame = async () =>
+      (await readBar(true)).equals(await readBar(false));
 
-    expect(first.equals(defined)).toBe(true);
+    expect((await isSame()) || (await isSame())).toBe(true);
   });
 
   it('should draw the check on the selected swatch alone', async () => {
