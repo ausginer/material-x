@@ -61,7 +61,7 @@ Keep durable results in their owning repository records, using qualified address
 **Owner-reserved pull requests.** The owner merges these, and you never arm or enqueue one:
 
 1. a baselines proposal, a pull request whose head is `baselines/*` (`repo:RD-13`, `repo:RD-77`);
-2. a pull request that changes what agents are told, what they may do or where they run: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.scripts/cl.sh`, or anything under `.agents/docs/`, `.claude/`, `.codex/` or `.devcontainer/`;
+2. a pull request that changes what agents are told, what they may do or where they run: `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `.scripts/cl.sh`, `.scripts/clear-session.sh`, or anything under `.agents/docs/`, `.claude/`, `.codex/` or `.devcontainer/`;
 3. a pull request that changes anything under `.github/`, or `.npmrc`;
 4. a release pull request, one that changes the `version` of a package's `package.json` or a package's `CHANGELOG.md`;
 5. a pull request with the label `hold`.
@@ -72,7 +72,7 @@ Decide 2 to 4 from what is pushed, as `repo:RD-77` property 5 decides `.github/`
 git fetch origin main <head> &&
   paths="$(git diff --name-only origin/main...origin/<head>)" &&
   versions="$(git diff origin/main...origin/<head> -- 'packages/*/package.json')" &&
-  ! grep -qE '^(AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|\.npmrc|\.scripts/cl\.sh|packages/[^/]+/CHANGELOG\.md)$|^(\.agents/docs|\.claude|\.codex|\.devcontainer|\.github)/' <<< "$paths" &&
+  ! grep -qE '^(AGENTS\.md|CLAUDE\.md|CONTRIBUTING\.md|\.npmrc|\.scripts/(cl|clear-session)\.sh|packages/[^/]+/CHANGELOG\.md)$|^(\.agents/docs|\.claude|\.codex|\.devcontainer|\.github)/' <<< "$paths" &&
   ! grep -qE '^[-+][[:space:]]*"version":' <<< "$versions"
 ```
 

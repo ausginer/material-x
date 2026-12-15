@@ -29,6 +29,7 @@ case "$profile" in
   reviewer)     agent=reviewer;     name='Mx Reviewer' ;;
   architect)    agent=architect;    name='Mx Architect' ;;
   challenger)   agent=architect;    name='Mx Architect Challenger' ;;
+  explainer)    agent=architect;    name='Mx Architect Explainer' ;;
   implementer)  agent=implementer;  name='Mx Implementer' ;;
   consolidator) agent=consolidator; name='Mx Review Swarm' ;;
   integrity)    agent=integrity;    name='Mx Integrity' ;;
@@ -46,6 +47,11 @@ esac
 
 if [ -n "${CLAUDE_CODE_EFFORT_LEVEL:-}" ]; then
   echo 'Unset CLAUDE_CODE_EFFORT_LEVEL: it overrides the role effort.' >&2
+  exit 78
+fi
+
+if ! command -v tmux >/dev/null 2>&1; then
+  echo 'tmux is not installed. Run .devcontainer/post-create/tmux.sh.' >&2
   exit 78
 fi
 
@@ -90,8 +96,18 @@ if [ -z "$effort" ]; then
   exit 78
 fi
 
+# `-A` attaches to a session that already runs. Without it, tmux refuses a name
+# that is running, so `--init` never joins an older session.
 if [ "$init" = true ]; then
-  exec claude --agent "$agent" --effort "$effort" --name "$name"
+  attach=
+  title=--name
 else
-  exec claude --agent "$agent" --effort "$effort" --resume "$name"
+  attach=-A
+  title=--resume
 fi
+
+# tmux runs `claude` as the pane's own process, with no shell between them:
+# clear-session.sh finds a session's file by the pane's pid.
+exec tmux -L mx -f "$checkout/.devcontainer/tmux.conf" \
+  new-session ${attach:+"$attach"} -s "$name" -c "$PWD" -- \
+  claude --agent "$agent" --effort "$effort" "$title" "$name"

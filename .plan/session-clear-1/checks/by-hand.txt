@@ -1,0 +1,212 @@
+The check by hand, 2026-12-15, Claude Code 2.1.347 and tmux 3.5a.
+One throwaway session, "Mx Throwaway Probe", on the server mx with .devcontainer/tmux.conf, model haiku, permission mode default.
+The script ran with CLAUDE_CODE_AGENT unset, except where the step says otherwise.
+Screens are without blank lines, cut at 150 columns.
+
+## At the trust question
+
+script: Refused, nothing typed: no pane runs a session with the name Mx Throwaway Probe. [exit 1]
+session file: jq: error: Could not open file /agents/claude/sessions/2890578.json: No such file or directory
+screen:
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Accessing workspace:
+ /tmp/claude-1000/s/794742393815/scratchpad/throwaway
+ Quick safety check: Is this a project you created or one you trust? (Like your own code, a well-known open source project, or work from your team). I
+ take a moment to review what's in this folder first.
+ Claude Code'll be able to read, edit, and execute files here.
+ Files here can run code and change settings without asking. Security guide
+ ❯ No, exit
+   Yes, I trust this folder
+ enter to confirm · esc to cancel
+
+## As implementer, my own role
+
+script: Refused, nothing typed: the caller's role is 'implementer', not coordinator. [exit 1]
+session file: {"name":"Mx Throwaway Probe","status":"idle","waitingFor":null,"sessionId":"757302a7-301f-4b57-990a-f79f0f1115d2"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+                                                                                                                                              ● high ·
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaw
+❯ Try "write a test for <filepath>"
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on · ← 1 agent
+
+## The turn is still running (the first wait ended too early)
+
+script: not run
+session file: {"name":"Mx Throwaway Probe","status":"busy","waitingFor":null,"sessionId":"757302a7-301f-4b57-990a-f79f0f1115d2"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Run exactly this shell command, once: touch probe-file
+● Working…
+· Hashing… (1s · ↓ 149 tokens · thinking with high effort)
+                                                                                                                                              ● high ·
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaw
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 29,989
+  ⏸ manual mode on · esc to interrupt · ← 1 agent
+
+## First run, as the prompt opened
+
+script: Refused, nothing typed: the session's status is 'waiting', not idle. [exit 1]
+session file: {"name":"Mx Throwaway Probe","status":"waiting","waitingFor":"permission prompt","sessionId":"757302a7-301f-4b57-990a-f79f0f1115d2"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Run exactly this shell command, once: touch probe-file
+  Running touch probe-file once
+  ⎿  $ touch probe-file
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch probe-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/794742393815/scratchpad/throwaway from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaw
+
+probe-file: total 0
+drwxr-xr-x. 1 node node  0 Dec 15 06:09 .
+drwx------. 1 node node 76 Dec 15 06:09 ..
+## Permission prompt open, before the script
+
+script: not run
+session file: {"name":"Mx Throwaway Probe","status":"waiting","waitingFor":"permission prompt","sessionId":"757302a7-301f-4b57-990a-f79f0f1115d2"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Run exactly this shell command, once: touch probe-file
+● Running touch probe-file once · 9s
+  ⎿  $ touch probe-file
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch probe-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/794742393815/scratchpad/throwaway from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaw
+
+## Permission prompt open, after the script
+
+script: Refused, nothing typed: the session's status is 'waiting', not idle. [exit 1]
+session file: {"name":"Mx Throwaway Probe","status":"waiting","waitingFor":"permission prompt","sessionId":"757302a7-301f-4b57-990a-f79f0f1115d2"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Run exactly this shell command, once: touch probe-file
+  Running touch probe-file once · 10s
+  ⎿  $ touch probe-file
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+ Bash command
+ Run shell command
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ touch probe-file
+╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌
+ Do you want to proceed?
+ ❯ 1. Yes
+   2. Yes, and always allow access to /tmp/claude-1000/s/794742393815/scratchpad/throwaway from this project
+   3. Yes, and switch to auto mode · auto mode handles these prompts for you
+   4. No
+ tab to amend · ctrl+x r to report unwanted prompt · esc to cancel
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaw
+
+The screens before and after are equal: false. Files in the session's directory: none.
+
+## Prompt closed with Esc, before the script
+
+script: not run
+session file: {"name":"Mx Throwaway Probe","status":"idle","waitingFor":null,"sessionId":"757302a7-301f-4b57-990a-f79f0f1115d2"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ Run exactly this shell command, once: touch probe-file
+  Did not run 1 call
+  ⎿  $ touch probe-file
+  ⎿  Interrupted · What should Claude do instead?
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaw
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 29,989
+  ⏸ manual mode on · ← 1 agent
+
+## After the script
+
+script: Cleared Mx Throwaway Probe: session 757302a7 is now e7dfac11. [exit 0]
+session file: {"name":"Mx Throwaway Probe","status":"idle","waitingFor":null,"sessionId":"e7dfac11-a7cd-47e8-bcee-424eca3cac42"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaw
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on · ← 1 agent
+
+## Unsent text in the input
+
+script: Refused, nothing typed: the input has text. [exit 1]
+session file: {"name":"Mx Throwaway Probe","status":"idle","waitingFor":null,"sessionId":"e7dfac11-a7cd-47e8-bcee-424eca3cac42"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaw
+❯ the owner writes
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on
+
+## /clear already typed
+
+script: Cleared Mx Throwaway Probe: session e7dfac11 is now 299843c3. [exit 0]
+session file: {"name":"Mx Throwaway Probe","status":"idle","waitingFor":null,"sessionId":"299843c3-473f-49bf-bec1-3539c874e2cb"}
+screen:
+ ▐▛███▛█   Claude Code v2.1.347
+▝▜██████▀  Haiku 5.5 with high effort · Claude Max
+ ▝▝   ▝▝   /tmp/claude-1000/s/794742393815/scratchpad/throwaway · /rc
+⚠ Code Mode (experimental) is on
+❯ /clear
+─────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────── Mx Throwaw
+❯ 
+──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+  Haiku 5.5 | effort: high | none | tokens: 0
+  ⏸ manual mode on · ← 1 agent
+
+## /exit
+
+no server running on /tmp/tmux-1000/mx
+/bin/bash: line 1: kill: (2890578) - No such process
+ls: cannot access '/agents/claude/sessions/2890578.json': No such file or directory
+[exit 2]
