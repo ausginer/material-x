@@ -283,20 +283,24 @@ async function check(browser: Browser, target: Target): Promise<string[]> {
   await settled;
   clearTimeout(timer);
 
+  // The observed period ends here, but the listeners stay active until the page
+  // has closed, and closing it cancels its requests that are still in flight.
+  const observed = [...failures];
+
   if (target === targets[0]) {
     const secure = await page
       .evaluate(() => globalThis.isSecureContext)
       .catch(() => null);
 
     if (secure !== false) {
-      failures.push(
+      observed.push(
         `secure context: isSecureContext is ${secure} at ${origin}, where it must be false`,
       );
     }
   }
 
   await page.close();
-  return failures;
+  return observed;
 }
 
 const browser = await chromium.launch({
