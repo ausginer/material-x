@@ -1,0 +1,74 @@
+The rows that exist, with ../probes/placement.patch.txt applied. Read 2026-12-15 at 5e41003bf, one engine at a time, the source restored after.
+
+== tests/menu/menu, menu-a11y and tests/select/select, select-a11y, select-motion, option, select-option-order, with #365's expected failures and skips removed: its End and ArrowDown rows without the pointer 20 times in a row, and its three others 5 times
+chromium: Tests 210 passed | 1 skipped (211)
+firefox: Tests 183 passed | 28 skipped (211)
+webkit: Tests 183 passed | 28 skipped (211)
+
+== tests/menu/menu.spec and tests/select/select.spec, Chromium
+shipped: Tests 268 passed (268)
+patched: Tests 268 passed (268)
+
+== tests/select/select and tests/menu/menu, with #777 at b4ac1d715 applied too, and #365's rows as above
+chromium: Tests 163 passed | 1 skipped (164)
+firefox: Tests 163 passed | 1 skipped (164)
+webkit: Tests 163 passed | 1 skipped (164)
+
+== The six images of tests/menu/menu.visual and tests/select/select.visual, drawn on this machine, whose images differ from the runner's baselines. Two shipped runs and a patched one, by SHA-1
+the two shipped runs are equal: true
+the patched run equals them: true
+a4a6be5fef60b05d221010ac30acb61865f074bc  menu/__screenshots__/menu.visual.browser.test.ts/menu-standard-chromium-linux.png
+d11a3b6e43f40da4ed64b203af06c11f90e573ec  menu/__screenshots__/menu.visual.browser.test.ts/menu-vibrant-chromium-linux.png
+cc2e4af6d304aea77cea49079f13c28a86f95e68  select/__screenshots__/select.visual.browser.test.ts/select-filled-chromium-linux.png
+2a12b41c0a2db8c390c502df1b5ba84a1d33ba29  select/__screenshots__/select.visual.browser.test.ts/select-filled-open-chromium-linux.png
+eabdd41eb5fe847823d4af5271c44980e6f708ab  select/__screenshots__/select.visual.browser.test.ts/select-outlined-chromium-linux.png
+594f9377570ed5e3d5af3c3eedfe8291624d8f79  select/__screenshots__/select.visual.browser.test.ts/select-outlined-open-chromium-linux.png
+
+== #773's recheck witnesses, ../../reviews/popover-anchor-audit-1/probes/recheck-2-witnesses.browser.test.ts.txt. #780's lines fail in Firefox alone, as shipped: its cause isn't the place
+-- chromium
+PASS #776, 15 items, 1280x720: menu 0 to 656, button top 656, whole items 14, last 610 to 654
+PASS #776, 8 items, 740x360: menu 0 to 296, button top 296, whole items 6, last 250 to 294
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3
+-- firefox
+PASS #776, 15 items, 1280x720: menu 0 to 656, button top 656, whole items 14, last 610 to 654
+PASS #776, 8 items, 740x360: menu 0 to 296, button top 296, whole items 6, last 250 to 294
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+FAIL #780 menu, 15 items, 12px to scroll [End, at once; End, 500 ms later; a typed character, at once; a typed character, 500 ms later]: of 5: End 0, later 0, Home 5, typed 0, later 0; last item cut after End at once>later: 12>12 12>12 12>12 12>12 12>12
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+FAIL #780 search view, ArrowDown from the field, results scrolled by 30 [whole to 1px]: item 0 cut by 30
+FAIL #780 search view, docked, 1280x760, 30 items [whole to 1px]: cut 9 of 58, by up to 35.7
+-- webkit
+PASS #776, 15 items, 1280x720: menu 0 to 656, button top 656, whole items 14, last 610 to 654
+PASS #776, 8 items, 740x360: menu 0 to 296, button top 296, whole items 6, last 250 to 294
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3
+
+== #773's key times for #365, ../../reviews/popover-anchor-audit-1/probes/recheck-2-key-time.browser.test.ts.txt, WebKit
+8 {ArrowDown}, pressed after the first animations ended (one still ran in 10 of 10): the middle in view 500 ms later 10 of 10; scroll at once > 500 ms later: 100>100 100>100 100>100 100>100 100>100 100>100 100>100 100>100 100>100 100>100
+8 {ArrowDown}, pressed after every animation ended (one still ran in 0 of 10): the middle in view 500 ms later 10 of 10; scroll at once > 500 ms later: 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182
+8 {ArrowDown}, pressed after finishEntry (one still ran in 0 of 10): the middle in view 500 ms later 10 of 10; scroll at once > 500 ms later: 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182 182>182
+1 {End}, pressed after the first animations ended (one still ran in 10 of 10): the middle in view 500 ms later 10 of 10; scroll at once > 500 ms later: 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024
+1 {End}, pressed after every animation ended (one still ran in 0 of 10): the middle in view 500 ms later 10 of 10; scroll at once > 500 ms later: 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024
+1 {End}, pressed after finishEntry (one still ran in 0 of 10): the middle in view 500 ms later 10 of 10; scroll at once > 500 ms later: 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024 1024>1024
