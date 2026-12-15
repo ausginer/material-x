@@ -148,8 +148,9 @@ export function readComponents(text: string): CopyComponent[] {
   return components;
 }
 
-async function readCopy(): Promise<SpecCopy> {
-  const root = resolve(process.cwd(), COPY_DIR);
+/** Reads the copy in `dir`, relative to the site's root. */
+export async function readCopy(dir: string = COPY_DIR): Promise<SpecCopy> {
+  const root = resolve(process.cwd(), dir);
   const [manifest, notice] = await Promise.all([
     readFile(resolve(root, 'manifest.json'), 'utf8'),
     readFile(resolve(root, 'NOTICE'), 'utf8'),

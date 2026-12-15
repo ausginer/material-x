@@ -7,7 +7,7 @@ import { readFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { readSpecCopy } from '../../src/spec/copy.ts';
+import { readCopy } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
 import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
@@ -586,7 +586,7 @@ describe('SP12: stamps and facts', () => {
   // `repo:RD-172` property 11 gives each component's spec page the fact, which
   // CS1 reads.
   it('should show the Material X fact on the components’ pages alone', async () => {
-    const { components } = await readSpecCopy();
+    const { components } = await readCopy(COPY);
 
     expect(
       PAGES.filter(({ address }) =>

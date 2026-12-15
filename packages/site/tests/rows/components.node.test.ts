@@ -7,7 +7,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { access, readdir, readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { relative, resolve } from 'node:path';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
 import type { Browser, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
@@ -29,14 +29,19 @@ import {
   readDeclaredElements,
   readStatuses,
 } from '../../src/components/status.ts';
-import { readReading, readRoadmap } from '../../src/roadmap/roadmap.ts';
-import { readSpecCopy } from '../../src/spec/copy.ts';
+import {
+  joinRoadmap,
+  readEntries,
+  readReading,
+} from '../../src/roadmap/roadmap.ts';
+import { readCopy } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, launchBrowser, openPage } from '../support/site.ts';
+import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
 import { compareWithUpgraded } from '../support/snapshot.ts';
 import {
   attribute,
+  COPY,
   type Element as Element5,
   find,
   findAll,
@@ -69,13 +74,29 @@ async function readPage(path: string, dist: string = DIST): Promise<Document5> {
   return parse(await readFile(resolve(dist, path, 'index.html'), 'utf8'));
 }
 
-const [copy, roadmap, declared, declarations, entries] = await Promise.all([
-  readSpecCopy(),
-  readRoadmap(),
-  readDeclaredElements(MANIFEST),
-  readDeclarations(MANIFEST),
-  readContentEntries(),
-]);
+// The run's directory is the repository's root or the site's, so each reader
+// is given its path.
+const [copy, planned, reading, declared, declarations, content] =
+  await Promise.all([
+    readCopy(COPY),
+    readEntries(SITE),
+    readReading(SITE),
+    readDeclaredElements(MANIFEST),
+    readDeclarations(MANIFEST),
+    readContentEntries(resolve(SITE, 'src/components/content')),
+  ]);
+const roadmap = joinRoadmap(
+  planned,
+  reading,
+  new Set(copy.pages.map(({ address }) => address)),
+);
+// Each entry's file is relative to the site's root, as in the build.
+const entries = new Map(
+  [...content].map(([name, { file, entry }]) => [
+    name,
+    { file: relative(SITE, resolve(file)), entry },
+  ]),
+);
 const states = readStatuses(copy.components, roadmap, declared);
 const withPage = states.filter(hasPage);
 const nameOf = (address: string) => address.slice(address.lastIndexOf('/') + 1);
@@ -243,16 +264,10 @@ describe('CP3: previews', () => {
     );
   });
 
-  it("should keep each preview's elements out of the tab order and each tile's name to its component's name and status", async () => {
+  it("should keep each preview's elements out of the tab order", async () => {
     const page = await openComponents(1280);
 
     try {
-      // The engine's own tree: Playwright's snapshot doesn't read `inert`.
-      const session = await page.context().newCDPSession(page);
-      const { nodes } = await session.send('Accessibility.getFullAXTree');
-      const links = nodes
-        .filter(({ role }) => role?.value === 'link')
-        .map(({ name }) => String(name?.value));
       // An element that takes focus is a tab stop unless it is inert.
       const stops = await page.evaluate(() =>
         [...document.querySelectorAll<HTMLElement>('.tile-preview *')]
@@ -264,13 +279,38 @@ describe('CP3: previews', () => {
       );
 
       expect(stops).toEqual([]);
-      expect(links).toEqual(
-        expect.arrayContaining(
-          states.map(
-            ({ title, status }) => `${title} ${STATUS_TITLES[status]}`,
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it("should keep each tile's name to its component's name and status", async () => {
+    const page = await openComponents(1280);
+    const expected = states.map(
+      ({ title, status }) => `${title} ${STATUS_TITLES[status]}`,
+    );
+
+    try {
+      // Only Chromium gives its own tree. Playwright computes the names in the
+      // others, and doesn't read `inert`.
+      if (ENGINE === 'chromium') {
+        const session = await page.context().newCDPSession(page);
+        const { nodes } = await session.send('Accessibility.getFullAXTree');
+
+        expect(
+          nodes
+            .filter(({ role }) => role?.value === 'link')
+            .map(({ name }) => String(name?.value)),
+        ).toEqual(expect.arrayContaining(expected));
+      } else {
+        const counts = await Promise.all(
+          expected.map((name) =>
+            page.getByRole('link', { name, exact: true }).count(),
           ),
-        ),
-      );
+        );
+
+        expect(expected.filter((_, at) => counts[at] !== 1)).toEqual([]);
+      }
     } finally {
       await page.context().close();
     }
