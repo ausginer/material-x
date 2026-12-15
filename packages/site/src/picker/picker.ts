@@ -102,7 +102,10 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
     }
   });
   seeds.addEventListener('pointerdown', unkey);
-  popover.addEventListener('toggle', unkey);
+  // `beforetoggle` runs inside the call that shows or hides the popover.
+  // `toggle` runs in a later task, which can come after the opening's first
+  // arrow key.
+  popover.addEventListener('beforetoggle', unkey);
   const group = popover.querySelector('mx-connected-button-group')!;
   const text = popover.querySelector('.selection')!;
 

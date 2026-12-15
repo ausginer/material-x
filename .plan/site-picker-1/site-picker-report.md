@@ -105,3 +105,28 @@ On the [recheck](../reviews/site-picker-1/feature-proof-recheck-claude.md) at `1
 - **recheck-2, the count of names.** PK8 has an entry missing its last role, whose remaining names are the build's roles in order, so only the count refuses it. R5, the count not compared, fails that row.
 - **recheck-3, the return of focus.** The Escape row's comment now says that the icon has focus when the popover opens, so each engine's popover returns focus to it on Escape without `palette.focus()`. That is what the recheck's R1 reads in the three engines. A new PK3 row opens the popover with an activation that doesn't focus the icon, `click()` from a script, as a press doesn't focus a button in Safari. The popover then has no element to return focus to. After Escape the row polls for focus on the icon, because the picker returns it in `toggle`, a task after the close. R1 fails that row and leaves the Escape row passing.
 - **Runs.** `picker.node.test.ts` passed with 38 rows in two runs in a row, and once more after lint changed the file's layout. Between those, under the load below, one run of the file ran no row and one timed out the Escape row at 30 s. Lint, format and the site's typecheck pass on the two changed files. The site's whole suite ran while builds and tests of three other slots held the machine's load average near 25. It had 6 timeouts of 334 rows in 5 files, and a second run of those 5 files had 2 other failures of 160 rows. All of them are rows of the search, snapshot and spec pages, which don't press the palette icon, so they don't load `picker.ts`. `verify` reads the whole suite on the head.
+
+## Remediation of the second recheck, and the merge of `main`
+
+On the [second recheck](../reviews/site-picker-1/feature-proof-recheck-2-claude.md) at `72c0e5909`, from `57df06565`, on 2026-12-15. Evidence: [`checks/recheck-2-remediation.txt`](checks/recheck-2-remediation.txt), from [`probes/recheck-2-remediation-mutations.ts.txt`](probes/recheck-2-remediation-mutations.ts.txt).
+
+### The merge
+
+`87e084d70` merges `origin/main` at `cbb7c627d`, which has #735, the Roadmap page (`RD-169`). Two files conflicted, and in both the two units only touch the same lines. Neither contradicts the other.
+
+- **`RD-139.md`:** both dated notes stay, `RD-170`'s on S6's row and `RD-169`'s on S5's.
+- **`Page.astro`:** the head's inline script is the picker's, which applies the stored scheme and then the stored theme. The icon font's request is the roadmap's, built from a list, and the list now names the picker's `check` and `palette`.
+
+### `recheck-4`, the opening's `toggle`
+
+- **The repair.** `.keyed` is removed on the popover's `beforetoggle` in place of its `toggle`. `beforetoggle` is dispatched inside the call that shows or hides the popover. At the opening it comes before the swatch has focus, so no arrow key can come before it. At the closing it removes the class as `toggle` did.
+- **Its witness.** A new PK10 row dispatches an arrow key's `keydown` as the opening focuses the swatch, which is always before the `toggle` task, and reads the ring after that task. M-open, the listener back on `toggle`, fails it in Chromium, Firefox and WebKit. In WebKit, M-open also failed the ring row in that run, which is the defect as the recheck found it.
+- **The other mutations.** M-pointer fails the pointer row alone, and M-close the reopening row alone, in each of the three engines.
+- **The same result on every run.** Each row of PK3 and PK10 ran 20 times in each engine, unmutated, and all passed.
+- **PK3's opening row had the same dependence on order.** It read `aria-expanded` once, and the opening's `toggle` sets that attribute. It failed so in WebKit in this remediation's first run of the file. It now polls, as the Escape row does.
+
+### Runs
+
+- `picker.node.test.ts` has 39 rows. That first run in WebKit passed the other 38. After the change to PK3's row, PK3 and PK10 ran in WebKit as above, and the file's other rows weren't run there again.
+- The site's whole suite passes on the merged tree with the repair, in Chromium: 369 rows in 13 files. It holds the chrome's, the roadmap's and the picker's rows, which read the header that both units change.
+- Format, lint and the site's typecheck pass on the changed files.- Firefox and WebKit for the rest of the suite are CI's `verify`. The sizes under _Measurement_ aren't measured again.

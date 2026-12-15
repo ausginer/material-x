@@ -389,7 +389,11 @@ describe('PK3: the popover', () => {
         'false',
       );
       await openPicker(page);
-      await expect(palette.getAttribute('aria-expanded')).resolves.toBe('true');
+      // `toggle`, which updates the attribute, is dispatched in a task after
+      // the popover is shown.
+      await expect
+        .poll(() => palette.getAttribute('aria-expanded'))
+        .toBe('true');
       await expect(readFocus(page)).resolves.toBe(`input.${STARTING_SEED}`);
     });
   });
@@ -830,6 +834,45 @@ describe('PK10: swatches', () => {
           clipPath: expect.stringMatching(/^polygon\(/u),
         },
       });
+    });
+  });
+
+  // The opening's `toggle` is dispatched in a task after the popover is shown,
+  // so a key can come before it. The row dispatches the key as the opening
+  // focuses the swatch, which is always before that task. A dispatched key moves
+  // no focus, so the ring is the focused swatch's.
+  it("should keep the ring of an arrow key that comes before the opening's toggle", async () => {
+    await withPage(await open(), async (page) => {
+      await page.locator('#picker').evaluate((popover) => {
+        popover.addEventListener(
+          'focusin',
+          ({ target }) => {
+            target!.dispatchEvent(
+              new KeyboardEvent('keydown', {
+                key: 'ArrowRight',
+                bubbles: true,
+              }),
+            );
+          },
+          { once: true },
+        );
+      });
+      await openPicker(page);
+      // The opening's `toggle` sets the attribute.
+      await expect
+        .poll(() =>
+          page.locator('mx-icon-button.palette').getAttribute('aria-expanded'),
+        )
+        .toBe('true');
+
+      await expect(
+        page
+          .locator(`#picker input[value="${STARTING_SEED}"]`)
+          .evaluate((radio) => [
+            document.activeElement === radio,
+            getComputedStyle(radio.closest('label')!).outlineStyle,
+          ]),
+      ).resolves.toEqual([true, 'solid']);
     });
   });
 
