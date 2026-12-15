@@ -1,0 +1,150 @@
+Readings of the causes of the failures in popover-anchor.txt, and of candidate repairs, 2026-12-15, at e148763e1.
+The probe is ../probes/popover-anchor-causes.browser.test.ts.txt, run as popover-anchor.txt's header says. Boxes are x y width height.
+"as shipped" is the package's own style. Every other name is a rule that the probe adds. "first label cut" is an ellipsis on the first item.
+
+== chromium
+# causes Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 1280x720
+menu, 4px beside the button, short labels, as shipped: button 1229.63 200 46.38 21; menu 1229.63 221 50.38 136; first label cut; past the window left 0, top 0, right 0, bottom 0
+menu, 60px beside the button, short labels, as shipped: button 1173.63 200 46.38 21; menu 1173.63 221 106.38 136; first label cut; past the window left 0, top 0, right 0, bottom 0
+menu, 4px beside the button, a label wider than the window, as shipped: button 1229.63 200 46.38 21; menu 1229.63 221 50.38 48; first label cut; past the window left 0, top 0, right 0, bottom 0
+menu, 4px beside the button, short labels, inline-size: max-content: button 1229.63 200 46.38 21; menu 1161.28 221 114.72 136; first label whole; past the window left 0, top 0, right 0, bottom 0
+menu, 60px beside the button, short labels, inline-size: max-content: button 1173.63 200 46.38 21; menu 1105.28 221 114.72 136; first label whole; past the window left 0, top 0, right 0, bottom 0
+menu, 4px beside the button, a label wider than the window, inline-size: max-content: button 1229.63 200 46.38 21; menu 0 221 1805.56 48; first label whole; past the window left 0, top 0, right 525.56, bottom 0
+select, 10px beside the field, as shipped: field 1070 200 200 56; menu 1070 256 210 48; first label cut
+select, 10px beside the field, inline-size: max-content: field 1070 200 200 56; menu 927.48 256 342.52 48; first label whole
+menu, ltr part of an rtl page, as shipped: button 400 200 46.38 21; menu 331.66 221 114.72 136
+menu, ltr part of an rtl page, position-area: bottom span-right: button 400 200 46.38 21; menu 400 221 114.72 136
+select, ltr in an rtl page, as shipped: field 400 200 200 56; menu 257.48 256 342.52 48
+select, ltr in an rtl page, position-area: bottom span-right: field 400 200 200 56; menu 400 256 342.52 48
+view, the bar scrolled out above, as shipped: bar 400 16 400 56; view 388 16 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 1500
+    after Escape: open false, scrollY 0
+view, the bar below the window, as shipped: bar 400 -828 400 56; view 388 -828 424 240; past the window left 0, top 828, right 0, bottom 0; field in window false; focused true; scrollY 3328, was 0
+    after Escape: open false, scrollY 3328
+view, the bar in the middle, 30 results, as shipped: bar 400 360 400 56; view 388 360 424 480; past the window left 0, top 0, right 0, bottom 120; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar at the bottom, as shipped: bar 400 656 400 56; view 388 656 424 240; past the window left 0, top 0, right 0, bottom 176; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, a 300px bar 8px from the end, as shipped: bar 972 100 300 56; view 942 100 360 240; past the window left 0, top 0, right 22, bottom 0; field in window false; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in view, as shipped: bar 400 100 400 56; view 388 100 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar scrolled out above, clamped to the window: bar 400 -1484 400 56; view 388 0 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 1500, was 1500
+    after Escape: open false, scrollY 1500
+view, the bar below the window, clamped to the window: bar 400 2500 400 56; view 388 480 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in the middle, 30 results, clamped to the window: bar 400 360 400 56; view 388 360 424 480; past the window left 0, top 0, right 0, bottom 120; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar at the bottom, clamped to the window: bar 400 656 400 56; view 388 480 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, a 300px bar 8px from the end, clamped to the window: bar 972 100 300 56; view 920 100 360 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in view, clamped to the window: bar 400 100 400 56; view 388 100 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+split button, anchor-name on ::part(impl): trailing button 460.69 200 48 40; its anchor-name none; menu 400 240 114.72 136
+split button, anchor-name on ::part(group): trailing button 460.69 200 48 40; its anchor-name none; menu 400 240 114.72 136
+split button, anchor-name on ::part(leading-impl): trailing button 460.69 200 48 40; its anchor-name none; menu 400 240 114.72 136
+split button, anchor-name on ::part(trailing): trailing button 460.69 200 48 40; its anchor-name none; menu 0 0 114.72 136
+split button, anchor-name on ::part(trailing-impl): trailing button 460.69 200 48 40; its anchor-name --a; menu 460.69 240 114.72 136
+rich tooltip, 4px beside the anchor: anchor 1229.61 200 46.39 21; tooltip 909.61 225 320 108
+rich tooltip, 60px beside the anchor: anchor 1173.61 200 46.39 21; tooltip 853.61 225 320 108
+rich tooltip, 120px beside the anchor: anchor 1113.61 200 46.39 21; tooltip 1160 225 120 248
+rich tooltip, 200px beside the anchor: anchor 1033.61 200 46.39 21; tooltip 1080 225 200 148
+rich tooltip, 400px beside the anchor: anchor 833.61 200 46.39 21; tooltip 880 225 320 108
+
+== firefox
+# causes Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0 1280x720
+menu, 4px beside the button, short labels, as shipped: button 1234.47 200 41.53 23; menu 1234.47 223 45.53 136; first label cut; past the window left 0, top 0, right 0, bottom 0
+menu, 60px beside the button, short labels, as shipped: button 1178.47 200 41.53 23; menu 1178.47 223 101.53 136; first label cut; past the window left 0, top 0, right 0, bottom 0
+menu, 4px beside the button, a label wider than the window, as shipped: button 1234.47 200 41.53 23; menu 1234.47 223 45.53 48; first label cut; past the window left 0, top 0, right 0, bottom 0
+menu, 4px beside the button, short labels, inline-size: max-content: button 1234.47 200 41.53 23; menu 1161.28 223 114.72 136; first label whole; past the window left 0, top 0, right 0, bottom 0
+menu, 60px beside the button, short labels, inline-size: max-content: button 1178.47 200 41.53 23; menu 1105.28 223 114.72 136; first label whole; past the window left 0, top 0, right 0, bottom 0
+menu, 4px beside the button, a label wider than the window, inline-size: max-content: button 1234.47 200 41.53 23; menu 1234.47 223 1805.82 48; first label whole; past the window left 0, top 0, right 1760.28, bottom 0
+select, 10px beside the field, as shipped: field 1070 200 200 56; menu 1070 256 210 48; first label cut
+select, 10px beside the field, inline-size: max-content: field 1070 200 200 56; menu 927.4 256 342.6 48; first label whole
+menu, ltr part of an rtl page, as shipped: button 400 200 41.53 23; menu 653.63 223 114.72 136
+menu, ltr part of an rtl page, position-area: bottom span-right: button 400 200 41.53 23; menu 1165.28 223 114.72 136
+select, ltr in an rtl page, as shipped: field 400 200 200 56; menu 514.8 256 342.6 48
+select, ltr in an rtl page, position-area: bottom span-right: field 400 200 200 56; menu 937.4 256 342.6 48
+view, the bar scrolled out above, as shipped: bar 400 -1484 400 56; view 388 -1484 424 240; past the window left 0, top 1484, right 0, bottom 0; field in window false; focused true; scrollY 1500, was 1500
+    after Escape: open false, scrollY 1500
+view, the bar below the window, as shipped: bar 400 2500 400 56; view 388 2500 424 240; past the window left 0, top 0, right 0, bottom 2020; field in window false; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in the middle, 30 results, as shipped: bar 400 360 400 56; view 388 360 424 480; past the window left 0, top 0, right 0, bottom 120; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar at the bottom, as shipped: bar 400 656 400 56; view 388 656 424 240; past the window left 0, top 0, right 0, bottom 176; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, a 300px bar 8px from the end, as shipped: bar 972 100 300 56; view 942 100 360 240; past the window left 0, top 0, right 22, bottom 0; field in window false; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in view, as shipped: bar 400 100 400 56; view 388 100 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar scrolled out above, clamped to the window: bar 400 -1484 400 56; view 388 -1484 424 240; past the window left 0, top 1484, right 0, bottom 0; field in window false; focused true; scrollY 1500, was 1500
+    after Escape: open false, scrollY 1500
+view, the bar below the window, clamped to the window: bar 400 2500 400 56; view 388 480 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in the middle, 30 results, clamped to the window: bar 400 360 400 56; view 388 360 424 480; past the window left 0, top 0, right 0, bottom 120; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar at the bottom, clamped to the window: bar 400 656 400 56; view 388 480 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, a 300px bar 8px from the end, clamped to the window: bar 972 100 300 56; view 920 100 360 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in view, clamped to the window: bar 400 100 400 56; view 388 100 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+split button, anchor-name on ::part(impl): trailing button 460.68 200 48 40; its anchor-name none; menu 400 240 114.72 136
+split button, anchor-name on ::part(group): trailing button 460.68 200 48 40; its anchor-name none; menu 400 240 114.72 136
+split button, anchor-name on ::part(leading-impl): trailing button 460.68 200 48 40; its anchor-name none; menu 24 24 114.72 136
+split button, anchor-name on ::part(trailing): trailing button 460.68 200 48 40; its anchor-name none; menu 24 24 114.72 136
+split button, anchor-name on ::part(trailing-impl): trailing button 460.68 200 48 40; its anchor-name --a; menu 24 24 114.72 136
+rich tooltip, 4px beside the anchor: anchor 1235.53 200 40.47 23; tooltip 915.53 227 320 108
+rich tooltip, 60px beside the anchor: anchor 1179.53 200 40.47 23; tooltip 859.53 227 320 108
+rich tooltip, 120px beside the anchor: anchor 1119.53 200 40.47 23; tooltip 1160 227 120 248
+rich tooltip, 200px beside the anchor: anchor 1039.53 200 40.47 23; tooltip 1080 227 200 148
+rich tooltip, 400px beside the anchor: anchor 839.53 200 40.47 23; tooltip 880 227 320 108
+
+== webkit
+# causes Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15 1280x720
+menu, 4px beside the button, short labels, as shipped: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 137.23; first label cut; past the window left 0, top 0, right 0, bottom 0
+menu, 60px beside the button, short labels, as shipped: button 1168.53 200 51.47 30; menu 1168.53 230 111.47 136.03; first label cut; past the window left 0, top 0, right 0, bottom 0
+menu, 4px beside the button, a label wider than the window, as shipped: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 48.37; first label cut; past the window left 0, top 0, right 0, bottom 0
+menu, 4px beside the button, short labels, inline-size: max-content: button 1224.53 200 51.47 30; menu 1161.28 230 114.72 136.44; first label whole; past the window left 0, top 0, right 0, bottom 0
+menu, 60px beside the button, short labels, inline-size: max-content: button 1168.53 200 51.47 30; menu 1105.28 230 114.72 136.16; first label whole; past the window left 0, top 0, right 0, bottom 0
+menu, 4px beside the button, a label wider than the window, inline-size: max-content: button 1224.53 200 51.47 30; menu 0 230 1805.56 48; first label whole; past the window left 0, top 0, right 525.56, bottom 0
+select, 10px beside the field, as shipped: field 1070 200 200 56; menu 1070 256 210 48; first label cut
+select, 10px beside the field, inline-size: max-content: field 1070 200 200 56; menu 927.47 256 342.53 47.99; first label whole
+menu, ltr part of an rtl page, as shipped: button 400 200 51.47 30; menu 336.75 230 114.72 136.04
+menu, ltr part of an rtl page, position-area: bottom span-right: button 400 200 51.47 30; menu 400 230 114.72 136.6
+select, ltr in an rtl page, as shipped: field 400 200 200 56; menu 257.47 256 342.53 48.01
+select, ltr in an rtl page, position-area: bottom span-right: field 400 200 200 56; menu 400 256 342.53 47.99
+view, the bar scrolled out above, as shipped: bar 400 -18 400 56; view 388 -18 424 240; past the window left 0, top 18, right 0, bottom 0; field in window false; focused true; scrollY 34, was 1500
+    after Escape: open false, scrollY 34
+view, the bar below the window, as shipped: bar 400 682 400 56; view 388 682 424 240; past the window left 0, top 0, right 0, bottom 202; field in window false; focused true; scrollY 1818, was 0
+    after Escape: open false, scrollY 1818
+view, the bar in the middle, 30 results, as shipped: bar 400 360 400 56; view 388 360 424 480; past the window left 0, top 0, right 0, bottom 120; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar at the bottom, as shipped: bar 400 656 400 56; view 388 656 424 240; past the window left 0, top 0, right 0, bottom 176; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, a 300px bar 8px from the end, as shipped: bar 972 100 300 56; view 942 100 360 240; past the window left 0, top 0, right 22, bottom 0; field in window false; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in view, as shipped: bar 400 100 400 56; view 388 100 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar scrolled out above, clamped to the window: bar 400 -1484 400 56; view 388 0 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 1500, was 1500
+    after Escape: open false, scrollY 1500
+view, the bar below the window, clamped to the window: bar 400 2500 400 56; view 388 480 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in the middle, 30 results, clamped to the window: bar 400 360 400 56; view 388 360 424 480; past the window left 0, top 0, right 0, bottom 120; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar at the bottom, clamped to the window: bar 400 656 400 56; view 388 480 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, a 300px bar 8px from the end, clamped to the window: bar 972 100 300 56; view 920 100 360 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+view, the bar in view, clamped to the window: bar 400 100 400 56; view 388 100 424 240; past the window left 0, top 0, right 0, bottom 0; field in window true; focused true; scrollY 0, was 0
+    after Escape: open false, scrollY 0
+split button, anchor-name on ::part(impl): trailing button 460.69 200 48 40; its anchor-name none; menu 400 240 114.72 136
+split button, anchor-name on ::part(group): trailing button 460.69 200 48 40; its anchor-name none; menu 400 240 114.72 136
+split button, anchor-name on ::part(leading-impl): trailing button 460.69 200 48 40; its anchor-name none; menu 400 240 114.72 136
+split button, anchor-name on ::part(trailing): trailing button 460.69 200 48 40; its anchor-name none; menu 0 0 114.72 136
+split button, anchor-name on ::part(trailing-impl): trailing button 460.69 200 48 40; its anchor-name --a; menu 460.69 240 114.72 136
+rich tooltip, 4px beside the anchor: anchor 1225.81 200 50.19 30; tooltip 905.86 234.02 319.91 107.97
+rich tooltip, 60px beside the anchor: anchor 1169.81 200 50.19 30; tooltip 849.81 234 320 108
+rich tooltip, 120px beside the anchor: anchor 1109.81 200 50.19 30; tooltip 1160 234 120 248
+rich tooltip, 200px beside the anchor: anchor 1029.81 200 50.19 30; tooltip 1080 234 200 148
+rich tooltip, 400px beside the anchor: anchor 829.81 200 50.19 30; tooltip 880 234 320 108

@@ -1,0 +1,355 @@
+Readings of #731's audit, 2026-12-15, at e148763e1, which is origin/main.
+The probe is ../probes/popover-anchor.browser.test.ts.txt. It was copied to packages/material-x/tests/menu/ and run once per engine with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux, in a 1280x720 window.
+Each line has the offsets that are 0 where the popover is placed as its documentation says, then whether it is drawn and whole in the
+window, then the anchor's visible box and the popover's, as x y width height. "then scrolled more" is read again after 40px of scroll.
+The snackbar's, the dialog's and the scroll marker's lines have margins and places and not offsets, so a 24, a 104 or a 16 there is the placed value.
+
+== chromium
+# menu Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 1280x720
+mx-menu, button popovertarget: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 38.97 21; popover 400 221 129.73 92
+mx-menu, button commandfor: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 38.97 21; popover 400 221 129.73 92
+mx-menu, button popovertarget, page rtl: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 38.97 21; popover 309.23 221 129.73 92
+mx-menu, button popovertarget, both in an rtl part of an ltr page: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 38.97 21; popover 309.23 221 129.73 92
+mx-menu, button popovertarget, both in an ltr part of an rtl page: top - bottom 0, left - left -90.77; drawn true; in window true; anchor 400 200 38.97 21; popover 309.23 221 129.73 92
+mx-menu, button popovertarget at the window bottom: bottom - top 0, left - left 0; drawn true; in window true; anchor 400 689 38.97 21; popover 400 597 129.73 92
+mx-menu, button popovertarget at the inline end: top - bottom 0, right - right 4; drawn true; in window true; anchor 1237.03 200 38.97 21; popover 1237.03 221 42.97 92
+mx-menu, button popovertarget at the inline end, page rtl: top - bottom 0, left - left -4; drawn true; in window true; anchor 4 200 38.97 21; popover 0 221 42.97 92
+mx-menu, button popovertarget at the inline end, the menu's inline-size: 280px, as the stories': top - bottom 0, right - right 0; drawn true; in window true; anchor 1237.03 200 38.97 21; popover 996 221 280 92
+mx-menu, button popovertarget at the inline end, the menu's inline-size: max-content: top - bottom 0, right - right 0; drawn true; in window true; anchor 1237.03 200 38.97 21; popover 1146.27 221 129.73 92
+mx-menu, button popovertarget 100px from the inline end, the menu 130px wide: top - bottom 0, right - right 61; drawn true; in window true; anchor 1180.03 200 38.97 21; popover 1180.03 221 99.97 92
+mx-menu, mx-icon-button last in a top app bar, RD-171's rule and listener: top - bottom 0, right - right 28; drawn true; in window true; anchor 1223.66 38 28.34 36; popover 1223.66 74 56.34 92
+mx-menu, button popovertarget, page scrolled, then scrolled more: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 38.97 21; popover 400 321 129.73 92
+mx-menu, button popovertarget, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 260 38.97 21; popover 400 281 129.73 92
+mx-menu, button popovertarget in a top app bar, page scrolled, then scrolled more: top - bottom 0, right - right 28; drawn true; in window true; anchor 1213.03 21.5 38.97 21; popover 1213.03 42.5 66.97 92
+mx-menu, button popovertarget in a top app bar, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, right - right 28; drawn true; in window true; anchor 1213.03 21.5 38.97 21; popover 1213.03 42.5 66.97 92
+mx-menu, button popovertarget in mx-tooltip: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 38.97 21; popover 400 221 129.73 92
+mx-menu, button popovertarget, both in an open mx-dialog: top - bottom 0, left - left 0; drawn true; in window true; anchor 524 273.5 38.97 21; popover 524 294.5 129.73 92
+mx-menu, showPopover() with no button, the page's position-anchor: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 37.38 19; popover 400 219 129.73 92
+mx-menu, showPopover() with no button, the page's position-area alone: center: centre x off -575.13, centre y off -314; drawn true; in window true; anchor 0 0 1280 768; popover 0 0 129.73 92
+mx-menu, showPopover() with no button, the page's position-area alone: bottom right: left 0, top 0; drawn true; in window true; anchor 0 0 1280 768; popover 0 0 129.73 92
+mx-menu, mx-assist-chip, the documented rule and listener: top - bottom 0, left - left 0; drawn true; in window true; anchor 468.61 200 103.84 32; popover 468.61 232 129.73 92
+mx-menu, mx-assist-chip, page rtl: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 103.84 32; popover 374.11 232 129.73 92
+mx-menu, mx-assist-chip, page scrolled, then scrolled more: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 103.84 32; popover 400 332 129.73 92
+mx-menu, mx-assist-chip, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 260 103.84 32; popover 400 292 129.73 92
+mx-menu, mx-assist-chip, anchor-scope, chip 1 of 2: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 100 60.61 32; popover 400 132 129.73 92
+mx-menu, mx-assist-chip, anchor-scope, chip 2 of 2: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 79.52 32; popover 400 332 129.73 92
+mx-menu, mx-button, RD-171 rule and listener (#428): top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 64.91 40; popover 400 240 129.73 92
+mx-menu, mx-icon-button, RD-171 rule and listener (#428): top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 48.91 36; popover 400 236 129.73 92
+mx-menu, mx-split-button, secondaryaction, source = host (undocumented): top - bottom -240, left - left -460.69; drawn true; in window true; anchor 460.69 200 48 40; popover 0 0 129.73 92
+mx-menu, mx-split-button, secondaryaction, anchor-name on ::part(trailing-impl) (undocumented): top - bottom 0, left - left 0; drawn true; in window true; anchor 460.69 200 48 40; popover 460.69 240 129.73 92
+# select Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 1280x720
+mx-select, filled: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 200 56; popover 400 256 319.97 92
+mx-select, outlined: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 200 56; popover 400 256 319.97 92
+mx-select, page rtl: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 200 56; popover 280.03 256 319.97 92
+mx-select, rtl in an ltr page: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 200 56; popover 280.03 256 319.97 92
+mx-select, ltr in an rtl page: top - bottom 0, left - left -119.97; drawn true; in window true; anchor 400 200 200 56; popover 280.03 256 319.97 92
+mx-select, at the inline end: top - bottom 0, right - right 10; drawn true; in window true; anchor 1070 200 200 56; popover 1070 256 210 92
+mx-select, at the inline end, page rtl: top - bottom 0, left - left -10; drawn true; in window true; anchor 10 200 200 56; popover 0 256 210 92
+mx-select, at the window bottom: bottom - top 0, left - left 0; drawn true; in window true; anchor 400 634 200 56; popover 400 542 319.97 92
+mx-select, page scrolled, then scrolled more: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 200 56; popover 400 356 319.97 92
+mx-select, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 260 200 56; popover 400 316 319.97 92
+mx-select, in an open mx-dialog: top - bottom 0, left - left 0; drawn true; in window true; anchor 524 259 200 56; popover 524 315 319.97 92
+# search Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 1280x720
+mx-search-view docked, the documented rules: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, page rtl: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, both in an rtl part of an ltr page: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, both in an ltr part of an rtl page: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, bar in a top app bar, page scrolled: top - top 0, centre off 0; drawn true; in window true; anchor 40 4 400 56; popover 28 4 424 240
+mx-search-view docked, page scrolled, then scrolled more: top - top 0, centre off 0; drawn true; in window true; anchor 400 300 400 56; popover 388 300 424 240
+mx-search-view docked, page scrolled, then scrolled more [after the second scroll]: top - top 0, centre off 0; drawn true; in window true; anchor 400 260 400 56; popover 388 260 424 240
+mx-search-view docked, a 300px bar at the inline end: top - top 0, centre off 0; drawn true; in window false; anchor 972 100 300 56; popover 942 100 360 240
+mx-search-view docked, a 300px bar at the inline start: top - top 0, centre off 0; drawn true; in window false; anchor 8 100 300 56; popover -22 100 360 240
+mx-search-view docked, a bar at the window bottom: top - top 0, centre off 0; drawn true; in window false; anchor 400 656 400 56; popover 388 656 424 240
+mx-search-view docked, a keyboard shortcut with the bar scrolled out of the window: top - top 0, centre off 0; drawn true; in window true; anchor 400 16 400 56; popover 388 16 424 240; page scrolled to 0
+# tooltip Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 1280x720
+mx-tooltip on native button: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 46.39 21; popover 391.69 172 63.03 24
+mx-rich-tooltip on native button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 46.39 21; popover 446.39 225 161.52 44
+mx-tooltip on mx-button: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 68.63 40; popover 402.8 172 63.03 24
+mx-rich-tooltip on mx-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 68.63 40; popover 468.63 244 161.52 44
+mx-tooltip on mx-icon-button: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 24.58 36; popover 380.78 172 63.03 24
+mx-rich-tooltip on mx-icon-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 24.58 36; popover 424.58 240 161.52 44
+mx-tooltip on mx-switch-button: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 60.64 40; popover 398.81 172 63.03 24
+mx-rich-tooltip on mx-switch-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 60.64 40; popover 460.64 244 161.52 44
+mx-tooltip on mx-fab: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 42.42 51; popover 389.7 172 63.03 24
+mx-rich-tooltip on mx-fab: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 42.42 51; popover 442.42 255 161.52 44
+mx-tooltip on mx-fab extended: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 56 56; popover 396.48 172 63.03 24
+mx-rich-tooltip on mx-fab extended: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 56 56; popover 456 260 161.52 44
+mx-tooltip on mx-link-fab: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 42.42 51; popover 389.7 172 63.03 24
+mx-rich-tooltip on mx-link-fab: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 42.42 51; popover 442.42 255 161.52 44
+mx-tooltip on mx-navigation-item: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 215 30.45 19; popover 383.72 187 63.03 24
+mx-rich-tooltip on mx-navigation-item: gap off 0, left - right 0; drawn true; in window true; anchor 400 215 30.45 19; popover 430.45 238 161.52 44
+mx-tooltip on mx-search-bar: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 84.16 56; popover 410.56 172 63.03 24
+mx-rich-tooltip on mx-search-bar: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 84.16 56; popover 484.16 260 161.52 44
+mx-tooltip on mx-split-button: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 108.69 40; popover 422.83 172 63.03 24
+mx-rich-tooltip on mx-split-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 108.69 40; popover 508.69 244 161.52 44
+mx-tooltip on mx-assist-chip: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 103.84 32; popover 420.41 172 63.03 24
+mx-rich-tooltip on mx-assist-chip: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 103.84 32; popover 503.84 236 161.52 44
+mx-tooltip on span of display: contents: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 51.58 21; popover 394.28 172 63.03 24
+mx-rich-tooltip on span of display: contents: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 51.58 21; popover 451.58 225 161.52 44
+mx-tooltip on text in a span: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 45.84 19; popover 391.41 172 63.03 24
+mx-rich-tooltip on text in a span: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 45.84 19; popover 445.84 223 161.52 44
+mx-tooltip shown by a real hover: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 24.58 36; popover 380.78 172 63.03 24
+mx-rich-tooltip persistent, shown by a real click: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 68.63 40; popover 468.63 244 161.52 44
+mx-tooltip, page rtl: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 24.58 36; popover 380.78 172 63.03 24
+mx-rich-tooltip, page rtl: gap off 0, right - left 0; drawn true; in window true; anchor 400 200 24.58 36; popover 238.48 240 161.52 44
+mx-tooltip, rtl in an ltr page: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 24.58 36; popover 380.78 172 63.03 24
+mx-tooltip at the window top: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 0 24.58 36; popover 380.78 40 63.03 24
+mx-rich-tooltip at the inline end: gap off 0, right - left 0; drawn true; in window true; anchor 1251.42 200 24.58 36; popover 1089.91 240 161.52 44
+mx-rich-tooltip, the page's .above rule: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 24.58 36; popover 424.58 152 161.52 44
+mx-tooltip below an app bar's action, page scrolled, then scrolled more: gap off 0, centre off 0.01; drawn true; in window true; anchor 1127.42 14 24.58 36; popover 1108.2 54 63.03 24
+mx-tooltip below an app bar's action, page scrolled, then scrolled more [after the second scroll]: gap off 0, centre off 0.01; drawn true; in window true; anchor 1127.42 14 24.58 36; popover 1108.2 54 63.03 24
+mx-tooltip 8px above a text: gap off 0, centre off 0.01; drawn true; in window true; anchor 445.11 216 33.17 19; popover 430.19 184 63.03 24
+mx-tooltip, flex: 1 in a flex row: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 450.66 21; popover 593.81 172 63.03 24
+mx-tooltip second in a toolbar of three: gap off 0, centre off 0.01; drawn true; in window true; anchor 432.58 200 24.58 36; popover 413.36 172 63.03 24
+mx-tooltip, page scrolled, then scrolled more: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 300 24.58 36; popover 380.78 272 63.03 24
+mx-tooltip, page scrolled, then scrolled more [after the second scroll]: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 260 24.58 36; popover 380.78 232 63.03 24
+mx-tooltip in an open mx-dialog: gap off 0, centre off 0.01; drawn true; in window true; anchor 524 373.5 46.39 21; popover 515.69 345.5 63.03 24
+mx-tooltip on an item of mx-navigation-bar: gap off 0, centre off 0; drawn true; in window true; anchor 0 656 640 64; popover 288.48 628 63.03 24
+mx-tooltip on an item of mx-navigation-rail, position-area right: left - right 0, centre off 0; drawn true; in window true; anchor 24 68 96 19; popover 124 65.5 63.03 24
+mx-tooltip positioned by the page, with an mx-fab: gap off 0, centre off 0.01; drawn true; in window true; anchor 1221.58 653 42.42 51; popover 1211.28 625 63.03 24
+mx-tooltip on an mx-fab that the page positions by the FAB's part (against the Layout section): gap off 438, centre off -758.79; drawn true; in window true; anchor 1137.58 653 42.42 51; popover 368.48 187 63.03 24
+mx-tooltip on a native button that the page gives position: absolute (against the Layout section): gap off 261, centre off -925.29; drawn true; in window true; anchor 933.61 300 46.39 21; popover 0 11 63.03 24
+# window Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36 1280x720
+mx-snackbar, at the window bottom start: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 24 648 126.33 48
+mx-snackbar, page rtl: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 1129.67 648 126.33 48
+mx-snackbar, the page centres it: centre off -0.01, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 576.83 648 126.33 48
+mx-snackbar, above a navigation bar: start margin 24, bottom margin 104; drawn true; in window true; anchor 0 0 1280 768; popover 24 568 126.33 48
+mx-snackbar, in a transformed ancestor, page scrolled: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 -800 1280 3048; popover 24 648 126.33 48
+mx-snackbar, in an open mx-dialog: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 24 648 126.33 48
+mx-dialog, centred, page scrolled: centre x off 0, centre y off 0; drawn true; in window true; anchor 0 -800 1280 3048; popover 500 302 280 116
+mx-dialog, the page places it: right margin 16, top 16; drawn true; in window true; anchor 0 0 1280 768; popover 984 16 280 116
+mx-top-app-bar's scroll marker, page scrolled 500 (document y, and the scrolled state): document y 0, state scrolled 1; drawn true; in window false; anchor 0 -500 1280 3212; popover 0 -500 1 1
+
+== firefox
+# menu Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0 1280x720
+mx-menu, button popovertarget: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 34.07 23; popover 400 223 129.75 92
+mx-menu, button commandfor: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 34.07 23; popover 400 223 129.75 92
+mx-menu, button popovertarget, page rtl: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 34.07 23; popover 304.32 223 129.75 92
+mx-menu, button popovertarget, both in an rtl part of an ltr page: top - bottom 0, right - right -304.32; drawn true; in window true; anchor 400 200 34.07 23; popover 0 223 129.75 92
+mx-menu, button popovertarget, both in an ltr part of an rtl page: top - bottom 0, left - left 208.63; drawn true; in window true; anchor 400 200 34.07 23; popover 608.63 223 129.75 92
+mx-menu, button popovertarget at the window bottom: bottom - top 0, left - left 0; drawn true; in window true; anchor 400 687 34.07 23; popover 400 595 129.75 92
+mx-menu, button popovertarget at the inline end: top - bottom 0, right - right 4; drawn true; in window true; anchor 1241.93 200 34.07 23; popover 1241.93 223 38.07 92
+mx-menu, button popovertarget at the inline end, page rtl: top - bottom 0, left - left -4; drawn true; in window true; anchor 4 200 34.07 23; popover 0 223 38.07 92
+mx-menu, button popovertarget at the inline end, the menu's inline-size: 280px, as the stories': top - bottom 0, right - right 0; drawn true; in window true; anchor 1241.93 200 34.07 23; popover 996 223 280 92
+mx-menu, button popovertarget at the inline end, the menu's inline-size: max-content: top - bottom 0, right - right 0; drawn true; in window true; anchor 1241.93 200 34.07 23; popover 1146.25 223 129.75 92
+mx-menu, button popovertarget 100px from the inline end, the menu 130px wide: top - bottom 0, right - right 61; drawn true; in window true; anchor 1184.93 200 34.07 23; popover 1184.93 223 95.07 92
+mx-menu, mx-icon-button last in a top app bar, RD-171's rule and listener: top - bottom 0, right - right 28; drawn true; in window true; anchor 1223.65 38 28.35 36; popover 1223.65 74 56.35 92
+mx-menu, button popovertarget, page scrolled, then scrolled more: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 34.07 23; popover 400 323 129.75 92
+mx-menu, button popovertarget, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 260 34.07 23; popover 400 283 129.75 92
+mx-menu, button popovertarget in a top app bar, page scrolled, then scrolled more: top - bottom 0, right - right 28; drawn true; in window true; anchor 1217.93 20.5 34.07 23; popover 1217.93 43.5 62.07 92
+mx-menu, button popovertarget in a top app bar, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, right - right 28; drawn true; in window true; anchor 1217.93 20.5 34.07 23; popover 1217.93 43.5 62.07 92
+mx-menu, button popovertarget in mx-tooltip: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 34.07 23; popover 400 223 129.75 92
+mx-menu, button popovertarget, both in an open mx-dialog: top - bottom 0, left - left 0; drawn true; in window true; anchor 524 272.5 34.07 23; popover 524 295.5 129.75 92
+mx-menu, showPopover() with no button, the page's position-anchor: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 37.37 19; popover 400 219 129.75 92
+mx-menu, showPopover() with no button, the page's position-area alone: center: centre x off -551.12, centre y off -290; drawn true; in window true; anchor 0 0 1280 768; popover 24 24 129.75 92
+mx-menu, showPopover() with no button, the page's position-area alone: bottom right: left 24, top 24; drawn true; in window true; anchor 0 0 1280 768; popover 24 24 129.75 92
+mx-menu, mx-assist-chip, the documented rule and listener: top - bottom 0, left - left 0; drawn true; in window true; anchor 468.6 200 103.85 32; popover 468.6 232 129.75 92
+mx-menu, mx-assist-chip, page rtl: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 103.85 32; popover 374.1 232 129.75 92
+mx-menu, mx-assist-chip, page scrolled, then scrolled more: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 103.85 32; popover 400 332 129.75 92
+mx-menu, mx-assist-chip, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 260 103.85 32; popover 400 292 129.75 92
+mx-menu, mx-assist-chip, anchor-scope, chip 1 of 2: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 100 60.6 32; popover 400 132 129.75 92
+mx-menu, mx-assist-chip, anchor-scope, chip 2 of 2: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 79.52 32; popover 400 332 129.75 92
+mx-menu, mx-button, RD-171 rule and listener (#428): top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 64.92 40; popover 400 240 129.75 92
+mx-menu, mx-icon-button, RD-171 rule and listener (#428): top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 48.92 36; popover 400 236 129.75 92
+mx-menu, mx-split-button, secondaryaction, source = host (undocumented): top - bottom -216, left - left -436.68; drawn true; in window true; anchor 460.68 200 48 40; popover 24 24 129.75 92
+mx-menu, mx-split-button, secondaryaction, anchor-name on ::part(trailing-impl) (undocumented): top - bottom -216, left - left -436.68; drawn true; in window true; anchor 460.68 200 48 40; popover 24 24 129.75 92
+# select Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0 1280x720
+mx-select, filled: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 200 56; popover 400 256 320.07 92
+mx-select, outlined: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 200 56; popover 400 256 320.07 92
+mx-select, page rtl: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 200 56; popover 279.93 256 320.07 92
+mx-select, rtl in an ltr page: top - bottom 0, right - right -279.93; drawn true; in window true; anchor 400 200 200 56; popover 0 256 320.07 92
+mx-select, ltr in an rtl page: top - bottom 0, left - left 159.87; drawn true; in window true; anchor 400 200 200 56; popover 559.87 256 320.07 92
+mx-select, at the inline end: top - bottom 0, right - right 10; drawn true; in window true; anchor 1070 200 200 56; popover 1070 256 210 92
+mx-select, at the inline end, page rtl: top - bottom 0, left - left -10; drawn true; in window true; anchor 10 200 200 56; popover 0 256 210 92
+mx-select, at the window bottom: bottom - top 0, left - left 0; drawn true; in window true; anchor 400 634 200 56; popover 400 542 320.07 92
+mx-select, page scrolled, then scrolled more: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 200 56; popover 400 356 320.07 92
+mx-select, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 260 200 56; popover 400 316 320.07 92
+mx-select, in an open mx-dialog: top - bottom 0, left - left 0; drawn true; in window true; anchor 524 259 200 56; popover 524 315 320.07 92
+# search Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0 1280x720
+mx-search-view docked, the documented rules: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, page rtl: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, both in an rtl part of an ltr page: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, both in an ltr part of an rtl page: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, bar in a top app bar, page scrolled: top - top 0, centre off 0; drawn true; in window true; anchor 40 4 400 56; popover 28 4 424 240
+mx-search-view docked, page scrolled, then scrolled more: top - top 0, centre off 0; drawn true; in window true; anchor 400 300 400 56; popover 388 300 424 240
+mx-search-view docked, page scrolled, then scrolled more [after the second scroll]: top - top 0, centre off 0; drawn true; in window true; anchor 400 260 400 56; popover 388 260 424 240
+mx-search-view docked, a 300px bar at the inline end: top - top 0, centre off 0; drawn true; in window false; anchor 972 100 300 56; popover 942 100 360 240
+mx-search-view docked, a 300px bar at the inline start: top - top 0, centre off 0; drawn true; in window false; anchor 8 100 300 56; popover -22 100 360 240
+mx-search-view docked, a bar at the window bottom: top - top 0, centre off 0; drawn true; in window false; anchor 400 656 400 56; popover 388 656 424 240
+mx-search-view docked, a keyboard shortcut with the bar scrolled out of the window: top - top 0, centre off 0; drawn true; in window false; anchor 400 -1484 400 56; popover 388 -1484 424 240
+# tooltip Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0 1280x720
+mx-tooltip on native button: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 40.47 23; popover 388.72 172 63.05 24
+mx-rich-tooltip on native button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 40.47 23; popover 440.47 227 161.48 44
+mx-tooltip on mx-button: gap off 0, centre off -0.01; drawn true; in window true; anchor 400 200 68.63 40; popover 402.78 172 63.05 24
+mx-rich-tooltip on mx-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 68.63 40; popover 468.63 244 161.48 44
+mx-tooltip on mx-icon-button: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 24.58 36; popover 380.77 172 63.05 24
+mx-rich-tooltip on mx-icon-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 24.58 36; popover 424.58 240 161.48 44
+mx-tooltip on mx-switch-button: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 60.63 40; popover 398.8 172 63.05 24
+mx-rich-tooltip on mx-switch-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 60.63 40; popover 460.63 244 161.48 44
+mx-tooltip on mx-fab: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 42.42 51; popover 389.68 172 63.05 24
+mx-rich-tooltip on mx-fab: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 42.42 51; popover 442.42 255 161.48 44
+mx-tooltip on mx-fab extended: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 56 56; popover 396.48 172 63.05 24
+mx-rich-tooltip on mx-fab extended: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 56 56; popover 456 260 161.48 44
+mx-tooltip on mx-link-fab: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 42.42 51; popover 389.68 172 63.05 24
+mx-rich-tooltip on mx-link-fab: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 42.42 51; popover 442.42 255 161.48 44
+mx-tooltip on mx-navigation-item: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 215 30.43 19; popover 383.7 187 63.05 24
+mx-rich-tooltip on mx-navigation-item: gap off 0, left - right 0; drawn true; in window true; anchor 400 215 30.43 19; popover 430.43 238 161.48 44
+mx-tooltip on mx-search-bar: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 84.15 56; popover 410.55 172 63.05 24
+mx-rich-tooltip on mx-search-bar: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 84.15 56; popover 484.15 260 161.48 44
+mx-tooltip on mx-split-button: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 108.68 40; popover 422.82 172 63.05 24
+mx-rich-tooltip on mx-split-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 108.68 40; popover 508.68 244 161.48 44
+mx-tooltip on mx-assist-chip: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 103.85 32; popover 420.4 172 63.05 24
+mx-rich-tooltip on mx-assist-chip: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 103.85 32; popover 503.85 236 161.48 44
+mx-tooltip on span of display: contents: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 47.12 23; popover 392.03 172 63.05 24
+mx-rich-tooltip on span of display: contents: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 47.12 23; popover 447.12 227 161.48 44
+mx-tooltip on text in a span: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 45.83 19; popover 391.4 172 63.05 24
+mx-rich-tooltip on text in a span: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 45.83 19; popover 445.83 223 161.48 44
+mx-tooltip shown by a real hover: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 24.58 36; popover 380.77 172 63.05 24
+mx-rich-tooltip persistent, shown by a real click: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 68.63 40; popover 468.63 244 161.48 44
+mx-tooltip, page rtl: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 24.58 36; popover 380.77 172 63.05 24
+mx-rich-tooltip, page rtl: gap off 0, right - left 0; drawn true; in window true; anchor 400 200 24.58 36; popover 238.52 240 161.48 44
+mx-tooltip, rtl in an ltr page: gap off 0, centre off -761.53; drawn true; in window false; anchor 400 200 24.58 36; popover -380.77 172 63.05 24
+mx-tooltip at the window top: gap off 0, centre off 0; drawn true; in window true; anchor 400 0 24.58 36; popover 380.77 40 63.05 24
+mx-rich-tooltip at the inline end: gap off 0, right - left 0; drawn true; in window true; anchor 1251.42 200 24.58 36; popover 1089.93 240 161.48 44
+mx-rich-tooltip, the page's .above rule: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 24.58 36; popover 424.58 152 161.48 44
+mx-tooltip below an app bar's action, page scrolled, then scrolled more: gap off 0, centre off 0; drawn true; in window true; anchor 1127.42 14 24.58 36; popover 1108.18 54 63.05 24
+mx-tooltip below an app bar's action, page scrolled, then scrolled more [after the second scroll]: gap off 0, centre off 0; drawn true; in window true; anchor 1127.42 14 24.58 36; popover 1108.18 54 63.05 24
+mx-tooltip 8px above a text: gap off 0, centre off 0.01; drawn true; in window true; anchor 445.12 216 33.17 19; popover 430.18 184 63.05 24
+mx-tooltip, flex: 1 in a flex row: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 456.35 23; popover 596.65 172 63.05 24
+mx-tooltip second in a toolbar of three: gap off 0, centre off 0; drawn true; in window true; anchor 432.58 200 24.58 36; popover 413.35 172 63.05 24
+mx-tooltip, page scrolled, then scrolled more: gap off 0, centre off 0; drawn true; in window true; anchor 400 300 24.58 36; popover 380.77 272 63.05 24
+mx-tooltip, page scrolled, then scrolled more [after the second scroll]: gap off 0, centre off 0; drawn true; in window true; anchor 400 260 24.58 36; popover 380.77 232 63.05 24
+mx-tooltip in an open mx-dialog: gap off 0, centre off 0.01; drawn true; in window true; anchor 524 372.5 40.47 23; popover 512.72 344.5 63.05 24
+mx-tooltip on an item of mx-navigation-bar: gap off 0, centre off -0.01; drawn true; in window true; anchor 0 656 640 64; popover 288.47 628 63.05 24
+mx-tooltip on an item of mx-navigation-rail, position-area right: left - right 0, centre off 0; drawn true; in window true; anchor 24 68 96 19; popover 124 65.5 63.05 24
+mx-tooltip positioned by the page, with an mx-fab: gap off 0, centre off 0; drawn true; in window true; anchor 1221.58 653 42.42 51; popover 1211.27 625 63.05 24
+mx-tooltip on an mx-fab that the page positions by the FAB's part (against the Layout section): gap off 438, centre off -758.78; drawn true; in window true; anchor 1137.58 653 42.42 51; popover 368.48 187 63.05 24
+mx-tooltip on a native button that the page gives position: absolute (against the Layout section): gap off 261, centre off -928.24; drawn true; in window true; anchor 939.53 300 40.47 23; popover 0 11 63.05 24
+# window Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0 1280x720
+mx-snackbar, at the window bottom start: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 24 648 126.32 48
+mx-snackbar, page rtl: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 1129.68 648 126.32 48
+mx-snackbar, the page centres it: centre off -0.01, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 576.83 648 126.32 48
+mx-snackbar, above a navigation bar: start margin 24, bottom margin 104; drawn true; in window true; anchor 0 0 1280 768; popover 24 568 126.32 48
+mx-snackbar, in a transformed ancestor, page scrolled: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 -800 1280 3048; popover 24 648 126.32 48
+mx-snackbar, in an open mx-dialog: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 24 648 126.32 48
+mx-dialog, centred, page scrolled: centre x off 0, centre y off 0; drawn true; in window true; anchor 0 -800 1280 3048; popover 500 302 280 116
+mx-dialog, the page places it: right margin 16, top 16; drawn true; in window true; anchor 0 0 1280 768; popover 984 16 280 116
+mx-top-app-bar's scroll marker, page scrolled 500 (document y, and the scrolled state): document y 0, state scrolled 1; drawn true; in window false; anchor 0 -500 1280 3212; popover 0 -500 1 1
+
+== webkit
+# menu Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15 1280x720
+mx-menu, button popovertarget: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 42.52 30; popover 400 230 129.73 92
+mx-menu, button commandfor: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 42.52 30; popover 400 230 129.73 92
+mx-menu, button popovertarget, page rtl: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 42.52 30; popover 312.78 230 129.73 92
+mx-menu, button popovertarget, both in an rtl part of an ltr page: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 42.52 30; popover 312.78 230 129.73 92
+mx-menu, button popovertarget, both in an ltr part of an rtl page: top - bottom 0, left - left -87.22; drawn true; in window true; anchor 400 200 42.52 30; popover 312.78 230 129.73 92
+mx-menu, button popovertarget at the window bottom: bottom - top 0, left - left 0; drawn true; in window true; anchor 400 680 42.52 30; popover 400 588 129.73 92
+mx-menu, button popovertarget at the inline end: top - bottom 0, right - right 4; drawn true; in window true; anchor 1233.48 200 42.52 30; popover 1233.48 230 46.52 92
+mx-menu, button popovertarget at the inline end, page rtl: top - bottom 0, left - left -4; drawn true; in window true; anchor 4 200 42.52 30; popover 0 230 46.52 92
+mx-menu, button popovertarget at the inline end, the menu's inline-size: 280px, as the stories': top - bottom 0, right - right 0; drawn true; in window true; anchor 1233.48 200 42.52 30; popover 996 230 280 92
+mx-menu, button popovertarget at the inline end, the menu's inline-size: max-content: top - bottom 0, right - right 0; drawn true; in window true; anchor 1233.48 200 42.52 30; popover 1146.27 230 129.73 92
+mx-menu, button popovertarget 100px from the inline end, the menu 130px wide: top - bottom 0, right - right 61; drawn true; in window true; anchor 1176.48 200 42.52 30; popover 1176.48 230 103.52 92
+mx-menu, mx-icon-button last in a top app bar, RD-171's rule and listener: top - bottom 0, right - right 28; drawn true; in window true; anchor 1223.66 38 28.34 36; popover 1223.66 74 56.34 92
+mx-menu, button popovertarget, page scrolled, then scrolled more: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 42.52 30; popover 400 330 129.73 92
+mx-menu, button popovertarget, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 260 42.52 30; popover 400 290 129.73 92
+mx-menu, button popovertarget in a top app bar, page scrolled, then scrolled more: top - bottom 0, right - right 28; drawn true; in window true; anchor 1209.48 17 42.52 30; popover 1209.48 47 70.52 92
+mx-menu, button popovertarget in a top app bar, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, right - right 28; drawn true; in window true; anchor 1209.48 17 42.52 30; popover 1209.48 47 70.52 92
+mx-menu, button popovertarget in mx-tooltip: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 42.52 30; popover 400 230 129.73 92
+mx-menu, button popovertarget, both in an open mx-dialog: top - bottom 0, left - left 0; drawn true; in window true; anchor 524 269 42.52 30; popover 524 299 129.73 92
+mx-menu, showPopover() with no button, the page's position-anchor: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 37.38 19; popover 400 219 129.73 92
+mx-menu, showPopover() with no button, the page's position-area alone: center: centre x off -575.13, centre y off -314; drawn true; in window true; anchor 0 0 1280 768; popover 0 0 129.73 92
+mx-menu, showPopover() with no button, the page's position-area alone: bottom right: left 0, top 0; drawn true; in window true; anchor 0 0 1280 768; popover 0 0 129.73 92
+mx-menu, mx-assist-chip, the documented rule and listener: top - bottom 0, left - left 0; drawn true; in window true; anchor 468.61 200 103.84 32; popover 468.61 232 129.73 92
+mx-menu, mx-assist-chip, page rtl: top - bottom 0, right - right 0; drawn true; in window true; anchor 400 200 103.84 32; popover 374.11 232 129.73 92
+mx-menu, mx-assist-chip, page scrolled, then scrolled more: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 103.84 32; popover 400 332 129.73 92
+mx-menu, mx-assist-chip, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 260 103.84 32; popover 400 292 129.73 92
+mx-menu, mx-assist-chip, anchor-scope, chip 1 of 2: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 100 60.61 32; popover 400 132 129.73 92
+mx-menu, mx-assist-chip, anchor-scope, chip 2 of 2: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 79.52 32; popover 400 332 129.73 92
+mx-menu, mx-button, RD-171 rule and listener (#428): top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 64.91 40; popover 400 240 129.73 92
+mx-menu, mx-icon-button, RD-171 rule and listener (#428): top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 48.91 36; popover 400 236 129.73 92
+mx-menu, mx-split-button, secondaryaction, source = host (undocumented): top - bottom -240, left - left -460.69; drawn true; in window true; anchor 460.69 200 48 40; popover 0 0 129.73 92
+mx-menu, mx-split-button, secondaryaction, anchor-name on ::part(trailing-impl) (undocumented): top - bottom 0, left - left 0; drawn true; in window true; anchor 460.69 200 48 40; popover 460.69 240 129.73 92
+# select Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15 1280x720
+mx-select, filled: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 199.98 56; popover 400 256 319.97 92
+mx-select, outlined: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 200 199.98 56; popover 400 256 319.97 92
+mx-select, page rtl: top - bottom 0, right - right 0; drawn true; in window true; anchor 400.02 200 199.98 56; popover 280.03 256 319.97 92
+mx-select, rtl in an ltr page: top - bottom 0, right - right 0; drawn true; in window true; anchor 400.02 200 199.98 56; popover 280.03 256 319.97 92
+mx-select, ltr in an rtl page: top - bottom 0, left - left -119.98; drawn true; in window true; anchor 400 200 199.98 56; popover 280.02 256 319.97 92
+mx-select, at the inline end: top - bottom 0, right - right 10.02; drawn true; in window true; anchor 1070 200 199.98 56; popover 1070 256 210 92
+mx-select, at the inline end, page rtl: top - bottom 0, left - left -10.02; drawn true; in window true; anchor 10.02 200 199.98 56; popover 0 256 210 92
+mx-select, at the window bottom: bottom - top 0, left - left 0; drawn true; in window true; anchor 400 634 199.98 56; popover 400 542 319.97 92
+mx-select, page scrolled, then scrolled more: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 300 199.98 56; popover 400 356 319.97 92
+mx-select, page scrolled, then scrolled more [after the second scroll]: top - bottom 0, left - left 0; drawn true; in window true; anchor 400 260 199.98 56; popover 400 316 319.97 92
+mx-select, in an open mx-dialog: top - bottom 0, left - left 0; drawn true; in window true; anchor 524 259 199.98 56; popover 524 315 319.97 92
+# search Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15 1280x720
+mx-search-view docked, the documented rules: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, page rtl: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, both in an rtl part of an ltr page: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, both in an ltr part of an rtl page: top - top 0, centre off 0; drawn true; in window true; anchor 400 200 400 56; popover 388 200 424 240
+mx-search-view docked, bar in a top app bar, page scrolled: top - top 0, centre off 0; drawn true; in window true; anchor 40 4 400 56; popover 28 4 424 240
+mx-search-view docked, page scrolled, then scrolled more: top - top 0, centre off 0; drawn true; in window true; anchor 400 300 400 56; popover 388 300 424 240
+mx-search-view docked, page scrolled, then scrolled more [after the second scroll]: top - top 0, centre off 0; drawn true; in window true; anchor 400 260 400 56; popover 388 260 424 240
+mx-search-view docked, a 300px bar at the inline end: top - top 0, centre off 0; drawn true; in window false; anchor 972 100 300 56; popover 942 100 360 240
+mx-search-view docked, a 300px bar at the inline start: top - top 0, centre off 0; drawn true; in window false; anchor 8 100 300 56; popover -22 100 360 240
+mx-search-view docked, a bar at the window bottom: top - top 0, centre off 0; drawn true; in window false; anchor 400 656 400 56; popover 388 656 424 240
+mx-search-view docked, a keyboard shortcut with the bar scrolled out of the window: top - top 0, centre off 0; drawn true; in window false; anchor 400 -18 400 56; popover 388 -18 424 240; page scrolled to 34
+# tooltip Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15 1280x720
+mx-tooltip on native button: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 50.19 30; popover 393.58 172 63.03 24
+mx-rich-tooltip on native button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 50.19 30; popover 450.19 234 161.52 44
+mx-tooltip on mx-button: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 68.63 40; popover 402.8 172 63.03 24
+mx-rich-tooltip on mx-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 68.63 40; popover 468.63 244 161.52 44
+mx-tooltip on mx-icon-button: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 24.58 36; popover 380.78 172 63.03 24
+mx-rich-tooltip on mx-icon-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 24.58 36; popover 424.58 240 161.52 44
+mx-tooltip on mx-switch-button: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 60.64 40; popover 398.81 172 63.03 24
+mx-rich-tooltip on mx-switch-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 60.64 40; popover 460.64 244 161.52 44
+mx-tooltip on mx-fab: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 42.42 51; popover 389.7 172 63.03 24
+mx-rich-tooltip on mx-fab: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 42.42 51; popover 442.42 255 161.52 44
+mx-tooltip on mx-fab extended: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 56 56; popover 396.48 172 63.03 24
+mx-rich-tooltip on mx-fab extended: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 56 56; popover 456 260 161.52 44
+mx-tooltip on mx-link-fab: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 42.42 51; popover 389.7 172 63.03 24
+mx-rich-tooltip on mx-link-fab: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 42.42 51; popover 442.42 255 161.52 44
+mx-tooltip on mx-navigation-item: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 215 30.45 19; popover 383.72 187 63.03 24
+mx-rich-tooltip on mx-navigation-item: gap off 0, left - right 0; drawn true; in window true; anchor 400 215 30.45 19; popover 430.45 238 161.52 44
+mx-tooltip on mx-search-bar: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 84.16 56; popover 410.56 172 63.03 24
+mx-rich-tooltip on mx-search-bar: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 84.16 56; popover 484.16 260 161.52 44
+mx-tooltip on mx-split-button: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 108.69 40; popover 422.83 172 63.03 24
+mx-rich-tooltip on mx-split-button: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 108.69 40; popover 508.69 244 161.52 44
+mx-tooltip on mx-assist-chip: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 103.84 32; popover 420.41 172 63.03 24
+mx-rich-tooltip on mx-assist-chip: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 103.84 32; popover 503.84 236 161.52 44
+mx-tooltip on span of display: contents: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 58.17 30; popover 397.58 172 63.03 24
+mx-rich-tooltip on span of display: contents: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 58.17 30; popover 458.17 234 161.52 44
+mx-tooltip on text in a span: gap off 0, centre off 0; drawn true; in window true; anchor 400 200 45.84 19; popover 391.41 172 63.03 24
+mx-rich-tooltip on text in a span: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 45.84 19; popover 445.84 223 161.52 44
+mx-tooltip shown by a real hover: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 24.58 36; popover 380.78 172 63.03 24
+mx-rich-tooltip persistent, shown by a real click: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 68.63 40; popover 468.63 244 161.52 44
+mx-tooltip, page rtl: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 24.58 36; popover 380.78 172 63.03 24
+mx-rich-tooltip, page rtl: gap off 0, right - left 0; drawn true; in window true; anchor 400 200 24.58 36; popover 238.48 240 161.52 44
+mx-tooltip, rtl in an ltr page: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 200 24.58 36; popover 380.78 172 63.03 24
+mx-tooltip at the window top: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 0 24.58 36; popover 380.78 40 63.03 24
+mx-rich-tooltip at the inline end: gap off 0, right - left 0; drawn true; in window true; anchor 1251.42 200 24.58 36; popover 1089.91 240 161.52 44
+mx-rich-tooltip, the page's .above rule: gap off 0, left - right 0; drawn true; in window true; anchor 400 200 24.58 36; popover 424.58 152 161.52 44
+mx-tooltip below an app bar's action, page scrolled, then scrolled more: gap off 0, centre off 0.01; drawn true; in window true; anchor 1127.42 14 24.58 36; popover 1108.2 54 63.03 24
+mx-tooltip below an app bar's action, page scrolled, then scrolled more [after the second scroll]: gap off 0, centre off 0.01; drawn true; in window true; anchor 1127.42 14 24.58 36; popover 1108.2 54 63.03 24
+mx-tooltip 8px above a text: gap off 0, centre off 0.01; drawn true; in window true; anchor 445.11 216 33.17 19; popover 430.19 184 63.03 24
+mx-tooltip, flex: 1 in a flex row: gap off 0, centre off -0.01; drawn true; in window true; anchor 400 200 445.98 30; popover 591.47 172 63.03 24
+mx-tooltip second in a toolbar of three: gap off 0, centre off 0.01; drawn true; in window true; anchor 432.58 200 24.58 36; popover 413.36 172 63.03 24
+mx-tooltip, page scrolled, then scrolled more: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 300 24.58 36; popover 380.78 272 63.03 24
+mx-tooltip, page scrolled, then scrolled more [after the second scroll]: gap off 0, centre off 0.01; drawn true; in window true; anchor 400 260 24.58 36; popover 380.78 232 63.03 24
+mx-tooltip in an open mx-dialog: gap off 0, centre off 0; drawn true; in window true; anchor 524 369 50.19 30; popover 517.58 341 63.03 24
+mx-tooltip on an item of mx-navigation-bar: gap off 0, centre off 0; drawn true; in window true; anchor 0 656 640 64; popover 288.48 628 63.03 24
+mx-tooltip on an item of mx-navigation-rail, position-area right: left - right 0, centre off 0; drawn true; in window true; anchor 24 68 96 19; popover 124 65.5 63.03 24
+mx-tooltip positioned by the page, with an mx-fab: gap off 0, centre off 0.01; drawn true; in window true; anchor 1221.58 653 42.42 51; popover 1211.28 625 63.03 24
+mx-tooltip on an mx-fab that the page positions by the FAB's part (against the Layout section): gap off 438, centre off -758.79; drawn true; in window true; anchor 1137.58 653 42.42 51; popover 368.48 187 63.03 24
+mx-tooltip on a native button that the page gives position: absolute (against the Layout section): gap off 261, centre off -923.39; drawn true; in window true; anchor 929.81 300 50.19 30; popover 0 11 63.03 24
+# window Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15 1280x720
+mx-snackbar, at the window bottom start: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 24 648 126.33 48
+mx-snackbar, page rtl: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 1129.67 648 126.33 48
+mx-snackbar, the page centres it: centre off -0.01, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 576.83 648 126.33 48
+mx-snackbar, above a navigation bar: start margin 24, bottom margin 104; drawn true; in window true; anchor 0 0 1280 768; popover 24 568 126.33 48
+mx-snackbar, in a transformed ancestor, page scrolled: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 -800 1280 3048; popover 24 648 126.33 48
+mx-snackbar, in an open mx-dialog: start margin 24, bottom margin 24; drawn true; in window true; anchor 0 0 1280 768; popover 24 648 126.33 48
+mx-dialog, centred, page scrolled: centre x off 0, centre y off 0; drawn true; in window true; anchor 0 -800 1280 3048; popover 500 302 280 116
+mx-dialog, the page places it: right margin 16, top 16; drawn true; in window true; anchor 0 0 1280 768; popover 984 16 280 116
+mx-top-app-bar's scroll marker, page scrolled 500 (document y, and the scrolled state): document y 0, state scrolled 1; drawn true; in window false; anchor 0 -500 1280 3212; popover 0 -500 1 1
