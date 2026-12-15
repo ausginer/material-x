@@ -60,7 +60,7 @@ Traits are plain classes in two layers, instead of deep runtime inheritance. [`t
 
 ### Controllers
 
-Controllers from `@ydinjs/core/controllers/*.js` attach behavior without subclassing. Key controllers cover shadow DOM, attributes, ARIA, context, events, connection lifecycle, keyboard input, mutation and resize observers, roving tabindex, slots, and CSS property propagation.
+Controllers from `@ydinjs/core/controllers/*.js` attach behavior without subclassing. Key controllers cover shadow DOM, attributes, ARIA, connection lifecycle, mutation and resize observers, roving tabindex, and CSS property propagation. A component adds its listeners itself, as [`CONTRIBUTING.md`, _Component listeners_](../../CONTRIBUTING.md#component-listeners) says.
 
 ## Tokens: `@ydinjs/tproc`
 
