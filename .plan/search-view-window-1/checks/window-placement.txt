@@ -1,0 +1,147 @@
+Readings of the cause in Firefox, and of the decided placement, for #770.
+Read 2026-12-15 at d6ff2dd99, which is origin/main, with the package's source unchanged.
+The probe is ../probes/window-placement.browser.test.ts.txt. It was copied to packages/material-x/tests/search/ and run once per engine with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. The window is 1280x720 unless a line says otherwise.
+Boxes are x y width height, then "in" or the pixels past each side of the window. "page +200" is the page scrolled by 200px with the view open.
+
+== chromium
+# Chrome/158.0.0.0 Safari/537.36
+-- The cause: the inset that the engine computes, and where the view is drawn. The bar is at 16 in the document and the page is scrolled to 1500.
+as shipped, page at 0: computed top 16px, drawn at 16, page now at 0
+as shipped, page at 1500: computed top 16px, drawn at 16, page now at 0
+clamped anchor(), page at 0: computed top 16px, drawn at 16, page now at 0
+clamped anchor(), page at 1500: computed top 0px, drawn at 0, page now at 1500
+-- The candidate: the place read when the view opens
+ltr, in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 100 424 240 in | page +900 388 100 424 240 in | page back 388 100 424 240 in | window 700x400 bar 400 100 400 56 view 276 100 424 240 in | window back 388 100 424 240 in | closed, page still | opened again 388 100 424 240 in
+ltr, scrolled out above: bar 400 -1484 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 bar 400 -1484 400 56 view 276 0 424 240 in | window back 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+ltr, partly above: bar 400 -24 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 bar 400 -24 400 56 view 276 0 424 240 in | window back 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+ltr, below the window: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 bar 400 2500 400 56 view 276 160 424 240 in | window back 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+ltr, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 360 424 360 in | page +900 388 360 424 360 in | page back 388 360 424 360 in | window 700x400 bar 400 360 400 56 view 276 160 424 240 in | window back 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+ltr, page scrolled, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 360 424 360 in | page +900 388 360 424 360 in | page back 388 360 424 360 in | window 700x400 bar 400 360 400 56 view 276 160 424 240 in | window back 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+ltr, bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 bar 400 656 400 56 view 276 160 424 240 in | window back 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+ltr, page scrolled, bottom, 30 results: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 bar 400 656 400 56 view 276 160 424 240 in | window back 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+ltr, 300px at the right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 100 360 240 in | page +900 920 100 360 240 in | page back 920 100 360 240 in | window 700x400 bar 392 100 300 56 view 340 100 360 240 in | window back 920 100 360 240 in | closed, page still | opened again 920 100 360 240 in
+ltr, 300px at the left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 100 360 240 in | page +900 0 100 360 240 in | page back 0 100 360 240 in | window 700x400 bar 8 100 300 56 view 0 100 360 240 in | window back 0 100 360 240 in | closed, page still | opened again 0 100 360 240 in
+ltr, in a scrolled pane, out above: bar 300 -1384 400 56; view 288 0 424 240 in | 0 results 288 0 424 240 in | 30 results 288 0 424 480 in | page +200 288 0 424 240 in | page +900 288 0 424 240 in | page back 288 0 424 240 in | window 700x400 bar 300 -1384 400 56 view 276 0 424 240 in | window back 288 0 424 240 in | closed, page still | opened again 288 0 424 240 in
+ltr, in a scrolled pane, in view: bar 300 200 400 56; view 288 200 424 240 in | 0 results 288 200 424 240 in | 30 results 288 200 424 480 in | page +200 288 200 424 240 in | page +900 288 200 424 240 in | page back 288 200 424 240 in | window 700x400 bar 300 200 400 56 view 276 160 424 240 in | window back 288 200 424 240 in | closed, page still | opened again 288 200 424 240 in
+ltr, page scrolled sideways, out at the left: bar -1100 100 400 56; view 0 100 424 240 in | 0 results 0 100 424 240 in | 30 results 0 100 424 480 in | page +200 0 100 424 240 in | page +900 0 100 424 240 in | page back 0 100 424 240 in | window 700x400 bar -1100 100 400 56 view 0 100 424 240 in | window back 0 100 424 240 in | closed, page still | opened again 0 100 424 240 in
+ltr, in a transformed ancestor: bar 460 130 400 56; view 448 130 424 240 in | 0 results 448 130 424 240 in | 30 results 448 130 424 480 in | page +200 448 130 424 240 in | page +900 448 130 424 240 in | page back 448 130 424 240 in | window 700x400 bar 460 130 400 56 view 276 130 424 240 in | window back 448 130 424 240 in | closed, page still | opened again 448 130 424 240 in
+ltr, in a fixed app bar, page scrolled: bar 400 4 400 56; view 388 4 424 240 in | 0 results 388 4 424 240 in | 30 results 388 4 424 480 in | page +200 388 4 424 240 in | page +900 388 4 424 240 in | page back 388 4 424 240 in | window 700x400 bar 400 4 400 56 view 276 4 424 240 in | window back 388 4 424 240 in | closed, page still | opened again 388 4 424 240 in
+rtl, in view: bar 400 100 400 56; view 388 100 424 240 in | closed, page still | opened again 388 100 424 240 in
+rtl, scrolled out above: bar 400 -1484 400 56; view 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+rtl, partly above: bar 400 -24 400 56; view 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+rtl, below the window: bar 400 2500 400 56; view 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+rtl, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+rtl, page scrolled, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+rtl, bottom: bar 400 656 400 56; view 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+rtl, page scrolled, bottom, 30 results: bar 400 656 400 56; view 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+rtl, 300px at the right: bar 972 100 300 56; view 920 100 360 240 in | closed, page still | opened again 920 100 360 240 in
+rtl, 300px at the left: bar 8 100 300 56; view 0 100 360 240 in | closed, page still | opened again 0 100 360 240 in
+rtl, in a scrolled pane, out above: bar 300 -1384 400 56; view 288 0 424 240 in | closed, page still | opened again 288 0 424 240 in
+rtl, in a scrolled pane, in view: bar 300 200 400 56; view 288 200 424 240 in | closed, page still | opened again 288 200 424 240 in
+rtl, in a transformed ancestor: bar 460 130 400 56; view 448 130 424 240 in | closed, page still | opened again 448 130 424 240 in
+rtl, in a fixed app bar, page scrolled: bar 400 4 400 56; view 388 4 424 240 in | closed, page still | opened again 388 4 424 240 in
+-- Without the read at the resize, and the layout and hidden
+a bar centred in the page: bar 440 100 400 56; view 428 100 424 240
+  window 900 wide, not read again: bar 250 100 400 56; view 428 100 424 240
+  read again: view 238 100 424 240
+full-screen, then docked while open, page at 0: bar 400 16 400 56; view 388 16 424 240 in
+  read again: view 388 16 424 240 in; page at 0
+full-screen, then docked while open, page at 1500: bar 400 -1484 400 56; view 388 0 424 240 in
+  read again: view 388 0 424 240 in; page at 1500
+opened while hidden: 0 0 0 0; then shown: 388 100 424 240
+
+== firefox
+# Firefox/159.0
+-- The cause: the inset that the engine computes, and where the view is drawn. The bar is at 16 in the document and the page is scrolled to 1500.
+as shipped, page at 0: computed top 16px, drawn at 16, page now at 0
+as shipped, page at 1500: computed top -1484px, drawn at -1484, page now at 1500
+clamped anchor(), page at 0: computed top 16px, drawn at 16, page now at 0
+clamped anchor(), page at 1500: computed top -1484px, drawn at -1484, page now at 1500
+-- The candidate: the place read when the view opens
+ltr, in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 100 424 240 in | page +900 388 100 424 240 in | page back 388 100 424 240 in | window 700x400 bar 400 100 400 56 view 276 100 424 240 in | window back 388 100 424 240 in | closed, page still | opened again 388 100 424 240 in
+ltr, scrolled out above: bar 400 -1484 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 bar 400 -1484 400 56 view 276 0 424 240 in | window back 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+ltr, partly above: bar 400 -24 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 bar 400 -24 400 56 view 276 0 424 240 in | window back 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+ltr, below the window: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 bar 400 2500 400 56 view 276 160 424 240 in | window back 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+ltr, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 360 424 360 in | page +900 388 360 424 360 in | page back 388 360 424 360 in | window 700x400 bar 400 360 400 56 view 276 160 424 240 in | window back 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+ltr, page scrolled, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 360 424 360 in | page +900 388 360 424 360 in | page back 388 360 424 360 in | window 700x400 bar 400 360 400 56 view 276 160 424 240 in | window back 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+ltr, bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 bar 400 656 400 56 view 276 160 424 240 in | window back 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+ltr, page scrolled, bottom, 30 results: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 bar 400 656 400 56 view 276 160 424 240 in | window back 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+ltr, 300px at the right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 100 360 240 in | page +900 920 100 360 240 in | page back 920 100 360 240 in | window 700x400 bar 392 100 300 56 view 340 100 360 240 in | window back 920 100 360 240 in | closed, page still | opened again 920 100 360 240 in
+ltr, 300px at the left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 100 360 240 in | page +900 0 100 360 240 in | page back 0 100 360 240 in | window 700x400 bar 8 100 300 56 view 0 100 360 240 in | window back 0 100 360 240 in | closed, page still | opened again 0 100 360 240 in
+ltr, in a scrolled pane, out above: bar 300 -1384 400 56; view 288 0 424 240 in | 0 results 288 0 424 240 in | 30 results 288 0 424 480 in | page +200 288 0 424 240 in | page +900 288 0 424 240 in | page back 288 0 424 240 in | window 700x400 bar 300 -1384 400 56 view 276 0 424 240 in | window back 288 0 424 240 in | closed, page still | opened again 288 0 424 240 in
+ltr, in a scrolled pane, in view: bar 300 200 400 56; view 288 200 424 240 in | 0 results 288 200 424 240 in | 30 results 288 200 424 480 in | page +200 288 200 424 240 in | page +900 288 200 424 240 in | page back 288 200 424 240 in | window 700x400 bar 300 200 400 56 view 276 160 424 240 in | window back 288 200 424 240 in | closed, page still | opened again 288 200 424 240 in
+ltr, page scrolled sideways, out at the left: bar -1100 100 400 56; view 0 100 424 240 in | 0 results 0 100 424 240 in | 30 results 0 100 424 480 in | page +200 0 100 424 240 in | page +900 0 100 424 240 in | page back 0 100 424 240 in | window 700x400 bar -1100 100 400 56 view 0 100 424 240 in | window back 0 100 424 240 in | closed, page still | opened again 0 100 424 240 in
+ltr, in a transformed ancestor: bar 460 130 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 100 424 240 in | page +900 388 100 424 240 in | page back 388 100 424 240 in | window 700x400 bar 460 130 400 56 view 276 100 424 240 in | window back 388 100 424 240 in | closed, page still | opened again 388 100 424 240 in
+ltr, in a fixed app bar, page scrolled: bar 400 4 400 56; view 388 4 424 240 in | 0 results 388 4 424 240 in | 30 results 388 4 424 480 in | page +200 388 4 424 240 in | page +900 388 4 424 240 in | page back 388 4 424 240 in | window 700x400 bar 400 4 400 56 view 276 4 424 240 in | window back 388 4 424 240 in | closed, page still | opened again 388 4 424 240 in
+rtl, in view: bar 400 100 400 56; view 388 100 424 240 in | closed, page still | opened again 388 100 424 240 in
+rtl, scrolled out above: bar 400 -1484 400 56; view 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+rtl, partly above: bar 400 -24 400 56; view 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+rtl, below the window: bar 400 2500 400 56; view 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+rtl, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+rtl, page scrolled, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+rtl, bottom: bar 400 656 400 56; view 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+rtl, page scrolled, bottom, 30 results: bar 400 656 400 56; view 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+rtl, 300px at the right: bar 972 100 300 56; view 920 100 360 240 in | closed, page still | opened again 920 100 360 240 in
+rtl, 300px at the left: bar 8 100 300 56; view 0 100 360 240 in | closed, page still | opened again 0 100 360 240 in
+rtl, in a scrolled pane, out above: bar 300 -1384 400 56; view 288 0 424 240 in | closed, page still | opened again 288 0 424 240 in
+rtl, in a scrolled pane, in view: bar 300 200 400 56; view 288 200 424 240 in | closed, page still | opened again 288 200 424 240 in
+rtl, in a transformed ancestor: bar 460 130 400 56; view 388 100 424 240 in | closed, page still | opened again 388 100 424 240 in
+rtl, in a fixed app bar, page scrolled: bar 400 4 400 56; view 388 4 424 240 in | closed, page still | opened again 388 4 424 240 in
+-- Without the read at the resize, and the layout and hidden
+a bar centred in the page: bar 440 100 400 56; view 428 100 424 240
+  window 900 wide, not read again: bar 250 100 400 56; view 428 100 424 240
+  read again: view 238 100 424 240
+full-screen, then docked while open, page at 0: bar 400 16 400 56; view 388 16 424 240 in
+  read again: view 388 16 424 240 in; page at 0
+full-screen, then docked while open, page at 1500: bar 400 -1484 400 56; view 388 -1484 424 240 OUT top 1484
+  read again: view 388 0 424 240 in; page at 1500
+opened while hidden: 0 0 0 0; then shown: 388 100 424 240
+
+== webkit
+# Version/27.2 Safari/605.1.15
+-- The cause: the inset that the engine computes, and where the view is drawn. The bar is at 16 in the document and the page is scrolled to 1500.
+as shipped, page at 0: computed top 16px, drawn at 16, page now at 0
+as shipped, page at 1500: computed top -18px, drawn at -18, page now at 34
+clamped anchor(), page at 0: computed top 16px, drawn at 16, page now at 0
+clamped anchor(), page at 1500: computed top 0px, drawn at 0, page now at 1500
+-- The candidate: the place read when the view opens
+ltr, in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 100 424 240 in | page +900 388 100 424 240 in | page back 388 100 424 240 in | window 700x400 bar 400 100 400 56 view 276 100 424 240 in | window back 388 100 424 240 in | closed, page still | opened again 388 100 424 240 in
+ltr, scrolled out above: bar 400 -1484 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 bar 400 -1484 400 56 view 276 0 424 240 in | window back 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+ltr, partly above: bar 400 -24 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 bar 400 -24 400 56 view 276 0 424 240 in | window back 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+ltr, below the window: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 bar 400 2500 400 56 view 276 160 424 240 in | window back 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+ltr, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 360 424 360 in | page +900 388 360 424 360 in | page back 388 360 424 360 in | window 700x400 bar 400 360 400 56 view 276 160 424 240 in | window back 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+ltr, page scrolled, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 360 424 360 in | page +900 388 360 424 360 in | page back 388 360 424 360 in | window 700x400 bar 400 360 400 56 view 276 160 424 240 in | window back 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+ltr, bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 bar 400 656 400 56 view 276 160 424 240 in | window back 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+ltr, page scrolled, bottom, 30 results: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 bar 400 656 400 56 view 276 160 424 240 in | window back 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+ltr, 300px at the right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 100 360 240 in | page +900 920 100 360 240 in | page back 920 100 360 240 in | window 700x400 bar 392 100 300 56 view 340 100 360 240 in | window back 920 100 360 240 in | closed, page still | opened again 920 100 360 240 in
+ltr, 300px at the left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 100 360 240 in | page +900 0 100 360 240 in | page back 0 100 360 240 in | window 700x400 bar 8 100 300 56 view 0 100 360 240 in | window back 0 100 360 240 in | closed, page still | opened again 0 100 360 240 in
+ltr, in a scrolled pane, out above: bar 300 -1384 400 56; view 288 0 424 240 in | 0 results 288 0 424 240 in | 30 results 288 0 424 480 in | page +200 288 0 424 240 in | page +900 288 0 424 240 in | page back 288 0 424 240 in | window 700x400 bar 300 -1384 400 56 view 276 0 424 240 in | window back 288 0 424 240 in | closed, page still | opened again 288 0 424 240 in
+ltr, in a scrolled pane, in view: bar 300 200 400 56; view 288 200 424 240 in | 0 results 288 200 424 240 in | 30 results 288 200 424 480 in | page +200 288 200 424 240 in | page +900 288 200 424 240 in | page back 288 200 424 240 in | window 700x400 bar 300 200 400 56 view 276 160 424 240 in | window back 288 200 424 240 in | closed, page still | opened again 288 200 424 240 in
+ltr, page scrolled sideways, out at the left: bar -1100 100 400 56; view 0 100 424 240 in | 0 results 0 100 424 240 in | 30 results 0 100 424 480 in | page +200 0 100 424 240 in | page +900 0 100 424 240 in | page back 0 100 424 240 in | window 700x400 bar -1100 100 400 56 view 0 100 424 240 in | window back 0 100 424 240 in | closed, page still | opened again 0 100 424 240 in
+ltr, in a transformed ancestor: bar 460 130 400 56; view 448 130 424 240 in | 0 results 448 130 424 240 in | 30 results 448 130 424 480 in | page +200 448 130 424 240 in | page +900 448 130 424 240 in | page back 448 130 424 240 in | window 700x400 bar 460 130 400 56 view 276 130 424 240 in | window back 448 130 424 240 in | closed, page still | opened again 448 130 424 240 in
+ltr, in a fixed app bar, page scrolled: bar 400 4 400 56; view 388 4 424 240 in | 0 results 388 4 424 240 in | 30 results 388 4 424 480 in | page +200 388 4 424 240 in | page +900 388 4 424 240 in | page back 388 4 424 240 in | window 700x400 bar 400 4 400 56 view 276 4 424 240 in | window back 388 4 424 240 in | closed, page still | opened again 388 4 424 240 in
+rtl, in view: bar 400 100 400 56; view 388 100 424 240 in | closed, page still | opened again 388 100 424 240 in
+rtl, scrolled out above: bar 400 -1484 400 56; view 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+rtl, partly above: bar 400 -24 400 56; view 388 0 424 240 in | closed, page still | opened again 388 0 424 240 in
+rtl, below the window: bar 400 2500 400 56; view 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+rtl, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+rtl, page scrolled, middle, 30 results: bar 400 360 400 56; view 388 360 424 360 in | closed, page still | opened again 388 360 424 360 in
+rtl, bottom: bar 400 656 400 56; view 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+rtl, page scrolled, bottom, 30 results: bar 400 656 400 56; view 388 480 424 240 in | closed, page still | opened again 388 480 424 240 in
+rtl, 300px at the right: bar 972 100 300 56; view 920 100 360 240 in | closed, page still | opened again 920 100 360 240 in
+rtl, 300px at the left: bar 8 100 300 56; view 0 100 360 240 in | closed, page still | opened again 0 100 360 240 in
+rtl, in a scrolled pane, out above: bar 300 -1384 400 56; view 288 0 424 240 in | closed, page still | opened again 288 0 424 240 in
+rtl, in a scrolled pane, in view: bar 300 200 400 56; view 288 200 424 240 in | closed, page still | opened again 288 200 424 240 in
+rtl, in a transformed ancestor: bar 460 130 400 56; view 448 130 424 240 in | closed, page still | opened again 448 130 424 240 in
+rtl, in a fixed app bar, page scrolled: bar 400 4 400 56; view 388 4 424 240 in | closed, page still | opened again 388 4 424 240 in
+-- Without the read at the resize, and the layout and hidden
+a bar centred in the page: bar 440 100 400 56; view 428 100 424 240
+  window 900 wide, not read again: bar 250 100 400 56; view 428 100 424 240
+  read again: view 238 100 424 240
+full-screen, then docked while open, page at 0: bar 400 16 400 56; view 388 16 424 240 in
+  read again: view 388 16 424 240 in; page at 0
+full-screen, then docked while open, page at 1500: bar 400 -1484 400 56; view 388 0 424 240 in
+  read again: view 388 0 424 240 in; page at 1500
+opened while hidden: 0 0 0 0; then shown: 388 100 424 240

@@ -1,0 +1,28 @@
+// Probe for #770: what a real wheel over an open docked view scrolls, as shipped.
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextFrame } from '../browser.ts';
+it('should read', async () => {
+  const lines = ['# ' + navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1')];
+  await page.viewport(1280, 720);
+  document.body.style.margin = '0';
+  document.body.innerHTML = '<style>mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } mx-search-view::part(impl) { position-anchor: --s; }</style><div style="position: absolute; top: 300px; left: 400px"><mx-search-bar>Search</mx-search-bar></div><div style="height: 4000px"></div><mx-search-view layout="docked" placeholder="Search">' + '<p style="margin: 0; height: 56px">Result</p>'.repeat(12) + '</mx-search-view>';
+  const view = document.querySelector('mx-search-view')!;
+  await nextFrame();
+  view.showModal();
+  await nextFrame();
+  const d = view.shadowRoot!.querySelector<HTMLElement>('.host')!;
+  const results = view.shadowRoot!.querySelector<HTMLElement>('.results')!;
+  const read = () => 'results at ' + Math.round(results.scrollTop) + ' of ' + (results.scrollHeight - results.clientHeight) + ', page at ' + Math.round(scrollY) + ', view top ' + Math.round(d.getBoundingClientRect().top);
+  lines.push('open: ' + read());
+  for (let i = 1; i <= 8; i += 1) {
+    await userEvent.wheel(results, { delta: { y: 100 } });
+    await new Promise((r) => setTimeout(r, 900));
+    lines.push('wheel ' + i + ' by 100 over the results: ' + read());
+  }
+  view.close();
+  document.body.innerHTML = '';
+  console.log(lines.join('\n'));
+}, 60_000);
