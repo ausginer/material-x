@@ -1,0 +1,773 @@
+Readings of the ways that didn't make a repeated read fresh in Chromium, for #770.
+Read 2026-12-15 on material-x/search-view-window-1, as repeated-read.txt says, with two earlier forms of its probe, which weren't saved.
+The bar's place was read in the same task as the view's, and WebKit's bar "in a pane" then read 150 where a later frame's line may differ.
+"display: none first" and "position: absolute first, then fixed" set the style on the dialog, read its box, restored the style and read again.
+"position: absolute" was in the rule that the dialog is read with. "width held" wrote the drawn width on the dialog between reads.
+
+== chromium, the first form
+# Chrome/158.0.0.0 Safari/537.36
+ltr | in the page | before | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | before | position: absolute: bar 600,200 read 600,0 WRONG
+ltr | in the page | before | display: none first: bar 600,200 read 600,200 ok
+ltr | in the page | before | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+ltr | in the page | after | as planned: bar 600,200 read 600,400 WRONG
+ltr | in the page | after | position: absolute: bar 600,200 read 600,200 ok
+ltr | in the page | after | display: none first: bar 600,200 read 600,400 WRONG
+ltr | in the page | after | position: absolute first, then fixed: bar 600,200 read 600,400 WRONG
+ltr | in the page | twice | as planned: bar 600,280 read 600,400 WRONG
+ltr | in the page | twice | position: absolute: bar 600,280 read 600,280 ok
+ltr | in the page | twice | display: none first: bar 600,280 read 600,400 WRONG
+ltr | in the page | twice | position: absolute first, then fixed: bar 600,280 read 600,400 WRONG
+ltr | in the page | sideways | as planned: bar 450,200 read 600,400 WRONG
+ltr | in the page | sideways | position: absolute: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | display: none first: bar 450,200 read 600,400 WRONG
+ltr | in the page | sideways | position: absolute first, then fixed: bar 450,200 read 600,400 WRONG
+ltr | in a pane | before | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | before | position: absolute: bar 500,50 read 500,-150 WRONG
+ltr | in a pane | before | display: none first: bar 500,50 read 500,50 ok
+ltr | in a pane | before | position: absolute first, then fixed: bar 500,50 read 500,50 ok
+ltr | in a pane | after | as planned: bar 500,50 read 500,350 WRONG
+ltr | in a pane | after | position: absolute: bar 500,50 read 500,150 WRONG
+ltr | in a pane | after | display: none first: bar 500,50 read 500,350 WRONG
+ltr | in a pane | after | position: absolute first, then fixed: bar 500,50 read 500,350 WRONG
+ltr | in a pane | twice | as planned: bar 500,170 read 500,350 WRONG
+ltr | in a pane | twice | position: absolute: bar 500,170 read 500,230 WRONG
+ltr | in a pane | twice | display: none first: bar 500,170 read 500,350 WRONG
+ltr | in a pane | twice | position: absolute first, then fixed: bar 500,170 read 500,350 WRONG
+ltr | in a pane | sideways | as planned: bar 350,50 read 500,350 WRONG
+ltr | in a pane | sideways | position: absolute: bar 350,50 read 350,150 WRONG
+ltr | in a pane | sideways | display: none first: bar 350,50 read 500,350 WRONG
+ltr | in a pane | sideways | position: absolute first, then fixed: bar 350,50 read 500,350 WRONG
+ltr | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | position: absolute: bar 600,104 read 600,-96 WRONG
+ltr | in a fixed app bar | before | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | position: absolute: bar 600,104 read 600,-96 WRONG
+ltr | in a fixed app bar | after | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | position: absolute: bar 600,104 read 600,-16 WRONG
+ltr | in a fixed app bar | twice | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | position: absolute: bar 600,104 read 450,-96 WRONG
+ltr | in a fixed app bar | sideways | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | sticky | before | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | before | position: absolute: bar 624,134 read 624,-66 WRONG
+ltr | sticky | before | display: none first: bar 624,134 read 624,134 ok
+ltr | sticky | before | position: absolute first, then fixed: bar 624,134 read 624,134 ok
+ltr | sticky | after | as planned: bar 624,134 read 624,334 WRONG
+ltr | sticky | after | position: absolute: bar 624,134 read 624,134 ok
+ltr | sticky | after | display: none first: bar 624,134 read 624,334 WRONG
+ltr | sticky | after | position: absolute first, then fixed: bar 624,134 read 624,334 WRONG
+ltr | sticky | twice | as planned: bar 624,214 read 624,334 WRONG
+ltr | sticky | twice | position: absolute: bar 624,214 read 624,214 ok
+ltr | sticky | twice | display: none first: bar 624,214 read 624,334 WRONG
+ltr | sticky | twice | position: absolute first, then fixed: bar 624,214 read 624,334 WRONG
+ltr | sticky | sideways | as planned: bar 474,134 read 624,334 WRONG
+ltr | sticky | sideways | position: absolute: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | display: none first: bar 474,134 read 624,334 WRONG
+ltr | sticky | sideways | position: absolute first, then fixed: bar 474,134 read 624,334 WRONG
+ltr | transformed | before | as planned: bar 620,210 read 620,210 ok
+ltr | transformed | before | position: absolute: bar 620,210 read 620,10 WRONG
+ltr | transformed | before | display: none first: bar 620,210 read 620,210 ok
+ltr | transformed | before | position: absolute first, then fixed: bar 620,210 read 620,210 ok
+ltr | transformed | after | as planned: bar 620,210 read 620,410 WRONG
+ltr | transformed | after | position: absolute: bar 620,210 read 620,210 ok
+ltr | transformed | after | display: none first: bar 620,210 read 620,410 WRONG
+ltr | transformed | after | position: absolute first, then fixed: bar 620,210 read 620,410 WRONG
+ltr | transformed | twice | as planned: bar 620,290 read 620,410 WRONG
+ltr | transformed | twice | position: absolute: bar 620,290 read 620,290 ok
+ltr | transformed | twice | display: none first: bar 620,290 read 620,410 WRONG
+ltr | transformed | twice | position: absolute first, then fixed: bar 620,290 read 620,410 WRONG
+ltr | transformed | sideways | as planned: bar 470,210 read 620,410 WRONG
+ltr | transformed | sideways | position: absolute: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | display: none first: bar 470,210 read 620,410 WRONG
+ltr | transformed | sideways | position: absolute first, then fixed: bar 470,210 read 620,410 WRONG
+rtl | in the page | before | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | before | position: absolute: bar 600,200 read 600,0 WRONG
+rtl | in the page | before | display: none first: bar 600,200 read 600,200 ok
+rtl | in the page | before | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+rtl | in the page | after | as planned: bar 600,200 read 600,400 WRONG
+rtl | in the page | after | position: absolute: bar 600,200 read 600,200 ok
+rtl | in the page | after | display: none first: bar 600,200 read 600,400 WRONG
+rtl | in the page | after | position: absolute first, then fixed: bar 600,200 read 600,400 WRONG
+rtl | in the page | twice | as planned: bar 600,280 read 600,400 WRONG
+rtl | in the page | twice | position: absolute: bar 600,280 read 600,280 ok
+rtl | in the page | twice | display: none first: bar 600,280 read 600,400 WRONG
+rtl | in the page | twice | position: absolute first, then fixed: bar 600,280 read 600,400 WRONG
+rtl | in a pane | before | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | before | position: absolute: bar 500,50 read 500,-150 WRONG
+rtl | in a pane | before | display: none first: bar 500,50 read 500,50 ok
+rtl | in a pane | before | position: absolute first, then fixed: bar 500,50 read 500,50 ok
+rtl | in a pane | after | as planned: bar 500,50 read 500,350 WRONG
+rtl | in a pane | after | position: absolute: bar 500,50 read 500,150 WRONG
+rtl | in a pane | after | display: none first: bar 500,50 read 500,350 WRONG
+rtl | in a pane | after | position: absolute first, then fixed: bar 500,50 read 500,350 WRONG
+rtl | in a pane | twice | as planned: bar 500,170 read 500,350 WRONG
+rtl | in a pane | twice | position: absolute: bar 500,170 read 500,230 WRONG
+rtl | in a pane | twice | display: none first: bar 500,170 read 500,350 WRONG
+rtl | in a pane | twice | position: absolute first, then fixed: bar 500,170 read 500,350 WRONG
+rtl | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | position: absolute: bar 600,104 read 600,-96 WRONG
+rtl | in a fixed app bar | before | display: none first: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | position: absolute: bar 600,104 read 600,-96 WRONG
+rtl | in a fixed app bar | after | display: none first: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | position: absolute: bar 600,104 read 600,-16 WRONG
+rtl | in a fixed app bar | twice | display: none first: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+rtl | sticky | before | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | position: absolute: bar 1056,134 read 1056,-66 WRONG
+rtl | sticky | before | display: none first: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | position: absolute first, then fixed: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | as planned: bar 1056,134 read 1056,334 WRONG
+rtl | sticky | after | position: absolute: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | display: none first: bar 1056,134 read 1056,334 WRONG
+rtl | sticky | after | position: absolute first, then fixed: bar 1056,134 read 1056,334 WRONG
+rtl | sticky | twice | as planned: bar 1056,214 read 1056,334 WRONG
+rtl | sticky | twice | position: absolute: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | display: none first: bar 1056,214 read 1056,334 WRONG
+rtl | sticky | twice | position: absolute first, then fixed: bar 1056,214 read 1056,334 WRONG
+rtl | transformed | before | as planned: bar 620,210 read 620,210 ok
+rtl | transformed | before | position: absolute: bar 620,210 read 620,10 WRONG
+rtl | transformed | before | display: none first: bar 620,210 read 620,210 ok
+rtl | transformed | before | position: absolute first, then fixed: bar 620,210 read 620,210 ok
+rtl | transformed | after | as planned: bar 620,210 read 620,410 WRONG
+rtl | transformed | after | position: absolute: bar 620,210 read 620,210 ok
+rtl | transformed | after | display: none first: bar 620,210 read 620,410 WRONG
+rtl | transformed | after | position: absolute first, then fixed: bar 620,210 read 620,410 WRONG
+rtl | transformed | twice | as planned: bar 620,290 read 620,410 WRONG
+rtl | transformed | twice | position: absolute: bar 620,290 read 620,290 ok
+rtl | transformed | twice | display: none first: bar 620,290 read 620,410 WRONG
+rtl | transformed | twice | position: absolute first, then fixed: bar 620,290 read 620,410 WRONG
+
+== firefox, the first form
+# Firefox/159.0
+ltr | in the page | before | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | before | position: absolute: bar 600,200 read 600,200 ok
+ltr | in the page | before | display: none first: bar 600,200 read 600,200 ok
+ltr | in the page | before | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+ltr | in the page | after | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | after | position: absolute: bar 600,200 read 600,200 ok
+ltr | in the page | after | display: none first: bar 600,200 read 600,200 ok
+ltr | in the page | after | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+ltr | in the page | twice | as planned: bar 600,280 read 600,280 ok
+ltr | in the page | twice | position: absolute: bar 600,280 read 600,280 ok
+ltr | in the page | twice | display: none first: bar 600,280 read 600,280 ok
+ltr | in the page | twice | position: absolute first, then fixed: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | as planned: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | position: absolute: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | display: none first: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | position: absolute first, then fixed: bar 450,200 read 450,200 ok
+ltr | in a pane | before | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | before | position: absolute: bar 500,50 read 500,50 ok
+ltr | in a pane | before | display: none first: bar 500,50 read 500,50 ok
+ltr | in a pane | before | position: absolute first, then fixed: bar 500,50 read 500,50 ok
+ltr | in a pane | after | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | after | position: absolute: bar 500,50 read 500,50 ok
+ltr | in a pane | after | display: none first: bar 500,50 read 500,50 ok
+ltr | in a pane | after | position: absolute first, then fixed: bar 500,50 read 500,50 ok
+ltr | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | position: absolute: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | display: none first: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | position: absolute first, then fixed: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | as planned: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | position: absolute: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | display: none first: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | position: absolute first, then fixed: bar 350,50 read 350,50 ok
+ltr | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | position: absolute: bar 600,104 read 141,3834 WRONG
+ltr | in a fixed app bar | before | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | position: absolute: bar 600,104 read 141,3834 WRONG
+ltr | in a fixed app bar | after | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | position: absolute: bar 600,104 read 141,3914 WRONG
+ltr | in a fixed app bar | twice | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | position: absolute: bar 600,104 read -9,3834 WRONG
+ltr | in a fixed app bar | sideways | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | sticky | before | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | before | position: absolute: bar 624,134 read 624,134 ok
+ltr | sticky | before | display: none first: bar 624,134 read 624,134 ok
+ltr | sticky | before | position: absolute first, then fixed: bar 624,134 read 624,134 ok
+ltr | sticky | after | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | after | position: absolute: bar 624,134 read 624,134 ok
+ltr | sticky | after | display: none first: bar 624,134 read 624,134 ok
+ltr | sticky | after | position: absolute first, then fixed: bar 624,134 read 624,134 ok
+ltr | sticky | twice | as planned: bar 624,214 read 624,214 ok
+ltr | sticky | twice | position: absolute: bar 624,214 read 624,214 ok
+ltr | sticky | twice | display: none first: bar 624,214 read 624,214 ok
+ltr | sticky | twice | position: absolute first, then fixed: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | as planned: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | position: absolute: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | display: none first: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | position: absolute first, then fixed: bar 474,134 read 474,134 ok
+ltr | transformed | before | as planned: bar 620,210 read 600,200 WRONG
+ltr | transformed | before | position: absolute: bar 620,210 read 600,200 WRONG
+ltr | transformed | before | display: none first: bar 620,210 read 600,200 WRONG
+ltr | transformed | before | position: absolute first, then fixed: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | as planned: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | position: absolute: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | display: none first: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | position: absolute first, then fixed: bar 620,210 read 600,200 WRONG
+ltr | transformed | twice | as planned: bar 620,290 read 600,280 WRONG
+ltr | transformed | twice | position: absolute: bar 620,290 read 600,280 WRONG
+ltr | transformed | twice | display: none first: bar 620,290 read 600,280 WRONG
+ltr | transformed | twice | position: absolute first, then fixed: bar 620,290 read 600,280 WRONG
+ltr | transformed | sideways | as planned: bar 470,210 read 450,200 WRONG
+ltr | transformed | sideways | position: absolute: bar 470,210 read 450,200 WRONG
+ltr | transformed | sideways | display: none first: bar 470,210 read 450,200 WRONG
+ltr | transformed | sideways | position: absolute first, then fixed: bar 470,210 read 450,200 WRONG
+rtl | in the page | before | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | before | position: absolute: bar 600,200 read 600,200 ok
+rtl | in the page | before | display: none first: bar 600,200 read 600,200 ok
+rtl | in the page | before | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+rtl | in the page | after | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | after | position: absolute: bar 600,200 read 600,200 ok
+rtl | in the page | after | display: none first: bar 600,200 read 600,200 ok
+rtl | in the page | after | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+rtl | in the page | twice | as planned: bar 600,280 read 600,280 ok
+rtl | in the page | twice | position: absolute: bar 600,280 read 600,280 ok
+rtl | in the page | twice | display: none first: bar 600,280 read 600,280 ok
+rtl | in the page | twice | position: absolute first, then fixed: bar 600,280 read 600,280 ok
+rtl | in a pane | before | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | before | position: absolute: bar 500,50 read 500,50 ok
+rtl | in a pane | before | display: none first: bar 500,50 read 500,50 ok
+rtl | in a pane | before | position: absolute first, then fixed: bar 500,50 read 500,50 ok
+rtl | in a pane | after | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | after | position: absolute: bar 500,50 read 500,50 ok
+rtl | in a pane | after | display: none first: bar 500,50 read 500,50 ok
+rtl | in a pane | after | position: absolute first, then fixed: bar 500,50 read 500,50 ok
+rtl | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | position: absolute: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | display: none first: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | position: absolute first, then fixed: bar 500,170 read 500,170 ok
+rtl | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | position: absolute: bar 600,104 read 1139,3834 WRONG
+rtl | in a fixed app bar | before | display: none first: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | position: absolute: bar 600,104 read 1139,3834 WRONG
+rtl | in a fixed app bar | after | display: none first: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | position: absolute: bar 600,104 read 1139,3914 WRONG
+rtl | in a fixed app bar | twice | display: none first: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+rtl | sticky | before | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | position: absolute: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | display: none first: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | position: absolute first, then fixed: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | position: absolute: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | display: none first: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | position: absolute first, then fixed: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | as planned: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | position: absolute: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | display: none first: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | position: absolute first, then fixed: bar 1056,214 read 1056,214 ok
+rtl | transformed | before | as planned: bar 620,210 read 600,200 WRONG
+rtl | transformed | before | position: absolute: bar 620,210 read 600,200 WRONG
+rtl | transformed | before | display: none first: bar 620,210 read 600,200 WRONG
+rtl | transformed | before | position: absolute first, then fixed: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | as planned: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | position: absolute: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | display: none first: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | position: absolute first, then fixed: bar 620,210 read 600,200 WRONG
+rtl | transformed | twice | as planned: bar 620,290 read 600,280 WRONG
+rtl | transformed | twice | position: absolute: bar 620,290 read 600,280 WRONG
+rtl | transformed | twice | display: none first: bar 620,290 read 600,280 WRONG
+rtl | transformed | twice | position: absolute first, then fixed: bar 620,290 read 600,280 WRONG
+
+== webkit, the first form
+# Version/27.2 Safari/605.1.15
+ltr | in the page | before | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | before | position: absolute: bar 600,200 read 600,0 WRONG
+ltr | in the page | before | display: none first: bar 600,200 read 600,200 ok
+ltr | in the page | before | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+ltr | in the page | after | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | after | position: absolute: bar 600,200 read 600,0 WRONG
+ltr | in the page | after | display: none first: bar 600,200 read 600,200 ok
+ltr | in the page | after | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+ltr | in the page | twice | as planned: bar 600,280 read 600,280 ok
+ltr | in the page | twice | position: absolute: bar 600,280 read 600,160 WRONG
+ltr | in the page | twice | display: none first: bar 600,280 read 600,280 ok
+ltr | in the page | twice | position: absolute first, then fixed: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | as planned: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | position: absolute: bar 450,200 read 300,0 WRONG
+ltr | in the page | sideways | display: none first: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | position: absolute first, then fixed: bar 450,200 read 450,200 ok
+ltr | in a pane | before | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | before | position: absolute: bar 500,50 read 500,-150 WRONG
+ltr | in a pane | before | display: none first: bar 500,50 read 500,50 ok
+ltr | in a pane | before | position: absolute first, then fixed: bar 500,50 read 500,50 ok
+ltr | in a pane | after | as planned: bar 500,150 read 500,50 WRONG
+ltr | in a pane | after | position: absolute: bar 500,150 read 500,50 WRONG
+ltr | in a pane | after | display: none first: bar 500,150 read 500,50 WRONG
+ltr | in a pane | after | position: absolute first, then fixed: bar 500,150 read 500,150 ok
+ltr | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | position: absolute: bar 500,170 read 500,50 WRONG
+ltr | in a pane | twice | display: none first: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | position: absolute first, then fixed: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | as planned: bar 350,150 read 350,50 WRONG
+ltr | in a pane | sideways | position: absolute: bar 350,150 read 200,50 WRONG
+ltr | in a pane | sideways | display: none first: bar 350,150 read 350,50 WRONG
+ltr | in a pane | sideways | position: absolute first, then fixed: bar 350,150 read 350,150 ok
+ltr | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | position: absolute: bar 600,104 read 600,-96 WRONG
+ltr | in a fixed app bar | before | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | position: absolute: bar 600,104 read 600,-96 WRONG
+ltr | in a fixed app bar | after | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | position: absolute: bar 600,104 read 600,-16 WRONG
+ltr | in a fixed app bar | twice | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | position: absolute: bar 600,104 read 450,-96 WRONG
+ltr | in a fixed app bar | sideways | display: none first: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+ltr | sticky | before | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | before | position: absolute: bar 624,134 read 624,-66 WRONG
+ltr | sticky | before | display: none first: bar 624,134 read 624,134 ok
+ltr | sticky | before | position: absolute first, then fixed: bar 624,134 read 624,134 ok
+ltr | sticky | after | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | after | position: absolute: bar 624,134 read 624,-66 WRONG
+ltr | sticky | after | display: none first: bar 624,134 read 624,134 ok
+ltr | sticky | after | position: absolute first, then fixed: bar 624,134 read 624,134 ok
+ltr | sticky | twice | as planned: bar 624,214 read 624,214 ok
+ltr | sticky | twice | position: absolute: bar 624,214 read 624,94 WRONG
+ltr | sticky | twice | display: none first: bar 624,214 read 624,214 ok
+ltr | sticky | twice | position: absolute first, then fixed: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | as planned: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | position: absolute: bar 474,134 read 324,-66 WRONG
+ltr | sticky | sideways | display: none first: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | position: absolute first, then fixed: bar 474,134 read 474,134 ok
+ltr | transformed | before | as planned: bar 620,376 read 620,376 ok
+ltr | transformed | before | position: absolute: bar 620,210 read 620,10 WRONG
+ltr | transformed | before | display: none first: bar 620,210 read 620,210 ok
+ltr | transformed | before | position: absolute first, then fixed: bar 620,210 read 620,210 ok
+ltr | transformed | after | as planned: bar 620,210 read 620,210 ok
+ltr | transformed | after | position: absolute: bar 620,210 read 620,10 WRONG
+ltr | transformed | after | display: none first: bar 620,210 read 620,210 ok
+ltr | transformed | after | position: absolute first, then fixed: bar 620,210 read 620,210 ok
+ltr | transformed | twice | as planned: bar 620,290 read 620,290 ok
+ltr | transformed | twice | position: absolute: bar 620,290 read 620,170 WRONG
+ltr | transformed | twice | display: none first: bar 620,290 read 620,290 ok
+ltr | transformed | twice | position: absolute first, then fixed: bar 620,290 read 620,290 ok
+ltr | transformed | sideways | as planned: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | position: absolute: bar 470,210 read 320,10 WRONG
+ltr | transformed | sideways | display: none first: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | position: absolute first, then fixed: bar 470,210 read 470,210 ok
+rtl | in the page | before | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | before | position: absolute: bar 600,200 read 600,0 WRONG
+rtl | in the page | before | display: none first: bar 600,200 read 600,200 ok
+rtl | in the page | before | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+rtl | in the page | after | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | after | position: absolute: bar 600,200 read 600,0 WRONG
+rtl | in the page | after | display: none first: bar 600,200 read 600,200 ok
+rtl | in the page | after | position: absolute first, then fixed: bar 600,200 read 600,200 ok
+rtl | in the page | twice | as planned: bar 600,280 read 600,280 ok
+rtl | in the page | twice | position: absolute: bar 600,280 read 600,160 WRONG
+rtl | in the page | twice | display: none first: bar 600,280 read 600,280 ok
+rtl | in the page | twice | position: absolute first, then fixed: bar 600,280 read 600,280 ok
+rtl | in a pane | before | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | before | position: absolute: bar 500,50 read 500,-150 WRONG
+rtl | in a pane | before | display: none first: bar 500,50 read 500,50 ok
+rtl | in a pane | before | position: absolute first, then fixed: bar 500,50 read 500,50 ok
+rtl | in a pane | after | as planned: bar 500,150 read 500,50 WRONG
+rtl | in a pane | after | position: absolute: bar 500,150 read 500,50 WRONG
+rtl | in a pane | after | display: none first: bar 500,150 read 500,50 WRONG
+rtl | in a pane | after | position: absolute first, then fixed: bar 500,150 read 500,150 ok
+rtl | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | position: absolute: bar 500,170 read 500,50 WRONG
+rtl | in a pane | twice | display: none first: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | position: absolute first, then fixed: bar 500,170 read 500,170 ok
+rtl | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | position: absolute: bar 600,104 read 600,-96 WRONG
+rtl | in a fixed app bar | before | display: none first: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | position: absolute: bar 600,104 read 600,-96 WRONG
+rtl | in a fixed app bar | after | display: none first: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | position: absolute: bar 600,104 read 600,-16 WRONG
+rtl | in a fixed app bar | twice | display: none first: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | position: absolute first, then fixed: bar 600,104 read 600,104 ok
+rtl | sticky | before | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | position: absolute: bar 1056,134 read 1056,-66 WRONG
+rtl | sticky | before | display: none first: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | position: absolute first, then fixed: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | position: absolute: bar 1056,134 read 1056,-66 WRONG
+rtl | sticky | after | display: none first: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | position: absolute first, then fixed: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | as planned: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | position: absolute: bar 1056,214 read 1056,94 WRONG
+rtl | sticky | twice | display: none first: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | position: absolute first, then fixed: bar 1056,214 read 1056,214 ok
+rtl | transformed | before | as planned: bar 620,210 read 620,210 ok
+rtl | transformed | before | position: absolute: bar 620,210 read 620,10 WRONG
+rtl | transformed | before | display: none first: bar 620,210 read 620,210 ok
+rtl | transformed | before | position: absolute first, then fixed: bar 620,210 read 620,210 ok
+rtl | transformed | after | as planned: bar 620,210 read 620,210 ok
+rtl | transformed | after | position: absolute: bar 620,210 read 620,10 WRONG
+rtl | transformed | after | display: none first: bar 620,210 read 620,210 ok
+rtl | transformed | after | position: absolute first, then fixed: bar 620,210 read 620,210 ok
+rtl | transformed | twice | as planned: bar 620,290 read 620,290 ok
+rtl | transformed | twice | position: absolute: bar 620,290 read 620,170 WRONG
+rtl | transformed | twice | display: none first: bar 620,290 read 620,290 ok
+rtl | transformed | twice | position: absolute first, then fixed: bar 620,290 read 620,290 ok
+
+== chromium, the second form
+# Chrome/158.0.0.0 Safari/537.36
+ltr | in the page | before | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | before | width held: bar 600,200 read 600,200 ok
+ltr | in the page | after | as planned: bar 600,200 read 600,400 WRONG
+ltr | in the page | after | width held: bar 600,200 read 600,400 WRONG
+ltr | in the page | twice | as planned: bar 600,280 read 600,400 WRONG
+ltr | in the page | twice | width held: bar 600,280 read 600,400 WRONG
+ltr | in the page | sideways | as planned: bar 450,200 read 600,400 WRONG
+ltr | in the page | sideways | width held: bar 450,200 read 600,400 WRONG
+ltr | in the page | read between | as planned: bar 600,340 read 600,400 WRONG
+ltr | in the page | read between | width held: bar 600,340 read 600,400 WRONG
+ltr | in the page | reopened | as planned: bar 600,310 read 600,400 WRONG
+ltr | in the page | reopened | width held: bar 600,310 read 600,400 WRONG
+ltr | in a pane | before | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | before | width held: bar 500,50 read 500,50 ok
+ltr | in a pane | after | as planned: bar 500,50 read 500,350 WRONG
+ltr | in a pane | after | width held: bar 500,50 read 500,350 WRONG
+ltr | in a pane | twice | as planned: bar 500,170 read 500,350 WRONG
+ltr | in a pane | twice | width held: bar 500,170 read 500,350 WRONG
+ltr | in a pane | sideways | as planned: bar 350,50 read 500,350 WRONG
+ltr | in a pane | sideways | width held: bar 350,50 read 500,350 WRONG
+ltr | in a pane | read between | as planned: bar 500,260 read 500,350 WRONG
+ltr | in a pane | read between | width held: bar 500,260 read 500,350 WRONG
+ltr | in a pane | reopened | as planned: bar 500,215 read 500,350 WRONG
+ltr | in a pane | reopened | width held: bar 500,215 read 500,350 WRONG
+ltr | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | width held: bar 600,104 read 600,104 ok
+ltr | sticky | before | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | before | width held: bar 624,134 read 624,134 ok
+ltr | sticky | after | as planned: bar 624,134 read 624,334 WRONG
+ltr | sticky | after | width held: bar 624,134 read 624,334 WRONG
+ltr | sticky | twice | as planned: bar 624,214 read 624,334 WRONG
+ltr | sticky | twice | width held: bar 624,214 read 624,334 WRONG
+ltr | sticky | sideways | as planned: bar 474,134 read 624,334 WRONG
+ltr | sticky | sideways | width held: bar 474,134 read 624,334 WRONG
+ltr | sticky | read between | as planned: bar 624,274 read 624,334 WRONG
+ltr | sticky | read between | width held: bar 624,274 read 624,334 WRONG
+ltr | sticky | reopened | as planned: bar 624,244 read 624,334 WRONG
+ltr | sticky | reopened | width held: bar 624,244 read 624,334 WRONG
+ltr | transformed | before | as planned: bar 620,210 read 620,210 ok
+ltr | transformed | before | width held: bar 620,210 read 620,210 ok
+ltr | transformed | after | as planned: bar 620,210 read 620,410 WRONG
+ltr | transformed | after | width held: bar 620,210 read 620,410 WRONG
+ltr | transformed | twice | as planned: bar 620,290 read 620,410 WRONG
+ltr | transformed | twice | width held: bar 620,290 read 620,410 WRONG
+ltr | transformed | sideways | as planned: bar 470,210 read 620,410 WRONG
+ltr | transformed | sideways | width held: bar 470,210 read 620,410 WRONG
+ltr | transformed | read between | as planned: bar 620,350 read 620,410 WRONG
+ltr | transformed | read between | width held: bar 620,350 read 620,410 WRONG
+ltr | transformed | reopened | as planned: bar 620,320 read 620,410 WRONG
+ltr | transformed | reopened | width held: bar 620,320 read 620,410 WRONG
+rtl | in the page | before | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | before | width held: bar 600,200 read 600,200 ok
+rtl | in the page | after | as planned: bar 600,200 read 600,400 WRONG
+rtl | in the page | after | width held: bar 600,200 read 600,400 WRONG
+rtl | in the page | twice | as planned: bar 600,280 read 600,400 WRONG
+rtl | in the page | twice | width held: bar 600,280 read 600,400 WRONG
+rtl | in the page | read between | as planned: bar 600,340 read 600,400 WRONG
+rtl | in the page | read between | width held: bar 600,340 read 600,400 WRONG
+rtl | in the page | reopened | as planned: bar 600,310 read 600,400 WRONG
+rtl | in the page | reopened | width held: bar 600,310 read 600,400 WRONG
+rtl | in a pane | before | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | before | width held: bar 500,50 read 500,50 ok
+rtl | in a pane | after | as planned: bar 500,50 read 500,350 WRONG
+rtl | in a pane | after | width held: bar 500,50 read 500,350 WRONG
+rtl | in a pane | twice | as planned: bar 500,170 read 500,350 WRONG
+rtl | in a pane | twice | width held: bar 500,170 read 500,350 WRONG
+rtl | in a pane | read between | as planned: bar 500,260 read 500,350 WRONG
+rtl | in a pane | read between | width held: bar 500,260 read 500,350 WRONG
+rtl | in a pane | reopened | as planned: bar 500,215 read 500,350 WRONG
+rtl | in a pane | reopened | width held: bar 500,215 read 500,350 WRONG
+rtl | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | width held: bar 600,104 read 600,104 ok
+rtl | sticky | before | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | width held: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | as planned: bar 1056,134 read 1056,334 WRONG
+rtl | sticky | after | width held: bar 1056,134 read 1056,334 WRONG
+rtl | sticky | twice | as planned: bar 1056,214 read 1056,334 WRONG
+rtl | sticky | twice | width held: bar 1056,214 read 1056,334 WRONG
+rtl | sticky | read between | as planned: bar 1056,274 read 1056,334 WRONG
+rtl | sticky | read between | width held: bar 1056,274 read 1056,334 WRONG
+rtl | sticky | reopened | as planned: bar 1056,244 read 1056,334 WRONG
+rtl | sticky | reopened | width held: bar 1056,244 read 1056,334 WRONG
+rtl | transformed | before | as planned: bar 620,210 read 620,210 ok
+rtl | transformed | before | width held: bar 620,210 read 620,210 ok
+rtl | transformed | after | as planned: bar 620,210 read 620,410 WRONG
+rtl | transformed | after | width held: bar 620,210 read 620,410 WRONG
+rtl | transformed | twice | as planned: bar 620,290 read 620,410 WRONG
+rtl | transformed | twice | width held: bar 620,290 read 620,410 WRONG
+rtl | transformed | read between | as planned: bar 620,350 read 620,410 WRONG
+rtl | transformed | read between | width held: bar 620,350 read 620,410 WRONG
+rtl | transformed | reopened | as planned: bar 620,320 read 620,410 WRONG
+rtl | transformed | reopened | width held: bar 620,320 read 620,410 WRONG
+
+== firefox, the second form
+# Firefox/159.0
+ltr | in the page | before | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | before | width held: bar 600,200 read 600,200 ok
+ltr | in the page | after | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | after | width held: bar 600,200 read 600,200 ok
+ltr | in the page | twice | as planned: bar 600,280 read 600,280 ok
+ltr | in the page | twice | width held: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | as planned: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | width held: bar 450,200 read 450,200 ok
+ltr | in the page | read between | as planned: bar 600,340 read 600,340 ok
+ltr | in the page | read between | width held: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | as planned: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | width held: bar 600,310 read 600,310 ok
+ltr | in a pane | before | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | before | width held: bar 500,50 read 500,50 ok
+ltr | in a pane | after | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | after | width held: bar 500,50 read 500,50 ok
+ltr | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | width held: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | as planned: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | width held: bar 350,50 read 350,50 ok
+ltr | in a pane | read between | as planned: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | width held: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | as planned: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | width held: bar 500,215 read 500,215 ok
+ltr | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | width held: bar 600,104 read 600,104 ok
+ltr | sticky | before | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | before | width held: bar 624,134 read 624,134 ok
+ltr | sticky | after | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | after | width held: bar 624,134 read 624,134 ok
+ltr | sticky | twice | as planned: bar 624,214 read 624,214 ok
+ltr | sticky | twice | width held: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | as planned: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | width held: bar 474,134 read 474,134 ok
+ltr | sticky | read between | as planned: bar 624,274 read 624,274 ok
+ltr | sticky | read between | width held: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | as planned: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | width held: bar 624,244 read 624,244 ok
+ltr | transformed | before | as planned: bar 620,210 read 600,200 WRONG
+ltr | transformed | before | width held: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | as planned: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | width held: bar 620,210 read 600,200 WRONG
+ltr | transformed | twice | as planned: bar 620,290 read 600,280 WRONG
+ltr | transformed | twice | width held: bar 620,290 read 600,280 WRONG
+ltr | transformed | sideways | as planned: bar 470,210 read 450,200 WRONG
+ltr | transformed | sideways | width held: bar 470,210 read 450,200 WRONG
+ltr | transformed | read between | as planned: bar 620,350 read 600,340 WRONG
+ltr | transformed | read between | width held: bar 620,350 read 600,340 WRONG
+ltr | transformed | reopened | as planned: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened | width held: bar 620,320 read 600,310 WRONG
+rtl | in the page | before | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | before | width held: bar 600,200 read 600,200 ok
+rtl | in the page | after | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | after | width held: bar 600,200 read 600,200 ok
+rtl | in the page | twice | as planned: bar 600,280 read 600,280 ok
+rtl | in the page | twice | width held: bar 600,280 read 600,280 ok
+rtl | in the page | read between | as planned: bar 600,340 read 600,340 ok
+rtl | in the page | read between | width held: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | as planned: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | width held: bar 600,310 read 600,310 ok
+rtl | in a pane | before | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | before | width held: bar 500,50 read 500,50 ok
+rtl | in a pane | after | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | after | width held: bar 500,50 read 500,50 ok
+rtl | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | width held: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | as planned: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | width held: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | as planned: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | width held: bar 500,215 read 500,215 ok
+rtl | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | width held: bar 600,104 read 600,104 ok
+rtl | sticky | before | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | width held: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | width held: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | as planned: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | width held: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | as planned: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | width held: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | as planned: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | width held: bar 1056,244 read 1056,244 ok
+rtl | transformed | before | as planned: bar 620,210 read 600,200 WRONG
+rtl | transformed | before | width held: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | as planned: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | width held: bar 620,210 read 600,200 WRONG
+rtl | transformed | twice | as planned: bar 620,290 read 600,280 WRONG
+rtl | transformed | twice | width held: bar 620,290 read 600,280 WRONG
+rtl | transformed | read between | as planned: bar 620,350 read 600,340 WRONG
+rtl | transformed | read between | width held: bar 620,350 read 600,340 WRONG
+rtl | transformed | reopened | as planned: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened | width held: bar 620,320 read 600,310 WRONG
+
+== webkit, the second form
+# Version/27.2 Safari/605.1.15
+ltr | in the page | before | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | before | width held: bar 600,200 read 600,200 ok
+ltr | in the page | after | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | after | width held: bar 600,200 read 600,200 ok
+ltr | in the page | twice | as planned: bar 600,280 read 600,280 ok
+ltr | in the page | twice | width held: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | as planned: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | width held: bar 450,200 read 450,200 ok
+ltr | in the page | read between | as planned: bar 600,340 read 600,340 ok
+ltr | in the page | read between | width held: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | as planned: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | width held: bar 600,310 read 600,310 ok
+ltr | in a pane | before | as planned: bar 500,216 read 500,216 ok
+ltr | in a pane | before | width held: bar 500,50 read 500,50 ok
+ltr | in a pane | after | as planned: bar 500,150 read 500,50 WRONG
+ltr | in a pane | after | width held: bar 500,150 read 500,150 ok
+ltr | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | width held: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | as planned: bar 350,150 read 350,50 WRONG
+ltr | in a pane | sideways | width held: bar 350,150 read 350,50 WRONG
+ltr | in a pane | read between | as planned: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | width held: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | as planned: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | width held: bar 500,215 read 500,215 ok
+ltr | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | width held: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | width held: bar 600,104 read 600,104 ok
+ltr | sticky | before | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | before | width held: bar 624,134 read 624,134 ok
+ltr | sticky | after | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | after | width held: bar 624,134 read 624,134 ok
+ltr | sticky | twice | as planned: bar 624,214 read 624,214 ok
+ltr | sticky | twice | width held: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | as planned: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | width held: bar 474,134 read 474,134 ok
+ltr | sticky | read between | as planned: bar 624,274 read 624,274 ok
+ltr | sticky | read between | width held: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | as planned: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | width held: bar 624,244 read 624,244 ok
+ltr | transformed | before | as planned: bar 620,210 read 620,210 ok
+ltr | transformed | before | width held: bar 620,210 read 620,210 ok
+ltr | transformed | after | as planned: bar 620,210 read 620,210 ok
+ltr | transformed | after | width held: bar 620,210 read 620,210 ok
+ltr | transformed | twice | as planned: bar 620,290 read 620,290 ok
+ltr | transformed | twice | width held: bar 620,290 read 620,290 ok
+ltr | transformed | sideways | as planned: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | width held: bar 470,210 read 470,210 ok
+ltr | transformed | read between | as planned: bar 620,350 read 620,350 ok
+ltr | transformed | read between | width held: bar 620,350 read 620,350 ok
+ltr | transformed | reopened | as planned: bar 620,320 read 620,320 ok
+ltr | transformed | reopened | width held: bar 620,320 read 620,320 ok
+rtl | in the page | before | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | before | width held: bar 600,200 read 600,200 ok
+rtl | in the page | after | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | after | width held: bar 600,200 read 600,200 ok
+rtl | in the page | twice | as planned: bar 600,280 read 600,280 ok
+rtl | in the page | twice | width held: bar 600,280 read 600,280 ok
+rtl | in the page | read between | as planned: bar 600,340 read 600,340 ok
+rtl | in the page | read between | width held: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | as planned: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | width held: bar 600,310 read 600,310 ok
+rtl | in a pane | before | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | before | width held: bar 500,50 read 500,50 ok
+rtl | in a pane | after | as planned: bar 500,150 read 500,50 WRONG
+rtl | in a pane | after | width held: bar 500,150 read 500,50 WRONG
+rtl | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | width held: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | as planned: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | width held: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | as planned: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | width held: bar 500,215 read 500,215 ok
+rtl | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | width held: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | width held: bar 600,104 read 600,104 ok
+rtl | sticky | before | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | width held: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | width held: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | as planned: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | width held: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | as planned: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | width held: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | as planned: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | width held: bar 1056,244 read 1056,244 ok
+rtl | transformed | before | as planned: bar 620,376 read 620,376 ok
+rtl | transformed | before | width held: bar 620,210 read 620,210 ok
+rtl | transformed | after | as planned: bar 620,210 read 620,210 ok
+rtl | transformed | after | width held: bar 620,210 read 620,210 ok
+rtl | transformed | twice | as planned: bar 620,290 read 620,290 ok
+rtl | transformed | twice | width held: bar 620,290 read 620,290 ok
+rtl | transformed | read between | as planned: bar 620,350 read 620,350 ok
+rtl | transformed | read between | width held: bar 620,350 read 620,350 ok
+rtl | transformed | reopened | as planned: bar 620,320 read 620,320 ok
+rtl | transformed | reopened | width held: bar 620,320 read 620,320 ok

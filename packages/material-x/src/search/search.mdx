@@ -129,7 +129,7 @@ The page opens the view with `showModal()`, from the bar's `click` and from any 
 ## Layouts
 
 - Omitted, `layout` gives a full-screen view, which fills the window. Material uses it in compact windows.
-- `layout="docked"` docks the view on the bar, under a scrim. Material uses it in medium and expanded windows. The view covers the top of its anchor, centred on it, between 360px and 720px wide, and its results scroll below.
+- `layout="docked"` docks the view on the bar, under a scrim. Material uses it in medium and expanded windows. The view covers the top of its anchor, centred on it, between 360px and 720px wide, and its results scroll below. Where the anchor is at an edge of the window or scrolled away, the view moves to stay whole in the window. It stays in place while the page scrolls under it.
 - The view states no breakpoint. The page sets `layout` by its own window size class:
 
 <Source code={layoutSnippet} language="js" />

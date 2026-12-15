@@ -1,0 +1,349 @@
+Readings of a docked view's anchor, read again after the page scrolled, for #770.
+Read 2026-12-15 on material-x/search-view-window-1, with the implementation of the plan's Design over 07cf6d937.
+The probe is ../probes/repeated-read.browser.test.ts.txt. It was copied to packages/material-x/tests/search/ and run once per engine with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. The window is 1280x720.
+Each line: the page's direction, the bar, when the page scrolled, the way of the read; then the bar's centre and top, and those read.
+before: the page scrolled, then the view opened. after: the view opened, then the page scrolled. twice: it scrolled again.
+sideways: it scrolled in both axes. read between: a read, then one more scroll.
+reopened: scrolled, closed, scrolled and opened again, the last three in one task.
+WebKit's lines with "in a pane" vary between runs: an earlier run of "before" read the bar at 50 and not at 216. Why wasn't read.
+
+== chromium
+# Chrome/158.0.0.0 Safari/537.36
+ltr | in the page | before | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | before | a new element for each read: bar 600,200 read 600,200 ok
+ltr | in the page | after | as planned: bar 600,200 read 600,400 WRONG
+ltr | in the page | after | a new element for each read: bar 600,200 read 600,200 ok
+ltr | in the page | twice | as planned: bar 600,280 read 600,400 WRONG
+ltr | in the page | twice | a new element for each read: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | as planned: bar 450,200 read 600,400 WRONG
+ltr | in the page | sideways | a new element for each read: bar 450,200 read 450,200 ok
+ltr | in the page | read between | as planned: bar 600,340 read 600,400 WRONG
+ltr | in the page | read between | a new element for each read: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | as planned: bar 600,310 read 600,400 WRONG
+ltr | in the page | reopened | a new element for each read: bar 600,310 read 600,310 ok
+ltr | in a pane | before | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | before | a new element for each read: bar 500,50 read 500,50 ok
+ltr | in a pane | after | as planned: bar 500,50 read 500,350 WRONG
+ltr | in a pane | after | a new element for each read: bar 500,50 read 500,50 ok
+ltr | in a pane | twice | as planned: bar 500,170 read 500,350 WRONG
+ltr | in a pane | twice | a new element for each read: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | as planned: bar 350,50 read 500,350 WRONG
+ltr | in a pane | sideways | a new element for each read: bar 350,50 read 350,50 ok
+ltr | in a pane | read between | as planned: bar 500,260 read 500,350 WRONG
+ltr | in a pane | read between | a new element for each read: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | as planned: bar 500,215 read 500,350 WRONG
+ltr | in a pane | reopened | a new element for each read: bar 500,215 read 500,215 ok
+ltr | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a new element for each read: bar 600,104 read 600,104 ok
+ltr | sticky | before | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | before | a new element for each read: bar 624,134 read 624,134 ok
+ltr | sticky | after | as planned: bar 624,134 read 624,334 WRONG
+ltr | sticky | after | a new element for each read: bar 624,134 read 624,134 ok
+ltr | sticky | twice | as planned: bar 624,214 read 624,334 WRONG
+ltr | sticky | twice | a new element for each read: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | as planned: bar 474,134 read 624,334 WRONG
+ltr | sticky | sideways | a new element for each read: bar 474,134 read 474,134 ok
+ltr | sticky | read between | as planned: bar 624,274 read 624,334 WRONG
+ltr | sticky | read between | a new element for each read: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | as planned: bar 624,244 read 624,334 WRONG
+ltr | sticky | reopened | a new element for each read: bar 624,244 read 624,244 ok
+ltr | transformed | before | as planned: bar 620,210 read 620,210 ok
+ltr | transformed | before | a new element for each read: bar 620,210 read 620,210 ok
+ltr | transformed | after | as planned: bar 620,210 read 620,410 WRONG
+ltr | transformed | after | a new element for each read: bar 620,210 read 620,210 ok
+ltr | transformed | twice | as planned: bar 620,290 read 620,410 WRONG
+ltr | transformed | twice | a new element for each read: bar 620,290 read 620,290 ok
+ltr | transformed | sideways | as planned: bar 470,210 read 620,410 WRONG
+ltr | transformed | sideways | a new element for each read: bar 470,210 read 470,210 ok
+ltr | transformed | read between | as planned: bar 620,350 read 620,410 WRONG
+ltr | transformed | read between | a new element for each read: bar 620,350 read 620,350 ok
+ltr | transformed | reopened | as planned: bar 620,320 read 620,410 WRONG
+ltr | transformed | reopened | a new element for each read: bar 620,320 read 620,320 ok
+rtl | in the page | before | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | before | a new element for each read: bar 600,200 read 600,200 ok
+rtl | in the page | after | as planned: bar 600,200 read 600,400 WRONG
+rtl | in the page | after | a new element for each read: bar 600,200 read 600,200 ok
+rtl | in the page | twice | as planned: bar 600,280 read 600,400 WRONG
+rtl | in the page | twice | a new element for each read: bar 600,280 read 600,280 ok
+rtl | in the page | read between | as planned: bar 600,340 read 600,400 WRONG
+rtl | in the page | read between | a new element for each read: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | as planned: bar 600,310 read 600,400 WRONG
+rtl | in the page | reopened | a new element for each read: bar 600,310 read 600,310 ok
+rtl | in a pane | before | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | before | a new element for each read: bar 500,50 read 500,50 ok
+rtl | in a pane | after | as planned: bar 500,50 read 500,350 WRONG
+rtl | in a pane | after | a new element for each read: bar 500,50 read 500,50 ok
+rtl | in a pane | twice | as planned: bar 500,170 read 500,350 WRONG
+rtl | in a pane | twice | a new element for each read: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | as planned: bar 500,260 read 500,350 WRONG
+rtl | in a pane | read between | a new element for each read: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | as planned: bar 500,215 read 500,350 WRONG
+rtl | in a pane | reopened | a new element for each read: bar 500,215 read 500,215 ok
+rtl | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a new element for each read: bar 600,104 read 600,104 ok
+rtl | sticky | before | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | a new element for each read: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | as planned: bar 1056,134 read 1056,334 WRONG
+rtl | sticky | after | a new element for each read: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | as planned: bar 1056,214 read 1056,334 WRONG
+rtl | sticky | twice | a new element for each read: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | as planned: bar 1056,274 read 1056,334 WRONG
+rtl | sticky | read between | a new element for each read: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | as planned: bar 1056,244 read 1056,334 WRONG
+rtl | sticky | reopened | a new element for each read: bar 1056,244 read 1056,244 ok
+rtl | transformed | before | as planned: bar 620,210 read 620,210 ok
+rtl | transformed | before | a new element for each read: bar 620,210 read 620,210 ok
+rtl | transformed | after | as planned: bar 620,210 read 620,410 WRONG
+rtl | transformed | after | a new element for each read: bar 620,210 read 620,210 ok
+rtl | transformed | twice | as planned: bar 620,290 read 620,410 WRONG
+rtl | transformed | twice | a new element for each read: bar 620,290 read 620,290 ok
+rtl | transformed | read between | as planned: bar 620,350 read 620,410 WRONG
+rtl | transformed | read between | a new element for each read: bar 620,350 read 620,350 ok
+rtl | transformed | reopened | as planned: bar 620,320 read 620,410 WRONG
+rtl | transformed | reopened | a new element for each read: bar 620,320 read 620,320 ok
+
+== firefox
+# Firefox/159.0
+ltr | in the page | before | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | before | a new element for each read: bar 600,200 read 600,200 ok
+ltr | in the page | after | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | after | a new element for each read: bar 600,200 read 600,200 ok
+ltr | in the page | twice | as planned: bar 600,280 read 600,280 ok
+ltr | in the page | twice | a new element for each read: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | as planned: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | a new element for each read: bar 450,200 read 450,200 ok
+ltr | in the page | read between | as planned: bar 600,340 read 600,340 ok
+ltr | in the page | read between | a new element for each read: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | as planned: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | a new element for each read: bar 600,310 read 600,310 ok
+ltr | in a pane | before | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | before | a new element for each read: bar 500,50 read 500,50 ok
+ltr | in a pane | after | as planned: bar 500,50 read 500,50 ok
+ltr | in a pane | after | a new element for each read: bar 500,50 read 500,50 ok
+ltr | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | a new element for each read: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | as planned: bar 350,50 read 350,50 ok
+ltr | in a pane | sideways | a new element for each read: bar 350,50 read 350,50 ok
+ltr | in a pane | read between | as planned: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | a new element for each read: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | as planned: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | a new element for each read: bar 500,215 read 500,215 ok
+ltr | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a new element for each read: bar 600,104 read 600,104 ok
+ltr | sticky | before | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | before | a new element for each read: bar 624,134 read 624,134 ok
+ltr | sticky | after | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | after | a new element for each read: bar 624,134 read 624,134 ok
+ltr | sticky | twice | as planned: bar 624,214 read 624,214 ok
+ltr | sticky | twice | a new element for each read: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | as planned: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | a new element for each read: bar 474,134 read 474,134 ok
+ltr | sticky | read between | as planned: bar 624,274 read 624,274 ok
+ltr | sticky | read between | a new element for each read: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | as planned: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | a new element for each read: bar 624,244 read 624,244 ok
+ltr | transformed | before | as planned: bar 620,210 read 600,200 WRONG
+ltr | transformed | before | a new element for each read: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | as planned: bar 620,210 read 600,200 WRONG
+ltr | transformed | after | a new element for each read: bar 620,210 read 600,200 WRONG
+ltr | transformed | twice | as planned: bar 620,290 read 600,280 WRONG
+ltr | transformed | twice | a new element for each read: bar 620,290 read 600,280 WRONG
+ltr | transformed | sideways | as planned: bar 470,210 read 450,200 WRONG
+ltr | transformed | sideways | a new element for each read: bar 470,210 read 450,200 WRONG
+ltr | transformed | read between | as planned: bar 620,350 read 600,340 WRONG
+ltr | transformed | read between | a new element for each read: bar 620,350 read 600,340 WRONG
+ltr | transformed | reopened | as planned: bar 620,320 read 600,310 WRONG
+ltr | transformed | reopened | a new element for each read: bar 620,320 read 600,310 WRONG
+rtl | in the page | before | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | before | a new element for each read: bar 600,200 read 600,200 ok
+rtl | in the page | after | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | after | a new element for each read: bar 600,200 read 600,200 ok
+rtl | in the page | twice | as planned: bar 600,280 read 600,280 ok
+rtl | in the page | twice | a new element for each read: bar 600,280 read 600,280 ok
+rtl | in the page | read between | as planned: bar 600,340 read 600,340 ok
+rtl | in the page | read between | a new element for each read: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | as planned: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | a new element for each read: bar 600,310 read 600,310 ok
+rtl | in a pane | before | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | before | a new element for each read: bar 500,50 read 500,50 ok
+rtl | in a pane | after | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | after | a new element for each read: bar 500,50 read 500,50 ok
+rtl | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | a new element for each read: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | as planned: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | a new element for each read: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | as planned: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | a new element for each read: bar 500,215 read 500,215 ok
+rtl | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a new element for each read: bar 600,104 read 600,104 ok
+rtl | sticky | before | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | a new element for each read: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a new element for each read: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | as planned: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | a new element for each read: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | as planned: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | a new element for each read: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | as planned: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | a new element for each read: bar 1056,244 read 1056,244 ok
+rtl | transformed | before | as planned: bar 620,210 read 600,200 WRONG
+rtl | transformed | before | a new element for each read: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | as planned: bar 620,210 read 600,200 WRONG
+rtl | transformed | after | a new element for each read: bar 620,210 read 600,200 WRONG
+rtl | transformed | twice | as planned: bar 620,290 read 600,280 WRONG
+rtl | transformed | twice | a new element for each read: bar 620,290 read 600,280 WRONG
+rtl | transformed | read between | as planned: bar 620,350 read 600,340 WRONG
+rtl | transformed | read between | a new element for each read: bar 620,350 read 600,340 WRONG
+rtl | transformed | reopened | as planned: bar 620,320 read 600,310 WRONG
+rtl | transformed | reopened | a new element for each read: bar 620,320 read 600,310 WRONG
+
+== webkit
+# Version/27.2 Safari/605.1.15
+ltr | in the page | before | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | before | a new element for each read: bar 600,200 read 600,200 ok
+ltr | in the page | after | as planned: bar 600,200 read 600,200 ok
+ltr | in the page | after | a new element for each read: bar 600,200 read 600,200 ok
+ltr | in the page | twice | as planned: bar 600,280 read 600,280 ok
+ltr | in the page | twice | a new element for each read: bar 600,280 read 600,280 ok
+ltr | in the page | sideways | as planned: bar 450,200 read 450,200 ok
+ltr | in the page | sideways | a new element for each read: bar 450,200 read 450,200 ok
+ltr | in the page | read between | as planned: bar 600,340 read 600,340 ok
+ltr | in the page | read between | a new element for each read: bar 600,340 read 600,340 ok
+ltr | in the page | reopened | as planned: bar 600,310 read 600,310 ok
+ltr | in the page | reopened | a new element for each read: bar 600,310 read 600,310 ok
+ltr | in a pane | before | as planned: bar 500,216 read 500,216 ok
+ltr | in a pane | before | a new element for each read: bar 500,50 read 500,50 ok
+ltr | in a pane | after | as planned: bar 500,150 read 500,50 WRONG
+ltr | in a pane | after | a new element for each read: bar 500,150 read 500,150 ok
+ltr | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+ltr | in a pane | twice | a new element for each read: bar 500,170 read 500,170 ok
+ltr | in a pane | sideways | as planned: bar 350,150 read 350,50 WRONG
+ltr | in a pane | sideways | a new element for each read: bar 350,150 read 350,150 ok
+ltr | in a pane | read between | as planned: bar 500,260 read 500,260 ok
+ltr | in a pane | read between | a new element for each read: bar 500,260 read 500,260 ok
+ltr | in a pane | reopened | as planned: bar 500,215 read 500,215 ok
+ltr | in a pane | reopened | a new element for each read: bar 500,215 read 500,215 ok
+ltr | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | before | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | after | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | twice | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | sideways | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | read between | a new element for each read: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+ltr | in a fixed app bar | reopened | a new element for each read: bar 600,104 read 600,104 ok
+ltr | sticky | before | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | before | a new element for each read: bar 624,134 read 624,134 ok
+ltr | sticky | after | as planned: bar 624,134 read 624,134 ok
+ltr | sticky | after | a new element for each read: bar 624,134 read 624,134 ok
+ltr | sticky | twice | as planned: bar 624,214 read 624,214 ok
+ltr | sticky | twice | a new element for each read: bar 624,214 read 624,214 ok
+ltr | sticky | sideways | as planned: bar 474,134 read 474,134 ok
+ltr | sticky | sideways | a new element for each read: bar 474,134 read 474,134 ok
+ltr | sticky | read between | as planned: bar 624,274 read 624,274 ok
+ltr | sticky | read between | a new element for each read: bar 624,274 read 624,274 ok
+ltr | sticky | reopened | as planned: bar 624,244 read 624,244 ok
+ltr | sticky | reopened | a new element for each read: bar 624,244 read 624,244 ok
+ltr | transformed | before | as planned: bar 620,210 read 620,210 ok
+ltr | transformed | before | a new element for each read: bar 620,210 read 620,210 ok
+ltr | transformed | after | as planned: bar 620,210 read 620,210 ok
+ltr | transformed | after | a new element for each read: bar 620,210 read 620,210 ok
+ltr | transformed | twice | as planned: bar 620,290 read 620,290 ok
+ltr | transformed | twice | a new element for each read: bar 620,290 read 620,290 ok
+ltr | transformed | sideways | as planned: bar 470,210 read 470,210 ok
+ltr | transformed | sideways | a new element for each read: bar 470,210 read 470,210 ok
+ltr | transformed | read between | as planned: bar 620,350 read 620,350 ok
+ltr | transformed | read between | a new element for each read: bar 620,350 read 620,350 ok
+ltr | transformed | reopened | as planned: bar 620,320 read 620,320 ok
+ltr | transformed | reopened | a new element for each read: bar 620,320 read 620,320 ok
+rtl | in the page | before | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | before | a new element for each read: bar 600,366 read 600,366 ok
+rtl | in the page | after | as planned: bar 600,200 read 600,200 ok
+rtl | in the page | after | a new element for each read: bar 600,200 read 600,200 ok
+rtl | in the page | twice | as planned: bar 600,280 read 600,280 ok
+rtl | in the page | twice | a new element for each read: bar 600,280 read 600,280 ok
+rtl | in the page | read between | as planned: bar 600,340 read 600,340 ok
+rtl | in the page | read between | a new element for each read: bar 600,340 read 600,340 ok
+rtl | in the page | reopened | as planned: bar 600,310 read 600,310 ok
+rtl | in the page | reopened | a new element for each read: bar 600,310 read 600,310 ok
+rtl | in a pane | before | as planned: bar 500,50 read 500,50 ok
+rtl | in a pane | before | a new element for each read: bar 500,50 read 500,50 ok
+rtl | in a pane | after | as planned: bar 500,150 read 500,50 WRONG
+rtl | in a pane | after | a new element for each read: bar 500,150 read 500,150 ok
+rtl | in a pane | twice | as planned: bar 500,170 read 500,170 ok
+rtl | in a pane | twice | a new element for each read: bar 500,170 read 500,170 ok
+rtl | in a pane | read between | as planned: bar 500,260 read 500,260 ok
+rtl | in a pane | read between | a new element for each read: bar 500,260 read 500,260 ok
+rtl | in a pane | reopened | as planned: bar 500,215 read 500,215 ok
+rtl | in a pane | reopened | a new element for each read: bar 500,215 read 500,215 ok
+rtl | in a fixed app bar | before | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | before | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | after | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | twice | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | read between | a new element for each read: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | as planned: bar 600,104 read 600,104 ok
+rtl | in a fixed app bar | reopened | a new element for each read: bar 600,104 read 600,104 ok
+rtl | sticky | before | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | before | a new element for each read: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | as planned: bar 1056,134 read 1056,134 ok
+rtl | sticky | after | a new element for each read: bar 1056,134 read 1056,134 ok
+rtl | sticky | twice | as planned: bar 1056,214 read 1056,214 ok
+rtl | sticky | twice | a new element for each read: bar 1056,214 read 1056,214 ok
+rtl | sticky | read between | as planned: bar 1056,274 read 1056,274 ok
+rtl | sticky | read between | a new element for each read: bar 1056,274 read 1056,274 ok
+rtl | sticky | reopened | as planned: bar 1056,244 read 1056,244 ok
+rtl | sticky | reopened | a new element for each read: bar 1056,244 read 1056,244 ok
+rtl | transformed | before | as planned: bar 620,210 read 620,210 ok
+rtl | transformed | before | a new element for each read: bar 620,210 read 620,210 ok
+rtl | transformed | after | as planned: bar 620,210 read 620,210 ok
+rtl | transformed | after | a new element for each read: bar 620,210 read 620,210 ok
+rtl | transformed | twice | as planned: bar 620,290 read 620,290 ok
+rtl | transformed | twice | a new element for each read: bar 620,290 read 620,290 ok
+rtl | transformed | read between | as planned: bar 620,350 read 620,350 ok
+rtl | transformed | read between | a new element for each read: bar 620,350 read 620,350 ok
+rtl | transformed | reopened | as planned: bar 620,320 read 620,320 ok
+rtl | transformed | reopened | a new element for each read: bar 620,320 read 620,320 ok

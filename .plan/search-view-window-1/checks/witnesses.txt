@@ -1,0 +1,228 @@
+Readings of tests/search/search-view-window.browser.test.ts at each mutation of src/search, for #770.
+Read 2026-12-15 on material-x/search-view-window-1, with the implementation over 07cf6d937, one engine at a time.
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts tests/search/search-view-window.browser.test.ts --reporter=json
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux.
+Each entry: the mutation, the engine, the rows that passed of all, then each row that failed. The first is the source as at 07cf6d937.
+
+as at 07cf6d937 | chromium: 10/34
+  mx-search-view docked in the window, ltr should be whole with the anchor below the window
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, ltr should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, ltr should be whole with the anchor at the bottom
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, ltr should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked in the window, rtl should be whole with the anchor below the window
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, rtl should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, rtl should be whole with the anchor at the bottom
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, rtl should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked with changing results should be whole in the window with 30 results
+  mx-search-view docked while the page scrolls should stay in place when the page scrolls its anchor out of the window
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+  mx-search-view docked while the page scrolls should leave the page’s scroll position when it opens
+  mx-search-view docked while the page scrolls should leave the page’s scroll position when it closes
+  mx-search-view docked again while it is open should be whole in the window when layout docks a full-screen view
+  mx-search-view docked again while it is open should stay in place while the page scrolls after layout docks it
+  mx-search-view docked again while it is open should take its place at a resize after it shows, when it opened hidden
+as at 07cf6d937 | firefox: 10/34
+  mx-search-view docked in the window, ltr should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, ltr should be whole with the anchor below the window
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, ltr should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, ltr should be whole with the anchor at the bottom
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, ltr should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked in the window, rtl should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, rtl should be whole with the anchor below the window
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, rtl should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, rtl should be whole with the anchor at the bottom
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, rtl should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked with changing results should be whole in the window with 30 results
+  mx-search-view docked while the page scrolls should stay in place when the page scrolls its anchor out of the window
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+  mx-search-view docked again while it is open should be whole in the window when layout docks a full-screen view
+  mx-search-view docked again while it is open should stay in place while the page scrolls after layout docks it
+  mx-search-view docked again while it is open should take its place at a resize after it shows, when it opened hidden
+as at 07cf6d937 | webkit: 8/34
+  mx-search-view docked in the window, ltr should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, ltr should be whole with the anchor below the window
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, ltr should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, ltr should be whole with the anchor at the bottom
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, ltr should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked in the window, rtl should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, rtl should be whole with the anchor below the window
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, rtl should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, rtl should be whole with the anchor at the bottom
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, rtl should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked with changing results should be whole in the window with 30 results
+  mx-search-view docked while the page scrolls should stay in place when the page scrolls its anchor out of the window
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+  mx-search-view docked while the page scrolls should leave the page’s scroll position when it opens
+  mx-search-view docked while the page scrolls should leave the page’s scroll position when it closes
+  mx-search-view docked again while it is open should be whole in the window when layout docks a full-screen view
+  mx-search-view docked again while it is open should stay in place while the page scrolls after layout docks it
+  mx-search-view docked again while it is open should take its place at a resize after it shows, when it opened hidden
+unmutated | chromium: 34/34
+unmutated | firefox: 34/34
+unmutated | webkit: 34/34
+the insets without bounds | chromium: 16/34
+  mx-search-view docked in the window, ltr should be whole with the anchor below the window
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, ltr should be whole with the anchor at the bottom
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, ltr should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked in the window, rtl should be whole with the anchor below the window
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, rtl should be whole with the anchor at the bottom
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, rtl should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked while the page scrolls should leave the page’s scroll position when it opens
+  mx-search-view docked while the page scrolls should leave the page’s scroll position when it closes
+  mx-search-view docked again while it is open should be whole in the window when layout docks a full-screen view
+  mx-search-view docked again while it is open should take its place at a resize after it shows, when it opened hidden
+the insets without bounds | firefox: 16/34
+  mx-search-view docked in the window, ltr should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, ltr should be whole with the anchor below the window
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, ltr should be whole with the anchor at the bottom
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, ltr should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked in the window, rtl should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, rtl should be whole with the anchor below the window
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, rtl should be whole with the anchor at the bottom
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, rtl should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked again while it is open should be whole in the window when layout docks a full-screen view
+  mx-search-view docked again while it is open should take its place at a resize after it shows, when it opened hidden
+the insets without bounds | webkit: 16/34
+  mx-search-view docked in the window, ltr should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, ltr should be whole with the anchor below the window
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, ltr should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, ltr should be whole with the anchor at the bottom
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, ltr should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, ltr should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked in the window, rtl should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, rtl should be whole with the anchor below the window
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the left
+  mx-search-view docked in the window, rtl should be whole with the anchor 8px from the right
+  mx-search-view docked in the window, rtl should be whole with the anchor at the bottom
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s left edge
+  mx-search-view docked in the window, rtl should move a view wider than its anchor no further than the window’s right edge
+  mx-search-view docked in the window, rtl should move a view with an anchor at the bottom no further than the window’s bottom
+  mx-search-view docked again while it is open should be whole in the window when layout docks a full-screen view
+  mx-search-view docked again while it is open should take its place at a resize after it shows, when it opened hidden
+the place never read | chromium: 28/34
+  mx-search-view docked in the window, ltr should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, rtl should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked with changing results should be whole in the window with 30 results
+  mx-search-view docked while the page scrolls should stay in place when the page scrolls its anchor out of the window
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+  mx-search-view docked again while it is open should stay in place while the page scrolls after layout docks it
+the place never read | firefox: 22/34
+  mx-search-view docked in the window, ltr should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, ltr should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, ltr should cover the top of an anchor in the window of a scrolled page, centred on it
+  mx-search-view docked in the window, rtl should be whole with the anchor scrolled out above
+  mx-search-view docked in the window, rtl should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, rtl should cover the top of an anchor in the window of a scrolled page, centred on it
+  mx-search-view docked with changing results should be whole in the window with 30 results
+  mx-search-view docked while the page scrolls should stay in place when the page scrolls its anchor out of the window
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+  mx-search-view docked again while it is open should be whole in the window when layout docks a full-screen view
+  mx-search-view docked again while it is open should stay in place while the page scrolls after layout docks it
+  mx-search-view docked again while it is open should take its place at a resize after it shows, when it opened hidden
+the place never read | webkit: 28/34
+  mx-search-view docked in the window, ltr should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, rtl should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked with changing results should be whole in the window with 30 results
+  mx-search-view docked while the page scrolls should stay in place when the page scrolls its anchor out of the window
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+  mx-search-view docked again while it is open should stay in place while the page scrolls after layout docks it
+the height not limited by the room | chromium: 31/34
+  mx-search-view docked in the window, ltr should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, rtl should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked with changing results should be whole in the window with 30 results
+the height not limited by the room | firefox: 31/34
+  mx-search-view docked in the window, ltr should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, rtl should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked with changing results should be whole in the window with 30 results
+the height not limited by the room | webkit: 31/34
+  mx-search-view docked in the window, ltr should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked in the window, rtl should be whole with the anchor in the middle, under 30 results
+  mx-search-view docked with changing results should be whole in the window with 30 results
+no read at a resize | chromium: 33/34
+  mx-search-view docked again while it is open should centre the header on its anchor after the window narrows
+no read at a resize | firefox: 32/34
+  mx-search-view docked again while it is open should centre the header on its anchor after the window narrows
+  mx-search-view docked again while it is open should take its place at a resize after it shows, when it opened hidden
+no read at a resize | webkit: 33/34
+  mx-search-view docked again while it is open should centre the header on its anchor after the window narrows
+no read when layout docks | chromium: 33/34
+  mx-search-view docked again while it is open should stay in place while the page scrolls after layout docks it
+no read when layout docks | firefox: 32/34
+  mx-search-view docked again while it is open should be whole in the window when layout docks a full-screen view
+  mx-search-view docked again while it is open should stay in place while the page scrolls after layout docks it
+no read when layout docks | webkit: 33/34
+  mx-search-view docked again while it is open should stay in place while the page scrolls after layout docks it
+the unbounded style while showModal() focuses | chromium: 31/34
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+  mx-search-view docked while the page scrolls should leave the page’s scroll position when it opens
+  mx-search-view docked while the page scrolls should leave the page’s scroll position when it closes
+the unbounded style while showModal() focuses | firefox: 33/34
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+the unbounded style while showModal() focuses | webkit: 33/34
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+an open view read again by showModal() | chromium: 34/34
+an open view read again by showModal() | firefox: 33/34
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+an open view read again by showModal() | webkit: 33/34
+  mx-search-view docked while the page scrolls should stay in place when the page opens it again while it is open
+the listener kept after a removal | chromium: 33/34
+  mx-search-view docked again while it is open should not read its place at a resize after the page removes it
+the listener kept after a removal | firefox: 33/34
+  mx-search-view docked again while it is open should not read its place at a resize after the page removes it
+the listener kept after a removal | webkit: 33/34
+  mx-search-view docked again while it is open should not read its place at a resize after the page removes it
+a view without a box read | chromium: 33/34
+  mx-search-view docked again while it is open should keep the place that it had when it opens again hidden
+a view without a box read | firefox: 33/34
+  mx-search-view docked again while it is open should keep the place that it had when it opens again hidden
+a view without a box read | webkit: 33/34
+  mx-search-view docked again while it is open should keep the place that it had when it opens again hidden
+
+Sizes after Brotli, in bytes: aube exec just size --json, after aube exec just build in packages/core, on one machine, one after the other.
+row                  07cf6d937  this branch  difference
+search/search-bar         3866         3864          -2
+search/search-view        4234         4465         231
+complete                 54717        54877         160
+The other 53 rows differ by -50 to 25 bytes, with no change of their sources. Why wasn't read.

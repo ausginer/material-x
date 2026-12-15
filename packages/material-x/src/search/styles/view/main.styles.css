@@ -3,7 +3,8 @@
  * the results, which scroll while the header stays. Full-screen, the view
  * fills the window and the bar sits in the middle of the header. Docked, the
  * header covers the page's anchor, centred on it, and widens on each side by
- * the bar's margin less the view's.
+ * the bar's margin less the view's. Where the window has no room there, the
+ * view moves no further than it needs to be whole in the window.
  */
 :host {
   --_shape-full: calc(var(--_height) / 2);
@@ -147,17 +148,53 @@
       var(--_docked-container-max-width)
     );
 
-    inset: auto;
-    inset-block-start: anchor(top);
     /*
      * A physical inset from the anchor's centre places the view in either
      * direction. Firefox places a right-to-left `justify-self: anchor-center`
      * box off the window.
      */
-    left: calc(anchor(center) - var(--_docked-inline-size) / 2);
+    --_docked-left: calc(anchor(center) - var(--_docked-inline-size) / 2);
+    --_docked-max-top: calc(100% - var(--_docked-container-min-height));
+
+    inset: auto;
+    /*
+     * The view reads the anchor's place into `--_anchored-top` and
+     * `--_anchored-left`. `anchor()` places the view until the first read.
+     */
+    inset-block-start: clamp(
+      0px,
+      var(--_anchored-top, anchor(top)),
+      var(--_docked-max-top)
+    );
+    left: clamp(
+      0px,
+      var(--_anchored-left, var(--_docked-left)),
+      100% - var(--_docked-inline-size)
+    );
     inline-size: var(--_docked-inline-size);
     min-block-size: var(--_docked-container-min-height);
-    max-block-size: calc(100dvh * 2 / 3);
+    /*
+     * Two thirds of the window, or the room below the view's top where that is
+     * less. The division is outside `min()`, because Firefox rounds two thirds
+     * of the window down inside it.
+     */
+    max-block-size: calc(
+      min(
+          200dvh,
+          (
+              100% -
+                clamp(0px, var(--_anchored-top, 0px), var(--_docked-max-top))
+            ) *
+            3
+        ) /
+        3
+    );
+  }
+
+  /* The anchor's own place, for the view to read. It is never painted. */
+  .host.measuring {
+    inset-block-start: anchor(top);
+    left: var(--_docked-left);
   }
 
   .host::backdrop {
@@ -201,7 +238,11 @@
  * declaration of the element stands above the layer (#217). */
 @layer {
   :host {
+    --_anchored-left: initial;
+    --_anchored-top: initial;
     --_docked-inline-size: initial;
+    --_docked-left: initial;
+    --_docked-max-top: initial;
     --_height: initial;
     --_shape: initial;
   }
