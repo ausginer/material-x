@@ -1,0 +1,227 @@
+// Probe for #428 and #774: what a second press on the anchor of an open mx-menu
+// does, for each documented way of opening it and for candidate listeners; and
+// the split button's whole pattern in one run. Copied into
+// packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/menu/menu.ts';
+import { nextFrame } from './browser.ts';
+
+const MENU = '<mx-menu id="m" aria-label="Menu"><mx-menu-item>One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>';
+
+type Anchor = Readonly<{ html: string; event: string; pressed: (a: Element) => HTMLElement }>;
+const impl = (a: Element) => a.shadowRoot!.querySelector<HTMLElement>('[part~="impl"]')!;
+const ANCHORS: Readonly<Record<string, Anchor>> = {
+  'native button': { html: '<button id="a">Native</button>', event: 'click', pressed: (a) => a as HTMLElement },
+  'mx-assist-chip': {
+    html: '<mx-chip-set aria-label="Set"><mx-assist-chip id="a">Remind me</mx-assist-chip></mx-chip-set>',
+    event: 'click',
+    pressed: impl,
+  },
+  'mx-button': { html: '<mx-button id="a">Share</mx-button>', event: 'click', pressed: impl },
+  'mx-icon-button': { html: '<mx-icon-button id="a" aria-label="More">M</mx-icon-button>', event: 'click', pressed: impl },
+  'mx-split-button': {
+    html: '<mx-split-button id="a" secondarylabel="More">Save</mx-split-button>',
+    event: 'secondaryaction',
+    pressed: (a) => impl(a.shadowRoot!.querySelector('[part="trailing"]')!),
+  },
+};
+
+type Way = 'popovertarget' | 'commandfor' | 'showPopover' | 'togglePopover' | 'candidate';
+const NATIVE: readonly Way[] = ['popovertarget', 'commandfor'];
+const WAYS: readonly Way[] = ['showPopover', 'togglePopover', 'candidate'];
+
+const deepActive = (): string => {
+  const path: string[] = [];
+  let active: Element | null = document.activeElement;
+  while (active) {
+    path.push(active.localName);
+    active = active.shadowRoot?.activeElement ?? null;
+  }
+  return path.join('>');
+};
+
+const settle = async () => {
+  await nextFrame();
+  await nextFrame();
+  await new Promise((resolve) => { setTimeout(resolve, 60); });
+};
+
+const PLAIN = '<div id="m" popover><button>One</button></div>';
+
+const setUp = async (name: string, way: Way, plain = false) => {
+  const { html, event, pressed } = ANCHORS[name]!;
+  document.body.innerHTML = '<style>#a { anchor-name: --probe; } #a::part(impl) { anchor-name: --probe; } #m { position-anchor: --probe; }</style>'
+    + '<div style="position: absolute; top: 100px; left: 200px">' + html + '</div>' + (plain ? PLAIN : MENU);
+  const anchor = document.querySelector<HTMLElement>('#a')!;
+  if (name !== 'native button') anchor.style.anchorName = 'none';
+  const menu = document.querySelector<HTMLElement>('#m')!;
+  const log: string[] = [];
+  if (way === 'popovertarget') anchor.setAttribute('popovertarget', 'm');
+  else if (way === 'commandfor') {
+    anchor.setAttribute('commandfor', 'm');
+    anchor.setAttribute('command', 'toggle-popover');
+  } else {
+    let wasOpen = false;
+    if (way === 'candidate') {
+      for (const type of ['pointerdown', 'keydown']) {
+        anchor.addEventListener(type, () => { wasOpen = menu.matches(':popover-open'); });
+      }
+    }
+    anchor.addEventListener(event, () => {
+      if (way === 'showPopover') (menu as any).showPopover({ source: anchor });
+      else if (!wasOpen) (menu as any).togglePopover({ source: anchor });
+      wasOpen = false;
+    });
+  }
+  for (const type of ['pointerdown', 'mousedown', 'pointerup', event]) {
+    anchor.addEventListener(type, () => log.push(type), { capture: true });
+  }
+  for (const type of ['focusin', 'focusout']) {
+    menu.addEventListener(type, (e) => log.push(type + ' related ' + ((e as FocusEvent).relatedTarget as Element | null)?.localName));
+  }
+  menu.addEventListener('beforetoggle', (e) => log.push('menu ' + (e as ToggleEvent).newState));
+  menu.addEventListener('toggle', () => {
+    if (name === 'mx-split-button') (anchor as any).open = menu.matches(':popover-open');
+  });
+  await settle();
+  const target = pressed(anchor);
+  const box = target.getBoundingClientRect();
+  const at: [number, number] = [box.x + box.width / 2, box.y + box.height / 2];
+  const press = async (hold: number) => {
+    await commands.pointerPress(...at);
+    if (hold) await new Promise((resolve) => { setTimeout(resolve, hold); });
+    await commands.pointerRelease();
+    await settle();
+  };
+  return { anchor, menu, log, target, press };
+};
+
+const isOpen = (menu: HTMLElement) => menu.matches(':popover-open');
+
+it('reads a second press', async () => {
+  const lines: string[] = [];
+  for (const name of Object.keys(ANCHORS)) {
+    for (const way of name === 'native button' ? [...NATIVE, ...WAYS] : WAYS) {
+      for (const hold of [0, 300]) {
+        const { menu, log, press, target } = await setUp(name, way);
+        await press(0);
+        const first = isOpen(menu);
+        log.length = 0;
+        await press(hold);
+        const second = isOpen(menu);
+        const events = log.join(', ');
+        const focus = deepActive();
+        const expanded = target.getAttribute('aria-expanded');
+        await press(0);
+        lines.push(name + ' | ' + way + ' | held ' + hold + 'ms | after press 1 ' + (first ? 'open' : 'closed') + ', 2 ' + (second ? 'open' : 'closed')
+          + ', 3 ' + (isOpen(menu) ? 'open' : 'closed') + ' | during press 2: ' + events + ' | focus after 2: ' + focus + (expanded === null ? '' : ' | aria-expanded after 2: ' + expanded));
+      }
+      // A click with no pointer while the menu is open, as assistive
+      // technology makes, then Escape and Enter on the anchor.
+      const { menu, press, target } = await setUp(name, way);
+      await press(0);
+      target.click();
+      await settle();
+      const byClick = isOpen(menu);
+      if (!byClick) { await press(0); }
+      await userEvent.keyboard('{Escape}');
+      await settle();
+      const afterEscape = deepActive();
+      await userEvent.keyboard('{Enter}');
+      await settle();
+      const byEnter = isOpen(menu);
+      // A press that starts on the anchor with the menu open and ends off it,
+      // then Enter on the anchor.
+      const box = target.getBoundingClientRect();
+      await commands.pointerPress(box.x + box.width / 2, box.y + box.height / 2);
+      await commands.pointerMove(900, 600, 4);
+      await commands.pointerRelease();
+      await settle();
+      const afterDrag = isOpen(menu);
+      if (afterDrag) { await userEvent.keyboard('{Escape}'); await settle(); }
+      target.focus();
+      await userEvent.keyboard('{Enter}');
+      await settle();
+      lines.push(name + ' | ' + way + ' | click() while open: ' + (byClick ? 'open' : 'closed') + ' | Escape: focus ' + afterEscape + ', then Enter: ' + (byEnter ? 'open' : 'closed')
+        + ' | press dragged off: ' + (afterDrag ? 'open' : 'closed') + ', then Enter: ' + (isOpen(menu) ? 'open' : 'closed'));
+    }
+  }
+  for (const way of ['popovertarget', 'showPopover', 'togglePopover', 'candidate'] as const) {
+    const { menu, log, press } = await setUp('native button', way, true);
+    await press(0);
+    log.length = 0;
+    await press(0);
+    lines.push('native button, a plain popover in place of the menu | ' + way + ' | after press 2 ' + (isOpen(menu) ? 'open' : 'closed') + ' | ' + log.join(', '));
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 240_000);
+
+it('reads a quick second press many times', async () => {
+  const lines: string[] = [];
+  for (const name of Object.keys(ANCHORS)) {
+    for (const way of (name === 'native button' ? ['popovertarget', 'showPopover', 'candidate'] : ['showPopover', 'candidate']) as Way[]) {
+      const seen = new Map<string, number>();
+      for (let i = 0; i < 25; i++) {
+        const { menu, log, press } = await setUp(name, way);
+        await press(0);
+        const first = isOpen(menu);
+        log.length = 0;
+        await press(0);
+        const key = (first ? 'open' : 'closed') + ' then ' + (isOpen(menu) ? 'open' : 'closed') + ': ' + log.join(', ');
+        seen.set(key, (seen.get(key) ?? 0) + 1);
+      }
+      lines.push(...[...seen].map(([key, n]) => name + ' | ' + way + ' | ' + n + ' of 25 | ' + key));
+    }
+  }
+  console.log('\n== ' + server.browser + ' repeats\n' + lines.join('\n'));
+}, 300_000);
+
+it.runIf(server.browser === 'chromium')('reads a second tap', async () => {
+  const lines: string[] = [];
+  for (const name of Object.keys(ANCHORS)) {
+    for (const way of (name === 'native button' ? ['popovertarget', 'showPopover', 'candidate'] : ['showPopover', 'candidate']) as Way[]) {
+      const { menu, target } = await setUp(name, way);
+      const b = target.getBoundingClientRect();
+      const states: string[] = [];
+      for (let i = 0; i < 3; i++) {
+        await commands.touch('touchStart', [b.x + b.width / 2, b.y + b.height / 2]);
+        await commands.touch('touchEnd');
+        await new Promise((resolve) => { setTimeout(resolve, 400); });
+        states.push(isOpen(menu) ? 'open' : 'closed');
+      }
+      lines.push(name + ' | ' + way + ' | after taps 1, 2, 3: ' + states.join(', '));
+    }
+  }
+  console.log('\n== ' + server.browser + ' touch\n' + lines.join('\n'));
+}, 120_000);
+
+it('reads the whole pattern of the split button', async () => {
+  const lines: string[] = [];
+  for (const rule of [true, false]) {
+    const { anchor, menu, press, target } = await setUp('mx-split-button', 'candidate');
+    if (!rule) document.body.querySelector('style')!.remove();
+    const leading = impl(anchor.shadowRoot!.querySelector('[part="leading"]')!).getBoundingClientRect();
+    await commands.pointerPress(leading.x + 10, leading.y + 10);
+    await commands.pointerRelease();
+    await settle();
+    const byLeading = isOpen(menu);
+    const before = target.getAttribute('aria-expanded');
+    await press(0);
+    await Promise.all(menu.getAnimations().map((a) => { a.finish(); return a.finished; }));
+    const b = impl(anchor).getBoundingClientRect();
+    const t = target.getBoundingClientRect();
+    const m = menu.getBoundingClientRect();
+    const during = target.getAttribute('aria-expanded');
+    await userEvent.keyboard('{Escape}');
+    await settle();
+    lines.push((rule ? 'with' : 'without') + ' the page rule | leading press: ' + (byLeading ? 'open' : 'closed') + ' | menu top - part bottom ' + Math.round(m.top - b.bottom) + ', menu left - part left ' + Math.round(m.left - b.left)
+      + ', trailing left - part left ' + Math.round(t.left - b.left) + ' | aria-expanded ' + before + ', open ' + during + ', after Escape ' + target.getAttribute('aria-expanded') + ' | focus ' + deepActive() + ', on the trailing button ' + (impl(anchor.shadowRoot!.querySelector('[part="trailing"]')!).matches(':focus')));
+  }
+  console.log('\n== ' + server.browser + ' split button\n' + lines.join('\n'));
+});
