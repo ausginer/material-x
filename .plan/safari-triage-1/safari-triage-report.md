@@ -23,18 +23,18 @@ In order of consequence for a person who uses Safari. [`failures-by-cause.txt`](
 
 ## What the runs show
 
-Four runs on the `macos-26` runner read Safari, with temporary commits on this branch that are taken out again. The repairs are kept as [a patch](probes/trial-repairs.patch.txt). They show that a repair works and aren't the repair: a unit writes its own.
+Six runs on the `macos-26` runner read Safari, with temporary commits on this branch that are taken out again. The repairs are kept as [a patch](probes/trial-repairs.patch.txt). They show that a repair works and aren't the repair: a unit writes its own.
 
 | State | `spec/material-x/safari` | `browser/material-x/safari` |
 | --- | --- | --- |
 | The scheduled run, Safari 27.2 | 282 failed, 3441 passed | 114 failed, 3567 passed |
 | With the trial repairs, Safari 27.2 ([49572733883](https://github.com/ausginer/material-x/actions/runs/49572733883)) | 4 failed, 3714 passed | 13 failed, 3718 passed |
-| With the trial repairs, Safari 27.3 ([49564829746](https://github.com/ausginer/material-x/actions/runs/49564829746)) | 5 failed, 3713 passed | 5 failed, 3725 passed |
+| With every trial repair, Safari 27.3 ([49599144274](https://github.com/ausginer/material-x/actions/runs/49599144274)) | 1 failed, 3717 passed | 0 failed, 3711 passed |
 
 - **On 27.2,** the 13 rows are cause 2's, and the 4 are the hover of the snackbar's buttons (below).
 - **18 rows are newly limited,** by `repo:RD-12` property 5: 9 that set reduced motion or forced colours, and 9 of cause 8.
-- **On 27.3,** the 10 failures are the snackbar's 4, #365's 4 without `repo:RD-178`'s CSS, 1 of the button group, whose trial repair was wrong, and 1 of the dialog ([below](#new-with-safari-273)). With that CSS and two corrected repairs, run 49572733883 repeated the five files on 27.3: only the snackbar's 4 fail. No single run has had every repair on 27.3.
-- **In the passed counts are the probes' own tests:** 1 in the second line and 3 in the third.
+- **On 27.3,** the 1 is a row of the rich tooltip that failed once ([below](#what-isnt-established)). The three rows of #365 pass with the CSS of `repo:RD-178` property 2, which isn't on `main`.
+- **In the passed counts is one test of a probe** in the `browser` column of the second and the third line.
 
 ### What the masked rows hid
 
@@ -42,7 +42,7 @@ The 172 spec rows of cause 6 and the 138 rows of cause 5 failed before they read
 
 - **Scroll bars, 18 rows** of `snackbar.spec` and `dialog.spec`: cause 9.
 - **The sortable list's focus indicator, 10 rows.** It is drawn whole. The driver's picture of an element includes what overflows it, here the list's live region at the window's corner, so the rows looked at the wrong place. This is in #790.
-- **The snackbar's hover, 4 rows.** WebDriver delivers no pointer move below what Safari's window shows. The setup makes the window high enough for the test frame, but each `page.viewport` call sets the window's size again and loses that height: 668 px of 720 are visible, and the buttons are at 672. A probe that doesn't call it hovers the same buttons. This is [#796](https://github.com/ausginer/material-x/issues/796).
+- **The snackbar's hover, 4 rows.** WebDriver delivers no pointer move below what Safari's window shows. The setup makes the window high enough for the test frame, but each `page.viewport` call sets the window's size again and loses that height: 668 px of 720 are visible, and the buttons are at 672. With the window made higher again after each call ([trial](probes/safari-window.browser.ts.txt)), the 4 rows pass. This is [#796](https://github.com/ausginer/material-x/issues/796).
 - **No fault of a component.**
 
 ### New with Safari 27.3
@@ -109,4 +109,5 @@ None changes a cause. This is read from their diffs, and the runs above, at `98a
 ## What isn't established
 
 - **Input by a person's hand:** whether a press on a link ends when its native drag starts (`repo:RD-166` property 2), and Alt with an arrow in the select. No automation in Safari gives either.
-- **The repair of #796 in Safari.** [A trial](probes/safari-window.browser.ts.txt) is prepared with a [probe](probes/safari-triage-5.browser.test.ts.txt) and a whole run on 27.3, at `cc438cd53`. GitHub had no macOS runner for it: three dispatches ended after 15 minutes without one.
+- **One failure of the rich tooltip's hover.** _"should draw the hovered state layer and label in the action’s colours"_ in `rtl` read no state layer once, in the run with every repair. The row then passed 30 times of 30 on 27.3, in [run 49605566105](https://github.com/ausginer/material-x/actions/runs/49605566105): 10 without the repair of the window, 10 with it, and 10 with it and two frames after the pointer's move. The cause isn't known, and nothing ties it to that repair.
+- **Safari 27.3 as the runner's image will have it.** The runs installed Apple's update on an image with 27.2.

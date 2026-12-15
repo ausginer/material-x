@@ -876,3 +876,167 @@ browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) 
     AssertionError: expected true to be false // Object.is equality
 browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on a press outside
     AssertionError: expected true to be false // Object.is equality
+
+
+== run 49599144274, at cc438cd53
+Safari 27.3 with every trial repair and the CSS of repo:RD-178 property 2. The fifth probe, before the window’s repair is applied, then both projects whole with it.
+
+TRIAGE 17:13:33 Safari 27.3
+TRIAGE 17:13:33 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-5.browser.test.ts
+PROBE window at the start: {"frame":720,"top":720,"outer":772,"reads":[[410,true,1],[640,true,1],[672,true,1],[700,true,1]]}
+PROBE window after page.viewport(1280, 720): {"frame":720,"top":668,"outer":720,"reads":[[410,true,1],[640,true,1],[672,false,0],[700,false,0]]}
+PROBE window after fitSafariWindow: {"frame":720,"top":720,"outer":772,"reads":[[410,true,1],[640,true,1],[672,true,1],[700,true,1]]}
+Test Files  1 passed (1)
+Tests  1 passed (1)
+TRIAGE 17:14:06 status 0
+TRIAGE 17:14:06 run --project spec/material-x/safari --tags-filter !measurement
+Test Files  1 failed | 48 passed | 1 skipped (50)
+Tests  1 failed | 3717 passed | 250 skipped (3968)
+TRIAGE 17:26:57 status 1
+TRIAGE 17:26:57 run --project browser/material-x/safari --tags-filter !measurement
+PROBE window after page.viewport(1280, 720): {"frame":720,"top":720,"outer":772,"reads":[[410,true,1],[640,true,1],[672,true,1],[700,true,1]]}
+Test Files  99 passed | 6 skipped (105)
+Tests  3711 passed | 638 skipped (4349)
+TRIAGE 17:39:42 status 0
+TRIAGE 17:39:42 end
+
+Failed rows:
+spec tests/tooltip/rich-tooltip.spec.browser.test.ts > mx-rich-tooltip actions, rtl (T3) > should draw the hovered state layer and label in the action’s colours
+    AssertionError: expected { label: 'rgb(76, 102, 43)', …(1) } to deeply equal { label: 'rgb(76, 102, 43)', …(1) }
+
+
+== run 49605566105, at 45fe0cd3d
+Safari 27.3, the rich tooltip’s spec file 30 times. Variants: without the window’s repair, with it, and with it and two frames after the pointer’s move.
+
+TRIAGE 17:43:19 Safari 27.3
+TRIAGE 17:43:19 variant without the window's repair
+TRIAGE 17:43:19 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+PROBE rich hover: {"at0":[true,0.08],"at":[320.7734375,372],"top":668,"connected":true}
+PROBE rich hover: {"at0":[true,0.08],"at":[959.2265625,372],"top":668,"connected":true}
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:44:06 status 0
+TRIAGE 17:44:06 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:44:25 status 0
+TRIAGE 17:44:25 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:44:40 status 0
+TRIAGE 17:44:40 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:44:56 status 0
+TRIAGE 17:44:56 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:45:10 status 0
+TRIAGE 17:45:10 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:45:24 status 0
+TRIAGE 17:45:24 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:45:40 status 0
+TRIAGE 17:45:40 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:45:57 status 0
+TRIAGE 17:45:57 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:46:14 status 0
+TRIAGE 17:46:14 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:46:30 status 0
+TRIAGE 17:46:30 variant with the window's repair
+TRIAGE 17:46:30 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+PROBE rich hover: {"at0":[true,0.08],"at":[320.7734375,372],"top":720,"connected":true}
+PROBE rich hover: {"at0":[true,0.08],"at":[959.2265625,372],"top":720,"connected":true}
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:46:48 status 0
+TRIAGE 17:46:48 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:47:07 status 0
+TRIAGE 17:47:07 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:47:25 status 0
+TRIAGE 17:47:25 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:47:43 status 0
+TRIAGE 17:47:43 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:48:01 status 0
+TRIAGE 17:48:01 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:48:19 status 0
+TRIAGE 17:48:19 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:48:36 status 0
+TRIAGE 17:48:36 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:48:51 status 0
+TRIAGE 17:48:51 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:49:08 status 0
+TRIAGE 17:49:08 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:49:25 status 0
+TRIAGE 17:49:25 variant with the window's repair and two frames
+TRIAGE 17:49:25 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:49:41 status 0
+TRIAGE 17:49:41 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:49:58 status 0
+TRIAGE 17:49:58 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:50:16 status 0
+TRIAGE 17:50:16 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:50:33 status 0
+TRIAGE 17:50:33 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:50:50 status 0
+TRIAGE 17:50:50 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:51:09 status 0
+TRIAGE 17:51:09 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:51:21 status 0
+TRIAGE 17:51:21 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:51:39 status 0
+TRIAGE 17:51:39 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:51:58 status 0
+TRIAGE 17:51:58 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:52:16 status 0
+TRIAGE 17:52:16 end
+
+Failed rows:
+none
