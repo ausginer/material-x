@@ -1,6 +1,6 @@
 # Role sessions run in tmux, and the coordinator clears them
 
-**Status: decided 2026-12-15 as [`repo:RD-177`](../decisions/RD-177.md), not implemented.** The owner reads it before the implementation starts. `RD-177` has the required properties and the reasons, and this plan has the work, the witnesses and the switch. The evidence is in the [readings](checks/readings.md).
+**Status: decided 2026-12-15 as [`repo:RD-177`](../decisions/RD-177.md), not implemented.** The owner has read it and agreed, and property 10 is his addition. `RD-177` has the required properties and the reasons, and this plan has the work, the witnesses and the switch. The evidence is in the [readings](checks/readings.md).
 
 **Branch:** `repo/clear-automatization`, in the main checkout `/workspaces/material-x`, for this unit only. The owner's uncommitted edits of `.claude/agents/explore.md` and `.devcontainer/devcontainer.json` belong to the unit: commit them as they are.
 
@@ -11,10 +11,10 @@
 3. **`.scripts/cl.sh`** (properties 2 and 3). `cl` is a link to this checkout's file, so an edit is live for the owner's next `cl` at once. Finish it in one step, with its tests green.
 4. **`.scripts/clear-session.sh`** (properties 4 to 6). The [probe script](probes/clear-session.sh.txt) is one working form, run against live sessions, and not a specification. It needs `jq`, `awk` and `tmux`, and nothing of Node.js.
 5. **The documents:**
-   - **[`.claude/agents/coordinator.md`](../../.claude/agents/coordinator.md) §Sessions,** the paragraph that begins _"You can't clear a session"_: property 7, with the script's command and its exit codes. The sentence that the owner starts, names, resumes and ends every session stays.
-   - **[coordinator-setup.md](../../.agents/docs/coordinator-setup.md):** §Direct send step 5 (property 7); §Context readings, its intro's record and the point _A clear shows at once_, which isn't true for a session without a conversation; §Start a role session (tmux, attaching, what closing a tab does, `/exit`, the profile `explainer`, the refusal without tmux); §Session names, the point on clearing at a unit's end.
+   - **[`.claude/agents/coordinator.md`](../../.claude/agents/coordinator.md) §Sessions,** the paragraph that begins _"You can't clear a session"_: property 7, with the script's command and its exit codes. The sentence that the owner starts, names, resumes and ends every session stays. Property 10 replaces the paragraph's two last sentences, on the coordinator's own file and its own clear, and the definition says what the note holds, when an entry is written and what the coordinator does after a compaction.
+   - **[coordinator-setup.md](../../.agents/docs/coordinator-setup.md):** §Direct send step 5 (property 7); §Context readings, its intro's record, its words _"and its own"_ (property 10) and the point _A clear shows at once_, which isn't true for a session without a conversation; §Start a role session (tmux, attaching, what closing a tab does, `/exit`, the profile `explainer`, the refusal without tmux); §Session names, the point on clearing at a unit's end.
    - **[coordinator.md](../../.agents/docs/coordinator.md) §Arm a pull request:** `.scripts/clear-session.sh` joins `.scripts/cl.sh` in the owner-reserved list and in the command's pattern.
-   - **[agent-workflow.md](../../.agents/docs/agent-workflow.md)** names `cl challenger` and `/clear`, and needs no change.
+   - **[agent-workflow.md](../../.agents/docs/agent-workflow.md)** §Recovering state, the paragraph _"Before a deliberate coordinator reset"_: a Claude coordinator's note is `.coordinator/resume.md`, always current, as its definition says. `.agents/codex/` stays for a Codex coordinator. The rest, `cl challenger` and `/clear` included, needs no change.
 6. **The records:** `RD-177`'s status sentence, once the pull request has its number.
 
 The implementer doesn't edit `.claude/settings.json` ([For the owner](#for-the-owner)).
@@ -51,9 +51,11 @@ W-10 is the row that protects the owner's permission prompts. Its mutation, Ente
 
 `post-create/tmux.sh` is checked by running it where tmux is installed, which does nothing. Its install path runs at the owner's next rebuild.
 
+**Property 10 has no test:** it is text in the coordinator's documents. The feature proof reads that the definition, coordinator-setup.md and agent-workflow.md say the same, and that none of them still has the coordinator read or report its own size. The coordinator moves its present dated note to `.coordinator/resume.md` itself, when it restarts. The implementer doesn't touch `.coordinator/`.
+
 ## For the owner
 
-**The permission rule.** Without it, a coordinator in `auto` mode may ask or be refused, because typing into another session is what that mode looks at closely. Add to `permissions.allow` in `.claude/settings.json`, and it ships with the unit:
+**The permission rule,** which he adds himself. Without it, a coordinator in `auto` mode may ask or be refused, because typing into another session is what that mode looks at closely. Add to `permissions.allow` in `.claude/settings.json`, and it ships with the unit:
 
 ```json
 "Bash(.scripts/clear-session.sh *)"
