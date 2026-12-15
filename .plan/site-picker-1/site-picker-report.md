@@ -130,3 +130,21 @@ On the [second recheck](../reviews/site-picker-1/feature-proof-recheck-2-claude.
 - `picker.node.test.ts` has 39 rows. That first run in WebKit passed the other 38. After the change to PK3's row, PK3 and PK10 ran in WebKit as above, and the file's other rows weren't run there again.
 - The site's whole suite passes on the merged tree with the repair, in Chromium: 369 rows in 13 files. It holds the chrome's, the roadmap's and the picker's rows, which read the header that both units change.
 - Format, lint and the site's typecheck pass on the changed files.- Firefox and WebKit for the rest of the suite are CI's `verify`. The sizes under _Measurement_ aren't measured again.
+
+## Remediation of the third recheck
+
+On the [third recheck](../reviews/site-picker-1/feature-proof-recheck-3-claude.md) at `8dd7f0be2`, from `cb38942ee`, on 2026-12-15. Evidence: [`checks/recheck-3-remediation.txt`](checks/recheck-3-remediation.txt), from [`probes/recheck-3-remediation-mutations.ts.txt`](probes/recheck-3-remediation-mutations.ts.txt) and [`probes/recheck-3-remediation-widths.ts.txt`](probes/recheck-3-remediation-widths.ts.txt). The change is one comparison in PK3's placement row at 1280px.
+
+### `recheck-5`, the fractional edge
+
+- **The cause is rounding in Firefox.** For a box 16px from the inline end, `getBoundingClientRect()` gives a right edge of 1264 ± 0.00003 at 64 of 241 widths between 327px and 331px, and exactly 1264 at the others. Chromium and WebKit give 1264 at all of them. At 328.9px Firefox gives 1263.9999694824219, the finding's value. Why the popover's width differs between loads isn't established.
+- **The repair.** The row expects the right edge within 0.05px of `box.width - 16`.
+- **The failure, reproduced.** With the popover pinned to 328.9px, the exact comparison fails in Firefox with the finding's value. The new one passes there in the three engines.
+- **Repeated in Firefox.** The row passed 100 of 100 alone, and 80 of 80 in four runs of PK3's and PK10's rows. The exact comparison also passed 100 of 100 alone, so the repeats don't show the repair by themselves. The pinned width does.
+- **Repeated in Chromium and WebKit.** The row passed 100 of 100 in each.
+- **The popover moved.** At 17px and at 15px from the inline end, and at the inline start, the row fails on the right edge in each of the three engines.
+
+### Runs
+
+- In the four long runs in Firefox, two repeats of PK10's rows timed out at 30 s, one in each of two runs. The third recheck saw the same timeouts and traced those it logged to page loads that wait for Google Fonts. These runs have no call log, so the cause here is presumed to be the same.
+- `picker.node.test.ts` passes in Chromium with its 39 rows. Format, lint and the site's typecheck pass on the changed files. The site's whole suite wasn't run again: `verify` runs it on the head.

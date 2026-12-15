@@ -466,7 +466,9 @@ describe('PK3: the popover', () => {
       const box = await readPopoverBox(page);
 
       expect(box.top).toBe(64);
-      expect(box.right).toBe(box.width - 16);
+      // The popover's width is fractional, so an engine can give the right edge
+      // a rounding error away from the exact 16px.
+      expect(box.right).toBeCloseTo(box.width - 16, 1);
       expect(box.left).toBeGreaterThan(box.width / 2);
     });
   });
