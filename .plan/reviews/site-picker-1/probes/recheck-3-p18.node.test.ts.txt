@@ -1,0 +1,65 @@
+/*
+ * The third recheck's P18: PK10's reopening row's steps, 40 fresh pages, each
+ * step timed, so that a step that hangs is told from a machine that is slow.
+ * Copied into packages/site/tests/rows/, run in one engine, and removed.
+ */
+import { appendFileSync } from 'node:fs';
+import { loadavg } from 'node:os';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => { [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]); });
+afterAll(async () => { await Promise.all([browser.close(), server.close()]); });
+const log = (text: string) => appendFileSync(process.env['PROBE_OUT']!, `PROBE [${ENGINE}] P18 ${text}\n`);
+
+it('P18', async () => {
+  const results: Record<string, number> = {};
+  let slowest: readonly [string, number] = ['', 0];
+  for (let i = 0; i < 40; i++) {
+    const page = await openPage(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+    const events: string[] = [];
+    page.on('framenavigated', (frame) => events.push('navigated ' + frame.url()));
+    const open = async () => {
+      await page.locator('mx-icon-button.palette').click({ timeout: 25_000 });
+      await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'), undefined, { timeout: 25_000 });
+    };
+    const isOpen = () => page.locator('#picker').evaluate((popover) => popover.matches(':popover-open'));
+    const steps: ReadonlyArray<readonly [string, () => Promise<unknown>]> = [
+      ['goto', () => page.goto(server.url + 'components/')],
+      ['waitForChrome', () => waitForChrome(page)],
+      ['open', open],
+      ['ArrowRight', () => page.keyboard.press('ArrowRight')],
+      ['press outside', () => page.mouse.click(400, 600)],
+      ['closed', async () => { if (await isOpen()) throw new Error('still open'); }],
+      ['reopen', open],
+      ['read', () => page.locator('#picker input[value="blue"]').evaluate((radio) => {
+        const keyed = document.querySelector('#picker .seeds')!.classList.contains('keyed');
+        const r = { focused: document.activeElement === radio, focusVisible: radio.matches(':focus-visible'), keyed, outline: getComputedStyle(radio.closest('label')!).outlineStyle };
+        return JSON.stringify(r);
+      })],
+    ];
+    let result = '';
+    for (const [name, run] of steps) {
+      const from = performance.now();
+      try {
+        result = String((await run()) ?? '');
+      } catch (error) {
+        result = name + ' FAILED: ' + String(error).split('\n')[0];
+        log(`page ${i}: ${result}; open ${await isOpen().catch(String)}; ${events.join(', ')}; load ${loadavg()[0]!.toFixed(1)}`);
+        break;
+      } finally {
+        const ms = Math.round(performance.now() - from);
+        if (ms > slowest[1]) slowest = [`page ${i} ${name}`, ms];
+      }
+    }
+    results[result] = (results[result] ?? 0) + 1;
+    await page.context().close();
+  }
+  for (const [key, count] of Object.entries(results)) log(`${count}/40 ${key}`);
+  log(`slowest step: ${slowest.join(' ')} ms; load ${loadavg()[0]!.toFixed(1)}`);
+  expect(true).toBe(true);
+}, 900_000);

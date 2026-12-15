@@ -1,0 +1,41 @@
+/*
+ * The third recheck's P19: the popover's box at 1280px, as PK3's placement row
+ * reads it right after the opening, and again once the document's fonts are
+ * loaded, on 100 fresh pages. Copied into packages/site/tests/rows/, run in one
+ * engine, and removed.
+ */
+import { appendFileSync } from 'node:fs';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { DIST, ENGINE, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => { [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]); });
+afterAll(async () => { await Promise.all([browser.close(), server.close()]); });
+const log = (text: string) => appendFileSync(process.env['PROBE_OUT']!, `PROBE [${ENGINE}] ${text}\n`);
+
+it('P19', async () => {
+  const counts: Record<string, number> = {};
+  for (let i = 0; i < 100; i++) {
+    const page = await openPage(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+    await page.goto(server.url + 'components/');
+    await waitForChrome(page);
+    await page.locator('mx-icon-button.palette').click();
+    await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+    const read = () => page.evaluate(() => {
+      const { left, right, width } = document.querySelector('#picker')!.getBoundingClientRect();
+      return { left, right, width, fonts: document.fonts.status };
+    });
+    const first = await read();
+    await page.evaluate(async () => { await document.fonts.ready; });
+    await page.waitForFunction(() => document.fonts.status === 'loaded');
+    const later = await read();
+    const key = JSON.stringify({ first, later });
+    counts[key] = (counts[key] ?? 0) + 1;
+    await page.context().close();
+  }
+  for (const [key, count] of Object.entries(counts)) log(`P19 ${count}/100 ${key}`);
+  expect(true).toBe(true);
+}, 900_000);

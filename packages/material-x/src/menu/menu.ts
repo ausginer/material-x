@@ -1,6 +1,5 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import {
   ControlledElement,
   internals,
@@ -164,73 +163,71 @@ export default class Menu extends MenuConstructor {
       color: (oldValue, newValue) => switchState(innards, oldValue, newValue),
     });
 
-    useEvents(this, {
-      click: onClick,
-      toggle: (event) => {
-        if (event.newState === 'open') {
-          getItems()[0]?.focus();
-        }
-      },
-      keydown: (event) => {
-        const { key, altKey, ctrlKey, metaKey } = event;
+    this.addEventListener('click', onClick);
+    this.addEventListener('toggle', (event) => {
+      if (event.newState === 'open') {
+        getItems()[0]?.focus();
+      }
+    });
+    this.addEventListener('keydown', (event) => {
+      const { key, altKey, ctrlKey, metaKey } = event;
 
-        if (altKey || ctrlKey || metaKey) {
-          return;
-        }
+      if (altKey || ctrlKey || metaKey) {
+        return;
+      }
 
-        const items = getItems();
-        // oxlint-disable-next-line typescript/no-unsafe-type-assertion
-        const index = items.indexOf(event.target as MenuItem);
+      const items = getItems();
+      // oxlint-disable-next-line typescript/no-unsafe-type-assertion
+      const index = items.indexOf(event.target as MenuItem);
 
-        if (index < 0) {
-          return;
-        }
+      if (index < 0) {
+        return;
+      }
 
-        const item = items[index]!;
-        let next: MenuItem | undefined;
+      const item = items[index]!;
+      let next: MenuItem | undefined;
 
-        if (key === 'ArrowDown') {
-          next = items[(index + 1) % items.length];
-        } else if (key === 'ArrowUp') {
-          next = items.at(index - 1);
-        } else if (key === 'Home') {
-          [next] = items;
-        } else if (key === 'End') {
-          next = items.at(-1);
-        } else if (
-          key === 'Enter' ||
-          (key === ' ' && !typeahead.isTyping(event.timeStamp))
-        ) {
-          item.click();
-        } else if (isCharacter(key)) {
-          next = typeahead.find(key, event.timeStamp, items, item);
-        } else {
-          // `Escape` is the popover's close request, and `Tab` moves focus on.
-          return;
-        }
+      if (key === 'ArrowDown') {
+        next = items[(index + 1) % items.length];
+      } else if (key === 'ArrowUp') {
+        next = items.at(index - 1);
+      } else if (key === 'Home') {
+        [next] = items;
+      } else if (key === 'End') {
+        next = items.at(-1);
+      } else if (
+        key === 'Enter' ||
+        (key === ' ' && !typeahead.isTyping(event.timeStamp))
+      ) {
+        item.click();
+      } else if (isCharacter(key)) {
+        next = typeahead.find(key, event.timeStamp, items, item);
+      } else {
+        // `Escape` is the popover's close request, and `Tab` moves focus on.
+        return;
+      }
 
-        event.preventDefault();
-        next?.focus();
-      },
-      // Focus that moves to an element of the menu's flat tree, at any depth
-      // and through a composing element's slot, fires `focusin` at the host
-      // in the same focus update, which keeps the menu open. Focus that moves
-      // to an element outside it fires none, and the menu closes a task
-      // later. Focus that moves to no element leaves it open (RD-147).
-      focusout: ({ relatedTarget }) => {
-        leaving = relatedTarget !== null;
+      event.preventDefault();
+      next?.focus();
+    });
+    // Focus that moves to an element of the menu's flat tree, at any depth
+    // and through a composing element's slot, fires `focusin` at the host
+    // in the same focus update, which keeps the menu open. Focus that moves
+    // to an element outside it fires none, and the menu closes a task
+    // later. Focus that moves to no element leaves it open (RD-147).
+    this.addEventListener('focusout', ({ relatedTarget }) => {
+      leaving = relatedTarget !== null;
 
-        if (leaving) {
-          setTimeout(() => {
-            if (leaving && this.matches(':popover-open')) {
-              this.hidePopover();
-            }
-          });
-        }
-      },
-      focusin: () => {
-        leaving = false;
-      },
+      if (leaving) {
+        setTimeout(() => {
+          if (leaving && this.matches(':popover-open')) {
+            this.hidePopover();
+          }
+        });
+      }
+    });
+    this.addEventListener('focusin', () => {
+      leaving = false;
     });
   }
 }

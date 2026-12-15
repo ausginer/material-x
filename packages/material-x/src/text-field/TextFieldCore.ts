@@ -11,10 +11,8 @@ import {
   useAttributes,
   via,
 } from '@ydinjs/core/controllers/useAttributes.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useFormDisabled } from '@ydinjs/core/controllers/useFormDisabled.js';
 import { useFormReset } from '@ydinjs/core/controllers/useFormReset.js';
-import { useSlot } from '@ydinjs/core/controllers/useSlot.js';
 import {
   ControlledElement,
   internals,
@@ -165,7 +163,7 @@ function useTextFieldARIA(
 
   for (const [attr, slots] of Object.entries(ariaParams)) {
     for (const { slot } of slots) {
-      useSlot(host, slot, () => {
+      slot.addEventListener('slotchange', () => {
         if (host.getAttribute(attr) == null) {
           setAttribute(input, attr, getFallback(slots));
         }
@@ -265,20 +263,14 @@ export class TextFieldCore extends TextFieldCoreConstructor {
       root.querySelector<HTMLElement>('.notched-outline')!,
     );
 
-    useEvents(
-      this,
-      {
-        input: () => {
-          this.#isDirty = true;
-          this.#sync();
-        },
-        change: () => {
-          // A native `change` isn't composed, so the host fires its own.
-          this.dispatchEvent(new Event('change', { bubbles: true }));
-        },
-      },
-      field,
-    );
+    field.addEventListener('input', () => {
+      this.#isDirty = true;
+      this.#sync();
+    });
+    field.addEventListener('change', () => {
+      // A native `change` isn't composed, so the host fires its own.
+      this.dispatchEvent(new Event('change', { bubbles: true }));
+    });
 
     // TODO: Remove when :has-slotted and :host:has() are baseline.
     useHasSlottedPolyfill(this, root.querySelectorAll('slot'));

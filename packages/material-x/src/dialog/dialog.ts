@@ -10,7 +10,6 @@ import {
   useAttributes,
 } from '@ydinjs/core/controllers/useAttributes.js';
 import { useConnected } from '@ydinjs/core/controllers/useConnected.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useMutationObserver } from '@ydinjs/core/controllers/useMutationObserver.js';
 import {
   ControlledElement,
@@ -166,39 +165,27 @@ export default class Dialog extends DialogConstructor {
       },
     });
 
-    useEvents(
-      this,
-      {
-        // A dialog's `cancel` and `close` don't bubble and aren't composed,
-        // so the host fires its own. The page prevents the host's `cancel`.
-        cancel: (event) => {
-          if (
-            !this.dispatchEvent(
-              new Event('cancel', { cancelable: event.cancelable }),
-            )
-          ) {
-            event.preventDefault();
-          }
-        },
-        close: () => {
-          this.dispatchEvent(new Event('close'));
-        },
-      },
-      dialog,
-    );
+    // A dialog's `cancel` and `close` don't bubble and aren't composed,
+    // so the host fires its own. The page prevents the host's `cancel`.
+    dialog.addEventListener('cancel', (event) => {
+      if (
+        !this.dispatchEvent(
+          new Event('cancel', { cancelable: event.cancelable }),
+        )
+      ) {
+        event.preventDefault();
+      }
+    });
+    dialog.addEventListener('close', () => {
+      this.dispatchEvent(new Event('close'));
+    });
 
     // The full-screen header takes its on-scroll colour while the content is
     // scrolled from its start. Each opening reads the position again, because
     // a closed dialog's content fires no `scroll`.
-    useEvents(
-      this,
-      {
-        scroll: () => {
-          toggleState(internals(this), 'scrolled', content.scrollTop > 0);
-        },
-      },
-      content,
-    );
+    content.addEventListener('scroll', () => {
+      toggleState(internals(this), 'scrolled', content.scrollTop > 0);
+    });
   }
 
   /** Whether the dialog is open. */

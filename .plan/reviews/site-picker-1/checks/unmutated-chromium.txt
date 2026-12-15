@@ -1,0 +1,21 @@
+# The picker's file, then the site's whole suite, unmutated in Chromium at aaecb81b7
+
+vitest run -c vitest.config.ts tests/rows/picker.node.test.ts
+
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  00:01:43
+   Duration  96.47s (tests 99%, import 1%)
+
+vitest run -c vitest.config.ts 
+
+ RUN  v5.1.0 /workspaces/worktrees/e/packages/site
+
+
+ Test Files  12 passed (12)
+      Tests  329 passed (329)
+   Start at  01:16:34
+   Duration  172.00s (tests 97%, import 3%)

@@ -1,0 +1,28 @@
+import { appendFileSync } from 'node:fs';
+import type { Browser } from 'playwright';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { serveSite, type SiteServer } from '../support/serve.ts';
+import { ENGINE, DIST, launchBrowser, openPage, waitForChrome } from '../support/site.ts';
+
+let browser: Browser;
+let server: SiteServer;
+beforeAll(async () => { [browser, server] = await Promise.all([launchBrowser(), serveSite(DIST)]); });
+afterAll(async () => { await Promise.all([browser.close(), server.close()]); });
+
+// PK10's ring row's steps, with no instrumentation before the press: openPicker, ArrowRight, read.
+it('P16', async () => {
+  const counts: Record<string, number> = {};
+  for (let i = 0; i < 30; i++) {
+    const page = await openPage(browser, { viewport: { width: 1280, height: 800 }, colorScheme: 'light' });
+    await page.goto(server.url + 'components/');
+    await waitForChrome(page);
+    await page.locator('mx-icon-button.palette').click();
+    await page.waitForFunction(() => document.querySelector('#picker')!.matches(':popover-open'));
+    await page.keyboard.press('ArrowRight');
+    const r = await page.locator('#picker input[value="blue"]').evaluate((radio) => JSON.stringify({ focused: document.activeElement === radio, keyed: document.querySelector('#picker .seeds')!.classList.contains('keyed'), outline: getComputedStyle(radio.closest('label')!).outlineStyle }));
+    counts[r] = (counts[r] ?? 0) + 1;
+    await page.context().close();
+  }
+  appendFileSync(process.env['PROBE_OUT']!, Object.entries(counts).map(([k, n]) => 'PROBE [' + ENGINE + '] P16 ' + n + '/30 ' + k).join('\n') + '\n');
+  expect(true).toBe(true);
+}, 600_000);

@@ -1,5 +1,4 @@
 import { useAttributes } from '@ydinjs/core/controllers/useAttributes.js';
-import { useEvents } from '@ydinjs/core/controllers/useEvents.js';
 import { useRovingTabindex } from '@ydinjs/core/controllers/useRovingTabindex.js';
 import {
   ControlledElement,
@@ -121,12 +120,10 @@ export default class ConnectedButtonGroup extends ConnectedButtonGroupConstructo
       );
     };
 
-    useEvents(this, {
-      focusin: updateFocusVisible,
-      // After a click, a key can make the focused control match
-      // `:focus-visible` without a `focusin`.
-      keydown: updateFocusVisible,
-    });
+    this.addEventListener('focusin', updateFocusVisible);
+    // After a click, a key can make the focused control match
+    // `:focus-visible` without a `focusin`.
+    this.addEventListener('keydown', updateFocusVisible);
 
     // Moves an end's state from the member that had it to `next`, and
     // returns `next`.

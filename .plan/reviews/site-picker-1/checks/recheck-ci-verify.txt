@@ -1,0 +1,19 @@
+# verify on the recheck's head
+
+run 49057459539 on 100a421e69340db6e9a9cd52d6223fdb4621f944: success
+  scope, static, system-deps (chromium, firefox, webkit), chromium, firefox, webkit, measurements, docs, verify: success
+  records, deploy: skipped
+
+firefox job 150901043702, its log with the terminal escapes removed:
+2026-12-13T03:03:56.5963299Z  ✓  rows/site/firefox  tests/rows/picker.node.test.ts (35 tests) 27608ms
+2026-12-13T03:03:56.5966383Z      ✓ should request neither the picker's script nor the schemes before a press 1662ms
+2026-12-13T03:03:56.5967628Z      ✓ should load the picker's script and the schemes on the first press 764ms
+2026-12-13T03:05:03.1279033Z  Test Files  266 passed | 1 skipped (267)
+2026-12-13T03:05:03.1323571Z       Tests  10168 passed | 12 expected fail | 446 skipped (10626)
+
+webkit job 150901043732, its log with the terminal escapes removed:
+2026-12-13T02:52:06.4581676Z  ✓  rows/site/webkit  tests/rows/picker.node.test.ts (35 tests) 21418ms
+2026-12-13T02:52:06.4584704Z      ✓ should request neither the picker's script nor the schemes before a press 1016ms
+2026-12-13T02:52:06.4586250Z      ✓ should load the picker's script and the schemes on the first press 642ms
+2026-12-13T02:53:12.6891143Z  Test Files  265 passed | 2 skipped (267)
+2026-12-13T02:53:12.6975471Z       Tests  9920 passed | 3 expected fail | 703 skipped (10626)

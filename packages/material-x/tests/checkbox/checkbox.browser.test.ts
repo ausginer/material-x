@@ -203,6 +203,99 @@ describe('mx-checkbox mixed', () => {
   });
 });
 
+/** Counts the clicks that a capture listener on `element` sees. */
+function countCaptureClicks(element: HTMLElement): () => number {
+  let clicks = 0;
+  element.addEventListener(
+    'click',
+    () => {
+      clicks += 1;
+    },
+    { capture: true },
+  );
+  return () => clicks;
+}
+
+describe("mx-checkbox's host listeners", () => {
+  it('should give a capture listener added before the first connection one click for each click()', () => {
+    const element = document.createElement('mx-checkbox');
+    const clicks = countCaptureClicks(element);
+    document.body.append(element);
+
+    element.click();
+
+    expect(clicks()).toBe(1);
+  });
+
+  it('should give a capture listener added after the connection one click for each click()', () => {
+    const element = createCheckbox();
+    const clicks = countCaptureClicks(element);
+
+    element.click();
+
+    expect(clicks()).toBe(1);
+  });
+
+  it('should give a capture listener added before a move one click for each click()', () => {
+    const element = createCheckbox();
+    const clicks = countCaptureClicks(element);
+    element.remove();
+    document.body.append(element);
+
+    element.click();
+
+    expect(clicks()).toBe(1);
+  });
+});
+
+describe('mx-checkbox out of the document', () => {
+  it('should report no error at a click()', () => {
+    const element = document.createElement('mx-checkbox');
+    document.body.append(element);
+    element.remove();
+
+    expect(
+      recordErrors(() => {
+        element.click();
+      }),
+    ).toStrictEqual([]);
+  });
+
+  it('should fire one click and no input or change at a click()', () => {
+    const element = document.createElement('mx-checkbox');
+    document.body.append(element);
+    element.remove();
+    const types: string[] = [];
+
+    for (const type of ['click', 'input', 'change']) {
+      element.addEventListener(type, () => {
+        types.push(type);
+      });
+    }
+
+    element.click();
+
+    expect(types).toStrictEqual(['click']);
+  });
+});
+
+/** Records the errors that listeners report while `run` runs. */
+function recordErrors(run: () => void): unknown[] {
+  const errors: unknown[] = [];
+  const onError = (event: ErrorEvent) => {
+    errors.push(event.error);
+  };
+
+  window.addEventListener('error', onError);
+  try {
+    run();
+  } finally {
+    window.removeEventListener('error', onError);
+  }
+
+  return errors;
+}
+
 afterEach(() => {
   document.body.replaceChildren();
 });
