@@ -1,0 +1,25 @@
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const show = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('long select', async () => {
+  const lines = ['# proof-f ' + navigator.userAgent];
+  await page.viewport(1280, 720);
+  for (const pad of ['', '0']) for (const reopen of [false, true]) for (const style of ['bottom:40px', 'top:300px', 'top:100px']) for (const count of [15, 30]) {
+    document.body.innerHTML = ''; document.body.style.margin = '0'; document.body.style.padding = pad;
+    document.body.innerHTML = '<div style="position:absolute;' + style + ';left:200px"><mx-select class="a" style="inline-size:200px"><span slot="label">F</span>' + Array.from({ length: count }, (_, i) => '<mx-option value="' + i + '">Item ' + i + '</mx-option>').join('') + '</mx-select></div>';
+    await nextFrame(); await nextFrame();
+    const s = $('.a'); const f = s.shadowRoot.querySelector('.notched-outline'); const menu = s.shadowRoot.querySelector('.menu');
+    await userEvent.click(f, { force: true }); const first = show(menu); await wait(700); const second = show(menu);
+    if (reopen) { await userEvent.keyboard('{Escape}'); await wait(700); await userEvent.click(f, { force: true }); await wait(700); }
+    const slot = menu.querySelector('slot'); const inner = menu.shadowRoot.querySelector('slot');
+    const cs = getComputedStyle(menu);
+    lines.push('padding ' + (pad || 'tester') + ', ' + style + ', ' + count + (reopen ? ', reopened' : '') + ': field ' + show(f) + '; menu at once ' + first + ', after 700ms ' + second + ', now ' + show(menu) + '; min/max-block ' + cs.minBlockSize + '/' + cs.maxBlockSize + '; slot client/scroll ' + slot.clientHeight + '/' + slot.scrollHeight + '; inner ' + inner.clientHeight + '/' + inner.scrollHeight + '; inner height ' + innerHeight + ', doc ' + document.documentElement.clientHeight);
+  }
+  document.body.innerHTML = ''; document.body.style.padding = '';
+  console.log(lines.join('\n'));
+}, 240_000);

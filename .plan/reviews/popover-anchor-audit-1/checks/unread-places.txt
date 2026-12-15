@@ -1,0 +1,160 @@
+Places that the audit's probes don't read, and the causes of #771 and #772.
+Read 2026-12-15 at 8c8f00802, whose source is e148763e1's. The probe is ../probes/unread-places.browser.test.ts.txt, copied to packages/material-x/tests/menu/ and run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Boxes are x y width height.
+
+== chromium
+# proof Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+rich, window bottom: anchor 400 689 46.39 21; popover 446.39 641 161.52 44; in window true
+rich, window bottom and inline end: anchor 1229.61 689 46.39 21; popover 1068.09 641 161.52 44; in window true
+rich, page rtl, at the inline end: anchor 4 200 46.39 21; popover 50.39 225 161.52 44; in window true
+rich, page rtl, window bottom: anchor 400 689 46.39 21; popover 238.48 641 161.52 44; in window true
+rich, scrolled: anchor 400 300 46.39 21; popover 446.39 325 161.52 44; in window true
+rich, scrolled [scrolled more]: anchor 400 260 46.39 21; popover 446.39 285 161.52 44
+rich, rtl in an ltr page: anchor 400 200 46.39 21; popover 238.48 225 161.52 44; in window true
+rich, ltr in an rtl page: anchor 400 200 46.39 21; popover 446.39 225 161.52 44; in window true
+plain, ltr in an rtl page: anchor 400 200 46.39 21; popover 332 172 182.41 24; in window true
+plain, rtl in an ltr page: anchor 400 200 46.39 21; popover 332 172 182.41 24; in window true
+plain, at the right edge: anchor 1229.61 200 46.39 21; popover 1097.59 172 182.41 24; in window true
+plain, at the left edge: anchor 4 200 46.39 21; popover 0 172 182.41 24; in window true
+plain, page rtl, at the right edge: anchor 1229.61 200 46.39 21; popover 1097.59 172 182.41 24; in window true
+plain, page rtl, at the left edge: anchor 4 200 46.39 21; popover 0 172 182.41 24; in window true
+plain, page rtl, at the window top: anchor 400 0 46.39 21; popover 332 25 182.41 24; in window true
+plain on mx-link-button: anchor 400 200 49.69 40; popover 333.64 172 182.41 24; in window true
+rich on mx-link-button: anchor 400 200 49.69 40; popover 449.69 244 161.52 44; in window true
+plain on mx-link-icon-button: anchor 400 200 25.64 36; popover 321.63 172 182.41 24; in window true
+rich on mx-link-icon-button: anchor 400 200 25.64 36; popover 425.64 240 161.52 44; in window true
+plain on mx-switch-icon-button: anchor 400 200 25.64 36; popover 321.63 172 182.41 24; in window true
+rich on mx-switch-icon-button: anchor 400 200 25.64 36; popover 425.64 240 161.52 44; in window true
+plain on mx-filter-chip: anchor 400 200 49.69 32; popover 333.64 172 182.41 24; in window true
+rich on mx-filter-chip: anchor 400 200 49.69 32; popover 449.69 236 161.52 44; in window true
+plain on mx-input-chip: anchor 400 200 88 32; popover 352.8 172 182.41 24; in window true
+rich on mx-input-chip: anchor 400 200 88 32; popover 488 236 161.52 44; in window true
+plain on mx-suggestion-chip: anchor 400 200 49.69 32; popover 333.64 172 182.41 24; in window true
+rich on mx-suggestion-chip: anchor 400 200 49.69 32; popover 449.69 236 161.52 44; in window true
+full-screen view : 0 0 1280 720; scrollY 800
+full-screen dialog : 0 0 1280 720; client width 1280
+full-screen view rtl: 0 0 1280 720; scrollY 800
+full-screen dialog rtl: 0 0 1280 720; client width 1280
+768 cause, labels as shipped: button 1229.63 200 46.38 21; menu 1229.63 221 50.38 92
+768 cause, labels not clipped (label has-slotted,label has-slotted): button 1229.63 200 46.38 21; menu 1229.63 221 50.38 92
+771, position-area: center with an anchor: anchor 600 300 37.38 19; menu 600 300 37.38 19
+771, no rule at all: menu 0 0 114.72 92
+771, page rtl, position-area alone: menu 1165.28 0 114.72 92
+772 fab fixed plain: host 400 215 0 0; anchor 1137.58 653 42.42 51; popover 378.36 187 43.27 24
+772 fab fixed rich: host 400 215 0 0; anchor 1137.58 653 42.42 51; popover 400 219 161.52 44
+772 button absolute plain: host 400 215 0 0; anchor 53.61 500 46.39 21; popover 378.36 187 43.27 24
+772 button absolute rich: host 400 215 0 0; anchor 53.61 500 46.39 21; popover 400 219 161.52 44
+772 in flow plain: host 400 200 46.39 21; anchor 400 200 46.39 21; popover 401.56 172 43.27 24
+772 in flow rich: host 400 200 46.39 21; anchor 400 200 46.39 21; popover 446.39 225 161.52 44
+long menu, button at 100: button 400 100 46.38 21; menu 400 121 60.73 599; in window true
+long menu, button at 360: button 400 360 46.38 21; menu 400 381 60.73 339; in window true
+long menu, button at 650: button 400 650 46.38 21; menu 400 671 60.73 49; in window true
+rich long text, 70px of room: 843.61 225 320 84
+rich long text, 80px of room: 833.61 225 320 84
+rich long text, 90px of room: 1190 225 90 304
+rich long text, 100px of room: 1180 225 100 284
+
+== firefox
+# proof Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+rich, window bottom: anchor 400 687 40.47 23; popover 440.47 639 161.48 44; in window true
+rich, window bottom and inline end: anchor 1235.53 687 40.47 23; popover 1074.05 639 161.48 44; in window true
+rich, page rtl, at the inline end: anchor 4 200 40.47 23; popover 44.47 227 161.48 44; in window true
+rich, page rtl, window bottom: anchor 400 687 40.47 23; popover 238.52 639 161.48 44; in window true
+rich, scrolled: anchor 400 300 40.47 23; popover 440.47 327 161.48 44; in window true
+rich, scrolled [scrolled more]: anchor 400 260 40.47 23; popover 440.47 287 161.48 44
+rich, rtl in an ltr page: anchor 400 200 40.47 23; popover 0 227 161.48 44; in window true
+rich, ltr in an rtl page: anchor 400 200 40.47 23; popover 1118.52 227 161.48 44; in window true
+plain, ltr in an rtl page: anchor 400 200 40.47 23; popover 1865.97 172 182.53 24; in window false
+plain, rtl in an ltr page: anchor 400 200 40.47 23; popover -328.97 172 182.53 24; in window false
+plain, at the right edge: anchor 1235.53 200 40.47 23; popover 1097.47 172 182.53 24; in window true
+plain, at the left edge: anchor 4 200 40.47 23; popover 0 172 182.53 24; in window true
+plain, page rtl, at the right edge: anchor 1235.53 200 40.47 23; popover 1097.47 172 182.53 24; in window true
+plain, page rtl, at the left edge: anchor 4 200 40.47 23; popover 0 172 182.53 24; in window true
+plain, page rtl, at the window top: anchor 400 0 40.47 23; popover 328.97 27 182.53 24; in window true
+plain on mx-link-button: anchor 400 200 49.68 40; popover 333.58 172 182.53 24; in window true
+rich on mx-link-button: anchor 400 200 49.68 40; popover 449.68 244 161.48 44; in window true
+plain on mx-link-icon-button: anchor 400 200 25.63 36; popover 321.55 172 182.53 24; in window true
+rich on mx-link-icon-button: anchor 400 200 25.63 36; popover 425.63 240 161.48 44; in window true
+plain on mx-switch-icon-button: anchor 400 200 25.63 36; popover 321.55 172 182.53 24; in window true
+rich on mx-switch-icon-button: anchor 400 200 25.63 36; popover 425.63 240 161.48 44; in window true
+plain on mx-filter-chip: anchor 400 200 49.68 32; popover 333.58 172 182.53 24; in window true
+rich on mx-filter-chip: anchor 400 200 49.68 32; popover 449.68 236 161.48 44; in window true
+plain on mx-input-chip: anchor 400 200 88 32; popover 352.73 172 182.53 24; in window true
+rich on mx-input-chip: anchor 400 200 88 32; popover 488 236 161.48 44; in window true
+plain on mx-suggestion-chip: anchor 400 200 49.68 32; popover 333.58 172 182.53 24; in window true
+rich on mx-suggestion-chip: anchor 400 200 49.68 32; popover 449.68 236 161.48 44; in window true
+full-screen view : 0 0 1280 720; scrollY 800
+full-screen dialog : 0 0 1280 720; client width 1280
+full-screen view rtl: 0 0 1280 720; scrollY 800
+full-screen dialog rtl: 0 0 1280 720; client width 1280
+768 cause, labels as shipped: button 1234.47 200 41.53 23; menu 1234.47 223 45.53 92
+768 cause, labels not clipped (label has-slotted,label has-slotted): button 1234.47 200 41.53 23; menu 1234.47 223 45.53 92
+771, position-area: center with an anchor: anchor 600 300 37.37 19; menu 600 300 37.37 19
+771, no rule at all: menu 24 24 114.72 92
+771, page rtl, position-area alone: menu 293.22 200 114.72 92
+772 fab fixed plain: host 400 215 0 0; anchor 1137.58 653 42.42 51; popover 378.37 187 43.27 24
+772 fab fixed rich: host 400 215 0 0; anchor 1137.58 653 42.42 51; popover 400 219 161.48 44
+772 button absolute plain: host 400 215 0 0; anchor 59.53 500 40.47 23; popover 378.37 187 43.27 24
+772 button absolute rich: host 400 215 0 0; anchor 59.53 500 40.47 23; popover 400 219 161.48 44
+772 in flow plain: host 400 200 40.47 23; anchor 400 200 40.47 23; popover 398.6 172 43.27 24
+772 in flow rich: host 400 200 40.47 23; anchor 400 200 40.47 23; popover 440.47 227 161.48 44
+long menu, button at 100: button 400 100 41.53 23; menu 400 123 60.73 597; in window true
+long menu, button at 360: button 400 360 41.53 23; menu 400 383 60.73 337; in window true
+long menu, button at 650: button 400 650 41.53 23; menu 400 673 60.73 47; in window true
+rich long text, 70px of room: 849.53 227 320 84
+rich long text, 80px of room: 839.53 227 320 84
+rich long text, 90px of room: 1190 227 90 304
+rich long text, 100px of room: 1180 227 100 284
+
+== webkit
+# proof Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+rich, window bottom: anchor 400 680 50.19 30; popover 450.18 632 161.53 44; in window true
+rich, window bottom and inline end: anchor 1225.81 680 50.19 30; popover 1064.29 632 161.52 44; in window true
+rich, page rtl, at the inline end: anchor 4 200 50.19 30; popover 54.18 234 161.52 44; in window true
+rich, page rtl, window bottom: anchor 400 680 50.19 30; popover 238.48 632 161.52 44; in window true
+rich, scrolled: anchor 400 300 50.19 30; popover 450.18 334 161.52 44; in window true
+rich, scrolled [scrolled more]: anchor 400 260 50.19 30; popover 450.19 294 161.52 44
+rich, rtl in an ltr page: anchor 400 200 50.19 30; popover 238.48 234 161.52 44; in window true
+rich, ltr in an rtl page: anchor 400 200 50.19 30; popover 450.18 234 161.52 44; in window true
+plain, ltr in an rtl page: anchor 400 200 50.19 30; popover 333.89 172 182.41 24; in window true
+plain, rtl in an ltr page: anchor 400 200 50.19 30; popover 333.89 172 182.41 24; in window true
+plain, at the right edge: anchor 1225.81 200 50.19 30; popover 1097.59 172 182.42 24; in window true
+plain, at the left edge: anchor 4 200 50.19 30; popover -0.01 172 182.42 24; in window true
+plain, page rtl, at the right edge: anchor 1225.81 200 50.19 30; popover 1097.59 172 182.42 24; in window true
+plain, page rtl, at the left edge: anchor 4 200 50.19 30; popover -0.01 172 182.42 24; in window true
+plain, page rtl, at the window top: anchor 400 0 50.19 30; popover 333.89 34 182.42 24; in window true
+plain on mx-link-button: anchor 400 200 49.69 40; popover 333.64 172 182.42 24; in window true
+rich on mx-link-button: anchor 400 200 49.69 40; popover 449.68 244 161.52 44; in window true
+plain on mx-link-icon-button: anchor 400 200 25.64 36; popover 321.62 172 182.42 24; in window true
+rich on mx-link-icon-button: anchor 400 200 25.64 36; popover 425.64 240 161.52 44; in window true
+plain on mx-switch-icon-button: anchor 400 200 25.64 36; popover 321.62 172 182.42 24; in window true
+rich on mx-switch-icon-button: anchor 400 200 25.64 36; popover 425.64 240 161.52 44; in window true
+plain on mx-filter-chip: anchor 400 200 49.69 32; popover 333.64 172 182.42 24; in window true
+rich on mx-filter-chip: anchor 400 200 49.69 32; popover 449.68 236 161.52 44; in window true
+plain on mx-input-chip: anchor 400 200 88 32; popover 352.79 172 182.42 24; in window true
+rich on mx-input-chip: anchor 400 200 88 32; popover 488 236 161.52 44; in window true
+plain on mx-suggestion-chip: anchor 400 200 49.69 32; popover 333.64 172 182.42 24; in window true
+rich on mx-suggestion-chip: anchor 400 200 49.69 32; popover 449.68 236 161.52 44; in window true
+full-screen view : 0 0 1280 720; scrollY 800
+full-screen dialog : 0 0 1280 720; client width 1280
+full-screen view rtl: 0 0 1280 720; scrollY 800
+full-screen dialog rtl: 0 0 1280 720; client width 1280
+768 cause, labels as shipped: button 1224.53 200 51.47 30; menu 1224.53 230 55.47 92
+768 cause, labels not clipped (label has-slotted,label has-slotted): button 1224.53 200 51.47 30; menu 1224.53 230 55.47 92.01
+771, position-area: center with an anchor: anchor 600 300 37.38 19; menu 600 300 38 19
+771, no rule at all: menu 0 0 114.72 92
+771, page rtl, position-area alone: menu 293.22 200 114.72 92
+772 fab fixed plain: host 400 215 0 0; anchor 1137.58 653 42.42 51; popover 378.37 187 43.27 24
+772 fab fixed rich: host 400 215 0 0; anchor 1137.58 653 42.42 51; popover 400 219 161.52 44
+772 button absolute plain: host 400 215 0 0; anchor 49.81 500 50.19 30; popover 378.37 187 43.27 24
+772 button absolute rich: host 400 215 0 0; anchor 49.81 500 50.19 30; popover 400 219 161.52 44
+772 in flow plain: host 400 200 50.19 30; anchor 400 200 50.19 30; popover 403.45 172 43.27 24
+772 in flow rich: host 400 200 50.19 30; anchor 400 200 50.19 30; popover 450.18 234 161.52 44
+long menu, button at 100: button 400 100 51.47 30; menu 400 130 60.73 590.03; in window true
+long menu, button at 360: button 400 360 51.47 30; menu 400 390 60.73 330.01; in window true
+long menu, button at 650: button 400 650 51.47 30; menu 400 680 60.73 40; in window true
+rich long text, 70px of room: 839.8 234 320.02 84
+rich long text, 80px of room: 829.8 234 320.02 84
+rich long text, 90px of room: 1190 233.99 90.01 304.02
+rich long text, 100px of room: 1180 233.99 100 284.01

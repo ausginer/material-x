@@ -1,0 +1,31 @@
+Controls for select-low, in Chromium only: the test page's padding, reopening, and the field's place.
+Read 2026-12-15 at 8c8f00802, whose source is e148763e1's. The probe is ../probes/select-low-controls.browser.test.ts.txt, copied to packages/material-x/tests/menu/ and run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Boxes are x y width height.
+
+== chromium
+# proof-f Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+padding tester, bottom:40px, 15: field 200 624 200 56; menu at once 200 104 200 531.2, after 700ms 200 104 200 664, now 200 104 200 664; min/max-block 0px/none; slot client/scroll 660/660; inner 660/660; inner height 720, doc 720
+padding tester, bottom:40px, 30: field 200 624 200 56; menu at once 200 0 200 1059.2, after 700ms 200 0 200 1324, now 200 0 200 1324; min/max-block 0px/none; slot client/scroll 1320/1320; inner 1320/1320; inner height 720, doc 720
+padding tester, top:300px, 15: field 200 300 200 56; menu at once 200 356 200 291.2, after 700ms 200 356 200 364, now 200 356 200 364; min/max-block 136px/100%; slot client/scroll 360/660; inner 360/360; inner height 720, doc 720
+padding tester, top:300px, 30: field 200 300 200 56; menu at once 200 356 200 291.2, after 700ms 200 356 200 364, now 200 356 200 364; min/max-block 136px/100%; slot client/scroll 360/1320; inner 360/360; inner height 720, doc 720
+padding tester, top:100px, 15: field 200 100 200 56; menu at once 200 156 200 451.2, after 700ms 200 156 200 564, now 200 156 200 564; min/max-block 136px/100%; slot client/scroll 560/660; inner 560/560; inner height 720, doc 720
+padding tester, top:100px, 30: field 200 100 200 56; menu at once 200 156 200 451.2, after 700ms 200 156 200 564, now 200 156 200 564; min/max-block 136px/100%; slot client/scroll 560/1320; inner 560/560; inner height 720, doc 720
+padding tester, bottom:40px, 15, reopened: field 200 624 200 56; menu at once 200 104 200 531.2, after 700ms 200 104 200 664, now 200 104 200 664; min/max-block 0px/none; slot client/scroll 660/660; inner 660/660; inner height 720, doc 720
+padding tester, bottom:40px, 30, reopened: field 200 624 200 56; menu at once 200 0 200 1059.2, after 700ms 200 0 200 1324, now 200 0 200 1324; min/max-block 0px/none; slot client/scroll 1320/1320; inner 1320/1320; inner height 720, doc 720
+padding tester, top:300px, 15, reopened: field 200 300 200 56; menu at once 200 356 200 291.2, after 700ms 200 356 200 364, now 200 356 200 364; min/max-block 136px/100%; slot client/scroll 360/660; inner 360/360; inner height 720, doc 720
+padding tester, top:300px, 30, reopened: field 200 300 200 56; menu at once 200 356 200 291.2, after 700ms 200 356 200 364, now 200 356 200 364; min/max-block 136px/100%; slot client/scroll 360/1320; inner 360/360; inner height 720, doc 720
+padding tester, top:100px, 15, reopened: field 200 100 200 56; menu at once 200 156 200 451.2, after 700ms 200 156 200 564, now 200 156 200 564; min/max-block 136px/100%; slot client/scroll 560/660; inner 560/560; inner height 720, doc 720
+padding tester, top:100px, 30, reopened: field 200 100 200 56; menu at once 200 156 200 451.2, after 700ms 200 156 200 564, now 200 156 200 564; min/max-block 136px/100%; slot client/scroll 560/1320; inner 560/560; inner height 720, doc 720
+padding 0, bottom:40px, 15: field 200 624 200 56; menu at once 200 56 200 531.2, after 700ms 200 56 200 664, now 200 56 200 664; min/max-block 0px/none; slot client/scroll 660/660; inner 660/660; inner height 720, doc 720
+padding 0, bottom:40px, 30: field 200 624 200 56; menu at once 200 0 200 1059.2, after 700ms 200 0 200 1324, now 200 0 200 1324; min/max-block 0px/none; slot client/scroll 1320/1320; inner 1320/1320; inner height 720, doc 720
+padding 0, top:300px, 15: field 200 300 200 56; menu at once 200 356 200 291.2, after 700ms 200 356 200 364, now 200 356 200 364; min/max-block 136px/100%; slot client/scroll 360/660; inner 360/360; inner height 720, doc 720
+padding 0, top:300px, 30: field 200 300 200 56; menu at once 200 356 200 291.2, after 700ms 200 356 200 364, now 200 356 200 364; min/max-block 136px/100%; slot client/scroll 360/1320; inner 360/360; inner height 720, doc 720
+padding 0, top:100px, 15: field 200 100 200 56; menu at once 200 156 200 451.2, after 700ms 200 156 200 564, now 200 156 200 564; min/max-block 136px/100%; slot client/scroll 560/660; inner 560/560; inner height 720, doc 720
+padding 0, top:100px, 30: field 200 100 200 56; menu at once 200 156 200 451.2, after 700ms 200 156 200 564, now 200 156 200 564; min/max-block 136px/100%; slot client/scroll 560/1320; inner 560/560; inner height 720, doc 720
+padding 0, bottom:40px, 15, reopened: field 200 624 200 56; menu at once 200 56 200 543.43, after 700ms 200 56 200 664, now 200 56 200 664; min/max-block 0px/none; slot client/scroll 660/660; inner 660/660; inner height 720, doc 720
+padding 0, bottom:40px, 30, reopened: field 200 624 200 56; menu at once 200 0 200 1059.2, after 700ms 200 0 200 1324, now 200 0 200 1324; min/max-block 0px/none; slot client/scroll 1320/1320; inner 1320/1320; inner height 720, doc 720
+padding 0, top:300px, 15, reopened: field 200 300 200 56; menu at once 200 356 200 291.2, after 700ms 200 356 200 364, now 200 356 200 364; min/max-block 136px/100%; slot client/scroll 360/660; inner 360/360; inner height 720, doc 720
+padding 0, top:300px, 30, reopened: field 200 300 200 56; menu at once 200 356 200 291.2, after 700ms 200 356 200 364, now 200 356 200 364; min/max-block 136px/100%; slot client/scroll 360/1320; inner 360/360; inner height 720, doc 720
+padding 0, top:100px, 15, reopened: field 200 100 200 56; menu at once 200 156 200 451.2, after 700ms 200 156 200 564, now 200 156 200 564; min/max-block 136px/100%; slot client/scroll 560/660; inner 560/560; inner height 720, doc 720
+padding 0, top:100px, 30, reopened: field 200 100 200 56; menu at once 200 156 200 451.2, after 700ms 200 156 200 564, now 200 156 200 564; min/max-block 136px/100%; slot client/scroll 560/1320; inner 560/560; inner height 720, doc 720
