@@ -1,0 +1,44 @@
+
+import { createRequire } from 'node:module'; import { readFileSync, writeFileSync } from 'node:fs';
+const require = createRequire('/workspaces/worktrees/g/packages/site/package.json');
+const pw=require('playwright'); const {PNG}=require('pngjs');
+const SP='/path/to/scratch';
+const L='<span slot="label">Label text</span>';
+const cases:Record<string,string>={};
+for (const [k,tag] of [['tf','mx-text-field'],['ml','mx-multiline-text-field'],['sel','mx-select']] as const) for (const out of ['','outlined']) {
+  const opt=k==='sel'?'<mx-option value="a">Alpha</mx-option><mx-option value="b">Beta</mx-option>':'';
+  const pop=k==='sel'?' value="a"':' value="Some text"'; const popo='';
+  const n=(x:string)=>k+(out?'-out-':'-fill-')+x;
+  cases[n('rest')]=`<${tag} ${out} style="width:300px">${L}${opt}</${tag}>`;
+  cases[n('pop')]=`<${tag} ${out}${pop} style="width:300px">${L}${popo||opt}</${tag}>`;
+  cases[n('lead')]=`<${tag} ${out}${pop} style="width:300px"><svg slot="lead" width=24 height=24></svg>${L}${popo||opt}<span slot="support">Support</span></${tag}>`;
+  cases[n('prefix')]=`<${tag} ${out}${pop} style="width:300px"><span slot="prefix">$</span>${L}${popo||opt}<span slot="suffix">.00</span></${tag}>`;
+  cases[n('rtl')]=`<div dir=rtl style="width:300px"><${tag} ${out}${pop} style="width:300px">${L}${popo||opt}</${tag}></div>`;
+  cases[n('narrow')]=`<${tag} ${out}${pop} style="width:80px">${L}${popo||opt}</${tag}>`;
+  cases[n('nolabel')]=`<${tag} ${out}${pop} style="width:300px">${popo||opt}</${tag}>`;
+  cases[n('shrink')]=`<div style="display:flex;width:300px"><${tag} ${out}${pop}>${L}${popo||opt}</${tag}></div>`;
+  cases[n('shrinkrest')]=`<div style="display:flex;width:300px"><${tag} ${out}>${L}${opt}</${tag}></div>`;
+  cases[n('flexmin')]=`<div style="display:flex;width:60px"><${tag} ${out} style="flex:1">${L}${opt}</${tag}></div>`;
+  cases[n('grid')]=`<div style="display:grid;grid-template-columns:1fr 1fr;width:200px"><${tag} ${out}>${L}${opt}</${tag}><b>x</b></div>`;
+  cases[n('supcount')]=`<${tag} ${out}${pop} style="width:300px">${L}${popo||opt}<span slot="support">A supporting text that is long enough to wrap over lines</span><span slot="counter">12/100</span></${tag}>`;
+  cases[n('supword')]=`<div style="display:flex;width:60px"><${tag} ${out} style="flex:1">${L}${opt}<span slot="support">Supporting</span></${tag}></div>`;
+  cases[n('prefixlong')]=`<div style="display:flex;width:300px"><${tag} ${out}${pop}><span slot="prefix">USD total</span>${L}${popo||opt}</${tag}></div>`;
+  cases[n('longsup')]=`<${tag} ${out}${pop} style="width:300px"><svg slot="lead" width=24 height=24></svg><span slot="label">A label that is longer than both</span>${popo||opt}<span slot="support">Short</span><span slot="counter">12/100</span></${tag}>`;
+  cases[n('abs')]=`<div style="position:relative;height:60px;width:300px"><${tag} ${out}${pop} style="position:absolute;inset:0 20px auto 10px">${L}${popo||opt}</${tag}></div>`;
+}
+const theme='';
+const read0=()=>0;const read=()=>Object.fromEntries([...document.querySelectorAll('[data-k]')].map((c:any)=>{const e:any=c.querySelector('mx-text-field,mx-multiline-text-field,mx-select');const r=e.shadowRoot;const o=r.querySelector('.notched-outline');const f=(x:any)=>{const b=x.getBoundingClientRect(),h=e.getBoundingClientRect();return [b.x-h.x,b.y-h.y,b.width,b.height].map(v=>Math.round(v*100)/100)};const h=e.getBoundingClientRect();return [c.dataset.k,{populated:e.matches(':state(populated)'),cols:getComputedStyle(e).gridTemplateColumns.replaceAll('px',''),host:[h.width,h.height].map(v=>Math.round(v*100)/100),gap:f(o.children[1]),rest:f(o.children[2]),label:f(r.querySelector('.label'))}]}));
+for (const engine of (process.argv[2]??'chromium').split(',')) {
+  const b=await pw[engine].launch(); const res:any={};
+  for (const v of ['base','proto']) { const p=await b.newPage({viewport:{width:700,height:900}});
+    await p.setContent('<!doctype html><style>:root{--md-sys-color-outline:#777;--md-sys-color-primary:#63a;--md-sys-color-on-surface:#111;--md-sys-color-surface-container-highest:#ddd}body{margin:20px;font-family:sans-serif}[data-k]{margin:20px}</style>'+Object.entries(cases).map(([k,h])=>'<div data-k="'+k+'">'+h+'</div>').join(''));
+    const errs:string[]=[]; p.on('pageerror',(e:any)=>errs.push(String(e)));
+    await p.addScriptTag({type:'module',content:readFileSync(SP+'/'+v+'.js','utf8')}); await p.waitForTimeout(1200);
+    const boxes=await p.evaluate(read); const shots:any={};
+    for (const k of Object.keys(cases)) shots[k]=await p.locator('[data-k="'+k+'"]').screenshot({animations:'disabled'});
+    res[v]={boxes,shots}; if(errs.length)console.log(engine,v,errs.slice(0,3)); if(engine==='chromium')writeFileSync(SP+'/'+v+'.png',await p.screenshot({fullPage:true})); await p.close(); }
+  let same=0;
+  for (const k of Object.keys(cases)) { const a=res.base.boxes[k],c=res.proto.boxes[k]; const x=PNG.sync.read(res.base.shots[k]),y=PNG.sync.read(res.proto.shots[k]); let px=0,mx=0; if(x.width!==y.width||x.height!==y.height)px=-1; else for(let i=0;i<x.data.length;i+=4) if(Math.abs(x.data[i]-y.data[i])+Math.abs(x.data[i+1]-y.data[i+1])+Math.abs(x.data[i+2]-y.data[i+2])>0)px++;
+    const at=[];if(px>0){for(let i=0;i<x.data.length;i+=4)if(x.data[i]!==y.data[i])(mx=Math.max(mx,Math.abs(x.data[i]-y.data[i]))),at.push([(i/4)%x.width,Math.floor(i/4/x.width)])} const bb=at.length?[Math.min(...at.map(q=>q[0])),Math.min(...at.map(q=>q[1])),Math.max(...at.map(q=>q[0])),Math.max(...at.map(q=>q[1]))]:null; if(px===0&&JSON.stringify(a.host)===JSON.stringify(c.host))same++; else console.log(engine,k,'px',px,JSON.stringify(bb),'max',mx,JSON.stringify(a),'=>',JSON.stringify(c)); }
+  console.log(engine,'same',same,'of',Object.keys(cases).length); await b.close();
+}

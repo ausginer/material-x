@@ -1,0 +1,33 @@
+
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { join, extname } from 'node:path';
+import { createRequire } from 'node:module';
+const require = createRequire('/workspaces/worktrees/g/packages/site/package.json');
+const pw = require('playwright');
+const DIST='/workspaces/worktrees/g/packages/site/dist', BASE='/material-x/';
+const T:any={'.css':'text/css','.html':'text/html','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml'};
+const s=createServer(async(q,r)=>{const p=new URL(q.url!,'http://x').pathname;let f=join(DIST,decodeURIComponent(p.slice(BASE.length)));try{if((await stat(f)).isDirectory())f=join(f,'index.html');const b=await readFile(f);r.writeHead(200,{'content-type':T[extname(f)]??'application/octet-stream'}).end(b)}catch{r.writeHead(404).end()}});
+await new Promise<void>(r=>s.listen(0,'127.0.0.1',()=>r()));
+const origin='http://127.0.0.1:'+(s.address() as any).port;
+const READ=()=>[...document.querySelectorAll('mx-text-field,mx-multiline-text-field,mx-select')].map((e:any)=>{const r=e.shadowRoot;const o=r.querySelector('.notched-outline'),l=r.querySelector('.label');const g=o.children[1].getBoundingClientRect().width;return {tag:e.localName,style:o.getAttribute('style'),label:l.getBoundingClientRect().width,gap:g,host:e.getBoundingClientRect().width,font:getComputedStyle(l).font}});
+for (const engine of ['chromium','firefox','webkit']) {
+  const b=await pw[engine].launch();
+  for (const network of [false,true]) for (const js of [false,true]) for (const path of ['components/','components/text-fields/']) {
+    const c=await b.newContext({viewport:{width:800,height:900},javaScriptEnabled:js});
+    const failed:string[]=[];
+    await c.route('**/*',(x:any)=> network||new URL(x.request().url()).origin===origin?x.continue():x.abort('blockedbyclient'));
+    const p=await c.newPage(); p.on('requestfailed',(x:any)=>failed.push(x.url().slice(0,60)));
+    await p.goto(origin+BASE+path,{waitUntil:'load'}); await p.waitForTimeout(1500);
+    const fonts=await p.evaluate(()=>[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family+' '+f.weight));
+    const read=await p.evaluate(READ);
+    let plat:any=null;
+    if(engine==='chromium'){const cdp=await c.newCDPSession(p);await cdp.send('DOM.enable');await cdp.send('CSS.enable');
+      const o=await cdp.send('Runtime.evaluate',{expression:"document.querySelector('mx-text-field [slot=label]')"});
+      if(o.result.objectId){const {nodeId}=await cdp.send('DOM.getDocument').then(()=>cdp.send('DOM.requestNode',{objectId:o.result.objectId}));plat=(await cdp.send('CSS.getPlatformFontsForNode',{nodeId})).fonts}}
+    console.log(JSON.stringify({engine,network,js,path,fonts:[...new Set(fonts)],plat,failed:failed.length,read}));
+    await c.close();
+  }
+  await b.close();
+}
+s.close();

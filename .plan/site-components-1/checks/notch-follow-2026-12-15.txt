@@ -1,0 +1,16 @@
+Read on 2026-12-15 by probes/notch-follow.node.ts.txt: base is 97018f327, proto is it with checks/notch-prototype.patch.txt.
+chromium base {"before":["mx-text-field notch 37.19 label drawn 29.19 populated true","mx-multiline-text-field notch 37.19 label drawn 29.19 populated true","mx-select notch 37.19 label drawn 29.19 populated true"],"after":["mx-text-field notch 112.77 label drawn 104.77 populated true","mx-multiline-text-field notch 112.77 label drawn 104.77 populated true","mx-select notch 112.77 label drawn 104.77 populated true"]}
+chromium proto {"before":["mx-text-field notch 37.19 label drawn 29.19 populated true","mx-multiline-text-field notch 37.19 label drawn 29.19 populated true","mx-select notch 37.19 label drawn 29.19 populated true"],"after":["mx-text-field notch 112.77 label drawn 104.77 populated true","mx-multiline-text-field notch 112.77 label drawn 104.77 populated true","mx-select notch 112.77 label drawn 104.77 populated true"]}
+chromium focused mx-text-field pixels that differ 0 
+chromium focused mx-multiline-text-field pixels that differ 1 x 3 to 3
+chromium focused mx-select pixels that differ 61 x 263 to 280
+firefox base {"before":["mx-text-field notch 38.18 label drawn 30.18 populated true","mx-multiline-text-field notch 38.18 label drawn 30.18 populated true","mx-select notch 38.18 label drawn 30.18 populated true"],"after":["mx-text-field notch 118.48 label drawn 110.48 populated true","mx-multiline-text-field notch 118.48 label drawn 110.48 populated true","mx-select notch 118.48 label drawn 110.48 populated true"]}
+firefox proto {"before":["mx-text-field notch 38.18 label drawn 30.18 populated true","mx-multiline-text-field notch 38.18 label drawn 30.18 populated true","mx-select notch 38.18 label drawn 30.18 populated true"],"after":["mx-text-field notch 118.48 label drawn 110.48 populated true","mx-multiline-text-field notch 118.48 label drawn 110.48 populated true","mx-select notch 118.48 label drawn 110.48 populated true"]}
+firefox focused mx-text-field pixels that differ 0 
+firefox focused mx-multiline-text-field pixels that differ 0 
+firefox focused mx-select pixels that differ 58 x 262 to 280
+webkit base {"before":["mx-text-field notch 38.14 label drawn 30.15 populated true","mx-multiline-text-field notch 38.14 label drawn 30.15 populated true","mx-select notch 38.14 label drawn 30.15 populated true"],"after":["mx-text-field notch 118.41 label drawn 110.41 populated true","mx-multiline-text-field notch 118.41 label drawn 110.41 populated true","mx-select notch 118.41 label drawn 110.41 populated true"]}
+webkit proto {"before":["mx-text-field notch 38.14 label drawn 30.15 populated true","mx-multiline-text-field notch 38.14 label drawn 30.15 populated true","mx-select notch 38.14 label drawn 30.15 populated true"],"after":["mx-text-field notch 118.41 label drawn 110.41 populated true","mx-multiline-text-field notch 118.41 label drawn 110.41 populated true","mx-select notch 118.41 label drawn 110.41 populated true"]}
+webkit focused mx-text-field pixels that differ 0 
+webkit focused mx-multiline-text-field pixels that differ 0 
+webkit focused mx-select pixels that differ 58 x 262 to 280

@@ -147,7 +147,7 @@ S3 reads `RD-169`'s status, mapping and components, which are on #735's branch. 
 
 `RD-175`'s rest check and CR1 to CR4 go in before the first build that holds an indicator's page, at any step. _(Added 2026-12-13.)_
 
-CG3 goes in at step 5 or earlier, and S3 merges only after finding A's fix, in the order that [its section](#no-finite-animation-on-load) gives. _(Added 2026-12-13.)_ S3 merges only after #744's repair too, as [the ruling on the progress indicators](#the-snapshot-at-rest-with-an-infinite-animation) says. _(Added 2026-12-13.)_ S3 merges only after #748's repair too, as [the ruling on the text fields' notch](#stop-for-the-architect-if) says. _(Added 2026-12-14.)_
+CG3 goes in at step 5 or earlier, and S3 merges only after finding A's fix, in the order that [its section](#no-finite-animation-on-load) gives. _(Added 2026-12-13.)_ S3 merges only after #744's repair too, as [the ruling on the progress indicators](#the-snapshot-at-rest-with-an-infinite-animation) says. _(Added 2026-12-13.)_ S3 merges only after #748's repair too, as [the ruling on the text fields' notch](#stop-for-the-architect-if) says. _(Added 2026-12-14.)_ PL-4's rows on `/components/` wait for #748 and #741 too. _(Added 2026-12-15.)_
 
 ## Stop for the architect if
 
@@ -167,6 +167,10 @@ CG3 goes in at step 5 or earlier, and S3 merges only after finding A's fix, in t
   - **The stopgap is withdrawn.** A filled preview doesn't keep the width out of the build, so it gives PL-7 nothing. The Text fields entry's preview goes back to the outlined field that it had before the stopgap, because the filled one served only the stopgap. With the outlined preview, `/components/` is the page that #748's witness of `RD-143` property 2 names.
   - **S3 waits for #748, as it waits for #741 and #744.** Until #748's repair is on this branch, PL-7's row of the same bytes with the network available fails, and so CR3 fails. S3 records the failure and doesn't work around it. It leaves no text field out of a page or the build, and it doesn't change a field's markup to avoid the width. The snapshot doesn't strip, round or replace the width, and PL-7 isn't relaxed. S3 changes no material-x file for it. Once the repair is on `main`, S3 merges `main`, and PL-7 and CR3 pass.
   - **`mx-select`** writes the width too: `0px` on `/components/` and `34.5px` on `/components/menus/`, the same in both builds. #748's witness names a serialized `mx-select`, and S3 does nothing for it.
+- **PL-4 and the notch at the upgrade.** _(Dated 2026-12-15, on the S3 implementer's stop, read in [the report](site-components-report.md) at `97018f327`.)_ PL-4's four rows on `/components/` fail through the outlined preview, whose notch has no width from the upgrade until the observer writes it. The [ruling](notched-outline-ruling.md):
+  - **The four rows belong to #748,** which now requires the upgrade's reads, and they wait for it with PL-7 and CR3. They wait for #741 too, because PL-4 also reads the animations that run before the definitions load, and the Checkbox tile's reveal is one.
+  - **S3 changes nothing for it.** The preview stays outlined with the width that its content gives it, PL-4 isn't relaxed, and the rows' failure is recorded.
+  - **After the repair,** the preview is wider, because an outlined field then has room for its label at rest. S3 merges `main` and reads PL-4, PL-7 and CR3 on `/components/` in the three engines. #748's own rows are on the snapshot's fixture, because `main` has no page with a field, so these rows are the repair's only reading on the site's fonts.
 
 ## The owner's question
 

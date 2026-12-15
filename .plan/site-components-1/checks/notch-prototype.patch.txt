@@ -1,0 +1,142 @@
+diff --git a/packages/material-x/src/core/animations/notched-outline/notched-outline.ctr.css b/packages/material-x/src/core/animations/notched-outline/notched-outline.ctr.css
+index 5b40ee06d..ae8d4789c 100644
+--- a/packages/material-x/src/core/animations/notched-outline/notched-outline.ctr.css
++++ b/packages/material-x/src/core/animations/notched-outline/notched-outline.ctr.css
+@@ -18,21 +18,21 @@
+ */
+ 
+ .notched-outline {
+-  display: flex;
+-  align-items: stretch;
++  anchor-name: --field;
+   pointer-events: none;
+   user-select: none;
+ 
+   > * {
++    position: absolute;
++    inset-block: anchor(--field start) anchor(--field end);
+     border: var(--_notched-outline-border, none);
+     border-radius: var(--_notched-outline-border-radius, 0);
+     box-sizing: border-box;
+   }
+ 
+   :first-child {
+-    flex: 0 0 auto;
++    inset-inline-start: anchor(--field start);
+     inline-size: var(--_notched-outline-start-width, 0);
+-    max-inline-size: var(--_notched-outline-start-width, 0);
+     border-top-right-radius: 0;
+     border-bottom-right-radius: 0;
+     border-inline-end: none;
+@@ -40,17 +40,17 @@
+ 
+   :nth-child(2) {
+     --_notch-gap-inline-size: calc(
+-      var(--_notched-outline-notch-width, 0) *
++      anchor-size(--label width, 0px) *
+         var(--_notched-outline-notch-scale, 1) + 2 *
+-        var(--_notched-outline-notch-padding)
++        var(--_notched-outline-notch-padding, 0px)
+     );
+ 
+-    flex: 0 0 auto;
++    inset-inline-start: calc(
++      anchor(--field start) + var(--_notched-outline-start-width, 0px)
++    );
+     border-inline: none;
+     border-block-start: none;
+-    position: relative;
+     inline-size: var(--_notch-gap-inline-size);
+-    max-inline-size: var(--_notch-gap-inline-size);
+     border-radius: 0;
+ 
+     &::before,
+@@ -77,9 +77,13 @@
+   }
+ 
+   :last-child {
+-    flex: 1 1 auto;
+-    min-inline-size: 0;
+-    inline-size: var(--_notched-outline-end-width, 0);
++    inset-inline: calc(
++        anchor(--field start) + var(--_notched-outline-start-width, 0px) +
++          anchor-size(--label width, 0px) *
++          var(--_notched-outline-notch-scale, 1) + 2 *
++          var(--_notched-outline-notch-padding, 0px)
++      )
++      anchor(--field end);
+     border-top-left-radius: 0;
+     border-bottom-left-radius: 0;
+     border-inline-start: none;
+diff --git a/packages/material-x/src/core/animations/notched-outline/notched-outline.ts b/packages/material-x/src/core/animations/notched-outline/notched-outline.ts
+index a15f7d411..041dd84c0 100644
+--- a/packages/material-x/src/core/animations/notched-outline/notched-outline.ts
++++ b/packages/material-x/src/core/animations/notched-outline/notched-outline.ts
+@@ -27,19 +27,4 @@ export function useNotchedOutline(
+ ): void {
+   host.shadowRoot!.adoptedStyleSheets.push(css);
+ 
+-  useResizeObserver(
+-    host,
+-    (entries) => {
+-      if (entries[0]?.contentBoxSize[0]) {
+-        outline.style.setProperty(
+-          NOTCH_WIDTH_VAR_NAME,
+-          `${entries[0].contentBoxSize[0].inlineSize}px`,
+-        );
+-      }
+-    },
+-    {
+-      box: 'content-box',
+-    },
+-    [label],
+-  );
+ }
+diff --git a/packages/material-x/src/core/styles/field/field.styles.css b/packages/material-x/src/core/styles/field/field.styles.css
+index d1b00d49d..aaa1bb27d 100644
+--- a/packages/material-x/src/core/styles/field/field.styles.css
++++ b/packages/material-x/src/core/styles/field/field.styles.css
+@@ -120,7 +120,7 @@
+     's s s s c c c c' 0 /
+     var(--_padding-inline-start) /* a */
+     var(--_lead-column-size, 0) /* L */
+-    var(--_prefix-column-size, 0) /* P */
++    minmax(var(--_prefix-column-size, 0), var(--_prefix-column-limit, var(--_prefix-column-size, 0))) /* P */
+     auto /* I */
+     auto /* I */
+     var(--_suffix-column-size, 0) /* S */
+@@ -165,7 +165,7 @@ slot:has-slotted {
+ }
+ 
+ :host:has(.prefix:has-slotted) {
+-  --_prefix-column-size: min-content;
++  --_prefix-column-size: var(--_prefix-column-min, min-content);
+ }
+ 
+ :host:has(.suffix:has-slotted) {
+diff --git a/packages/material-x/src/core/styles/field/outlined.styles.css b/packages/material-x/src/core/styles/field/outlined.styles.css
+index 27aaac510..c1bd5888d 100644
+--- a/packages/material-x/src/core/styles/field/outlined.styles.css
++++ b/packages/material-x/src/core/styles/field/outlined.styles.css
+@@ -75,6 +75,21 @@
+     margin-block: var(--_default-margin-block);
+   }
+ 
++  .prefix {
++    min-inline-size: min-content;
++  }
++
++  --_prefix-column-limit: 0px;
++  --_prefix-column-min: auto;
++
++  .label {
++    position: static;
++    grid-area: 1 / 3 / auto / 5;
++    place-self: start;
++    min-inline-size: 0;
++    anchor-name: --label;
++  }
++
+   .notched-outline {
+     --_notched-outline-border: var(--_outline-width) solid
+       color-mix(
