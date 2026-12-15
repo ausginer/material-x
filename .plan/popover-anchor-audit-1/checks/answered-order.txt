@@ -1,0 +1,107 @@
+The order of RD-178 property 2, with its height written with no minimum: max-block-size: max(100%, three items).
+Read 2026-12-15 at c4a4afc93, whose source is e148763e1's, with ../probes/answered-order.patch.txt applied, and the source restored after.
+The probe is ../probes/answered-order.browser.test.ts.txt. It and tests/menu/menu.browser.test.ts ran in each engine:
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> tests/menu/menu.browser.test.ts --silent=false
+Boxes are top bottom height. In the window 260px high, the last option's box was read after the position was set to 1000, not after End.
+
+The existing rows, with #365's running in WebKit too, its End row and its ArrowDown row without the pointer 20 times in a row and its three others 5 times:
+chromium  156 passed, 1 skipped
+firefox   156 passed, 1 skipped
+webkit    156 passed, 1 skipped
+
+An earlier run of the same patch in WebKit failed the End row once, on its 12th repeat, by 0.03px. That row compares the option's box with the menu's while the opening's animation still scales the menu. The scroll position was at its end in each of the 20 readings of End below, at once and 600 ms later.
+
+A first form, a minimum height that depended on the count of the items by :host(:has(> mx-option:nth-of-type(3))), didn't hold in Chromium, which applied the minimum of one item to every menu.
+
+== chromium
+window 720
+1 options, 30px below: field 634 690 56; menu 586 634 48
+1 options, 60px below: field 604 660 56; menu 660 708 48
+1 options, 100px below: field 564 620 56; menu 620 668 48
+1 options, 140px below: field 524 580 56; menu 580 628 48
+2 options, 30px below: field 634 690 56; menu 542 634 92
+2 options, 60px below: field 604 660 56; menu 512 604 92
+2 options, 100px below: field 564 620 56; menu 620 712 92
+2 options, 140px below: field 524 580 56; menu 580 672 92
+3 options, 30px below: field 634 690 56; menu 498 634 136
+3 options, 60px below: field 604 660 56; menu 468 604 136
+3 options, 100px below: field 564 620 56; menu 428 564 136
+3 options, 140px below: field 524 580 56; menu 580 716 136
+4 options, 30px below: field 634 690 56; menu 454 634 180
+4 options, 60px below: field 604 660 56; menu 424 604 180
+4 options, 100px below: field 564 620 56; menu 384 564 180
+4 options, 140px below: field 524 580 56; menu 580 720 140
+60 options, bound 100px: menu 96 196 100
+60 options, bound 300px: menu 96 396 300
+60 options, window 260px high: field 100 156 56; menu 156 260 104; after End position 2540 of 2540
+60 options, window 260px high, after End and a hover on the last option: position 2540 of 2540, the last option 1754 1798 44; set to 1000, then a hover: 1000
+End right after the opening, 20 times, lost 600 ms later: 0; last option past the menu at once/later, position/maximum at once, position/maximum later: -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -2/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684
+mx-menu, 1 items, 30px below: button 666 690 24; menu 618 666 48
+mx-menu, 2 items, 60px below: button 636 660 24; menu 544 636 92
+mx-menu, 2 items, 100px below: button 596 620 24; menu 620 712 92
+mx-menu, 3 items, 100px below: button 596 620 24; menu 460 596 136
+mx-menu, 15 items, 40px below: button 656 680 24; menu 0 656 656
+mx-menu, 30 items, 350px below: button 346 370 24; menu 370 720 350
+mx-menu, 30 items, 350px below: after End 974 of 974; set to 300, then a hover: 300
+
+== firefox
+window 720
+1 options, 30px below: field 634 690 56; menu 586 634 48
+1 options, 60px below: field 604 660 56; menu 660 708 48
+1 options, 100px below: field 564 620 56; menu 620 668 48
+1 options, 140px below: field 524 580 56; menu 580 628 48
+2 options, 30px below: field 634 690 56; menu 542 634 92
+2 options, 60px below: field 604 660 56; menu 512 604 92
+2 options, 100px below: field 564 620 56; menu 620 712 92
+2 options, 140px below: field 524 580 56; menu 580 672 92
+3 options, 30px below: field 634 690 56; menu 498 634 136
+3 options, 60px below: field 604 660 56; menu 468 604 136
+3 options, 100px below: field 564 620 56; menu 428 564 136
+3 options, 140px below: field 524 580 56; menu 580 716 136
+4 options, 30px below: field 634 690 56; menu 454 634 180
+4 options, 60px below: field 604 660 56; menu 424 604 180
+4 options, 100px below: field 564 620 56; menu 384 564 180
+4 options, 140px below: field 524 580 56; menu 580 720 140
+60 options, bound 100px: menu 96 196 100
+60 options, bound 300px: menu 96 396 300
+60 options, window 260px high: field 100 156 56; menu 156 260 104; after End position 2540 of 2540
+60 options, window 260px high, after End and a hover on the last option: position 2540 of 2540, the last option 1754 1798 44; set to 1000, then a hover: 1000
+End right after the opening, 20 times, lost 600 ms later: 0; last option past the menu at once/later, position/maximum at once, position/maximum later: -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684
+mx-menu, 1 items, 30px below: button 666 690 24; menu 618 666 48
+mx-menu, 2 items, 60px below: button 636 660 24; menu 544 636 92
+mx-menu, 2 items, 100px below: button 596 620 24; menu 620 712 92
+mx-menu, 3 items, 100px below: button 596 620 24; menu 460 596 136
+mx-menu, 15 items, 40px below: button 656 680 24; menu 0 656 656
+mx-menu, 30 items, 350px below: button 346 370 24; menu 370 720 350
+mx-menu, 30 items, 350px below: after End 974 of 974; set to 300, then a hover: 300
+
+== webkit
+window 720
+1 options, 30px below: field 634 690 56; menu 586 634 48
+1 options, 60px below: field 604 660 56; menu 660 708 48
+1 options, 100px below: field 564 620 56; menu 620 668 48
+1 options, 140px below: field 524 580 56; menu 580 628 48
+2 options, 30px below: field 634 690 56; menu 542 634 92
+2 options, 60px below: field 604 660 56; menu 512 604 92
+2 options, 100px below: field 564 620 56; menu 620 712 92
+2 options, 140px below: field 524 580 56; menu 580 672 92
+3 options, 30px below: field 634 690 56; menu 498 634 136
+3 options, 60px below: field 604 660 56; menu 468 604 136
+3 options, 100px below: field 564 620 56; menu 428 564 136
+3 options, 140px below: field 524 580 56; menu 580 716 136
+4 options, 30px below: field 634 690 56; menu 454 634 180
+4 options, 60px below: field 604 660 56; menu 424 604 180
+4 options, 100px below: field 564 620 56; menu 384 564 180
+4 options, 140px below: field 524 580 56; menu 580 720 140
+60 options, bound 100px: menu 96 196 100
+60 options, bound 300px: menu 96 396 300
+60 options, window 260px high: field 100 156 56; menu 156 260 104; after End position 2540 of 2540
+60 options, window 260px high, after End and a hover on the last option: position 2540 of 2540, the last option 1754 1798 44; set to 1000, then a hover: 1000
+End right after the opening, 20 times, lost 600 ms later: 0; last option past the menu at once/later, position/maximum at once, position/maximum later: -0.8/-1/683/684/683/684, -1.7/-2/684/684/684/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.9/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -1.8/-2/684/684/684/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684
+mx-menu, 1 items, 30px below: button 666 690 24; menu 618 666 48
+mx-menu, 2 items, 60px below: button 636 660 24; menu 544 637.4 93.4
+mx-menu, 2 items, 100px below: button 596 620 24; menu 620 713.3 93.3
+mx-menu, 3 items, 100px below: button 596 620 24; menu 460 597.9 137.9
+mx-menu, 15 items, 40px below: button 656 680 24; menu 0 661.1 661.1
+mx-menu, 30 items, 350px below: button 346 370 24; menu 370 722.5 352.5
+mx-menu, 30 items, 350px below: after End 974 of 974; set to 300, then a hover: 300

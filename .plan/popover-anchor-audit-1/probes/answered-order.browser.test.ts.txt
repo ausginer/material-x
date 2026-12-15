@@ -1,0 +1,65 @@
+// Appended to a copy of packages/material-x/tests/select/select.browser.test.ts, in which #365's rows run in WebKit:
+// `itFailsInWebKit` is `it` with `{ repeats: 4 }`, and `itSkippedInWebKit` is `it` with `{ repeats: 19 }`.
+describe('probe RD-178', () => {
+  const out: string[] = [];
+  const b = (e: Element) => { const r = e.getBoundingClientRect(); return [r.top, r.bottom, r.height].map((v) => Math.round(v * 10) / 10).join(' '); };
+  async function place(count: number, top: string, bound?: string): Promise<Select> {
+    const select = createSelect({ options: Array.from({ length: count }, (_, i) => 'Item ' + i) });
+    select.style.cssText = 'position: fixed; left: 20px; inline-size: 200px; ' + top;
+    if (bound) select.style.setProperty('--md-select-menu-max-block-size', bound);
+    await focusAndOpen(select); await settleAnimations(select); await wait(400);
+    return select;
+  }
+  const inner = () => window.innerHeight;
+  it('reads', { timeout: 120000 }, async () => {
+    out.push('window ' + inner());
+    for (const count of [1, 2, 3, 4]) for (const below of [30, 60, 100, 140]) {
+      const s = await place(count, 'top: ' + (inner() - 56 - below) + 'px;');
+      out.push(count + ' options, ' + below + 'px below: field ' + b(containerOf(s)) + '; menu ' + b(menuOf(s)));
+      s.remove();
+    }
+    for (const bound of ['100px', '300px']) { const s = await place(60, 'top: 40px;', bound); out.push('60 options, bound ' + bound + ': menu ' + b(menuOf(s))); s.remove(); }
+    const { page } = await import('vitest/browser');
+    const [w, h] = [window.innerWidth, inner()];
+    await page.viewport(w, 260);
+    const s = await place(60, 'top: 100px;');
+    const slot = menuOf(s).querySelector('slot')!;
+    await userEvent.keyboard('{End}'); await wait(600);
+    out.push('60 options, window 260px high: field ' + b(containerOf(s)) + '; menu ' + b(menuOf(s)) + '; after End position ' + Math.round(slot.scrollTop) + ' of ' + (slot.scrollHeight - slot.clientHeight));
+    await userEvent.hover(optionNamed(s, 'Item 59')); await wait(600);
+    const hovered = Math.round(slot.scrollTop);
+    slot.scrollTop = 1000; await userEvent.hover(optionNamed(s, 'Item 23')); await wait(600);
+    out.push('60 options, window 260px high, after End and a hover on the last option: position ' + hovered + ' of ' + (slot.scrollHeight - slot.clientHeight) + ', the last option ' + b(optionNamed(s, 'Item 59')) + '; set to 1000, then a hover: ' + Math.round(slot.scrollTop));
+    s.remove();
+    await page.viewport(w, h);
+    // End right after the opening, as #365's row presses it.
+    let lost = 0; const ends: string[] = [];
+    for (let i = 0; i < 20; i++) {
+      const e = createSelect({ options: Array.from({ length: 30 }, (_, k) => 'Item ' + k) });
+      await focusAndOpen(e); await userEvent.keyboard('{End}');
+      const m = menuOf(e); const sl = m.querySelector('slot')!; const last = optionNamed(e, 'Item 29');
+      const at = last.getBoundingClientRect().bottom - m.getBoundingClientRect().bottom; const p0 = sl.scrollTop; const max0 = sl.scrollHeight - sl.clientHeight;
+      await wait(600);
+      const after = last.getBoundingClientRect().bottom - m.getBoundingClientRect().bottom;
+      if (after > 0) lost++;
+      ends.push([at, after, p0, max0, sl.scrollTop, sl.scrollHeight - sl.clientHeight].map((v) => Math.round(v * 10) / 10).join('/'));
+      e.remove();
+    }
+    out.push('End right after the opening, 20 times, lost 600 ms later: ' + lost + '; last option past the menu at once/later, position/maximum at once, position/maximum later: ' + ends.join(', '));
+    // mx-menu alone.
+    const menuOfItems = async (n: number, below: number) => {
+      document.body.insertAdjacentHTML('beforeend', '<div id="pm"><button popovertarget="mm" style="position: fixed; left: 300px; block-size: 24px; bottom: ' + below + 'px">More</button><mx-menu id="mm">' + Array.from({ length: n }, (_, i) => '<mx-menu-item>Item ' + i + '</mx-menu-item>').join('') + '</mx-menu></div>');
+      await userEvent.click(document.querySelector('#pm button')!); await wait(700);
+      return document.querySelector('#mm') as HTMLElement;
+    };
+    for (const [n, below] of [[1, 30], [2, 60], [2, 100], [3, 100], [15, 40], [30, 350]] as const) {
+      const m = await menuOfItems(n, below); out.push('mx-menu, ' + n + ' items, ' + below + 'px below: button ' + b(document.querySelector('#pm button')!) + '; menu ' + b(m)); document.querySelector('#pm')!.remove();
+    }
+    const mm = await menuOfItems(30, 350); const ms = mm.shadowRoot!.querySelector('slot')!;
+    await userEvent.keyboard('{End}'); await wait(600);
+    const endAt = Math.round(ms.scrollTop) + ' of ' + (ms.scrollHeight - ms.clientHeight);
+    ms.scrollTop = 300; await userEvent.hover(mm.querySelectorAll('mx-menu-item')[8]!); await wait(600);
+    out.push('mx-menu, 30 items, 350px below: after End ' + endAt + '; set to 300, then a hover: ' + Math.round(ms.scrollTop)); document.querySelector('#pm')!.remove();
+    console.log('PROBE\n' + out.join('\n') + '\nENDPROBE');
+  });
+});

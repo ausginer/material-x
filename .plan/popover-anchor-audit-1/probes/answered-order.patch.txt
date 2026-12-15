@@ -1,0 +1,40 @@
+diff --git a/packages/material-x/src/menu/styles/default/main.styles.css b/packages/material-x/src/menu/styles/default/main.styles.css
+index 6ae505760..667429d65 100644
+--- a/packages/material-x/src/menu/styles/default/main.styles.css
++++ b/packages/material-x/src/menu/styles/default/main.styles.css
+@@ -24,6 +24,12 @@
+     flip-block flip-inline,
+     --fit,
+     --fit flip-inline;
++  max-block-size: max(
++    100%,
++    calc(
++      3 * var(--_menu-item-height) + 2 * var(--_menu-container-padding-block)
++    )
++  );
+   position-visibility: anchors-visible;
+   border-radius: var(--_menu-container-shape);
+   background-color: var(--_menu-container-color);
+diff --git a/packages/material-x/src/select/styles/default/main.styles.css b/packages/material-x/src/select/styles/default/main.styles.css
+index 2677dc825..a42e76a3e 100644
+--- a/packages/material-x/src/select/styles/default/main.styles.css
++++ b/packages/material-x/src/select/styles/default/main.styles.css
+@@ -84,14 +84,13 @@
+     flip-block,
+     flip-inline,
+     flip-block flip-inline,
+-    --shrunk,
+-    --shrunk flip-inline,
+-    --shrunk flip-block,
+-    --shrunk flip-block flip-inline,
+     --fit,
+     --fit flip-inline;
+   min-inline-size: anchor-size(width);
+-  max-block-size: var(--md-select-menu-max-block-size, none);
++  max-block-size: min(
++    max(100%, var(--_menu-min-block-size)),
++    var(--md-select-menu-max-block-size, 100vh)
++  );
+ }
+ 
+ /* The select's slot is the options' scroll container, inside the menu's own,
