@@ -74,7 +74,7 @@ After each return, compare its records with the delegated task and phase goal. I
 
 Keep a short working summary: current unit, latest revision, active or blocked sessions and next dependency. Its durable part is the work queue on GitHub ([work-queue.md](work-queue.md)): each unit's item, its `Status` and the comment that names its slot, branch and base. Durable decisions and results stay in the owning `packages/<package>/.plan/` or repository [.plan/](../../.plan/) record. Use an existing record rather than creating another ledger or a transcript of messages.
 
-Before a deliberate coordinator reset, a concise local resumption note may live in `.agents/codex/`, which root `.gitignore` excludes. It is a convenience, not the only copy of a finalized result. Do not require session IDs to reconstruct the work.
+A Claude coordinator's resume note is `.coordinator/resume.md` in the main checkout, which git ignores there. It is always current, because the coordinator's session is compacted without a warning, and [its definition](../../.claude/agents/coordinator.md) says what it holds. Before a deliberate reset of a Codex coordinator, a concise local resumption note may live in `.agents/codex/`, which root `.gitignore` excludes. Neither note is the only copy of a finalized result. Do not require session IDs to reconstruct the work.
 
 ### Blocking questions and lack of progress
 

@@ -1,7 +1,7 @@
 ---
 name: Explore
 description: Broad read-only codebase exploration when a targeted Grep/Glob/Read is insufficient.
-tools: Read, Grep, Glob
+tools: Read, Grep, Glob, REPL
 model: haiku
 maxTurns: 8
 permissionMode: bypassPermissions
