@@ -2,7 +2,7 @@
 
 **Unit:** #739, on `core/drop-use-slot-1` (slot `c`), from `54eadb4a4`. **Governing records:** [`repo:RD-176`](../decisions/RD-176.md), which supersedes `repo:RD-174`; the [plan](drop-use-slot-plan.md), with its work list, the rulings of its tables, the order audit and rows W-1 to W-8; the [reading](checks/disconnected.txt) and [probe](probes/disconnected.mjs) of the platform while a control is out. Implemented by the implementer on 2026-12-14.
 
-**Outcome:** `RD-176` properties 1 to 6, and property 7's README part, hold at the head in Chromium. Each witness mutation fails its rows. One ruling of the plan's table was wrong and was changed on the owner's answer, as described in [_Departure from the plan_](#departure-from-the-plan-the-ripple). `CONTRIBUTING.md` and `architecture.md` change in #749, not here.
+**Outcome:** `RD-176` properties 1 to 6 and 8, and property 7's README part, hold at the head in Chromium. Each witness mutation fails its rows. One ruling of the plan's table was wrong and was changed on the owner's answer, as described in [_Departure from the plan_](#departure-from-the-plan-the-ripple). `CONTRIBUTING.md` and `architecture.md` change in #749, not here.
 
 ## What changed
 
@@ -121,6 +121,56 @@ Before the ripple's check and its rows, the browser project passed in Chromium e
 
 **Why they move.** An entry that bundled `useEvents` loses its map of listeners, its loop and its connection controller. Each of its calls becomes direct `addEventListener` calls. An entry with one or two calls gains little from that, so the saving is largest where `useEvents` was most of the event code: `connected-button-group` −152, `menu` −131 and `snackbar` −131. `mx-icon-button` grows by 50: it gains `useClickActivation` and the command wiring of `useFormActivation`, and before this it had neither. `mx-button` gains the same and loses `useEvents`, so it nets −4. `complete` moves by only −13: it bundled `useEvents` once for every caller, and the direct calls repeat `addEventListener` at each site. The joint figure is the one booked; no ablation was taken.
 
+## The amendment of 2026-12-15
+
+`RD-176` property 8 and the plan's [_The amendment's work_](drop-use-slot-plan.md#the-amendments-work), from `6945e7ae0`, implemented on 2026-12-15 as `7a3193419`. Every local run is Chromium's.
+
+### What changed
+
+- **`useClickActivation`** returns for a `click` aimed at the host that is already cancelled. Nothing else in the hook changes. Its JSDoc states properties 8.1 to 8.3.
+- **The `@event click`** of `mx-button`, `mx-icon-button`, `mx-switch-button`, `mx-switch-icon-button` and `mx-filter-chip` says that a disabled element fires none, for the four buttons also when their group disables them, and that a capture listener above the element sees a `click` aimed at it and then its replacement, unless a listener has cancelled it.
+- **`reviewer-1`** of the [feature proof](../reviews/drop-use-slot-1/feature-proof-claude.md): `checks/witnesses-chromium.json` and `checks/witness-roving-chromium.json` are formatted with `oxfmt`, with no change to their data. The root's `oxfmt --check`, the step of `fmt-check` that failed, passes.
+
+### Rows and mutations
+
+| # | Result in Chromium |
+| --- | --- |
+| W-9 | New in `tests/button/button.browser.test.ts`, for `mx-button` and `mx-icon-button`: at a `click()` of the host, a capture listener above it sees two clicks, and the host's listener and a bubbling one above it see one each |
+| W-10 | New in core's `useClickActivation.browser.test.ts`: a `click` that a capture listener on the parent cancelled, the first only, gives the target no `click`, and the parent's bubbling listener sees one, cancelled. New in `button.browser.test.ts`: with the same listener on the form, an `mx-button` of type `submit` doesn't submit |
+| W-11 | New in `button.browser.test.ts`, for both elements: while only the group disables the button, a `click()` of the host fires no `click` at the host and submits nothing |
+
+[`witnesses.mutations.ts`](witnesses.mutations.ts) gains three mutations, and the whole file was run at `7a3193419` ([summary](checks/witnesses-amendment-chromium.md), [JSON](checks/witnesses-amendment-chromium.json)). Unmutated: 581 rows ran, 0 failed, 1 skipped. The 14 earlier mutations fail as many rows as before. The new ones:
+
+| Mutation | Rows that fail in Chromium |
+| --- | --- |
+| W-9, W-11: `mx-button` doesn't call `useClickActivation` | 6: its two rows, and four existing rows of its form activation, whose `click()` of the host then reaches no native button |
+| W-9, W-11: `mx-icon-button` doesn't call `useClickActivation` | 2: its two rows |
+| W-10: `useClickActivation` replaces a cancelled `click` | 2: core's row and `mx-button`'s |
+
+### W-6 again
+
+No existing row changed.
+
+- **Core's whole suite:** `Test Files 34 passed (34)`, `Tests 574 passed (574)`.
+- **material-x's browser project:** `Test Files 1 failed | 102 passed (103)`, `Tests 1 failed | 4307 passed | 16 skipped (4324)`. The failing row is `tests/tooltip/tooltip.browser.test.ts`, _"should close the first tooltip, with one close, when a second shows"_, which counted 0 closes in place of 1. It hovers two anchors and dispatches no `click`, so it doesn't reach this change. It reads the count one frame after the tooltip closes. Its file then passed alone, 54 of 54 rows, in three runs.
+
+### W-8 again
+
+The same `size` configuration, before and after the amendment in one session. Before it, each row reads what [W-8](#w-8-size)'s _head_ column says. Core's `element` stays at 285, and 48 of material-x's 56 rows don't move. The other eight each contain the hook. _Minified_ is the same bundle before compression, read with a scratch script that bundles as the preset does, with and without the check in core's built file. It reproduces each Brotli figure below.
+
+| Row | `c9abb435b` | `7a3193419` | Δ Brotli | Δ minified |
+| --- | --: | --: | --: | --: |
+| `button/button` | 7522 | 7556 | +34 | +20 |
+| `button/icon-button` | 7839 | 7789 | -50 | +20 |
+| `button/switch-button` | 8015 | 8042 | +27 | +20 |
+| `button/switch-icon-button` | 8401 | 8426 | +25 | +20 |
+| `button/split-button` | 11163 | 11160 | -3 | +20 |
+| `chip/filter-chip` | 5025 | 5041 | +16 | +20 |
+| `text-field/text-field` | 11399 | 11442 | +43 | +20 |
+| `complete` | 54464 | 54411 | -53 | +20 |
+
+The check is the only change, and it adds 20 minified bytes to each. The rest of each Brotli figure is how Brotli encodes the changed bundle, so the rows that shrink aren't a saving.
+
 ## Verification
 
 - `fmt`, `lint-fix`, `fmt` and `lint` on every changed `.ts` file of `packages/core` and `packages/material-x`: no lint error. The mutation file and the README were formatted with `oxfmt`. `oxlint` finds no lintable file under `.plan/`.
@@ -134,4 +184,4 @@ Before the ripple's check and its rows, the browser project passed in Chromium e
 
 ## Next
 
-The feature proof of #739 at the pull request's head. #749, the documentation unit, merges with this unit or after it.
+A recheck of the [feature proof](../reviews/drop-use-slot-1/feature-proof-claude.md) at the pull request's head, which reads W-9 to W-11 and their mutations in Firefox and WebKit too. #749, the documentation unit, merges with this unit or after it.
