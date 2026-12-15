@@ -279,8 +279,13 @@ async function test(rows: string): Promise<string> {
     );
     return `exit 0\n${stdout}`;
   } catch (error) {
-    const { code, stdout } = error as { code: number; stdout: string };
-    return `exit ${code}\n${stdout}`;
+    // Vitest names the failed tests on stderr.
+    const { code, stdout, stderr } = error as {
+      code: number;
+      stdout: string;
+      stderr: string;
+    };
+    return `exit ${code}\n${stdout}\n${stderr}`;
   }
 }
 

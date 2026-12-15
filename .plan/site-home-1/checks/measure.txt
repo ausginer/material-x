@@ -1,0 +1,12 @@
+# HTML, and the JavaScript that the page loads before any interaction: its
+# module scripts with what they import statically. Bytes, raw and gzipped at
+# zlib's default level, each file gzipped on its own. Before: the build of
+# origin/main at 325b52aae. After: this branch's build, MX_STAR_COUNT empty.
+
+before
+index.html html 213726 14944 scripts 3 92920 25903 css 1 4510 872
+get-started/index.html html 213604 14921 scripts 3 92920 25903 css 1 4510 872
+
+after
+index.html html 506565 34143 scripts 15 129509 39564 css 2 21492 5797
+get-started/index.html html 481097 32803 scripts 13 115655 34817 css 1 5123 930

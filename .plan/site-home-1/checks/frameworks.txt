@@ -1,0 +1,29 @@
+# The snippets of steps 2 to 5 and of the hero's card, each written as the page
+# shows it into step 1's my-app, built with Vite and opened in Chromium, on
+# 2026-12-15. Added with aube: vite 8.4.3, react and react-dom 19.3.1, vue
+# 3.5.47, @angular/core 22.3.3, typescript 7.0.2, @types/react 19.3.3.
+# Angular ran with its JIT compiler and zoneless change detection.
+
+use      the imports of step 2 with the markup of step 3 and the style of step 4
+react    step 5's React snippet with the hero's
+vue      step 5's Vue snippet, its vite.config.js included, with the hero's
+angular  step 5's Angular snippet
+
+use defined [["mx-button",true,true],["mx-button",true,true],["mx-switch-button",true,true]]
+react defined [["mx-switch",true,true],["mx-button",true,true]]
+react checked at rest and after each of two presses [false,true,false]
+vue defined [["mx-switch",true,true],["mx-button",true,true]]
+vue checked at rest and after each of two presses [false,true,false]
+angular defined [["mx-switch",true,true]]
+angular checked at rest and after each of two presses [false,true,false]
+
+# TypeScript on the React snippets, tsc --strict, with the packages linked as
+# step 1 links them
+react/Notifications.tsx(10,5): error TS2339: Property 'mx-switch' does not exist on type 'JSX.IntrinsicElements'.
+react/Save.tsx(3,27): error TS2339: Property 'mx-button' does not exist on type 'JSX.IntrinsicElements'.
+react/Save.tsx(3,42): error TS2339: Property 'mx-button' does not exist on type 'JSX.IntrinsicElements'.
+
+# The linked material-x resolves react's types in its own repository, so it
+# declares its elements in another copy than my-app's. With "paths" mapping
+# react to my-app's copy:
+(no error)
