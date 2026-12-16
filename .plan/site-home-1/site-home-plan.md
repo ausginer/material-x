@@ -8,7 +8,7 @@
 - **No figure is written by hand.** The third-party runtime dependencies (0), the size of every element together (54.5 kB Brotli today), the size chart, the components' counts, the packages' statuses and material-x's version are read at build time from the repository's files and material-x's build (R3 to R5).
 - **The code card is S4's site component:** `mx-tabs` of snippets, one copy button and a _Renders_ well from the same source as the snippet. Its imports, tags and custom properties are checked against material-x's build.
 - **Pre-release copy fails the build once material-x is released,** so the release's pull request updates it.
-- **S4 places Home's recolour bar,** because its pull request merges after #732 (`repo:RD-170` property 9). **The eight tiles on Home are S3's,** and whichever of S3 and S4 merges second puts them there.
+- **S4 places Home's recolour bar,** because its pull request merges after #732 (`repo:RD-170` property 9). **The eight tiles on Home are S3's component,** and S4 puts them there, because #743 merged first. _(Dated 2026-12-16. Until then it read "whichever of S3 and S4 merges second puts them there".)_
 - **The snapshot serializes `mx-tabs`,** and with scripts disabled its first panel is drawn in its box and the others aren't, in the three engines (R1).
 
 ## Inputs
@@ -39,13 +39,13 @@
 Agreed with S3's architect on 2026-12-13:
 
 - **The code card is S4's.** S3's playground shows one HTML snippet with no tabs and uses S2's code block, so neither unit waits for the other.
-- **The component tile is S3's** (`repo:RD-172`): one site component, with each available component's preview. Its routes are per component, `/components/<name>/`, which `RD-172` gives in place of `repo:RD-139` property 2's `/components/<element>/`, and it links as `RD-172` says. **Whichever of S3 and S4 merges second puts the eight tiles on Home** (`RD-173` property 6). S4 chooses the eight, and lists them in one place, which S3 reads if it merges second.
+- **The component tile is S3's** (`repo:RD-172`): one site component, with each available component's preview. Its routes are per component, `/components/<name>/`, which `RD-172` gives in place of `repo:RD-139` property 2's `/components/<element>/`, and it links as `RD-172` says. **Whichever of S3 and S4 merges second puts the eight tiles on Home** (`RD-173` property 6). S4 chooses the eight, and lists them in one place, which S3 reads if it merges second. _(Dated 2026-12-16: #743 merged on that day, before #794, so S4 is the second. [The eight tiles](#the-eight-tiles-after-743s-merge) says what that asks.)_
 - **The coverage map and the status are S5's,** and Home reuses the map as `/roadmap/` draws it.
 
 ## What S4 builds
 
 1. **The code card** of `RD-173` property 4, as one site component.
-2. **Home** of `RD-173` properties 1 to 3 and 5 to 9, in place of the stub: its content, its figures, its checks that fail the build, and the bar's controls with the loading of the picker on their first change. The tiles only if S3 has merged.
+2. **Home** of `RD-173` properties 1 to 3 and 5 to 9, in place of the stub: its content, its figures, its checks that fail the build, and the bar's controls with the loading of the picker on the first pick of a seed or a variant (`repo:RD-187`). The eight tiles too. _(Amended 2026-12-16: it read "on their first change" and "The tiles only if S3 has merged".)_
 3. **Get started** of `RD-173` property 10, in place of the stub.
 4. **The build's readings:** the size rows from material-x's build, the third-party imports of the built JavaScript, the packages' statuses, the spec excerpt, and a way for the rows to build with fixtures in place of the packages' files, as `SITE_SPEC_COPY` names a fixture copy.
 5. **Rows and witnesses** as below, in the site's suite, and the checks by hand in the report.
@@ -76,8 +76,8 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 | HM5 | **The packages.** The table has the four packages in order. With the real files, material-x and core are _pre-release_, box-quad is _on npm_ with `1.0.0`, and drag is _private_, and each _Source_ links its directory. A fixture gives each of the three statuses to a package whose real status is another |
 | HM6 | **The roadmap teaser.** With S5's fixture, each column has its first three entries in `roadmap.json`'s order and no fourth, each with a link `#N` to its issue, and a column with no entry says so. _Full roadmap_ leads to `/roadmap/` |
 | HM7 | **The spec excerpt.** The card's text is the opening lines of the Markdown token section of `components/navigation-rail`'s `.md`, whole lines, with the page's address and release. With a fixture copy that lacks the page, the build fails and names it |
-| HM8 | **The tiles,** owed by the unit that places them. Home has eight tiles, the copy's eight of `RD-173` property 6 in order, between the map and _Open the map_. With a fixture in which one of them isn't available, the build fails and names it |
-| HM9 | **The recolour bar.** `RD-170`'s PK12 holds. Loaded and not changed, Home requests neither the picker's script nor the schemes, with no stored theme and with one. _(The stored theme added 2026-12-16.)_ The first change of a seed in the bar loads both and recolours the page |
+| HM8 | **The tiles.** Home has eight tiles, the copy's eight of `RD-173` property 6 in order, between the map and _Open the map_. Each has the link, the name, the status, the tag and the preview that the component's tile on `/components/` has. At 320px, 599px, 840px and 1280px, every row of tiles is full, with four in a row at 1280px, each tile is at least 200px wide, and each preview is drawn whole, as S3's CP6 reads it. With a fixture in which one of the eight isn't available, the build fails and names it. _(Amended 2026-12-16.)_ |
+| HM9 | **The recolour bar.** `RD-170`'s PK12 holds. Loaded and not changed, Home requests neither the picker's script nor the schemes, with no stored theme and with one. _(The stored theme added 2026-12-16.)_ A press on the bar's _Dark_ switch gives the page the dark scheme and requests neither. The first pick in the bar, of a seed in one case and of a variant in the other, loads both and recolours the page. _(Amended 2026-12-16: it read "The first change of a seed in the bar loads both and recolours the page".)_ |
 | HM10 | **Nothing overflows.** At 320px, 599px, 840px and 1280px, no element of Home or Get started is wider than the window, and each band's content is inside the band |
 | HM11 | **Contrast.** In the light and the dark scheme, each band's text, and the _Why_ band's figures, have a contrast ratio of at least 4.5:1 with the band, and the _Why_ band's background differs from the page's |
 | CC1 | **Tabs.** In each code card with tabs, the first tab is selected in the HTML, and with scripts disabled only its panel is displayed. Activating another tab, by a click or by the keyboard, selects it, deselects the other and shows its panel only |
@@ -108,8 +108,9 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 - the changelog rule reading only the file's presence, with a fixture whose changelog lacks the current version's section (HM5);
 - the teaser's cut at three removed (HM6);
 - the excerpt written in the page (HM7);
-- the check of the eight tiles' availability removed (HM8);
+- the check of the eight tiles' availability removed (HM8), and, each on its own, two of the eight in the other order, and the tiles in as many columns as the width holds, as `/components/` has them (HM8). _(The last two added 2026-12-16.)_
 - the picker's module imported at the top of Home's entry (HM9);
+- each change in the bar loading the picker, the _Dark_ switch's included (HM9, and PK12), and the picker loaded by a seed alone (HM9's case with a variant). _(Added 2026-12-16.)_
 - the bar's inline script checking the stored seed in the way that Home's entry takes for a visitor's press (HM9, with a stored theme). _(Added 2026-12-16.)_
 - the _Why_ band's surface set to the page's in the dark scheme (HM11);
 - a teaser's issue link drawn by a script (SR1);
@@ -187,7 +188,7 @@ By the architect, on `repo/site-home-1` at `0f5de8c25`, on the coordinator's tas
 **Their witnesses:**
 
 - the bar's inline script reads the stored theme: the first row fails on the frames before the definitions;
-- the modules read the stored theme: it fails on the frames after them;
+- the modules read the stored theme: it fails on the frames after them. _(Corrected 2026-12-16: that is so with Violet *Vibrant* stored. With nothing stored, it fails on the stored theme, as [the ruling below](#ruling-on-the-bars-dark-switch-2026-12-16) says)_;
 - a checked seed is a pick when it differs from the stored one: it fails on the entry and the requests;
 - the bar's inline script reads the stored light or dark choice: it fails on the scheme;
 - R6, or its equivalent in the repaired code: HM9's case fails on the requests.
@@ -198,9 +199,55 @@ The first and the third were read in the copy of the build, in the three engines
 
 **A prototype held the theme's cases.** In a copy of the build, the head's script also wrote the entry's seed and variant to the root's data attributes, and the bar's script and the modules read them there. It is evidence that the rows can be met, and not the required form. The head's script is on every page, so its rows PK7 and PK8 hold unchanged.
 
+## Ruling on the bar's Dark switch, 2026-12-16
+
+By the architect, on `repo/site-home-1` at `5f8ac3820`, on the coordinator's task. The implementer's [report](site-home-report.md#the-rechecks-findings) left the point open. The readings here are in [`dark-switch.txt`](checks/dark-switch.txt), of copies of that head's build.
+
+1. **The first press on the bar's _Dark_ switch changes the scheme alone, and #794 waits for it.** [`repo:RD-187`](../decisions/RD-187.md) decides it and says why. The page and the bar keep the page's theme, and the press loads neither the picker's script nor the schemes.
+2. **The fault is wider than the report read.** It doesn't need the other tab's pick to fall while Home loads. When the other tab picks at any time after Home has loaded, the first press on _Dark_ gives the page that theme too, in the three engines. Without any other tab, the press loads the picker for nothing.
+3. **The witness that fails in another way is accepted, and no row is owed for it.** With the modules reading the stored theme and nothing stored, the page's Green is marked and the modules have Coral, so Home's entry takes Green for a press and removes the other tab's theme. The row reads the stored theme, so it fails for a fault of the property that it holds. The case with Violet _Vibrant_ stored fails on the frames, as the ruling said. The sentence above is corrected.
+4. **R6's other form is accepted.** The ruling asked for R6 _"or its equivalent in the repaired code"_.
+
+**The rows that #794 owes.** [PK12](../site-picker-1/site-picker-plan.md#rows) and HM9 state them, and they run in each engine's job:
+
+- **PK12's row on another tab, in both its cases,** has one step more, before the press on Coral: one press on the bar's _Dark_ switch. Until 500 ms after it, the bar shows the page's seed, variant and text. Then the page's colours are the dark ones of the page's theme, the switch and the stored choice are dark, the stored theme is the other tab's, and there is no request for the picker's script or the schemes. The press on Coral then gives Coral's dark colours with the page's variant. The page is light until the step, although the other tab has stored dark, so the press is a change.
+- **HM9's row without a stored theme** has the press on _Dark_ first, with no request, and then two cases: the first pick is a seed, and the first pick is a variant.
+
+**A second moment for the other tab's pick, after the load, owes no case.** Nothing that Home runs between its load and the press reads the stored theme, so both moments give the press the same state.
+
+**Their witnesses:**
+
+- each change in the bar loads the picker, which is `5f8ac3820`'s code: PK12's step fails in both cases, and HM9 fails on the requests;
+- only a seed's change loads it: HM9's case with a variant fails.
+
+The first was read in the copy of the build, in the three engines. The second wasn't read.
+
+## The eight tiles, after #743's merge
+
+By the architect, on 2026-12-16, on the coordinator's task. #743 merged as `9b0fdc373` before #794, so S4 places the eight tiles on Home, with HM8 (`RD-173` property 6). #743 changes none of `RD-173`'s properties. This section was written from `main`'s code, without a merge, so a reading that differs goes in the report.
+
+**What the merge asks:**
+
+- **The tiles are S3's component,** `ComponentTile.astro`, with the tiles that `readComponentPages()` gives. Home writes no markup of a tile, and the eight stay in `home-components.ts`.
+- **Every row of tiles is full,** as the board draws them in two rows of four. `/components/` fills the width with as many columns as it holds, which is five at 1280px and leaves a second row of three. Home has four columns where four tiles of 200px fit, otherwise two, otherwise one.
+- **Home's entry defines the elements that the eight previews draw,** and not `components-entry.ts`, which defines every component's and sets up the playground. The previews are live and `inert` (`RD-172` property 5), and the snapshot fails the build on an element that isn't defined.
+- **The build runs the size check once.** S4's `home/sizes.ts` and S3's `components/sizes.ts` each run material-x's size-limit and each format a size. One module runs it, and Home's figures and the component pages' sizes come from that run.
+- **One definition of the glyph and of the map.** #743 moved the glyph's styles to `glyph.styles.css`, and S4 moved the map to `CoverageGlyphs.astro` and `coverage.styles.css`. `/roadmap/`, `/components/` and Home draw the same glyph.
+- **The icon font's request names both units' icons,** and `RD-139`'s conflict keeps both units' dated paragraphs.
+
+**What the fixture builds need:**
+
+- **The fixture copies of the spec have none of the eight components,** so HM8's check would refuse them. S3's builds take their content entries and icons from a fixture (`SITE_COMPONENT_CONTENT` and `SITE_COMPONENT_ICONS`). The recommended form is the same for the list of the eight: a variable names the module that holds it, the fixture copies' builds name an empty list, and HM8's failing build names a list with a component that isn't available, with the real copy. Another form is as good if each failing build fails for its own reason.
+- **`spec-copy-bare` has to reach HM7's check.** #743's checks of the entries and the icons would refuse that copy first, so its build names the fixture's entries and icons too.
+- **S4's fixture copy holds a `navigation-rail` page,** which its _Components_ page doesn't list. So it is no component there, and needs no entry.
+
+**S4's other rows read the tiles as part of Home.** HM10 reads the widths, SR1 has the tiles' links with scripts disabled, and SR2 has each material-x element of the tiles. The loading indicator's animation is infinite, so SR2 compares it by its box, as S3's `compareWithUpgraded` does (`repo:RD-175`). A locator of S4's rows that names an element by its tag, such as `mx-switch`, can now match a preview.
+
+**Next:** one implementer task on this branch, in this order: the merge of `origin/main`, `RD-187` with its rows and witnesses, and the tiles with HM8 and its witnesses. It ends with the report, the measurement of Home, the status sentences of `RD-187` and of `RD-173`, and #794's description, which still leaves the tiles to S3. Then a recheck reads the repairs since `3aed48553` and the tiles. HM8 reads layout, so the recheck repeats its witnesses in the three engines, with those of PK12 and HM9.
+
 ## Measurement
 
-The report gives, gzipped and not: Home's and Get started's HTML, before and after S4, and the client script that each page loads before any interaction. Nothing budgets them (`documentation.md` §7, _report a figure before budgeting it_).
+The report gives, gzipped and not: Home's and Get started's HTML, before and after S4, and the client script that each page loads before any interaction. Nothing budgets them (`documentation.md` §7, _report a figure before budgeting it_). With the tiles, it gives Home's figures once more. _(Added 2026-12-16.)_
 
 ## Documentation
 
@@ -212,7 +259,7 @@ None for users: Home and Get started are the site's own pages. Their modules car
 2. The code card, with CC1 to CC5.
 3. The build's readings and Home without the tiles, with HM1 to HM7 and HM9 to HM11.
 4. Get started, with GS1, and the checks by hand.
-5. The tiles with HM8, only if S3 has merged.
+5. The tiles with HM8. _(Amended 2026-12-16: it read "only if S3 has merged".)_
 6. SR1 to SR3, CI, and the report: the readings that differ from this plan's, the measurement, the transcripts and screenshots, and `verify` on the head.
 
 ## Stop for the architect if
@@ -221,17 +268,18 @@ None for users: Home and Get started are the site's own pages. Their modules car
 - the repository's commands can't leave material-x installed in a project, as R6 assumes;
 - a material-x element of the pages can't do what a row needs, or the snapshot can't serialize a page that holds it;
 - #735 or #732 merges with a change to what `RD-169` property 5 or 6, or `RD-170` property 8 or 9, says;
-- a row can't be met without an Astro integration beyond the snapshot, a client island or a script on top of signals (`repo:RD-134` property 2).
+- a row can't be met without an Astro integration beyond the snapshot, a client island or a script on top of signals (`repo:RD-134` property 2);
+- with the tiles, Home's HTML after the snapshot is more than 150 kB after gzip, which is S3's limit for its pages. _(Added 2026-12-16.)_
 
 ## The owner's questions
 
-None that S4 waits for. _(Dated 2026-12-16: #804, on the fonts, asks him one for the whole site, and he answered `repo:RD-182`'s question on the recolour bar's early script. `repo:RD-184`, on a press before the bar's elements upgrade, asks him nothing, and neither does `repo:RD-186`, on a theme that another tab stores.)_ The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
+None that S4 waits for. _(Dated 2026-12-16: #804, on the fonts, asks him one for the whole site, and he answered `repo:RD-182`'s question on the recolour bar's early script. `repo:RD-184`, on a press before the bar's elements upgrade, asks him nothing, and neither do `repo:RD-186`, on a theme that another tab stores, and `repo:RD-187`, on the bar's *Dark* switch.)_ The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
 
 ## Issues
 
 - **#737's description** still holds, and its size stays **large**.
 - **#737 waits for #735 and #732,** which the coordinator may record as GitHub's _blocked by_ relation.
-- **S3's issue** gains the eight tiles on Home if S3 merges second (`RD-173` property 6).
+- **S3's issue** gains the eight tiles on Home if S3 merges second (`RD-173` property 6). _(Dated 2026-12-16: it merged first, so the tiles stay with #737.)_
 
 ## Not read
 
