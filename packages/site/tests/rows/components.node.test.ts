@@ -1671,7 +1671,8 @@ describe('CC13: opening and closing', () => {
 
         try {
           const subject = page.locator(`.playground-instance ${tag}`);
-          const show = page.locator('.playground-show');
+          // The native button in the element's root, which takes the focus.
+          const show = page.locator('.playground-show button');
           const isOpen = () =>
             subject.evaluate(
               (element) => (element as HTMLElement & { open: boolean }).open,
