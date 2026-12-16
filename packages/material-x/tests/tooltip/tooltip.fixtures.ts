@@ -5,7 +5,7 @@ import '../../src/tooltip/rich-tooltip.ts';
 import '../../src/tooltip/tooltip.ts';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 
 export type TooltipElement = HTMLElementTagNameMap['mx-tooltip'];
 export type RichTooltipElement = HTMLElementTagNameMap['mx-rich-tooltip'];
@@ -152,9 +152,7 @@ export async function tabOnto(element: Element): Promise<HTMLButtonElement> {
 
 /** A real Tab, or Shift+Tab. */
 export async function tab(backward = false): Promise<void> {
-  await userEvent.keyboard(
-    backward ? TAB.replace('{Tab}', '{Shift>}{Tab}{/Shift}') : TAB,
-  );
+  await userEvent.keyboard(backward ? SHIFT_TAB : TAB);
 }
 
 /** The element that has focus, through the shadow roots that hold it. */

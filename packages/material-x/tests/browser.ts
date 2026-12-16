@@ -199,17 +199,68 @@ export async function slotChanged(): Promise<void> {
  * a row can read what the engine painted rather than a box it laid out.
  */
 export async function capture(frame: HTMLElement): Promise<ImageData> {
-  await nextFrame();
-  await nextFrame();
+  const { contain } = frame.style;
   const image = new Image();
-  image.src = `data:image/png;base64,${await page.screenshot({ element: frame, save: false })}`;
+
+  // safaridriver's picture of an element is as large as what overflows it.
+  frame.style.contain = 'paint';
+
+  try {
+    await nextFrame();
+    await nextFrame();
+    image.src = `data:image/png;base64,${await page.screenshot({ element: frame, save: false })}`;
+  } finally {
+    frame.style.contain = contain;
+  }
+
   await image.decode();
   const canvas = document.createElement('canvas');
   canvas.width = image.width;
   canvas.height = image.height;
-  const context = canvas.getContext('2d')!;
+  // Safari 27.2 can't read back a canvas that is made without it.
+  const context = canvas.getContext('2d', { willReadFrequently: true })!;
   context.drawImage(image, 0, 0);
   return context.getImageData(0, 0, image.width, image.height);
+}
+
+/** The centre of the element's box, as a viewport point. */
+export function centreOf(element: Element): readonly [number, number] {
+  const { left, top, width, height } = element.getBoundingClientRect();
+
+  return [left + width / 2, top + height / 2];
+}
+
+/**
+ * Presses and releases the pointer at the element's centre. It reaches an
+ * element that `userEvent.click` doesn't reach in every engine: one that
+ * another element covers, or one of several buttons directly in a shadow root.
+ */
+export async function clickCentre(element: Element): Promise<void> {
+  await commands.pointerPress(...centreOf(element));
+  await commands.pointerRelease();
+  await nextFrame();
+}
+
+/**
+ * Whether a press gives focus to a native control in this engine, which a row
+ * compares an element of the same kind with. `html` has the control,
+ * `pressed` selects the element that is pressed, and `control` the one that
+ * takes focus, such as a `<label>`'s input.
+ */
+export async function pressFocuses(
+  html: string,
+  pressed = '*',
+  control: string = pressed,
+): Promise<boolean> {
+  const box = document.createElement('div');
+  box.style.cssText = 'position: fixed; top: 40px; left: 40px;';
+  box.innerHTML = html;
+  document.body.append(box);
+  await clickCentre(box.querySelector(pressed)!);
+  const isFocused = document.activeElement === box.querySelector(control);
+  box.remove();
+
+  return isFocused;
 }
 
 /**

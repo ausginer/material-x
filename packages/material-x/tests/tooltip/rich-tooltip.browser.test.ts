@@ -5,7 +5,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
-import { nextFrame, slotChanged } from '../browser.ts';
+import { nextFrame, pressFocuses, slotChanged } from '../browser.ts';
 import { findRole } from '../search/search.a11y.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import {
@@ -367,7 +367,8 @@ describe('mx-rich-tooltip focus order (T14)', () => {
     ]);
   });
 
-  it('should leave focus on a page button whose click closes a persistent tooltip with focus on an action', async () => {
+  it('should leave focus where the click puts it on a page button that closes a persistent tooltip with focus on an action', async () => {
+    const isFocused = await pressFocuses(NATIVE_BUTTON);
     const host = await createRichTooltip({
       persistent: true,
       actions: ['First'],
@@ -380,7 +381,10 @@ describe('mx-rich-tooltip focus order (T14)', () => {
     actionsOf(host)[0]!.focus();
     await click(outside);
 
-    expect([host.open, focusedHost()]).toEqual([false, outside]);
+    expect([host.open, focusedHost()]).toEqual([
+      false,
+      isFocused ? outside : document.body,
+    ]);
   });
 });
 

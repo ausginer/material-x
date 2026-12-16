@@ -17,6 +17,8 @@ import '../../src/chip/suggestion-chip.ts';
 import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
 import {
+  centreOf,
+  clickCentre,
   nextFrame,
   setReducedMotion,
   settleAnimations,
@@ -116,13 +118,6 @@ async function pressAt(x: number, y: number): Promise<void> {
   await commands.pointerPress(x, y);
   await commands.pointerRelease();
   await nextFrame();
-}
-
-/** The centre of an element's box in the viewport. */
-function centreOf(element: Element): readonly [number, number] {
-  const { left, top, width, height } = element.getBoundingClientRect();
-
-  return [left + width / 2, top + height / 2];
 }
 
 /** The box that draws the chip: its button, or the input chip's host. */
@@ -262,7 +257,7 @@ describe.each(CHIPS)('%s activation', (tag) => {
     const chip = await createChip(tag);
     const log = recordEvents(chip);
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
 
     expect(log).toEqual(expected);
   });
@@ -298,7 +293,7 @@ describe.each(CHIPS)('%s activation', (tag) => {
       { signal: listeners.signal },
     );
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
 
     expect(targets).toEqual([chip]);
   });
@@ -392,7 +387,7 @@ describe('mx-filter-chip activation', () => {
       );
 
       if (input === 'a real click') {
-        await userEvent.click(buttonOf(chip));
+        await clickCentre(buttonOf(chip));
       } else {
         chip.focus();
         await userEvent.keyboard(input === 'Enter' ? '{Enter}' : ' ');
@@ -413,7 +408,7 @@ describe('mx-filter-chip activation', () => {
       { signal: listeners.signal },
     );
 
-    await userEvent.click(buttonOf(chip));
+    await clickCentre(buttonOf(chip));
 
     expect(log).toEqual(['click']);
   });
@@ -442,7 +437,7 @@ describe('mx-input-chip removal', () => {
     const chip = await createChip('mx-input-chip');
     const removes = recordRemoves(chip);
 
-    await userEvent.click(removeButtonOf(chip));
+    await clickCentre(removeButtonOf(chip));
 
     expect(removes).toEqual([
       { target: chip, bubbles: true, cancelable: false },
@@ -453,7 +448,7 @@ describe('mx-input-chip removal', () => {
     const chip = await createChip('mx-input-chip');
     const log = recordEvents(chip);
 
-    await userEvent.click(removeButtonOf(chip));
+    await clickCentre(removeButtonOf(chip));
 
     expect(log).toEqual(['remove']);
   });
@@ -515,7 +510,7 @@ describe('mx-input-chip removal', () => {
   it('should leave the chip in the document after remove', async () => {
     const chip = await createChip('mx-input-chip');
 
-    await userEvent.click(removeButtonOf(chip));
+    await clickCentre(removeButtonOf(chip));
 
     expect(chip.isConnected).toBe(true);
   });
@@ -679,13 +674,10 @@ function timedMotion(chip: HTMLElement): string[] {
   });
 }
 
-describe.skipIf(server.provider !== 'playwright')(
+describe(
   'elevated chips under reduced motion',
+  { tags: ['playwright'] },
   () => {
-    afterEach(async () => {
-      await setReducedMotion(false);
-    });
-
     it.each(BUTTON_CHIPS)(
       "should draw %s's hovered level at once",
       async (tag) => {
@@ -717,17 +709,19 @@ describe.skipIf(server.provider !== 'playwright')(
         expect(timedMotion(chip)).toEqual([]);
       },
     );
-
-    it('should run the ripple in time while a chip is pressed without the preference', async () => {
-      const chip = await createChip('mx-assist-chip', 'elevated');
-
-      await commands.pointerPress(...centreOf(buttonOf(chip)));
-      await nextFrame();
-
-      expect(timedMotion(chip)).not.toEqual([]);
-    });
   },
 );
+
+describe('elevated chips without reduced motion', () => {
+  it('should run the ripple in time while a chip is pressed', async () => {
+    const chip = await createChip('mx-assist-chip', 'elevated');
+
+    await commands.pointerPress(...centreOf(buttonOf(chip)));
+    await nextFrame();
+
+    expect(timedMotion(chip)).not.toEqual([]);
+  });
+});
 
 describe('mx-input-chip removeonly', () => {
   async function createRemoveOnly(label = 'Ping Qiang'): Promise<InputChip> {
@@ -904,8 +898,7 @@ describe('mx-assist-chip menu', () => {
     await slotChanged();
     await nextFrame();
 
-    await userEvent.click(buttonOf(chip));
-    await nextFrame();
+    await clickCentre(buttonOf(chip));
 
     const anchor = buttonOf(chip).getBoundingClientRect();
     const { top, left } = menu.getBoundingClientRect();
