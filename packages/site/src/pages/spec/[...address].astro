@@ -9,6 +9,9 @@ import type { GetStaticPaths } from 'astro';
 // Astro's virtual module, which only Astro's build resolves.
 // eslint-disable-next-line import-x/no-unresolved
 import { getEntry, render } from 'astro:content';
+import { STATUS_TITLES } from '../../components/labels.ts';
+import { componentPath, hasPage } from '../../components/pages.ts';
+import { readComponentStates } from '../../components/status.ts';
 import Page from '../../layouts/Page.astro';
 import { url } from '../../site.ts';
 import AgentsCard from '../../spec/AgentsCard.astro';
@@ -42,6 +45,10 @@ const { Content } = await render(entry);
 const markdown = url(markdownPath(page.address));
 const fileName = `${page.address.split('/').at(-1)}.md`;
 const hasTokens = page.tokenTables > 0;
+// Material X's status for the page's component (`repo:RD-172` property 13).
+const component = (await readComponentStates()).find(
+  ({ address }) => address === page.address,
+);
 /** A release's day, such as `2026-11-19` of `2026-11-19_06-20-01`. */
 const day = (release: string) => release.slice(0, 10);
 ---
@@ -118,6 +125,20 @@ const day = (release: string) => release.slice(0, 10);
         <div>
           <dt>Token store release</dt>
           <dd>{storeRelease}</dd>
+        </div>
+      )}
+      {component && (
+        <div class="fact-status">
+          <dt>Material X</dt>
+          <dd>
+            {hasPage(component) ? (
+              <a href={url(componentPath(component.address))}>
+                {STATUS_TITLES[component.status]}
+              </a>
+            ) : (
+              STATUS_TITLES[component.status]
+            )}
+          </dd>
         </div>
       )}
       <div>

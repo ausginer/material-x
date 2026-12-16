@@ -1,0 +1,66 @@
+engine: "firefox"
+bar at 1280: {"pages":27,"reads":402,"bad":[]}
+bar at 360: {"pages":27,"reads":402,"bad":[]}
+bar at 840: {"pages":4,"reads":62,"bad":[]}
+bar at 599: {"pages":4,"reads":62,"bad":[]}
+bar, input: {"pressTokens":"#tokens","arrowDown":"#tokens","pageUp":"#playground","pressAccessibility":"#accessibility","wheelDownAtEnd":"#accessibility","wheelUp":"#tokens","reload":["#accessibility",4981,"accessibility"],"back":["#playground","tokens"]}
+checkbox | at load: {"code":"checkbox checked","on":"mx-checkbox0","controls":"checked=true,indeterminate=false,disabled=false,error=false"}
+checkbox | label text: {"code":"checkbox","on":"","controls":"checked=false,indeterminate=false,disabled=false,error=false","at":[0,""]}
+checkbox | Space: {"code":"checkbox checked","on":"mx-checkbox0","controls":"checked=true,indeterminate=false,disabled=false,error=false","at":[0,""]}
+checkbox | disabled on, then press: {"code":"checkbox checked disabled","on":"mx-checkbox0","controls":"checked=true,indeterminate=false,disabled=true,error=false","at":[604,""]}
+switch | at load: {"code":"switch checked","on":"mx-switch0","controls":"checked=true,disabled=false,error=false"}
+switch | label text: {"code":"switch","on":"","controls":"checked=false,disabled=false,error=false","at":[0,""]}
+switch | Enter: {"code":"switch checked","on":"mx-switch0","controls":"checked=true,disabled=false,error=false","at":[0,""]}
+switch | Checked control: {"code":"switch","on":"","controls":"checked=false,disabled=false,error=false","at":[580,""]}
+radio-button | at load: {"code":"<div role=\"radiogroup\" aria-label=\"Size\" | radio value=\"small\" checked | radio value=\"large\"","on":"mx-radio0","controls":"checked=true,disabled=false,error=false"}
+radio-button | label of the second | not possible: "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.playground-instance label').nth(1)\u001b[22m\n\u001b[2m    - locator resolved to <label>…<"
+radio-button | Space on the first: {"code":"<div role=\"radiogroup\" aria-label=\"Size\" | radio value=\"small\" checked | radio value=\"large\"","on":"mx-radio0","controls":"checked=true,disabled=false,error=false","at":[0,""]}
+radio-button | Space on the second: {"code":"<div role=\"radiogroup\" aria-label=\"Size\" | radio value=\"small\" | radio value=\"large\" checked","on":"mx-radio1","controls":"checked=false,disabled=false,error=false","at":[0,""]}
+radio-button | Checked on: {"code":"<div role=\"radiogroup\" aria-label=\"Size\" | radio value=\"small\" checked | radio value=\"large\"","on":"mx-radio0","controls":"checked=true,disabled=false,error=false","at":[700,""]}
+radio-button | Checked off: {"code":"<div role=\"radiogroup\" aria-label=\"Size\" | radio value=\"small\" | radio value=\"large\"","on":"","controls":"checked=false,disabled=false,error=false","at":[700,""]}
+radio-button | press the second from none: {"code":"<div role=\"radiogroup\" aria-label=\"Size\" | radio value=\"small\" | radio value=\"large\" checked","on":"mx-radio1","controls":"checked=false,disabled=false,error=false","at":[700,""]}
+radio-button | Checked on by Space: {"code":"<div role=\"radiogroup\" aria-label=\"Size\" | radio value=\"small\" checked | radio value=\"large\"","on":"mx-radio0","controls":"checked=true,disabled=false,error=false","at":[700,""]}
+radio-button | Disabled on, then press it: {"code":"<div role=\"radiogroup\" aria-label=\"Size\" | radio value=\"small\" checked disabled | radio value=\"large\"","on":"mx-radio0","controls":"checked=true,disabled=true,error=false","at":[700,""]}
+radio-button | the second, with the first disabled: {"code":"<div role=\"radiogroup\" aria-label=\"Size\" | radio value=\"small\" disabled | radio value=\"large\" checked","on":"mx-radio1","controls":"checked=false,disabled=true,error=false","at":[700,""]}
+menus | at load: {"code":"select value=\"apple\"","on":"","controls":"outlined=false,color=(absent),disabled=false,error=false"}
+menus | by keyboard: {"code":"select value=\"pear\"","on":"","controls":"outlined=false,color=(absent),disabled=false,error=false","at":[444,""]}
+tabs | at load: {"code":"tab selected | tab | tab-panel slot=\"panel\" | tab-panel slot=\"panel\"","on":"mx-tab0","controls":"variant=(absent),layout=(absent)"}
+tabs | arrow and Enter: {"code":"tab | tab selected | tab-panel slot=\"panel\" | tab-panel slot=\"panel\"","on":"mx-tab1","controls":"variant=(absent),layout=(absent)","at":[454,""]}
+tabs | secondary, then the first: {"code":"tab selected | tab | tab-panel slot=\"panel\" | tab-panel slot=\"panel\"","on":"mx-tab0","controls":"variant=secondary,layout=(absent)","at":[454,""]}
+navigation-bar | at load: {"code":"navigation-item selected | navigation-item","on":"mx-navigation-item0","controls":"layout=(absent)"}
+navigation-bar | Enter on the second: {"code":"navigation-item selected | navigation-item","on":"mx-navigation-item0","controls":"layout=(absent)","at":[0,""]}
+navigation-bar | its icon | not possible: "locator.click: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('.playground-instance mx-navigation-item mx-icon').first()\u001b[22m\n\u001b[2m    - locator"
+navigation-rail | at load: {"code":"navigation-item selected | navigation-item","on":"mx-navigation-item0","controls":"expanded=false"}
+navigation-rail | press the second: {"code":"navigation-item | navigation-item selected","on":"mx-navigation-item1","controls":"expanded=false","at":[445,""]}
+navigation-rail | expanded, then the first: {"code":"navigation-item selected | navigation-item","on":"mx-navigation-item0","controls":"expanded=true","at":[445,""]}
+variants that keep their own state: {}
+dialogs at 360: ["choice 0 button 0: true > false","choice 0 button 1: true > false","box 40,336,320,564 in 360x900, after Escape false","choice 1 button 0: true > false","choice 1 button 1: true > false","box 0,0,360,900 in 360x900, after Escape false"]
+dialogs at 1280: ["choice 0 button 0: true > false","choice 0 button 1: true > false","box 496,346,784,554 in 1280x900, after Escape false","choice 1 button 0: true > false","choice 1 button 1: true > false","box 0,0,1280,900 in 1280x900, after Escape false"]
+snackbar at 360: ["choice 0 button 0: true > false","box 24,828,225,876 in 360x900, after Escape true","choice 1 button 0: true > false","box 16,836,344,884 in 360x900, after Escape true"]
+snackbar at 1280: ["choice 0 button 0: true > false","box 24,828,225,876 in 1280x900, after Escape true","choice 1 button 0: true > false","box 16,836,1264,884 in 1280x900, after Escape true"]
+tooltip: {"attribute":"","elements":["span."],"code":"<mx-tooltip>\n  <mx-icon-button aria-label=\"Settings\">\n    <mx-icon>settings</mx-icon>\n  </mx-icon-button>\n  <span slot=\"supporting-text\">Settings</span>\n</mx-tooltip>","show":false}
+widths at 360: {}
+widths at 412: {}
+widths at 480: {}
+widths at 599: {}
+widths at 600: {}
+widths at 700: {}
+widths at 839: {}
+widths at 840: {}
+widths at 1024: {}
+widths at 1280: {}
+
+# The second run: the readings that the first left open
+engine: "firefox"
+navigation-bar, focus() and Enter twice: ["body-1 > undefined","10","10"]
+navigation-bar, Tab and Enter twice: ["mx-navigation-item1 > a","01","01"]
+navigation-rail, focus() and Enter twice: ["body-1 > undefined","10","10"]
+navigation-rail, Tab and Enter twice: ["mx-navigation-item1 > a","01","01"]
+navigation item, a press on its icon: "01"
+radio-button, two presses on the label text: {"r":["10","01","01"],"box":{"x":866,"y":791.25,"width":48.383331298828125,"height":19,"label":[826,88.38333129882812],"area":[392,864]}}
+checkbox, two presses on the label text: {"r":["1","0","1"],"box":{"x":785.8499755859375,"y":476,"width":116.2833251953125,"height":19,"label":[745.8499755859375,156.2833251953125],"area":[392,864]}}
+switch, two presses on the label text: {"r":["1","0","1"],"box":{"x":827.61669921875,"y":778.7166748046875,"width":44.75,"height":19,"label":[775.61669921875,96.75],"area":[392,864]}}
+history: {"variants":["#variants","variants","1165,5021,playground -436,variants 144,tokens 868,accessibility 4347"],"tokens":["#tokens","tokens","1889,5021,playground -1160,variants -580,tokens 144,accessibility 3623"],"accessibility":["#accessibility","accessibility","5021,5021,playground -4292,variants -3712,tokens -2988,accessibility 491"],"back":["#playground","tokens","207,5021,playground 522,variants 1102,tokens 1826,accessibility 5305"],"back2":["#playground","variants","207,5021,playground 522,variants 1102,tokens 1826,accessibility 5305"],"forward":["#playground","tokens","207,5021,playground 522,variants 1102,tokens 1826,accessibility 5305"]}
+history with a reload: {"variants":["#variants","variants","1165,5021,playground -436,variants 144,tokens 868,accessibility 4347"],"tokens":["#tokens","tokens","1889,5021,playground -1160,variants -580,tokens 144,accessibility 3623"],"accessibility":["#accessibility","accessibility","5021,5021,playground -4292,variants -3712,tokens -2988,accessibility 491"],"reload":["#accessibility","accessibility","5021,5021,playground -4292,variants -3712,tokens -2988,accessibility 491"],"back":["#playground","tokens","207,5021,playground 522,variants 1102,tokens 1826,accessibility 5305"],"back2":["#playground","variants","207,5021,playground 522,variants 1102,tokens 1826,accessibility 5305"],"forward":["#playground","tokens","207,5021,playground 522,variants 1102,tokens 1826,accessibility 5305"]}
+divider, history at the end of the page: ["#tokens","#accessibility","#playground","tokens"]
+loads slower than 3 s, of 81: []

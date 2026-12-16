@@ -1,0 +1,4 @@
+MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site --no-file-parallelism packages/site/tests/rows/components.node.test.ts
+ Test Files  1 passed (1)
+      Tests  109 passed (109)
+   Duration  265.74s (tests 99%, import 1%)

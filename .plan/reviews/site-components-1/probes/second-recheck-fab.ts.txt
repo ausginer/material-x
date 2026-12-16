@@ -1,0 +1,10 @@
+const [W,OUT]=process.argv.slice(2) as [string,string];
+const { serveSite } = await import(W + '/packages/site/tests/support/serve.ts');const { launchBrowser, DIST, ENGINE } = await import(W + '/packages/site/tests/support/site.ts');const { readdir, readFile } = await import('node:fs/promises');const { stripTypeScriptTypes } = await import('node:module');
+const b=await launchBrowser();const s=await serveSite(DIST);const names=(await readdir(DIST+'/components',{withFileTypes:true})).filter((d:any)=>d.isDirectory()).map((d:any)=>d.name).sort();
+const open=async(width:number,net:boolean,o:any={})=>{const c=await b.newContext({viewport:{width,height:900},deviceScaleFactor:1,...o});if(!net)await c.route(({origin}:URL)=>origin!==new URL(s.url).origin,(r:any)=>r.abort());return c.newPage()};
+const ready=async(p:any)=>{await p.waitForFunction(()=>customElements.get('mx-connected-button-group')&&customElements.get('mx-link-tabs')&&customElements.get('mx-tabs'));await p.evaluate(()=>document.fonts.ready)};
+console.log('engine',ENGINE,b.version(),'pages',names.length+1);
+
+const p=await open(1280,false);await p.goto(s.url+'components/');await ready(p);
+console.log(JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.tile-preview mx-fab')].map(e=>{const h=e.shadowRoot!.querySelector<HTMLElement>('.host')!;const kids=()=>[h,...h.querySelectorAll('*')].map(x=>x.localName+'.'+x.className+' '+getComputedStyle(x).overflowX+' '+x.scrollWidth+'/'+x.clientWidth+' '+Math.round(x.getBoundingClientRect().width));const before=kids();h.style.cssText+=';overflow:hidden!important;inline-size:4px!important;min-inline-size:0!important;max-inline-size:4px!important;padding:0!important;flex:none!important';return {text:e.textContent!.trim(),html:e.outerHTML.slice(0,120),before,narrow:kids(),icon:e.querySelector('mx-icon')?.getBoundingClientRect().width}})),null,1));
+await b.close();await s.close();

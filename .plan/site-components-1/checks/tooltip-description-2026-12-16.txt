@@ -1,0 +1,23 @@
+The tooltip's description on the built /components/tooltips/, read 2026-12-16 at 68499e806.
+Script and variants: ../probes/tooltip-description.ts.txt
+
+The branch's own snapshot (src/snapshot/snapshot.ts), on each variant:
+v0: snapshot: 1 pages
+v1: The snapshot failed: components/tooltips/index.html: [...] > mx-tooltip > mx-icon-button: added aria-describedby=""
+v2: snapshot: 1 pages
+
+v1 through the copy with the exemption: snapshot: 1 pages. The anchor in the written page:
+<mx-icon-button aria-label="Settings">
+
+After the upgrade. host and inner: the aria-describedby of the anchor and of its button.
+hostEls and innerEls: the text of their ariaDescribedByElements. The last list, in Chromium
+alone, is the browser's accessibility tree: role, name, description.
+chromium v0 {"host":"","hostEls":[],"inner":null} [["generic","Settings",null],["button","Settings",null],["generic","",null]]
+chromium v1 {"host":"","hostEls":["Settings"],"inner":"","innerEls":["Settings"]} [["generic","Settings","Settings"],["button","Settings","Settings"],["generic","",null]]
+chromium v2 {"host":"settings-tip","hostEls":["Settings tip"],"inner":"","innerEls":["Settings tip"]} [["generic","Settings","Settings tip"],["button","Settings","Settings tip"],["generic","",null]]
+firefox v0 {"host":"","inner":null} null
+firefox v1 {"host":"","hostEls":["Settings"],"inner":"","innerEls":["Settings"]} null
+firefox v2 {"host":"settings-tip","hostEls":["Settings tip"],"inner":"","innerEls":["Settings tip"]} null
+webkit v0 {"host":"","hostEls":[],"inner":null} null
+webkit v1 {"host":"","hostEls":["Settings"],"inner":"","innerEls":["Settings"]} null
+webkit v2 {"host":"settings-tip","hostEls":["Settings tip"],"inner":"","innerEls":["Settings tip"]} null

@@ -1,0 +1,70 @@
+== section bar (probe1b)
+load {"tab":"Playground","y":0,"max":4851,"inBand":[]}
+tokens heading 150px from top {"tab":"Tokens","y":1710,"max":4851,"inBand":["variants:-397","tokens:151"]}
+scrolled back 150px (heading at 300) {"tab":"Tokens","y":1560,"max":4851,"inBand":["variants:-247"]}
+scrolled back 300 (heading 450) {"tab":"Tokens","y":1410,"max":4851,"inBand":["variants:-97"]}
+back {"tab":"Tokens","y":1410,"max":4851,"inBand":["variants:-97"]}
+press variants {"tab":"Variants","y":1169,"max":4851,"inBand":["playground:-440","variants:144"]}
+press tokens {"tab":"Tokens","y":1717,"max":4851,"inBand":["variants:-404","tokens:144"]}
+press variants {"tab":"Variants","y":1169,"max":4851,"inBand":["playground:-440","variants:144"]}
+press accessibility {"tab":"Tokens","y":4851,"max":4851,"inBand":["tokens:-2990"]}
+press playground {"tab":"Playground","y":585,"max":4851,"inBand":["playground:144"]}
+load #tokens {"tab":"Tokens","y":1717,"max":4851,"inBand":["variants:-404","tokens:144"]}
+load #accessibility {"tab":"Tokens","y":4851,"max":4851,"inBand":["tokens:-2990"]}
+
+== tooltip, controlled elements, dialog, snackbar, widths (probe2b)
+engine "webkit"
+tooltip refs {"attr":"","els":[]}
+code "<mx-tooltip>\n  <mx-icon-button aria-label=\"Settings\" aria-describedby=\"\">\n    <mx-icon>settings</mx-icon>\n  </mx-icon-button>\n  <span slot=\"supporting-text\">Settings</span>\n</mx-tooltip>"
+control without the attribute ["Settings tip"]
+click on live checkbox {"before":true,"after":true,"code":"<mx-checkbox tabindex=\"0\" checked>"}
+click on live switch {"before":true,"after":true,"code":"<mx-switch tabindex=\"0\" checked>"}
+click on live radio-button {"before":true,"after":true,"code":"<mx-radio tabindex=\"0\" name=\"size\" value=\"small\" checked>"}
+click on live tabs {"before":false,"after":false,"code":"<mx-tabs aria-label=\"Package manager\">"}
+click on live navigation-bar {"before":false,"after":false,"code":"<mx-navigation-bar aria-label=\"Example\">"}
+select "apple"
+dialog open: show,cancel,discard,outside,escape [true,true,true,true,false]
+full-screen ["full-screen",true,412,860]
+snackbar open: show,undo,6s later [true,true,true]
+at 360 {"index":{"pageWider":179,"clipped":[],"outside":["planned","not-started"],"tiles":0},"buttons/":{"pageWider":0,"clipped":["color=tonal","size=xlarge"],"outside":[],"tiles":0},"icon-buttons/":{"pageWider":0,"clipped":["color=standard","size=xlarge"],"outside":[],"tiles":0},"button-groups/":{"pageWider":281,"clipped":["color=tonal","size=xlarge"],"outside":[],"tiles":0},"split-button/":{"pageWider":58,"clipped":["color=tonal","size=xlarge"],"outside":[],"tiles":0},"sliders/":{"pageWider":0,"clipped":["size=xlarge"],"outside":[],"tiles":0}}
+at 412 {"index":{"pageWider":127,"clipped":[],"outside":["planned","not-started"],"tiles":0},"buttons/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0},"icon-buttons/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0},"button-groups/":{"pageWider":229,"clipped":[],"outside":[],"tiles":0},"split-button/":{"pageWider":6,"clipped":[],"outside":[],"tiles":0},"sliders/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0}}
+at 599 {"index":{"pageWider":7,"clipped":[],"outside":[],"tiles":2},"buttons/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0},"icon-buttons/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0},"button-groups/":{"pageWider":42,"clipped":[],"outside":[],"tiles":0},"split-button/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0},"sliders/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0}}
+at 1280 {"index":{"pageWider":0,"clipped":[],"outside":[],"tiles":6},"buttons/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0},"icon-buttons/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0},"button-groups/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0},"split-button/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0},"sliders/":{"pageWider":0,"clipped":[],"outside":[],"tiles":0}}
+
+== icons and tiles (probe3)
+engine "webkit"
+components/ {"n":85,"missing":["mx-split-button: keyboard_arrow_down","mx-checkbox: check_small","mx-checkbox: check_indeterminate_small","mx-radio: radio_button_unchecked"],"thin":["tile mx-button 0x0","tile mx-button 0x0","tile mx-fab 0x0","tile mx-fab 0x0","tile mx-icon-button 0x0","tile mx-icon-button 0x0","tile mx-icon-button 0x0","tile mx-split-button 0x0","tile mx-linear-progress-indicator 0x4","tile mx-badge 6x6","tile mx-badge 16x16","tile mx-badge 22x16","tile mx-search-bar 0x0","tile mx-slider 0x44","tile mx-icon-button 0x0"],"tiles":[{"n":"Button groups","col":218,"tile":231,"over":14},{"n":"Segmented buttons","col":218,"tile":277,"over":60},{"n":"Loading indicator","col":218,"tile":239,"over":21},{"n":"Progress indicators","col":218,"tile":300,"over":83},{"n":"Navigation drawer","col":218,"tile":223,"over":6},{"n":"Navigation rail","col":218,"tile":223,"over":6}]}
+components/badges/ {"n":85,"missing":[],"thin":["playground mx-badge 16x16"],"tiles":[]}
+components/buttons/ {"n":85,"missing":[],"thin":["playground mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0","variant mx-button 0x0"],"tiles":[]}
+components/checkbox/ {"n":85,"missing":["mx-checkbox: check_small"],"thin":[],"tiles":[]}
+components/dialogs/ {"n":85,"missing":[],"thin":["playground mx-dialog 0x0","variant mx-dialog 0x0","variant mx-dialog 0x0"],"tiles":[]}
+components/extended-fab/ {"n":85,"missing":[],"thin":["playground mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0"],"tiles":[]}
+components/floating-action-button/ {"n":85,"missing":[],"thin":["playground mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0","variant mx-fab 0x0"],"tiles":[]}
+components/icon-buttons/ {"n":85,"missing":[],"thin":["playground mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0","variant mx-icon-button 0x0"],"tiles":[]}
+components/progress-indicators/ {"n":85,"missing":[],"thin":["playground mx-linear-progress-indicator 0x4"],"tiles":[]}
+components/radio-button/ {"n":85,"missing":["mx-radio: radio_button_unchecked"],"thin":[],"tiles":[]}
+components/search/ {"n":85,"missing":[],"thin":["playground mx-search-bar 0x0"],"tiles":[]}
+components/snackbar/ {"n":85,"missing":[],"thin":["playground mx-snackbar 0x0","variant mx-snackbar 0x0","variant mx-snackbar 0x0"],"tiles":[]}
+components/split-button/ {"n":85,"missing":["mx-split-button: keyboard_arrow_down"],"thin":["playground mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0","variant mx-split-button 0x0"],"tiles":[]}
+
+== variants and collapsed previews (probe5)
+engine webkit
+app-bars {"n":0,"empty":[]}
+badges {"n":0,"empty":[]}
+checkbox {"n":0,"empty":[]}
+chips {"n":0,"empty":[]}
+dialogs {"n":2,"empty":[["Basic",[0,0]],["Full-screen",[0,0]]]}
+lists {"n":0,"empty":[]}
+loading-indicator {"n":0,"empty":[]}
+navigation-rail {"n":0,"empty":[]}
+progress-indicators {"n":0,"empty":[]}
+radio-button {"n":0,"empty":[]}
+search {"n":0,"empty":[]}
+snackbar {"n":2,"empty":[["Default",[0,0]],["Stretch",[0,0]]]}
+switch {"n":0,"empty":[]}
+text-fields {"n":0,"empty":[]}
+tooltips {"n":0,"empty":[]}
+index [["mx-slider",0,44],["mx-linear-progress-indicator",0,4]]
+sliders [["mx-slider",57.1875,68]]
+progress-indicators [["mx-linear-progress-indicator",0,4]]
+

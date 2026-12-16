@@ -319,10 +319,14 @@ describe('G12: excerpt as text', () => {
 
     try {
       await search(page, 'mx-button');
-      await expect.poll(() => readStatus(page)).toBe('1 result');
-      const [result] = await readResults(page);
+      await expect.poll(() => readStatus(page)).toMatch(/results?$/u);
+      // `/components/`'s introduction holds `<mx-button>` as text, and the
+      // component pages name `mx-button` without its brackets.
+      const results = (await readResults(page)).filter(({ excerpt }) =>
+        excerpt?.includes('<mx-button>'),
+      );
 
-      expect(result?.excerpt).toContain('<mx-button>');
+      expect(results).toHaveLength(1);
       await expect(
         page.locator('mx-search-view mx-list-link-item mx-button').count(),
       ).resolves.toBe(0);

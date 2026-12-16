@@ -1,0 +1,325 @@
+# The recheck's mutations at 1f8168dd9, one engine at a time on one build: run-mutations with --no-file-parallelism.
+# "rows/site" is Chromium. Each group's mutations are the implementer's, by name from checks/witnesses.ts, and the review's own edits.
+# A line that repeats inside a group is given once.
+# The first runs of r3 and r5 gave no reading: a page load of the snapshot timed out in the build. g1's combined edit wasn't valid code, so g1a and g1b replace it.
+
+== g1a: CC4:|CC12:|CC13:|CC14:|CP6:
+implementer: CC4: the scroll's selection removed
+implementer: CC12: the 840px query removed
+implementer: CC13: the closing left out
+implementer: CC14: the checkbox's answer left out
+implementer: CC14: the radio button's answer left out
+implementer: CC14: the select's answer left out
+implementer: CP6: the navigation rail's preview as it was
+      Tests  72 failed | 57 passed | 183 skipped (312)
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ …(4) ] to deeply equal []
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: expected { Object (selected, current, ...) } to deeply equal { selected: [ '#playground' ], …(2) }
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+ FAIL  |rows/site/firefox| CC12: columns > should lay out /components/buttons/ beside at 840px
+ FAIL  |rows/site/firefox| CC12: columns > should lay out /components/buttons/ beside at 1280px
+ FAIL  |rows/site/firefox| CC12: columns > should lay out /components/buttons/ beside at 840px, scripts off
+ FAIL  |rows/site/firefox| CC12: columns > should lay out /components/buttons/ beside at 1280px, scripts off
+AssertionError: expected 'above, closed' to be 'beside' // Object.is equality
+ FAIL  |rows/site/firefox| CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by a mouse
+ FAIL  |rows/site/firefox| CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by a mouse
+ FAIL  |rows/site/firefox| CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by a mouse
+ FAIL  |rows/site/firefox| CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by touch
+ FAIL  |rows/site/firefox| CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by touch
+ FAIL  |rows/site/firefox| CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by touch
+ FAIL  |rows/site/firefox| CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by a keyboard
+ FAIL  |rows/site/firefox| CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by a keyboard
+ FAIL  |rows/site/firefox| CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by a keyboard
+AssertionError: expected true to be false // Object.is equality
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+ FAIL  |rows/site/webkit| CC12: columns > should lay out /components/buttons/ beside at 840px
+ FAIL  |rows/site/webkit| CC12: columns > should lay out /components/buttons/ beside at 1280px
+ FAIL  |rows/site/webkit| CC12: columns > should lay out /components/buttons/ beside at 840px, scripts off
+ FAIL  |rows/site/webkit| CC12: columns > should lay out /components/buttons/ beside at 1280px, scripts off
+ FAIL  |rows/site/webkit| CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by a mouse
+ FAIL  |rows/site/webkit| CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by a mouse
+ FAIL  |rows/site/webkit| CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by a mouse
+ FAIL  |rows/site/webkit| CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by touch
+ FAIL  |rows/site/webkit| CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by touch
+ FAIL  |rows/site/webkit| CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by touch
+ FAIL  |rows/site/webkit| CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by a keyboard
+ FAIL  |rows/site/webkit| CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by a keyboard
+ FAIL  |rows/site/webkit| CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by a keyboard
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+ FAIL  |rows/site| CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+ FAIL  |rows/site| CC12: columns > should lay out /components/buttons/ beside at 840px
+ FAIL  |rows/site| CC12: columns > should lay out /components/buttons/ beside at 1280px
+ FAIL  |rows/site| CC12: columns > should lay out /components/buttons/ beside at 1280px, scripts off
+ FAIL  |rows/site| CC12: columns > should lay out /components/buttons/ beside at 840px, scripts off
+ FAIL  |rows/site| CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by a mouse
+ FAIL  |rows/site| CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by a mouse
+ FAIL  |rows/site| CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by a mouse
+ FAIL  |rows/site| CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by touch
+ FAIL  |rows/site| CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by a keyboard
+ FAIL  |rows/site| CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by a keyboard
+ FAIL  |rows/site| CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by a keyboard
+ FAIL  |rows/site| CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by touch
+ FAIL  |rows/site| CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by touch
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+== g1b: CC14:
+implementer: CC14: the switch's answer left out
+      Tests  3 failed | 21 passed | 288 skipped (312)
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+== g2: CC4:|CC12:|CC14:|CC16:
+implementer: CC4: a selection that only a section entering the window's top changes
+implementer: CC12: a row of choices that clips and does not scroll
+implementer: CC14: the tab's answer left out
+implementer: CC14: the Checked control sets the subject's attribute alone
+implementer: CC16: the width's rule removed
+      Tests  33 failed | 60 passed | 219 skipped (312)
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: loaded at accessibility: expected { selected: [ '#tokens' ], …(2) } to deeply equal { Object (selected, current, ...) }
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+AssertionError: expected { selected: [ '#tokens' ], …(2) } to deeply equal { selected: [ '#playground' ], …(2) }
+ FAIL  |rows/site/firefox| CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+ FAIL  |rows/site/firefox| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+AssertionError: press 4: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/tabs/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows/site/firefox| CC14: the instance's state > should show the pressed tab's panel, and select in the pressed variant instance alone
+AssertionError: expected false to be true // Object.is equality
+ FAIL  |rows/site/firefox| CC16: width > should draw each slider and linear progress indicator at least 120px wide at 360px
+AssertionError: components/sliders/: expected 56.366668701171875 to be greater than or equal to 120
+ FAIL  |rows/site/firefox| CC16: width > should draw each slider and linear progress indicator at least 120px wide at 1280px
+AssertionError: components/sliders/: expected 56.36665344238281 to be greater than or equal to 120
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/tabs/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should show the pressed tab's panel, and select in the pressed variant instance alone
+ FAIL  |rows/site/webkit| CC16: width > should draw each slider and linear progress indicator at least 120px wide at 360px
+ FAIL  |rows/site/webkit| CC16: width > should draw each slider and linear progress indicator at least 120px wide at 1280px
+AssertionError: components/sliders/: expected 56.375 to be greater than or equal to 120
+ FAIL  |rows/site| CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+ FAIL  |rows/site| CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+ FAIL  |rows/site| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/tabs/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should show the pressed tab's panel, and select in the pressed variant instance alone
+ FAIL  |rows/site| CC16: width > should draw each slider and linear progress indicator at least 120px wide at 360px
+ FAIL  |rows/site| CC16: width > should draw each slider and linear progress indicator at least 120px wide at 1280px
+== g3: CC4:|CC12:|CC14:
+implementer: CC4: the press left out of the selection
+implementer: CC12: a variant instance as wide as its content
+implementer: CC14: the code left unchanged
+      Tests  33 failed | 54 passed | 225 skipped (312)
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: pressed tokens: expected { Object (selected, current, ...) } to deeply equal { selected: [ '#tokens' ], …(2) }
+ FAIL  |rows/site/firefox| CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+AssertionError: components/button-groups/: expected 296 to be +0 // Object.is equality
+ FAIL  |rows/site/firefox| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: components/button-groups/: expected 244 to be +0 // Object.is equality
+ FAIL  |rows/site/firefox| CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+AssertionError: components/button-groups/: expected 57 to be +0 // Object.is equality
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/tabs/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/tabs/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site| CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+ FAIL  |rows/site| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+ FAIL  |rows/site| CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/tabs/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+== g4: CC12:|CC14:
+implementer: CC12: tiles narrower than 200px
+implementer: CC14: the control left unchanged
+implementer: CC14: the navigation item's answer left out
+implementer: CC14: the variants without an answer
+      Tests  33 failed | 36 passed | 243 skipped (312)
+ FAIL  |rows/site/firefox| CC12: columns > should lay out the tiles in one column at 360px
+ FAIL  |rows/site/firefox| CC12: columns > should lay out the tiles in one column at 360px, scripts off
+AssertionError: expected false to be true // Object.is equality
+ FAIL  |rows/site/firefox| CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+ FAIL  |rows/site/firefox| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+ FAIL  |rows/site/firefox| CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+ FAIL  |rows/site/firefox| CC14: the instance's state > should show the pressed tab's panel, and select in the pressed variant instance alone
+AssertionError: expected [ 1, +0, +0, +0, +0 ] to deeply equal [ 1, +0, 1, +0, +0 ]
+ FAIL  |rows/site/webkit| CC12: columns > should lay out the tiles in one column at 360px
+ FAIL  |rows/site/webkit| CC12: columns > should lay out the tiles in one column at 360px, scripts off
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should show the pressed tab's panel, and select in the pressed variant instance alone
+ FAIL  |rows/site| CC12: columns > should lay out the tiles in one column at 360px
+ FAIL  |rows/site| CC12: columns > should lay out the tiles in one column at 360px, scripts off
+ FAIL  |rows/site| CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+ FAIL  |rows/site| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+ FAIL  |rows/site| CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should show the pressed tab's panel, and select in the pressed variant instance alone
+== g5: CP6:|CC12:
+implementer: CP6: a tag that widens its tile
+      Tests  7 failed | 50 passed | 255 skipped (312)
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ …(8) ] to deeply equal []
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+TimeoutError: locator.evaluate: Timeout 30000ms exceeded.
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+== r1: CC12:
+review: src/styles/components.styles.css: "  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n}\n\n.filter-count" -> "  padding: 8px;\n  overflow-x: hidden;\n  box-sizing: border-box;\n}\n\n.filter-count"
+      Tests  1 failed | 44 passed | 267 skipped (312)
+ FAIL  |rows/site/webkit| CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+TimeoutError: page.goto: Timeout 30000ms exceeded.
+  - navigating to "http://127.0.0.1:40805/material-x/components/icon-buttons/", waiting until "load"
+== r1b: CC12: in webkit
+review: src/styles/components.styles.css: "  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n}\n\n.filter-count" -> "  padding: 8px;\n  overflow-x: hidden;\n  box-sizing: border-box;\n}\n\n.filter-count"
+      Tests  15 passed | 89 skipped (104)
+== r2: CC4:|CC14:|CP6:
+review: src/components/section-bar.ts: "page.scrollHeight - page.clientHeight - scrollY < 1" -> "false"
+review: src/components/instance-state.ts: "      event.preventDefault();\n" -> ""
+review: src/components/instance-state.ts: "          write(target, 'indeterminate', null);\n" -> "          void 0;\n"
+review: src/styles/components.styles.css: "  block-size: 136px;" -> "  block-size: 112px;"
+      Tests  33 failed | 21 passed | 258 skipped (312)
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+AssertionError: expected [ …(10) ] to deeply equal []
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+ FAIL  |rows/site/firefox| CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ …(11) ] to deeply equal []
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: pressed accessibility: expected { selected: [ '#tokens' ], …(2) } to deeply equal { Object (selected, current, ...) }
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+AssertionError: expected { selected: [ '#tokens' ], …(2) } to deeply equal { Object (selected, current, ...) }
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: pressed tokens: expected { selected: [ '#variants' ], …(2) } to deeply equal { selected: [ '#tokens' ], …(2) }
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+AssertionError: expected { selected: [ '#variants' ], …(2) } to deeply equal { Object (selected, current, ...) }
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+AssertionError: press 4: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+AssertionError: expected 'http://127.0.0.1:40433/material-x/com…' to be 'http://127.0.0.1:40433/material-x/com…' // Object.is equality
+ FAIL  |rows/site/firefox| CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+ FAIL  |rows/site/webkit| CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: loaded at accessibility: expected { selected: [ '#tokens' ], …(2) } to deeply equal { Object (selected, current, ...) }
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: loaded at tokens: expected { selected: [ '#variants' ], …(2) } to deeply equal { selected: [ '#tokens' ], …(2) }
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+AssertionError: expected 'http://127.0.0.1:35935/material-x/com…' to be 'http://127.0.0.1:35935/material-x/com…' // Object.is equality
+ FAIL  |rows/site/webkit| CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+ FAIL  |rows/site| CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+ FAIL  |rows/site| CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site| CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+ FAIL  |rows/site| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+AssertionError: expected 'http://127.0.0.1:44689/material-x/com…' to be 'http://127.0.0.1:44689/material-x/com…' // Object.is equality
+ FAIL  |rows/site| CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+== r3: CC4:|CP6:
+review: src/components/section-bar.ts: "      chosen = undefined;\n" -> ""
+review: src/styles/components.styles.css: ":is(mx-linear-progress-indicator, mx-slider, mx-tabs)" -> ":is(mx-linear-progress-indicator, mx-slider)"
+      Tests  6 failed | 24 passed | 282 skipped (312)
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+AssertionError: expected { selected: [ '#variants' ], …(2) } to deeply equal { Object (selected, current, ...) }
+ FAIL  |rows/site/firefox| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+AssertionError: expected { selected: [ '#playground' ], …(2) } to deeply equal { Object (selected, current, ...) }
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site/webkit| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+ FAIL  |rows/site| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+ FAIL  |rows/site| CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+== r4: CC8: in chromium
+review: src/components/tokens.ts: "      text: formatValue(toCSSValue(entry.resolvedValue as StoredValue))," -> "      text: entry && 'wrong',"
+      Tests  1 failed | 2 passed | 101 skipped (104)
+ FAIL  |rows/site| CC8: tokens > should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or colour role
+AssertionError: components/button-groups: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) } ]
+== r5: CC12:
+review: src/styles/components.styles.css: "/* An instance that is wider than the area scrolls inside it. */\n.playground-instance {" -> "/* The controls as they were at 94b52b6ef. */\n.playground-controls .choices {\n  max-inline-size: none;\n  overflow-x: visible;\n}\n\n.playground-instance {"
+review: src/styles/components.styles.css: "  grid-template-columns: minmax(0, 1fr);\n  max-inline-size: 100%;\n  justify-items: start;" -> "  justify-items: start;"
+      Tests  45 passed | 267 skipped (312)

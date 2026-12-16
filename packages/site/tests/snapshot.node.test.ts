@@ -527,6 +527,16 @@ describe('PL-7: the serialization', () => {
     }
   });
 
+  it('should serialize a page whose script sets an element reference, without the attribute that it leaves', async () => {
+    const html = await readFile(join(PASS, 'reference/index.html'), 'utf8');
+    const [odd] = elementsOf(parse(html)).filter(
+      ({ tagName }) => tagName === 'x-odd',
+    );
+
+    expect(elementsOf(odd!).some(isDeclarativeRoot)).toBe(true);
+    expect(attributeOf(odd!, 'aria-describedby')).toBeUndefined();
+  });
+
   it("should keep a declaration that Chromium doesn't parse", async () => {
     await expect(
       readFile(join(PASS, 'edge/index.html'), 'utf8'),
@@ -544,6 +554,7 @@ describe('PL-7: the serialization', () => {
       'set-property/index.html: x-odd: sheet 0 differs from its given text',
       'never/index.html: x-never is still undefined',
       'writes/index.html: html > body > x-odd: added data-late=""',
+      'empty-aria/index.html: html > body > x-odd: added aria-describedby=""',
     ]) {
       it(`should name ${failure.slice(0, failure.indexOf(':'))}`, () => {
         expect(output).toContain(failure);

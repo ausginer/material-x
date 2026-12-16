@@ -1,0 +1,45 @@
+# Labels on more than one line (wrapped) and choices that no scroll of a visitor reaches (cut), by window width
+
+== 1f8168dd9
+engine chromium
+360 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{}}
+412 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{}}
+540 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+580 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+599 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+600 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+700 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+840 {"fonts":true,"wrapped":{},"cut":{}}
+1280 {"fonts":true,"wrapped":{},"cut":{}}
+engine firefox
+360 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{}}
+412 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{}}
+540 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+580 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+599 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+600 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+700 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+840 {"fonts":true,"wrapped":{},"cut":{}}
+1280 {"fonts":true,"wrapped":{},"cut":{}}
+engine webkit
+360 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{}}
+412 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{}}
+540 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+580 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+599 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+600 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+700 {"fonts":true,"wrapped":{"index":["In progress","Not started"]},"cut":{}}
+840 {"fonts":true,"wrapped":{},"cut":{}}
+1280 {"fonts":true,"wrapped":{},"cut":{}}
+
+== with group r5's edits, the controls' rows as at 94b52b6ef, which CC12 passes
+build 0
+engine chromium
+360 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{"button-groups":["Color=Text (part)","Color=Tonal (whole)","Size=Large (part)","Size=Xlarge (whole)"],"buttons":["Color=Text (part)","Color=Tonal (whole)","Size=Large (part)","Size=Xlarge (whole)"],"icon-buttons":["Color=Tonal (part)","Color=Standard (whole)","Size=Large (part)","Size=Xlarge (whole)"],"sliders":["Size=Large (part)","Size=Xlarge (whole)"],"split-button":["Color=Text (part)","Color=Tonal (whole)","Size=Large (part)","Size=Xlarge (whole)"]}}
+412 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{"button-groups":["Color=Tonal (part)","Size=Xlarge (part)"],"buttons":["Color=Tonal (part)","Size=Xlarge (part)"],"icon-buttons":["Color=Standard (part)","Size=Xlarge (part)"],"sliders":["Size=Xlarge (part)"],"split-button":["Color=Tonal (part)","Size=Xlarge (part)"]}}
+engine firefox
+360 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{"button-groups":["Color=Text (part)","Color=Tonal (whole)","Size=Large (part)","Size=Xlarge (whole)"],"buttons":["Color=Text (part)","Color=Tonal (whole)","Size=Large (part)","Size=Xlarge (whole)"],"icon-buttons":["Color=Tonal (part)","Color=Standard (whole)","Size=Large (part)","Size=Xlarge (whole)"],"sliders":["Size=Large (part)","Size=Xlarge (whole)"],"split-button":["Color=Text (part)","Color=Tonal (whole)","Size=Large (part)","Size=Xlarge (whole)"]}}
+412 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{"button-groups":["Color=Tonal (part)","Size=Xlarge (part)"],"buttons":["Color=Tonal (part)","Size=Xlarge (part)"],"icon-buttons":["Color=Standard (part)","Size=Xlarge (part)"],"sliders":["Size=Xlarge (part)"],"split-button":["Color=Tonal (part)","Size=Xlarge (part)"]}}
+engine webkit
+360 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{"button-groups":["Color=Text (part)","Color=Tonal (whole)","Size=Large (part)","Size=Xlarge (whole)"],"buttons":["Color=Text (part)","Color=Tonal (whole)","Size=Large (part)","Size=Xlarge (whole)"],"icon-buttons":["Color=Tonal (part)","Color=Standard (whole)","Size=Large (part)","Size=Xlarge (whole)"],"sliders":["Size=Large (part)","Size=Xlarge (whole)"],"split-button":["Color=Text (part)","Color=Tonal (whole)","Size=Large (part)","Size=Xlarge (whole)"]}}
+412 {"fonts":true,"wrapped":{"index":["In progress","Not started"],"sliders":["Extra small"]},"cut":{"button-groups":["Color=Tonal (part)","Size=Xlarge (part)"],"buttons":["Color=Tonal (part)","Size=Xlarge (part)"],"icon-buttons":["Color=Standard (part)","Size=Xlarge (part)"],"sliders":["Size=Xlarge (part)"],"split-button":["Color=Tonal (part)","Size=Xlarge (part)"]}}

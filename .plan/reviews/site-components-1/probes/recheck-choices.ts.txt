@@ -1,0 +1,13 @@
+/* Labels of choices on more than one line, and choices that no scroll of a visitor reaches. SITE_ENGINE=<engine> node wrap.ts <worktree> [shot of the Tabs tile] */
+const [W,shot]=process.argv.slice(2) as [string,string|undefined];
+const { serveSite } = await import(W + '/packages/site/tests/support/serve.ts');const { launchBrowser, DIST, ENGINE } = await import(W + '/packages/site/tests/support/site.ts');const { readdir } = await import('node:fs/promises');
+const b=await launchBrowser();const s=await serveSite(DIST);const names=(await readdir(DIST+'/components',{withFileTypes:true})).filter((d:any)=>d.isDirectory()).map((d:any)=>d.name).sort();
+console.log('engine',ENGINE);
+for(const w of [360,412,540,580,599,600,700,840,1280]){const c=await b.newContext({viewport:{width:w,height:900},deviceScaleFactor:1});const p=await c.newPage();const wrapped:any={};const cut:any={};let fonts=false;
+ for(const n of ['',...names]){if(w!==360&&w!==412&&n)continue;await p.goto(s.url+'components/'+(n&&n+'/'));await p.waitForFunction(()=>customElements.get('mx-connected-button-group')&&customElements.get('mx-link-tabs'));await p.evaluate(()=>document.fonts.ready);
+  const r=await p.evaluate(()=>{const wrapped:string[]=[];const cut:string[]=[];for(const e of document.querySelectorAll<HTMLElement>('.status-filter mx-switch-button,.control mx-switch-button')){const t=[...e.childNodes].find(x=>x instanceof Text&&x.data.trim())!;const g=document.createRange();g.selectNodeContents(t);const lines=new Set([...g.getClientRects()].filter(q=>q.width>1).map(q=>Math.round(q.top)));if(lines.size>1)wrapped.push(t.textContent!.trim());
+   const q=e.shadowRoot!.querySelector('button')!.getBoundingClientRect();let l=q.left,rt=q.right;for(let a:Element|null=e.parentElement;a&&a!==document.body;a=a.parentElement){const o=getComputedStyle(a).overflowX;if(o==='visible')continue;const k=a.getBoundingClientRect();if(o==='auto'||o==='scroll'){const d=Math.max(0,Math.min(rt-k.right+8,a.scrollWidth-a.clientWidth-a.scrollLeft));l-=d;rt-=d}if(rt>k.right+1){cut.push((e.closest('[data-attribute]')?.getAttribute('aria-label')??'filter')+'='+t.textContent!.trim()+(l>=k.right?' (whole)':' (part)'));break}}}
+   return {wrapped,cut,fonts:document.fonts.check('500 14px Roboto')}});fonts=r.fonts;if(r.wrapped.length)wrapped[n||'index']=r.wrapped;if(r.cut.length)cut[n||'index']=r.cut}
+ console.log(w,JSON.stringify({fonts,wrapped,cut}));
+ if(shot&&w===1280){await p.locator('.tile',{hasText:'mx-tabs'}).first().screenshot({path:shot})}await c.close()}
+await b.close();await s.close();

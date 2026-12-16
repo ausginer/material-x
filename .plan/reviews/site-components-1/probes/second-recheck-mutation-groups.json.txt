@@ -1,0 +1,82 @@
+{
+ "u1": {
+  "from": [
+   "CC12: the 840px query removed",
+   "CP6: a tag that widens its tile"
+  ],
+  "edits": [
+   [
+    "src/styles/components.styles.css",
+    "  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n\n  /*",
+    "  padding: 8px 0;\n  overflow-x: auto;\n  box-sizing: border-box;\n\n  /*"
+   ]
+  ],
+  "rows": "CC12:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "u2": {
+  "from": [
+   "CC12: tiles narrower than 200px",
+   "CC12: the labels of choices allowed to wrap"
+  ],
+  "edits": [],
+  "rows": "CC12:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "u3": {
+  "from": [
+   "CC12: a row of choices that clips and does not scroll",
+   "CP6: the navigation rail's preview as it was"
+  ],
+  "edits": [],
+  "rows": "CC12:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "u4": {
+  "from": [
+   "CC12: a row of choices that only a script scrolls",
+   "CP6: the rule for the tabs' width removed"
+  ],
+  "edits": [],
+  "rows": "CC12:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "u5": {
+  "from": [
+   "CC12: the playground's rows of choices as at 94b52b6ef"
+  ],
+  "edits": [],
+  "rows": "CC12:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "u6": {
+  "from": [
+   "CC12: a group no wider than its row, with its labels on one line"
+  ],
+  "edits": [],
+  "rows": "CC12:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "u7": {
+  "from": [
+   "CC12: a variant instance as wide as its content"
+  ],
+  "edits": [],
+  "rows": "CC12:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ }
+}

@@ -1,0 +1,4 @@
+MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site packages/site/tests/rows/components.node.test.ts packages/site/tests/snapshot.node.test.ts packages/site/tests/gates.node.test.ts
+ Test Files  3 passed (3)
+      Tests  141 passed (141)
+   Duration  243.19s (tests 99%, import 1%)
