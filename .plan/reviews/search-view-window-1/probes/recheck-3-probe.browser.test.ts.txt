@@ -1,0 +1,138 @@
+// Third recheck probe for #770 r6, at 5e688278d: a read that the browser refuses to make in the top layer, against a plain one. Copied to packages/material-x/tests/search/ and run once per engine and source by run-recheck.sh.
+import { beforeAll, expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+const errors: string[] = [];
+addEventListener('error', (e) => { errors.push(e.message.slice(0, 60)); e.preventDefault(); e.stopImmediatePropagation(); }, true);
+const jump = (top: number) => { scrollTo({ top, behavior: 'instant' }); };
+const drawnFrame = () => new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => { r(); }; requestAnimationFrame(() => { c.port2.postMessage(0); }); });
+beforeAll(async () => { await page.viewport(1280, 720); });
+
+const POP = '<button class="from">From</button><div class="pop" popover><button class="in">In</button></div>';
+type Place = Readonly<{ bar?: string; width?: number; css?: string; html?: (bar: string, rest: string) => string; scroll?: number; prepare?: () => void; results?: number }>;
+function build({ bar = 'top: 400px; left: 400px', width = 400, css = '', html = (b, r) => b + r, prepare, results = 1 }: Place, what: string) {
+  const inView = what === 'docks';
+  const barHTML = '<div class="bar" style="position: absolute; ' + bar + '"><mx-search-bar>Search</mx-search-bar></div>';
+  const rest = (inView ? '' : POP) + '<mx-search-view' + (inView ? '' : ' layout="docked"') + ' placeholder="Search">' + '<p style="margin: 0; height: 56px">Result</p>'.repeat(results) + (inView ? POP : '') + '</mx-search-view>';
+  document.body.innerHTML = '<style>body { margin: 0; } mx-search-bar::part(impl) { anchor-name: --s; inline-size: ' + width + 'px; } mx-search-view::part(impl) { position-anchor: --s; } ' + css + '</style>' + html(barHTML, rest) + '<div style="height: 4000px"></div>';
+  prepare?.();
+  const view = document.querySelector('mx-search-view')!;
+  return { view, dialog: part(view) as HTMLDialogElement, header: part(view, '.header'), host: document.querySelector<HTMLElement>('.bar')!, bar: part(document.querySelector('mx-search-bar')!), pop: document.querySelector<HTMLElement>('.pop')! };
+}
+type Built = ReturnType<typeof build>;
+const rect = (e: Element) => { const b = e.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map(n).join(','); };
+const near = (b: Built) => { const x = b.bar.getBoundingClientRect(); const y = b.header.getBoundingClientRect(); return Math.abs(x.top - y.top) < 0.6 && Math.abs(x.left + x.width / 2 - y.left - y.width / 2) < 0.6; };
+const whole = (b: Built) => { const d = b.dialog.getBoundingClientRect(); return d.width > 0 && d.top >= -0.5 && d.left >= -0.5 && d.right <= innerWidth + 0.5 && d.bottom <= innerHeight + 0.5; };
+const state = (b: Built) => (near(b) ? 'on' : 'off') + (whole(b) ? '' : ' NOT WHOLE') + ' [' + rect(b.dialog) + ']';
+async function clean() {
+  const v = document.querySelector('mx-search-view'); if (v && part(v).matches('[open]')) v.close();
+  document.body.innerHTML = ''; for (const e of [document.documentElement, document.body]) { e.removeAttribute('style'); e.removeAttribute('dir'); }
+  jump(0); errors.length = 0; await nextPaint();
+}
+const MOMENTS: Record<string, (act: () => void, b: Built) => Promise<void>> = {
+  'no popover': async (act) => { act(); },
+  'beforetoggle, opening': async (act, b) => { b.pop.addEventListener('beforetoggle', act, { once: true }); b.pop.showPopover(); },
+  'beforetoggle, closing': async (act, b) => { b.pop.showPopover(); await nextPaint(); b.pop.addEventListener('beforetoggle', act, { once: true }); b.pop.hidePopover(); },
+  'focus returned at Escape': async (act, b) => { const from = document.querySelector<HTMLElement>('.from')!; from.focus({ preventScroll: true }); b.pop.showPopover(); document.querySelector<HTMLElement>('.in')!.focus({ preventScroll: true }); await nextPaint(); from.addEventListener('focus', act, { once: true }); await userEvent.keyboard('{Escape}'); },
+  'focus of autofocus': async (act, b) => { const i = document.querySelector<HTMLElement>('.in')!; i.setAttribute('autofocus', ''); i.addEventListener('focus', act, { once: true }); b.pop.showPopover(); },
+};
+const inDialog = (b: string, r: string) => '<dialog class="surface" style="margin: 0; padding: 0; border: 0; inset: 50px auto auto 100px; inline-size: 900px; block-size: 600px">' + b + r + '</dialog>';
+const PLACES: Record<string, Place> = {
+  'in the window': {},
+  'right to left': { prepare: () => { document.documentElement.dir = 'rtl'; } },
+  'a zoom of 1.5 on the root': { bar: 'top: 400px; left: 200px', prepare: () => { document.documentElement.style.zoom = '1.5'; } },
+  'a zoom of 0.8 on the view': { css: 'mx-search-view { zoom: 0.8; }' },
+  'scrolled out above': { bar: 'top: 16px; left: 400px', scroll: 1500 },
+  'below the window': { bar: 'top: 3000px; left: 400px' },
+  '300px, 8px from the left': { bar: 'top: 400px; left: 8px', width: 300 },
+  '30 results': { results: 30 },
+  'a pane that the page scrolled': { html: (b, r) => '<div class="pane" style="position: absolute; top: 300px; left: 100px; width: 1000px; height: 400px; overflow: auto">' + b + '<div style="height: 3000px"></div></div>' + r, prepare: () => { document.querySelector('.pane')!.scrollTop = 150; } },
+  'the view in a transformed, contained ancestor': { html: (b, r) => b + '<div style="transform: translate(40px, 30px) scale(0.5); contain: strict; width: 300px; height: 200px">' + r + '</div>' },
+  'both in an open modal dialog': { html: inDialog, bar: 'top: 200px; left: 200px', scroll: 0, prepare: () => { document.querySelector<HTMLDialogElement>('.surface')!.showModal(); } },
+};
+
+it('T each moment against a plain one, in each place', async () => {
+  let same = 0; let cases = 0;
+  for (const [place, options] of Object.entries(PLACES)) for (const what of ['opens', 'opens again', 'docks']) {
+    let control = '';
+    for (const [when, run] of Object.entries(MOMENTS)) {
+      const b = build(options, what); await nextPaint();
+      if (what !== 'opens') { b.view.showModal(); await nextPaint(); }
+      if (what === 'opens again') { b.view.close(); await nextPaint(); }
+      jump(options.scroll ?? 250); await nextPaint(); errors.length = 0; let threw = 'no'; let atOnce = 'NOT RUN';
+      await run(() => { try { if (what === 'docks') b.view.setAttribute('layout', 'docked'); else b.view.showModal(); } catch (e) { threw = (e as Error).name; } atOnce = state(b); }, b);
+      await drawnFrame(); const first = state(b); await nextPaint(); await nextPaint(); const later = state(b);
+      const got = 'threw ' + threw + ', uncaught ' + (errors.join('; ') || 'none') + ' | at once ' + atOnce + ' | drawn first ' + first + ' | later ' + later;
+      if (when === 'no popover') { control = got; lines.push('T | ' + place + ' | ' + what + ' | plain | ' + got + ' | page at ' + n(scrollY)); }
+      else { cases += 1; if (got === control) same += 1; else lines.push('T | ' + place + ' | ' + what + ' | ' + when + ' | DIFFERS | ' + got); }
+      await clean();
+    }
+  }
+  lines.push('T | ' + same + ' of ' + cases + ' cases in such a moment are the same as the plain one');
+}, 400_000);
+
+it('U other moments', async () => {
+  const run = async (name: string, options: Place, go: (b: Built, act: () => void) => Promise<void>) => {
+    const b = build(options, 'opens'); await nextPaint(); b.view.showModal(); await nextPaint(); b.view.close(); await nextPaint(); jump(250); await nextPaint(); errors.length = 0;
+    let threw = 'no'; let atOnce = 'NOT RUN';
+    const act = () => { try { b.view.showModal(); } catch (e) { threw = (e as Error).name; } atOnce = state(b); };
+    try { await go(b, act); } catch (e) { threw += ', the page ' + (e as Error).name; }
+    await nextPaint(); await nextPaint();
+    lines.push('U | ' + name + ' | threw ' + threw + ', uncaught ' + (errors.join('; ') || 'none') + ' | open ' + b.dialog.open + ' | at once ' + atOnce + ' | later ' + state(b) + ' | popover open ' + b.pop.matches(':popover-open')); await clean();
+  };
+  const D = (b: string, r: string) => b + '<dialog class="d"><button class="x">x</button></dialog>' + r;
+  const d = () => document.querySelector<HTMLDialogElement>('.d')!;
+  await run('beforetoggle of a modal dialog that opens', { html: D }, async (_, act) => { d().addEventListener('beforetoggle', act, { once: true }); d().showModal(); await nextPaint(); d().close(); });
+  await run('beforetoggle of a modal dialog that closes', { html: D }, async (_, act) => { d().showModal(); await nextPaint(); d().addEventListener('beforetoggle', act, { once: true }); d().close(); });
+  await run('focus that a modal dialog returns at Escape', { html: D }, async (_, act) => { const f = document.querySelector<HTMLElement>('.from')!; f.focus({ preventScroll: true }); d().showModal(); await nextPaint(); f.addEventListener('focus', act, { once: true }); await userEvent.keyboard('{Escape}'); });
+  await run('close of a modal dialog', { html: D }, async (_, act) => { d().showModal(); await nextPaint(); d().addEventListener('close', act, { once: true }); d().close(); await wait(50); });
+  await run('blur in a popover that closes at Escape', {}, async (b, act) => { b.pop.showPopover(); const i = document.querySelector<HTMLElement>('.in')!; i.focus(); await nextPaint(); i.addEventListener('blur', act, { once: true }); await userEvent.keyboard('{Escape}'); });
+  await run('a click outside that closes a popover, its beforetoggle', {}, async (b, act) => { b.pop.showPopover(); await nextPaint(); b.pop.addEventListener('beforetoggle', act, { once: true }); await userEvent.click(document.body, { position: { x: 20, y: 300 } }); });
+  await run('beforetoggle of a popover that another one closes', {}, async (b, act) => { b.pop.showPopover(); await nextPaint(); const o = document.createElement('div'); o.popover = 'auto'; document.body.append(o); b.pop.addEventListener('beforetoggle', act, { once: true }); o.showPopover(); });
+  await run('beforetoggle of a hint popover', {}, async (b, act) => { b.pop.popover = 'hint'; b.pop.addEventListener('beforetoggle', act, { once: true }); b.pop.showPopover(); });
+  await run('beforetoggle of a manual popover', {}, async (b, act) => { b.pop.popover = 'manual'; b.pop.addEventListener('beforetoggle', act, { once: true }); b.pop.showPopover(); });
+  await run('an open popover removed from the page, blur', {}, async (b, act) => { b.pop.showPopover(); const i = document.querySelector<HTMLElement>('.in')!; i.focus(); i.addEventListener('blur', act, { once: true }); b.pop.remove(); if (!b.dialog.open) act(); });
+  await run('the opening view closes a popover whose beforetoggle moves the bar', {}, async (b, act) => { b.pop.showPopover(); await nextPaint(); b.pop.addEventListener('beforetoggle', () => { b.host.style.top = '450px'; }, { once: true }); act(); });
+  await run('the opening view closes a popover whose beforetoggle docks the view', {}, async (b, act) => { b.view.removeAttribute('layout'); b.pop.showPopover(); await nextPaint(); b.pop.addEventListener('beforetoggle', () => { b.view.setAttribute('layout', 'docked'); }, { once: true }); act(); });
+  await run('the page closes and opens the view in one beforetoggle', {}, async (b, act) => { b.pop.addEventListener('beforetoggle', () => { act(); b.view.close(); act(); }, { once: true }); b.pop.showPopover(); });
+  await run('the page opens the view and scrolls in one beforetoggle', {}, async (b, act) => { b.pop.addEventListener('beforetoggle', () => { act(); jump(200); }, { once: true }); b.pop.showPopover(); });
+  await run('the page opens and removes the view in one beforetoggle', {}, async (b, act) => { b.pop.addEventListener('beforetoggle', () => { act(); b.view.remove(); }, { once: true }); b.pop.showPopover(); await nextPaint(); document.body.append(b.view); b.view.close(); b.view.showModal(); });
+  const inPop = (kind: string) => (b: string, r: string) => '<div class="s" popover="' + kind + '" style="margin: 0; padding: 0; border: 0; inset: 100px auto auto 100px; width: 900px; height: 500px">' + b + '</div>' + r;
+  const s = () => document.querySelector<HTMLElement>('.s')!;
+  for (const kind of ['manual', 'auto']) for (const when of ['open', 'opening', 'closing']) await run('the bar in a page popover, ' + kind + ', ' + when, { html: inPop(kind), bar: 'top: 100px; left: 100px' }, async (_, act) => {
+    if (when === 'opening') { s().addEventListener('beforetoggle', act, { once: true }); s().showPopover(); return; }
+    s().showPopover(); await nextPaint(); if (when === 'open') act(); else { s().addEventListener('beforetoggle', act, { once: true }); s().hidePopover(); }
+  });
+}, 120_000);
+
+it('V what the page sees of a read, refused or not', async () => {
+  for (const when of ['a resize', 'a docking', 'a refused docking']) for (const where of ['the field', 'the results', 'a button in an auto popover']) {
+    const b = build({}, 'opens'); await nextPaint(); b.view.value = 'hello world'; b.view.showModal(); await nextPaint(); await nextPaint(); await wait(50);
+    const field = part(b.view, '.field') as HTMLInputElement; const p = document.querySelector('p')!; const a = document.createElement('div'); a.popover = 'auto'; a.innerHTML = '<button>a</button>'; b.view.append(a);
+    if (where === 'the field') { field.focus(); field.setSelectionRange(2, 7, 'backward'); } else if (where === 'the results') { getSelection()!.setBaseAndExtent(p.firstChild!, 4, p.firstChild!, 1); } else { a.showPopover(); a.querySelector('button')!.focus(); }
+    const o = document.createElement('div'); o.popover = 'manual'; o.className = 'o'; b.view.append(o); await nextPaint(); await wait(50);
+    const read = () => [document.activeElement?.localName, b.view.shadowRoot!.activeElement?.className ?? 'none', field.selectionStart, field.selectionEnd, field.selectionDirection, getSelection()!.toString(), a.matches(':popover-open'), n(scrollY)].join(' ');
+    const before = read(); const seen: string[] = []; const types = ['beforetoggle', 'toggle', 'focusin', 'focusout', 'focus', 'blur', 'scroll', 'select', 'selectionchange', 'close', 'cancel', 'transitionrun', 'animationstart', 'slotchange', 'pointerout', 'mouseover'];
+    const log = (e: Event) => { if (!(e.target instanceof Element && e.target.matches('.o'))) seen.push(e.type); }; for (const t of types) addEventListener(t, log, true);
+    const dock = () => { b.view.removeAttribute('layout'); b.view.setAttribute('layout', 'docked'); };
+    if (when === 'a resize') dispatchEvent(new Event('resize')); else if (when === 'a docking') dock(); else { o.addEventListener('beforetoggle', dock, { once: true }); o.showPopover(); }
+    await nextPaint(); await nextPaint(); await wait(50); for (const t of types) removeEventListener(t, log, true);
+    const after = read(); lines.push('V | ' + when + ', ' + where + ' | ' + (after === before ? 'the same' : 'CHANGED, ' + before + ' -> ' + after) + ' | events ' + (seen.join(', ') || 'none') + ' | uncaught ' + (errors.join('; ') || 'none')); await clean();
+  }
+  for (const how of ['Escape', 'the scrim', 'close()']) {
+    const b = build({}, 'opens'); await nextPaint(); const from = document.querySelector<HTMLElement>('.from')!; from.focus(); let closes = 0; b.view.addEventListener('close', () => { closes += 1; });
+    b.pop.popover = 'manual'; b.pop.addEventListener('beforetoggle', () => { b.view.showModal(); }, { once: true }); b.pop.showPopover(); await nextPaint(); await nextPaint(); b.pop.hidePopover(); await nextPaint(); const f = b.view.matches(':focus-within') || document.activeElement === b.view;
+    if (how === 'Escape') await userEvent.keyboard('{Escape}'); else if (how === 'the scrim') await userEvent.click(document.documentElement, { position: { x: 20, y: 20 } , force: true }); else b.view.close(); await wait(100);
+    lines.push('V | opened in a beforetoggle, then ' + how + ' | focus in the view ' + f + ' | open ' + b.dialog.open + ', close events ' + closes + ' | focus returned ' + (document.activeElement === from)); await clean();
+  }
+}, 60_000);
+
+it('prints', () => { console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });
