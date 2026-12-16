@@ -169,6 +169,14 @@ The change owes a recheck of those sentences alone. #772's acceptance for closur
 
 No test and no probe was run for this change. `verify`'s `docs` job renders the two pages.
 
+**Recheck-2, repaired 2026-12-16.** The [second recheck](../reviews/menu-docs-1/recheck-2-claude.md) finds that `inset: 0` and `margin: auto`, the example above, stretch a card that has no height or no width of its own. Both pages now say so, and name what such a card needs. The [reading](checks/centred-card-sizes.txt) ([probe](probes/centred-card-sizes.browser.test.ts.txt)) compares the centrings for eight cards, `fixed` and `absolute`, in Chromium and Firefox:
+
+- **With `fit-content` for the size that the card doesn't have,** the card keeps its size and is centred, but for the next case.
+- **A card with no width and a long text gets wider.** `left: 50%` leaves it half the window's width, 640px of 1280px, and with `width: fit-content` it takes all 1280px. With a `max-width` of 400px, it is 400px wide with either centring. So the pages name `max-width` too.
+- **Both tooltips are at their place** in each card that `inset: 0` and `margin: auto` centre, in both engines.
+
+WebKit wasn't run. #772 r3 and `RD-155` don't change.
+
 ## The units beside this one
 
 **The placement unit,** #768, #769, #775, #776 and #365 on `material-x/menu-placement-1`, shares these files:
