@@ -222,18 +222,28 @@ describe("HM1: Home's sections", () => {
   const readArrival = async (
     width: number,
   ): Promise<ReadonlyArray<Readonly<Record<string, number>>>> => {
-    // Each part ends before one of these, so that the engine draws between
-    // them.
-    const starts = [
-      '<section class="recolour"',
-      '<div class="home-shapes"',
-      '<section class="home-band home-why"',
-    ];
-    const arriving = await serveSite(DIST, undefined, {
-      splitPage: (html) => starts.map((start) => html.indexOf(start)),
-      pause: 100,
-    });
     const page = await openPage(browser, { viewport: { width, height: 900 } });
+    // The last section of each part, and the start of the next part.
+    const parts = [
+      ['.code-card', '<section class="recolour"'],
+      ['.recolour', '<div class="home-shapes"'],
+      ['.home-shapes', '<section class="home-band home-why"'],
+    ] as const;
+    const arriving = await serveSite(DIST, undefined, {
+      splitPage: (html) => parts.map(([, next]) => html.indexOf(next)),
+      // A part follows once a frame has the one before it. A slow engine would
+      // draw two parts in one frame after a pause of a fixed length.
+      pause: async (index) => {
+        const last = parts[index]?.[0];
+
+        if (last) {
+          await page.waitForFunction(
+            (name) => window.__places?.some((place) => name in place),
+            last,
+          );
+        }
+      },
+    });
 
     try {
       await refuseOtherOrigins(page.context(), arriving.url);
