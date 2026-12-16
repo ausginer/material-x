@@ -1,0 +1,41 @@
+# The architect's readings of Home's bar with a stored Violet Vibrant in the dark scheme,
+# 2026-12-16, at 7bde2988a with the build of packages/site/dist from 09:04 that day
+# (probes/bar-upgrade.ts.txt, run from packages/site with SITE_ENGINE set).
+# The first three lines of each engine compare the page with its modules refused and the page
+# upgraded: the edges of the bar and of each element in it, within 0.01px, and the bar's image.
+# The frames: the modules are held until a frame has drawn the controls, and then run.
+# MUTATED is the same build whose controls module shows the starting selection for two frames
+# before the stored one. An "after" line lists up to 6 of the states seen.
+
+chromium 599 elements 27 bar height 168 10 pairs: boxes differ 0 images differ 0
+chromium 700 elements 27 bar height 168 10 pairs: boxes differ 0 images differ 0
+chromium 1280 elements 27 bar height 72 10 pairs: boxes differ 0 images differ 0
+chromium as built 10 loads, fewest frames before/after the definitions 4/19
+  before: ["violet","vibrant",true,"#8A4DFF · Vibrant",[]]
+  after: ["violet","vibrant",true,"#8A4DFF · Vibrant",[]] 
+chromium MUTATED 10 loads, fewest frames before/after the definitions 4/30
+  before: ["violet","vibrant",true,"#8A4DFF · Vibrant",[]]
+  after: ["green","tonal-spot",true,"#63A002 · Tonal spot",["span > span: rotate","span > span: rotate"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",["mx-switch-button > button: background-color","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: color","mx-switch-button > div: background-color","mx-switch-button > button: background-color","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: color","mx-switch-button > div: background-color"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",["mx-switch-button > button: background-color","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: color","mx-switch-button > button: background-color","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: color"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",["mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",[]] 
+chromium MUTATED, the comparison of images differs in 9 of 10 pairs
+
+firefox 599 elements 27 bar height 168 10 pairs: boxes differ 0 images differ 0
+firefox 700 elements 27 bar height 168 10 pairs: boxes differ 0 images differ 0
+firefox 1280 elements 27 bar height 72 10 pairs: boxes differ 0 images differ 0
+firefox as built 10 loads, fewest frames before/after the definitions 2/37
+  before: ["violet","vibrant",true,"#8A4DFF · Vibrant",[]]
+  after: ["violet","vibrant",true,"#8A4DFF · Vibrant",[]] 
+firefox MUTATED 10 loads, fewest frames before/after the definitions 3/32
+  before: ["violet","vibrant",true,"#8A4DFF · Vibrant",[]]
+  after: ["green","tonal-spot",true,"#63A002 · Tonal spot",["span > span: rotate","span > span: rotate"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",["mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: background-color","mx-switch-button > button: color","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: background-color","mx-switch-button > button: color"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",["mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",[]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",["span > span: rotate","span > span: rotate","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: background-color","mx-switch-button > button: color","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: background-color","mx-switch-button > button: color"]] 
+firefox MUTATED, the comparison of images differs in 6 of 10 pairs
+
+webkit 599 elements 27 bar height 168 10 pairs: boxes differ 0 images differ 0
+webkit 700 elements 27 bar height 168 10 pairs: boxes differ 0 images differ 0
+webkit 1280 elements 27 bar height 72 10 pairs: boxes differ 0 images differ 0
+webkit as built 10 loads, fewest frames before/after the definitions 1/37
+  before: ["violet","vibrant",true,"#8A4DFF · Vibrant",[]]
+  after: ["violet","vibrant",true,"#8A4DFF · Vibrant",[]] 
+webkit MUTATED 10 loads, fewest frames before/after the definitions 1/4
+  before: ["violet","vibrant",true,"#8A4DFF · Vibrant",[]]
+  after: ["green","tonal-spot",true,"#63A002 · Tonal spot",["span > span: rotate","span > span: rotate"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",["span > span: rotate","span > span: rotate","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: background-color","mx-switch-button > button: color","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: background-color","mx-switch-button > button: color"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",["span > span: rotate","span > span: rotate","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",["mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj","mx-switch-button > button: --mx-adi","mx-switch-button > button: --mx-adj"]] ; ["violet","vibrant",true,"#8A4DFF · Vibrant",[]] ; ["green","tonal-spot",true,"#63A002 · Tonal spot",[]] 
+webkit MUTATED, the comparison of images differs in 5 of 10 pairs

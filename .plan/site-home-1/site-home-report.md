@@ -59,7 +59,7 @@ The [picker's plan](../site-picker-1/site-picker-plan.md#rows) amended PK12 on 2
 - the row on a page that arrives in parts collected the values of all frames together, so a frame that drew no selection passed. Each frame must now have the whole selection;
 - the plan's third witness, the script without its write of the marker attribute, wasn't in the record. It fails the comparison of images.
 
-**Two gaps are left, for the architect:**
+**Two gaps are left, for the architect,** who [ruled on them](site-home-plan.md#rulings-on-the-reports-open-points-2026-12-16) on 2026-12-16, and on the font's move above:
 
 - **The frames around the upgrade.** The row on a page that arrives in parts holds the modules, so it doesn't read a transition that the upgrade would run with a stored theme. A probe found none, and no other selection, in 30 loads an engine at 599px, 700px and 1280px ([readings](checks/pk12-upgrade.txt)).
 - **G5's measure on the bar's elements.** SR2 reads their boxes at 599px and 1280px, where G5 also measures at 700px, and only for elements with a shadow root. The swatches, the label and the selection's text are read only by the comparison of images, at 1280px.

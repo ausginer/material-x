@@ -1,0 +1,47 @@
+# The architect's readings of the moves that Google's text fonts cause, 2026-12-16, at 7bde2988a
+# with the build of packages/site/dist from 09:04 that day.
+# probes/font-replacement.ts.txt, run from packages/site with SITE_ENGINE set. Each entry is
+# a window width, the largest move in px of an element of <main> in the first 900px when the web
+# fonts replace the fallback, down when positive, and the first element that moves by it. Widths read: 320, 344, 360, 375, 384, 390, 393,
+# 402, 412, 414, 428, 430, 440, 480, 540, 599, 600, 700, 768, 840, 1024, 1280 and 1440.
+
+chromium / | 402: 40 (div.home-hero); 412: 41 (div.home-hero); 414: 41 (div.home-hero); 428: 41 (div.home-hero); 430: 42 (div.home-hero); 440: 83 (div.home-hero); 480: 44 (div.home-hero); 600: 53 (div.code-renders); 1024: 28 (div.code-renders)
+chromium /get-started/ | 375: 24 (div.banner-link); 700: -25 (code); 1280: 9 (li); 1440: 9 (li)
+chromium /components/ | nothing moves by more than 8px
+chromium /roadmap/ | 390: 20 (li); 393: 40 (li); 428: -25 (span.column-note); 840: 20 (p.card-links); 1280: 76 (a.site-link); 1440: 38 (a.site-link)
+chromium /spec/ | 344: -20 (p); 402: -25 (a); 428: 20 (p); 430: 20 (p); 540: 41 (p.agents-format); 599: 89 (p.agents-format); 700: 89 (p.agents-format); 768: 39 (p.agents-format); 840: 98 (ul); 1024: 98 (ul); 1280: 98 (ul); 1440: 98 (ul)
+chromium /spec/components/navigation-rail/ | 440: 64 (div.spec-body); 480: 20 (a); 540: 20 (li); 599: 20 (li); 600: 20 (a); 700: 20 (li); 840: 64 (div.spec-body)
+
+firefox / | 402: 40 (div.home-hero); 412: 41 (div.home-hero); 414: 41 (div.home-hero); 428: 42 (code); 430: 42 (div.home-hero); 440: 84 (code); 480: 44 (span.home-accent); 600: 53 (div.code-renders); 1024: 28 (div.code-renders)
+firefox /get-started/ | 375: 24 (div.banner-link); 700: -24 (div.banner-link); 1024: 9 (li); 1280: 9 (li); 1440: 9 (li)
+firefox /components/ | nothing moves by more than 8px
+firefox /roadmap/ | 390: 20 (li); 393: 40 (li); 428: -24 (div.roadmap-columns); 840: 20 (p.card-links); 1280: 76 (a.site-link); 1440: 38 (a.site-link)
+firefox /spec/ | 402: -24 (details.spec-notice); 540: 33 (p.agents-format); 599: 57 (a); 700: 57 (a); 768: 32 (p.agents-format); 840: 62 (ul); 1024: 62 (ul); 1280: 62 (ul); 1440: 62 (ul)
+firefox /spec/components/navigation-rail/ | 320: 21 (li); 375: 22 (li); 384: 22 (li); 440: 66 (li); 540: 22 (li); 599: 23 (ul); 700: 43 (ul); 840: 66 (a); 1440: -18 (details.left-out)
+
+webkit / | 402: 40 (div.home-hero); 412: 41 (div.home-hero); 414: 41 (div.home-hero); 428: 41 (div.home-hero); 430: 42 (div.home-hero); 440: 42 (span.home-accent); 600: 53 (div.code-renders); 1024: 28 (div.code-renders)
+webkit /get-started/ | 375: 24 (div.banner-link); 700: -25 (code); 1280: 9 (li); 1440: 9 (li)
+webkit /components/ | nothing moves by more than 8px
+webkit /roadmap/ | 390: 20 (li); 393: 40 (li); 428: -25 (span.column-note); 840: 20 (p.card-links); 1280: 76 (a.site-link); 1440: 38 (a.site-link)
+webkit /spec/ | 344: -20 (p); 402: -25 (a); 428: 20 (p); 430: 20 (p); 540: 41 (p.agents-format); 599: 89 (p.agents-format); 700: 89 (p.agents-format); 768: 39 (p.agents-format); 840: 97 (p.agents-format); 1024: 97 (p.agents-format); 1280: 97 (p.agents-format); 1440: 97 (p.agents-format)
+webkit /spec/components/navigation-rail/ | 440: 64 (div.spec-body); 480: 20 (a); 540: 20 (li); 599: 20 (li); 600: 20 (a); 700: 40 (li)
+
+# probes/font-fallback.ts.txt, in Chromium: the widths from 320 to 1440, every 4px, at which the
+# heading's height differs from the web font's. "plain" is the page's fallback, Arial bold. A
+# number is a fallback face of the site's own, Arial bold with that size-adjust in percent.
+# At most 40 widths are listed.
+
+chromium / <h1 data-pagefind-meta="title:Material X"><span>Material 3 Expressive,</span> <span class="home-accent">as web components.</span></h1> | width at 100px 1179
+  fallback plain width at 100px 1040 widths that differ 49 of 281 404 408 412 416 420 424 428 432 436 440 444 448 452 456 460 464 468 472 476 480 484 488 492 496 500 600 604 608 612 616 620 624 628 632 636 640 644 648 652 656
+  fallback 104 width at 100px 1081 widths that differ 37 of 281 428 432 436 440 444 448 464 468 472 476 480 484 488 492 496 500 600 604 608 612 616 620 624 628 632 648 652 656 660 664 668 672 676 680 684 688 692
+  fallback 106 width at 100px 1102 widths that differ 22 of 281 440 444 448 480 484 488 492 496 500 616 620 624 628 632 664 668 672 676 680 684 688 692
+  fallback 108 width at 100px 1123 widths that differ 9 of 281 492 496 500 628 632 680 684 688 692
+  fallback 110 width at 100px 1144 widths that differ 6 of 281 452 456 460 504 636 640
+  fallback 112 width at 100px 1165 widths that differ 21 of 281 452 456 460 464 468 472 504 508 512 516 520 636 640 644 648 652 656 696 700 704 708
+chromium /spec/components/navigation-rail/ <h1 data-pagefind-meta="title">Navigation rail</h1> | width at 100px 764
+  fallback plain width at 100px 685 widths that differ 10 of 281 440 444 448 452 456 460 464 468 472 840
+  fallback 104 width at 100px 713 widths that differ 6 of 281 456 460 464 468 472 840
+  fallback 106 width at 100px 727 widths that differ 4 of 281 464 468 472 840
+  fallback 108 width at 100px 740 widths that differ 2 of 281 472 840
+  fallback 110 width at 100px 754 widths that differ 2 of 281 476 844
+  fallback 112 width at 100px 768 widths that differ 6 of 281 476 480 484 844 848 852

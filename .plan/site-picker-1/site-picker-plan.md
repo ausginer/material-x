@@ -78,7 +78,7 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 | PK9 | **One scheme choice.** Pressing the popover's _Dark_ switch does what G7 says of the top bar's switch, and after a press of either, both show the scheme in effect |
 | PK10 | **Swatches.** The swatches are a radio group named _Seed colour_, each radio named as the board labels it. With keyboard focus, an arrow key selects the next swatch and recolours the page, and the focused swatch has a visible focus ring outside its clipped outline |
 | PK11 | **No shift.** With scripts disabled, the palette icon has the box that it has once defined, as G5 measures the top bar's other controls, at 599px, 700px and 1280px |
-| PK12 | **Home's bar,** owed by the unit that places it. The bar's controls are PK10's. A change in the bar is shown in the popover and in the page's colours, and a change in the popover is shown in the bar. With a stored theme and the dark scheme, each frame that draws a control of the bar shows the stored seed and variant, their text and the switch in dark, with no transition, also while the page arrives in parts. The bar's image before its elements are defined is its image once they are. G5's measure holds for the bar's elements. _(Amended 2026-12-16.)_ |
+| PK12 | **Home's bar,** owed by the unit that places it. The bar's controls are PK10's. A change in the bar is shown in the popover and in the page's colours, and a change in the popover is shown in the bar. With a stored theme and the dark scheme, each frame that draws a control of the bar shows the stored seed and variant, their text and the switch in dark, with no transition, while the page arrives in parts and while the elements upgrade. The bar's image before its elements are defined is its image once they are. At 599px and 1280px, each material-x element of the bar has the box before the upgrade that it has after, which S4's SR2 reads. _(Amended 2026-12-16, twice.)_ |
 
 **Witnesses,** each a mutation that removes a row's mechanism and fails it:
 
@@ -91,9 +91,14 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 - for PK8, the head script that writes the stored values without checking them;
 - for PK9, the popover's _Dark_ switch with a state of its own;
 - for PK10, the focus ring drawn on the clipped element;
-- for PK12, the stored selection written by the page's module rather than the inline script, the bar's controls displayed before the parser has passed that script, and the script without its write of the marker attribute. _(Added 2026-12-16.)_
+- for PK12, the stored selection written by the page's module rather than the inline script, the bar's controls displayed before the parser has passed that script, the script without its write of the marker attribute, and the module that binds the bar's controls showing the starting selection for two frames before the stored one. _(Added 2026-12-16, the last one with the second amendment.)_
 
 **PK12, amended 2026-12-16 by the architect,** on [`repo:RD-182`](../decisions/RD-182.md). Its sentence on the stored theme read: _"With a stored theme, the bar shows its seed and variant at its first frame."_ That sentence named no scheme, no transition and no slow page, and the fault that S4 repaired was in the last two.
+
+**PK12, amended 2026-12-16 a second time by the architect,** on the two gaps that [S4's report](../site-home-1/site-home-report.md#pk12-against-its-amended-text) left open. The [rulings](../site-home-1/site-home-plan.md#rulings-on-the-reports-open-points-2026-12-16) give the reasons and the readings.
+
+- It read _"with no transition, also while the page arrives in parts"_. The frames in which the elements upgrade are now named.
+- It ended _"G5's measure holds for the bar's elements."_ That was the chrome's measure, at 599px, 700px and 1280px and for each element.
 
 **Engines.** The rows involve the top layer, light dismiss, focus, storage and `light-dark()`, which engines implement differently, so S6 asks for a feature proof.
 

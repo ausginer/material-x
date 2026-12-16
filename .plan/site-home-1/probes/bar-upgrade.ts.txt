@@ -1,0 +1,99 @@
+// The architect's probe of the three points that S4's report left open, 2026-12-16.
+// Run with node from packages/site, with SITE_ENGINE set, against the build of packages/site/dist.
+const W = '/workspaces/worktrees/b/packages/site';
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, readBuiltFile, waitForChrome, waitForFonts } = await import(W + '/tests/support/site.ts');
+const { readAnimations } = await import(W + '/tests/support/snapshot.ts');
+const { THEME_KEY, schemeKey } = await import(W + '/src/theme/seeds.ts');
+
+const data = JSON.parse(await readBuiltFile('schemes.json'));
+const pairs = data.schemes[schemeKey('violet', 'vibrant')];
+const entry = JSON.stringify({ version: data.version, seed: 'violet', variant: 'vibrant', colors: Object.fromEntries(data.roles.map((r, i) => [r, pairs[i]])) });
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+// The build's controls module, changed to show the starting selection for two frames first.
+const late = (code) => {
+  const next = code.replace('Y=t(J)', 'Y=(()=>{let y=t(K);requestAnimationFrame(()=>requestAnimationFrame(()=>{y.value=J}));return y})()');
+  if (next === code) throw new Error('the mutation found nothing');
+  return next;
+};
+// Home with the stored theme. 'held' refuses the modules. 'released' holds them until a frame
+// has drawn the controls. Other origins are refused.
+async function open(width, mode, isMutated = false) {
+  const page = await openPage(browser, { viewport: { width, height: 900 }, colorScheme: 'dark' });
+  let release; const released = new Promise((f) => { release = f; });
+  await page.route('**/*', async (route) => {
+    const { origin, pathname } = new URL(route.request().url());
+    if (origin !== new URL(server.url).origin) return route.abort();
+    if (!pathname.endsWith('.js')) return route.continue();
+    if (mode === 'held') return route.abort();
+    if (mode === 'released') await released;
+    if (isMutated && pathname.includes('/controls.')) {
+      const response = await route.fetch();
+      return route.fulfill({ response, body: late(await response.text()) });
+    }
+    return route.continue();
+  });
+  await page.addInitScript(([k, v]) => localStorage.setItem(k, v), [THEME_KEY, entry]);
+  await page.addInitScript('window.__readAnimations = ' + readAnimations.toString());
+  await page.addInitScript(() => {
+    window.__frames = { undefined: [], defined: [] };
+    const read = () => {
+      const bar = document.querySelector('.recolour .controls');
+      if (bar && bar.checkVisibility()) {
+        window.__frames[customElements.get('mx-switch') ? 'defined' : 'undefined'].push(JSON.stringify([
+          bar.querySelector('.seeds input:checked')?.value,
+          [...bar.querySelectorAll('mx-switch-button[checked]')].map((m) => m.getAttribute('value')).join(),
+          bar.querySelector('mx-switch').hasAttribute('checked'), bar.querySelector('.selection').textContent.trim(), window.__readAnimations()]));
+      }
+      requestAnimationFrame(read);
+    };
+    requestAnimationFrame(read);
+  });
+  await page.goto(server.url, { waitUntil: mode === 'released' ? 'commit' : 'load' });
+  return { page, release };
+}
+const readBar = (page) => page.evaluate(() => {
+  const bar = document.querySelector('.recolour');
+  return [bar, ...bar.querySelectorAll('*')].map((e) => { const r = e.getBoundingClientRect(); return [e.localName + '.' + e.className, r.x + scrollX, r.y + scrollY, r.right + scrollX, r.bottom + scrollY]; });
+});
+for (const width of [599, 700, 1280]) {
+  let images = 0, boxes = 0, count = 0; const rows = new Set();
+  for (let i = 0; i < 10; i++) {
+    const [a, b] = await Promise.all([open(width, 'held'), open(width, 'on')]);
+    await waitForFonts(a.page); await waitForChrome(b.page);
+    const [x, y] = [await readBar(a.page), await readBar(b.page)];
+    count = x.length;
+    if (x.length !== y.length || x.some((row, j) => row.slice(1).some((v, k) => Math.abs(v - y[j][k + 1]) > 0.01))) boxes++;
+    rows.add(Math.round(x[0][4] - x[0][2]));
+    const [p, q] = [await a.page.locator('.recolour').screenshot(), await b.page.locator('.recolour').screenshot()];
+    if (!p.equals(q)) images++;
+    await a.page.context().close(); await b.page.context().close();
+  }
+  console.log(ENGINE, width, 'elements', count, 'bar height', [...rows].join(), '10 pairs: boxes differ', boxes, 'images differ', images);
+}
+for (const isMutated of [false, true]) {
+  const before = new Set(), after = new Set(); let least = [Infinity, Infinity];
+  for (let i = 0; i < 10; i++) {
+    const { page, release } = await open(1280, 'released', isMutated);
+    await page.waitForFunction(() => window.__frames.undefined.length > 0);
+    release(); await waitForChrome(page); await page.waitForTimeout(600);
+    const f = await page.evaluate(() => window.__frames);
+    least = [Math.min(least[0], f.undefined.length), Math.min(least[1], f.defined.length)];
+    f.undefined.forEach((s) => before.add(s)); f.defined.forEach((s) => after.add(s));
+    await page.context().close();
+  }
+  console.log(ENGINE, isMutated ? 'MUTATED' : 'as built', '10 loads, fewest frames before/after the definitions', least.join('/'));
+  console.log('  before:', [...before].join(' ; ')); console.log('  after:', [...after].slice(0, 6).join(' ; '), after.size > 6 ? '... ' + after.size + ' in all' : '');
+}
+// Whether PK12's comparison of images finds the mutation.
+let found = 0;
+for (let i = 0; i < 10; i++) {
+  const [a, b] = await Promise.all([open(1280, 'held'), open(1280, 'on', true)]);
+  await waitForFonts(a.page); await waitForChrome(b.page);
+  const p = await a.page.locator('.recolour').screenshot(), q = await b.page.locator('.recolour').screenshot();
+  if (!p.equals(q)) found++;
+  await a.page.context().close(); await b.page.context().close();
+}
+console.log(ENGINE, 'MUTATED, the comparison of images differs in', found, 'of 10 pairs');
+await browser.close(); await server.close();

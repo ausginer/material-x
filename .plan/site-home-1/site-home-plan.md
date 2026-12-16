@@ -69,7 +69,7 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 
 | Row | Property |
 | --- | --- |
-| HM1 | **Home's sections.** At 1280px and at 599px, Home has `RD-173` property 1's sections in its order, with the shape row's room empty and outside the accessibility tree. At 1280px the `<h1>` takes two lines and the code card is beside the hero's text. At 599px the code card is before the recolour bar |
+| HM1 | **Home's sections.** At 1280px and at 599px, Home has `RD-173` property 1's sections in its order, with the shape row's room empty and outside the accessibility tree. At 1280px the `<h1>` takes two lines and the code card is beside the hero's text. At 599px the code card is before the recolour bar. Under 600px, while the page's HTML arrives in parts, the heading, the hero, the code card and the bar keep the places that they have in the first frame that draws each of them. _(Amended 2026-12-16.)_ |
 | HM2 | **The dependencies and the size.** The dependencies numeral is the count of packages outside `@ydinjs` that the row finds imported by material-x's and core's built JavaScript. The size numeral is the `complete` row of size-limit run on material-x's build with its own `.size-limit.ts`, in kB with one decimal. The chart has the eight rows of `RD-173` property 2 in order, each with its element and its size as text, and the bars' heights are in the ratio of the sizes. Each figure appears once on the page |
 | HM3 | **The counts.** The coverage section's counts of available and in-progress components are `/roadmap/`'s, and the section has `/roadmap/`'s map |
 | HM4 | **Pre-release copy.** With a fixture in which material-x's `CHANGELOG.md` has a section for its version, the build fails and names Home's note, the closing band's heading, Get started's banner and step 1's default. With the real files, Home has the note |
@@ -113,9 +113,30 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 - the _Why_ band's surface set to the page's in the dark scheme (HM11);
 - a teaser's issue link drawn by a script (SR1);
 - Get started's code card left out of the snapshot (SR2);
-- `data-pagefind-body` on Home's hero only (SR3).
+- `data-pagefind-body` on Home's hero only (SR3);
+- the shape row's room placed above the hero by its `order`, with no row kept for it (HM1). _(Added 2026-12-16.)_
+
+**HM1, amended 2026-12-16 by the architect,** on S4's repair of the hero's move under 600px ([report](site-home-report.md#the-heros-jump-under-600px)). Its last sentence is new, and replaces nothing.
 
 **Engines.** HM10, CC1, CC2, CC5, SR1 and SR2 read layout, media queries, focus, the clipboard and the declarative roots, which engines implement differently, so S4 asks for a feature proof, and its rows run in the three engines' jobs.
+
+## Rulings on the report's open points, 2026-12-16
+
+By the architect, on `repo/site-home-1` at `7bde2988a`, on the coordinator's task. The [report](site-home-report.md#pk12-against-its-amended-text) left three points open.
+
+1. **The frames in which the bar's elements upgrade, with a stored theme: a row is owed before the feature proof.** `repo:RD-182` property 1 binds the frames before the upgrade and after it. No row reads the first ones after it.
+   - **The page is right today.** With a stored Violet Vibrant in the dark scheme, 10 loads in each engine drew no other selection and ran no transition in the bar, before the definitions or after ([readings](checks/bar-upgrade.txt)).
+   - **The rows don't hold it.** In a copy of the build, the module that binds the controls showed Green and _Tonal spot_ for two frames and then the stored selection. A visitor sees that as a flash and a turn of the swatches. PK12's comparison of images passed on 1 of 10 pairs in Chromium, 4 in Firefox and 5 in WebKit, because it reads one moment after the upgrade.
+   - **What the row reads:** with a stored theme that isn't the starting selection, and the dark scheme, each frame that draws a control of the bar has the stored selection and no animation in the bar, from the first such frame until 500 ms after the chrome's elements are defined. The row holds the page's modules until a frame has drawn the controls, and waits for that frame and not for a time. It fails when it has no frame from before the definitions or none from after. One width is enough.
+   - **Its witness** is the fault above, and the picker's plan lists it. [PK12](../site-picker-1/site-picker-plan.md#rows) is amended.
+2. **The bar's measure at 700px, and its swatches, label and text: no row is owed, and PK12's sentence is corrected.** It asked for G5's measure, which is the chrome's.
+   - **Nothing moves.** At 599px, 700px and 1280px, each edge of the bar and of the 26 elements in it is the same before the upgrade and after, and so is the bar's image, in 10 pairs an engine at each width ([readings](checks/bar-upgrade.txt)).
+   - **700px reads nothing more.** G5 measures 700px because the rail replaces the navigation bar at 600px. The bar has the same height at 700px as at 599px, 168px. SR2, the plan's row for a page's content, has 599px and 1280px.
+   - **The swatches, the label and the text can't move alone.** They are plain HTML, and no style of the site depends on an element's definition. Only a material-x element beside them can move them, and SR2 reads the box of each of those. The comparison of images reads all of them at 1280px.
+3. **The hero's move when Roboto Flex replaces the fallback font: #794 doesn't wait for it, and it is a finding of the whole site.**
+   - **It breaks no property of S4.** `repo:RD-139` property 4 is about the upgrade of the elements, and HM1 about the arrival of the HTML. The fonts come by `RD-139` property 7 and S1's `display=swap`, on every page.
+   - **It is larger than the report read.** On Home it happens at each phone width read from 402px to 440px, by 40px to 84px, and at 480px and 600px in at least two of the engines. It isn't Home's alone: 5 of the 6 pages read move by more than 8px at some width, and `/spec/`, which is on `main`, by 97px in WebKit, 98px in Chromium and 62px in Firefox from 840px ([readings](checks/font-replacement.txt)). Any text that wraps otherwise in the fallback font does it, not only a heading.
+   - **A repair in Home's heading alone** would leave the other pages, so it isn't asked of S4. HM1 stays without the fonts: a row that reads them from Google depends on Google's answer, which #767 is there to end.
 
 ## Measurement
 
@@ -144,7 +165,7 @@ None for users: Home and Get started are the site's own pages. Their modules car
 
 ## The owner's questions
 
-None. The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
+None before S4's merge. _(Dated 2026-12-16: he answered `repo:RD-182`'s question on the recolour bar's early script that day.)_ The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
 
 ## Issues
 
