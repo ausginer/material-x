@@ -261,6 +261,6 @@ The largest page after the snapshot is still `/components/`, at 1,176,783 B and 
 
 ### Open
 
-- **The radio page's _Checked_ control can leave two radio buttons checked.** Property 7 says that a control sets or removes the subject's attribute, and no more. After a press on _Large_, turning _Checked_ on for _Small_ leaves _Large_ checked. Whether a control should answer as a press does is the architect's.
+- **The radio page's _Checked_ control can leave two radio buttons checked.** Property 7 says that a control sets or removes the subject's attribute, and no more. After a press on _Large_, turning _Checked_ on for _Small_ leaves _Large_ checked. Whether a control should answer as a press does is the architect's. _Ruled on 2026-12-16 by the architect:_ it does. `RD-172` property 7 and CC14 changed ([ruling](site-components-plan.md#rulings-on-the-feature-proof)), and the code and the row are owed before the recheck.
 - **The recheck** of what changed, with CC4's, CC13's, CC14's, CP6's and CC12's witnesses in the three engines, as the plan asks.
 - **Home's eight tiles, with HM8,** go to whichever of S3 and S4 merges second.
