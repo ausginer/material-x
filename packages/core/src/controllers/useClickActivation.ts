@@ -9,20 +9,27 @@ import type { ControlledElement } from '../element.ts';
  * form-associated, a `<label>`'s activation. A `click` that starts inside the
  * shadow tree, such as a press's, passes through unchanged.
  *
- * - The host stops the `click` and calls the control's `click()`. So a capture
- *   listener above the host sees the `click` and then its replacement, and
- *   every other listener outside the shadow tree sees the replacement alone,
- *   once. The replacement's `isTrusted` is false, and it has no coordinates,
- *   `detail` or modifier keys, also when a person pressed the `<label>`.
- * - A `click` that a listener has cancelled before it reaches the host isn't
- *   replaced. The listeners after that one get the same, cancelled `click`, and
- *   the control isn't activated.
- * - While the control is disabled, its `click()` does nothing. So the host and
- *   the bubbling listeners above it get no `click`, and a capture listener above
- *   the host still sees one that was dispatched at the host.
- *
  * The listener is a capture listener on the host, added when the hook is
- * called, so it runs before every listener that the page adds to the host.
+ * called, in the host's constructor. So it runs before every listener that the
+ * page adds once the host is constructed. A capture listener that the page added
+ * before then, to an element that is upgraded later, runs first. The capture
+ * listeners that the constructor adds to the host run in the order of their
+ * calls.
+ *
+ * - The hook's listener stops the `click` and calls the control's `click()`. So
+ *   a capture listener that runs before it, which is one above the host or on
+ *   the host from before its construction, sees the `click` and then its
+ *   replacement. Every other listener outside the shadow tree sees the
+ *   replacement alone, once. The replacement's `isTrusted` is false, and it has
+ *   no coordinates, `detail` or modifier keys, also when a person pressed the
+ *   `<label>`.
+ * - A `click` that a listener has cancelled before the hook's listener gets it
+ *   isn't replaced. The listeners after that one get the same, cancelled
+ *   `click`, and the control isn't activated.
+ * - While the control is disabled, its `click()` does nothing. A capture listener
+ *   above the host, or on the host from before its construction, still sees a
+ *   `click` that was dispatched at the host. Unless that listener cancels it, no
+ *   other listener on the host or above it gets a `click`.
  *
  * @param host - Custom-element host receiving direct activation.
  * @param target - Internal native control that owns activation behavior.
