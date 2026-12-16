@@ -679,21 +679,23 @@ document.body.dataset.ready = '';
     });
 
     // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-    it.skipIf(server.browser === 'webkit')(
-      'should draw no track in GrayText while flat under forced colors',
+    describe.skipIf(server.browser === 'webkit')(
+      'under forced colors',
       { tags: ['playwright'] },
-      async () => {
-        const indicator = createIndicator();
-        await commands.emulateForcedColors(true);
-        pauseAt(indicator, 0);
+      () => {
+        it('should draw no track in GrayText while flat', async () => {
+          const indicator = createIndicator();
+          await commands.emulateForcedColors(true);
+          pauseAt(indicator, 0);
 
-        expect(
-          await countPainted(
-            indicator,
-            FLAT.radius,
-            resolveComputed('color', 'GrayText'),
-          ),
-        ).toBe(0);
+          expect(
+            await countPainted(
+              indicator,
+              FLAT.radius,
+              resolveComputed('color', 'GrayText'),
+            ),
+          ).toBe(0);
+        });
       },
     );
 
