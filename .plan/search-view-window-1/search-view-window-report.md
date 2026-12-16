@@ -6,10 +6,12 @@
 
 **Changed a third time on 2026-12-16** for #770 r5 and the plan's [_The recheck's findings_](search-view-window-plan.md#the-rechecks-findings) at `32cb46cfc`. See [_The recheck's findings_](#the-rechecks-findings).
 
+**Changed a fourth time the same day** for #770 r6 and the plan's [_The second recheck's findings_](search-view-window-plan.md#the-second-rechecks-findings) at `0b2017643`. See [_The second recheck's findings_](#the-second-rechecks-findings).
+
 ## What is implemented
 
 - **The placement,** as the plan's Design has it, in `src/search/search-view.ts`, `search-view.tpl.html` and `styles/view/main.styles.css`. The view reads the anchor's top and centre from `.anchor`, an element of its template. It is a `popover="manual"` that the view shows for the read and hides after it.
-- **The rows:** 51 in `tests/search/search-view-window.browser.test.ts`, for each witness of the issue.
+- **The rows:** 58 in `tests/search/search-view-window.browser.test.ts`, for each witness of the issue.
 - **The documentation:** `src/search/search.mdx`, section _Layouts_, and the view's JSDoc.
 
 Choices that the plan didn't name:
@@ -57,6 +59,34 @@ Each new row and each changed one fails with the mutation that it is for, in the
 - **The row of proof-6** is the one that fails with no read at once at an opening.
 - **The element that keeps its box** passes in WebKit, as #770 and the row's comment say.
 
+## The second recheck's findings
+
+- **The merge of `origin/main`** at `a1a4504b2` is `df989747e`. It had no conflict, and changed nothing in `packages/`.
+- **proof-8:** the view gives the measured element a box for the read, whether the browser shows it as a popover or refuses to. The refusal is the only error that the view passes over. Five rows: a view opened again in a `beforetoggle` listener and at the focus that <kbd>Escape</kbd> returns, `layout` docking it again in such a listener, the bar that the page then moves, and a `filter` on the part `impl`.
+- **The gap:** one row has an `auto` popover in the open view, which is still open after a `resize` event.
+- **A surface that opens later:** one row has the bar and the view in a modal dialog that the page opens after the view is in the page.
+
+Nothing differs from the plan. The comment in `search-view.ts` on a removed view no longer says that showing its popover throws, because the read now passes over that error. A removed view still isn't read, and its row still holds that.
+
+Each new row fails with the mutation that it is for, in the three engines ([readings](checks/second-recheck-witnesses.txt)), as the number that fail of the 176 rows of the window file and the view's spec file:
+
+| Source | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| unmutated | 0 | 0 | 0 |
+| src/search as at 234d0e9b5 | 5 | 5 | 5 |
+| a refused read is left to the next frames | 3 | 3 | 3 |
+| the popover is kept shown, with a box only during a read | 1 | 1 | 1 |
+| an auto popover | 1 | 1 | 1 |
+| a refused element gets no box | 3 | 3 | 3 |
+| the measured element is not a popover | 5 | 5 | 5 |
+| the element keeps its box between reads | 1 | 1 | 0 |
+| a removed view is read | 1 | 1 | 1 |
+
+- **As at `234d0e9b5`,** the five rows of proof-8 fail. The row for the `auto` popover and the row for the later dialog hold there, as #770 says.
+- **A refused read that is left to the next frames** fails the three rows that read the place at once. So does a refused element that gets no box.
+- **The popover that is kept shown** fails only the row for the later dialog, and **the `auto` popover** only the row for the page's popover.
+- **The last three lines** repeat mutations of the first recheck, because the lines of the read that they change are new. In the first of them, the fifth row is the new one with a `filter`. WebKit passes the element that keeps its box, as before.
+
 ## The stop on the docked visual row
 
 **Both docked rows failed at `cd9ab22aa`, with the fixture that the plan first ruled,** which had no padding above and below the frame. `verify` run 49529584482 counts 54799 pixels in `search-view-docked.png` and 1682 in `search-view-docked-forced-colors.png`. This report first named the first row alone.
@@ -79,9 +109,9 @@ The first implementation measured the dialog, as the plan then said. Once the pa
 
 ## Verification
 
-At the final source and rows, in Chromium:
+At `d7b6978d9`, in Chromium:
 
-- **`tests/search`, `tests/core/hidden.browser.test.ts` and `tests/private-properties.browser.test.ts`,** without the visual rows: 694 passed. The docked rows of `search-view.spec.browser.test.ts` are unchanged.
+- **`tests/search`, `tests/core/hidden.browser.test.ts` and `tests/private-properties.browser.test.ts`,** without the visual rows: 701 passed. The docked rows of `search-view.spec.browser.test.ts` are unchanged.
 - **Format, lint and typecheck:** no error. ESLint ignores the CSS and HTML files. `search.mdx` has no formatter.
 - **Witnesses after the feature proof's findings** ([readings](checks/findings-witnesses.txt)), as the number that fail of the 163 rows of the window file and the view's spec file:
 
@@ -109,12 +139,14 @@ The line _no read at once at an opening or a docking_ counts the docking's row a
 
 ## Size
 
-After Brotli, in bytes, at `3c8e3fd6c` with the `src/search` of `origin/main` at `cb0f253de`, and with this branch's `src/search`:
+After Brotli, in bytes, at `d7b6978d9` with the `src/search` of `origin/main` at `a1a4504b2`, and with this branch's `src/search`:
 
 | Row                  | `main` | This branch | Difference |
 | -------------------- | ------ | ----------- | ---------- |
-| `search/search-view` | 4110   | 4432        | 322        |
-| `complete`           | 54764  | 54920       | 156        |
+| `search/search-view` | 4110   | 4444        | 334        |
+| `complete`           | 54764  | 54877       | 113        |
+
+The second recheck's findings are 12 bytes of `search/search-view`, over 4432 with the `src/search` of `234d0e9b5`, as the plan read. `complete` is 43 bytes smaller than the 54920 there.
 
 At the recheck's head the two differences were 298 and 288, read over `325b52aae`. Rows whose source didn't change differ by up to 36 bytes between the two builds, so a part of each difference may be that. The unit has no ceiling.
 
