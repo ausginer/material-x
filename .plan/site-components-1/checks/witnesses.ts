@@ -443,6 +443,17 @@ const MUTATIONS: readonly Mutation[] = [
     ],
   },
   {
+    name: "CC14: the Checked control sets the subject's attribute alone",
+    rows: 'CC14:',
+    edits: [
+      [
+        'src/components/playground.ts',
+        'selectRadio(subject, instance, write);',
+        "write(subject, attribute, '');",
+      ],
+    ],
+  },
+  {
     name: 'CC14: the variants without an answer',
     rows: 'CC14:',
     edits: [

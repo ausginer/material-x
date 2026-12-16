@@ -1742,6 +1742,17 @@ const navigation: readonly InstancePress[] = [
     ],
   },
 ];
+const pressControl =
+  (attribute: string) =>
+  (page: Page): Promise<void> =>
+    page.locator(`.control [data-attribute="${attribute}"]`).click();
+const secondRadio: InstancePress = {
+  press: pressOn('mx-radio', 1),
+  changes: [
+    ['value="small" checked>', 'value="small">'],
+    ['value="large">', 'value="large" checked>'],
+  ],
+};
 const CHECKED = '<mx-checkbox tabindex="0" checked>';
 const UNCHECKED = '<mx-checkbox tabindex="0">';
 
@@ -1750,8 +1761,7 @@ const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
     { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
     { press: pressOn('mx-checkbox'), changes: [[CHECKED, CHECKED]] },
     {
-      press: (page) =>
-        page.locator('.control [data-attribute="indeterminate"]').click(),
+      press: pressControl('indeterminate'),
       changes: [[CHECKED, '<mx-checkbox tabindex="0" checked indeterminate>']],
     },
     { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
@@ -1766,14 +1776,14 @@ const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
     { press: pressOn('mx-switch'), changes: [] },
   ],
   'radio-button': [
-    {
-      press: pressOn('mx-radio', 1),
-      changes: [
-        ['value="small" checked>', 'value="small">'],
-        ['value="large">', 'value="large" checked>'],
-      ],
-    },
+    secondRadio,
     { press: pressOn('mx-radio', 0), changes: [] },
+    secondRadio,
+    { press: pressControl('checked'), changes: [] },
+    {
+      press: pressControl('checked'),
+      changes: [['value="small" checked>', 'value="small">']],
+    },
   ],
   menus: [
     {

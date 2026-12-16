@@ -1,13 +1,17 @@
 /**
  * The playground and the variants (`repo:RD-172` properties 7 and 8). A
- * change of a control sets or removes the subject's attribute, the page keeps
- * the state of each instance, and the playground's code and controls show the
- * attributes at once. The copy button copies the code as shown. A subject that
- * only a script opens has a _Show_ button that opens it, and its own buttons
- * close it.
+ * change of a control sets or removes the subject's attribute, or selects a
+ * radio button as a press does. The page keeps the state of each instance, and
+ * the playground's code and controls show the attributes at once. The copy
+ * button copies the code as shown. A subject that only a script opens has a
+ * _Show_ button that opens it, and its own buttons close it.
  */
 import { announce } from '../spec/status.ts';
-import { keepState, type WriteAttribute } from './instance-state.ts';
+import {
+  keepState,
+  selectRadio,
+  type WriteAttribute,
+} from './instance-state.ts';
 import { ABSENT } from './playground-values.ts';
 import { writeStartTag } from './start-tag.ts';
 
@@ -83,7 +87,16 @@ export function setUpPlayground(document: Document): void {
     const attribute = control.dataset['attribute']!;
 
     if (control.localName === 'mx-switch') {
-      write(subject, attribute, control.checked ? null : '');
+      // The switch still has the state from before the press.
+      if (
+        subject.localName === 'mx-radio' &&
+        attribute === 'checked' &&
+        !control.checked
+      ) {
+        selectRadio(subject, instance, write);
+      } else {
+        write(subject, attribute, control.checked ? null : '');
+      }
     } else {
       // The pressed member's value is the choice.
       const { value } = target as Control;

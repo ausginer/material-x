@@ -26,6 +26,22 @@ function choose(
   }
 }
 
+/** Selects `radio` alone among the radio buttons of its name in `instance`. */
+export function selectRadio(
+  radio: Element,
+  instance: Element,
+  write: WriteAttribute,
+): void {
+  choose(
+    radio,
+    [...instance.querySelectorAll('mx-radio')].filter(
+      (each) => each.getAttribute('name') === radio.getAttribute('name'),
+    ),
+    'checked',
+    write,
+  );
+}
+
 /** Answers each activation of an element in `instance` through `write`. */
 export function keepState(instance: Element, write: WriteAttribute): void {
   instance.addEventListener('change', (event) => {
@@ -41,15 +57,7 @@ export function keepState(instance: Element, write: WriteAttribute): void {
         write(target, 'checked', target.hasAttribute('checked') ? null : '');
         break;
       case 'mx-radio':
-        choose(
-          target,
-          [...instance.querySelectorAll('mx-radio')].filter(
-            (radio) =>
-              radio.getAttribute('name') === target.getAttribute('name'),
-          ),
-          'checked',
-          write,
-        );
+        selectRadio(target, instance, write);
         break;
       case 'mx-option':
         write(
