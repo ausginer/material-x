@@ -1,6 +1,6 @@
 # `@ydinjs/core` without `useEvents`, `useSlot` and `useKeyboard` — plan
 
-**Status: decided as [`repo:RD-176`](../decisions/RD-176.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-13 for [`repo:RD-174`](../decisions/RD-174.md), and revised on 2026-12-14, on the coordinator's task, after the owner widened #739 to remove `useEvents` as well. `RD-176` supersedes `RD-174`, and this plan replaces the one for `RD-174` alone, which is at `6e13eb868`. The branch is `core/drop-use-slot-1`, from `origin/main` at `ee813207c`, with `origin/main` at `e1be99747` merged as `535fc62f7`. **Amended 2026-12-15,** on #755's feature proof, with `RD-176` property 8: rows W-9 to W-11 and [_The amendment's work_](#the-amendments-work) are new and wait for the implementer. **Amended 2026-12-15 a second time,** on #755's recheck: item 2 of that work is corrected, and [_The second amendment's work_](#the-second-amendments-work) is new and waits for the implementer. Where `RD-176` and this plan differ, the decision governs. Size: _large_ by the work queue's table, because it spans `@ydinjs/core` and `@ydinjs/material-x` and a decision came first. The plan and its implementation share this branch.
+**Status: decided as [`repo:RD-176`](../decisions/RD-176.md), with no question open. Ready for an implementer.** Written by the architect on 2026-12-13 for [`repo:RD-174`](../decisions/RD-174.md), and revised on 2026-12-14, on the coordinator's task, after the owner widened #739 to remove `useEvents` as well. `RD-176` supersedes `RD-174`, and this plan replaces the one for `RD-174` alone, which is at `6e13eb868`. The branch is `core/drop-use-slot-1`, from `origin/main` at `ee813207c`, with `origin/main` at `e1be99747` merged as `535fc62f7`. **Amended 2026-12-15,** on #755's feature proof, with `RD-176` property 8: rows W-9 to W-11 and [_The amendment's work_](#the-amendments-work) are new and wait for the implementer. **Amended 2026-12-15 a second time,** on #755's recheck: item 2 of that work is corrected, and [_The second amendment's work_](#the-second-amendments-work) is new and waits for the implementer. **Amended 2026-12-15 a third time,** on the feature proof of #782, the documentation unit: [_The third amendment's work_](#the-third-amendments-work) is new and waits for the implementer, on #782. Where `RD-176` and this plan differ, the decision governs. Size: _large_ by the work queue's table, because it spans `@ydinjs/core` and `@ydinjs/material-x` and a decision came first. The plan and its implementation share this branch.
 
 ## Input
 
@@ -171,6 +171,21 @@ Added 2026-12-15, for the implementer, on #755, from `reviewer-4` of the [rechec
 
 No row and no mutation is owed, because no behaviour changes: the recheck's [probe](../reviews/drop-use-slot-1/checks/recheck-probe.txt) has the chip's `<label>` lines, each `[]`, and the four buttons', in each engine. `verify` passes on the new head.
 
+## The third amendment's work
+
+Added 2026-12-15, for the implementer, on #782, from the [feature proof](../reviews/component-listeners-docs-1/feature-proof-claude.md#findings) of the documentation unit. `RD-176`, as amended the third time, is the contract. Only the section _Component listeners_ of `CONTRIBUTING.md` changes. The [reading](checks/listener-order.txt) ([probe](probes/listener-order.browser.test.ts.txt)) has each case.
+
+| Finding | What the section says |
+| --- | --- |
+| `reviewer-1` | The whole of property 8.3: a capture listener that runs before the component's still sees a `click` dispatched at a disabled host, and when it cancels that `click`, the later listeners get it, cancelled. Nothing is activated in either case |
+| `reviewer-2` | Property 3: the component's listeners run before every listener that the page adds **once the host is constructed**. One that the page added before then, to an element that is upgraded later, runs first. The sentences on the replaced, the cancelled and the disabled `click` follow properties 8.1 to 8.3, and count a capture listener on the host from before its construction with those above the host |
+| `reviewer-3` | Property 2's exception, by name: the drag controller of `mx-sortable-list` adds its two listeners to the host at each connection, because only the controller's destruction ends a drag without a landing. The rules on the order and on a host that is out of the document don't cover these two. No other component has an exception |
+| `reviewer-4` | What the finding requires. This amendment doesn't change it |
+
+**The records:** `RD-176`'s third amendment gains its status sentence, naming #782 for the section.
+
+**Not on #782:** `useClickActivation`'s JSDoc, which is code and is #785. It starts once this amendment is on `main`. No comment in `useSortable` changes: it already says why each connection has its own controller. No row and no mutation is owed, because no behaviour changes.
+
 ## Stopping boundary
 
 The implementer stops and returns to the architect, with the reading, if:
@@ -184,7 +199,7 @@ The unit ends when W-1 to W-7 and W-9 to W-11 hold at the head in Chromium and i
 ## Not in this unit
 
 - **The documentation unit** of `RD-176` property 7, with its own pull request, which merges with or after this unit's:
-  - `CONTRIBUTING.md` Part I gains a section on a component's listeners, after _Component encapsulation_. It states `RD-176` properties 2 to 5 as source conventions: where each listener goes and how long it lives; that the component's listeners on its host come first, so a page cancels a component's handling from the event's target or in the capture phase; that work in place of a native control's activation behaviour runs at a native button's command; and what a listener does while the host is out. _(2026-12-15:)_ It also states property 8: a `click` aimed at the host is replaced by the native button's, unless it is cancelled, and a capture listener above the host sees both. A `<label>` aims one only at a form-associated host. It names `RD-176`, and the change record gains an entry.
+  - `CONTRIBUTING.md` Part I gains a section on a component's listeners, after _Component encapsulation_. It states `RD-176` properties 2 to 5 as source conventions: where each listener goes and how long it lives; that the component's listeners on its host come first, so a page cancels a component's handling from the event's target or in the capture phase; that work in place of a native control's activation behaviour runs at a native button's command; and what a listener does while the host is out. _(2026-12-15:)_ It also states property 8: a `click` aimed at the host is replaced by the native button's, unless it is cancelled, and a capture listener above the host sees both. A `<label>` aims one only at a form-associated host. _(2026-12-15, the third amendment:)_ It also says which listeners run before the component's, and names the one exception, as [the third amendment's work](#the-third-amendments-work) has it. It names `RD-176`, and the change record gains an entry.
   - `.agents/docs/architecture.md`'s _Controllers_ names no controller for events, slots or keys, and points to that section.
   - `.agents/docs/accessibility.md:183` no longer lists `packages/core/src/controllers/useSlot.ts` among the text field's sources.
 - `useConnected`, the observers' hooks and `use` itself, which aren't listeners.
