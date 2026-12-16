@@ -29,6 +29,8 @@ Dependencies are installed and binaries run with aube (`aube install`, `aube add
 
 **Wait for a background run by its task id or its PID:** the harness's notification, `wait <pid>` in the shell that started the run, or a loop on `kill -0 <pid>`. Never wait on a pattern with `pgrep -f`, `ps | grep` or a similar match on command lines. The waiting shell's own command line contains the pattern, so the pattern matches the waiter and the wait never ends. When only a pattern can find the run, anchor it to the start of the run's command line, such as `pgrep -f '^node .*vitest'`, so that it can't match the waiter's.
 
+**When the owner allows a number of CI runs, count only the runs that give a reading.** A run that ends before it reads anything, for example because GitHub assigns no runner or a step hangs, doesn't count, and you may start it again. The number is a checkpoint and not a limit on cost. When it is used up and the question is still open, stop and ask the owner whether to change the approach, such as to another browser service.
+
 **If SSH to github.com fails host key verification,** as after a container rebuild, restore `~/.ssh/known_hosts` from GitHub's authenticated API: `gh api meta --jq '.ssh_keys[] | "github.com " + .' >> ~/.ssh/known_hosts`. Never accept a host key through `ssh-keyscan`, `StrictHostKeyChecking=no` or `accept-new`.
 
 ## Where things are

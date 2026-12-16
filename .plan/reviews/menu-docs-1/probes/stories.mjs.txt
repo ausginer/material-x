@@ -1,0 +1,66 @@
+
+import { createServer } from 'node:http';
+import { readFile, stat } from 'node:fs/promises';
+import { createRequire } from 'node:module';
+import { extname, join } from 'node:path';
+const C=process.argv[2], shots=process.argv[3];
+const pw=createRequire(C+'/.scripts/docs-smoke.ts')('playwright');
+const docs=C+'/.docs';
+const html=await readFile(docs+'/iframe.html','utf8');
+const base=/<script type="module"[^>]*\ssrc="([^"]*\/)assets\/iframe-/u.exec(html)[1];
+const T={'.css':'text/css','.html':'text/html','.js':'text/javascript','.json':'application/json','.svg':'image/svg+xml','.woff2':'font/woff2','.mjs':'text/javascript'};
+const server=createServer(async(q,r)=>{const p=new URL(q.url,'http://x').pathname;if(!p.startsWith(base)){r.writeHead(404).end();return;}try{const f=join(docs,decodeURIComponent(p.slice(base.length-1)));const b=await readFile(f);r.writeHead(200,{'content-type':T[extname(f)]??'application/octet-stream'}).end(b);}catch{r.writeHead(404).end();}});
+await new Promise(r=>server.listen(0,'127.0.0.1',r));
+const origin='http://127.0.0.1:'+server.address().port+base;
+const settle=p=>p.waitForTimeout(450);
+for(const name of ['chromium','firefox','webkit']){
+  const browser=await pw[name].launch();
+  try{
+    const context=await browser.newContext({viewport:{width:1280,height:800}});
+    const page=await context.newPage();
+    const errors=[]; page.on('pageerror',e=>errors.push(String(e))); page.on('console',m=>{if(m.type()==='error')errors.push(m.text());});
+    for(const [story,host,pressed] of [['chip-assist--with-menu','mx-assist-chip',null],['button-split--with-menu','mx-split-button','trailing']]){
+      for(const where of ['story','docs']){
+        errors.length=0;
+        const id=where==='story'?story:story.replace('--with-menu','--docs');
+        await page.goto(origin+'iframe.html?id='+id+'&viewMode='+where);
+        const scope=host==='mx-assist-chip'?'.assist-chip-menu-story':'.split-button-menu-story';
+        await page.waitForSelector(scope+' '+host,{state:'attached'}); await page.waitForTimeout(800);
+        const read=()=>page.evaluate(([scope,host,pressed])=>{
+          const h=document.querySelector(scope+' '+host); const impl=e=>e.shadowRoot.querySelector('[part~="impl"]');
+          const m=document.querySelector(scope+' mx-menu'); const t=pressed?impl(h.shadowRoot.querySelector('[part="'+pressed+'"]')):impl(h);
+          t.scrollIntoView({block:'center'});
+          const a=impl(h).getBoundingClientRect(), b=m.getBoundingClientRect(), c=t.getBoundingClientRect();
+          return {open:m.matches(':popover-open'),dy:Math.round(b.top-a.bottom),dx:Math.round(b.left-a.left),x:c.x+c.width/2,y:c.y+c.height/2,expanded:t.getAttribute('aria-expanded'),focus:t.matches(':focus'),hostOpen:h.open};
+        },[scope,host,pressed]);
+        const show=s=>(s.open?'open at '+s.dx+','+s.dy:'closed')+(s.expanded===null?'':' expanded '+s.expanded);
+        const out=[]; let s=await read(); out.push('start '+show(s));
+        const press=async()=>{s=await read();await page.mouse.move(s.x,s.y);await page.mouse.down();await page.mouse.up();await settle(page);s=await read();};
+        await press(); out.push('press 1 '+show(s)); if(where==='story')await page.screenshot({path:shots+'/'+name+'-'+story+'.png',clip:{x:0,y:0,width:640,height:400}});
+        await press(); out.push('press 2 '+show(s));
+        await press(); out.push('press 3 '+show(s));
+        await page.keyboard.press('Escape'); await settle(page); s=await read(); out.push('Escape '+show(s)+' focus on the button '+s.focus);
+        await page.keyboard.press('Enter'); await settle(page); s=await read(); out.push('Enter '+show(s));
+        s=await read(); await page.mouse.move(s.x,s.y); await page.mouse.down(); await page.mouse.move(1200,700,{steps:4}); await page.mouse.up(); await settle(page); s=await read(); out.push('press that ends away '+show(s));
+        await page.evaluate(([scope,host])=>document.querySelector(scope+' '+host).focus(),[scope,host]);
+        if(pressed) await page.evaluate(([scope,host])=>document.querySelector(scope+' '+host).shadowRoot.querySelector('[part="trailing"]').focus(),[scope,host]);
+        await page.keyboard.press('Enter'); await settle(page); s=await read(); out.push('Enter '+show(s));
+        if(pressed){await page.keyboard.press('Escape');await settle(page);const l=await page.evaluate(([scope,host])=>{const r=document.querySelector(scope+' '+host).shadowRoot.querySelector('[part="leading"]').getBoundingClientRect();const i=document.querySelector(scope+' '+host).shadowRoot.querySelector('[part="leading"]').shadowRoot.querySelector('[part~="impl"]').getBoundingClientRect();return {x:i.x+10,y:i.y+10};},[scope,host]);await page.mouse.click(l.x,l.y);await settle(page);s=await read();out.push('press on the leading button '+show(s));}
+        console.log(name+' | '+where+' '+story+' | '+out.join(' | ')+' | errors '+errors.length+(errors.length?': '+errors.slice(0,3).join(' // '):''));
+      }
+    }
+    if(name==='chromium'){
+      for(const id of ['menu--docs','button-split--docs','chip-assist--docs','tooltip--docs','rich-tooltip--docs']){
+        await page.goto(origin+'iframe.html?id='+id+'&viewMode=docs'); await page.waitForTimeout(2500);
+        const text=await page.evaluate(()=>{const want=/Opening|From mx-|Opening a menu|Layout|Anchors|deltas/i;const heads=[...document.querySelectorAll('h2,h3')];const out=[];for(const h of heads){if(!want.test(h.textContent))continue;let e=h.nextElementSibling;const t=['## '+h.textContent];while(e&&!/^H[23]$/.test(e.tagName)){t.push(e.innerText);e=e.nextElementSibling;}out.push(t.join('\n'));}return out.join('\n\n');});
+        console.log('\n######## '+id+'\n'+text);
+      }
+      for(const [id,head,file] of [['menu--docs','From mx-button','page-menu'],['button-split--docs','Opening a menu','page-split']]){
+        await page.goto(origin+'iframe.html?id='+id+'&viewMode=docs'); await page.waitForTimeout(2500);
+        await page.evaluate(h=>[...document.querySelectorAll('h2,h3')].find(e=>e.textContent.includes(h)).scrollIntoView(),head); await page.waitForTimeout(400);
+        await page.screenshot({path:shots+'/'+file+'.png'});
+      }
+    }
+  } finally { await browser.close(); }
+}
+server.close();

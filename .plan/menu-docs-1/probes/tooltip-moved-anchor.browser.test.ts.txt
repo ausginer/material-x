@@ -1,0 +1,40 @@
+// Probe for #772: where mx-tooltip is when the page moves the anchor, or the
+// tooltip itself, by each property. Copied into packages/material-x/tests/ to
+// run, and removed after.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const STYLES = [
+  '', 'position: relative', 'position: relative; top: 40px; left: 60px', 'position: absolute; top: 200px; left: 500px',
+  'position: fixed; top: 200px; left: 500px', 'transform: translate(60px, 40px)', 'translate: 60px 40px',
+  'scale: 2', 'margin: 40px 0 0 60px', 'float: right', 'offset-path: path("M60 40h1"); offset-rotate: 0deg',
+];
+
+it('reads the place of the tooltip', async () => {
+  const lines: string[] = [];
+  for (const where of ['anchor', 'tooltip'] as const) {
+    for (const style of STYLES) {
+      document.body.innerHTML = '<div style="padding: 150px 300px; width: 600px"><mx-tooltip><button>Anchor</button><span slot="text">Text</span></mx-tooltip></div>';
+      const tooltip = document.querySelector<HTMLElement>('mx-tooltip')!;
+      const anchor = document.querySelector<HTMLElement>('button')!;
+      const text = tooltip.querySelector('span')!;
+      text.removeAttribute('slot');
+      const popover = tooltip.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+      const named = popover.querySelector('slot')?.name ?? tooltip.shadowRoot!.querySelector<HTMLSlotElement>('slot[name]')?.name;
+      if (named) text.slot = named;
+      const before = anchor.getBoundingClientRect();
+      (where === 'anchor' ? anchor : tooltip).style.cssText = style;
+      await nextFrame();
+      popover.showPopover();
+      await nextFrame(); await nextFrame();
+      await Promise.all(popover.getAnimations().map((a) => { a.finish(); return a.finished.catch(() => {}); }));
+      const a = anchor.getBoundingClientRect();
+      const p = popover.getBoundingClientRect();
+      lines.push('on the ' + where + ' | ' + (style || 'nothing') + ' | anchor moved ' + Math.round(a.x - before.x) + ' ' + Math.round(a.y - before.y)
+        + ' | gap above ' + Math.round(a.top - p.bottom) + ', off centre ' + Math.round(a.x + a.width / 2 - p.x - p.width / 2));
+    }
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 60_000);

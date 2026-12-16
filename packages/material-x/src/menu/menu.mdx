@@ -24,6 +24,34 @@ export const usageSnippet = `<button popovertarget="actions">Edit</button>
   <mx-divider role="separator"></mx-divider>
   <mx-menu-item disabled>Paste</mx-menu-item>
 </mx-menu>`;
+export const buttonMenuSnippet = `<mx-button id="share">Share</mx-button>
+<mx-menu id="share-menu" aria-label="Share">
+  <mx-menu-item>Copy link</mx-menu-item>
+  <mx-menu-item>Email</mx-menu-item>
+</mx-menu>`;
+export const anchorSnippet = `#share::part(impl) {
+  anchor-name: --share;
+}
+#share-menu {
+  position-anchor: --share;
+}`;
+export const listenersSnippet = `const button = document.getElementById('share');
+const menu = document.getElementById('share-menu');
+let wasOpen = false;
+
+// A press closes an open menu before its click.
+for (const type of ['pointerdown', 'keydown']) {
+  button.addEventListener(type, () => {
+    wasOpen = menu.matches(':popover-open');
+  });
+}
+
+button.addEventListener('click', () => {
+  if (!wasOpen) {
+    menu.togglePopover({ source: button });
+  }
+  wasOpen = false;
+});`;
 export const clickSnippet = `menu.addEventListener('click', (event) => {
   const item = event.target.closest('mx-menu-item');
   // Act on the item. Call event.preventDefault() to keep the menu open.
@@ -65,7 +93,25 @@ export const clickSnippet = `menu.addEventListener('click', (event) => {
 
 The menu is a popover. A `<button>` with `popovertarget`, or with `commandfor` and `command="toggle-popover"`, opens it, and so does `showPopover()`. It opens below the button, spanning toward the inline end, and on another side where there is no room. It is in the top layer, so no ancestor clips it. The popover's `beforetoggle` and `toggle` events report when it opens and closes.
 
-A `position-area`, `position-anchor` or `position-try-fallbacks` rule of the page stands over the menu's own, and places a menu that `showPopover()` opens with no button.
+A `position-area`, `position-anchor` or `position-try-fallbacks` rule of the page stands over the menu's own.
+
+A menu that `showPopover()` opens with no button has no anchor until the page names one with `position-anchor`, and the menu is then placed at that anchor. Without an anchor, a `position-area` doesn't place the menu, and where it opens isn't the same in every browser.
+
+### From `mx-button` and `mx-icon-button`
+
+`mx-button` and `mx-icon-button` take no `popovertarget` or `commandfor`. The page opens the menu from either with a rule and listeners of its own:
+
+<Source code={buttonMenuSnippet} language="html" />
+
+The button's host has no box, so `source` alone doesn't place the menu at the button. A rule of the page gives the button's `impl` part an `anchor-name`, and gives the menu the same name as its `position-anchor`:
+
+<Source code={anchorSnippet} language="css" />
+
+The listeners on the button open the menu with the button as its source, and close it on a second press. A press closes an open menu before its `click`, so the listeners note at `pointerdown` and `keydown` whether the menu was open, and the `click` doesn't open it again:
+
+<Source code={listenersSnippet} language="js" />
+
+Each button with a menu has its own anchor name, or the page puts `anchor-scope` on an element that contains the button and its menu, so that each menu takes its own button.
 
 ## Activation
 

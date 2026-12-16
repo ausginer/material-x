@@ -1,0 +1,85 @@
+
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+const esc = (s: string) => s.replace(/\n/g, '&#10;');
+const r = (x: number) => Math.round(x * 100) / 100;
+const box = (s: string, n: number) => '<span slot="' + s + '" style="display:block;width:' + n + 'px;height:24px"></span>';
+const EX: Record<string, string> = { '': '', pre: '<span slot="prefix">USD</span>', longpre: '<span slot="prefix">https://www.example.com/</span>', suf: '<span slot="suffix">kg</span>', longsuf: '<span slot="suffix">.north.example.com</span>', lead: box('lead', 24), trail: box('trail', 24), all: '<span slot="prefix">USD</span><span slot="suffix">kg</span>' + box('lead', 24) + box('trail', 24) };
+const LABELS = ['To', 'Name', 'Email address', 'A rather long label that needs much room'];
+const COUNTERS = ['0/100', '0 / 100', 'A counter of some words', 'Zeichenbegrenzungsnachweis und mehr'];
+const VALUES = ['', 'A', 'Ann', 'Ann Smith-Jones', 'Ann Smith-Jones of the Northern Department'];
+const BOXES: Record<string, string> = { flex: 'width:1400px;display:flex;align-items:start', column: 'width:1400px;display:flex;flex-direction:column;align-items:start', inline: 'display:inline-block', float: 'float:left', abs: 'position:relative;height:120px;width:1400px;--abs:1', grid: 'display:inline-grid;grid-template-columns:auto', max: 'width:1400px;--max:1', rtl: 'width:1400px;display:flex;align-items:start;direction:rtl', zoom: 'width:1400px;display:flex;align-items:start;zoom:1.25', font: 'width:1400px;display:flex;align-items:start;font-size:20px;--md-text-field-input-line-height:30px' };
+type K = { tag: string; label: string; support: string; counter: string; value: string; ex: string; where: string };
+const html = (k: K, outlined: boolean, css = BOXES[k.where]!) => {
+  const own = k.where === 'abs' ? ' style="position:absolute"' : k.where === 'max' ? ' style="width:max-content"' : '';
+  return '<div style="' + css + '"><' + k.tag + (outlined ? ' outlined' : '') + own + (k.value ? ' value="' + esc(k.value) + '"' : '') + '><span slot="label">' + k.label + '</span>' + (k.support ? '<span slot="support">' + k.support + '</span>' : '') + (k.counter ? '<span slot="counter">' + k.counter + '</span>' : '') + EX[k.ex] + (k.tag === 'mx-select' && k.value ? '<mx-option value="' + k.value + '">' + k.value + '</mx-option>' : '') + '</' + k.tag + '></div>';
+};
+const read = (e: HTMLElement) => { const b = e.getBoundingClientRect(); const h = (s: string) => r(e.querySelector('[slot=' + s + ']')?.getBoundingClientRect().height ?? 0); const l = e.querySelector('[slot=label]')!.getBoundingClientRect(); return { w: r(b.width), h: r(b.height), s: h('support'), c: h('counter'), lw: (e.shadowRoot!.querySelector('.label') as HTMLElement).getBoundingClientRect().width, l: l.width }; };
+const show = async (hs: string[], tag: string) => { document.body.innerHTML = hs.join('<div style="clear:both"></div>'); await nextPaint(); await nextPaint(); return [...document.body.querySelectorAll<HTMLElement>(tag)].map(read); };
+it('room', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const keys: K[] = [];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) for (const where of Object.keys(BOXES)) for (const label of LABELS) for (const value of VALUES) for (const ex of Object.keys(EX)) {
+    if (tag === 'mx-select') { if (['', 'lead'].includes(ex)) for (const support of ['', 'Supporting text', 'At least 8 characters']) keys.push({ tag, where, label, value, ex, support, counter: '' }); continue; }
+    for (const counter of COUNTERS) keys.push({ tag, where, label, value, ex, support: '', counter });
+    for (const support of ['Supporting text', 'At least 8 characters']) keys.push({ tag, where, label, value, ex, support, counter: '' });
+    keys.push({ tag, where, label, value, ex, support: 'Supporting text', counter: '0 / 100' }, { tag, where, label, value, ex, support: '', counter: '' });
+  }
+  const sum: Record<string, any> = {}; const bad: unknown[] = []; const bare = new Map<string, any>();
+  const tight: K[] = [];
+  for (let at = 0; at < keys.length; at += 60) {
+    const part = keys.slice(at, at + 60);
+    for (const tag of new Set(part.map((k) => k.tag))) {
+      const ks = part.filter((k) => k.tag === tag);
+      const got = await show(ks.flatMap((k) => [html(k, false), html(k, true)]), tag);
+      ks.forEach((k, i) => {
+        const f = got[2 * i]!, o = got[2 * i + 1]!; const g = (tag === 'mx-select' ? 'select ' : 'field ') + (k.support ? (k.counter ? 'both' : 'support') : k.counter ? 'counter' : 'none');
+        const s = (sum[g] ??= { cases: 0, higher: 0, lower: 0, narrower: 0, pastLabel: 0, supportLines: 0, counterLines: 0, narrowest: 1e9, widest: -1e9 });
+        const label = o.lw; s.cases++; const v: string[] = [];
+        if (o.h > f.h + 0.6) v.push('higher'); if (o.h < f.h - 0.6) v.push('lower'); if (o.w < f.w - 0.6) v.push('narrower'); if (o.w > f.w + label + 0.6) v.push('pastLabel'); if (Math.abs(o.s - f.s) > 0.6) v.push('supportLines'); if (Math.abs(o.c - f.c) > 0.6) v.push('counterLines');
+        for (const x of v) s[x]++; s.narrowest = Math.min(s.narrowest, r(o.w - f.w)); s.widest = Math.max(s.widest, r(o.w - f.w));
+        if (v.length && bad.length < 60) bad.push({ v, k, f, o });
+        if (!k.support && !k.counter && k.label === 'Email address' && ['', 'A', 'Ann'].includes(k.value)) { const id = [k.tag, k.where, k.ex].join('|'); (bare.get(id) ?? bare.set(id, []).get(id)).push(o.w); }
+      });
+    }
+  }
+  const bareBad = [...bare].filter(([, w]) => Math.max(...w) - Math.min(...w) > 0.1);
+  // Containers as wide as the filled field's content and a little more.
+  const t: Record<string, any> = {}; const tbad: unknown[] = [];
+  const tk = keys.filter((k) => k.where === 'flex' && ['', 'pre', 'trail', 'all'].includes(k.ex) && (k.support || k.counter));
+  for (let at = 0; at < tk.length; at += 30) {
+    const part = tk.slice(at, at + 30);
+    for (const tag of new Set(part.map((k) => k.tag))) {
+      const ks = part.filter((k) => k.tag === tag); const fs = await show(ks.map((k) => html(k, false)), tag);
+      for (const d of [1, 15, 60]) {
+        const os = await show(ks.flatMap((k, i) => [false, true].map((x) => html(k, x, 'display:flex;align-items:start;width:' + (fs[i]!.w + d) + 'px'))), tag);
+        ks.forEach((k, i) => { const f = os[2 * i]!, o = os[2 * i + 1]!; const g = (k.support ? (k.counter ? 'both' : 'support') : 'counter') + ' +' + d; const s = (t[g] ??= { cases: 0, higher: 0, lower: 0, narrower: 0 }); s.cases++; const v: string[] = []; if (o.h > f.h + 0.6) v.push('higher'); if (o.h < f.h - 0.6) v.push('lower'); if (o.w < f.w - 0.6) v.push('narrower'); for (const x of v) s[x]++; if (v.length && tbad.length < 30) tbad.push({ v, d, k, f, o }); });
+      }
+    }
+  }
+  // Typed, with a counter that counts.
+  const typed: string[] = [];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field']) for (const variant of ['', 'outlined']) for (const [label, support, counter] of [['Name', '', '0 / 100'], ['Email address', '', '0 of 100 characters'], ['Name', 'Supporting text', ''], ['Email address', 'At least 8 characters', '0 / 100']] as const) {
+    document.body.innerHTML = '<div style="width:1400px;display:flex;align-items:start"><' + tag + ' ' + variant + '><span slot="label">' + label + '</span>' + (support ? '<span slot="support">' + support + '</span>' : '') + (counter ? '<span slot="counter">' + counter + '</span>' : '') + '</' + tag + '></div>';
+    const e = document.body.querySelector<HTMLElement>(tag)!; await nextPaint(); const hs = [read(e)]; e.focus(); await nextPaint(); hs.push(read(e));
+    let n = 0; for (const key of 'Ann Smith-Jones of the North') { await userEvent.keyboard(key); n++; const c = e.querySelector('[slot=counter]'); if (c) c.textContent = counter.replace('0', String(n)); await nextPaint(); hs.push(read(e)); }
+    typed.push([tag, variant || 'filled', label, support, counter, 'heights', [...new Set(hs.map((x) => x.h))].join('/'), 'counter heights', [...new Set(hs.map((x) => x.c))].join('/'), 'widths', hs[0]!.w, hs[1]!.w, hs[5]!.w, hs.at(-1)!.w].join(' | '));
+  }
+  await commands.writeFile('zz-out/room-' + server.browser + '-__SRC__.json', JSON.stringify({ sum, bad, bareBad, bareCases: bare.size, t, tbad, typed }));
+}, 1200000);
+it('drawing', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const out: string[] = [];
+  const one = async (h: string, tag: string) => { document.body.innerHTML = h; await nextPaint(); await nextPaint(); return document.body.querySelector<HTMLElement>(tag)!; };
+  for (const [support, counter] of [['Supporting text', ''], ['', ''], ['', '0/100']]) for (const outlined of [false, true]) { const ws: number[] = []; for (const value of ['', 'Ann', 'Ann Smith-Jones', 'Ann Smith-Jones of the Northern Department']) ws.push(read(await one(html({ tag: 'mx-text-field', label: 'Email address', support: support!, counter: counter!, value, ex: '', where: 'flex' }, outlined), 'mx-text-field')).w); out.push(['widths', support || '-', counter || '-', outlined ? 'outlined' : 'filled', ws.join(' ')].join(' | ')); }
+  for (const w of [300, 200]) for (const label of ['Name', 'Fruit', 'A label here', 'Email address', 'A label that is as long as it']) for (const [support, lead] of [['', ''], ['Supporting text', ''], ['', 'lead'], ['Supporting text', 'lead']]) {
+    const cols = async (o: boolean) => { const e = await one(html({ tag: 'mx-select', label, support: support!, counter: '', value: '', ex: lead!, where: 'flex' }, o, 'width:' + w + 'px;display:grid'), 'mx-select'); return getComputedStyle(e).gridTemplateColumns.split(' ').map((x) => r(parseFloat(x))); };
+    const [f, o] = [await cols(false), await cols(true)]; out.push(['arrow column', w, label, support || '-', lead || '-', 'filled', f[7], 'outlined', o[7], 'lead filled', f[1], 'outlined', o[1]].join(' | '));
+  }
+  for (const w of [300, 200, 0]) for (const support of ['', 'Required', 'Supporting text']) { const gap = async (o: boolean) => { const e = await one(html({ tag: 'mx-text-field', label: 'Name', support, counter: '', value: 'Ann', ex: 'pre', where: 'flex' }, o, w ? 'width:' + w + 'px;display:grid' : BOXES['flex']), 'mx-text-field'); return r(e.shadowRoot!.querySelector('.input')!.getBoundingClientRect().left - e.querySelector('[slot=prefix]')!.getBoundingClientRect().right); }; out.push(['prefix to value', w || 'content', support || '-', 'filled', await gap(false), 'outlined', await gap(true)].join(' | ')); }
+  await commands.writeFile('zz-out/drawing-' + server.browser + '-__SRC__.json', JSON.stringify(out));
+}, 300000);
