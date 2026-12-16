@@ -1,0 +1,148 @@
+Each rule of the two stylesheets removed or replaced alone, and the rows that fail without it. Read 2026-12-16 on the sources of 91a9b024e, one run at a time.
+The 20px of the largest width has no row: the test runner hides scrollbars. ../probes/scrollbar.node.ts.txt reads it.
+
+=== W1 logical base area, chromium
+== menu, chromium: 1 failed, 60 passed, 2 skipped
+mx-menu placement ltr in a page that is rtl should open at its button’s inline start (#769)
+== select, chromium: 1 failed, 130 passed, 2 skipped
+mx-select popup should align an LTR select’s start edges in an RTL document (#769)
+
+=== W2 no inline-size: max-content, chromium
+== menu, chromium: 8 failed, 53 passed, 2 skipped
+mx-menu placement in a page that is ltr should open at the inline end of a button 4px from the window’s, with its labels whole (#768)
+mx-menu placement in a page that is ltr should open at the inline end of a button 60px from the window’s, with its labels whole (#768)
+mx-menu placement in a page that is ltr should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is ltr should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-menu placement in a page that is rtl should open at the inline end of a button 4px from the window’s, with its labels whole (#768)
+mx-menu placement in a page that is rtl should open at the inline end of a button 60px from the window’s, with its labels whole (#768)
+mx-menu placement in a page that is rtl should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+== select, chromium: 6 failed, 125 passed, 2 skipped
+mx-select popup in a page that is ltr should open at the inline end of a field near the window’s, with its labels whole (#768)
+mx-select popup in a page that is ltr should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is ltr should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-select popup in a page that is rtl should open at the inline end of a field near the window’s, with its labels whole (#768)
+mx-select popup in a page that is rtl should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+
+=== W3 no largest width, chromium
+== menu, chromium: 6 failed, 55 passed, 2 skipped
+mx-menu placement in a page that is ltr should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is ltr should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is ltr should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-menu placement in a page that is rtl should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+== select, chromium: 6 failed, 125 passed, 2 skipped
+mx-select popup in a page that is ltr should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is ltr should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is ltr should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-select popup in a page that is rtl should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+
+=== W4 largest width in --fit alone, chromium
+== menu, chromium: 6 failed, 55 passed, 2 skipped
+mx-menu placement in a page that is ltr should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is ltr should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is ltr should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-menu placement in a page that is rtl should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+== select, chromium: 6 failed, 125 passed, 2 skipped
+mx-select popup in a page that is ltr should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is ltr should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is ltr should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-select popup in a page that is rtl should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+
+=== W5 no largest height (menu), chromium
+== menu, chromium: 6 failed, 55 passed, 2 skipped
+mx-menu placement in a page that is ltr should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is ltr should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+mx-menu placement should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+== select, chromium: 0 failed, 131 passed, 2 skipped
+
+=== W6 largest height 100% without the three items (menu), chromium
+== menu, chromium: 6 failed, 55 passed, 2 skipped
+mx-menu placement in a page that is ltr should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is ltr should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+mx-menu placement should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+== select, chromium: 0 failed, 131 passed, 2 skipped
+
+=== W7 no largest height but the page's bound (select), chromium
+== menu, chromium: 0 failed, 61 passed, 2 skipped
+== select, chromium: 5 failed, 126 passed, 2 skipped
+mx-select popup should show at least three options when shrunk
+mx-select popup in a page that is ltr should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is ltr should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+
+=== W8 largest height 100% without the three items (select), chromium
+== menu, chromium: 0 failed, 61 passed, 2 skipped
+== select, chromium: 6 failed, 125 passed, 2 skipped
+mx-select popup should open above the field at the viewport’s bottom
+mx-select popup should show at least three options when shrunk
+mx-select popup in a page that is ltr should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is ltr should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+
+=== W9 no page's bound (select), chromium
+== menu, chromium: 0 failed, 61 passed, 2 skipped
+== select, chromium: 1 failed, 130 passed, 2 skipped
+mx-select popup should be no higher than a bound of the page that is lower than three options
+
+=== W10 no --fit, chromium
+== menu, chromium: 2 failed, 60 passed, 2 skipped
+mx-menu placement in a page that is ltr should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-menu placement in a page that is rtl should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+== select, chromium: 3 failed, 128 passed, 2 skipped
+mx-select popup should stay off a field in a window without room for three options, and scroll to the last of 60 options (#775)
+mx-select popup in a page that is ltr should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-select popup in a page that is rtl should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+
+=== W11 no RTL area, chromium
+== menu, chromium: 1 failed, 61 passed, 2 skipped
+mx-menu placement rtl in a page that is ltr should open at its button’s inline start (#769)
+== select, chromium: 1 failed, 130 passed, 2 skipped
+mx-select popup should align an RTL select’s start edges in an LTR document
+
+=== W12 no --fit flip-inline, chromium
+== menu, chromium: 2 failed, 60 passed, 2 skipped
+mx-menu placement in a page that is ltr should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-menu placement in a page that is rtl should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+== select, chromium: 2 failed, 129 passed, 2 skipped
+mx-select popup in a page that is ltr should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+mx-select popup in a page that is rtl should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)
+
+=== W13 no anchor-size fallback, chromium
+== menu, chromium: 1 failed, 61 passed, 2 skipped
+mx-menu placement should be no wider than the window without an anchor
+== select, chromium: 0 failed, 131 passed, 2 skipped
+
+=== W5 no largest height (menu), webkit
+== menu, webkit: 8 failed, 54 passed, 2 skipped
+mx-menu placement in a page that is ltr should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is ltr should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+mx-menu placement should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+mx-menu placement should keep the item that {ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown} focuses in view in a menu with room on neither side (#365)
+mx-menu placement should keep the item that {End} focuses in view in a menu with room on neither side (#365)
+
+=== W7 no largest height but the page's bound (select), webkit
+== select, webkit: 4 failed, 98 passed, 31 skipped
+mx-select active option in view should scroll the active option into the menu’s view after End (#365)
+mx-select popup should show at least three options when shrunk
+mx-select popup in a page that is ltr should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is ltr should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)

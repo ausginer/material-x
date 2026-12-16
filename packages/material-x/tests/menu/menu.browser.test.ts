@@ -724,7 +724,8 @@ describe('mx-menu placement', () => {
         setPageDirection(dir);
         const { button, menu, items } = createPlacedMenu(
           ['Mark as read', 'Archive', 'Delete'],
-          `inset-block-start: 40px; inset-inline-end: ${gap}px;`,
+          // The button's own width is its system font's, and the room with it.
+          `inset-block-start: 40px; inset-inline-end: ${gap}px; inline-size: 32px;`,
         );
 
         await open(button, menu);
