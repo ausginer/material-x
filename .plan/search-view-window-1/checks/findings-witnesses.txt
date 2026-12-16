@@ -1,0 +1,100 @@
+Readings of the view's rows at each mutation of src/search, after the feature proof's findings, for #770 r4.
+Read 2026-12-15 on material-x/search-view-window-1, with the implementation over 39a29e7ae, the merge of origin/main at 325b52aae.
+aube exec vitest run -c vitest.config.ts --project browser --project spec tests/search/search-view-window.browser.test.ts tests/search/search-view.spec.browser.test.ts
+Engine: Playwright's Chromium, headless, on Linux. Firefox and WebKit weren't run.
+"as at f8ff7ca4f, with main merged" is src/search at 39a29e7ae, whose only change from f8ff7ca4f is the merge.
+
+## as at f8ff7ca4f, with main merged
+ × search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ × search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × search-view-window.browser.test.ts:448 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ × search-view-window.browser.test.ts:456 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+AssertionError: expected 225 to be close to 150, received difference is 75, but expected 0.05
+AssertionError: expected 150 to be close to 100, received difference is 50, but expected 0.05
+AssertionError: expected 464 to be close to 720, received difference is 256, but expected 0.05
+AssertionError: expected 702 to be close to 480, received difference is 222, but expected 0.05
+      Tests  8 failed | 155 passed (163)
+
+## unmutated
+      Tests  163 passed (163)
+
+## resize read once in the next frame
+ × search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+      Tests  1 failed | 162 passed (163)
+
+## no later reads: the place is read in the event
+ × search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+      Tests  4 failed | 159 passed (163)
+
+## no read in the next frames at an opening or a docking
+ × search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+      Tests  2 failed | 161 passed (163)
+
+## no read at once at an opening or a docking
+ × search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+      Tests  1 failed | 162 passed (163)
+
+## no listener for the resize
+ × search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+AssertionError: expected 640 to be 450 // Object.is equality
+AssertionError: expected [ 400, 640 ] to deeply equal [ 150, 450 ]
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 100, 600 ] to deeply equal [ 200, 300 ]
+      Tests  4 failed | 159 passed (163)
+
+## the lengths not divided by the zoom
+ × search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × search-view-window.browser.test.ts:448 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+AssertionError: expected 225 to be close to 150, received difference is 75, but expected 0.05
+AssertionError: expected 150 to be close to 100, received difference is 50, but expected 0.05
+AssertionError: expected 464 to be close to 720, received difference is 256, but expected 0.05
+      Tests  3 failed | 160 passed (163)
+
+## 200dvh for 200%
+ × search-view-window.browser.test.ts:456 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+AssertionError: expected 708 to be close to 480, received difference is 228, but expected 0.05
+      Tests  1 failed | 162 passed (163)
+
+## the element keeps its box between reads
+ × search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+      Tests  1 failed | 162 passed (163)
+
+## an open view read again by showModal()
+ × search-view-window.browser.test.ts:211 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+AssertionError: expected { Object (left, top, ...) } to deeply equal { left: 388, top: 100, …(2) }
+      Tests  1 failed | 162 passed (163)
+
+## the listener kept after a removal
+ × search-view-window.browser.test.ts:354 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+AssertionError: expected "getBoundingClientRect" to not be called at all, but actually been called 2 times
+      Tests  1 failed | 162 passed (163)
+
+## a view without a box read
+ × search-view-window.browser.test.ts:342 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+AssertionError: expected { left: +0, top: +0, right: 424, …(1) } to deeply equal { left: 388, top: 100, …(2) }
+      Tests  1 failed | 162 passed (163)

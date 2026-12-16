@@ -1,0 +1,656 @@
+# ../probes/around-the-anchor.browser.test.ts.txt, run 2026-12-16 on material-x/menu-docs-1 at e26e5450a, whose code is 5cccabf65's.
+# The probe copied into packages/material-x/tests/ as zz-around.browser.test.ts, and run from packages/material-x, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/zz-around.browser.test.ts --silent=false
+# Playwright 1.65.0's Chromium, Firefox 159.0 and WebKit, headless, on Linux. Vitest 5.1.0. Node 26.13.1.
+# The style is on a box of 700px around the anchor. Each pair is how far the popover is from its place at its anchor, to the right and down, in whole CSS pixels;
+# for mx-tooltip, the first number is the anchor's centre less the tooltip's, so its sign is turned. "0 0" is at its place.
+# A zoom scales the tooltips' own gap of 4px, which is the 2 there.
+# The last block is Firefox with the preference layout.css.anchor-positioning.follows-transforms.enabled set to true through launchOptions.firefoxUserPrefs, a local edit of .scripts/vitest-config.ts that isn't committed.
+
+== chromium
+mx-search-view, docked
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu of a native button
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu outside the box, of a native button in it
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu of mx-button, with the page rule
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu of mx-split-button, with the page rule
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-select
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 -20
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-tooltip
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 -2
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-rich-tooltip
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 2
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+
+== firefox
+mx-search-view, docked
+    nothing = 0 0
+    transform: translate(60px, 40px) = -60 -40
+    translate: 60px 40px = -60 -40
+    scale: 0.8 = 0 -6
+    rotate: 10deg = 0 26
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 350 200
+mx-menu of a native button
+    nothing = 0 0
+    transform: translate(60px, 40px) = -60 -40
+    translate: 60px 40px = -60 -40
+    scale: 0.8 = -30 2
+    rotate: 10deg = 0 17
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 350 200
+mx-menu outside the box, of a native button in it
+    nothing = 0 0
+    transform: translate(60px, 40px) = -60 -40
+    translate: 60px 40px = -60 -40
+    scale: 0.8 = -30 2
+    rotate: 10deg = 0 17
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 350 200
+mx-menu of mx-button, with the page rule
+    nothing = 0 0
+    transform: translate(60px, 40px) = -60 -40
+    translate: 60px 40px = -60 -40
+    scale: 0.8 = -30 4
+    rotate: 10deg = 1 13
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 350 200
+mx-menu of mx-split-button, with the page rule
+    nothing = 0 0
+    transform: translate(60px, 40px) = -60 -40
+    translate: 60px 40px = -60 -40
+    scale: 0.8 = -30 4
+    rotate: 10deg = 1 -26
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 350 200
+mx-select
+    nothing = 0 0
+    transform: translate(60px, 40px) = -60 -40
+    translate: 60px 40px = -60 -40
+    scale: 0.8 = -30 6
+    rotate: 10deg = 3 -26
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 350 200
+mx-tooltip
+    nothing = 0 0
+    transform: translate(60px, 40px) = 60 -40
+    translate: 60px 40px = 60 -40
+    scale: 0.8 = 25 -2
+    rotate: 10deg = 2 26
+    zoom: 1.5 = 0 -2
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = -350 200
+mx-rich-tooltip
+    nothing = 0 0
+    transform: translate(60px, 40px) = -60 -40
+    translate: 60px 40px = -60 -40
+    scale: 0.8 = -20 2
+    rotate: 10deg = -3 17
+    zoom: 1.5 = 0 2
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 350 200
+
+== webkit
+mx-search-view, docked
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu of a native button
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu outside the box, of a native button in it
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu of mx-button, with the page rule
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu of mx-split-button, with the page rule
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-select
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-tooltip
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 -2
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-rich-tooltip
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 2
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+
+== firefox, with the preference
+mx-search-view, docked
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu of a native button
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu outside the box, of a native button in it
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu of mx-button, with the page rule
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-menu of mx-split-button, with the page rule
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-select
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 0
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-tooltip
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 -2
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+mx-rich-tooltip
+    nothing = 0 0
+    transform: translate(60px, 40px) = 0 0
+    translate: 60px 40px = 0 0
+    scale: 0.8 = 0 0
+    rotate: 10deg = 0 0
+    zoom: 1.5 = 0 2
+    offset-path: path("M60 40h1"); offset-rotate: 0deg = 0 0
+    perspective: 500px = 0 0
+    will-change: transform = 0 0
+    filter: blur(0) = 0 0
+    contain: paint = 0 0
+    contain: strict; height: 400px = 0 0
+    container-type: size; height: 400px = 0 0
+    position: fixed; top: 10px; left: 20px = 0 0
+    position: sticky; top: 30px = 0 0
+    columns: 2 = 0 0
+    position: fixed; inset: 0; margin: auto; width: 700px; height: 400px = 0 0
+    position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%) = 0 0
+
+# ../probes/tooltip-moved-anchor.browser.test.ts.txt, in Firefox with the same preference. A transform on the tooltip keeps the two together; one on the anchor doesn't.
+
+== firefox
+on the anchor | nothing | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | position: relative | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | position: relative; top: 40px; left: 60px | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | position: absolute; top: 200px; left: 500px | anchor moved 176 26 | gap above 15, off centre 202
+on the anchor | position: fixed; top: 200px; left: 500px | anchor moved 176 26 | gap above 15, off centre 202
+on the anchor | transform: translate(60px, 40px) | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | translate: 60px 40px | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | scale: 2 | anchor moved -26 -11 | gap above -7, off centre 0
+on the anchor | margin: 40px 0 0 60px | anchor moved 60 40 | gap above 44, off centre 30
+on the anchor | float: right | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | offset-path: path("M60 40h1"); offset-rotate: 0deg | anchor moved 34 29 | gap above 33, off centre 34
+on the tooltip | nothing | anchor moved 0 0 | gap above 4, off centre 0
+on the tooltip | position: relative | anchor moved 0 0 | gap above 4, off centre 0
+on the tooltip | position: relative; top: 40px; left: 60px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | position: absolute; top: 200px; left: 500px | anchor moved 176 26 | gap above 4, off centre 0
+on the tooltip | position: fixed; top: 200px; left: 500px | anchor moved 176 26 | gap above 4, off centre 0
+on the tooltip | transform: translate(60px, 40px) | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | translate: 60px 40px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | scale: 2 | anchor moved -26 -11 | gap above 4, off centre 0
+on the tooltip | margin: 40px 0 0 60px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | float: right | anchor moved 548 0 | gap above 4, off centre 0
+on the tooltip | offset-path: path("M60 40h1"); offset-rotate: 0deg | anchor moved 34 29 | gap above 4, off centre 0
+
+# Read through Bugzilla's API, Mozilla's repository and its release schedule, 2026-12-16:
+#   bug 1993692  NEW             [meta] Take transform of the anchor element into account
+#   bug 2059841  RESOLVED FIXED  Enable layout.css.anchor-positioning.follows-transforms.enabled in Release. Milestone: 164 Branch
+#   The preference is true on the main branch, and @IS_NIGHTLY_BUILD@, so off, on the beta and release branches.
+#   The current release is 162.0.1. The schedule has 164.0 on 2027-01-26.

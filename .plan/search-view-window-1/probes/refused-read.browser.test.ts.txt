@@ -1,0 +1,138 @@
+// Architect's probe for proof-8 of #779: the docked view opened or docked while another popover opens or closes. Copied to packages/material-x/tests/search/ and run once per engine and source by run-refused-read.sh.
+import { expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+const PART = 'mx-search-view::part(impl)';
+const errors: string[] = [];
+addEventListener('error', (e) => { errors.push(e.message.slice(0, 40)); e.preventDefault(); e.stopImmediatePropagation(); }, true);
+const jump = (top: number) => { scrollTo({ top, behavior: 'instant' }); };
+const frame = () => new Promise<void>((r) => { requestAnimationFrame(() => { r(); }); });
+// After the rendering of the frame that is under way: what that frame drew.
+const drawnFrame = () => new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => { r(); }; requestAnimationFrame(() => { c.port2.postMessage(0); }); });
+
+const POP = '<button class="from">From</button><div class="pop" popover><button class="in">In</button></div>';
+function build({ css = '', layout = true, inView = false, top = 400 } = {}) {
+  document.body.innerHTML = '<style>@keyframes move { from { transform: translateY(-200px); } } @keyframes zero { from { transform: scale(0); } } @keyframes grow { from { transform: scale(0.5); } } body { margin: 0; } mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } ' + PART + ' { position-anchor: --s; ' + css + ' }</style><div class="bar" style="position: absolute; top: ' + top + 'px; left: 400px"><mx-search-bar>Search</mx-search-bar></div>' + (inView ? '' : POP) + '<mx-search-view' + (layout ? ' layout="docked"' : '') + ' placeholder="Search"><p style="margin: 0; height: 56px">Result</p>' + (inView ? POP : '') + '</mx-search-view><div style="height: 4000px"></div>';
+  const view = document.querySelector('mx-search-view')!;
+  return { view, dialog: part(view) as HTMLDialogElement, header: part(view, '.header'), bar: part(document.querySelector('mx-search-bar')!), pop: document.querySelector<HTMLElement>('.pop')! };
+}
+type Built = ReturnType<typeof build>;
+const at = (e: Element) => { const b = e.getBoundingClientRect(); return n(b.left + b.width / 2) + ',' + n(b.top); };
+const near = (b: Built) => { const x = b.bar.getBoundingClientRect(); const y = b.header.getBoundingClientRect(); return Math.abs(x.top - y.top) < 0.6 && Math.abs(x.left + x.width / 2 - y.left - y.width / 2) < 0.6; };
+const ok = (b: Built) => (near(b) ? 'ok' : 'OFF (' + at(b.header) + ', bar ' + at(b.bar) + ')');
+const whole = (b: Built) => { const d = b.dialog.getBoundingClientRect(); return d.top >= -0.5 && d.bottom <= innerHeight + 0.5 ? 'whole' : 'OUT (top ' + n(d.top) + ')'; };
+async function clean() {
+  const v = document.querySelector('mx-search-view'); if (v && part(v).matches('[open]')) v.close();
+  document.body.innerHTML = ''; jump(0); errors.length = 0; await nextPaint();
+}
+const MOMENTS: Record<string, (act: () => void, b: Built) => Promise<void>> = {
+  'beforetoggle, opening': async (act, b) => { b.pop.addEventListener('beforetoggle', act, { once: true }); b.pop.showPopover(); },
+  'beforetoggle, closing': async (act, b) => { b.pop.showPopover(); await nextPaint(); b.pop.addEventListener('beforetoggle', act, { once: true }); b.pop.hidePopover(); },
+  'focus returned at Escape': async (act, b) => { const from = document.querySelector<HTMLElement>('.from')!; from.focus({ preventScroll: true }); b.pop.showPopover(); document.querySelector<HTMLElement>('.in')!.focus({ preventScroll: true }); await nextPaint(); from.addEventListener('focus', act, { once: true }); await userEvent.keyboard('{Escape}'); },
+  'focus of autofocus': async (act, b) => { const i = document.querySelector<HTMLElement>('.in')!; i.setAttribute('autofocus', ''); i.addEventListener('focus', act, { once: true }); b.pop.showPopover(); },
+  'no popover': async (act) => { act(); },
+};
+const STYLES: Record<string, string> = { nothing: '', filter: 'filter: blur(0.1px);', contain: 'contain: layout;', 'animated transform': 'animation: move 60s;', 'animated scale': 'animation: grow 60s;', 'animated scale from 0': 'animation: zero 60s;' };
+const finish = (b: Built) => { for (const a of b.dialog.getAnimations()) a.finish(); };
+
+it('R at each moment, with each style', async () => {
+  for (const [style, css] of Object.entries(STYLES)) for (const what of ['opens', 'opens again', 'docks']) for (const [when, run] of Object.entries(MOMENTS)) {
+    const b = build({ css, layout: what !== 'docks', inView: what === 'docks' });
+    await nextPaint();
+    if (what !== 'opens') { b.view.showModal(); await nextPaint(); }
+    if (what === 'opens again') { b.view.close(); await nextPaint(); }
+    if (what !== 'opens') { jump(250); await nextPaint(); }
+    errors.length = 0; let threw = 'no'; let ran = false; let atOnce = '';
+    await run(() => { ran = true; try { if (what === 'docks') b.view.setAttribute('layout', 'docked'); else b.view.showModal(); } catch (e) { threw = (e as Error).name; } atOnce = css.startsWith('animation') ? 'not read' : ok(b); }, b);
+    const popover = b.pop.matches(':popover-open');
+    await drawnFrame(); finish(b); const first = ok(b); await nextPaint(); await nextPaint(); finish(b);
+    const settled = ok(b); jump(scrollY + 120); await nextPaint(); const top = b.header.getBoundingClientRect().top;
+    const stays = Math.abs(top - b.bar.getBoundingClientRect().top - 120) < 1;
+    const p = part(b.view, '.anchor');
+    lines.push('R | ' + style + ' | ' + what + ' | ' + when + (ran ? '' : ' | NOT RUN') + ' | threw ' + threw + ', uncaught ' + (errors.join('; ') || 'none') + ' | at once ' + atOnce + ' | drawn first ' + first + ' | later ' + settled + ' | stays over a scroll ' + stays + ' | the popover open ' + popover + ' | box between reads ' + (p.getClientRects().length > 0));
+    await clean();
+  }
+}, 300_000);
+
+it('W the bar scrolled out above', async () => {
+  for (const [when, run] of Object.entries(MOMENTS)) {
+    const b = build({ top: 16 }); await nextPaint(); jump(1500); await nextPaint(); errors.length = 0; let threw = 'no'; let atOnce = '';
+    await run(() => { try { b.view.showModal(); } catch (e) { threw = (e as Error).name; } atOnce = whole(b); }, b);
+    await drawnFrame(); const first = whole(b); await nextPaint(); await nextPaint();
+    lines.push('W | ' + when + ' | threw ' + threw + ', uncaught ' + (errors.join('; ') || 'none') + ' | at once ' + atOnce + ' | drawn first ' + first + ' | later ' + whole(b) + ' | scrolled to ' + n(scrollY));
+    await clean();
+  }
+}, 60_000);
+
+// The page opens the popover in a frame callback, so the view's next frame is a frame later than the one that is drawn.
+it('D drawn, when the page acts in a frame callback', async () => {
+  for (const [style, css] of Object.entries(STYLES).slice(0, 3)) {
+    const b = build({ css }); await nextPaint(); b.view.showModal(); await nextPaint(); b.view.close(); jump(250); await nextPaint(); errors.length = 0; let threw = 'no';
+    b.pop.addEventListener('beforetoggle', () => { try { b.view.showModal(); } catch (e) { threw = (e as Error).name; } }, { once: true });
+    const c = new MessageChannel(); const drawn = new Promise<string>((r) => { c.port1.onmessage = () => { r(ok(b)); }; });
+    await new Promise<void>((r) => { requestAnimationFrame(() => { b.pop.showPopover(); c.port2.postMessage(0); r(); }); });
+    const first = await drawn; await nextPaint(); await nextPaint();
+    lines.push('D | ' + style + ' | threw ' + threw + ' | drawn in that frame ' + first + ' | later ' + ok(b)); await clean();
+  }
+}, 60_000);
+
+it('N the page adds the view while a popover opens, and opens it later', async () => {
+  const b = build(); await nextPaint(); b.view.remove(); errors.length = 0; let threw = 'no';
+  b.pop.addEventListener('beforetoggle', () => { try { document.body.append(b.view); } catch (e) { threw = (e as Error).name; } }, { once: true });
+  b.pop.showPopover(); await nextPaint(); try { b.view.showModal(); } catch (e) { threw += ', ' + (e as Error).name; } await nextPaint(); await nextPaint();
+  lines.push('N | threw ' + threw + ', uncaught ' + (errors.join('; ') || 'none') + ' | ' + ok(b)); await clean();
+}, 60_000);
+
+it('O open popovers of the page in the view over a refused and a plain read', async () => {
+  const b = build({ inView: true }); await nextPaint(); b.view.showModal(); await nextPaint();
+  for (const kind of ['auto', 'hint', 'manual']) {
+    const p = document.createElement('div'); p.popover = kind; p.textContent = kind; b.view.append(p); p.showPopover(); await nextPaint(); const focus = document.activeElement;
+    dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint(); const resize = p.matches(':popover-open');
+    const other = document.createElement('div'); other.popover = 'manual'; b.view.append(other); other.addEventListener('beforetoggle', () => { b.view.removeAttribute('layout'); b.view.setAttribute('layout', 'docked'); }, { once: true }); other.showPopover(); await nextPaint(); await nextPaint();
+    lines.push('O | ' + kind + ' | open after a resize ' + resize + ' | after a refused docking ' + p.matches(':popover-open') + ' | focus kept ' + (focus === document.activeElement) + ' | uncaught ' + (errors.join('; ') || 'none')); p.remove(); other.remove(); await nextPaint();
+  }
+  await clean();
+}, 60_000);
+
+it('A the page adds the view', async () => {
+  for (const [style, css] of Object.entries(STYLES).slice(0, 3)) for (const when of ['beforetoggle, opening', 'beforetoggle, closing']) {
+    const b = build({ css, top: 400 }); await nextPaint(); b.view.remove(); jump(250); await nextPaint(); errors.length = 0; let threw = 'no'; let atOnce = '';
+    await MOMENTS[when]!(() => { try { document.body.append(b.view); b.view.showModal(); } catch (e) { threw = (e as Error).name; } atOnce = ok(b); }, b);
+    await drawnFrame(); const first = ok(b); await nextPaint(); await nextPaint();
+    lines.push('A | ' + style + ' | added and opened at the same ' + when + ' | threw ' + threw + ', uncaught ' + (errors.join('; ') || 'none') + ' | at once ' + atOnce + ' | drawn first ' + first + ' | later ' + ok(b)); await clean();
+  }
+  for (const how of ['removed and added again', 'moved with moveBefore', 'wrapped in a hidden parent and shown']) {
+    const b = build({ css: 'filter: blur(0.1px);' }); await nextPaint(); const wrap = document.createElement('div'); document.body.append(wrap); errors.length = 0; let threw = 'no';
+    if (how.startsWith('removed')) { b.view.remove(); await nextPaint(); wrap.append(b.view); }
+    else if (how.startsWith('moved')) { if ('moveBefore' in wrap) (wrap as unknown as { moveBefore(a: Node, b: null): void }).moveBefore(b.view, null); else threw = 'not supported'; }
+    else { wrap.style.display = 'none'; wrap.append(b.view); await nextPaint(); wrap.style.display = ''; }
+    jump(250); await nextPaint(); let atOnce = '';
+    await MOMENTS['beforetoggle, opening']!(() => { try { b.view.showModal(); } catch (e) { threw = (e as Error).name; } atOnce = ok(b); }, b); await nextPaint(); await nextPaint();
+    lines.push('A | ' + how + ', then opened at the beforetoggle of an opening popover | threw ' + threw + ', uncaught ' + (errors.join('; ') || 'none') + ' | at once ' + atOnce + ' | later ' + ok(b)); await clean();
+  }
+  for (const kind of ['auto', 'hint', 'manual']) {
+    const b = build(); b.view.remove(); b.pop.popover = kind; const i = document.querySelector<HTMLElement>('.in')!; b.pop.showPopover(); i.focus(); await nextPaint();
+    const seen: string[] = []; const see = (e: Event) => { seen.push(e.type); }; const types = ['beforetoggle', 'toggle', 'focusin', 'focusout', 'focus', 'blur', 'scroll', 'close']; for (const t of types) addEventListener(t, see, true);
+    document.body.append(b.view); await nextPaint(); await nextPaint(); const added = b.pop.matches(':popover-open'); b.view.layout = null; b.view.layout = 'docked'; await nextPaint(); b.view.remove(); await nextPaint(); for (const t of types) removeEventListener(t, see, true);
+    lines.push('A | the page adds a view, closed, and removes it beside an open popover ' + kind + ' | still open ' + added + ', ' + b.pop.matches(':popover-open') + ' | focus kept ' + (document.activeElement === i) + ' | events ' + (seen.join(', ') || 'none')); b.pop.hidePopover(); await clean();
+  }
+}, 60_000);
+
+it('M the bar and the view in a surface of the page that opens after them', async () => {
+  for (const surface of ['modal dialog', 'popover']) for (const when of ['no popover', 'beforetoggle, opening']) {
+    const b = build({ inView: true }); await nextPaint(); const s = document.createElement(surface === 'popover' ? 'div' : 'dialog'); s.style.cssText = 'margin: 0; padding: 0; border: 0; inset: 50px auto auto 100px; inline-size: 900px; block-size: 600px'; document.body.append(s); s.append(b.bar.getRootNode() instanceof ShadowRoot ? document.querySelector('.bar')! : b.bar, b.view);
+    if (s instanceof HTMLDialogElement) s.showModal(); else { s.popover = 'manual'; s.showPopover(); }
+    await nextPaint(); const pop = document.createElement('div'); pop.popover = 'manual'; s.append(pop); errors.length = 0; let threw = 'no'; let atOnce = '';
+    await MOMENTS[when]!(() => { try { b.view.showModal(); } catch (e) { threw = (e as Error).name; } atOnce = ok(b); }, { ...b, pop }); await nextPaint(); await nextPaint();
+    lines.push('M | in a ' + surface + ' | opened at ' + when + ' | threw ' + threw + ', uncaught ' + (errors.join('; ') || 'none') + ' | at once ' + atOnce + ' | later ' + ok(b)); await clean();
+  }
+}, 60_000);
+
+it('prints', async () => { await page.viewport(1280, 720); console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });

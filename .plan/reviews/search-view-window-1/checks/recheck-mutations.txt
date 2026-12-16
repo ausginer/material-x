@@ -1,0 +1,243 @@
+The window rows and the spec rows of mx-search-view at each mutation of src/search, for #779's recheck.
+Read 2026-12-15 in slot d at c12cc75a8, one engine at a time. Other slots ran tests of their own on this machine.
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux.
+Runner: ../probes/run-recheck-mutations.sh.txt.
+
+### chromium unmutated
+ Test Files  2 passed (2)
+      Tests  163 passed (163)
+### chromium B2 (proof-2 and proof-3): src/search as at 39a29e7ae, the merge without the remediation
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:448 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:456 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 155 passed (163)
+### chromium R1 (zoom): the lengths not divided by the zoom
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:448 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 160 passed (163)
+### chromium R2 (zoom): 200dvh for 200%
+ × tests/search/search-view-window.browser.test.ts:456 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### chromium R3 (zoom): currentCSSZoom for the measured width
+ Test Files  2 passed (2)
+      Tests  163 passed (163)
+### chromium R4 (two frames): one later read, in the next frame alone
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### chromium R5 (where the page leaves the bar): no later read, a resize reads in its event
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 159 passed (163)
+### chromium R6: no read in the next frames at an opening or a docking
+ × tests/search/search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 161 passed (163)
+### chromium R7 (at once): no read at once at a docking
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### chromium R8 (at once): no read at once at an opening
+ Test Files  2 passed (2)
+      Tests  163 passed (163)
+### chromium R9: no listener for the resize
+ × tests/search/search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 159 passed (163)
+### chromium M6 (in place): showModal() on an open view reads
+ × tests/search/search-view-window.browser.test.ts:211 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### chromium M7 (a fresh read): the element keeps its box between reads
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### chromium M11 (a hidden view): a view without a box is read
+ × tests/search/search-view-window.browser.test.ts:342 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### chromium M12 (a removed view): the listener stays
+ × tests/search/search-view-window.browser.test.ts:354 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### chromium M13 (two thirds): the division inside min()
+ × tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 161 passed (163)
+### firefox unmutated
+ Test Files  2 passed (2)
+      Tests  163 passed (163)
+### firefox B2 (proof-2 and proof-3): src/search as at 39a29e7ae, the merge without the remediation
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:448 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:456 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 155 passed (163)
+### firefox R1 (zoom): the lengths not divided by the zoom
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:448 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 160 passed (163)
+### firefox R2 (zoom): 200dvh for 200%
+ × tests/search/search-view-window.browser.test.ts:456 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### firefox R3 (zoom): currentCSSZoom for the measured width
+ Test Files  2 passed (2)
+      Tests  163 passed (163)
+### firefox R4 (two frames): one later read, in the next frame alone
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### firefox R5 (where the page leaves the bar): no later read, a resize reads in its event
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 159 passed (163)
+### firefox R6: no read in the next frames at an opening or a docking
+ × tests/search/search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 161 passed (163)
+### firefox R7 (at once): no read at once at a docking
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### firefox R8 (at once): no read at once at an opening
+ Test Files  2 passed (2)
+      Tests  163 passed (163)
+### firefox R9: no listener for the resize
+ × tests/search/search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:325 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 158 passed (163)
+### firefox M6 (in place): showModal() on an open view reads
+ × tests/search/search-view-window.browser.test.ts:211 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### firefox M7 (a fresh read): the element keeps its box between reads
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### firefox M11 (a hidden view): a view without a box is read
+ × tests/search/search-view-window.browser.test.ts:342 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### firefox M12 (a removed view): the listener stays
+ × tests/search/search-view-window.browser.test.ts:354 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 162 passed (163)
+### firefox M13 (two thirds): the division inside min()
+ Test Files  2 passed (2)
+      Tests  163 passed (163)
+### webkit unmutated
+ Test Files  2 passed (2)
+      Tests  162 passed | 1 skipped (163)
+### webkit B2 (proof-2 and proof-3): src/search as at 39a29e7ae, the merge without the remediation
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:448 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:456 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 154 passed | 1 skipped (163)
+### webkit R1 (zoom): the lengths not divided by the zoom
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:448 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 159 passed | 1 skipped (163)
+### webkit R2 (zoom): 200dvh for 200%
+ × tests/search/search-view-window.browser.test.ts:456 > mx-search-view docked under a CSS zoom > should be two thirds of the window tall with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 161 passed | 1 skipped (163)
+### webkit R3 (zoom): currentCSSZoom for the measured width
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:437 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:448 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 159 passed | 1 skipped (163)
+### webkit R4 (two frames): one later read, in the next frame alone
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 161 passed | 1 skipped (163)
+### webkit R5 (where the page leaves the bar): no later read, a resize reads in its event
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 158 passed | 1 skipped (163)
+### webkit R6: no read in the next frames at an opening or a docking
+ × tests/search/search-view-window.browser.test.ts:404 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 160 passed | 1 skipped (163)
+### webkit R7 (at once): no read at once at a docking
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 161 passed | 1 skipped (163)
+### webkit R8 (at once): no read at once at an opening
+ Test Files  2 passed (2)
+      Tests  162 passed | 1 skipped (163)
+### webkit R9: no listener for the resize
+ × tests/search/search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:390 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 158 passed | 1 skipped (163)
+### webkit M6 (in place): showModal() on an open view reads
+ × tests/search/search-view-window.browser.test.ts:211 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 161 passed | 1 skipped (163)
+### webkit M7 (a fresh read): the element keeps its box between reads
+ Test Files  2 passed (2)
+      Tests  162 passed | 1 skipped (163)
+### webkit M11 (a hidden view): a view without a box is read
+ × tests/search/search-view-window.browser.test.ts:342 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 161 passed | 1 skipped (163)
+### webkit M12 (a removed view): the listener stays
+ × tests/search/search-view-window.browser.test.ts:354 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 161 passed | 1 skipped (163)
+### webkit M13 (two thirds): the division inside min()
+ Test Files  2 passed (2)
+      Tests  162 passed | 1 skipped (163)
+
+### R8 again, with test C of ../probes/recheck-probe.browser.test.ts.txt in place of the rows
+chromium: C | opened again after a scroll, read as showModal() returns | bar 600,150 | header 600,400 OFF
+firefox: C | opened again after a scroll, read as showModal() returns | bar 600,150 | header 600,400 OFF
+webkit: C | opened again after a scroll, read as showModal() returns | bar 600,150 | header 600,400 OFF

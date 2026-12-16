@@ -1,0 +1,334 @@
+Readings of placements that the stylesheet alone gives, for #770.
+Read 2026-12-15 at d6ff2dd99, which is origin/main, with the package's source unchanged.
+The probe is ../probes/css-candidates.browser.test.ts.txt. It was copied to packages/material-x/tests/search/ and run once per engine with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. The window is 1280x720 unless a line says otherwise.
+Boxes are x y width height, then "in" or the pixels past each side of the window (L, T, R, B). The names are the probe's CANDIDATES.
+"page +200" is the page scrolled by 200px with the view open.
+
+== chromium
+# Chrome/158.0.0.0 Safari/537.36
+supports max-block-size: stretch=true, max-block-size: -webkit-fill-available=true, max-block-size: -moz-available=false, position-try-fallbacks: --a=true, position-area: span-bottom=true, position-anchor: --a=true, inset-block-start: anchor(top)=true
+== shipped
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 388 100 424 240 OUT R112 | window back 388 100 424 240 in
+ltr above: bar 400 16 400 56; view 388 16 424 240 in; PAGE MOVED to 0 | 0 results 388 16 424 240 in | 30 results 388 16 424 480 in | page +200 388 -184 424 240 OUT T184 | page +900 388 -884 424 240 OUT T884 | page back 388 16 424 240 in | window 700x400 388 16 424 240 OUT R112 | window back 388 16 424 240 in
+ltr partly above: bar 400 -10 400 56; view 388 -10 424 240 OUT T10; PAGE MOVED to 26 | 0 results 388 -10 424 240 OUT T10 | 30 results 388 -10 424 480 OUT T10 | page +200 388 -210 424 240 OUT T210 | page +900 388 -910 424 240 OUT T910 | page back 388 -10 424 240 OUT T10 | window 700x400 388 -10 424 240 OUT T10R112 | window back 388 -10 424 240 OUT T10
+ltr below: bar 400 -828 400 56; view 388 -828 424 240 OUT T828; PAGE MOVED to 3328 | 0 results 388 -828 424 240 OUT T828 | 30 results 388 -828 424 480 OUT T828 | page +200 388 -828 424 240 OUT T828 | page +900 388 -828 424 240 OUT T828 | page back 388 -828 424 240 OUT T828 | window 700x400 388 -828 424 240 OUT T828R112 | window back 388 -828 424 240 OUT T828
+ltr middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -540 424 480 OUT T540 | page back 388 360 424 480 OUT B120 | window 700x400 388 360 424 266.7 OUT R112B226.7 | window back 388 360 424 480 OUT B120
+ltr scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -540 424 480 OUT T540 | page back 388 360 424 480 OUT B120 | window 700x400 388 360 424 266.7 OUT R112B226.7 | window back 388 360 424 480 OUT B120
+ltr bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 480 OUT B416 | page +200 388 456 424 240 in | page +900 388 -244 424 240 OUT T244 | page back 388 656 424 240 OUT B176 | window 700x400 388 656 424 240 OUT R112B496 | window back 388 656 424 240 OUT B176
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 656 424 480 OUT B416 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 480 OUT B416 | page +200 388 456 424 480 OUT B216 | page +900 388 -244 424 480 OUT T244 | page back 388 656 424 480 OUT B416 | window 700x400 388 656 424 266.7 OUT R112B522.7 | window back 388 656 424 480 OUT B416
+ltr 300 right: bar 972 100 300 56; view 942 100 360 240 OUT R22 | 0 results 942 100 360 240 OUT R22 | 30 results 942 100 360 480 OUT R22 | page +200 942 -100 360 240 OUT T100R22 | page +900 942 -800 360 240 OUT T800R22 | page back 942 100 360 240 OUT R22 | window 700x400 362 100 360 240 OUT R22 | window back 942 100 360 240 OUT R22
+ltr 300 left: bar 8 100 300 56; view -22 100 360 240 OUT L22 | 0 results -22 100 360 240 OUT L22 | 30 results -22 100 360 480 OUT L22 | page +200 -22 -100 360 240 OUT L22T100 | page +900 -22 -800 360 240 OUT L22T800 | page back -22 100 360 240 OUT L22 | window 700x400 -22 100 360 240 OUT L22 | window back -22 100 360 240 OUT L22
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 16 400 56; view 388 16 424 240 in; PAGE MOVED to 0
+rtl partly above: bar 400 -10 400 56; view 388 -10 424 240 OUT T10; PAGE MOVED to 26
+rtl below: bar 400 -828 400 56; view 388 -828 424 240 OUT T828; PAGE MOVED to 3328
+rtl middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 656 424 480 OUT B416
+rtl 300 right: bar 972 100 300 56; view 942 100 360 240 OUT R22
+rtl 300 left: bar 8 100 300 56; view -22 100 360 240 OUT L22
+== clamp
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 276 100 424 240 in | window back 388 100 424 240 in
+ltr above: bar 400 -1484 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 -200 424 240 OUT T200 | page +900 388 -900 424 240 OUT T900 | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr partly above: bar 400 -24 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 -200 424 240 OUT T200 | page +900 388 -900 424 240 OUT T900 | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr below: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -540 424 480 OUT T540 | page back 388 360 424 480 OUT B120 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 360 424 480 OUT B120
+ltr scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -540 424 480 OUT T540 | page back 388 360 424 480 OUT B120 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 360 424 480 OUT B120
+ltr bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 480 424 480 OUT B240 | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 280 424 480 OUT B40 | page +900 388 -420 424 480 OUT T420 | page back 388 480 424 480 OUT B240 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 480 424 480 OUT B240
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -100 360 240 OUT T100 | page +900 920 -800 360 240 OUT T800 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -100 360 240 OUT T100 | page +900 0 -800 360 240 OUT T800 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -1484 400 56; view 388 0 424 240 in
+rtl partly above: bar 400 -24 400 56; view 388 0 424 240 in
+rtl below: bar 400 2500 400 56; view 388 480 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl bottom: bar 400 656 400 56; view 388 480 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 480 424 480 OUT B240
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+== fallbacks
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 276 100 424 240 in | window back 388 100 424 240 in
+ltr above: bar 400 16 400 56; view 388 16 424 240 in; PAGE MOVED to 0 | 0 results 388 16 424 240 in | 30 results 388 16 424 480 in | page +200 388 -184 424 240 OUT T184 | page +900 388 -884 424 240 OUT T884 | page back 388 16 424 240 in | window 700x400 276 16 424 240 in | window back 388 16 424 240 in
+ltr partly above: bar 400 -10 400 56; view 388 -10 424 240 OUT T10; PAGE MOVED to 26 | 0 results 388 -10 424 240 OUT T10 | 30 results 388 -10 424 480 OUT T10 | page +200 388 -210 424 240 OUT T210 | page +900 388 -910 424 240 OUT T910 | page back 388 -10 424 240 OUT T10 | window 700x400 276 -10 424 240 OUT T10 | window back 388 -10 424 240 OUT T10
+ltr below: bar 400 2500 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 -200 424 240 OUT T200 | page +900 388 -900 424 240 OUT T900 | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 0 424 480 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 -200 424 480 OUT T200 | page +900 388 -900 424 480 OUT T900 | page back 388 0 424 480 in | window 700x400 276 0 424 266.7 in | window back 388 0 424 480 in
+ltr scrolled middle 30: bar 400 360 400 56; view 388 0 424 480 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 -200 424 480 OUT T200 | page +900 388 -900 424 480 OUT T900 | page back 388 0 424 480 in | window 700x400 276 0 424 266.7 in | window back 388 0 424 480 in
+ltr bottom: bar 400 656 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 -200 424 240 OUT T200 | page +900 388 -900 424 240 OUT T900 | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 0 424 480 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 -200 424 480 OUT T200 | page +900 388 -900 424 480 OUT T900 | page back 388 0 424 480 in | window 700x400 276 0 424 266.7 in | window back 388 0 424 480 in
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -100 360 240 OUT T100 | page +900 920 -800 360 240 OUT T800 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -100 360 240 OUT T100 | page +900 0 -800 360 240 OUT T800 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 16 400 56; view 388 16 424 240 in; PAGE MOVED to 0
+rtl partly above: bar 400 -10 400 56; view 388 -10 424 240 OUT T10; PAGE MOVED to 26
+rtl below: bar 400 2500 400 56; view 388 0 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 0 424 480 in
+rtl scrolled middle 30: bar 400 360 400 56; view 388 0 424 480 in
+rtl bottom: bar 400 656 400 56; view 388 0 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 0 424 480 in
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+== clampstretch
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 276 100 424 240 in | window back 388 100 424 240 in
+ltr above: bar 400 -1484 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 -200 424 240 OUT T200 | page +900 388 -900 424 240 OUT T900 | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr partly above: bar 400 -24 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 -200 424 240 OUT T200 | page +900 388 -900 424 240 OUT T900 | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr below: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -540 424 480 OUT T540 | page back 388 360 424 480 OUT B120 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 360 424 480 OUT B120
+ltr scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -540 424 480 OUT T540 | page back 388 360 424 480 OUT B120 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 360 424 480 OUT B120
+ltr bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 480 424 480 OUT B240 | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 280 424 480 OUT B40 | page +900 388 -420 424 480 OUT T420 | page back 388 480 424 480 OUT B240 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 480 424 480 OUT B240
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -100 360 240 OUT T100 | page +900 920 -800 360 240 OUT T800 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -100 360 240 OUT T100 | page +900 0 -800 360 240 OUT T800 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -1484 400 56; view 388 0 424 240 in
+rtl partly above: bar 400 -24 400 56; view 388 0 424 240 in
+rtl below: bar 400 2500 400 56; view 388 480 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl bottom: bar 400 656 400 56; view 388 480 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 480 424 480 OUT B240
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+== area
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 376 100 424 240 OUT R100 | window back 388 100 424 240 in
+ltr above: bar 400 16 400 56; view 388 16 424 240 in; PAGE MOVED to 0 | 0 results 388 16 424 240 in | 30 results 388 16 424 480 in | page +200 388 -184 424 240 OUT T184 | page +900 388 -884 424 240 OUT T884 | page back 388 16 424 240 in | window 700x400 376 16 424 240 OUT R100 | window back 388 16 424 240 in
+ltr partly above: bar 400 -10 400 56; view 388 -10 424 240 OUT T10; PAGE MOVED to 26 | 0 results 388 -10 424 240 OUT T10 | 30 results 388 -10 424 480 OUT T10 | page +200 388 -210 424 240 OUT T210 | page +900 388 -910 424 240 OUT T910 | page back 388 -10 424 240 OUT T10 | window 700x400 376 -10 424 240 OUT T10R100 | window back 388 -10 424 240 OUT T10
+ltr below: bar 400 -828 400 56; view 388 -828 424 240 OUT T828; PAGE MOVED to 3328 | 0 results 388 -828 424 240 OUT T828 | 30 results 388 -828 424 480 OUT T828 | page +200 388 -828 424 240 OUT T828 | page +900 388 -828 424 240 OUT T828 | page back 388 -828 424 240 OUT T828 | window 700x400 376 -828 424 240 OUT T828R100 | window back 388 -828 424 240 OUT T828
+ltr middle 30: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 160 424 360 in | page +900 388 -540 424 360 OUT T540 | page back 388 360 424 360 in | window 700x400 376 360 424 240 OUT R100B200 | window back 388 360 424 360 in
+ltr scrolled middle 30: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 160 424 360 in | page +900 388 -540 424 360 OUT T540 | page back 388 360 424 360 in | window 700x400 376 360 424 240 OUT R100B200 | window back 388 360 424 360 in
+ltr bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 240 OUT B176 | page +200 388 456 424 240 in | page +900 388 -244 424 240 OUT T244 | page back 388 656 424 240 OUT B176 | window 700x400 376 656 424 240 OUT R100B496 | window back 388 656 424 240 OUT B176
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 656 424 240 OUT B176 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 240 OUT B176 | page +200 388 456 424 240 in | page +900 388 -244 424 240 OUT T244 | page back 388 656 424 240 OUT B176 | window 700x400 376 656 424 240 OUT R100B496 | window back 388 656 424 240 OUT B176
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -100 360 240 OUT T100 | page +900 920 -800 360 240 OUT T800 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -100 360 240 OUT T100 | page +900 0 -800 360 240 OUT T800 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 16 400 56; view 388 16 424 240 in; PAGE MOVED to 0
+rtl partly above: bar 400 -10 400 56; view 388 -10 424 240 OUT T10; PAGE MOVED to 26
+rtl below: bar 400 -828 400 56; view 388 -828 424 240 OUT T828; PAGE MOVED to 3328
+rtl middle 30: bar 400 360 400 56; view 388 360 424 360 in
+rtl scrolled middle 30: bar 400 360 400 56; view 388 360 424 360 in
+rtl bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 656 424 240 OUT B176
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+
+== firefox
+# Firefox/159.0
+supports max-block-size: stretch=false, max-block-size: -webkit-fill-available=false, max-block-size: -moz-available=true, position-try-fallbacks: --a=true, position-area: span-bottom=true, position-anchor: --a=true, inset-block-start: anchor(top)=true
+== shipped
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 388 100 424 240 OUT R112 | window back 388 100 424 240 in
+ltr above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484 | 0 results 388 -1484 424 240 OUT T1484 | 30 results 388 -1484 424 480 OUT T1484 | page +200 388 -1684 424 240 OUT T1684 | page +900 388 -2384 424 240 OUT T2384 | page back 388 -1484 424 240 OUT T1484 | window 700x400 388 -1484 424 240 OUT T1484R112 | window back 388 -1484 424 240 OUT T1484
+ltr partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24 | 0 results 388 -24 424 240 OUT T24 | 30 results 388 -24 424 480 OUT T24 | page +200 388 -224 424 240 OUT T224 | page +900 388 -924 424 240 OUT T924 | page back 388 -24 424 240 OUT T24 | window 700x400 388 -24 424 240 OUT T24R112 | window back 388 -24 424 240 OUT T24
+ltr below: bar 400 2500 400 56; view 388 2500 424 240 OUT B2020 | 0 results 388 2500 424 240 OUT B2020 | 30 results 388 2500 424 480 OUT B2260 | page +200 388 2300 424 240 OUT B1820 | page +900 388 1600 424 240 OUT B1120 | page back 388 2500 424 240 OUT B2020 | window 700x400 388 2500 424 240 OUT R112B2340 | window back 388 2500 424 240 OUT B2020
+ltr middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -540 424 480 OUT T540 | page back 388 360 424 480 OUT B120 | window 700x400 388 360 424 266.7 OUT R112B226.7 | window back 388 360 424 480 OUT B120
+ltr scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -540 424 480 OUT T540 | page back 388 360 424 480 OUT B120 | window 700x400 388 360 424 266.7 OUT R112B226.7 | window back 388 360 424 480 OUT B120
+ltr bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 480 OUT B416 | page +200 388 456 424 240 in | page +900 388 -244 424 240 OUT T244 | page back 388 656 424 240 OUT B176 | window 700x400 388 656 424 240 OUT R112B496 | window back 388 656 424 240 OUT B176
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 656 424 480 OUT B416 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 480 OUT B416 | page +200 388 456 424 480 OUT B216 | page +900 388 -244 424 480 OUT T244 | page back 388 656 424 480 OUT B416 | window 700x400 388 656 424 266.7 OUT R112B522.7 | window back 388 656 424 480 OUT B416
+ltr 300 right: bar 972 100 300 56; view 942 100 360 240 OUT R22 | 0 results 942 100 360 240 OUT R22 | 30 results 942 100 360 480 OUT R22 | page +200 942 -100 360 240 OUT T100R22 | page +900 942 -800 360 240 OUT T800R22 | page back 942 100 360 240 OUT R22 | window 700x400 362 100 360 240 OUT R22 | window back 942 100 360 240 OUT R22
+ltr 300 left: bar 8 100 300 56; view -22 100 360 240 OUT L22 | 0 results -22 100 360 240 OUT L22 | 30 results -22 100 360 480 OUT L22 | page +200 -22 -100 360 240 OUT L22T100 | page +900 -22 -800 360 240 OUT L22T800 | page back -22 100 360 240 OUT L22 | window 700x400 -22 100 360 240 OUT L22 | window back -22 100 360 240 OUT L22
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484
+rtl partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24
+rtl below: bar 400 2500 400 56; view 388 2500 424 240 OUT B2020
+rtl middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 656 424 480 OUT B416
+rtl 300 right: bar 972 100 300 56; view 942 100 360 240 OUT R22
+rtl 300 left: bar 8 100 300 56; view -22 100 360 240 OUT L22
+== clamp
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 276 100 424 240 in | window back 388 100 424 240 in
+ltr above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484 | 0 results 388 -1484 424 240 OUT T1484 | 30 results 388 -1484 424 480 OUT T1484 | page +200 388 -1684 424 240 OUT T1684 | page +900 388 -2384 424 240 OUT T2384 | page back 388 -1484 424 240 OUT T1484 | window 700x400 276 -1484 424 240 OUT T1484 | window back 388 -1484 424 240 OUT T1484
+ltr partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24 | 0 results 388 -24 424 240 OUT T24 | 30 results 388 -24 424 480 OUT T24 | page +200 388 -224 424 240 OUT T224 | page +900 388 -924 424 240 OUT T924 | page back 388 -24 424 240 OUT T24 | window 700x400 276 -24 424 240 OUT T24 | window back 388 -24 424 240 OUT T24
+ltr below: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -540 424 480 OUT T540 | page back 388 360 424 480 OUT B120 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 360 424 480 OUT B120
+ltr scrolled middle 30: bar 400 360 400 56; view 388 -1020 424 480 OUT T1020 | 0 results 388 -1020 424 240 OUT T1020 | 30 results 388 -1020 424 480 OUT T1020 | page +200 388 -1220 424 480 OUT T1220 | page +900 388 -1920 424 480 OUT T1920 | page back 388 -1020 424 480 OUT T1020 | window 700x400 276 -1340 424 266.7 OUT T1340 | window back 388 -1020 424 480 OUT T1020
+ltr bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 -1020 424 480 OUT T1020 | 0 results 388 -1020 424 240 OUT T1020 | 30 results 388 -1020 424 480 OUT T1020 | page +200 388 -1220 424 480 OUT T1220 | page +900 388 -1920 424 480 OUT T1920 | page back 388 -1020 424 480 OUT T1020 | window 700x400 276 -1340 424 266.7 OUT T1340 | window back 388 -1020 424 480 OUT T1020
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -100 360 240 OUT T100 | page +900 920 -800 360 240 OUT T800 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -100 360 240 OUT T100 | page +900 0 -800 360 240 OUT T800 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484
+rtl partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24
+rtl below: bar 400 2500 400 56; view 388 480 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl scrolled middle 30: bar 400 360 400 56; view 388 -1020 424 480 OUT T1020
+rtl bottom: bar 400 656 400 56; view 388 480 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 -1020 424 480 OUT T1020
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+== fallbacks
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 276 100 424 240 in | window back 388 100 424 240 in
+ltr above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484 | 0 results 388 -1484 424 240 OUT T1484 | 30 results 388 -1484 424 480 OUT T1484 | page +200 388 -1684 424 240 OUT T1684 | page +900 388 -2384 424 240 OUT T2384 | page back 388 -1484 424 240 OUT T1484 | window 700x400 276 -1484 424 240 OUT T1484 | window back 388 -1484 424 240 OUT T1484
+ltr partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24 | 0 results 388 -24 424 240 OUT T24 | 30 results 388 -24 424 480 OUT T24 | page +200 388 -224 424 240 OUT T224 | page +900 388 -924 424 240 OUT T924 | page back 388 -24 424 240 OUT T24 | window 700x400 276 -24 424 240 OUT T24 | window back 388 -24 424 240 OUT T24
+ltr below: bar 400 2500 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 0 424 480 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 480 in | page +900 388 0 424 480 in | page back 388 0 424 480 in | window 700x400 276 0 424 266.7 in | window back 388 0 424 480 in
+ltr scrolled middle 30: bar 400 360 400 56; view 388 0 424 480 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 480 in | page +900 388 0 424 480 in | page back 388 0 424 480 in | window 700x400 276 0 424 266.7 in | window back 388 0 424 480 in
+ltr bottom: bar 400 656 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 0 424 480 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 480 in | page +900 388 0 424 480 in | page back 388 0 424 480 in | window 700x400 276 0 424 266.7 in | window back 388 0 424 480 in
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -100 360 240 OUT T100 | page +900 920 -800 360 240 OUT T800 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -100 360 240 OUT T100 | page +900 0 -800 360 240 OUT T800 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484
+rtl partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24
+rtl below: bar 400 2500 400 56; view 388 0 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 0 424 480 in
+rtl scrolled middle 30: bar 400 360 400 56; view 388 0 424 480 in
+rtl bottom: bar 400 656 400 56; view 388 0 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 0 424 480 in
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+== clampstretch
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 276 100 424 240 in | window back 388 100 424 240 in
+ltr above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484 | 0 results 388 -1484 424 240 OUT T1484 | 30 results 388 -1484 424 480 OUT T1484 | page +200 388 -1684 424 240 OUT T1684 | page +900 388 -2384 424 240 OUT T2384 | page back 388 -1484 424 240 OUT T1484 | window 700x400 276 -1484 424 240 OUT T1484 | window back 388 -1484 424 240 OUT T1484
+ltr partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24 | 0 results 388 -24 424 240 OUT T24 | 30 results 388 -24 424 480 OUT T24 | page +200 388 -224 424 240 OUT T224 | page +900 388 -924 424 240 OUT T924 | page back 388 -24 424 240 OUT T24 | window 700x400 276 -24 424 240 OUT T24 | window back 388 -24 424 240 OUT T24
+ltr below: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 240 424 480 in | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 240 424 480 in | 0 results 388 360 424 240 in | 30 results 388 240 424 480 in | page +200 388 40 424 480 in | page +900 388 -660 424 480 OUT T660 | page back 388 240 424 480 in | window 700x400 276 133.3 424 266.7 in | window back 388 240 424 480 in
+ltr scrolled middle 30: bar 400 360 400 56; view 388 -1260 424 480 OUT T1260 | 0 results 388 -1020 424 240 OUT T1020 | 30 results 388 -1260 424 480 OUT T1260 | page +200 388 -1460 424 480 OUT T1460 | page +900 388 -2160 424 480 OUT T2160 | page back 388 -1260 424 480 OUT T1260 | window 700x400 276 -1366.7 424 266.7 OUT T1366.7 | window back 388 -1260 424 480 OUT T1260
+ltr bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 240 424 480 in | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 -1260 424 480 OUT T1260 | 0 results 388 -1020 424 240 OUT T1020 | 30 results 388 -1260 424 480 OUT T1260 | page +200 388 -1460 424 480 OUT T1460 | page +900 388 -2160 424 480 OUT T2160 | page back 388 -1260 424 480 OUT T1260 | window 700x400 276 -1366.7 424 266.7 OUT T1366.7 | window back 388 -1260 424 480 OUT T1260
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -100 360 240 OUT T100 | page +900 920 -800 360 240 OUT T800 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -100 360 240 OUT T100 | page +900 0 -800 360 240 OUT T800 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484
+rtl partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24
+rtl below: bar 400 2500 400 56; view 388 480 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 240 424 480 in
+rtl scrolled middle 30: bar 400 360 400 56; view 388 -1260 424 480 OUT T1260
+rtl bottom: bar 400 656 400 56; view 388 480 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 -1260 424 480 OUT T1260
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+== area
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -100 424 240 OUT T100 | page +900 388 -800 424 240 OUT T800 | page back 388 100 424 240 in | window 700x400 376 100 424 240 OUT R100 | window back 388 100 424 240 in
+ltr above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484 | 0 results 388 -1484 424 240 OUT T1484 | 30 results 388 -1484 424 480 OUT T1484 | page +200 388 -1684 424 240 OUT T1684 | page +900 388 -2384 424 240 OUT T2384 | page back 388 -1484 424 240 OUT T1484 | window 700x400 276 0 424 240 in | window back 388 -1484 424 240 OUT T1484
+ltr partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24 | 0 results 388 -24 424 240 OUT T24 | 30 results 388 -24 424 480 OUT T24 | page +200 388 -224 424 240 OUT T224 | page +900 388 -924 424 240 OUT T924 | page back 388 -24 424 240 OUT T24 | window 700x400 276 0 424 240 in | window back 388 -24 424 240 OUT T24
+ltr below: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 160 424 360 in | page +900 388 -540 424 360 OUT T540 | page back 388 360 424 360 in | window 700x400 276 160 424 240 in | window back 388 360 424 360 in
+ltr scrolled middle 30: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 160 424 360 in | page +900 388 -540 424 360 OUT T540 | page back 388 360 424 360 in | window 700x400 276 160 424 240 in | window back 388 360 424 360 in
+ltr bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 240 in | page +200 388 280 424 240 in | page +900 388 -420 424 240 OUT T420 | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -100 360 240 OUT T100 | page +900 920 -800 360 240 OUT T800 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -100 360 240 OUT T100 | page +900 0 -800 360 240 OUT T800 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -1484 400 56; view 388 -1484 424 240 OUT T1484
+rtl partly above: bar 400 -24 400 56; view 388 -24 424 240 OUT T24
+rtl below: bar 400 2500 400 56; view 388 480 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 360 424 360 in
+rtl scrolled middle 30: bar 400 360 400 56; view 388 360 424 360 in
+rtl bottom: bar 400 656 400 56; view 388 480 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 480 424 240 in
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+
+== webkit
+# Version/27.2 Safari/605.1.15
+supports max-block-size: stretch=true, max-block-size: -webkit-fill-available=true, max-block-size: -moz-available=false, position-try-fallbacks: --a=true, position-area: span-bottom=true, position-anchor: --a=true, inset-block-start: anchor(top)=true
+== shipped
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -18 424 240 OUT T18 | page +900 388 -18 424 240 OUT T18 | page back 388 100 424 240 in | window 700x400 388 100 424 240 OUT R112 | window back 388 100 424 240 in
+ltr above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34 | 0 results 388 -18 424 240 OUT T18 | 30 results 388 -18 424 480 OUT T18 | page +200 388 -18 424 240 OUT T18 | page +900 388 -18 424 240 OUT T18 | page back 388 -18 424 240 OUT T18 | window 700x400 388 -18 424 240 OUT T18R112 | window back 388 -18 424 240 OUT T18
+ltr partly above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34 | 0 results 388 -18 424 240 OUT T18 | 30 results 388 -18 424 480 OUT T18 | page +200 388 -18 424 240 OUT T18 | page +900 388 -18 424 240 OUT T18 | page back 388 -18 424 240 OUT T18 | window 700x400 388 -18 424 240 OUT T18R112 | window back 388 -18 424 240 OUT T18
+ltr below: bar 400 682 400 56; view 388 682 424 240 OUT B202; PAGE MOVED to 1818 | 0 results 388 682 424 240 OUT B202 | 30 results 388 682 424 480 OUT B442 | page +200 388 482 424 240 OUT B2 | page +900 388 -18 424 240 OUT T18 | page back 388 682 424 240 OUT B202 | window 700x400 388 362 424 240 OUT R112B202 | window back 388 362 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -18 424 480 OUT T18 | page back 388 360 424 480 OUT B120 | window 700x400 388 360 424 266.7 OUT R112B226.7 | window back 388 360 424 480 OUT B120
+ltr scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 -18 424 480 OUT T18 | page back 388 360 424 480 OUT B120 | window 700x400 388 360 424 266.7 OUT R112B226.7 | window back 388 360 424 480 OUT B120
+ltr bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 480 OUT B416 | page +200 388 456 424 240 in | page +900 388 -18 424 240 OUT T18 | page back 388 656 424 240 OUT B176 | window 700x400 388 362 424 240 OUT R112B202 | window back 388 362 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 656 424 480 OUT B416 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 480 OUT B416 | page +200 388 456 424 480 OUT B216 | page +900 388 -18 424 480 OUT T18 | page back 388 656 424 480 OUT B416 | window 700x400 388 362 424 266.7 OUT R112B228.7 | window back 388 362 424 480 OUT B122
+ltr 300 right: bar 972 100 300 56; view 942 100 360 240 OUT R22 | 0 results 942 100 360 240 OUT R22 | 30 results 942 100 360 480 OUT R22 | page +200 942 -18 360 240 OUT T18R22 | page +900 942 -18 360 240 OUT T18R22 | page back 942 100 360 240 OUT R22 | window 700x400 362 100 360 240 OUT R22 | window back 942 100 360 240 OUT R22
+ltr 300 left: bar 8 100 300 56; view -22 100 360 240 OUT L22 | 0 results -22 100 360 240 OUT L22 | 30 results -22 100 360 480 OUT L22 | page +200 -22 -18 360 240 OUT L22T18 | page +900 -22 -18 360 240 OUT L22T18 | page back -22 100 360 240 OUT L22 | window 700x400 -22 100 360 240 OUT L22 | window back -22 100 360 240 OUT L22
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34
+rtl partly above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34
+rtl below: bar 400 682 400 56; view 388 682 424 240 OUT B202; PAGE MOVED to 1818
+rtl middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 656 424 480 OUT B416
+rtl 300 right: bar 972 100 300 56; view 942 100 360 240 OUT R22
+rtl 300 left: bar 8 100 300 56; view -22 100 360 240 OUT L22
+== clamp
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 100 424 240 in | window 700x400 276 100 424 240 in | window back 388 100 424 240 in
+ltr above: bar 400 -1484 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr partly above: bar 400 -24 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr below: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 0 424 480 in | page back 388 360 424 480 OUT B120 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 360 424 480 OUT B120
+ltr scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120 | 0 results 388 360 424 240 in | 30 results 388 360 424 480 OUT B120 | page +200 388 160 424 480 in | page +900 388 0 424 480 in | page back 388 360 424 480 OUT B120 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 360 424 480 OUT B120
+ltr bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 456 424 240 in | page +900 388 0 424 240 in | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 480 424 480 OUT B240 | 0 results 388 480 424 240 in | 30 results 388 480 424 480 OUT B240 | page +200 388 456 424 480 OUT B216 | page +900 388 0 424 480 in | page back 388 480 424 480 OUT B240 | window 700x400 276 160 424 266.7 OUT B26.7 | window back 388 480 424 480 OUT B240
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 0 360 240 in | page +900 920 0 360 240 in | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 0 360 240 in | page +900 0 0 360 240 in | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -1484 400 56; view 388 0 424 240 in
+rtl partly above: bar 400 -24 400 56; view 388 0 424 240 in
+rtl below: bar 400 2500 400 56; view 388 480 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl scrolled middle 30: bar 400 360 400 56; view 388 360 424 480 OUT B120
+rtl bottom: bar 400 656 400 56; view 388 480 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 480 424 480 OUT B240
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+== fallbacks
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -18 424 240 OUT T18 | page +900 388 -18 424 240 OUT T18 | page back 388 100 424 240 in | window 700x400 276 100 424 240 in | window back 388 100 424 240 in
+ltr above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34 | 0 results 388 -18 424 240 OUT T18 | 30 results 388 -18 424 480 OUT T18 | page +200 388 -18 424 240 OUT T18 | page +900 388 -18 424 240 OUT T18 | page back 388 -18 424 240 OUT T18 | window 700x400 276 -18 424 240 OUT T18 | window back 388 -18 424 240 OUT T18
+ltr partly above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34 | 0 results 388 -18 424 240 OUT T18 | 30 results 388 -18 424 480 OUT T18 | page +200 388 -18 424 240 OUT T18 | page +900 388 -18 424 240 OUT T18 | page back 388 -18 424 240 OUT T18 | window 700x400 276 -18 424 240 OUT T18 | window back 388 -18 424 240 OUT T18
+ltr below: bar 400 2500 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 0 424 480 in | 0 results 388 360 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 480 in | page +900 388 0 424 480 in | page back 388 0 424 480 in | window 700x400 276 0 424 266.7 in | window back 388 0 424 480 in
+ltr scrolled middle 30: bar 400 360 400 56; view 388 0 424 480 in | 0 results 388 360 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 480 in | page +900 388 0 424 480 in | page back 388 0 424 480 in | window 700x400 276 0 424 266.7 in | window back 388 0 424 480 in
+ltr bottom: bar 400 656 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 0 424 480 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 480 in | page +900 388 0 424 480 in | page back 388 0 424 480 in | window 700x400 276 0 424 266.7 in | window back 388 0 424 480 in
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -18 360 240 OUT T18 | page +900 920 -18 360 240 OUT T18 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -18 360 240 OUT T18 | page +900 0 -18 360 240 OUT T18 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34
+rtl partly above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34
+rtl below: bar 400 2500 400 56; view 388 0 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 0 424 480 in
+rtl scrolled middle 30: bar 400 360 400 56; view 388 0 424 480 in
+rtl bottom: bar 400 656 400 56; view 388 0 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 0 424 480 in
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+== clampstretch
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 100 424 240 in | window 700x400 276 100 424 240 in | window back 388 100 424 240 in
+ltr above: bar 400 -1484 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr partly above: bar 400 -24 400 56; view 388 0 424 240 in | 0 results 388 0 424 240 in | 30 results 388 0 424 480 in | page +200 388 0 424 240 in | page +900 388 0 424 240 in | page back 388 0 424 240 in | window 700x400 276 0 424 240 in | window back 388 0 424 240 in
+ltr below: bar 400 2500 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 240 424 480 in | page +200 388 480 424 240 in | page +900 388 480 424 240 in | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 240 424 480 in | 0 results 388 360 424 240 in | 30 results 388 240 424 480 in | page +200 388 160 424 480 in | page +900 388 0 424 480 in | page back 388 240 424 480 in | window 700x400 276 133.3 424 266.7 in | window back 388 240 424 480 in
+ltr scrolled middle 30: bar 400 360 400 56; view 388 240 424 480 in | 0 results 388 360 424 240 in | 30 results 388 240 424 480 in | page +200 388 160 424 480 in | page +900 388 0 424 480 in | page back 388 240 424 480 in | window 700x400 276 133.3 424 266.7 in | window back 388 240 424 480 in
+ltr bottom: bar 400 656 400 56; view 388 480 424 240 in | 0 results 388 480 424 240 in | 30 results 388 240 424 480 in | page +200 388 456 424 240 in | page +900 388 0 424 240 in | page back 388 480 424 240 in | window 700x400 276 160 424 240 in | window back 388 480 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 240 424 480 in | 0 results 388 480 424 240 in | 30 results 388 240 424 480 in | page +200 388 240 424 480 in | page +900 388 0 424 480 in | page back 388 240 424 480 in | window 700x400 276 133.3 424 266.7 in | window back 388 240 424 480 in
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 0 360 240 in | page +900 920 0 360 240 in | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 0 360 240 in | page +900 0 0 360 240 in | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -1484 400 56; view 388 0 424 240 in
+rtl partly above: bar 400 -24 400 56; view 388 0 424 240 in
+rtl below: bar 400 2500 400 56; view 388 480 424 240 in
+rtl middle 30: bar 400 360 400 56; view 388 240 424 480 in
+rtl scrolled middle 30: bar 400 360 400 56; view 388 240 424 480 in
+rtl bottom: bar 400 656 400 56; view 388 480 424 240 in
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 240 424 480 in
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in
+== area
+ltr in view: bar 400 100 400 56; view 388 100 424 240 in | 0 results 388 100 424 240 in | 30 results 388 100 424 480 in | page +200 388 -18 424 240 OUT T18 | page +900 388 -18 424 240 OUT T18 | page back 388 100 424 240 in | window 700x400 376 100 424 240 OUT R100 | window back 388 100 424 240 in
+ltr above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34 | 0 results 388 -18 424 240 OUT T18 | 30 results 388 -18 424 480 OUT T18 | page +200 388 -18 424 240 OUT T18 | page +900 388 -18 424 240 OUT T18 | page back 388 -18 424 240 OUT T18 | window 700x400 376 -18 424 240 OUT T18R100 | window back 388 -18 424 240 OUT T18
+ltr partly above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34 | 0 results 388 -18 424 240 OUT T18 | 30 results 388 -18 424 480 OUT T18 | page +200 388 -18 424 240 OUT T18 | page +900 388 -18 424 240 OUT T18 | page back 388 -18 424 240 OUT T18 | window 700x400 376 -18 424 240 OUT T18R100 | window back 388 -18 424 240 OUT T18
+ltr below: bar 400 682 400 56; view 388 682 424 240 OUT B202; PAGE MOVED to 1818 | 0 results 388 682 424 240 OUT B202 | 30 results 388 682 424 240 OUT B202 | page +200 388 482 424 240 OUT B2 | page +900 388 -18 424 240 OUT T18 | page back 388 682 424 240 OUT B202 | window 700x400 376 362 424 240 OUT R100B202 | window back 388 362 424 240 in
+ltr middle 30: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 160 424 480 in | page +900 388 -18 424 480 OUT T18 | page back 388 360 424 360 in | window 700x400 376 360 424 240 OUT R100B200 | window back 388 360 424 360 in
+ltr scrolled middle 30: bar 400 360 400 56; view 388 360 424 360 in | 0 results 388 360 424 240 in | 30 results 388 360 424 360 in | page +200 388 160 424 480 in | page +900 388 -18 424 480 OUT T18 | page back 388 360 424 360 in | window 700x400 376 360 424 240 OUT R100B200 | window back 388 360 424 360 in
+ltr bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 240 OUT B176 | page +200 388 456 424 240 in | page +900 388 -18 424 240 OUT T18 | page back 388 656 424 240 OUT B176 | window 700x400 376 362 424 240 OUT R100B202 | window back 388 362 424 240 in
+ltr scrolled bottom 30: bar 400 656 400 56; view 388 656 424 240 OUT B176 | 0 results 388 656 424 240 OUT B176 | 30 results 388 656 424 240 OUT B176 | page +200 388 456 424 264 in | page +900 388 -18 424 480 OUT T18 | page back 388 656 424 240 OUT B176 | window 700x400 376 362 424 240 OUT R100B202 | window back 388 362 424 358 in
+ltr 300 right: bar 972 100 300 56; view 920 100 360 240 in | 0 results 920 100 360 240 in | 30 results 920 100 360 480 in | page +200 920 -18 360 240 OUT T18 | page +900 920 -18 360 240 OUT T18 | page back 920 100 360 240 in | window 700x400 340 100 360 240 in | window back 920 100 360 240 in
+ltr 300 left: bar 8 100 300 56; view 0 100 360 240 in | 0 results 0 100 360 240 in | 30 results 0 100 360 480 in | page +200 0 -18 360 240 OUT T18 | page +900 0 -18 360 240 OUT T18 | page back 0 100 360 240 in | window 700x400 0 100 360 240 in | window back 0 100 360 240 in
+rtl in view: bar 400 100 400 56; view 388 100 424 240 in
+rtl above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34
+rtl partly above: bar 400 -18 400 56; view 388 -18 424 240 OUT T18; PAGE MOVED to 34
+rtl below: bar 400 682 400 56; view 388 682 424 240 OUT B202; PAGE MOVED to 1818
+rtl middle 30: bar 400 360 400 56; view 388 360 424 360 in
+rtl scrolled middle 30: bar 400 360 400 56; view 388 360 424 360 in
+rtl bottom: bar 400 656 400 56; view 388 656 424 240 OUT B176
+rtl scrolled bottom 30: bar 400 656 400 56; view 388 656 424 240 OUT B176
+rtl 300 right: bar 972 100 300 56; view 920 100 360 240 in
+rtl 300 left: bar 8 100 300 56; view 0 100 360 240 in

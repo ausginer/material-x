@@ -1,0 +1,166 @@
+######## chromium
+vitest run -c vitest.config.ts tests/zz-docs-proof.browser.test.ts --silent=false
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+stdout | tests/zz-docs-proof.browser.test.ts:111 > the last case of property 4 without its mechanism
+== chromium, activations with no pointer and no key
+menu.mdx, its own markup, mx-button | as documented | click() while open: closed | click() after a second press closed it: open
+menu.mdx, its own markup, mx-button | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+menu.mdx, its own markup, mx-button | without the reset | click() while open: closed | click() after a second press closed it: closed
+menu.mdx, mx-icon-button | as documented | click() while open: closed | click() after a second press closed it: open
+menu.mdx, mx-icon-button | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+menu.mdx, mx-icon-button | without the reset | click() while open: closed | click() after a second press closed it: closed
+menu.ts JSDoc, mx-button | as documented | click() while open: closed | click() after a second press closed it: open
+menu.ts JSDoc, mx-button | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+menu.ts JSDoc, mx-button | without the reset | click() while open: closed | click() after a second press closed it: closed
+assist-chip.mdx | as documented | click() while open: closed | click() after a second press closed it: open
+assist-chip.mdx | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+assist-chip.mdx | without the reset | click() while open: closed | click() after a second press closed it: closed
+split-button.mdx | as documented | click() while open: closed, expanded false | click() after a second press closed it: open
+split-button.mdx | showPopover in place of togglePopover | click() while open: open, expanded true | click() after a second press closed it: open
+split-button.mdx | without the reset | click() while open: closed, expanded false | click() after a second press closed it: closed
+stdout | tests/zz-docs-proof.browser.test.ts:135 > an anchor in the flow that the page displaces
+== chromium, an anchor in the flow
+mx-tooltip | on the anchor: position: relative | tooltip: gap 5px above, centre off 0
+mx-tooltip | on the anchor: position: relative; top: 8px | tooltip: gap 13px above, centre off 0
+mx-tooltip | on the anchor: position: relative; top: 40px; left: 60px | tooltip: gap 44px above, centre off -60
+mx-tooltip | on the anchor: transform: translate(60px, 40px) | tooltip: gap 44px above, centre off -60
+mx-tooltip | on the anchor: margin: 40px 0 0 60px | tooltip: gap 44px above, centre off -30
+mx-rich-tooltip | on the anchor: position: relative | tooltip: gap 5px below, centre off 81
+mx-rich-tooltip | on the anchor: position: relative; top: 8px | tooltip: gap 3px beside, centre off 81
+mx-rich-tooltip | on the anchor: position: relative; top: 40px; left: 60px | tooltip: gap -29px beside, centre off 21
+mx-rich-tooltip | on the anchor: transform: translate(60px, 40px) | tooltip: gap -29px beside, centre off 21
+mx-rich-tooltip | on the anchor: margin: 40px 0 0 60px | tooltip: gap 4px below, centre off 81
+stdout | tests/zz-docs-proof.browser.test.ts:151 > an icon button in a tooltip that opens a menu
+== chromium, an icon button in a tooltip
+mx-tooltip | 25px | tooltip open | press 1 open, menu top - part bottom 0, left - left 0, right - right 66 | press 2 closed | press 3 open | Escape closed | Enter open
+mx-rich-tooltip | 25px | tooltip open | press 1 open, menu top - part bottom 0, left - left 0, right - right 66 | press 2 closed | press 3 open | Escape closed | Enter open
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Error ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+ ❯ show src/tooltip/useTooltipBehavior.ts:105:13
+ ❯ Tooltip.<anonymous> src/tooltip/useTooltipBehavior.ts:210:7
+This error originated in "tests/zz-docs-proof.browser.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "an icon button in a tooltip that opens a menu". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Error ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+ ❯ show src/tooltip/useTooltipBehavior.ts:105:13
+ ❯ RichTooltip.<anonymous> src/tooltip/useTooltipBehavior.ts:210:7
+This error originated in "tests/zz-docs-proof.browser.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "an icon button in a tooltip that opens a menu". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+     Errors  2 errors
+   Start at  07:00:28
+   Duration  17.36s (tests 92%, import 5%, worker 2%, setup 1%)
+error: recipe `test` failed on line 73 with exit code 1
+
+######## firefox
+vitest run -c vitest.config.ts tests/zz-docs-proof.browser.test.ts --silent=false
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+stdout | tests/zz-docs-proof.browser.test.ts:111 > the last case of property 4 without its mechanism
+== firefox, activations with no pointer and no key
+menu.mdx, its own markup, mx-button | as documented | click() while open: closed | click() after a second press closed it: open
+menu.mdx, its own markup, mx-button | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+menu.mdx, its own markup, mx-button | without the reset | click() while open: closed | click() after a second press closed it: closed
+menu.mdx, mx-icon-button | as documented | click() while open: closed | click() after a second press closed it: open
+menu.mdx, mx-icon-button | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+menu.mdx, mx-icon-button | without the reset | click() while open: closed | click() after a second press closed it: closed
+menu.ts JSDoc, mx-button | as documented | click() while open: closed | click() after a second press closed it: open
+menu.ts JSDoc, mx-button | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+menu.ts JSDoc, mx-button | without the reset | click() while open: closed | click() after a second press closed it: closed
+assist-chip.mdx | as documented | click() while open: closed | click() after a second press closed it: open
+assist-chip.mdx | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+assist-chip.mdx | without the reset | click() while open: closed | click() after a second press closed it: closed
+split-button.mdx | as documented | click() while open: closed, expanded false | click() after a second press closed it: open
+split-button.mdx | showPopover in place of togglePopover | click() while open: open, expanded true | click() after a second press closed it: open
+split-button.mdx | without the reset | click() while open: closed, expanded false | click() after a second press closed it: closed
+stdout | tests/zz-docs-proof.browser.test.ts:135 > an anchor in the flow that the page displaces
+== firefox, an anchor in the flow
+mx-tooltip | on the anchor: position: relative | tooltip: gap 4px above, centre off 0
+mx-tooltip | on the anchor: position: relative; top: 8px | tooltip: gap 12px above, centre off 0
+mx-tooltip | on the anchor: position: relative; top: 40px; left: 60px | tooltip: gap 44px above, centre off -60
+mx-tooltip | on the anchor: transform: translate(60px, 40px) | tooltip: gap 44px above, centre off -60
+mx-tooltip | on the anchor: margin: 40px 0 0 60px | tooltip: gap 44px above, centre off -30
+mx-rich-tooltip | on the anchor: position: relative | tooltip: gap 5px below, centre off 78
+mx-rich-tooltip | on the anchor: position: relative; top: 8px | tooltip: gap 2px beside, centre off 78
+mx-rich-tooltip | on the anchor: position: relative; top: 40px; left: 60px | tooltip: gap -30px beside, centre off 18
+mx-rich-tooltip | on the anchor: transform: translate(60px, 40px) | tooltip: gap -30px beside, centre off 18
+mx-rich-tooltip | on the anchor: margin: 40px 0 0 60px | tooltip: gap 5px below, centre off 78
+stdout | tests/zz-docs-proof.browser.test.ts:151 > an icon button in a tooltip that opens a menu
+== firefox, an icon button in a tooltip
+mx-tooltip | 25px | tooltip open | press 1 open, menu top - part bottom 0, left - left 0, right - right 66 | press 2 closed | press 3 open | Escape closed | Enter open
+mx-rich-tooltip | 25px | tooltip open | press 1 open, menu top - part bottom 0, left - left 0, right - right 66 | press 2 closed | press 3 open | Escape closed | Enter open
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  07:00:47
+   Duration  17.69s (tests 90%, import 6%, worker 3%, setup 1%)
+
+######## webkit
+vitest run -c vitest.config.ts tests/zz-docs-proof.browser.test.ts --silent=false
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+stdout | tests/zz-docs-proof.browser.test.ts:111 > the last case of property 4 without its mechanism
+== webkit, activations with no pointer and no key
+menu.mdx, its own markup, mx-button | as documented | click() while open: closed | click() after a second press closed it: open
+menu.mdx, its own markup, mx-button | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+menu.mdx, its own markup, mx-button | without the reset | click() while open: closed | click() after a second press closed it: closed
+menu.mdx, mx-icon-button | as documented | click() while open: closed | click() after a second press closed it: open
+menu.mdx, mx-icon-button | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+menu.mdx, mx-icon-button | without the reset | click() while open: closed | click() after a second press closed it: closed
+menu.ts JSDoc, mx-button | as documented | click() while open: closed | click() after a second press closed it: open
+menu.ts JSDoc, mx-button | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+menu.ts JSDoc, mx-button | without the reset | click() while open: closed | click() after a second press closed it: closed
+assist-chip.mdx | as documented | click() while open: closed | click() after a second press closed it: open
+assist-chip.mdx | showPopover in place of togglePopover | click() while open: open | click() after a second press closed it: open
+assist-chip.mdx | without the reset | click() while open: closed | click() after a second press closed it: closed
+split-button.mdx | as documented | click() while open: closed, expanded false | click() after a second press closed it: open
+split-button.mdx | showPopover in place of togglePopover | click() while open: open, expanded true | click() after a second press closed it: open
+split-button.mdx | without the reset | click() while open: closed, expanded false | click() after a second press closed it: closed
+stdout | tests/zz-docs-proof.browser.test.ts:135 > an anchor in the flow that the page displaces
+== webkit, an anchor in the flow
+mx-tooltip | on the anchor: position: relative | tooltip: gap 4px above, centre off 0
+mx-tooltip | on the anchor: position: relative; top: 8px | tooltip: gap 12px above, centre off 0
+mx-tooltip | on the anchor: position: relative; top: 40px; left: 60px | tooltip: gap 44px above, centre off -60
+mx-tooltip | on the anchor: transform: translate(60px, 40px) | tooltip: gap 44px above, centre off -60
+mx-tooltip | on the anchor: margin: 40px 0 0 60px | tooltip: gap 44px above, centre off -30
+mx-rich-tooltip | on the anchor: position: relative | tooltip: gap 4px below, centre off 83
+mx-rich-tooltip | on the anchor: position: relative; top: 8px | tooltip: gap 1px beside, centre off 83
+mx-rich-tooltip | on the anchor: position: relative; top: 40px; left: 60px | tooltip: gap -36px beside, centre off 23
+mx-rich-tooltip | on the anchor: transform: translate(60px, 40px) | tooltip: gap -36px beside, centre off 23
+mx-rich-tooltip | on the anchor: margin: 40px 0 0 60px | tooltip: gap 4px below, centre off 83
+stdout | tests/zz-docs-proof.browser.test.ts:151 > an icon button in a tooltip that opens a menu
+== webkit, an icon button in a tooltip
+mx-tooltip | 25px | tooltip open | press 1 open, menu top - part bottom 0, left - left 0, right - right 66 | press 2 closed | press 3 open | Escape closed | Enter open
+mx-rich-tooltip | 25px | tooltip open | press 1 open, menu top - part bottom 0, left - left 0, right - right 66 | press 2 closed | press 3 open | Escape closed | Enter open
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+Vitest caught 2 unhandled errors during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Error ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+ ❯ show src/tooltip/useTooltipBehavior.ts:105:13
+ ❯ src/tooltip/useTooltipBehavior.ts:210:7
+This error originated in "tests/zz-docs-proof.browser.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "an icon button in a tooltip that opens a menu". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯ Error ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+ ❯ show src/tooltip/useTooltipBehavior.ts:105:13
+ ❯ src/tooltip/useTooltipBehavior.ts:210:7
+This error originated in "tests/zz-docs-proof.browser.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The last test to run before this error was "an icon button in a tooltip that opens a menu". This means either:
+- the error was thrown while Vitest was running this test, or
+- the error was thrown after the test completed, and this was the most recent test at that point.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+     Errors  2 errors
+   Start at  07:01:07
+   Duration  16.41s (tests 91%, import 5%, worker 3%, setup 1%)
+error: recipe `test` failed on line 73 with exit code 1

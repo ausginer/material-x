@@ -1,0 +1,134 @@
+// Third probe of #798's feature proof. It takes the rule, the listeners and the markup
+// from the pages' own snippets and from mx-menu's JSDoc, and runs them as a
+// page's <style> and <script type="module">. Copied into
+// packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import splitMdx from '../src/button/split-button.mdx?raw';
+import chipMdx from '../src/chip/assist-chip.mdx?raw';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/fab/fab.ts';
+import menuMdx from '../src/menu/menu.mdx?raw';
+import '../src/menu/menu.ts';
+import menuTs from '../src/menu/menu.ts?raw';
+import '../src/search/search-bar.ts';
+import '../src/navigation/navigation-item.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const TICK = String.fromCharCode(96);
+const snippet = (source: string, name: string): string => {
+  const start = source.indexOf('export const ' + name + ' = ' + TICK);
+  if (start < 0) throw new Error(name);
+  const from = source.indexOf(TICK, start) + 1;
+  return source.slice(from, source.indexOf(TICK, from));
+};
+const jsdoc = (language: string): string => {
+  const fence = TICK.repeat(3);
+  const from = menuTs.indexOf(fence + language) + fence.length + language.length;
+  return menuTs.slice(from, menuTs.indexOf(fence, from)).replaceAll(/^ \* ?/gmu, '');
+};
+const impl = (a: Element) => a.shadowRoot!.querySelector<HTMLElement>('[part~="impl"]')!;
+const trailingOf = (a: Element) => impl(a.shadowRoot!.querySelector('[part="trailing"]')!);
+const leadingOf = (a: Element) => impl(a.shadowRoot!.querySelector('[part="leading"]')!);
+
+type Case = Readonly<{ html: string; css: string; js: string; id: string; menu: string; pressed: (a: Element) => HTMLElement }>;
+const shareMarkup = snippet(menuMdx, 'buttonMenuSnippet');
+const ITEMS = '<mx-menu-item>One</mx-menu-item><mx-menu-item>Two</mx-menu-item>';
+const CASES: Readonly<Record<string, Case>> = {
+  'menu.mdx, its own markup, mx-button': { html: shareMarkup, css: snippet(menuMdx, 'anchorSnippet'), js: snippet(menuMdx, 'listenersSnippet'), id: 'share', menu: 'share-menu', pressed: impl },
+  'menu.mdx, mx-icon-button': { html: shareMarkup.replace('<mx-button id="share">Share</mx-button>', '<mx-icon-button id="share" aria-label="Share">S</mx-icon-button>'), css: snippet(menuMdx, 'anchorSnippet'), js: snippet(menuMdx, 'listenersSnippet'), id: 'share', menu: 'share-menu', pressed: impl },
+  'menu.ts JSDoc, mx-button': { html: shareMarkup, css: jsdoc('css'), js: jsdoc('js'), id: 'share', menu: 'share-menu', pressed: impl },
+  'assist-chip.mdx': { html: '<mx-chip-set aria-label="Event"><mx-assist-chip id="remind-me">Remind me</mx-assist-chip></mx-chip-set><mx-menu id="remind-me-menu" aria-label="Remind me">' + ITEMS + '</mx-menu>', css: snippet(chipMdx, 'menuStyleSnippet'), js: snippet(chipMdx, 'menuSnippet'), id: 'remind-me', menu: 'remind-me-menu', pressed: impl },
+  'split-button.mdx': { html: '<mx-split-button id="save" secondarylabel="More">Save</mx-split-button><mx-menu id="save-menu" aria-label="More">' + ITEMS + '</mx-menu>', css: snippet(splitMdx, 'menuStyleSnippet'), js: snippet(splitMdx, 'menuSnippet') + '\n' + snippet(splitMdx, 'openSnippet'), id: 'save', menu: 'save-menu', pressed: trailingOf },
+};
+const settle = async () => {
+  await nextFrame();
+  await nextFrame();
+  await new Promise((resolve) => { setTimeout(resolve, 60); });
+};
+const finish = async () => { for (const a of document.getAnimations()) { try { a.finish(); } catch {} } await nextFrame(); };
+const word = (open: boolean) => (open ? 'open' : 'closed');
+const deepActive = (): string => {
+  const path: string[] = [];
+  let active: Element | null = document.activeElement;
+  while (active) { path.push(active.localName + (active.id ? '#' + active.id : '')); active = active.shadowRoot?.activeElement ?? null; }
+  return path.join('>');
+};
+const runModule = async (code: string) => {
+  const script = document.createElement('script');
+  script.type = 'module';
+  script.textContent = code + '\nglobalThis.__ran = true;';
+  (globalThis as any).__ran = false;
+  document.body.append(script);
+  for (let i = 0; i < 100 && !(globalThis as any).__ran; i++) await new Promise((r) => { setTimeout(r, 10); });
+  if (!(globalThis as any).__ran) throw new Error('the snippet threw');
+};
+const setUp = async (c: Case, dir = '', style = 'position: absolute; top: 100px; left: 400px') => {
+  document.documentElement.dir = dir === 'page rtl' ? 'rtl' : '';
+  document.body.innerHTML = '<style>' + c.css + '</style><div ' + (dir === 'part rtl' ? 'dir="rtl" ' : '') + 'style="' + style + '">' + c.html + '</div>';
+  await runModule(c.js);
+  await settle();
+  const anchor = document.getElementById(c.id)!;
+  const menu = document.getElementById(c.menu)!;
+  const target = c.pressed(anchor);
+  const press = async (el: Element = target) => {
+    const b = el.getBoundingClientRect();
+    await commands.pointerPress(b.x + b.width / 2, b.y + b.height / 2);
+    await commands.pointerRelease();
+    await settle();
+  };
+  const leave = async () => {
+    const b = target.getBoundingClientRect();
+    await commands.pointerPress(b.x + b.width / 2, b.y + b.height / 2);
+    await commands.pointerMove(1000, 650, 4);
+    await commands.pointerRelease();
+    await settle();
+  };
+  return { anchor, menu, target, press, leave, open: () => word(menu.matches(':popover-open')) };
+};
+const place = async (anchor: Element, menu: Element) => {
+  await finish();
+  const a = impl(anchor).getBoundingClientRect();
+  const m = menu.getBoundingClientRect();
+  const r = Math.round;
+  return 'menu top - part bottom ' + r(m.top - a.bottom) + ', left - left ' + r(m.left - a.left) + ', right - right ' + r(m.right - a.right);
+};
+const print = (title: string, lines: string[]) => { console.log('\n== ' + server.browser + ', ' + title + '\n' + lines.join('\n')); };
+
+
+it('an anchor in a tooltip that opens a menu, step by step', async () => {
+  const lines: string[] = [];
+  const errors: string[] = [];
+  const onError = (event: ErrorEvent) => { errors.push(event.message); event.preventDefault(); event.stopImmediatePropagation(); };
+  window.addEventListener('error', onError, { capture: true });
+  const c = CASES['menu.mdx, mx-icon-button']!;
+  const items = '<mx-menu id="share-menu" aria-label="Share">' + ITEMS + '</mx-menu>';
+  const NATIVE: Case = { html: '<button id="share" popovertarget="share-menu">Share</button>' + items, css: '', js: '', id: 'share', menu: 'share-menu', pressed: (a) => a as HTMLElement };
+  const PLAIN: Case = { ...NATIVE, html: '<button id="share" popovertarget="share-menu">Share</button><div id="share-menu" popover><button autofocus>One</button></div>' };
+  for (const [name, base] of [['mx-icon-button with the documented listeners', c], ['a native button with popovertarget', NATIVE], ['a native button and a plain popover', PLAIN]] as const) {
+    for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) {
+      for (const by of ['a press', 'Enter']) {
+        const html = base.html.replace(/<(mx-icon-button|button) id="share".*?<\/\1>/u, (b) => '<' + tag + '>' + b + '<span slot="supporting-text">Share this page</span></' + tag + '>');
+        const { target, press, open } = await setUp({ ...base, html });
+        const tip = document.querySelector(tag) as any;
+        const s: string[] = [];
+        const step = (label: string) => { s.push(label + ': menu ' + open() + ', tooltip ' + word(tip.open) + (errors.length ? ', UNCAUGHT ' + errors.join('; ') : '')); errors.length = 0; };
+        if (by === 'a press') await press();
+        else { target.focus(); await userEvent.keyboard('{Enter}'); await settle(); }
+        step('opened by ' + by);
+        await userEvent.keyboard('{Escape}');
+        await settle();
+        step('Escape');
+        lines.push(name + ' | ' + tag + ' | ' + s.join(' | '));
+      }
+    }
+  }
+  window.removeEventListener('error', onError, { capture: true });
+  print('a menu from an anchor in a tooltip', lines);
+}, 120_000);

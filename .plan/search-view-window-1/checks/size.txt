@@ -1,0 +1,16 @@
+Sizes after Brotli, in bytes, for #770, read 2026-12-15 at d6ff2dd99.
+`aube exec just size --json` in packages/material-x, after `aube exec just build` in packages/core, with the source unchanged and then with a
+scratch patch of the decided placement, its resize listener and its read at a layout change. The patch isn't committed.
+
+row                  unchanged  patched  difference
+search/search-bar         3866     3859          -7
+search/search-view        4234     4364         130
+complete                 54717    54865         148
+
+The other 54 rows differ by -42 to 24 bytes, with no change of their sources. Why wasn't read.
+
+The search rows and tests/core/hidden.browser.test.ts, with the scratch patch, whose height was then written as the plan's Design says and
+which then had no resize listener and no read at a layout change:
+firefox   exit 0, Tests 574 passed | 6 skipped (580)
+chromium  exit 0, Tests 580 passed (580)
+webkit    exit 0, Tests 573 passed | 7 skipped (580)

@@ -1,0 +1,468 @@
+# ../probes/recheck-moved-around.browser.test.ts.txt, run 2026-12-16 on material-x/menu-docs-1 at 5cccabf65.
+# The probe copied into packages/material-x/tests/ as zz-recheck-anchors.browser.test.ts, and run from packages/material-x, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/zz-recheck-anchors.browser.test.ts --silent=false
+# "On the anchor" is on the <button>, or on the part impl of a package element. "On the parent" and "on the grandparent" are on elements around the tooltip.
+# mx-tooltip's own place is 4 above and 0 off centre. mx-rich-tooltip's is 4 below and 0 from the anchor's end, or above it where there is no room below.
+# The last block of each engine is a 400px wide card that the page centres in the window, with a real hover and a real press.
+
+== chromium
+mx-tooltip | button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 205
+mx-tooltip | button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 205
+mx-tooltip | button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the anchor: rotate: 90deg | open true | anchor at 343 155 (moved 19 -19) | gap above -15, off centre 0
+mx-tooltip | button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1122 675 (moved 798 501) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 215
+mx-tooltip | mx-button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 215
+mx-tooltip | mx-button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: rotate: 90deg | open true | anchor at 343 155 (moved 19 -19) | gap above -15, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1102 656 (moved 778 482) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 189
+mx-tooltip | mx-icon-button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 189
+mx-tooltip | mx-icon-button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: rotate: 90deg | open true | anchor at 319 179 (moved -5 5) | gap above 9, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1155 660 (moved 831 486) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 197
+mx-tooltip | mx-fab | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 197
+mx-tooltip | mx-fab | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: rotate: 90deg | open true | anchor at 320 178 (moved -4 4) | gap above 8, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1138 645 (moved 814 471) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 238
+mx-tooltip | mx-split-button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 238
+mx-tooltip | mx-split-button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: rotate: 90deg | open true | anchor at 366 132 (moved 42 -42) | gap above -38, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1056 656 (moved 732 482) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-rich-tooltip | button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -28, right of its end -234
+mx-rich-tooltip | button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -28, right of its end -234
+mx-rich-tooltip | button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the anchor: rotate: 90deg | open true | anchor at 343 155 (moved 19 -19) | gap below -15, right of its end 19
+mx-rich-tooltip | button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1122 675 (moved 798 501) | gap below -69, right of its end 0
+mx-rich-tooltip | button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -58, right of its end -218
+mx-rich-tooltip | mx-fab | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -58, right of its end -218
+mx-rich-tooltip | mx-fab | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: rotate: 90deg | open true | anchor at 320 178 (moved -4 4) | gap below 8, right of its end -4
+mx-rich-tooltip | mx-fab | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1138 645 (moved 814 471) | gap below -99, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-tooltip | button | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: scale: 0.5 | open true | anchor at 474 179 (moved 150 5) | gap above 4, off centre 0
+mx-tooltip | button | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: scale: 0.5 | open true | anchor at 474 187 (moved 150 13) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap above 4, off centre 0
+mx-rich-tooltip | button | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: scale: 0.5 | open true | anchor at 474 179 (moved 150 5) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: scale: 0.5 | open true | anchor at 474 187 (moved 150 13) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap below 4, right of its end 0
+mx-tooltip | button | on the anchor: justify-self: end, with inline-size: 400px on the tooltip | open true | anchor at 666 174 (moved 342 0) | gap above 4, off centre 171
+mx-tooltip | button | on the anchor: margin-inline-start: 100px, with inline-size: 400px on the tooltip | open true | anchor at 424 174 (moved 100 0) | gap above 4, off centre 50
+mx-tooltip | button | on the anchor: float: right, with inline-size: 400px on the tooltip | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+centred by translate(-50%, -50%) | hover | open true | gap above 4, off centre 0
+centred by translate(-50%, -50%) | mx-menu of a native button, popovertarget | open true | below by 0, inline start off by 0
+centred by inset and margin: auto | hover | open true | gap above 4, off centre 0
+centred by inset and margin: auto | mx-menu of a native button, popovertarget | open true | below by 0, inline start off by 0
+
+== firefox
+mx-tooltip | button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 202
+mx-tooltip | button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 202
+mx-tooltip | button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the anchor: rotate: 90deg | open true | anchor at 338 160 (moved 14 -14) | gap above -10, off centre 0
+mx-tooltip | button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1128 673 (moved 804 499) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 215
+mx-tooltip | mx-button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 215
+mx-tooltip | mx-button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: rotate: 90deg | open true | anchor at 343 155 (moved 19 -19) | gap above -15, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1102 656 (moved 778 482) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 189
+mx-tooltip | mx-icon-button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 189
+mx-tooltip | mx-icon-button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: rotate: 90deg | open true | anchor at 319 179 (moved -5 5) | gap above 9, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1155 660 (moved 831 486) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 197
+mx-tooltip | mx-fab | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 197
+mx-tooltip | mx-fab | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: rotate: 90deg | open true | anchor at 320 178 (moved -4 4) | gap above 8, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1138 645 (moved 814 471) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 238
+mx-tooltip | mx-split-button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 238
+mx-tooltip | mx-split-button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: rotate: 90deg | open true | anchor at 366 132 (moved 42 -42) | gap above -38, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1056 656 (moved 732 482) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-rich-tooltip | button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -30, right of its end -228
+mx-rich-tooltip | button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -30, right of its end -228
+mx-rich-tooltip | button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the anchor: rotate: 90deg | open true | anchor at 338 160 (moved 14 -14) | gap below -10, right of its end 14
+mx-rich-tooltip | button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1128 673 (moved 804 499) | gap below -67, right of its end 5
+mx-rich-tooltip | button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -58, right of its end -218
+mx-rich-tooltip | mx-fab | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -58, right of its end -218
+mx-rich-tooltip | mx-fab | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: rotate: 90deg | open true | anchor at 320 178 (moved -4 4) | gap below 8, right of its end -4
+mx-rich-tooltip | mx-fab | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1138 645 (moved 814 471) | gap below -95, right of its end 5
+mx-rich-tooltip | mx-fab | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-tooltip | button | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the parent: scale: 0.5 | open true | anchor at 474 180 (moved 150 6) | gap above 10, off centre 137
+mx-tooltip | button | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the parent: scale: 0.5 | open true | anchor at 474 187 (moved 150 13) | gap above 17, off centre 139
+mx-tooltip | mx-fab | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap above 4, off centre 0
+mx-rich-tooltip | button | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the parent: scale: 0.5 | open true | anchor at 474 180 (moved 150 6) | gap below 10, right of its end -124
+mx-rich-tooltip | button | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the parent: scale: 0.5 | open true | anchor at 474 187 (moved 150 13) | gap below 17, right of its end -129
+mx-rich-tooltip | mx-fab | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap below 4, right of its end 0
+mx-tooltip | button | on the anchor: justify-self: end, with inline-size: 400px on the tooltip | open true | anchor at 672 174 (moved 348 0) | gap above 4, off centre 174
+mx-tooltip | button | on the anchor: margin-inline-start: 100px, with inline-size: 400px on the tooltip | open true | anchor at 424 174 (moved 100 0) | gap above 4, off centre 50
+mx-tooltip | button | on the anchor: float: right, with inline-size: 400px on the tooltip | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+centred by translate(-50%, -50%) | hover | open true | gap above -88, off centre -200
+centred by translate(-50%, -50%) | mx-menu of a native button, popovertarget | open true | below by 93, inline start off by 200
+centred by inset and margin: auto | hover | open true | gap above 4, off centre 0
+centred by inset and margin: auto | mx-menu of a native button, popovertarget | open true | below by 0, inline start off by 0
+
+== webkit
+mx-tooltip | button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 208
+mx-tooltip | button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 208
+mx-tooltip | button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | button | on the anchor: rotate: 90deg | open true | anchor at 341 157 (moved 17 -17) | gap above -13, off centre 0
+mx-tooltip | button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1116 666 (moved 792 492) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 215
+mx-tooltip | mx-button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 215
+mx-tooltip | mx-button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-button | on the anchor: rotate: 90deg | open true | anchor at 343 155 (moved 19 -19) | gap above -15, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1102 656 (moved 778 482) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 189
+mx-tooltip | mx-icon-button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 189
+mx-tooltip | mx-icon-button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-icon-button | on the anchor: rotate: 90deg | open true | anchor at 319 180 (moved -5 6) | gap above 10, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1155 660 (moved 831 486) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-icon-button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 197
+mx-tooltip | mx-fab | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 197
+mx-tooltip | mx-fab | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-fab | on the anchor: rotate: 90deg | open true | anchor at 320 179 (moved -4 5) | gap above 9, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1138 645 (moved 814 471) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 238
+mx-tooltip | mx-split-button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 15, off centre 238
+mx-tooltip | mx-split-button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 44, off centre 60
+mx-tooltip | mx-split-button | on the anchor: rotate: 90deg | open true | anchor at 366 132 (moved 42 -42) | gap above -38, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1056 656 (moved 732 482) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-split-button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-rich-tooltip | button | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -37, right of its end -240
+mx-rich-tooltip | button | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -37, right of its end -240
+mx-rich-tooltip | button | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | button | on the anchor: rotate: 90deg | open true | anchor at 341 157 (moved 17 -17) | gap below -13, right of its end 17
+mx-rich-tooltip | button | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1116 666 (moved 792 492) | gap below -78, right of its end 0
+mx-rich-tooltip | button | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the anchor: nothing | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the anchor: position: relative | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the anchor: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -58, right of its end -218
+mx-rich-tooltip | mx-fab | on the anchor: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below -58, right of its end -218
+mx-rich-tooltip | mx-fab | on the anchor: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below -36, right of its end -60
+mx-rich-tooltip | mx-fab | on the anchor: rotate: 90deg | open true | anchor at 320 179 (moved -4 5) | gap below 8, right of its end -4
+mx-rich-tooltip | mx-fab | on the tooltip: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: position: absolute; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: position: fixed; top: 200px; left: 500px | open true | anchor at 500 200 (moved 176 26) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: position: fixed; bottom: 24px; right: 100px | open true | anchor at 1138 645 (moved 814 471) | gap below -99, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the tooltip: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-tooltip | button | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: scale: 0.5 | open true | anchor at 474 182 (moved 150 8) | gap above 4, off centre 0
+mx-tooltip | button | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | button | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: scale: 0.5 | open true | anchor at 474 187 (moved 150 13) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+mx-tooltip | mx-fab | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap above 4, off centre 0
+mx-rich-tooltip | button | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: scale: 0.5 | open true | anchor at 474 182 (moved 150 8) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | button | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: position: relative; top: 40px; left: 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: position: fixed; top: 20px; left: 40px | open true | anchor at 340 170 (moved 16 -4) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: margin: 40px 0 0 60px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: translate: 60px 40px | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: scale: 0.5 | open true | anchor at 474 187 (moved 150 13) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the grandparent: transform: translate(60px, 40px) | open true | anchor at 384 214 (moved 60 40) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: transform: translateX(0) | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | on the parent: will-change: transform | open true | anchor at 324 174 (moved 0 0) | gap below 4, right of its end 0
+mx-rich-tooltip | mx-fab | in a scroller, scrolled by 40 | open true | anchor at 324 134 (moved 0 -40) | gap below 4, right of its end 0
+mx-tooltip | button | on the anchor: justify-self: end, with inline-size: 400px on the tooltip | open true | anchor at 660 174 (moved 336 0) | gap above 4, off centre 168
+mx-tooltip | button | on the anchor: margin-inline-start: 100px, with inline-size: 400px on the tooltip | open true | anchor at 424 174 (moved 100 0) | gap above 4, off centre 50
+mx-tooltip | button | on the anchor: float: right, with inline-size: 400px on the tooltip | open true | anchor at 324 174 (moved 0 0) | gap above 4, off centre 0
+centred by translate(-50%, -50%) | hover | open true | gap above 4, off centre 0
+centred by translate(-50%, -50%) | mx-menu of a native button, popovertarget | open true | below by 0, inline start off by 0
+centred by inset and margin: auto | hover | open true | gap above 4, off centre 0
+centred by inset and margin: auto | mx-menu of a native button, popovertarget | open true | below by 0, inline start off by 0

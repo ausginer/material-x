@@ -1,0 +1,67 @@
+// Probe for recheck-1 of #798: which anchored popovers of the package miss their
+// anchor under which styles of an element around them. Copied into
+// packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/split-button.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/menu/menu-item.ts';
+import '../src/menu/menu.ts';
+import '../src/search/search-bar.ts';
+import '../src/search/search-view.ts';
+import '../src/select/option.ts';
+import '../src/select/select.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const AROUND = [
+  '', 'transform: translate(60px, 40px)', 'translate: 60px 40px', 'scale: 0.8', 'rotate: 10deg', 'zoom: 1.5',
+  'offset-path: path("M60 40h1"); offset-rotate: 0deg', 'perspective: 500px', 'will-change: transform', 'filter: blur(0)',
+  'contain: paint', 'contain: strict; height: 400px', 'container-type: size; height: 400px', 'position: fixed; top: 10px; left: 20px',
+  'position: sticky; top: 30px', 'columns: 2', 'position: fixed; inset: 0; margin: auto; width: 700px; height: 400px',
+  'position: fixed; top: 50%; left: 50%; width: 700px; height: 400px; transform: translate(-50%, -50%)',
+];
+const MENU = '<mx-menu id="p" aria-label="Menu"><mx-menu-item>One</mx-menu-item></mx-menu>';
+const RULE = '<style>#a::part(impl) { anchor-name: --a; } #p { position-anchor: --a; }</style>';
+type Case = { html: string; popover: () => HTMLElement; anchor: () => Element; open: (popover: HTMLElement, anchor: Element) => void };
+const q = (s: string) => document.querySelector<HTMLElement>(s)!;
+const part = (s: string, p: string) => q(s).shadowRoot!.querySelector<HTMLElement>(p)!;
+const CASES: Record<string, Case> = {
+  'mx-search-view, docked': { html: '<style>#a::part(impl) { anchor-name: --s; } #v::part(impl) { position-anchor: --s; }</style><mx-search-bar id="a" style="inline-size: 300px">Search</mx-search-bar>', popover: () => part('#v', '[part~="impl"]'), anchor: () => part('#a', '[part~="impl"]'), open: () => (q('#v') as any).showModal() },
+  'mx-menu of a native button': { html: '<button id="a" popovertarget="p">Anchor</button>' + MENU, popover: () => q('#p'), anchor: () => q('#a'), open: (_, a) => (a as HTMLElement).click() },
+  'mx-menu outside the box, of a native button in it': { html: '<button id="a" popovertarget="p">Anchor</button>', popover: () => q('#p'), anchor: () => q('#a'), open: (_, a) => (a as HTMLElement).click() },
+  'mx-menu of mx-button, with the page rule': { html: RULE + '<mx-button id="a">Anchor</mx-button>' + MENU, popover: () => q('#p'), anchor: () => part('#a', '[part~="impl"]'), open: (p) => (p as any).showPopover({ source: q('#a') }) },
+  'mx-menu of mx-split-button, with the page rule': { html: RULE + '<mx-split-button id="a" secondarylabel="More">Anchor</mx-split-button>' + MENU, popover: () => q('#p'), anchor: () => part('#a', '[part~="impl"]'), open: (p) => (p as any).showPopover({ source: q('#a') }) },
+  'mx-select': { html: '<mx-select id="a"><span slot="label">Size</span><mx-option value="a">A</mx-option></mx-select>', popover: () => part('#a', '.menu'), anchor: () => q('#a'), open: (p) => p.showPopover() },
+  'mx-tooltip': { html: '<mx-tooltip id="a"><button>Anchor</button><span slot="supporting-text">Text</span></mx-tooltip>', popover: () => part('#a', '[popover]'), anchor: () => q('#a button'), open: () => (q('#a') as any).show() },
+  'mx-rich-tooltip': { html: '<mx-rich-tooltip id="a"><button>Anchor</button><span slot="supporting-text">Text</span></mx-rich-tooltip>', popover: () => part('#a', '[popover]'), anchor: () => q('#a button'), open: () => (q('#a') as any).show() },
+};
+
+it('reads the popovers under styles around them', async () => {
+  const lines: string[] = [];
+  for (const [name, c] of Object.entries(CASES)) {
+    let own: [number, number] | undefined;
+    const place: string[] = [];
+    for (const style of AROUND) {
+      document.body.innerHTML = '<div style="box-sizing: border-box; padding: 120px 200px; width: 700px; ' + style + '">' + c.html + '</div>' + (name.includes('outside') ? MENU : name.includes('search') ? '<mx-search-view id="v" layout="docked" placeholder="Search"></mx-search-view>' : '');
+      await nextFrame(); await nextFrame();
+      const popover = c.popover();
+      const anchor = c.anchor();
+      c.open(popover, anchor);
+      await nextFrame(); await nextFrame();
+      await Promise.all(popover.getAnimations().map(async (a) => { a.finish(); await a.finished.catch(() => {}); }));
+      await nextFrame();
+      const a = anchor.getBoundingClientRect();
+      const p = popover.getBoundingClientRect();
+      const now: [number, number] = name.includes('search') ? [p.x + p.width / 2 - a.x - a.width / 2, p.top - a.top] : name === 'mx-tooltip' ? [a.x + a.width / 2 - p.x - p.width / 2, p.bottom - a.top] : name === 'mx-rich-tooltip' ? [p.left - a.right, p.top - a.bottom] : [p.left - a.left, p.top - a.bottom];
+      own ??= now;
+      const off = [Math.round(now[0] - own[0]), Math.round(now[1] - own[1])];
+      place.push((style || 'nothing') + ' = ' + (popover.matches(':popover-open, [open]') ? off.join(' ') : 'NOT OPEN'));
+    }
+    lines.push(name + '\n    ' + place.join('\n    '));
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 120_000);

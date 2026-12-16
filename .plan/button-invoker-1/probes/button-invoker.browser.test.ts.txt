@@ -1,0 +1,206 @@
+// Probe: can an mx-button or mx-icon-button open a popover declaratively, and
+// is its inner native button then the popover's implicit anchor? Copied into
+// packages/material-x/tests/ to run, and removed after.
+//
+// The popover is a custom element's host whose shadow styles place it with
+// `position-area` and name no anchor, as `mx-menu`'s do (repo:RD-91 P4). Each
+// case presses the invoker's visible box with a real pointer, reads whether the
+// popover opened and where, presses Escape, reads where focus went, and opens
+// it again to read whether a second press closes it.
+import { afterEach, describe, it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import { nextFrame } from './browser.ts';
+
+const MENU_STYLES = `
+  :host {
+    box-sizing: border-box;
+    margin: 0;
+    border: none;
+    padding: 8px 0;
+    inset: auto;
+    position-area: block-end span-inline-end;
+    block-size: 120px;
+    inline-size: 160px;
+  }
+`;
+
+class ProbeMenu extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML =
+      `<style>${MENU_STYLES}</style><slot></slot>`;
+  }
+}
+
+if (!customElements.get('probe-menu')) customElements.define('probe-menu', ProbeMenu);
+
+// A composing element whose shadow tree holds both an mx-button and the menu.
+class ProbeComposer extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: 'open' }).innerHTML = `
+      <mx-button style="position: absolute; left: 200px; top: 100px">open</mx-button>
+      <probe-menu id="m" popover><div>item</div></probe-menu>`;
+  }
+}
+
+if (!customElements.get('probe-composer')) customElements.define('probe-composer', ProbeComposer);
+
+type Setup = Readonly<{
+  html: string;
+  // Returns the element whose box is pressed and whose box is the expected
+  // anchor, and the menu.
+  wire: (root: HTMLElement) => readonly [HTMLElement, HTMLElement];
+}>;
+
+const POS = 'style="position: absolute; left: 200px; top: 100px"';
+const MENU = '<probe-menu id="m" popover><div>item</div></probe-menu>';
+const inner = (host: Element) => host.shadowRoot!.querySelector<HTMLButtonElement>('.host')!;
+
+const CASES: Readonly<Record<string, Setup>> = {
+  'native button, popovertarget (control)': {
+    html: `<button ${POS} popovertarget="m">open</button>${MENU}`,
+    wire: (r) => [r.querySelector('button')!, r.querySelector('probe-menu')!],
+  },
+  'native button, commandfor (control)': {
+    html: `<button ${POS} commandfor="m" command="toggle-popover">open</button>${MENU}`,
+    wire: (r) => [r.querySelector('button')!, r.querySelector('probe-menu')!],
+  },
+  'mx-button, popovertarget on the host': {
+    html: `<mx-button ${POS} popovertarget="m">open</mx-button>${MENU}`,
+    wire: (r) => [inner(r.querySelector('mx-button')!), r.querySelector('probe-menu')!],
+  },
+  'mx-button, commandfor on the host': {
+    html: `<mx-button ${POS} commandfor="m" command="toggle-popover">open</mx-button>${MENU}`,
+    wire: (r) => [inner(r.querySelector('mx-button')!), r.querySelector('probe-menu')!],
+  },
+  'mx-button, popovertarget copied to the inner button': {
+    html: `<mx-button ${POS}>open</mx-button>${MENU}`,
+    wire: (r) => {
+      const b = inner(r.querySelector('mx-button')!);
+      b.setAttribute('popovertarget', 'm');
+      return [b, r.querySelector('probe-menu')!];
+    },
+  },
+  'mx-button, commandfor copied to the inner button': {
+    html: `<mx-button ${POS}>open</mx-button>${MENU}`,
+    wire: (r) => {
+      const b = inner(r.querySelector('mx-button')!);
+      b.setAttribute('commandfor', 'm');
+      b.setAttribute('command', 'toggle-popover');
+      return [b, r.querySelector('probe-menu')!];
+    },
+  },
+  'mx-button, inner popoverTargetElement': {
+    html: `<mx-button ${POS}>open</mx-button>${MENU}`,
+    wire: (r) => {
+      const b = inner(r.querySelector('mx-button')!);
+      const m = r.querySelector<HTMLElement>('probe-menu')!;
+      b.popoverTargetElement = m;
+      return [b, m];
+    },
+  },
+  'mx-button, inner commandForElement': {
+    html: `<mx-button ${POS}>open</mx-button>${MENU}`,
+    wire: (r) => {
+      const b = inner(r.querySelector('mx-button')!);
+      const m = r.querySelector<HTMLElement>('probe-menu')!;
+      (b as HTMLButtonElement & { commandForElement: Element | null }).commandForElement = m;
+      b.setAttribute('command', 'toggle-popover');
+      return [b, m];
+    },
+  },
+  'mx-icon-button, inner popoverTargetElement': {
+    html: `<mx-icon-button ${POS} aria-label="More">more_vert</mx-icon-button>${MENU}`,
+    wire: (r) => {
+      const b = inner(r.querySelector('mx-icon-button')!);
+      const m = r.querySelector<HTMLElement>('probe-menu')!;
+      b.popoverTargetElement = m;
+      return [b, m];
+    },
+  },
+  'mx-icon-button, inner commandForElement': {
+    html: `<mx-icon-button ${POS} aria-label="More">more_vert</mx-icon-button>${MENU}`,
+    wire: (r) => {
+      const b = inner(r.querySelector('mx-icon-button')!);
+      const m = r.querySelector<HTMLElement>('probe-menu')!;
+      (b as HTMLButtonElement & { commandForElement: Element | null }).commandForElement = m;
+      b.setAttribute('command', 'toggle-popover');
+      return [b, m];
+    },
+  },
+  'mx-button and menu in a composing shadow tree, inner popoverTargetElement': {
+    html: '<probe-composer></probe-composer>',
+    wire: (r) => {
+      const root = r.querySelector('probe-composer')!.shadowRoot!;
+      const b = inner(root.querySelector('mx-button')!);
+      const m = root.querySelector<HTMLElement>('probe-menu')!;
+      b.popoverTargetElement = m;
+      return [b, m];
+    },
+  },
+};
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe('button invoker', () => {
+  it.each(Object.keys(CASES))('%s', async (name) => {
+    const wrapper = document.createElement('div');
+    wrapper.innerHTML = CASES[name]!.html;
+    document.body.append(wrapper);
+    await nextFrame();
+    await nextFrame();
+    const [anchor, menu] = CASES[name]!.wire(wrapper);
+    const a = anchor.getBoundingClientRect();
+    const [x, y] = [a.left + a.width / 2, a.top + a.height / 2];
+
+    const press = async () => {
+      await commands.pointerPress(x, y);
+      await commands.pointerRelease();
+      await nextFrame();
+      await nextFrame();
+    };
+
+    await press();
+    const open = menu.matches(':popover-open');
+    const m = menu.getBoundingClientRect();
+    const placed = {
+      dTop: Math.round(m.top - a.bottom),
+      dLeft: Math.round(m.left - a.left),
+    };
+    const reflected = {
+      popoverTargetElement: (anchor as HTMLButtonElement).popoverTargetElement === menu,
+      commandForElement:
+        (anchor as HTMLButtonElement & { commandForElement?: Element | null }).commandForElement ===
+        menu,
+    };
+    let afterEscape: string | null = null;
+    let reopened = false;
+    let secondPressCloses = false;
+    if (open) {
+      await userEvent.keyboard('{Escape}');
+      await nextFrame();
+      const chain: string[] = [];
+      let active: Element | null = document.activeElement;
+      let last: Element | null = null;
+      while (active) {
+        chain.push(active.localName);
+        last = active;
+        active = active.shadowRoot?.activeElement ?? null;
+      }
+      afterEscape = `${chain.join('>')}:${last === anchor}`;
+      await press();
+      reopened = menu.matches(':popover-open');
+      await press();
+      secondPressCloses = reopened && !menu.matches(':popover-open');
+    }
+    // oxlint-disable-next-line no-console
+    console.log(
+      `PROBE ${server.browser} | ${name} | ${JSON.stringify({ open, placed: open ? placed : null, reflected, afterEscape, secondPressCloses })}`,
+    );
+  });
+});

@@ -1,0 +1,11 @@
+The scratch patch of the decided design, over src/search at f8ff7ca4f. globalThis.__mode and globalThis.__keep are the probe's. It isn't the implementation.
+
+--- search-view.ts
+- `const zoom = width / 100;` in place(), and both lengths divided by it.
+- `const later = () => { requestAnimationFrame(() => { place(); requestAnimationFrame(place); }); };`
+- The resize listener is `later`. The opening and the attribute `layout` call place() and then later().
+- For K's "box kept", `anchor.hidden = true` after the read is left out.
+
+--- styles/view/main.styles.css
+- .anchor: inline-size: 100px, for 1px.
+- .host: 200% in max-block-size, for 200dvh.

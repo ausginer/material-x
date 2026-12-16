@@ -1,0 +1,491 @@
+Read on 2026-12-16 at 9868a57db with probes/snippets-and-statements.browser.test.ts.txt.
+In the block "the leading button", "expanded" and "clicks" are read at the end of the line's steps, after the last activation.
+
+######## chromium
+vitest run -c vitest.config.ts tests/zz-docs-proof.browser.test.ts --silent=false
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+stdout | tests/zz-docs-proof.browser.test.ts:104 > the snippets as a page copies them
+== chromium, the snippets
+menu.mdx, its own markup, mx-button | press 1 open, menu top - part bottom 0, left - left 0, right - right 22, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-button#share>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+menu.mdx, mx-icon-button | press 1 open, menu top - part bottom 0, left - left 0, right - right 66, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-icon-button#share>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+menu.ts JSDoc, mx-button | press 1 open, menu top - part bottom 0, left - left 0, right - right 22, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-button#share>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+assist-chip.mdx | press 1 open, menu top - part bottom 0, left - left 0, right - right -45, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-assist-chip#remind-me>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+split-button.mdx | press 1 open, menu top - part bottom 0, left - left 0, right - right -50, focus mx-menu-item, expanded true | press 2 closed, expanded false | then click() open | click() while open closed | press open | Escape closed, focus mx-split-button#save>mx-icon-button>button, expanded false | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+stdout | tests/zz-docs-proof.browser.test.ts:145 > the split button, presses on the leading button
+== chromium, the leading button
+leading with the menu closed: closed | trailing open | leading with the menu open: closed, expanded true, clicks of the split button 2 | then a press on the trailing button: open
+leading with the menu closed: closed | trailing open | leading with the menu open: closed, expanded true, clicks of the split button 2 | then Enter on the trailing button: open
+leading with the menu closed: closed | trailing open | leading with the menu open: closed, expanded true, clicks of the split button 2 | then click() on the trailing button: closed, a second click() open
+stdout | tests/zz-docs-proof.browser.test.ts:170 > directions
+== chromium, directions
+menu.mdx, its own markup, mx-button | page rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+menu.mdx, its own markup, mx-button | part rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+menu.mdx, mx-icon-button | page rtl | open, menu top - part bottom 0, left - left -66, right - right 0
+menu.mdx, mx-icon-button | part rtl | open, menu top - part bottom 0, left - left -66, right - right 0
+menu.ts JSDoc, mx-button | page rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+menu.ts JSDoc, mx-button | part rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+assist-chip.mdx | page rtl | open, menu top - part bottom 0, left - left 45, right - right 0
+assist-chip.mdx | part rtl | open, menu top - part bottom 0, left - left 45, right - right 0
+split-button.mdx | page rtl | open, menu top - part bottom 0, left - left 50, right - right 0
+split-button.mdx | part rtl | open, menu top - part bottom 0, left - left 50, right - right 0
+stdout | tests/zz-docs-proof.browser.test.ts:183 > two pairs with one name
+== chromium, one name for two pairs
+mx-button | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right -10 | second: menu top - part bottom 0, left - left 0, right - right -10
+mx-button | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right -10 | second: menu top - part bottom 0, left - left 0, right - right -10
+mx-button | no scope | first: menu top - part bottom 0, left - left 600, right - right 590 | second: menu top - part bottom 0, left - left 0, right - right -10
+mx-icon-button | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right 30 | second: menu top - part bottom 0, left - left 0, right - right 30
+mx-icon-button | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right 30 | second: menu top - part bottom 0, left - left 0, right - right 30
+mx-icon-button | no scope | first: menu top - part bottom 0, left - left 600, right - right 630 | second: menu top - part bottom 0, left - left 0, right - right 30
+mx-assist-chip | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right -22 | second: menu top - part bottom 0, left - left 0, right - right -22
+mx-assist-chip | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right -22 | second: menu top - part bottom 0, left - left 0, right - right -22
+mx-assist-chip | no scope | first: menu top - part bottom 0, left - left 600, right - right 578 | second: menu top - part bottom 0, left - left 0, right - right -22
+mx-split-button | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right -50 | second: menu top - part bottom 0, left - left 0, right - right -50
+mx-split-button | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right -50 | second: menu top - part bottom 0, left - left 0, right - right -50
+mx-split-button | no scope | first: menu top - part bottom 0, left - left 600, right - right 550 | second: menu top - part bottom 0, left - left 0, right - right -50
+stdout | tests/zz-docs-proof.browser.test.ts:212 > popovertarget and commandfor on the hosts, and a menu with no button
+== chromium, the statements of Opening and Placement
+mx-button popovertarget="m" | closed
+mx-button commandfor="m" command="toggle-popover" | closed
+mx-icon-button popovertarget="m" | closed
+mx-icon-button commandfor="m" command="toggle-popover" | closed
+showPopover() with no button | no rule | menu at left 0, top 0, bottom 92; the anchor is 600 300, 80x40
+showPopover() with no button | position-area: center | menu at left 0, top 0, bottom 92; the anchor is 600 300, 80x40
+showPopover() with no button | position-area: bottom right | menu at left 0, top 0, bottom 92; the anchor is 600 300, 80x40
+showPopover() with no button | position-anchor: --x | menu at left 600, top 340, bottom 432; the anchor is 600 300, 80x40
+showPopover() with no button | position-anchor: --x; position-area: top | menu at left 611, top 208, bottom 300; the anchor is 600 300, 80x40
+stdout | tests/zz-docs-proof.browser.test.ts:252 > where position goes, for each tooltip and anchor
+== chromium, tooltips
+mx-tooltip | button | on the tooltip: nothing | anchor right/bottom from the window 910/475 | tooltip: gap 5px above, centre off 0
+mx-tooltip | button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 760/355 | tooltip: gap 4px above, centre off 0
+mx-tooltip | button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 841px above, centre off -909
+mx-tooltip | button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 843px above, centre off -909
+mx-tooltip | button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 760/355 | tooltip: gap 125px above, centre off -150
+mx-tooltip | mx-fab | on the tooltip: nothing | anchor right/bottom from the window 914/445 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-fab | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-fab | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-fab | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-fab | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 845px above, centre off -911
+mx-tooltip | mx-fab | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 845px above, centre off -911
+mx-tooltip | mx-fab | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 125px above, centre off -150
+mx-tooltip | mx-button | on the tooltip: nothing | anchor right/bottom from the window 893/456 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 826px above, centre off -901
+mx-tooltip | mx-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 825px above, centre off -901
+mx-tooltip | mx-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-icon-button | on the tooltip: nothing | anchor right/bottom from the window 931/460 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-icon-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -9
+mx-tooltip | mx-icon-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -9
+mx-tooltip | mx-icon-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-icon-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 864px above, centre off -919
+mx-tooltip | mx-icon-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 862px above, centre off -919
+mx-tooltip | mx-icon-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 125px above, centre off -150
+mx-tooltip | mx-split-button | on the tooltip: nothing | anchor right/bottom from the window 847/456 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-split-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-split-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-split-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-split-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 779px above, centre off -878
+mx-tooltip | mx-split-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 780px above, centre off -878
+mx-tooltip | mx-split-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-search-bar | on the tooltip: nothing | anchor right/bottom from the window 924/440 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-search-bar | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -5
+mx-tooltip | mx-search-bar | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -5
+mx-tooltip | mx-search-bar | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-search-bar | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 405px above, centre off -572
+mx-tooltip | mx-search-bar | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 406px above, centre off -572
+mx-tooltip | mx-search-bar | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-navigation-item | on the tooltip: nothing | anchor right/bottom from the window 913/462 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-navigation-item | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-navigation-item | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 845px above, centre off -910
+mx-tooltip | mx-navigation-item | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 846px above, centre off -910
+mx-tooltip | mx-navigation-item | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 124px above, centre off -150
+mx-rich-tooltip | button | on the tooltip: nothing | anchor right/bottom from the window 910/475 | tooltip: gap 5px below, centre off 81
+mx-rich-tooltip | button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -81
+mx-rich-tooltip | button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -81
+mx-rich-tooltip | button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 760/355 | tooltip: gap 5px below, centre off 81
+mx-rich-tooltip | button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 770px above, centre off -851
+mx-rich-tooltip | button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 772px above, centre off -851
+mx-rich-tooltip | button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 760/355 | tooltip: gap 51px above, centre off -69
+mx-rich-tooltip | mx-fab | on the tooltip: nothing | anchor right/bottom from the window 914/445 | tooltip: gap 4px below, centre off 79
+mx-rich-tooltip | mx-fab | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -79
+mx-rich-tooltip | mx-fab | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -79
+mx-rich-tooltip | mx-fab | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 4px below, centre off 79
+mx-rich-tooltip | mx-fab | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 776px above, centre off -853
+mx-rich-tooltip | mx-fab | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 776px above, centre off -853
+mx-rich-tooltip | mx-fab | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 21px above, centre off -71
+mx-rich-tooltip | mx-button | on the tooltip: nothing | anchor right/bottom from the window 893/456 | tooltip: gap 4px below, centre off 90
+mx-rich-tooltip | mx-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -90
+mx-rich-tooltip | mx-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -90
+mx-rich-tooltip | mx-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 4px below, centre off 90
+mx-rich-tooltip | mx-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 754px above, centre off -842
+mx-rich-tooltip | mx-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 754px above, centre off -842
+mx-rich-tooltip | mx-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 33px above, centre off -60
+mx-rich-tooltip | mx-icon-button | on the tooltip: nothing | anchor right/bottom from the window 931/460 | tooltip: gap 4px below, centre off 71
+mx-rich-tooltip | mx-icon-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -71
+mx-rich-tooltip | mx-icon-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -71
+mx-rich-tooltip | mx-icon-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 4px below, centre off 71
+mx-rich-tooltip | mx-icon-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 791px above, centre off -861
+mx-rich-tooltip | mx-icon-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 791px above, centre off -861
+mx-rich-tooltip | mx-icon-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 36px above, centre off -79
+mx-rich-tooltip | mx-split-button | on the tooltip: nothing | anchor right/bottom from the window 847/456 | tooltip: gap 4px below, centre off 113
+mx-rich-tooltip | mx-split-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -113
+mx-rich-tooltip | mx-split-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -113
+mx-rich-tooltip | mx-split-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 4px below, centre off 113
+mx-rich-tooltip | mx-split-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 710px above, centre off -819
+mx-rich-tooltip | mx-split-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 708px above, centre off -819
+mx-rich-tooltip | mx-split-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 33px above, centre off -37
+mx-rich-tooltip | mx-search-bar | on the tooltip: nothing | anchor right/bottom from the window 924/440 | tooltip: gap 4px below, centre off 74
+mx-rich-tooltip | mx-search-bar | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -74
+mx-rich-tooltip | mx-search-bar | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -74
+mx-rich-tooltip | mx-search-bar | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 4px below, centre off 74
+mx-rich-tooltip | mx-search-bar | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 353px above, centre off -514
+mx-rich-tooltip | mx-search-bar | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 354px above, centre off -514
+mx-rich-tooltip | mx-search-bar | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 16px above, centre off -76
+mx-rich-tooltip | mx-navigation-item | on the tooltip: nothing | anchor right/bottom from the window 913/462 | tooltip: gap 4px below, centre off 80
+mx-rich-tooltip | mx-navigation-item | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -80
+mx-rich-tooltip | mx-navigation-item | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -80
+mx-rich-tooltip | mx-navigation-item | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 5px below, centre off 80
+mx-rich-tooltip | mx-navigation-item | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 774px above, centre off -852
+mx-rich-tooltip | mx-navigation-item | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 774px above, centre off -852
+mx-rich-tooltip | mx-navigation-item | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 53px above, centre off -70
+stdout | tests/zz-docs-proof.browser.test.ts:278 > an anchor in the flow that position moves by a scroll
+== chromium, sticky
+mx-tooltip | position: sticky on #tip, scrolled 600px | anchor top 100 | tooltip: gap 4px above, centre off 0
+mx-tooltip | position: sticky on .t, scrolled 600px | anchor top -376 | tooltip: gap 4px below, centre off 0
+mx-rich-tooltip | position: sticky on #tip, scrolled 600px | anchor top 100 | tooltip: gap 5px below, centre off 81
+mx-rich-tooltip | position: sticky on .t, scrolled 600px | anchor top -376 | tooltip: gap 5px below, centre off 81
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  06:52:27
+   Duration  42.54s (tests 94%, import 4%, worker 2%)
+
+######## firefox
+vitest run -c vitest.config.ts tests/zz-docs-proof.browser.test.ts --silent=false
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+stdout | tests/zz-docs-proof.browser.test.ts:104 > the snippets as a page copies them
+== firefox, the snippets
+menu.mdx, its own markup, mx-button | press 1 open, menu top - part bottom 0, left - left 0, right - right 22, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-button#share>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+menu.mdx, mx-icon-button | press 1 open, menu top - part bottom 0, left - left 0, right - right 66, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-icon-button#share>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+menu.ts JSDoc, mx-button | press 1 open, menu top - part bottom 0, left - left 0, right - right 22, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-button#share>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+assist-chip.mdx | press 1 open, menu top - part bottom 0, left - left 0, right - right -45, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-assist-chip#remind-me>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+split-button.mdx | press 1 open, menu top - part bottom 0, left - left 0, right - right -50, focus mx-menu-item, expanded true | press 2 closed, expanded false | then click() open | click() while open closed | press open | Escape closed, focus mx-split-button#save>mx-icon-button>button, expanded false | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+stdout | tests/zz-docs-proof.browser.test.ts:145 > the split button, presses on the leading button
+== firefox, the leading button
+leading with the menu closed: closed | trailing open | leading with the menu open: closed, expanded true, clicks of the split button 2 | then a press on the trailing button: open
+leading with the menu closed: closed | trailing open | leading with the menu open: closed, expanded true, clicks of the split button 2 | then Enter on the trailing button: open
+leading with the menu closed: closed | trailing open | leading with the menu open: closed, expanded true, clicks of the split button 2 | then click() on the trailing button: closed, a second click() open
+stdout | tests/zz-docs-proof.browser.test.ts:170 > directions
+== firefox, directions
+menu.mdx, its own markup, mx-button | page rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+menu.mdx, its own markup, mx-button | part rtl | open, menu top - part bottom 0, left - left -400, right - right -378
+menu.mdx, mx-icon-button | page rtl | open, menu top - part bottom 0, left - left -66, right - right 0
+menu.mdx, mx-icon-button | part rtl | open, menu top - part bottom 0, left - left -400, right - right -334
+menu.ts JSDoc, mx-button | page rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+menu.ts JSDoc, mx-button | part rtl | open, menu top - part bottom 0, left - left -400, right - right -378
+assist-chip.mdx | page rtl | open, menu top - part bottom 0, left - left 45, right - right 0
+assist-chip.mdx | part rtl | open, menu top - part bottom 0, left - left -400, right - right -445
+split-button.mdx | page rtl | open, menu top - part bottom 0, left - left 50, right - right 0
+split-button.mdx | part rtl | open, menu top - part bottom 0, left - left -400, right - right -450
+stdout | tests/zz-docs-proof.browser.test.ts:183 > two pairs with one name
+== firefox, one name for two pairs
+mx-button | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right -10 | second: menu top - part bottom 0, left - left 0, right - right -10
+mx-button | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right -10 | second: menu top - part bottom 0, left - left 0, right - right -10
+mx-button | no scope | first: menu top - part bottom 0, left - left 600, right - right 590 | second: menu top - part bottom 0, left - left 0, right - right -10
+mx-icon-button | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right 30 | second: menu top - part bottom 0, left - left 0, right - right 30
+mx-icon-button | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right 30 | second: menu top - part bottom 0, left - left 0, right - right 30
+mx-icon-button | no scope | first: menu top - part bottom 0, left - left 600, right - right 630 | second: menu top - part bottom 0, left - left 0, right - right 30
+mx-assist-chip | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right -22 | second: menu top - part bottom 0, left - left 0, right - right -22
+mx-assist-chip | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right -22 | second: menu top - part bottom 0, left - left 0, right - right -22
+mx-assist-chip | no scope | first: menu top - part bottom 0, left - left 600, right - right 578 | second: menu top - part bottom 0, left - left 0, right - right -22
+mx-split-button | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right -50 | second: menu top - part bottom 0, left - left 0, right - right -50
+mx-split-button | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right -50 | second: menu top - part bottom 0, left - left 0, right - right -50
+mx-split-button | no scope | first: menu top - part bottom 0, left - left 600, right - right 550 | second: menu top - part bottom 0, left - left 0, right - right -50
+stdout | tests/zz-docs-proof.browser.test.ts:212 > popovertarget and commandfor on the hosts, and a menu with no button
+== firefox, the statements of Opening and Placement
+mx-button popovertarget="m" | closed
+mx-button commandfor="m" command="toggle-popover" | closed
+mx-icon-button popovertarget="m" | closed
+mx-icon-button commandfor="m" command="toggle-popover" | closed
+showPopover() with no button | no rule | menu at left 400, top 200, bottom 292; the anchor is 600 300, 80x40
+showPopover() with no button | position-area: center | menu at left 400, top 200, bottom 292; the anchor is 600 300, 80x40
+showPopover() with no button | position-area: bottom right | menu at left 400, top 200, bottom 292; the anchor is 600 300, 80x40
+showPopover() with no button | position-anchor: --x | menu at left 600, top 340, bottom 432; the anchor is 600 300, 80x40
+showPopover() with no button | position-anchor: --x; position-area: top | menu at left 611, top 208, bottom 300; the anchor is 600 300, 80x40
+stdout | tests/zz-docs-proof.browser.test.ts:252 > where position goes, for each tooltip and anchor
+== firefox, tooltips
+mx-tooltip | button | on the tooltip: nothing | anchor right/bottom from the window 916/473 | tooltip: gap 4px above, centre off 0
+mx-tooltip | button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -1
+mx-tooltip | button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -1
+mx-tooltip | button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 766/353 | tooltip: gap 4px above, centre off 0
+mx-tooltip | button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 848px above, centre off -912
+mx-tooltip | button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 848px above, centre off -912
+mx-tooltip | button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 766/353 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-fab | on the tooltip: nothing | anchor right/bottom from the window 914/445 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-fab | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-fab | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-fab | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-fab | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 846px above, centre off -911
+mx-tooltip | mx-fab | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 846px above, centre off -911
+mx-tooltip | mx-fab | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-button | on the tooltip: nothing | anchor right/bottom from the window 893/456 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 826px above, centre off -901
+mx-tooltip | mx-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 826px above, centre off -901
+mx-tooltip | mx-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-icon-button | on the tooltip: nothing | anchor right/bottom from the window 931/460 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-icon-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -9
+mx-tooltip | mx-icon-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -9
+mx-tooltip | mx-icon-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-icon-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 863px above, centre off -919
+mx-tooltip | mx-icon-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 863px above, centre off -919
+mx-tooltip | mx-icon-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-split-button | on the tooltip: nothing | anchor right/bottom from the window 847/456 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-split-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-split-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-split-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-split-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 780px above, centre off -878
+mx-tooltip | mx-split-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 780px above, centre off -878
+mx-tooltip | mx-split-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-search-bar | on the tooltip: nothing | anchor right/bottom from the window 924/440 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-search-bar | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -5
+mx-tooltip | mx-search-bar | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -5
+mx-tooltip | mx-search-bar | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 5px above, centre off 0
+mx-tooltip | mx-search-bar | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 405px above, centre off -572
+mx-tooltip | mx-search-bar | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 405px above, centre off -572
+mx-tooltip | mx-search-bar | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-navigation-item | on the tooltip: nothing | anchor right/bottom from the window 913/462 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 845px above, centre off -910
+mx-tooltip | mx-navigation-item | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 845px above, centre off -910
+mx-tooltip | mx-navigation-item | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 124px above, centre off -150
+mx-rich-tooltip | button | on the tooltip: nothing | anchor right/bottom from the window 916/473 | tooltip: gap 5px below, centre off 78
+mx-rich-tooltip | button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -78
+mx-rich-tooltip | button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -78
+mx-rich-tooltip | button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 766/353 | tooltip: gap 5px below, centre off 78
+mx-rich-tooltip | button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 777px above, centre off -854
+mx-rich-tooltip | button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 777px above, centre off -854
+mx-rich-tooltip | button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 766/353 | tooltip: gap 50px above, centre off -72
+mx-rich-tooltip | mx-fab | on the tooltip: nothing | anchor right/bottom from the window 914/445 | tooltip: gap 5px below, centre off 79
+mx-rich-tooltip | mx-fab | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -79
+mx-rich-tooltip | mx-fab | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -79
+mx-rich-tooltip | mx-fab | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 5px below, centre off 79
+mx-rich-tooltip | mx-fab | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 775px above, centre off -853
+mx-rich-tooltip | mx-fab | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 775px above, centre off -853
+mx-rich-tooltip | mx-fab | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 22px above, centre off -71
+mx-rich-tooltip | mx-button | on the tooltip: nothing | anchor right/bottom from the window 893/456 | tooltip: gap 5px below, centre off 90
+mx-rich-tooltip | mx-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -90
+mx-rich-tooltip | mx-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -90
+mx-rich-tooltip | mx-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 5px below, centre off 90
+mx-rich-tooltip | mx-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 755px above, centre off -842
+mx-rich-tooltip | mx-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 755px above, centre off -842
+mx-rich-tooltip | mx-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 33px above, centre off -60
+mx-rich-tooltip | mx-icon-button | on the tooltip: nothing | anchor right/bottom from the window 931/460 | tooltip: gap 5px below, centre off 71
+mx-rich-tooltip | mx-icon-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -71
+mx-rich-tooltip | mx-icon-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -71
+mx-rich-tooltip | mx-icon-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 5px below, centre off 71
+mx-rich-tooltip | mx-icon-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 793px above, centre off -861
+mx-rich-tooltip | mx-icon-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 792px above, centre off -861
+mx-rich-tooltip | mx-icon-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 37px above, centre off -79
+mx-rich-tooltip | mx-split-button | on the tooltip: nothing | anchor right/bottom from the window 847/456 | tooltip: gap 5px below, centre off 113
+mx-rich-tooltip | mx-split-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -113
+mx-rich-tooltip | mx-split-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -113
+mx-rich-tooltip | mx-split-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 5px below, centre off 113
+mx-rich-tooltip | mx-split-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 709px above, centre off -819
+mx-rich-tooltip | mx-split-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 709px above, centre off -819
+mx-rich-tooltip | mx-split-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 33px above, centre off -37
+mx-rich-tooltip | mx-search-bar | on the tooltip: nothing | anchor right/bottom from the window 924/440 | tooltip: gap 5px below, centre off 74
+mx-rich-tooltip | mx-search-bar | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -74
+mx-rich-tooltip | mx-search-bar | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -74
+mx-rich-tooltip | mx-search-bar | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 5px below, centre off 74
+mx-rich-tooltip | mx-search-bar | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 354px above, centre off -514
+mx-rich-tooltip | mx-search-bar | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 354px above, centre off -514
+mx-rich-tooltip | mx-search-bar | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 17px above, centre off -76
+mx-rich-tooltip | mx-navigation-item | on the tooltip: nothing | anchor right/bottom from the window 913/462 | tooltip: gap 5px below, centre off 80
+mx-rich-tooltip | mx-navigation-item | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -80
+mx-rich-tooltip | mx-navigation-item | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 5px above, centre off -80
+mx-rich-tooltip | mx-navigation-item | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 5px below, centre off 80
+mx-rich-tooltip | mx-navigation-item | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 775px above, centre off -852
+mx-rich-tooltip | mx-navigation-item | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 775px above, centre off -852
+mx-rich-tooltip | mx-navigation-item | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 54px above, centre off -70
+stdout | tests/zz-docs-proof.browser.test.ts:278 > an anchor in the flow that position moves by a scroll
+== firefox, sticky
+mx-tooltip | position: sticky on #tip, scrolled 600px | anchor top 100 | tooltip: gap 4px above, centre off 0
+mx-tooltip | position: sticky on .t, scrolled 600px | anchor top -376 | tooltip: gap 4px below, centre off 0
+mx-rich-tooltip | position: sticky on #tip, scrolled 600px | anchor top 100 | tooltip: gap 5px below, centre off 78
+mx-rich-tooltip | position: sticky on .t, scrolled 600px | anchor top -376 | tooltip: gap 5px below, centre off 78
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  06:55:22
+   Duration  45.27s (tests 89%, worker 5%, import 5%, setup 1%)
+
+######## webkit
+vitest run -c vitest.config.ts tests/zz-docs-proof.browser.test.ts --silent=false
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+stdout | tests/zz-docs-proof.browser.test.ts:104 > the snippets as a page copies them
+== webkit, the snippets
+menu.mdx, its own markup, mx-button | press 1 open, menu top - part bottom 0, left - left 0, right - right 22, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-button#share>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+menu.mdx, mx-icon-button | press 1 open, menu top - part bottom 0, left - left 0, right - right 66, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-icon-button#share>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+menu.ts JSDoc, mx-button | press 1 open, menu top - part bottom 0, left - left 0, right - right 22, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-button#share>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+assist-chip.mdx | press 1 open, menu top - part bottom 0, left - left 0, right - right -45, focus mx-menu-item | press 2 closed | then click() open | click() while open closed | press open | Escape closed, focus mx-assist-chip#remind-me>button | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+split-button.mdx | press 1 open, menu top - part bottom 0, left - left 0, right - right -50, focus mx-menu-item, expanded true | press 2 closed, expanded false | then click() open | click() while open closed | press open | Escape closed, focus mx-split-button#save>mx-icon-button>button, expanded false | Enter open | Space open | press that ends away closed | Enter open | a press after another press that ends away open
+stdout | tests/zz-docs-proof.browser.test.ts:145 > the split button, presses on the leading button
+== webkit, the leading button
+leading with the menu closed: closed | trailing open | leading with the menu open: closed, expanded true, clicks of the split button 2 | then a press on the trailing button: open
+leading with the menu closed: closed | trailing open | leading with the menu open: closed, expanded true, clicks of the split button 2 | then Enter on the trailing button: open
+leading with the menu closed: closed | trailing open | leading with the menu open: closed, expanded true, clicks of the split button 2 | then click() on the trailing button: closed, a second click() open
+stdout | tests/zz-docs-proof.browser.test.ts:170 > directions
+== webkit, directions
+menu.mdx, its own markup, mx-button | page rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+menu.mdx, its own markup, mx-button | part rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+menu.mdx, mx-icon-button | page rtl | open, menu top - part bottom 0, left - left -66, right - right 0
+menu.mdx, mx-icon-button | part rtl | open, menu top - part bottom 0, left - left -66, right - right 0
+menu.ts JSDoc, mx-button | page rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+menu.ts JSDoc, mx-button | part rtl | open, menu top - part bottom 0, left - left -22, right - right 0
+assist-chip.mdx | page rtl | open, menu top - part bottom 0, left - left 45, right - right 0
+assist-chip.mdx | part rtl | open, menu top - part bottom 0, left - left 45, right - right 0
+split-button.mdx | page rtl | open, menu top - part bottom 0, left - left 50, right - right 0
+split-button.mdx | part rtl | open, menu top - part bottom 0, left - left 50, right - right 0
+stdout | tests/zz-docs-proof.browser.test.ts:183 > two pairs with one name
+== webkit, one name for two pairs
+mx-button | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right -10 | second: menu top - part bottom 0, left - left 0, right - right -10
+mx-button | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right -10 | second: menu top - part bottom 0, left - left 0, right - right -10
+mx-button | no scope | first: menu top - part bottom 0, left - left 600, right - right 590 | second: menu top - part bottom 0, left - left 0, right - right -10
+mx-icon-button | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right 30 | second: menu top - part bottom 0, left - left 0, right - right 30
+mx-icon-button | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right 30 | second: menu top - part bottom 0, left - left 0, right - right 30
+mx-icon-button | no scope | first: menu top - part bottom 0, left - left 600, right - right 630 | second: menu top - part bottom 0, left - left 0, right - right 30
+mx-assist-chip | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right -22 | second: menu top - part bottom 0, left - left 0, right - right -22
+mx-assist-chip | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right -22 | second: menu top - part bottom 0, left - left 0, right - right -22
+mx-assist-chip | no scope | first: menu top - part bottom 0, left - left 600, right - right 578 | second: menu top - part bottom 0, left - left 0, right - right -22
+mx-split-button | anchor-scope: --one | first: menu top - part bottom 0, left - left 0, right - right -50 | second: menu top - part bottom 0, left - left 0, right - right -50
+mx-split-button | anchor-scope: all | first: menu top - part bottom 0, left - left 0, right - right -50 | second: menu top - part bottom 0, left - left 0, right - right -50
+mx-split-button | no scope | first: menu top - part bottom 0, left - left 600, right - right 550 | second: menu top - part bottom 0, left - left 0, right - right -50
+stdout | tests/zz-docs-proof.browser.test.ts:212 > popovertarget and commandfor on the hosts, and a menu with no button
+== webkit, the statements of Opening and Placement
+mx-button popovertarget="m" | closed
+mx-button commandfor="m" command="toggle-popover" | closed
+mx-icon-button popovertarget="m" | closed
+mx-icon-button commandfor="m" command="toggle-popover" | closed
+showPopover() with no button | no rule | menu at left 400, top 200, bottom 274; the anchor is 600 300, 80x40
+showPopover() with no button | position-area: center | menu at left 400, top 200, bottom 274; the anchor is 600 300, 80x40
+showPopover() with no button | position-area: bottom right | menu at left 400, top 200, bottom 274; the anchor is 600 300, 80x40
+showPopover() with no button | position-anchor: --x | menu at left 600, top 340, bottom 414; the anchor is 600 300, 80x40
+showPopover() with no button | position-anchor: --x; position-area: top | menu at left 611, top 208, bottom 282; the anchor is 600 300, 80x40
+stdout | tests/zz-docs-proof.browser.test.ts:252 > where position goes, for each tooltip and anchor
+== webkit, tooltips
+mx-tooltip | button | on the tooltip: nothing | anchor right/bottom from the window 906/466 | tooltip: gap 4px above, centre off 0
+mx-tooltip | button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 756/346 | tooltip: gap 4px above, centre off 0
+mx-tooltip | button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 837px above, centre off -907
+mx-tooltip | button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 837px above, centre off -907
+mx-tooltip | button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 756/346 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-fab | on the tooltip: nothing | anchor right/bottom from the window 914/445 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-fab | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-fab | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-fab | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-fab | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 845px above, centre off -911
+mx-tooltip | mx-fab | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 845px above, centre off -911
+mx-tooltip | mx-fab | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-button | on the tooltip: nothing | anchor right/bottom from the window 893/456 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 825px above, centre off -901
+mx-tooltip | mx-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 825px above, centre off -901
+mx-tooltip | mx-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-icon-button | on the tooltip: nothing | anchor right/bottom from the window 931/460 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-icon-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -9
+mx-tooltip | mx-icon-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -9
+mx-tooltip | mx-icon-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-icon-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 862px above, centre off -919
+mx-tooltip | mx-icon-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 862px above, centre off -919
+mx-tooltip | mx-icon-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-split-button | on the tooltip: nothing | anchor right/bottom from the window 847/456 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-split-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-split-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-split-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-split-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 779px above, centre off -878
+mx-tooltip | mx-split-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 779px above, centre off -878
+mx-tooltip | mx-split-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-search-bar | on the tooltip: nothing | anchor right/bottom from the window 924/440 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-search-bar | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -5
+mx-tooltip | mx-search-bar | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -5
+mx-tooltip | mx-search-bar | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-search-bar | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 405px above, centre off -572
+mx-tooltip | mx-search-bar | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 405px above, centre off -572
+mx-tooltip | mx-search-bar | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 124px above, centre off -150
+mx-tooltip | mx-navigation-item | on the tooltip: nothing | anchor right/bottom from the window 913/462 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 4px above, centre off 0
+mx-tooltip | mx-navigation-item | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 844px above, centre off -910
+mx-tooltip | mx-navigation-item | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 845px above, centre off -910
+mx-tooltip | mx-navigation-item | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 124px above, centre off -150
+mx-rich-tooltip | button | on the tooltip: nothing | anchor right/bottom from the window 906/466 | tooltip: gap 4px below, centre off 83
+mx-rich-tooltip | button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -83
+mx-rich-tooltip | button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -83
+mx-rich-tooltip | button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 756/346 | tooltip: gap 4px below, centre off 83
+mx-rich-tooltip | button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 767px above, centre off -849
+mx-rich-tooltip | button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 767px above, centre off -849
+mx-rich-tooltip | button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 756/346 | tooltip: gap 42px above, centre off -67
+mx-rich-tooltip | mx-fab | on the tooltip: nothing | anchor right/bottom from the window 914/445 | tooltip: gap 4px below, centre off 79
+mx-rich-tooltip | mx-fab | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -79
+mx-rich-tooltip | mx-fab | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -79
+mx-rich-tooltip | mx-fab | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 4px below, centre off 79
+mx-rich-tooltip | mx-fab | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 774px above, centre off -853
+mx-rich-tooltip | mx-fab | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 774px above, centre off -853
+mx-rich-tooltip | mx-fab | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 764/325 | tooltip: gap 21px above, centre off -71
+mx-rich-tooltip | mx-button | on the tooltip: nothing | anchor right/bottom from the window 893/456 | tooltip: gap 4px below, centre off 90
+mx-rich-tooltip | mx-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -90
+mx-rich-tooltip | mx-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -90
+mx-rich-tooltip | mx-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 4px below, centre off 90
+mx-rich-tooltip | mx-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 754px above, centre off -842
+mx-rich-tooltip | mx-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 754px above, centre off -842
+mx-rich-tooltip | mx-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 743/336 | tooltip: gap 32px above, centre off -60
+mx-rich-tooltip | mx-icon-button | on the tooltip: nothing | anchor right/bottom from the window 931/460 | tooltip: gap 4px below, centre off 71
+mx-rich-tooltip | mx-icon-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -71
+mx-rich-tooltip | mx-icon-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -71
+mx-rich-tooltip | mx-icon-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 4px below, centre off 71
+mx-rich-tooltip | mx-icon-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 791px above, centre off -861
+mx-rich-tooltip | mx-icon-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 791px above, centre off -861
+mx-rich-tooltip | mx-icon-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 781/340 | tooltip: gap 36px above, centre off -79
+mx-rich-tooltip | mx-split-button | on the tooltip: nothing | anchor right/bottom from the window 847/456 | tooltip: gap 4px below, centre off 113
+mx-rich-tooltip | mx-split-button | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -113
+mx-rich-tooltip | mx-split-button | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -113
+mx-rich-tooltip | mx-split-button | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 4px below, centre off 113
+mx-rich-tooltip | mx-split-button | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 708px above, centre off -819
+mx-rich-tooltip | mx-split-button | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 708px above, centre off -819
+mx-rich-tooltip | mx-split-button | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 697/336 | tooltip: gap 32px above, centre off -37
+mx-rich-tooltip | mx-search-bar | on the tooltip: nothing | anchor right/bottom from the window 924/440 | tooltip: gap 4px below, centre off 74
+mx-rich-tooltip | mx-search-bar | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -74
+mx-rich-tooltip | mx-search-bar | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -74
+mx-rich-tooltip | mx-search-bar | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 4px below, centre off 74
+mx-rich-tooltip | mx-search-bar | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 353px above, centre off -514
+mx-rich-tooltip | mx-search-bar | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 353px above, centre off -514
+mx-rich-tooltip | mx-search-bar | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 774/320 | tooltip: gap 16px above, centre off -76
+mx-rich-tooltip | mx-navigation-item | on the tooltip: nothing | anchor right/bottom from the window 913/462 | tooltip: gap 4px below, centre off 80
+mx-rich-tooltip | mx-navigation-item | on the tooltip: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -80
+mx-rich-tooltip | mx-navigation-item | on the tooltip: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 4px above, centre off -80
+mx-rich-tooltip | mx-navigation-item | on the tooltip: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 4px below, centre off 80
+mx-rich-tooltip | mx-navigation-item | on the anchor: position: fixed; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 774px above, centre off -852
+mx-rich-tooltip | mx-navigation-item | on the anchor: position: absolute; inset-block-end: 24px; inset-inline-end: 24px | anchor right/bottom from the window 24/24 | tooltip: gap 774px above, centre off -852
+mx-rich-tooltip | mx-navigation-item | on the anchor: position: relative; inset-block-start: 120px; inset-inline-start: 150px | anchor right/bottom from the window 763/342 | tooltip: gap 53px above, centre off -70
+stdout | tests/zz-docs-proof.browser.test.ts:278 > an anchor in the flow that position moves by a scroll
+== webkit, sticky
+mx-tooltip | position: sticky on #tip, scrolled 600px | anchor top 100 | tooltip: gap 4px above, centre off 0
+mx-tooltip | position: sticky on .t, scrolled 600px | anchor top -376 | tooltip: gap 4px below, centre off 0
+mx-rich-tooltip | position: sticky on #tip, scrolled 600px | anchor top 100 | tooltip: gap 4px below, centre off 83
+mx-rich-tooltip | position: sticky on .t, scrolled 600px | anchor top -376 | tooltip: gap 4px below, centre off 83
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  06:57:14
+   Duration  40.18s (tests 94%, import 4%, worker 2%, setup 1%)

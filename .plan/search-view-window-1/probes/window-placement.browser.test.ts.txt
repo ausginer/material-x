@@ -1,0 +1,144 @@
+// Probe for #770, saved as .plan/search-view-window-1/probes/window-placement.browser.test.ts.txt.
+// It reads why a clamped anchor() fails in Firefox, and the candidate that reads
+// the anchor's place when the view opens and places the view by plain lengths.
+import { it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextFrame } from '../browser.ts';
+
+const part = (host: Element): HTMLElement => host.shadowRoot!.querySelector<HTMLElement>('[part~="impl"]')!;
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const box = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const out = (e: Element) => { const b = e.getBoundingClientRect(); const past = { left: -b.left, top: -b.top, right: b.right - document.documentElement.clientWidth, bottom: b.bottom - innerHeight }; const r = Object.entries(past).filter(([, v]) => v > 0.5).map(([k, v]) => k + ' ' + n(v)).join(', '); return r ? 'OUT ' + r : 'in'; };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+const H = ":host([layout='docked']) .host";
+const WIDTH = 'var(--_docked-inline-size)';
+const LEFT = 'calc(anchor(center) - ' + WIDTH + ' / 2)';
+const CLAMPED = H + ' { inset-block-start: clamp(0px, anchor(top), 100% - 240px); left: clamp(0px, ' + LEFT + ', 100% - ' + WIDTH + '); }';
+// The candidate. Unread, the place is the anchor's, clamped. Read, it is two plain lengths.
+const READ = H + ' { --t: var(--top, anchor(top)); inset-block-start: clamp(0px, var(--t), 100% - 240px); left: clamp(0px, var(--left, ' + LEFT + '), 100% - ' + WIDTH + '); max-block-size: calc(min(200dvh, (100% - clamp(0px, var(--top, 0px), 100% - 240px)) * 3) / 3); } ' + H + '.reading { inset-block-start: anchor(top); left: ' + LEFT + '; }';
+
+function place(view: Element): void {
+  const d = part(view);
+  d.classList.add('reading');
+  const { top, left, width } = d.getBoundingClientRect();
+  d.classList.remove('reading');
+  if (width > 0) { d.style.setProperty('--top', top + 'px'); d.style.setProperty('--left', left + 'px'); }
+}
+
+type Setup = Readonly<{ bar: string; scroll?: number; scrollX?: number; results?: number; width?: number; dir?: string; layout?: string; wrap?: (bar: string) => string; before?: () => void }>;
+async function mount({ bar, scroll = 0, scrollX: sx = 0, results = 2, width = 400, dir = '', layout = 'docked', wrap = (b) => b, before }: Setup, css: string) {
+  await page.viewport(1280, 720);
+  document.documentElement.dir = dir;
+  document.body.style.margin = '0';
+  document.body.innerHTML = '<style>mx-search-bar::part(impl) { anchor-name: --s; inline-size: ' + width + 'px; } mx-search-view::part(impl) { position-anchor: --s; }</style>' + wrap('<div style="position: absolute; ' + bar + '"><mx-search-bar>Search</mx-search-bar></div>') + '<button class="here" style="position: absolute; top: ' + (scroll + 300) + 'px">Here</button><div style="height: 4000px' + (sx ? '; width: 4000px' : '') + '"></div><mx-search-view ' + (layout && 'layout="' + layout + '"') + ' placeholder="Search"></mx-search-view>';
+  const view = document.querySelector('mx-search-view')!;
+  const fill = (count: number) => { view.innerHTML = '<p style="margin: 0; height: 56px">Result</p>'.repeat(count); };
+  fill(results);
+  if (css) { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); view.shadowRoot!.adoptedStyleSheets.push(sheet); }
+  scrollTo(sx, scroll);
+  before?.();
+  await nextFrame();
+  await nextFrame();
+  document.querySelector<HTMLElement>('.here')!.focus({ preventScroll: true });
+  return { view, d: part(view), bar: part(document.querySelector('mx-search-bar')!), fill };
+}
+
+it('should read', async () => {
+  const lines = ['# ' + navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1')];
+
+  lines.push('-- The cause: the inset that the engine computes, and where the view is drawn. The bar is at 16 in the document and the page is scrolled to 1500.');
+  for (const [name, css] of [['as shipped', ''], ['clamped anchor()', CLAMPED]] as const) {
+    for (const scroll of [0, 1500]) {
+      const { view, d } = await mount({ bar: 'top: 16px; left: 400px', scroll }, css);
+      view.showModal();
+      await wait(80);
+      lines.push(name + ', page at ' + scroll + ': computed top ' + getComputedStyle(d).top + ', drawn at ' + n(d.getBoundingClientRect().top) + ', page now at ' + n(scrollY));
+      view.close();
+    }
+  }
+
+  lines.push('-- The candidate: the place read when the view opens');
+  const NESTED = (b: string) => '<div class="pane" style="position: absolute; top: 100px; left: 200px; width: 900px; height: 400px; overflow: auto"><div style="position: relative; height: 3000px">' + b + '</div></div>';
+  const MOVED = (b: string) => '<div style="position: absolute; top: 0; left: 0; transform: translate(60px, 30px)">' + b + '</div>';
+  const CASES: Record<string, Setup> = {
+    'in view': { bar: 'top: 100px; left: 400px' },
+    'scrolled out above': { bar: 'top: 16px; left: 400px', scroll: 1500 },
+    'partly above': { bar: 'top: 16px; left: 400px', scroll: 40 },
+    'below the window': { bar: 'top: 2500px; left: 400px' },
+    'middle, 30 results': { bar: 'top: 360px; left: 400px', results: 30 },
+    'page scrolled, middle, 30 results': { bar: 'top: 1860px; left: 400px', scroll: 1500, results: 30 },
+    'bottom': { bar: 'top: 656px; left: 400px' },
+    'page scrolled, bottom, 30 results': { bar: 'top: 2156px; left: 400px', scroll: 1500, results: 30 },
+    '300px at the right': { bar: 'top: 100px; right: 8px', width: 300 },
+    '300px at the left': { bar: 'top: 100px; left: 8px', width: 300 },
+    'in a scrolled pane, out above': { bar: 'top: 16px; left: 100px', wrap: NESTED, before: () => { document.querySelector('.pane')!.scrollTop = 1500; } },
+    'in a scrolled pane, in view': { bar: 'top: 1600px; left: 100px', wrap: NESTED, before: () => { document.querySelector('.pane')!.scrollTop = 1500; } },
+    'page scrolled sideways, out at the left': { bar: 'top: 100px; left: 400px', scrollX: 1500 },
+    'in a transformed ancestor': { bar: 'top: 100px; left: 400px', wrap: MOVED },
+    'in a fixed app bar, page scrolled': { bar: 'top: 0; left: 0', scroll: 1500, wrap: (b) => '<div style="position: fixed; top: 4px; left: 400px">' + b + '</div>' },
+  };
+  for (const dir of ['', 'rtl']) for (const [where, setup] of Object.entries(CASES)) {
+    if (dir && setup.scrollX) continue;
+    const { view, d, bar, fill } = await mount({ ...setup, dir }, READ);
+    const read = () => box(d) + ' ' + out(d);
+    const [x, y] = [scrollX, scrollY];
+    const moved = () => (scrollX === x && scrollY === y ? '' : '; PAGE MOVED to ' + n(scrollX) + ' ' + n(scrollY));
+    const onResize = () => { if (d.hasAttribute('open')) place(view); };
+    addEventListener('resize', onResize);
+    view.showModal(); place(view);
+    await wait(80);
+    let line = (dir || 'ltr') + ', ' + where + ': bar ' + box(bar) + '; view ' + read() + moved();
+    if (!dir) {
+      fill(0); await wait(40); line += ' | 0 results ' + read();
+      fill(30); await wait(40); line += ' | 30 results ' + read();
+      fill(setup.results ?? 2); await wait(40);
+      scrollTo(x, y + 200); await wait(80); line += ' | page +200 ' + read();
+      scrollTo(x, y + 900); await wait(80); line += ' | page +900 ' + read();
+      scrollTo(x, y); await wait(80); line += ' | page back ' + read();
+      await page.viewport(700, 400); await wait(120); line += ' | window 700x400 bar ' + box(bar) + ' view ' + read();
+      await page.viewport(1280, 720); await wait(120); line += ' | window back ' + read();
+    }
+    view.close();
+    await wait(40);
+    line += ' | closed' + (moved() || ', page still');
+    view.showModal(); place(view); await wait(40); line += ' | opened again ' + read() + moved();
+    view.close();
+    removeEventListener('resize', onResize);
+    lines.push(line);
+  }
+
+  lines.push('-- Without the read at the resize, and the layout and hidden');
+  {
+    const { view, d, bar } = await mount({ bar: 'top: 100px; left: 0; width: 100%; display: grid; justify-items: center' }, READ);
+    view.showModal(); place(view); await wait(40);
+    lines.push('a bar centred in the page: bar ' + box(bar) + '; view ' + box(d));
+    await page.viewport(900, 720); await wait(120);
+    lines.push('  window 900 wide, not read again: bar ' + box(bar) + '; view ' + box(d));
+    place(view);
+    lines.push('  read again: view ' + box(d));
+    view.close();
+  }
+  for (const scroll of [0, 1500]) {
+    const { view, d, bar } = await mount({ bar: 'top: 16px; left: 400px', scroll, layout: '' }, READ);
+    view.showModal(); await wait(40);
+    view.setAttribute('layout', 'docked'); await wait(40);
+    lines.push('full-screen, then docked while open, page at ' + scroll + ': bar ' + box(bar) + '; view ' + box(d) + ' ' + out(d));
+    place(view);
+    lines.push('  read again: view ' + box(d) + ' ' + out(d) + '; page at ' + n(scrollY));
+    view.close();
+  }
+  {
+    const { view, d } = await mount({ bar: 'top: 100px; left: 400px' }, READ);
+    view.hidden = true; view.showModal(); place(view); await wait(40);
+    const while_ = box(d);
+    view.hidden = false; await wait(40);
+    lines.push('opened while hidden: ' + while_ + '; then shown: ' + box(d));
+    view.close();
+  }
+  document.documentElement.dir = '';
+  document.body.innerHTML = '';
+  console.log(lines.join('\n'));
+}, 400_000);

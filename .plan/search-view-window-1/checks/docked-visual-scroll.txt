@@ -1,0 +1,58 @@
+The architect's readings of the two docked visual rows, for the implementer's stop at cd9ab22aa.
+Read 2026-12-15 in slot d at cd9ab22aa, in Playwright's Chromium 158, headless, on Linux. The scratch probe and the mutation were reverted.
+Probe: ../probes/docked-visual-scroll.browser.test.ts.txt, with the font configuration ../probes/docked-visual-scroll.fonts.conf.txt.
+"Differ" counts each unequal pixel. "Over" counts those past the visual project's threshold of 0.01, with antialiased pixels counted, of which none is allowed.
+
+main: src/search and the visual file as at origin/main, 325b52aae.
+no padding: the fixture on the branch at cd9ab22aa.
+to the end: the padding kept, and the page scrolled to its end, 48px, before the view opens. This is the report's candidate.
+to the frame: the padding kept, and the page scrolled to the frame's top, 24px, before the view opens.
+
+== GitHub's runner, verify run 49529584482 on cd9ab22aa, job chromium
+Both docked rows fail, and nothing else does: 2 failed, 13130 passed.
+search-view-docked.png                 54799 over
+search-view-docked-forced-colors.png    1682 over
+
+== This machine as it is, against the committed images. Its text is greyscale
+                search-view-docked.png                       search-view-docked-forced-colors.png
+main             1587 differ,  1392 over, rows 22 to 41      1713 differ, 1609 over, rows 22 to 41
+no padding      53874 differ, 53719 over, rows 0 to 264      1743 differ, 1609 over, rows 4 to 268
+to the end       1587 differ,  1392 over, rows 22 to 41      1713 differ, 1609 over, rows 22 to 41
+to the frame     1587 differ,  1392 over, rows 22 to 41      1713 differ, 1609 over, rows 22 to 41
+
+== This machine with subpixel text, against the committed images
+main                                  0 differ                0 differ
+no padding                        55290 differ, 54799 over    1773 differ, 1682 over
+to the end                            0 differ                0 differ
+to the frame                          0 differ                0 differ
+to the frame, the whole file, 3 runs  0 differ in each        0 differ in each
+to the frame, the view 1px too low 3456 differ,  3368 over    4944 differ, 4909 over
+"no padding" is also equal to the runner's own two images, downloaded from the run: 0 differ in both rows.
+
+== The first capture against the committed images, with subpixel text
+main                              53415 differ, 53004 over       0 differ
+to the end                            0 differ                0 differ
+to the frame                          0 differ                0 differ
+
+== The page and the places, in both rows
+                before the first capture                                    after it
+main            page  0 of 48, frame  24, bar 28, header 28, not scrolled    page 24, frame 0, bar 4, header 4, scrolled
+no padding      page  0 of  0, frame   0, bar  4, header  4, not scrolled    the same
+to the end      page 48 of 48, frame -24, bar  4, header  4, scrolled        page 24, frame 0, bar 4, header 4, scrolled
+to the frame    page 24 of 48, frame   0, bar  4, header  4, scrolled        the same
+"Scrolled" is the top app bar's state. Its colour is rgb(249, 250, 239) at rest and rgb(238, 239, 227) scrolled.
+
+== The top app bar at 300,20 in search-view-docked, under the scrim
+the committed image    161,162,154
+main, first capture    169,169,162
+main, a second later   161,162,154
+no padding             169,169,162
+to the frame           161,162,154
+
+== Where the runner's forced colors row differs
+In the results' text: 1759 of the 1773 pixels are below the header. Counted as the pixels of a black or grey line of text whose channels differ by more than 8:
+                  the runner's image    the committed image
+the headline      736 of 844            736 of 844
+"but", the field  181 of 189            181 of 189
+"Results"         384 of 416              0 of 341
+So the results' text has subpixel antialiasing over a page at rest and is greyscale over a scrolled one. Why Chromium does so wasn't read.

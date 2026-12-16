@@ -1,0 +1,104 @@
+// Probe for the second recheck of #798: the tooltip pages' sentences on
+// Firefox's transforms, and the centring that they advise. Copied into
+// packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+type Tip = HTMLElement & { show(): void; close(): void; open: boolean };
+const TAGS = ['mx-tooltip', 'mx-rich-tooltip'] as const;
+const round = (value: number) => Math.round(value);
+const delay = async (ms: number) => { await new Promise((resolve) => setTimeout(resolve, ms)); };
+
+async function settled(popover: HTMLElement): Promise<void> {
+  let state = '';
+  for (let frame = 0; frame < 600; frame++) {
+    await nextFrame();
+    const { scale, opacity } = getComputedStyle(popover);
+    state = scale + ' ' + opacity + ' ' + popover.matches(':popover-open');
+    if (state === '1 1 true') return;
+  }
+  throw new Error('the popover did not settle: ' + state);
+}
+const popoverOf = (tip: Tip) => tip.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+const tipHtml = (tag: string, style = '') =>
+  '<' + tag + ' style="' + style + '"><button>Anchor</button><span slot="supporting-text">Text</span></' + tag + '>';
+
+/** Where the open tooltip is from its anchor. */
+function place(tag: string, tip: Tip): string {
+  const a = tip.firstElementChild!.getBoundingClientRect();
+  const p = popoverOf(tip).getBoundingClientRect();
+  return tag === 'mx-tooltip'
+    ? 'gap above ' + round(a.top - p.bottom) + ', off centre ' + round(p.x + p.width / 2 - a.x - a.width / 2)
+    : 'gap below ' + round(p.top - a.bottom) + ', right of its end ' + round(p.left - a.right);
+}
+
+// The place of the popover with the transform, and with the transform taken off.
+it('reads whether the engine ignores a transform', async () => {
+  const lines: string[] = [];
+  const TRANSFORMS = ['transform: translate(60px, 40px)', 'translate: 60px 40px', 'scale: 0.8', 'rotate: 20deg', 'transform: scale(1.2) rotate(10deg)'];
+  for (const tag of TAGS) {
+    for (const where of ['the tooltip', 'the parent', 'the grandparent']) {
+      for (const style of TRANSFORMS) {
+        const read = async (added: string) => {
+          document.body.innerHTML = '<div id="g" style="padding: 80px"><div id="p" style="padding: 80px 220px; width: 300px">' + tipHtml(tag) + '</div></div>';
+          const tip = document.querySelector<Tip>(tag)!;
+          const target = where === 'the tooltip' ? tip : document.querySelector<HTMLElement>(where === 'the parent' ? '#p' : '#g')!;
+          target.style.cssText += ';' + added;
+          await nextFrame();
+          tip.show();
+          await settled(popoverOf(tip));
+          const { x, y } = popoverOf(tip).getBoundingClientRect();
+          return { x, y, at: place(tag, tip) };
+        };
+        const without = await read('');
+        const withIt = await read(style);
+        lines.push([tag, 'on ' + where + ': ' + style, withIt.at, 'from its place without the transform ' + round(withIt.x - without.x) + ' ' + round(withIt.y - without.y)].join(' | '));
+      }
+    }
+  }
+  console.log('\n== transforms, ' + server.browser + '\n' + lines.join('\n'));
+}, 240_000);
+
+// A card as a page has it, centred by each of the two ways, with a real hover.
+it('reads a centred card', async () => {
+  const lines: string[] = [];
+  lines.push('window ' + innerWidth + ' ' + innerHeight);
+  const SIZES: Readonly<Record<string, string>> = {
+    'width: 400px; height: 200px': 'width: 400px; height: 200px',
+    'width: 700px; height: 400px': 'width: 700px; height: 400px',
+    'width: 900px; height: 600px': 'width: 900px; height: 600px',
+    'width: 400px, height of its content': 'width: 400px',
+    'size of its content': '',
+  };
+  const WAYS: Readonly<Record<string, string>> = {
+    'fixed, translate(-50%, -50%)': 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%)',
+    'fixed, inset: 0 and margin: auto': 'position: fixed; inset: 0; margin: auto',
+    'fixed, inset: 0, margin: auto, width and height: fit-content where it has none': 'FIT',
+  };
+  for (const tag of TAGS) {
+    for (const [size, sizeStyle] of Object.entries(SIZES)) {
+      for (const [way, wayStyle] of Object.entries(WAYS)) {
+        const fit = 'width: fit-content; height: fit-content; position: fixed; inset: 0; margin: auto';
+        const style = wayStyle === 'FIT' ? fit + '; ' + sizeStyle : wayStyle + '; ' + sizeStyle;
+        for (const corner of ['start', 'end']) {
+          document.body.innerHTML = '<div id="card" style="box-sizing: border-box; padding: 24px; border: 1px solid; display: flex; justify-content: flex-' + corner + '; align-items: flex-' + corner + '; gap: 8px; ' + style + '"><span>A card</span>' + tipHtml(tag) + '</div>';
+          const tip = document.querySelector<Tip>(tag)!;
+          await nextFrame();
+          await userEvent.hover(tip.firstElementChild as HTMLElement);
+          await delay(400);
+          await settled(popoverOf(tip));
+          const { open } = tip;
+          const c = document.querySelector('#card')!.getBoundingClientRect();
+          const centred = Math.abs(c.x + c.width / 2 - innerWidth / 2) <= 1 && Math.abs(c.y + c.height / 2 - innerHeight / 2) <= 1;
+          lines.push([tag, size, way, 'anchor at the ' + corner, 'open ' + open, 'card ' + round(c.width) + 'x' + round(c.height) + (centred ? ' centred' : ' not centred'), place(tag, tip)].join(' | '));
+          await userEvent.unhover(tip.firstElementChild as HTMLElement).catch(() => {});
+          tip.close();
+        }
+      }
+    }
+  }
+  console.log('\n== cards, ' + server.browser + '\n' + lines.join('\n'));
+}, 240_000);

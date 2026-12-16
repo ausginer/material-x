@@ -1,0 +1,15 @@
+The implementer's readings of the two docked visual rows with the fixture that the plan rules at 2f4c6059b.
+Read 2026-12-15 in slot d, in Playwright's Chromium, headless, on Linux, with FONTCONFIG_FILE set to a copy of ../probes/docked-visual-scroll.fonts.conf.txt.
+A scratch copy of search.visual.browser.test.ts ran in the project "browser". In it, each docked row's toMatchScreenshot is replaced by one page.screenshot of the frame,
+compared with the committed image by the RGB of each pixel, with no threshold. The other rows are skipped. The copy was removed.
+"No scroll" is the same file without the scroll, the wait for the state and the settling before the view opens.
+
+                 image          unequal  page before  page after  bar  header  app bar
+ruled, run 1     docked         0        24           24          4    4       scrolled, rgb(238, 239, 227)
+                 forced colors  0        24           24          4    4       scrolled, rgb(255, 255, 255)
+ruled, run 2     docked         0        24           24          4    4       scrolled, rgb(238, 239, 227)
+                 forced colors  0        24           24          4    4       scrolled, rgb(255, 255, 255)
+ruled, run 3     docked         0        24           24          4    4       scrolled, rgb(238, 239, 227)
+                 forced colors  0        24           24          4    4       scrolled, rgb(255, 255, 255)
+no scroll        docked         75233    0            24          4    28      scrolled, rgb(240, 241, 229), mid-transition
+                 forced colors  7339     0            24          4    28      scrolled, rgb(255, 255, 255)
