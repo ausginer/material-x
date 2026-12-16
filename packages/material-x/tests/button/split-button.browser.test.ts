@@ -16,6 +16,7 @@ import {
   isOpen,
   lowerCornerOf,
   MENU,
+  openAfterClicks,
   openAfterPresses,
   press,
   pressAndLeave,
@@ -694,6 +695,18 @@ describe('mx-split-button menu', () => {
       before: true,
       after: false,
       atEnter: true,
+    });
+  });
+
+  it('should open at a click() on the trailing button after a second press, and close at the next click()', async () => {
+    const { menu, trailing } = await createWithMenu();
+
+    const presses = await openAfterPresses(trailing, menu, 2);
+    const clicks = await openAfterClicks(trailing, menu, 2);
+
+    expect({ presses, clicks }).toEqual({
+      presses: [true, false],
+      clicks: [true, false],
     });
   });
 

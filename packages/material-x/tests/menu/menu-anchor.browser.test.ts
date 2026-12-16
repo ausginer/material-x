@@ -17,6 +17,7 @@ import {
   isOpen,
   lowerCornerOf,
   MENU,
+  openAfterClicks,
   openAfterPresses,
   press,
   pressAndLeave,
@@ -94,6 +95,18 @@ describe.each([
       before: true,
       after: false,
       atEnter: true,
+    });
+  });
+
+  it('should open at a click() after a second press, and close at the next click()', async () => {
+    const { menu, impl } = await create();
+
+    const presses = await openAfterPresses(impl, menu, 2);
+    const clicks = await openAfterClicks(impl, menu, 2);
+
+    expect({ presses, clicks }).toEqual({
+      presses: [true, false],
+      clicks: [true, false],
     });
   });
 });

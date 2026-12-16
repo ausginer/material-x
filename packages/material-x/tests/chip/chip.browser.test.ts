@@ -31,6 +31,7 @@ import {
   isOpen,
   lowerCornerOf,
   MENU,
+  openAfterClicks,
   openAfterPresses,
   press,
   pressAndLeave,
@@ -960,6 +961,18 @@ describe('mx-assist-chip menu', () => {
       before: true,
       after: false,
       atEnter: true,
+    });
+  });
+
+  it('should open the menu at a click() after a second press, and close it at the next click()', async () => {
+    const { chip, menu } = await createWithMenu();
+
+    const presses = await openAfterPresses(buttonOf(chip), menu, 2);
+    const clicks = await openAfterClicks(buttonOf(chip), menu, 2);
+
+    expect({ presses, clicks }).toEqual({
+      presses: [true, false],
+      clicks: [true, false],
     });
   });
 });

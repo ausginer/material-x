@@ -85,21 +85,47 @@ export async function pressAndLeave(element: Element): Promise<void> {
   await frameAndTask();
 }
 
+/** Whether the menu is open after each of `count` runs of `activate`. */
+async function openAfterEach(
+  menu: HTMLElement,
+  count: number,
+  activate: () => Promise<void>,
+): Promise<readonly boolean[]> {
+  const states: boolean[] = [];
+
+  for (let index = 0; index < count; index++) {
+    // oxlint-disable-next-line no-await-in-loop -- each activation follows the last
+    await activate();
+    states.push(isOpen(menu));
+  }
+
+  return states;
+}
+
 /** Whether the menu is open after each of `count` presses on `element`. */
 export async function openAfterPresses(
   element: Element,
   menu: HTMLElement,
   count: number,
 ): Promise<readonly boolean[]> {
-  const states: boolean[] = [];
-
-  for (let index = 0; index < count; index++) {
-    // oxlint-disable-next-line no-await-in-loop -- each press follows the last
+  return await openAfterEach(menu, count, async () => {
     await press(element);
-    states.push(isOpen(menu));
-  }
+  });
+}
 
-  return states;
+/**
+ * Whether the menu is open after each of `count` calls of `click()` on
+ * `button`, which come with no pointer and no key.
+ */
+export async function openAfterClicks(
+  button: HTMLElement,
+  menu: HTMLElement,
+  count: number,
+): Promise<readonly boolean[]> {
+  return await openAfterEach(menu, count, async () => {
+    button.click();
+    await frameAndTask();
+  });
 }
 
 /** The rounded place of the menu's top inline-start corner in left-to-right text. */
