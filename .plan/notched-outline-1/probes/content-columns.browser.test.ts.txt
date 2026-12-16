@@ -1,0 +1,50 @@
+// Ran as packages/material-x/tests/zz-columns.browser.test.ts, with __SRC__ as 'branch' or 'main', and with MX_TEST_ENGINES.
+// 'every' is variant A and 'texts' is variant C in this file. zz-a.css and zz-c.css stood beside it:
+//   zz-a.css  :host(:state(outlined)) .input { grid-column: span 2 / I-end; }
+//   zz-c.css  :host(:state(outlined):state(has-support)) .input, :host(:state(outlined):state(has-counter)) .input { grid-column: span 2 / I-end; }
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+import cRaw from './zz-c.css?raw';
+const c2 = new CSSStyleSheet();
+c2.replaceSync(cRaw);
+import aRaw from './zz-a.css?raw';
+const a = new CSSStyleSheet();
+a.replaceSync(aRaw);
+const V: Record<string, CSSStyleSheet | null> = '__SRC__' === ('main' as string) ? { filled: null, cur: null } : { filled: null, cur: null, A: a, C: c2 };
+it('cols', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const rows: unknown[] = [];
+  const labels = ['Name', 'Email address', 'First and last name', 'A rather long label that needs much room'];
+  const sup = ['', 'Required', 'Supporting text', 'At least 8 characters', 'Zugangsberechtigungsnachweis', 'Use the address that you gave us in your first letter'];
+  const cnt = ['', '0/100', 'A counter of some words'];
+  const val = ['', 'Ann', 'Ann Smith-Jones', 'Ann Smith-Jones of the Northern Department'];
+  const extra: Record<string, string> = { '': '', pre: '<span slot="prefix">USD</span>', suf: '<span slot="suffix">kg</span>', lead: '<span slot="lead" style="display:block;width:24px;height:24px"></span>', trail: '<span slot="trail" style="display:block;width:24px;height:24px"></span>', all: '<span slot="prefix">USD</span><span slot="suffix">kg</span><span slot="lead" style="display:block;width:24px;height:24px"></span><span slot="trail" style="display:block;width:24px;height:24px"></span>' };
+  const modes: Record<string, string> = { fit: 'width:1000px;display:flex;align-items:start', fit100: 'width:100px;display:flex;align-items:start', w300: 'width:300px', w200: 'width:200px', w120: 'width:120px' };
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) for (const [mode, css] of Object.entries(modes)) for (const [ex, xh] of Object.entries(extra)) {
+    if (tag === 'mx-select' && !['', 'lead'].includes(ex)) continue;
+    const all: string[][] = [];
+    for (const l of labels) for (const s of sup) for (const c of tag === 'mx-select' ? [''] : cnt) for (const v of val) all.push([l, s, c, v]);
+    for (let at = 0; at < all.length; at += 40) { const keys = all.slice(at, at + 40); const hs: string[] = []; for (const [l, s, c, v] of keys) {
+      for (const vr of Object.keys(V)) hs.push('<div style="' + css + '"><' + tag + (vr === 'filled' ? '' : ' outlined') + (tag === 'mx-select' ? ' zz-select' : '') + ' data-v="' + vr + '"' + (v ? ' value="' + v + '"' : '') + (mode.startsWith('w') ? ' style="display:grid;width:100%"' : '') + '><span slot="label">' + l + '</span>' + (s ? '<span slot="support">' + s + '</span>' : '') + (c ? '<span slot="counter">' + c + '</span>' : '') + xh + (tag === 'mx-select' && v ? '<mx-option value="' + v + '">' + v + '</mx-option>' : '') + '</' + tag + '></div>');
+    }
+    document.body.innerHTML = hs.join('');
+    const els = [...document.body.querySelectorAll<HTMLElement>(tag)];
+    for (const e of els) { const s = V[e.dataset['v']!]; if (s) e.shadowRoot!.adoptedStyleSheets.push(s); }
+    await nextPaint(); await nextPaint();
+    const r = (x: number) => Math.round(x * 100) / 100;
+    const reads = els.map((e) => {
+      const h = e.getBoundingClientRect();
+      const g = (q: string) => { const x = e.shadowRoot!.querySelector(q)?.getBoundingClientRect(); return x ? [r(x.left - h.left), r(x.right - h.left), r(x.height)] : 0; };
+      const lb = e.querySelector('[slot=label]')!.getBoundingClientRect();
+      return [r(h.width), r(h.height), g('.input'), g('.support'), g('.counter'), g('.lead'), g('.trail'), g('.prefix'), g('.suffix'), [r(lb.left - h.left), r(lb.width)], g('.notched-outline'), getComputedStyle(e).gridTemplateColumns, r((e.shadowRoot!.querySelector('.label') as HTMLElement).getBoundingClientRect().width)];
+    });
+    const n = Object.keys(V).length;
+    keys.forEach((k, i) => rows.push({ tag, mode, ex, k, r: reads.slice(i * n, i * n + n) })); }
+  }
+  const last = document.querySelector('mx-select')!;
+  await commands.writeFile('zz-out/cols-' + server.browser + '-__SRC__.json', JSON.stringify({ rows, sheets: [...last.shadowRoot!.adoptedStyleSheets].map((s) => [...s.cssRules].map((c) => c.cssText).join('\n').slice(0, 1500)) }));
+}, 600000);

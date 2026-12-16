@@ -1,0 +1,19 @@
+The listeners of material-x's components: the feature proof's reading of 2026-12-15, at e204b8cf7, whose packages/core and packages/material-x are those of main at 325b52aae.
+
+Source: ../probes/listeners.browser.test.ts.txt, placed as
+packages/material-x/tests/zz-review-749.browser.test.ts, run in Chromium with
+MX_TEST_ENGINES=chromium aube exec just test tests/zz-review-749.browser.test.ts --silent=false
+after a build of packages/core, then removed. The rows assert nothing.
+
+The first row creates each element with no attribute and no child, connects it,
+removes it and connects it again, and records each addEventListener call on the
+host or a node of its shadow tree after the host's construction. A listener that
+a nested mx- element's own constructor adds to itself is left out.
+
+PROBE chromium | modules that did not load | []
+PROBE chromium | elements | [55,["mx-assist-chip","mx-badge","mx-button","mx-button-card","mx-button-group","mx-card","mx-checkbox","mx-chip-set","mx-circular-progress-indicator","mx-connected-button-group","mx-dialog","mx-divider","mx-fab","mx-filter-chip","mx-icon","mx-icon-button","mx-input-chip","mx-linear-progress-indicator","mx-link-button","mx-link-card","mx-link-fab","mx-link-icon-button","mx-link-tab","mx-link-tabs","mx-list","mx-list-button-item","mx-list-item","mx-list-link-item","mx-loading-indicator","mx-menu","mx-menu-item","mx-multiline-text-field","mx-navigation-bar","mx-navigation-item","mx-navigation-rail","mx-option","mx-radio","mx-rich-tooltip","mx-search-bar","mx-search-view","mx-select","mx-slider","mx-snackbar","mx-sortable-list","mx-split-button","mx-suggestion-chip","mx-switch","mx-switch-button","mx-switch-icon-button","mx-tab","mx-tab-panel","mx-tabs","mx-text-field","mx-tooltip","mx-top-app-bar"]]
+PROBE chromium | added to the host or its shadow tree after construction | {"mx-sortable-list":["connect: pointerdown on host","connect: keydown on host","reconnect: pointerdown on host","reconnect: keydown on host"]}
+PROBE chromium | mx-sortable-list: defaultPrevented at the page keydown listener on the host, before and after a move | ["host listener: true","document listener: true","host listener: false","document listener: true"]
+PROBE chromium | mx-button click(), page listeners added before its upgrade, defined then: false | ["page capture on host, click starts at host","page capture on host, click starts at button","page bubble on host","submit"]
+PROBE chromium | mx-button click(), page listeners added after its construction, defined then: true | ["page capture on host, click starts at button","page bubble on host","submit"]
+      Tests  4 passed (4)

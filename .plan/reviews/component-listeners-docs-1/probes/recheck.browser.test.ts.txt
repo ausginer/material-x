@@ -1,0 +1,110 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+
+// The page's elements and listeners come first. The modules are imported after
+// them, so "early" is an upgrade in the page's own document.
+const wait = (ms = 80) => new Promise((resolve) => { setTimeout(resolve, ms); });
+const say = (name: string, value: unknown) => {
+  console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+};
+
+const TAGS = ['mx-button', 'mx-icon-button', 'mx-switch-button', 'mx-switch-icon-button', 'mx-filter-chip'];
+const STATES = ['enabled', 'disabled', 'group'];
+
+function build(tag: string, state: string) {
+  const above = document.createElement('form');
+  const own = state === 'disabled' ? ' disabled' : '';
+  const element = '<' + tag + own + '>x</' + tag + '>';
+  above.innerHTML = state === 'group' ? '<mx-button-group disabled>' + element + '</mx-button-group>' : element;
+  document.body.append(above);
+  return { above, host: above.querySelector(tag) as HTMLElement };
+}
+
+function listen(above: HTMLElement, host: HTMLElement, canceller: string) {
+  const seen: string[] = [];
+  let armed = false;
+  const on = (target: HTMLElement, where: string, capture: boolean) => {
+    target.addEventListener('click', (event) => {
+      const from = event.composedPath()[0] === host ? 'host' : 'button';
+      seen.push(where + ' ' + from + (event.defaultPrevented ? ' cancelled' : ''));
+      if (armed && where === canceller) { armed = false; event.preventDefault(); }
+    }, { capture });
+  };
+  on(above, 'above-capture', true);
+  on(host, 'host-capture', true);
+  on(host, 'host-bubble', false);
+  on(above, 'above-bubble', false);
+  for (const type of ['input', 'change', 'submit']) {
+    above.addEventListener(type, (event) => { event.preventDefault(); seen.push(type); });
+  }
+  return { seen, arm: () => { seen.length = 0; armed = canceller !== 'none'; } };
+}
+
+const fire = (host: HTMLElement) => host.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true, cancelable: true }));
+
+it('reads the five components and the sortable list', async () => {
+  const cases: Array<{ name: string; host: HTMLElement; above: HTMLElement; log: ReturnType<typeof listen> }> = [];
+  const add = (when: string) => {
+    for (const tag of TAGS) for (const state of STATES) {
+      if (tag === 'mx-filter-chip' && state === 'group') continue;
+      for (const canceller of ['none', 'above-capture', 'host-capture']) {
+        const { above, host } = build(tag, state);
+        cases.push({ name: [when, tag, state, 'cancels: ' + canceller, 'constructed: ' + (host.shadowRoot !== null)].join(', '), host, above, log: listen(above, host, canceller) });
+      }
+    }
+  };
+  add('early');
+
+  const calls: Array<{ phase: string; type: string; on: string; signal?: AbortSignal }> = [];
+  let phase = '';
+  let list: HTMLElement | null = null;
+  const native = EventTarget.prototype.addEventListener;
+  EventTarget.prototype.addEventListener = function add(this: EventTarget, ...args: any[]) {
+    if (list && phase && (this === list || (this instanceof Node && this.getRootNode() === list.shadowRoot))) {
+      calls.push({ phase, type: args[0], on: this === list ? 'host' : 'shadow', signal: args[2]?.signal });
+    }
+    return native.apply(this, args as any);
+  };
+
+  await import('../src/button/button.ts');
+  await import('../src/button/icon-button.ts');
+  await import('../src/button/switch-button.ts');
+  await import('../src/button/switch-icon-button.ts');
+  await import('../src/button-group/button-group.ts');
+  await import('../src/chip/filter-chip.ts');
+  await import('../src/list/list-item.ts');
+  await import('../src/list/sortable-list.ts');
+  add('late');
+  await wait(200);
+
+  for (const { name, host, above, log } of cases) {
+    log.arm();
+    fire(host);
+    say(name, log.seen);
+    above.remove();
+  }
+
+  list = document.createElement('mx-sortable-list');
+  list.innerHTML = '<mx-list-item>A</mx-list-item><mx-list-item>B</mx-list-item><mx-list-item>C</mx-list-item>';
+  list.addEventListener('reorder', () => {});
+  phase = 'connect';
+  document.body.append(list);
+  await wait();
+  const first = list.querySelector('mx-list-item') as HTMLElement;
+  phase = 'key drag';
+  first.focus();
+  await userEvent.keyboard('{ArrowDown}');
+  await wait(1200);
+  phase = 'pointer drag';
+  await userEvent.dragAndDrop(first, list.querySelectorAll('mx-list-item')[2]!);
+  await wait(1200);
+  phase = 'disconnect';
+  list.remove();
+  await wait();
+  say('mx-sortable-list, listeners added on its host or shadow tree after construction', calls.map((c) => c.phase + ': ' + c.type + ' on ' + c.on + ', removed after the disconnection: ' + (c.signal?.aborted ?? false)));
+  let moves = 0;
+  list.addEventListener('reorder', () => { moves += 1; });
+  first.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true, cancelable: true }));
+  say('mx-sortable-list out of the document, reorder events for one ArrowDown', moves);
+  EventTarget.prototype.addEventListener = native;
+}, 60_000);
