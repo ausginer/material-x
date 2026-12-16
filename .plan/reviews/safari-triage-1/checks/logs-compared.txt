@@ -1,0 +1,84 @@
+Read by the reviewer on 2026-12-16 from the jobs' logs, per file, from each file's summary line.
+
+== verify: main's run 49793656246 at 6cda2cc2c, the merge base, and run 49830697320 on 5d3da9cca
+899 and 902 file lines in the chromium, firefox and webkit jobs, 1179 skipped rows in each run.
+The files whose number of rows, skipped rows or failed rows differs:
+browser/material-x/firefox tests/search/search-view-window.browser.test.ts undefined -> {"t":58,"s":0,"f":0}
+browser/material-x/webkit tests/search/search-view-window.browser.test.ts undefined -> {"t":58,"s":0,"f":0}
+browser/material-x tests/search/search-view-window.browser.test.ts undefined -> {"t":58,"s":0,"f":0}
+That file is #779's, which main had before the pull request's run. No other file differs in any engine, so no row of the unit is newly skipped in Chromium, Firefox or WebKit.
+
+== Safari: the scheduled run 49402212210 at cbb7c627d, and run 2, 49820021429, on 5db52f674
+t is the file's rows, s the skipped, f the failed.
+browser/core/safari tests/controllers/useSlot.browser.test.ts {"t":15,"s":0,"f":0} -> undefined
+browser/core/safari tests/controllers/useFormActivation.browser.test.ts {"t":4,"s":0,"f":0} -> {"t":8,"s":0,"f":0}
+browser/core/safari tests/controllers/useKeyboard.browser.test.ts {"t":5,"s":0,"f":0} -> undefined
+browser/core/safari tests/controllers/useClickActivation.browser.test.ts {"t":4,"s":0,"f":0} -> {"t":5,"s":0,"f":0}
+browser/core/safari tests/controllers/useEvents.browser.test.ts {"t":5,"s":0,"f":0} -> undefined
+browser/material-x/safari tests/list/sortable-list.browser.test.ts {"t":237,"s":17,"f":5} -> {"t":237,"s":20,"f":0}
+browser/material-x/safari tests/slider/slider.browser.test.ts {"t":293,"s":63,"f":11} -> {"t":293,"s":63,"f":0}
+browser/material-x/safari tests/select/select.browser.test.ts {"t":112,"s":1,"f":7} -> {"t":120,"s":3,"f":5}
+browser/material-x/safari tests/chip/chip.browser.test.ts {"t":102,"s":13,"f":5} -> {"t":108,"s":12,"f":0}
+browser/material-x/safari tests/switch/switch.browser.test.ts {"t":58,"s":0,"f":3} -> {"t":58,"s":0,"f":0}
+browser/material-x/safari tests/progress-indicator/circular-progress-indicator.browser.test.ts {"t":51,"s":10,"f":27} -> {"t":51,"s":10,"f":0}
+browser/material-x/safari tests/text-field/text-field.browser.test.ts {"t":64,"s":0,"f":0} -> {"t":96,"s":0,"f":0}
+browser/material-x/safari tests/dialog/dialog.browser.test.ts {"t":51,"s":3,"f":6} -> {"t":51,"s":3,"f":4}
+browser/material-x/safari tests/menu/menu.browser.test.ts {"t":44,"s":0,"f":4} -> {"t":44,"s":0,"f":0}
+browser/material-x/safari tests/button/split-button.browser.test.ts {"t":63,"s":4,"f":0} -> {"t":70,"s":4,"f":0}
+browser/material-x/safari tests/tooltip/rich-tooltip.browser.test.ts {"t":36,"s":8,"f":3} -> {"t":37,"s":8,"f":2}
+browser/material-x/safari tests/snackbar/snackbar.browser.test.ts {"t":42,"s":4,"f":1} -> {"t":42,"s":4,"f":0}
+browser/material-x/safari tests/parent-child.browser.test.ts {"t":30,"s":0,"f":1} -> {"t":30,"s":0,"f":0}
+browser/material-x/safari tests/progress-indicator/linear-progress-indicator.browser.test.ts {"t":45,"s":8,"f":22} -> {"t":45,"s":8,"f":0}
+browser/material-x/safari tests/navigation/navigation-rail.browser.test.ts {"t":33,"s":2,"f":2} -> {"t":33,"s":2,"f":0}
+browser/material-x/safari tests/chip/chip-set.browser.test.ts {"t":29,"s":1,"f":1} -> {"t":29,"s":1,"f":0}
+browser/material-x/safari tests/button/press.browser.test.ts {"t":29,"s":2,"f":2} -> {"t":30,"s":4,"f":0}
+browser/material-x/safari tests/list/list-item-press.browser.test.ts {"t":37,"s":1,"f":2} -> {"t":37,"s":3,"f":0}
+browser/material-x/safari tests/button/SwitchCore.browser.test.ts {"t":46,"s":0,"f":0} -> {"t":48,"s":0,"f":0}
+browser/material-x/safari tests/button/button.browser.test.ts {"t":29,"s":2,"f":0} -> {"t":40,"s":2,"f":0}
+browser/material-x/safari tests/navigation/navigation-item.browser.test.ts {"t":21,"s":0,"f":1} -> {"t":21,"s":0,"f":0}
+browser/material-x/safari tests/tooltip/tooltip-motion.browser.test.ts {"t":11,"s":3,"f":2} -> {"t":11,"s":5,"f":0}
+browser/material-x/safari tests/checkbox/checkbox.browser.test.ts {"t":16,"s":0,"f":0} -> {"t":40,"s":0,"f":0}
+browser/material-x/safari tests/snackbar/snackbar-motion.browser.test.ts {"t":6,"s":2,"f":1} -> {"t":6,"s":3,"f":0}
+browser/material-x/safari tests/dialog/dialog-motion.browser.test.ts {"t":5,"s":2,"f":1} -> {"t":5,"s":3,"f":0}
+browser/material-x/safari tests/button/link-icon-button.browser.test.ts {"t":33,"s":3,"f":1} -> {"t":33,"s":3,"f":0}
+spec/material-x/safari tests/chip/chip.spec.browser.test.ts {"t":250,"s":18,"f":2} -> {"t":250,"s":18,"f":0}
+spec/material-x/safari tests/dialog/dialog.spec.browser.test.ts {"t":49,"s":0,"f":49} -> {"t":49,"s":2,"f":0}
+spec/material-x/safari tests/snackbar/snackbar.spec.browser.test.ts {"t":59,"s":0,"f":59} -> {"t":59,"s":1,"f":0}
+spec/material-x/safari tests/card/interactive-card.spec.browser.test.ts {"t":114,"s":2,"f":8} -> {"t":114,"s":2,"f":0}
+spec/material-x/safari tests/tabs/tabs.spec.browser.test.ts {"t":67,"s":0,"f":5} -> {"t":67,"s":0,"f":0}
+spec/material-x/safari tests/divider/divider.spec.browser.test.ts {"t":58,"s":1,"f":2} -> {"t":58,"s":1,"f":0}
+spec/material-x/safari tests/list/list-item.spec.browser.test.ts {"t":135,"s":0,"f":30} -> {"t":135,"s":0,"f":0}
+spec/material-x/safari tests/search/search-view.spec.browser.test.ts {"t":118,"s":1,"f":5} -> {"t":118,"s":1,"f":0}
+spec/material-x/safari tests/tooltip/rich-tooltip.spec.browser.test.ts {"t":38,"s":0,"f":38} -> {"t":38,"s":1,"f":0}
+spec/material-x/safari tests/progress-indicator/circular-progress-indicator.spec.browser.test.ts {"t":32,"s":2,"f":14} -> {"t":32,"s":2,"f":0}
+spec/material-x/safari tests/progress-indicator/linear-progress-indicator.spec.browser.test.ts {"t":28,"s":2,"f":5} -> {"t":28,"s":2,"f":0}
+spec/material-x/safari tests/button-group/button-group-focus.spec.browser.test.ts {"t":50,"s":0,"f":24} -> {"t":50,"s":0,"f":0}
+spec/material-x/safari tests/search/search-bar.spec.browser.test.ts {"t":39,"s":0,"f":1} -> {"t":39,"s":0,"f":0}
+spec/material-x/safari tests/loading-indicator/loading-indicator.spec.browser.test.ts {"t":28,"s":2,"f":14} -> {"t":28,"s":2,"f":0}
+spec/material-x/safari tests/tooltip/tooltip.spec.browser.test.ts {"t":26,"s":0,"f":26} -> {"t":26,"s":1,"f":0}
+browser/material-x/safari tests/menu/menu-anchor.browser.test.ts undefined -> {"t":10,"s":0,"f":0}
+
+== Safari: the failed rows of run 2, 49820021429
+browser/material-x/safari (safari)  tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should fire cancel, then close, on a click on the scrim
+browser/material-x/safari (safari)  tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should return focus to the opener after a click on the scrim
+browser/material-x/safari (safari)  tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+browser/material-x/safari (safari)  tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should take closedby="any" set on an open dialog for the next click
+browser/material-x/safari (safari)  tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should close the view
+browser/material-x/safari (safari)  tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+browser/material-x/safari (safari)  tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+browser/material-x/safari (safari)  tests/select/select.browser.test.ts > mx-select keyboard while open > should close only the menu on the first Escape in a modal dialog
+browser/material-x/safari (safari)  tests/select/select.browser.test.ts > mx-select active option in view > should scroll the active option into the menu’s view after End (#365)
+browser/material-x/safari (safari)  tests/select/select.browser.test.ts > mx-select popup > should keep the selected option in view after a shrunk menu’s opening animations (#365)
+browser/material-x/safari (safari)  tests/select/select.browser.test.ts > mx-select popup > should keep the position that ArrowDown reveals while the pointer rests on an option (#365)
+browser/material-x/safari (safari)  tests/select/select.browser.test.ts > mx-select popup > should keep a set position while the pointer rests on an option (#365)
+browser/material-x/safari (safari)  tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+browser/material-x/safari (safari)  tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+browser/material-x/safari (safari)  tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+browser/material-x/safari (safari)  tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on Escape with focus on a page element
+browser/material-x/safari (safari)  tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on a press outside
+
+== Safari's window, from the log of run 2
+535 times: a frame to 1280 x 720 in a 1280 x 668 viewport grew to a 1280 x 720 viewport. 79 times for 8 other sizes, to 915 px high. Never "can't show the test frame".
+
+== #365's row of End in the triage's runs (safari-runs.txt), the option's bottom against the menu's
+49547875556: 1155 and 601. 49558900137: 1211 and 627, and 1218 and 631 in a second listing. 49564829746: 1233 and 638. Run 2 of this unit: 1193 and 619.
