@@ -1,0 +1,58 @@
+# The Safari tests' repairs: the report
+
+Implementation of the [plan](safari-tests-plan.md) in pull request [#806](https://github.com/ausginer/material-x/pull/806), for #650, #788, #789, #790, #791, #792, #793 and #796. The contract is [`repo:RD-12`](../decisions/RD-12.md), as amended on 2026-12-16. No file under `src` and no baseline changes.
+
+**The result:** `spec/material-x/safari` passes whole, where 282 rows failed on 2026-12-14. `browser/material-x/safari` fails 17 rows, where 114 failed: the plan's 16, and one more row of #365 that fails on some runs. The other five projects pass.
+
+| What | Reading |
+| --- | --- |
+| Head that both `verify` and Safari run 2 read | `5db52f674`. Only records change after it |
+| `verify` | [49805308368](https://github.com/ausginer/material-x/actions/runs/49805308368), passed |
+| Safari run 1 | [49794968152](https://github.com/ausginer/material-x/actions/runs/49794968152) on `8a4387c2f`, 36 minutes: 18 rows failed |
+| Safari run 2 | [49820021429](https://github.com/ausginer/material-x/actions/runs/49820021429) on `5db52f674`, 36 minutes: 17 rows failed |
+| The owner's Safari runs | 2 used of the 4 that were left. Two more starts on `5db52f674` got no runner and read nothing |
+
+[`safari-tests-runs.txt`](checks/safari-tests-runs.txt) has every failed row of both runs by name.
+
+## The failed rows
+
+- **In both runs, the plan's 16:** #787's 13 and #365's 3.
+- **In run 1 only, 2 rows of #650,** repaired before run 2. Each was tagged `playwright` and ran in Safari all the same. `it.skipIf(condition)` gives the row a `skip` of its own, also when the condition is false, and it wins over the tag's. The condition is now on a `describe`, and `playwright-commands.ts` says so. With the tag's `skip` set in Chromium for a check, none of the 457 tagged rows runs.
+- **In run 2 only, 1 row that the plan doesn't expect:** _"should scroll the active option into the menu’s view after End (#365)"_ of `select.browser.test.ts`. The option's bottom is at 1193 and the menu's at 619. The cause is #365's: its property 3 says that WebKit loses the reveal of `End` on some runs, so the row is skipped in Playwright's WebKit. It passed in the run of 2026-12-14 and in run 1, and failed in the triage's run 49564829746. It isn't limited here. The rows of #365 that can fail in Safari are therefore 4, until #805 repairs them.
+- **Run 1's temporary step** failed with the setup file's error: _"Safari's scroll bars take 17px of a page"_. After the job's setting, no file has that error.
+- **No other error** names a command that needs Playwright, `InvalidStateError`, `StrictSelectorError` or the scroll bars. No window stayed cut off.
+
+## The 18 newly limited rows
+
+All are skipped in both Safari runs, and all run and pass in Chromium. The skipped rows of 11 files grow by these 18, and no other file's grow.
+
+| Rows | File | What Safari's driver lacks |
+| --- | --- | --- |
+| 2 | `dialog.spec` | Emulated forced colours |
+| 1 | `snackbar.spec` | Emulated forced colours |
+| 1 | `rich-tooltip.spec` | Emulated forced colours |
+| 1 | `tooltip.spec` | Emulated forced colours |
+| 1 | `dialog-motion` | Emulated reduced motion |
+| 1 | `snackbar-motion` | Emulated reduced motion |
+| 2 | `tooltip-motion` | Emulated reduced motion |
+| 2 | `press` | A native drag |
+| 2 | `list-item-press` | A native drag |
+| 2 | `sortable-list`, the link item's own drag | A native drag |
+| 1 | `sortable-list`, the text selection | A text selection by the mouse |
+| 2 | `select`, Alt with an arrow | The arrow's `key` while Alt is held |
+
+One row of `chip.browser.test.ts` left a skipped `describe` and now runs in Safari: the ripple of a pressed elevated chip without reduced motion.
+
+## The witnesses in Chromium
+
+- **The refusal:** with an untagged `emulateForcedColors(false)` in a top-level `afterEach` of `badge.spec`, its 21 untagged rows fail and its 2 tagged rows pass.
+- **#791's comparisons:** with the press kept from focusing the package's elements, the rows of the interactive card (6), the button groups (7, and 2 more that press), the slider's labels (3), the search bar (1) and the rich tooltip (1) fail.
+- **The tags:** each tagged row calls one of the three commands, so no tag skips a row that doesn't need it.
+- **Other runs:** the changed files pass in Chromium. In Playwright's WebKit, the files that emulate a media feature and were at risk from the later reset pass.
+
+## What differs from the plan
+
+- **`RD-149`'s row of #650 doesn't exist any more.** #692 removed it before the triage, with the rule that it read (`repo:RD-153`). The row in its place sets reduced motion, so it is tagged.
+- **Four rows that #798 brought to `main`** press a button and expect its focus back on Escape, which is #791's cause. They open the menu with Enter now, through `pressEnter` of `menu-opener.ts`. They are in `chip`, `menu-anchor` (2) and `split-button`, and pass in run 2, as do #798's other rows and #777's.
+- **Titles that changed,** so that a comparison by name with an older run misses them: the slider's three label rows, the rich tooltip's page button, the switch's two checkbox rows, the chip's ripple, and the two rows that run 1 found.
+- **The 17th failed row,** above.
