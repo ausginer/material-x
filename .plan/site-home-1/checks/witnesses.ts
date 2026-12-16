@@ -98,6 +98,25 @@ const MUTATIONS: readonly Mutation[] = [
     ],
   },
   {
+    name: "HM1: the shape row's room placed by its order, with no row kept for it",
+    rows: 'HM1:',
+    edits: [
+      [
+        'src/styles/home.styles.css',
+        '    grid-template-rows: auto auto calc(112px + 24px);\n',
+        '    > .home-eyebrow, > h1 { order: -2; }\n',
+      ],
+      ['src/styles/home.styles.css', '      grid-row: 4;\n', ''],
+      ['src/styles/home.styles.css', '      grid-row: 5;\n', ''],
+      ['src/styles/home.styles.css', '      grid-row: 6;\n', ''],
+      [
+        'src/styles/home.styles.css',
+        '    grid-row: 3;\n    block-size: auto;',
+        '    order: -1;\n    block-size: 112px;',
+      ],
+    ],
+  },
+  {
     name: 'HM2: the size numeral read from button/button',
     rows: 'HM2:',
     edits: [
@@ -194,6 +213,28 @@ const MUTATIONS: readonly Mutation[] = [
         'src/styles/home.styles.css',
         '.recolour:not(:has(+ script + *)) .controls {\n  display: none;',
         '.recolour:not(:has(+ script + *)) .controls {',
+      ],
+    ],
+  },
+  {
+    name: "PK12: the bar's script without its write of the marker attribute",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/show-stored-selection.ts',
+        "    control.setAttribute(marker, [...states].join(' '));\n",
+        '',
+      ],
+    ],
+  },
+  {
+    name: "PK12: the bar's switch not bound to the scheme choice",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/controls.ts',
+        "  bindSchemeControl(root.querySelector('mx-switch')!);",
+        "  if (!root.matches('.recolour')) {\n    bindSchemeControl(root.querySelector('mx-switch')!);\n  }",
       ],
     ],
   },

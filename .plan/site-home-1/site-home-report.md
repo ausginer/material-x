@@ -41,11 +41,32 @@ The implementer's report for #737, on `repo/site-home-1`, against [`repo:RD-173`
 - **`static`:** the fixture's two modules export what they import and call nothing. ESLint, which runs after oxlint and so hadn't run in CI, refused the fixture's modules too, because no tsconfig has them. The site's configuration now ignores `tests/fixture/packages/` and the rows' builds, as `vite-traits-plugin`'s does its fixtures.
 - **Step 1 says what a TypeScript project with React needs** until the release: `paths` that map `react` to its own types. See _Checked by hand_.
 
-**A contradiction in the records, for the architect.** `RD-143` property 6 says that no script of the site writes an element's state before the element upgrades. The bar's script does, as `RD-170` property 9 and PK12 need. The repair doesn't change what the script writes.
+**A contradiction in the records** between `RD-143` property 6 and `RD-170` property 9, on the bar's script, is settled by [`repo:RD-182`](../decisions/RD-182.md). The code doesn't change for it.
+
+## The hero's jump under 600px
+
+Repaired on 2026-12-16. When Home arrived in parts in a window under 600px, the hero, the code card and the bar moved down by 136px once the shape row's room arrived ([the architect's reading](checks/pk12-ruling.txt)). The room follows the bar in the HTML, and `order: -1` placed it above the hero.
+
+- **The repair:** under 600px, `home.styles.css` gives the grid's third row the room's size, with its margin, and gives the room, the hero, the code card and the bar their rows. The row keeps its size while it is empty, so nothing moves when the room arrives. The HTML is unchanged, and so is the loaded page: at 320px, 360px and 599px in Chromium, each element of `<main>` and the footer has the box that it had ([readings](checks/first-screen.txt)).
+- **The row:** HM1 has a row more, at 320px and at 599px. It sends the page in parts and reads the place of the heading, the hero, the code card and the bar in each frame. With the old form put back, it fails at both widths in Chromium, Firefox and WebKit ([output](checks/first-screen.txt)).
+- **Not repaired: the heading's font can still move the hero.** Google's fonts load with `display=swap`, which S1 set for every page. At 412px, the heading's line count changes when Roboto Flex replaces the fallback font, and the hero then moves by 41px. At 320px, 360px, 599px and 1280px it doesn't move. The old form has the same movement ([readings](checks/first-screen.txt)). The rows refuse other origins, so they don't read it.
+
+## PK12 against its amended text
+
+The [picker's plan](../site-picker-1/site-picker-plan.md#rows) amended PK12 on 2026-12-16. Three gaps are closed here, in the rows and the witnesses:
+
+- a change of the popover's _Dark_ switch wasn't read in the bar;
+- the row on a page that arrives in parts collected the values of all frames together, so a frame that drew no selection passed. Each frame must now have the whole selection;
+- the plan's third witness, the script without its write of the marker attribute, wasn't in the record. It fails the comparison of images.
+
+**Two gaps are left, for the architect:**
+
+- **The frames around the upgrade.** The row on a page that arrives in parts holds the modules, so it doesn't read a transition that the upgrade would run with a stored theme. A probe found none, and no other selection, in 30 loads an engine at 599px, 700px and 1280px ([readings](checks/pk12-upgrade.txt)).
+- **G5's measure on the bar's elements.** SR2 reads their boxes at 599px and 1280px, where G5 also measures at 700px, and only for elements with a shadow root. The swatches, the label and the selection's text are read only by the comparison of images, at 1280px.
 
 ## Rows
 
-On 2026-12-16, from the repository's root, each engine's suite passed whole: 454 rows in 15 files in Chromium, and 419 in 13 in Firefox and in WebKit.
+On 2026-12-16, after the hero's repair, Chromium's suite passed whole: 456 rows in 15 files. HM1 and PK12 passed in Firefox and WebKit too. Before it, from the repository's root, each engine's suite passed whole: 454 rows in 15 files in Chromium, and 419 in 13 in Firefox and in WebKit. `verify` passed on `b3f4dcb34`, the head before the repair.
 
 In Chromium, on 2026-12-15, the suite had 444 rows in 15 files:
 
@@ -72,10 +93,13 @@ Each mutation was written into the source, the site built, the row run in Chromi
 | The imports of core's built files not read | HM2 |
 | The stored selection shown by the entry, not at the first frame | PK12 |
 | The bar's controls displayed before the script after them has run | PK12 |
+| The bar's script without its write of the marker attribute | PK12 |
+| The bar's switch not bound to the scheme choice | PK12 |
+| The shape row's room placed by its order, with no row kept for it | HM1 |
 | The hero's paragraph on one line | HM10 |
 | `scheme-switch.ts` without its import of the element | G7 |
 
-PK12's two and HM2's three ran on 2026-12-16, after the repairs, and the others on 2026-12-15.
+HM1's, PK12's four and HM2's three ran on 2026-12-16, after the repairs, and the others on 2026-12-15. HM1's ran in the three engines.
 
 Two of the plan's witnesses differ in form. SR1's script draws the links on the first move of the pointer, because the snapshot refuses a page that a script changes as it loads. HM11's surface is the page's `background`.
 
@@ -103,5 +127,5 @@ Home also loads its own CSS file. Its two files are 21,492 / 5,797, where the on
 
 ## Limits
 
-- **HM10, CC1, CC2, CC5, SR1 and SR2 depend on the engine,** so the plan asks for a feature proof.
+- **HM10, CC1, CC2, CC5, SR1 and SR2 depend on the engine,** so the plan asks for a feature proof. HM1's row on a page that arrives in parts depends on it too.
 - **The excerpt shows the copy's machine-readable comment,** which is one of the file's lines.
