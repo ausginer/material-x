@@ -1,15 +1,15 @@
 # The site's unit S4, Home and Get started: the implementer's report
 
-The implementer's report for #737, on `repo/site-home-1`, against [`repo:RD-173`](../decisions/RD-173.md) and its [plan](site-home-plan.md). The branch merged `origin/main` at `325b52aae`, which has #735 and #732, and again on 2026-12-16 for the repairs after `verify`'s [first run](#the-repairs-after-verifys-first-run). It implements `RD-173` properties 1 to 5 and 7 to 11, `RD-173` property 6 without its tiles, and `repo:RD-170` property 9, Home's recolour bar. **The eight tiles and HM8 are S3's**, because S3 (#743) hasn't merged. The list of the eight is `packages/site/src/components/home-components.ts`, which nothing imports until then.
+The implementer's report for #737, on `repo/site-home-1`, against [`repo:RD-173`](../decisions/RD-173.md) and its [plan](site-home-plan.md). The branch merged `origin/main` at `325b52aae`, which has #735 and #732, and again on 2026-12-16 for the repairs after `verify`'s [first run](#the-repairs-after-verifys-first-run). It implements `RD-173` properties 1 to 11, and `repo:RD-170` property 9, Home's recolour bar. **The eight tiles and HM8 are this unit's,** because S3 (#743) merged first. [_The merge with S3, the Dark switch and the eight tiles_](#the-merge-with-s3-the-dark-switch-and-the-eight-tiles) reports them. The sections before it describe the branch as it was without them.
 
 **No stop for the architect was reached.** Size-limit runs from the site's build with no new entry in the lockfile, the repository's commands leave material-x installed, the snapshot serializes both pages, #735 and #732 merged as the plan read them, and no row needed an integration, an island or a script beyond signals.
 
 ## What was built
 
 - **The code card,** `src/code/CodeCard.astro` with `snippets.ts` and `code-card.ts`. A snippet's markup is one string, which the card shows after the snippet's code and renders in its well.
-- **The readings,** `src/home/sizes.ts`, `dependencies.ts` and `excerpt.ts`, and `src/packages/packages.ts`. `SITE_PACKAGES` names another directory for the packages' files, as `SITE_SPEC_COPY` does for the copy.
+- **The readings,** `src/home/sizes.ts`, `tiles.ts`, `dependencies.ts` and `excerpt.ts`, and `src/packages/packages.ts`. `SITE_PACKAGES` names another directory for the packages' files, as `SITE_SPEC_COPY` does for the copy.
 - **The pre-release copy,** `src/packages/pre-release.ts`. It holds the four texts together, and throws with the name of each when material-x isn't pre-release.
-- **The recolour bar.** The picker's controls moved from `picker.ts` to `picker/controls.ts`, whose one `selection` signal the popover and the bar share. `picker/load-picker.ts` loads the picker and the schemes once, for the palette icon's first press or the bar's first change.
+- **The recolour bar.** The picker's controls moved from `picker.ts` to `picker/controls.ts`, whose one `selection` signal the popover and the bar share. `picker/load-picker.ts` loads the picker and the schemes once, for the palette icon's first press or the bar's first pick of a seed or a variant.
 - **The pages,** `src/pages/index.astro` and `src/pages/get-started/index.astro`. `/roadmap/`'s map is now `CoverageGlyphs.astro`, which Home draws too.
 - **Rows:** `code-card.node.test.ts`, `home.node.test.ts`, PK12 and HM9 in `picker.node.test.ts`, and SR3 in `search.node.test.ts`.
 
@@ -98,7 +98,42 @@ Repaired on 2026-12-16. The [recheck](../reviews/site-home-1/recheck-claude.md) 
 
 **Open, for the architect: the first press on the bar's _Dark_ switch gives the page the other tab's theme.** Home is green, and another tab has stored Coral while it loaded. The first press on _Dark_ turns the page dark, and then Coral, with the bar, in the three engines ([output](checks/other-tab-repair.txt), section 6). Any first change in the bar loads the picker, which then reads the stored theme unless a seed or a variant was picked. A press on a variant keeps Green. `RD-186` names the palette icon alone for this, in property 4, and its property 1 holds only until the visitor changes the scheme, so it doesn't say which is right. The code is as it was, and no row reads the case. _(Ruled 2026-12-16 by the architect: the press changes the scheme alone. [`repo:RD-187`](../decisions/RD-187.md) and the [plan](site-home-plan.md#ruling-on-the-bars-dark-switch-2026-12-16) say what is owed.)_
 
+## The merge with S3, the Dark switch and the eight tiles
+
+Done on 2026-12-16, from `91625f5e3`. The plan's [ruling](site-home-plan.md#ruling-on-the-bars-dark-switch-2026-12-16) and [_The eight tiles, after #743's merge_](site-home-plan.md#the-eight-tiles-after-743s-merge) say what is owed. The readings are in [`tiles-and-dark-switch.txt`](checks/tiles-and-dark-switch.txt).
+
+**The merge** of `origin/main` at `86a880f47` conflicted in ten files. Both units' changes stay in each:
+
+- **`repo:RD-139`** keeps the three dated paragraphs, in the order of their dates.
+- **`Page.astro`** asks for both units' icons. Only the comment conflicted.
+- **The spec's pages** keep S3's status fact, and S4's `releaseDay` in place of a second copy of it.
+- **`CoverageMap.astro` and `roadmap.styles.css`** keep S4's form, where `CoverageGlyphs.astro` and `coverage.styles.css` hold the map. The glyph is S3's `glyph.styles.css` alone, and the copy in `coverage.styles.css` is gone.
+- **`theme-css.ts`** has both units' type styles.
+- **The rows** G2 and G12, `build-site.node.ts` and `snapshot.ts` have both units' cases. G12 keeps S4's form, because `<mx-button>` is now in the text of `/components/` and of the code cards. `readAnimations` has S4's scope and leaves out S3's infinite animations.
+
+**One module runs the size check.** It is `components/sizes.ts`, and `home/sizes.ts` picks Home's rows from its result. A whole build runs size-limit once. S3's form ran it synchronously, and the module now awaits it.
+
+**The bar's _Dark_ switch changes the scheme alone (`repo:RD-187`).** Home's entry loads the picker when the selection isn't the page's any more. A seed or a variant gives it a new value, before the upgrade too, and the switch doesn't. PK12's two rows on another tab have the press on _Dark_ before the press on Coral, and HM9 has a case for each first pick.
+
+**The eight tiles.**
+
+- `home/tiles.ts` reads the list, finds each tile in `readComponentPages()` and fails the build, naming the component, when one isn't available. `SITE_HOME_COMPONENTS` names another list. The builds from a fixture copy of the spec name an empty one, and HM8's failing build names one with `components/carousel`.
+- Home draws them with `ComponentTile.astro` in four, two or one columns, by a container query on the section's width. Its entry defines the elements that the previews draw.
+- `spec-copy-bare`'s build names the fixture's entries and icons, and still fails at HM7's check.
+- HM8 has seven rows. The reader of whole previews is CP6's, in `tests/support/tiles.ts`, which both rows call.
+
+**Readings that differ from the plan's:**
+
+- **The tile's styles were the Components page's.** The plan names the glyph and the map. The tile's rules were in `components.styles.css`, which Home doesn't load. They are now `tile.styles.css`, which `ComponentTile.astro` imports with the glyph's, and they are otherwise unchanged.
+- **SR2's style hid a preview.** It hid the chrome by tag, `mx-navigation-bar` included, and so the preview of the same element. It now names the chrome's elements by their place. No other locator of S4's rows matched a preview.
+- **PL-7's two serializations of the site needed a longer limit.** The site has 111 pages, where it had 85 when the limit was set. One takes 50 s alone, and one ran past 120 s beside the other rows, on the merge without the tiles. The limit is now 240 s.
+- **One witness has another form.** The early seed that is shown without its colours is now a mutation of the condition that loads the picker, because the entry has one such condition.
+
+**For S3's tile, and not changed here:** a tile is 8px taller than its card, so the rows of tiles look 20px apart and the columns 12px. `.tile` has three grid rows with gaps of 4px, and the card's box fills the first alone. `/components/` draws the same.
+
 ## Rows
+
+On 2026-12-16, with the tiles, Chromium's suite passed whole in its first run: 596 rows in 17 files ([output](checks/tiles-and-dark-switch.txt)). `verify` [run 49880963522](https://github.com/ausginer/material-x/actions/runs/49880963522) on `226df8810`, the last commit that changes code, passed in the three engines. On the merge without them, 587 of 588 passed, and the other was PL-7's serialization at its limit.
 
 On 2026-12-16, after the repair of the recheck's findings, `picker.node.test.ts` passed whole in the three engines, with 55 rows in each, and its three new rows passed 10 runs of 10 in each. Chromium's suite passed whole in its first run: 465 rows in 15 files ([output](checks/other-tab-repair.txt)).
 
@@ -126,7 +161,7 @@ SR2 leaves the chrome out of its comparison, as S2's SP16 does. On Get started a
 
 ## Witnesses
 
-Each mutation was written into the source, the site built, the row run in Chromium, and the file restored ([script](checks/witnesses.ts), [output](checks/witnesses.txt)). Each failed its row. They are the plan's, without HM8's, and these:
+Each mutation was written into the source, the site built, the row run in Chromium, and the file restored ([script](checks/witnesses.ts), [output](checks/witnesses.txt)). Each failed its row. They are the plan's and these:
 
 | Witness | Row that fails |
 | --- | --- |
@@ -143,6 +178,8 @@ Each mutation was written into the source, the site built, the row run in Chromi
 HM1's, PK12's five and HM2's three ran on 2026-12-16, after the repairs, and the others on 2026-12-15. HM1's and PK12's last ran in the three engines.
 
 After the repair of the feature proof's findings, the witnesses of PK12, CC5, HM9 and SR1, whose files it changes, ran again in the three engines, with four new ones. Each failed its row ([output](checks/early-pick.txt), section 4). `witnesses.txt` keeps the earlier runs of these rows. After the repair of the recheck's findings, those of PK12, HM9 and SR1 ran once more in the three engines, with five new ones, and each failed its row ([output](checks/other-tab-repair.txt), section 4).
+
+With the tiles, those of PK12, HM2, HM8, HM9, SR1 and SR2, whose files the task changes, ran once more in Chromium, 26 in all. They include three on the _Dark_ switch and the first pick, the plan's three for HM8 and one for the previews' reader, which CP6 shares. Each failed its row ([output](checks/tiles-and-dark-switch.txt)).
 
 Two of the plan's witnesses differ in form. SR1's script draws the links on the first move of the pointer, because the snapshot refuses a page that a script changes as it loads. HM11's surface is the page's `background`.
 
@@ -170,7 +207,9 @@ After the repair of the feature proof's findings, on `main` at `6cda2cc2c`, Home
 
 After the repair of the recheck's findings, on `main` at `df988287b`, Home's HTML is 507,161 / 34,277 and its JavaScript 130,656 / 39,925. Get started's are 481,889 / 33,078 and 116,733 / 35,166. Most of the growth is #779's search view, which every page loads.
 
-Home also loads its own CSS file. Its two files are 21,492 / 5,797, where the one was 4,510 / 872.
+With the tiles, on `main` at `86a880f47`, Home's HTML is 718,205 / 54,824 and its JavaScript 187,107 / 57,166. That is well under the 150 kB after gzip at which the plan stops for the architect. Get started's are 482,561 / 33,417 and 116,974 / 35,481. `/components/`, with its 36 tiles, has 1,179,152 / 76,195 of HTML.
+
+Home also loads its own CSS file, of 16,775 / 4,955. The other styles are in the page's HTML, where Astro writes a stylesheet under 4 kB, so Get started loads no file of its own.
 
 ## Limits
 
