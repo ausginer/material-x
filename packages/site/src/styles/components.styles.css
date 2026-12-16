@@ -53,6 +53,14 @@
   padding: 8px;
   overflow-x: auto;
   box-sizing: border-box;
+
+  /*
+   * As wide as its content, so that no label breaks and the row's padding
+   * follows the last choice.
+   */
+  > mx-connected-button-group {
+    inline-size: max-content;
+  }
 }
 
 .filter-count {

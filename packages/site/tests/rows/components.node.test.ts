@@ -267,8 +267,78 @@ const CHOICES =
   '.status-filter mx-switch-button, .control mx-switch-button, .control mx-switch';
 
 /**
- * Presses each choice of the filter or of the playground's controls, the last
- * of a group first, so that each press changes it.
+ * Scrolls `choice` to the middle of the window and of each area around it that
+ * a visitor can scroll, and reads whether it is then whole in the window and in
+ * each area that clips it. It leaves an `overflow: hidden` area as it is,
+ * because only a script scrolls one.
+ */
+function bringIntoView(choice: Locator): Promise<boolean> {
+  return choice.evaluate((element) => {
+    // A choice's host may have no box of its own.
+    const box = element.shadowRoot!.querySelector('.host') ?? element;
+    const page = document.documentElement;
+    const clips: Element[] = [];
+
+    for (
+      let area: Element = element;
+      area !== document.body;
+      area =
+        area.assignedSlot ??
+        area.parentElement ??
+        (area.getRootNode() as ShadowRoot).host
+    ) {
+      const { display, overflowX, overflowY } = getComputedStyle(area);
+
+      if (
+        display !== 'contents' &&
+        (overflowX !== 'visible' || overflowY !== 'visible')
+      ) {
+        clips.push(area);
+      }
+    }
+
+    const middle = ({ left, right, top, bottom }: DOMRect) =>
+      [(left + right) / 2, (top + bottom) / 2] as const;
+
+    for (const area of clips) {
+      const { overflowX, overflowY } = getComputedStyle(area);
+      const [x, y] = middle(box.getBoundingClientRect());
+      const [areaX, areaY] = middle(area.getBoundingClientRect());
+
+      area.scrollBy({
+        left: /auto|scroll/u.test(overflowX) ? x - areaX : 0,
+        top: /auto|scroll/u.test(overflowY) ? y - areaY : 0,
+        behavior: 'instant',
+      });
+    }
+
+    const [x, y] = middle(box.getBoundingClientRect());
+
+    page.scrollBy({
+      left: x - page.clientWidth / 2,
+      top: y - page.clientHeight / 2,
+      behavior: 'instant',
+    });
+
+    const { left, right, top, bottom } = box.getBoundingClientRect();
+
+    return [
+      new DOMRect(0, 0, page.clientWidth, page.clientHeight),
+      ...clips.map((area) => area.getBoundingClientRect()),
+    ].every(
+      (area) =>
+        left >= area.left - 0.5 &&
+        right <= area.right + 0.5 &&
+        top >= area.top - 0.5 &&
+        bottom <= area.bottom + 0.5,
+    );
+  });
+}
+
+/**
+ * Scrolls to each choice of the filter or of the playground's controls as a
+ * visitor can, and presses it, the last of a group first, so that each press
+ * changes it.
  */
 async function pressChoices(page: Page): Promise<void> {
   const choices = page.locator(CHOICES);
@@ -282,6 +352,12 @@ async function pressChoices(page: Page): Promise<void> {
     // oxlint-disable-next-line no-await-in-loop -- one press at a time
     const before = await isChecked();
 
+    expect(
+      // oxlint-disable-next-line no-await-in-loop -- one choice at a time
+      await bringIntoView(choice),
+      // oxlint-disable-next-line no-await-in-loop -- one choice at a time
+      `${page.url()}: ${await choice.textContent()} in view`,
+    ).toBe(true);
     // oxlint-disable-next-line no-await-in-loop -- one press at a time
     await choice.click();
     // oxlint-disable-next-line no-await-in-loop -- read after the press
@@ -499,9 +575,14 @@ describe('CP6: whole previews', () => {
           ) => {
             for (const element of parent.children) {
               const box = element.getBoundingClientRect();
-              const { overflowX, overflowY } = getComputedStyle(element);
+              const { clipPath, display, overflowX, overflowY } =
+                getComputedStyle(element);
 
-              if (!element.checkVisibility({ visibilityProperty: true })) {
+              // A `display: contents` host has no box, and what it holds has.
+              if (
+                display !== 'contents' &&
+                !element.checkVisibility({ visibilityProperty: true })
+              ) {
                 continue;
               }
 
@@ -520,10 +601,7 @@ describe('CP6: whole previews', () => {
               // font, and its name in letters is wider. An SVG's shapes are
               // in its own viewport. A text clipped to nothing is read and not
               // painted, as a badge's label.
-              if (
-                element.matches('mx-icon, svg') ||
-                getComputedStyle(element).clipPath !== 'none'
-              ) {
+              if (element.matches('mx-icon, svg') || clipPath !== 'none') {
                 continue;
               }
 
@@ -1530,6 +1608,11 @@ describe('CC11: the build refuses a mismatch', () => {
 });
 
 describe('CC12: columns', () => {
+  const PAGES = [
+    'components/',
+    ...withPage.map(({ address }) => `${address}/`),
+  ];
+
   /** Whether the tree is beside the article, or a closed disclosure above it. */
   function readComponentLayout(page: Page) {
     return page.evaluate(() => {
@@ -1621,10 +1704,7 @@ describe('CC12: columns', () => {
         );
 
       try {
-        for (const path of [
-          'components/',
-          ...withPage.map(({ address }) => `${address}/`),
-        ]) {
+        for (const path of PAGES) {
           // oxlint-disable-next-line no-await-in-loop -- one page at a time
           await load(page, path);
           // oxlint-disable-next-line no-await-in-loop -- read after the load
@@ -1638,6 +1718,98 @@ describe('CC12: columns', () => {
         await page.context().close();
       }
     }, 300_000);
+
+    it(`should keep each choice's label, its count included, on one line at ${width}px`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        for (const path of PAGES) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await load(page, path);
+          expect(
+            // oxlint-disable-next-line no-await-in-loop -- read after the load
+            await page.evaluate(() =>
+              [...document.querySelectorAll('.choices mx-switch-button')]
+                .filter((choice) => {
+                  const label = document.createRange();
+                  label.selectNodeContents(choice);
+                  const boxes = [...label.getClientRects()].filter(
+                    (box) => box.width > 1,
+                  );
+
+                  // Boxes of one line overlap, whatever their fonts.
+                  return (
+                    Math.max(...boxes.map(({ top }) => top)) >=
+                    Math.min(...boxes.map(({ bottom }) => bottom))
+                  );
+                })
+                .map((choice) => choice.textContent.trim()),
+            ),
+            path,
+          ).toEqual([]);
+        }
+      } finally {
+        await page.context().close();
+      }
+    }, 120_000);
+  }
+
+  for (const path of ['components/', `${BUTTONS}/`]) {
+    it(`should show the last choice's focus indicator whole at the end of each row of choices on /${path} at 360px`, async () => {
+      const page = await openComponents(360, { path });
+
+      try {
+        const rows = page.locator('.choices');
+
+        expect(await rows.count()).toBeGreaterThan(0);
+
+        for (const row of await rows.all()) {
+          // oxlint-disable-next-line no-await-in-loop -- one focus at a time
+          await row.locator('mx-switch-button').first().click();
+          // oxlint-disable-next-line no-await-in-loop -- one focus at a time
+          await page.keyboard.press('End');
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          const { isLast, indicator, room } = await row.evaluate(
+            async (area) => {
+              const last = [...area.querySelectorAll('mx-switch-button')].at(
+                -1,
+              )!;
+              const button = last.shadowRoot!.querySelector('.host')!;
+              await Promise.allSettled(
+                button.getAnimations().map(({ finished }) => finished),
+              );
+              area.scrollTo({ left: area.scrollWidth, behavior: 'instant' });
+
+              const { outlineOffset, outlineStyle, outlineWidth } =
+                getComputedStyle(button);
+              const outer = area.getBoundingClientRect();
+              const inner = button.getBoundingClientRect();
+
+              return {
+                isLast: document.activeElement === last,
+                indicator:
+                  outlineStyle === 'none'
+                    ? 0
+                    : Number.parseFloat(outlineWidth) +
+                      Number.parseFloat(outlineOffset),
+                room: Math.min(
+                  inner.left - outer.left,
+                  outer.right - inner.right,
+                  inner.top - outer.top,
+                  outer.bottom - inner.bottom,
+                ),
+              };
+            },
+          );
+
+          expect(isLast).toBe(true);
+          expect(indicator).toBeGreaterThan(0);
+          expect(room).toBeGreaterThanOrEqual(indicator);
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
   }
 });
 

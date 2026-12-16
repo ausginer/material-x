@@ -385,8 +385,57 @@ const MUTATIONS: readonly Mutation[] = [
     edits: [
       [
         'src/styles/components.styles.css',
-        '  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n}\n\n.filter-count',
-        '  padding: 8px;\n  overflow-x: clip;\n  box-sizing: border-box;\n}\n\n.filter-count',
+        '  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n\n  /*',
+        '  padding: 8px;\n  overflow-x: clip;\n  box-sizing: border-box;\n\n  /*',
+      ],
+    ],
+  },
+  {
+    name: 'CC12: a row of choices that only a script scrolls',
+    rows: 'CC12:',
+    edits: [
+      [
+        'src/styles/components.styles.css',
+        '  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n\n  /*',
+        '  padding: 8px;\n  overflow-x: hidden;\n  box-sizing: border-box;\n\n  /*',
+      ],
+    ],
+  },
+  {
+    name: "CC12: the playground's rows of choices as at 94b52b6ef",
+    rows: 'CC12:',
+    edits: [
+      [
+        'src/styles/components.styles.css',
+        '/* An instance that is wider than the area scrolls inside it. */\n.playground-instance {',
+        '.playground-controls .choices {\n  max-inline-size: none;\n  overflow-x: visible;\n}\n\n.playground-instance {',
+      ],
+      [
+        'src/styles/components.styles.css',
+        '  grid-template-columns: minmax(0, 1fr);\n  max-inline-size: 100%;\n  justify-items: start;',
+        '  justify-items: start;',
+      ],
+    ],
+  },
+  {
+    name: 'CC12: the labels of choices allowed to wrap',
+    rows: 'CC12:',
+    edits: [
+      [
+        'src/styles/components.styles.css',
+        '    inline-size: max-content;\n',
+        '',
+      ],
+    ],
+  },
+  {
+    name: 'CC12: a group no wider than its row, with its labels on one line',
+    rows: 'CC12:',
+    edits: [
+      [
+        'src/styles/components.styles.css',
+        '    inline-size: max-content;\n',
+        '    white-space: nowrap;\n',
       ],
     ],
   },
@@ -497,6 +546,17 @@ const MUTATIONS: readonly Mutation[] = [
     name: "CP6: the navigation rail's preview as it was",
     rows: 'CP6:',
     edits: [['src/styles/components.styles.css', '  zoom: 0.65;\n', '']],
+  },
+  {
+    name: "CP6: the rule for the tabs' width removed",
+    rows: 'CP6:',
+    edits: [
+      [
+        'src/styles/components.styles.css',
+        ':is(mx-linear-progress-indicator, mx-slider, mx-tabs)',
+        ':is(mx-linear-progress-indicator, mx-slider)',
+      ],
+    ],
   },
   {
     name: "CS1: the fact's link on every component",
