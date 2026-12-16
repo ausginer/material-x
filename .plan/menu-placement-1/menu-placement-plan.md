@@ -19,10 +19,10 @@ The [patch](probes/placement.patch.txt) is the reading's form, not the implement
 
 | File | Change |
 | --- | --- |
-| `src/menu/styles/default/main.styles.css` | The base place is physical for both directions. The host has its content's width, a largest width that is the room on the roomier side, and a largest height that is the larger of the room and three items. The list of five fallbacks stays |
+| `src/menu/styles/default/main.styles.css` | The base place is physical for both directions. The host has its content's width, a largest width that is the room on the roomier side, and a largest height that is the larger of the room and three items, and never more than 1px over the room ([ruling](#the-ruling-on-a-window-where-no-side-has-room-for-three-items)). The list of five fallbacks stays |
 | `src/select/styles/default/main.styles.css` | The list is the menu's five. The largest height is the menu's, under the page's bound. `--shrunk` goes. So does the right-to-left rule, because the menu's own covers it |
 
-**How the sizes choose the place.** The browser tries the next place when the menu overflows the one it is in. Each largest size on the base place lets the menu overflow a place that is too small, and stops it at the room of a place that isn't. The last two entries bound the height to the room below, for a window with no side high enough. The largest width is the same in all of them, so some inline edge fits at each.
+**How the sizes choose the place.** The browser tries the next place when the menu overflows the one it is in. Each largest size on the base place lets the menu overflow a place that is too small, and stops it at the room of a place that isn't. The last two entries bound the height to the room below, for a window with no side high enough. They take at most 1px off the base place's height. The largest width is the same in all of them, so some inline edge fits at each.
 
 **In a place,** `100%` is the room there. The room at the other inline edge is `100vw - 100% + anchor-size(width)`. The menu's largest width is the larger of `100%` and that, less 20px (`RD-180`). `anchor-size()` needs its fallback of `0px`, because a menu that `showPopover()` opens with no button has no anchor, and the whole declaration would be invalid there.
 
@@ -38,6 +38,30 @@ All at `5e41003bf`, in Chromium, Firefox and WebKit unless the line says otherwi
 - **[A page with a scrollbar](checks/scrollbar.txt)** ([probe](probes/scrollbar.node.ts.txt)), in Chromium: why the width subtracts 20px.
 - **[The rows that exist](checks/rows.txt):** the menu's and the select's rows pass with the patch, #365's among them in WebKit with their skips and expected failures removed. #773's witnesses of #776, #775 and #365 pass too.
 - **The visual rows draw the same images** with the patch as without, so the unit owes no baseline.
+
+## The ruling on a window where no side has room for three items
+
+**Ruled 2026-12-16 by the architect,** on the implementer's stop, which the [report](menu-placement-report.md) describes. The loss isn't accepted as a limit, because a change in CSS alone removes it in the three engines.
+
+**The rule:** the largest height on the base place, flipped or not, is the larger of the room and three items' height, and at most 1px more than the room. The select's has the page's bound as well. `--fit` stays as it is. The [patch](probes/small-room.patch.txt) has the form that was read: `min(max(100%, three items), 100% + 1px)`.
+
+- **Why it works.** Three items' height on the base place has one purpose, to make a menu overflow a side without room for three, so that the browser tries the next place. An overflow of 1px does the same. WebKit cuts the position by the difference between the base place's height and `--fit`'s, which was 32px or 40px and is now 1px.
+- **What was read** ([readings](checks/small-room.txt), probes of the [position](probes/small-room.browser.test.ts.txt) and of the [sides](probes/small-room-sides.browser.test.ts.txt)). In WebKit the list stays within 1px of its end and the last item is whole, in each run. Chromium and Firefox keep the whole position. The menu's side and height are the same as before in the three engines, with the room below at 135.5px, 135.9px and 136px too. The menu's and the select's rows pass in the three engines.
+- **Why 1px and not less.** With 0.1px WebKit lost nothing in the same runs, but that depends on how each engine rounds a fraction of a pixel. The container's own padding is 2px, so the last item is whole with 1px lost.
+- **Rejected: the inset of the [first repair](probes/equal-heights.patch.txt),** which fails 11 rows in Firefox. **A margin of 1px** in its place wasn't read: a page's reset of `margin` stands over the menu's own, and the menu would then open in the strip below again.
+
+**What the report says differs from the plan's patch:**
+
+- **The select has no fallback list and no `--fit` of its own: accepted.** The menu's `--fit` applies only where the page's bound is higher than the room, so `RD-178` property 3 holds with it. It holds with the new height too.
+- **The three kinds of rows that no finding asks for stay.** Each reads something that the unit's rules give and that no other row reads: `RD-178` property 3, the `0px` of `anchor-size()`, and the physical area of a right-to-left menu. No finding changes for them.
+
+**The work that is left:**
+
+1. Change the rows first, as #365 property 6 and #775 say, and see both fail in WebKit on `91a9b024e`'s stylesheets.
+2. Change the largest height in both sheets, with their comments, which say why it is at most 1px over the room.
+3. Read the mutation: with the 1px bound removed alone, both rows fail in WebKit.
+4. Run the rows of `tests/menu/` and `tests/select/` in Chromium, and the two rows 20 times in a row in WebKit. CI's run gives the other engines.
+5. Bring the report, its sizes and the pull request's description up to date. Neither page changes.
 
 ## What the unit expects from #777
 
