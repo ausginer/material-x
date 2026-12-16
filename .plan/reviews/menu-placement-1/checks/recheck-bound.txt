@@ -1,0 +1,285 @@
+The select's menu under a page's bound at 1df9eb4f0, read 2026-12-16 by ../probes/recheck-bound-changes.browser.test.ts.txt in Playwright's builds, one engine at a time.
+The first line of each engine: 100 random selects, left to right and right to left, with 2 to 60 options, ten bounds in px, em, rem, vh, calc() and min(), in windows of 400 to 1280 by 170 to 800. Each is read when it opens and after three changes while it stays open: the window's size, the page's scroll, or the bound.
+The next lines: each value of the custom property, with the field low, high, and in a window without room for three options that then grows. Then the menu's heights while it closes after the window grew: Firefox and WebKit draw no frame of a closing menu there. Then the list's position over 500 ms after End with the pointer on an option, 3 runs of each line.
+
+== chromium
+100 selects, 400 reads: higher than the bound 0, at the bound 266, lower 134, covering the field 0, the outer slot scrolls 0
+value unset, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value unset, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value unset, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value none, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value none, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value none, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 50%, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value 50%, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value 50%, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 100%, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value 100%, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value 100%, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value calc(50% + 20px), 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value calc(50% + 20px), 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value calc(50% + 20px), 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value min(50%, 300px), 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value min(50%, 300px), 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value min(50%, 300px), 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value auto, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value auto, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value auto, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value fit-content, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value fit-content, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value fit-content, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value wrong, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value wrong, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value wrong, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 0, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value 0, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value 0, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 0px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-684.0 h 4.0 room 40.0/624.0 whole 0
+value 0px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-160.0 h 4.0 room 564.0/100.0 whole 0
+value 0px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 604.0/60.0 whole 0
+value 10px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-690.0 h 10.0 room 40.0/624.0 whole 0
+value 10px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-166.0 h 10.0 room 564.0/100.0 whole 0
+value 10px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-126.0 h 10.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-126.0 h 10.0 room 604.0/60.0 whole 0
+value 16px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-696.0 h 16.0 room 40.0/624.0 whole 0
+value 16px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-172.0 h 16.0 room 564.0/100.0 whole 0
+value 16px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-132.0 h 16.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-132.0 h 16.0 room 604.0/60.0 whole 0
+value 17px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-697.0 h 17.0 room 40.0/624.0 whole 0
+value 17px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-173.0 h 17.0 room 564.0/100.0 whole 0
+value 17px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-133.0 h 17.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-133.0 h 17.0 room 604.0/60.0 whole 0
+value -5px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-684.0 h 4.0 room 40.0/624.0 whole 0
+value -5px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-160.0 h 4.0 room 564.0/100.0 whole 0
+value -5px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 604.0/60.0 whole 0
+closing, bound unset: heights 604 in 21 frames
+closing, bound 120px: heights 120 in 21 frames
+End, window 260, top 100, bound 60px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 80px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 104px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 105px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 106px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 120px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 135px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 136px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 200px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 30vh: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 60px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 80px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 104px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 105px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 106px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 120px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 135px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 136px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 200px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 30vh: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 60px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 80px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 104px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 105px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 106px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 120px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 135px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 136px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 200px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 30vh: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 60px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 80px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 104px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 105px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 106px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 120px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 135px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 136px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 200px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 30vh: max loss 0.00, last cut 0/3
+
+== firefox
+100 selects, 400 reads: higher than the bound 0, at the bound 268, lower 132, covering the field 0, the outer slot scrolls 0
+value unset, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value unset, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value unset, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value none, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value none, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value none, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 50%, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value 50%, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value 50%, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 100%, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value 100%, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value 100%, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value calc(50% + 20px), 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value calc(50% + 20px), 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value calc(50% + 20px), 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value min(50%, 300px), 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value min(50%, 300px), 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value min(50%, 300px), 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value auto, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value auto, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value auto, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value fit-content, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value fit-content, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value fit-content, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value wrong, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value wrong, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value wrong, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 0, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value 0, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value 0, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 0px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-684.0 h 4.0 room 40.0/624.0 whole 0
+value 0px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-160.0 h 4.0 room 564.0/100.0 whole 0
+value 0px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 604.0/60.0 whole 0
+value 10px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-690.0 h 10.0 room 40.0/624.0 whole 0
+value 10px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-166.0 h 10.0 room 564.0/100.0 whole 0
+value 10px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-126.0 h 10.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-126.0 h 10.0 room 604.0/60.0 whole 0
+value 16px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-696.0 h 16.0 room 40.0/624.0 whole 0
+value 16px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-172.0 h 16.0 room 564.0/100.0 whole 0
+value 16px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-132.0 h 16.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-132.0 h 16.0 room 604.0/60.0 whole 0
+value 17px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-697.0 h 17.0 room 40.0/624.0 whole 0
+value 17px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-173.0 h 17.0 room 564.0/100.0 whole 0
+value 17px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-133.0 h 17.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-133.0 h 17.0 room 604.0/60.0 whole 0
+value -5px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-684.0 h 4.0 room 40.0/624.0 whole 0
+value -5px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-160.0 h 4.0 room 564.0/100.0 whole 0
+value -5px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 604.0/60.0 whole 0
+closing, bound unset: heights  in 0 frames
+closing, bound 120px: heights  in 0 frames
+End, window 260, top 100, bound 60px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 80px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 104px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 105px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 106px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 120px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 135px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 136px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 200px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 30vh: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 60px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 80px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 104px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 105px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 106px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 120px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 135px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 136px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 200px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 30vh: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 60px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 80px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 104px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 105px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 106px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 120px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 135px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 136px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 200px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 30vh: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 60px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 80px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 104px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 105px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 106px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 120px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 135px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 136px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 200px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 30vh: max loss 0.00, last cut 0/3
+
+== webkit
+100 selects, 400 reads: higher than the bound 0, at the bound 268, lower 132, covering the field 0, the outer slot scrolls 0
+value unset, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value unset, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value unset, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value none, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value none, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value none, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 50%, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value 50%, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value 50%, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 100%, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value 100%, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value 100%, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value calc(50% + 20px), 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value calc(50% + 20px), 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value calc(50% + 20px), 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value min(50%, 300px), 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value min(50%, 300px), 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value min(50%, 300px), 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value auto, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value auto, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value auto, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value fit-content, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value fit-content, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value fit-content, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value wrong, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value wrong, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value wrong, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 0, 720, bottom: 40px; left: 20px: above LR x 20.0-220.0 y 0.0-624.0 h 624.0 room 40.0/624.0 whole 14
+value 0, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-720.0 h 564.0 room 564.0/100.0 whole 12
+value 0, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-200.0 h 84.0 room 84.0/60.0 whole 1 | grows to 720: below LR x 20.0-220.0 y 116.0-720.0 h 604.0 room 604.0/60.0 whole 13
+value 0px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-684.0 h 4.0 room 40.0/624.0 whole 0
+value 0px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-160.0 h 4.0 room 564.0/100.0 whole 0
+value 0px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 604.0/60.0 whole 0
+value 10px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-690.0 h 10.0 room 40.0/624.0 whole 0
+value 10px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-166.0 h 10.0 room 564.0/100.0 whole 0
+value 10px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-126.0 h 10.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-126.0 h 10.0 room 604.0/60.0 whole 0
+value 16px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-696.0 h 16.0 room 40.0/624.0 whole 0
+value 16px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-172.0 h 16.0 room 564.0/100.0 whole 0
+value 16px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-132.0 h 16.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-132.0 h 16.0 room 604.0/60.0 whole 0
+value 17px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-697.0 h 17.0 room 40.0/624.0 whole 0
+value 17px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-173.0 h 17.0 room 564.0/100.0 whole 0
+value 17px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-133.0 h 17.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-133.0 h 17.0 room 604.0/60.0 whole 0
+value -5px, 720, bottom: 40px; left: 20px: below LR x 20.0-220.0 y 680.0-684.0 h 4.0 room 40.0/624.0 whole 0
+value -5px, 720, top: 100px; left: 20px: below LR x 20.0-220.0 y 156.0-160.0 h 4.0 room 564.0/100.0 whole 0
+value -5px, 200, top: 60px; left: 20px: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 84.0/60.0 whole 0 | grows to 720: below LR x 20.0-220.0 y 116.0-120.0 h 4.0 room 604.0/60.0 whole 0
+closing, bound unset: heights  in 0 frames
+closing, bound 120px: heights  in 0 frames
+End, window 260, top 100, bound 60px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 80px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 104px: max loss 0.00, last cut 0/3
+End, window 260, top 100, bound 104.5px: max loss 1.00, last cut 0/3
+End, window 260, top 100, bound 105px: max loss 1.00, last cut 0/3
+End, window 260, top 100, bound 106px: max loss 1.00, last cut 0/3
+End, window 260, top 100, bound 120px: max loss 1.00, last cut 0/3
+End, window 260, top 100, bound 135px: max loss 1.00, last cut 0/3
+End, window 260, top 100, bound 136px: max loss 1.00, last cut 0/3
+End, window 260, top 100, bound 200px: max loss 1.00, last cut 0/3
+End, window 260, top 100, bound 30vh: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 60px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 80px: max loss 0.00, last cut 0/3
+End, window 200, top 60, bound 104px: max loss 1.00, last cut 0/3
+End, window 200, top 60, bound 104.5px: max loss 1.00, last cut 0/3
+End, window 200, top 60, bound 105px: max loss 1.00, last cut 0/3
+End, window 200, top 60, bound 106px: max loss 1.00, last cut 0/3
+End, window 200, top 60, bound 120px: max loss 1.00, last cut 0/3
+End, window 200, top 60, bound 135px: max loss 1.00, last cut 0/3
+End, window 200, top 60, bound 136px: max loss 1.00, last cut 0/3
+End, window 200, top 60, bound 200px: max loss 1.00, last cut 0/3
+End, window 200, top 60, bound 30vh: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 60px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 80px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 104px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 105px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 106px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 120px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 135px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 136px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 200px: max loss 0.00, last cut 0/3
+End, window 720, top 580, bound 30vh: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 60px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 80px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 104px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 104.5px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 105px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 106px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 120px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 135px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 136px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 200px: max loss 0.00, last cut 0/3
+End, window 720, top 332, bound 30vh: max loss 0.00, last cut 0/3

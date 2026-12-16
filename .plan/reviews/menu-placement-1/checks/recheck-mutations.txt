@@ -1,0 +1,265 @@
+The mutations of the two stylesheets at 1df9eb4f0, each alone, and the rows of tests/menu/menu.browser.test.ts and tests/select/select.browser.test.ts that fail. Read 2026-12-16, one engine at a time, the stylesheets restored after each run. Each run is whole: 203 rows, 4 of them skipped. Unmutated, both files pass.
+
+=== The select's stylesheet of ddce63a75
+== chromium: 3 failed, 196 passed
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+select: should open above a low field, as high as the room, with a bound of none (#775)
+== firefox: 3 failed, 196 passed
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+select: should open above a low field, as high as the room, with a bound of none (#775)
+== webkit: 3 failed, 196 passed
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+select: should open above a low field, as high as the room, with a bound of none (#775)
+
+=== No page's bound on the options' scroll container (select)
+== chromium: 3 failed, 196 passed
+select: should be no higher than a bound of the page that is lower than three options
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+== firefox: 3 failed, 196 passed
+select: should be no higher than a bound of the page that is lower than three options
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+== webkit: 3 failed, 196 passed
+select: should be no higher than a bound of the page that is lower than three options
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+
+=== The bound without the menu's padding taken off (select)
+== chromium: 3 failed, 196 passed
+select: should be no higher than a bound of the page that is lower than three options
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+== firefox: 3 failed, 196 passed
+select: should be no higher than a bound of the page that is lower than three options
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+== webkit: 3 failed, 196 passed
+select: should be no higher than a bound of the page that is lower than three options
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+
+=== No flip-inline (menu)
+== chromium: 2 failed, 197 passed
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is ltr]
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is rtl]
+== firefox: 2 failed, 197 passed
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is ltr]
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is rtl]
+== webkit: 2 failed, 197 passed
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is ltr]
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is rtl]
+
+=== No 1px bound (menu)
+== chromium: 0 failed, 199 passed
+== firefox: 0 failed, 199 passed
+== webkit: 2 failed, 197 passed
+menu: should stay within 1px of its list’s end while the pointer rests on an item, in a window without room for three items (#365)
+select: should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+
+=== No largest height (menu)
+== chromium: 12 failed, 187 passed
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+select: should show at least three options when shrunk
+select: should open above a low field, as high as the room, with a bound of none (#775)
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+== firefox: 12 failed, 187 passed
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+select: should show at least three options when shrunk
+select: should open above a low field, as high as the room, with a bound of none (#775)
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+== webkit: 21 failed, 178 passed
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+menu: should keep the item that {ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown} focuses in view in a menu with room on neither side (#365)
+menu: should keep the item that {End} focuses in view in a menu with room on neither side (#365)
+menu: should stay within 1px of its list’s end while the pointer rests on an item, in a window without room for three items (#365)
+select: should scroll the active option into the menu’s view after End (#365)
+select: should show at least three options when shrunk
+select: should stay off a field low in the window, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: should open above a low field, as high as the room, with a bound of none (#775)
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should keep the selected option in view after a shrunk menu’s opening animations (#365)
+select: should keep the position that ArrowDown reveals while the pointer rests on an option (#365)
+select: should keep a set position while the pointer rests on an option (#365)
+
+=== Largest height 100%, without the three items (menu)
+== chromium: 13 failed, 186 passed
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+select: should open above the field at the viewport’s bottom
+select: should show at least three options when shrunk
+select: should open above a low field, as high as the room, with a bound of none (#775)
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+== firefox: 13 failed, 186 passed
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+select: should open above the field at the viewport’s bottom
+select: should show at least three options when shrunk
+select: should open above a low field, as high as the room, with a bound of none (#775)
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+== webkit: 13 failed, 186 passed
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+select: should open above the field at the viewport’s bottom
+select: should show at least three options when shrunk
+select: should open above a low field, as high as the room, with a bound of none (#775)
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+
+=== --fit without its largest height (menu)
+== chromium: 5 failed, 194 passed
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+select: should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+== firefox: 5 failed, 194 passed
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+select: should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+== webkit: 5 failed, 194 passed
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+select: should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+
+=== Both stylesheets of 6cda2cc2c, from before the unit
+== chromium: 30 failed, 169 passed
+menu: should open at the inline end of a button 4px from the window’s, with its labels whole (#768) [in a page that is ltr]
+menu: should open at the inline end of a button 60px from the window’s, with its labels whole (#768) [in a page that is ltr]
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is ltr]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+menu: should open at the inline end of a button 4px from the window’s, with its labels whole (#768) [in a page that is rtl]
+menu: should open at the inline end of a button 60px from the window’s, with its labels whole (#768) [in a page that is rtl]
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is rtl]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+menu: should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+menu: should open at its button’s inline start (#769) [ltr in a page that is rtl]
+select: should show at least three options when shrunk
+select: should stay off a field low in the window, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+select: should open above a low field, as high as the room, with a bound of none (#775)
+select: should open at the inline end of a field near the window’s, with its labels whole (#768) [in a page that is ltr]
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+select: should open at the inline end of a field near the window’s, with its labels whole (#768) [in a page that is rtl]
+select: should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+select: should align an LTR select’s start edges in an RTL document (#769)
+== firefox: 22 failed, 177 passed
+menu: should open at the inline end of a button 4px from the window’s, with its labels whole (#768) [in a page that is ltr]
+menu: should open at the inline end of a button 60px from the window’s, with its labels whole (#768) [in a page that is ltr]
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is ltr]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+menu: should open at the inline end of a button 4px from the window’s, with its labels whole (#768) [in a page that is rtl]
+menu: should open at the inline end of a button 60px from the window’s, with its labels whole (#768) [in a page that is rtl]
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is rtl]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+menu: should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+menu: should be no wider than the window without an anchor
+select: should open above a low field, as high as the room, with a bound of none (#775)
+select: should open at the inline end of a field near the window’s, with its labels whole (#768) [in a page that is ltr]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+select: should open at the inline end of a field near the window’s, with its labels whole (#768) [in a page that is rtl]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+== webkit: 33 failed, 166 passed
+menu: should open at the inline end of a button 4px from the window’s, with its labels whole (#768) [in a page that is ltr]
+menu: should open at the inline end of a button 60px from the window’s, with its labels whole (#768) [in a page that is ltr]
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is ltr]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+menu: should open at the inline end of a button 4px from the window’s, with its labels whole (#768) [in a page that is rtl]
+menu: should open at the inline end of a button 60px from the window’s, with its labels whole (#768) [in a page that is rtl]
+menu: should open below a button near the window’s inline end, with room above it too (#768) [in a page that is rtl]
+menu: should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+menu: should open below its button, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+menu: should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+menu: should open at its button’s inline start (#769) [ltr in a page that is rtl]
+menu: should be no wider than the window without an anchor
+menu: should keep the item that {ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown} focuses in view in a menu with room on neither side (#365)
+menu: should keep the item that {End} focuses in view in a menu with room on neither side (#365)
+menu: should stay within 1px of its list’s end while the pointer rests on an item, in a window without room for three items (#365)
+select: should scroll the active option into the menu’s view after End (#365)
+select: should stay off a field low in the window, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: should open above a low field, as high as the room, with a bound of none (#775)
+select: should open at the inline end of a field near the window’s, with its labels whole (#768) [in a page that is ltr]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is ltr]
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is ltr]
+select: should open at the inline end of a field near the window’s, with its labels whole (#768) [in a page that is rtl]
+select: should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768) [in a page that is rtl]
+select: should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768) [in a page that is rtl]
+select: should keep the selected option in view after a shrunk menu’s opening animations (#365)
+select: should keep the position that ArrowDown reveals while the pointer rests on an option (#365)
+select: should keep a set position while the pointer rests on an option (#365)
+select: should align an LTR select’s start edges in an RTL document (#769)
