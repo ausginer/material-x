@@ -6,8 +6,9 @@ Implementation of the [plan](safari-tests-plan.md) in pull request [#806](https:
 
 | What | Reading |
 | --- | --- |
-| Head that both `verify` and Safari run 2 read | `5db52f674`. Only records change after it |
-| `verify` | [49805308368](https://github.com/ausginer/material-x/actions/runs/49805308368), passed |
+| Last commit that changes more than records | `1a1a2ab70`, with the [rulings on the feature proof](#the-rulings-on-the-feature-proof) |
+| `verify` on it | [49853413816](https://github.com/ausginer/material-x/actions/runs/49853413816), passed |
+| Head that Safari run 2 read | `5db52f674`. The rows that changed after it have no reading in Safari, [below](#the-rows-without-a-reading-in-safari) |
 | Safari run 1 | [49794968152](https://github.com/ausginer/material-x/actions/runs/49794968152) on `8a4387c2f`, 36 minutes: 18 rows failed |
 | Safari run 2 | [49820021429](https://github.com/ausginer/material-x/actions/runs/49820021429) on `5db52f674`, 36 minutes: 17 rows failed |
 | The owner's Safari runs | 2 used of the 4 that were left. Two more starts on `5db52f674` got no runner and read nothing |
@@ -17,7 +18,7 @@ Implementation of the [plan](safari-tests-plan.md) in pull request [#806](https:
 ## The failed rows
 
 - **In both runs, the plan's 16:** #787's 13 and #365's 3.
-- **In run 1 only, 2 rows of #650,** repaired before run 2. Each was tagged `playwright` and ran in Safari all the same. `it.skipIf(condition)` gives the row a `skip` of its own, also when the condition is false, and it wins over the tag's. The condition is now on a `describe`, and `playwright-commands.ts` says so. With the tag's `skip` set in Chromium for a check, none of the 457 tagged rows runs.
+- **In run 1 only, 2 rows of #650,** repaired before run 2. Each was tagged `playwright` and ran in Safari all the same. `it.skipIf(condition)` gives the row a `skip` of its own, also when the condition is false, and it wins over the tag's. The condition is now on a `describe`. Since `1a1a2ab70`, Safari's setup skips such a row too. With the tag's `skip` set in Chromium for a check, none of the 457 tagged rows runs.
 - **In run 2 only, 1 row that the plan doesn't expect:** _"should scroll the active option into the menu’s view after End (#365)"_ of `select.browser.test.ts`. The option's bottom is at 1193 and the menu's at 619. The cause is #365's: its property 3 says that WebKit loses the reveal of `End` on some runs, so the row is skipped in Playwright's WebKit. It passed in the run of 2026-12-14 and in run 1, and failed in the triage's run 49564829746. It isn't limited here. The rows of #365 that can fail in Safari are therefore 4, until #805 repairs them.
 - **Run 1's temporary step** failed with the setup file's error: _"Safari's scroll bars take 17px of a page"_. After the job's setting, no file has that error.
 - **No other error** names a command that needs Playwright, `InvalidStateError`, `StrictSelectorError` or the scroll bars. No window stayed cut off.
@@ -56,3 +57,31 @@ One row of `chip.browser.test.ts` left a skipped `describe` and now runs in Safa
 - **Four rows that #798 brought to `main`** press a button and expect its focus back on Escape, which is #791's cause. They open the menu with Enter now, through `pressEnter` of `menu-opener.ts`. They are in `chip`, `menu-anchor` (2) and `split-button`, and pass in run 2, as do #798's other rows and #777's.
 - **Titles that changed,** so that a comparison by name with an older run misses them: the slider's three label rows, the rich tooltip's page button, the switch's two checkbox rows, the chip's ripple, and the two rows that run 1 found.
 - **The 17th failed row,** above.
+
+## The rulings on the feature proof
+
+The plan's [five points](safari-tests-plan.md#what-the-implementer-owes), on the [feature proof](../reviews/safari-triage-1/feature-proof-claude.md), are in `1a1a2ab70`. The [readings](checks/rulings-witnesses.txt) are in Chromium, and each edit was taken out again.
+
+| Point | What changed | Its witness |
+| --- | --- | --- |
+| 1, #650 | In Safari, a `beforeEach` in `playwright-commands.ts` skips each row with the tag. The tag keeps its own `skip`. The comment on a row's condition is gone | With Safari simulated, the review's probe has its 6 tagged rows skipped, and its untagged row runs. Without the hook's skip, the 4 rows with their own condition fail |
+| 2, #791 | `mx-assist-chip`, `mx-button`, `mx-icon-button` and `mx-split-button` each have a row that opens the menu by a press, closes it with Escape, and expects focus where a press focuses a native button | With a press that gives the package's elements no focus, the 4 rows fail and the 4 rows with a key pass |
+| 3, #791 | The three chip rows also expect the events of their click | With `clickCentre` pressing nothing, the three fail |
+| 4, #790 | The comment of `capture()` names the descendant that the picture can misplace | Read |
+| 5 | `RD-12`'s status, and this report | Read |
+
+- **No row is newly skipped in the gate.** For every file, in Chromium, Firefox and WebKit, `verify` skips as many rows on `1a1a2ab70` as it did on `5d3da9cca`, 1179 in all. Only the files of the four new rows grow, by those rows.
+- **Which of today's rows Safari skips doesn't change.** The tag's `skip` and the tagged rows are the same, and the hook does nothing for an untagged row. So no run of the reserve was needed, and none was started.
+- **The new rows don't depend on focus after a press.** With a press that focuses nothing, a native button included, as in Safari, they pass in Chromium.
+
+### The rows without a reading in Safari
+
+The first scheduled run after the merge reads these 9 rows, on a Monday at 05:00 UTC. A failure there brings the row's finding back.
+
+| Rows | File | Titles |
+| --- | --- | --- |
+| 1 | `chip` | _"should return focus into the chip at Escape after a press, where a press focuses a native button"_ |
+| 2 | `menu-anchor` | _"should return focus into the button at Escape after a press, where a press focuses a native button"_, for `mx-button` and `mx-icon-button` |
+| 1 | `split-button` | _"should focus the trailing button at Escape after a press, where a press focuses a native button"_ |
+| 3 | `chip` | _"should keep selected at a real click"_, twice, and _"should leave the chip in the document after remove"_ |
+| 2 | `chip` | _"should keep selected"_ at Enter and at Space. They share the body of the two rows with a click, so they expect the events too |
