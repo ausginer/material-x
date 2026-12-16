@@ -991,8 +991,10 @@ function readControlsOf(page: Page, root: string): Promise<Controls> {
 
 const BAR = '.recolour';
 
-/** What Home's bar shows as a frame begins, and what runs on the page. */
+/** What Home's bar shows as a frame begins, and what runs in it. */
 type Frame = Readonly<{
+  /** Whether each element of the bar's controls is defined. */
+  isDefined: boolean;
   seeds: readonly string[];
   variants: readonly string[];
   schemes: readonly string[];
@@ -1112,6 +1114,68 @@ describe("PK12: Home's bar", () => {
     return page;
   };
 
+  /** Records each frame that displays the bar's controls, from the first. */
+  const recordFrames = async (page: Page): Promise<void> => {
+    await page.addInitScript(
+      `window.__readAnimations = ${readAnimations.toString()}`,
+    );
+    await page.addInitScript((selector) => {
+      const frames: Frame[] = [];
+      window.__frames = frames;
+      window.__undisplayed = 0;
+
+      const read = () => {
+        const bar = document.querySelector(selector);
+        const controls = bar?.querySelector('.controls');
+
+        if (controls && !controls.checkVisibility()) {
+          window.__undisplayed! += 1;
+        } else if (bar && controls) {
+          frames.push({
+            isDefined: !controls.querySelector(':not(:defined)'),
+            seeds: [
+              ...controls.querySelectorAll<HTMLInputElement>(
+                '.seeds input:checked',
+              ),
+            ].map(({ value }) => value),
+            variants: [
+              ...controls.querySelectorAll('mx-switch-button[checked]'),
+            ].map((member) => member.getAttribute('value')!),
+            schemes: [...controls.querySelectorAll('mx-switch')].map((scheme) =>
+              scheme.hasAttribute('checked') ? 'dark' : 'light',
+            ),
+            texts: [...controls.querySelectorAll('.selection')].map(
+              ({ textContent }) => textContent.trim(),
+            ),
+            animations: window.__readAnimations!(bar),
+          });
+        }
+
+        requestAnimationFrame(read);
+      };
+
+      requestAnimationFrame(read);
+    }, BAR);
+  };
+
+  /** The frames recorded so far that differ, in the order of their first. */
+  const readFrames = async (page: Page): Promise<readonly Frame[]> => {
+    const frames = await page.evaluate(() =>
+      window.__frames!.map((frame) => JSON.stringify(frame)),
+    );
+
+    return [...new Set(frames)].map((frame) => JSON.parse(frame) as Frame);
+  };
+
+  /** A frame that draws the stored selection, whole and at rest. */
+  const STORED_FRAME: Omit<Frame, 'isDefined'> = {
+    seeds: ['violet'],
+    variants: ['vibrant'],
+    schemes: ['dark'],
+    texts: ['#8A4DFF · Vibrant'],
+    animations: [],
+  };
+
   it("should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined", async () => {
     const readBar = async (isHeld: boolean): Promise<Buffer> => {
       const page = await openStored(server.url, isHeld);
@@ -1159,73 +1223,49 @@ describe("PK12: Home's bar", () => {
     });
 
     try {
-      const page = await openStored(arriving.url, true, async (opened) => {
-        await opened.addInitScript(
-          `window.__readAnimations = ${readAnimations.toString()}`,
-        );
-        await opened.addInitScript((selector) => {
-          const frames: Frame[] = [];
-          window.__frames = frames;
-          window.__undisplayed = 0;
-
-          const read = () => {
-            const bar = document.querySelector(`${selector} .controls`);
-
-            if (bar && !bar.checkVisibility()) {
-              window.__undisplayed! += 1;
-            } else if (bar) {
-              frames.push({
-                seeds: [
-                  ...bar.querySelectorAll<HTMLInputElement>(
-                    '.seeds input:checked',
-                  ),
-                ].map(({ value }) => value),
-                variants: [
-                  ...bar.querySelectorAll('mx-switch-button[checked]'),
-                ].map((member) => member.getAttribute('value')!),
-                schemes: [...bar.querySelectorAll('mx-switch')].map((control) =>
-                  control.hasAttribute('checked') ? 'dark' : 'light',
-                ),
-                texts: [...bar.querySelectorAll('.selection')].map(
-                  ({ textContent }) => textContent.trim(),
-                ),
-                animations: window.__readAnimations!(),
-              });
-            }
-
-            requestAnimationFrame(read);
-          };
-
-          requestAnimationFrame(read);
-        }, BAR);
-      });
+      const page = await openStored(arriving.url, true, recordFrames);
 
       try {
         await page.waitForFunction(() => window.__frames!.length > 0);
-        const [frames, undisplayed] = await page.evaluate(
-          () => [window.__frames!, window.__undisplayed!] as const,
-        );
-        const shown = [
-          ...new Set(frames.map((frame) => JSON.stringify(frame))),
-        ].map((frame) => JSON.parse(frame) as Frame);
-
         // The engine drew frames while it had only a part of the controls.
-        expect(undisplayed).toBeGreaterThan(0);
+        await expect(
+          page.evaluate(() => window.__undisplayed),
+        ).resolves.toBeGreaterThan(0);
         // Each frame has the whole selection, so none has only a part of it.
-        expect(shown).toEqual([
-          {
-            seeds: ['violet'],
-            variants: ['vibrant'],
-            schemes: ['dark'],
-            texts: ['#8A4DFF · Vibrant'],
-            animations: [],
-          },
+        await expect(readFrames(page)).resolves.toEqual([
+          { isDefined: false, ...STORED_FRAME },
         ]);
       } finally {
         await page.context().close();
       }
     } finally {
       await arriving.close();
+    }
+  });
+
+  it('should show them in each frame that draws a control, with no transition, while its elements upgrade', async () => {
+    const page = await openStored(server.url, false, async (opened) => {
+      await recordFrames(opened);
+      // No module arrives until a frame has drawn the controls.
+      await opened.route('**/*.js', async (route) => {
+        await opened.waitForFunction(() => window.__frames!.length > 0);
+        await route.fallback();
+      });
+    });
+
+    try {
+      await waitForChrome(page);
+      // Past the transitions that a change in the upgrade would start.
+      await page.waitForTimeout(500);
+
+      // Both kinds of frame, so the row read the upgrade from before it to
+      // after it.
+      await expect(readFrames(page)).resolves.toEqual([
+        { isDefined: false, ...STORED_FRAME },
+        { isDefined: true, ...STORED_FRAME },
+      ]);
+    } finally {
+      await page.context().close();
     }
   });
 

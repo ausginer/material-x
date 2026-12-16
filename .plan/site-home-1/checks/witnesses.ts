@@ -239,6 +239,17 @@ const MUTATIONS: readonly Mutation[] = [
     ],
   },
   {
+    name: "PK12: the module that binds the bar's controls showing the starting selection for two frames",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/controls.ts',
+        'export const selection: Signal<Selection> = signal(initialSelection);\n',
+        'export const selection: Signal<Selection> = signal(STARTING_SELECTION);\n\nrequestAnimationFrame(() => {\n  requestAnimationFrame(() => {\n    selection.value = initialSelection;\n  });\n});\n',
+      ],
+    ],
+  },
+  {
     name: "HM10: the hero's paragraph on one line",
     rows: 'HM10:',
     edits: [

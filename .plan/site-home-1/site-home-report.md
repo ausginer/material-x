@@ -49,7 +49,7 @@ Repaired on 2026-12-16. When Home arrived in parts in a window under 600px, the 
 
 - **The repair:** under 600px, `home.styles.css` gives the grid's third row the room's size, with its margin, and gives the room, the hero, the code card and the bar their rows. The row keeps its size while it is empty, so nothing moves when the room arrives. The HTML is unchanged, and so is the loaded page: at 320px, 360px and 599px in Chromium, each element of `<main>` and the footer has the box that it had ([readings](checks/first-screen.txt)).
 - **The row:** HM1 has a row more, at 320px and at 599px. It sends the page in parts and reads the place of the heading, the hero, the code card and the bar in each frame. A part is sent once a frame has drawn the one before it. With the old form put back, it fails at both widths in Chromium, Firefox and WebKit ([output](checks/first-screen.txt)).
-- **Not repaired: the heading's font can still move the hero.** Google's fonts load with `display=swap`, which S1 set for every page. At 412px, the heading's line count changes when Roboto Flex replaces the fallback font, and the hero then moves by 41px. At 320px, 360px, 599px and 1280px it doesn't move. The old form has the same movement ([readings](checks/first-screen.txt)). The rows refuse other origins, so they don't read it.
+- **Not this unit's: the heading's font can still move the hero.** The [rulings](site-home-plan.md#rulings-on-the-reports-open-points-2026-12-16) make it a finding of the whole site, #804, which this unit doesn't wait for. Google's fonts load with `display=swap`, which S1 set for every page. At 412px, the heading's line count changes when Roboto Flex replaces the fallback font, and the hero then moves by 41px. At 320px, 360px, 599px and 1280px it doesn't move. The old form has the same movement ([readings](checks/first-screen.txt)). The rows refuse other origins, so they don't read it.
 
 ## PK12 against its amended text
 
@@ -59,14 +59,19 @@ The [picker's plan](../site-picker-1/site-picker-plan.md#rows) amended PK12 on 2
 - the row on a page that arrives in parts collected the values of all frames together, so a frame that drew no selection passed. Each frame must now have the whole selection;
 - the plan's third witness, the script without its write of the marker attribute, wasn't in the record. It fails the comparison of images.
 
-**Two gaps are left, for the architect,** who [ruled on them](site-home-plan.md#rulings-on-the-reports-open-points-2026-12-16) on 2026-12-16, and on the font's move above:
+**The architect [ruled](site-home-plan.md#rulings-on-the-reports-open-points-2026-12-16) on the two gaps that were left,** on 2026-12-16, and neither is open:
 
-- **The frames around the upgrade.** The row on a page that arrives in parts holds the modules, so it doesn't read a transition that the upgrade would run with a stored theme. A probe found none, and no other selection, in 30 loads an engine at 599px, 700px and 1280px ([readings](checks/pk12-upgrade.txt)).
-- **G5's measure on the bar's elements.** SR2 reads their boxes at 599px and 1280px, where G5 also measures at 700px, and only for elements with a shadow root. The swatches, the label and the selection's text are read only by the comparison of images, at 1280px.
+- **The frames around the upgrade: PK12 has a row more.** The row on a page that arrives in parts holds the modules, so it doesn't read a transition that the upgrade would run. The new row holds the modules until a frame has drawn the controls, and then lets them run. It reads each frame until 500 ms after the chrome's elements are defined, at 1280px. Every frame must have the stored selection and no animation in the bar, and there must be frames from before the definitions and from after them.
+  - **The page passes as it is:** 10 of 10 runs in each of Chromium, Firefox and WebKit ([output](checks/pk12-upgrade-row.txt)).
+  - **The witness fails it in the three engines.** The module that binds the controls shows the starting selection for two frames, and then the stored one.
+  - **The two rows share their reader of frames,** so the row on a page that arrives in parts now reads the animations in the bar, where it read the whole page's. It also requires, in each of its frames, that the bar's elements aren't all defined. Its own witness still fails it.
+- **G5's measure on the bar's elements: no row is owed.** G5's measure is the chrome's, and PK12's sentence is corrected. SR2 reads the boxes of the bar's material-x elements at 599px and 1280px, and the comparison of images reads the swatches, the label and the text.
 
 ## Rows
 
-On 2026-12-16, after the hero's repair, Chromium's suite passed whole: 456 rows in 15 files. HM1 and PK12 passed in Firefox and WebKit too. `verify` [run 49750836734](https://github.com/ausginer/material-x/actions/runs/49750836734) on `a9bc758ed` passed in each job but `webkit`, where HM1's new row failed alone: it paused for 100 ms after each part, and on a slow machine WebKit draws two parts in one frame. The row now waits for the frame, and it passed in WebKit at a load average of 81 on 12 cores. Before it, from the repository's root, each engine's suite passed whole: 454 rows in 15 files in Chromium, and 419 in 13 in Firefox and in WebKit. `verify` passed on `b3f4dcb34`, the head before the repair.
+On 2026-12-16, with PK12's row on the frames of the upgrade, Chromium's suite passed whole: 457 rows in 15 files. `picker.node.test.ts`, the file of that row, passed whole in the three engines, with 47 rows ([output](checks/pk12-upgrade-row.txt)).
+
+Earlier that day, after the hero's repair, Chromium's suite passed whole: 456 rows in 15 files. HM1 and PK12 passed in Firefox and WebKit too. `verify` [run 49750836734](https://github.com/ausginer/material-x/actions/runs/49750836734) on `a9bc758ed` passed in each job but `webkit`, where HM1's new row failed alone: it paused for 100 ms after each part, and on a slow machine WebKit draws two parts in one frame. The row now waits for the frame, and it passed in WebKit at a load average of 81 on 12 cores. Before it, from the repository's root, each engine's suite passed whole: 454 rows in 15 files in Chromium, and 419 in 13 in Firefox and in WebKit. `verify` passed on `b3f4dcb34`, the head before the repair.
 
 In Chromium, on 2026-12-15, the suite had 444 rows in 15 files:
 
@@ -95,11 +100,12 @@ Each mutation was written into the source, the site built, the row run in Chromi
 | The bar's controls displayed before the script after them has run | PK12 |
 | The bar's script without its write of the marker attribute | PK12 |
 | The bar's switch not bound to the scheme choice | PK12 |
+| The module that binds the bar's controls showing the starting selection for two frames | PK12 |
 | The shape row's room placed by its order, with no row kept for it | HM1 |
 | The hero's paragraph on one line | HM10 |
 | `scheme-switch.ts` without its import of the element | G7 |
 
-HM1's, PK12's four and HM2's three ran on 2026-12-16, after the repairs, and the others on 2026-12-15. HM1's ran in the three engines.
+HM1's, PK12's five and HM2's three ran on 2026-12-16, after the repairs, and the others on 2026-12-15. HM1's and PK12's last ran in the three engines.
 
 Two of the plan's witnesses differ in form. SR1's script draws the links on the first move of the pointer, because the snapshot refuses a page that a script changes as it loads. HM11's surface is the page's `background`.
 

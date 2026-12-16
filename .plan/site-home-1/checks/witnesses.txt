@@ -53,21 +53,26 @@ FAIL  |rows| tests/rows/home.node.test.ts:507 > HM7: the spec excerpt > should s
 exit 1; Tests  1 failed | 443 skipped (444)
 FAIL  |rows| tests/rows/picker.node.test.ts:1130 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
 == PK12: the stored selection shown by the entry, not at the first frame
-exit 1; Tests  4 failed | 2 passed | 450 skipped (456)
-FAIL  |rows| tests/rows/picker.node.test.ts:1043 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
-FAIL  |rows| tests/rows/picker.node.test.ts:1115 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
-FAIL  |rows| tests/rows/picker.node.test.ts:1140 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
-FAIL  |rows| tests/rows/picker.node.test.ts:1232 > PK12: Home's bar > should draw the check on the selected swatch alone
+exit 1; Tests  5 failed | 2 passed | 450 skipped (457)
+FAIL  |rows| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1272 > PK12: Home's bar > should draw the check on the selected swatch alone
 == PK12: the bar's controls displayed before the script after them has run
-exit 1; Tests  1 failed | 5 passed | 450 skipped (456)
-FAIL  |rows| tests/rows/picker.node.test.ts:1140 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+exit 1; Tests  1 failed | 6 passed | 450 skipped (457)
+FAIL  |rows| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
 == PK12: the bar's script without its write of the marker attribute
-exit 1; Tests  1 failed | 5 passed | 450 skipped (456)
-FAIL  |rows| tests/rows/picker.node.test.ts:1115 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+exit 1; Tests  1 failed | 6 passed | 450 skipped (457)
+FAIL  |rows| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
 == PK12: the bar's switch not bound to the scheme choice
-exit 1; Tests  2 failed | 4 passed | 450 skipped (456)
-FAIL  |rows| tests/rows/picker.node.test.ts:1043 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
-FAIL  |rows| tests/rows/picker.node.test.ts:1066 > PK12: Home's bar > should show a change in the popover in the bar
+exit 1; Tests  2 failed | 5 passed | 450 skipped (457)
+FAIL  |rows| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+== PK12: the module that binds the bar's controls showing the starting selection for two frames
+exit 1; Tests  2 failed | 5 passed | 450 skipped (457)
+FAIL  |rows| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
 == HM10: the hero's paragraph on one line
 exit 1; Tests  4 failed | 4 passed | 436 skipped (444)
 FAIL  |rows| tests/rows/home.node.test.ts:538 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px

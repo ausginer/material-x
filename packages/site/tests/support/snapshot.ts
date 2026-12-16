@@ -37,7 +37,7 @@ declare global {
     /** Defines the held elements in one task. Returns their names. */
     __release?: (order: Order) => string[];
     __readBoxes?: () => Boxes;
-    __readAnimations?: () => string[];
+    __readAnimations?: typeof readAnimations;
     /** What `recordAnimations` has found so far. */
     __recorded?: Set<string>;
   }
@@ -190,13 +190,13 @@ export async function openState(
 }
 
 /**
- * Each animation that runs or is pending in the document or in any shadow
- * root, as its host, its target and its property, such as
- * `mx-link-fab > a: box-shadow`. `document.getAnimations()` alone lists none
- * of a root's.
+ * Each animation that runs or is pending in `scope`, the document by default,
+ * or in any shadow root below it, as its host, its target and its property,
+ * such as `mx-link-fab > a: box-shadow`. `getAnimations()` alone lists none of
+ * a root's.
  */
-export function readAnimations(): string[] {
-  const roots: Array<Document | ShadowRoot> = [document];
+export function readAnimations(scope: Document | Element = document): string[] {
+  const roots: Array<Document | Element | ShadowRoot> = [scope];
 
   for (const root of roots) {
     for (const element of root.querySelectorAll('*')) {
@@ -207,7 +207,7 @@ export function readAnimations(): string[] {
   }
 
   return roots
-    .flatMap((root) => root.getAnimations())
+    .flatMap((root) => root.getAnimations({ subtree: true }))
     .filter(
       (animation) => animation.playState === 'running' || animation.pending,
     )
@@ -436,7 +436,7 @@ export async function compareWithUpgraded(
     ]);
 
     try {
-      const animations = await before.evaluate(readAnimations);
+      const animations = await before.evaluate(readAnimations, undefined);
       const [boxesBefore, boxesAfter, imageBefore, imageAfter] =
         await Promise.all([
           before.evaluate(readBoxes),
@@ -553,7 +553,7 @@ export async function readArrivalAnimations(
       // Before the document exists, a read fails, and the next one is made.
       // oxlint-disable-next-line no-await-in-loop -- one read every 25 ms
       const read = await Promise.all([
-        page.evaluate(readAnimations),
+        page.evaluate(readAnimations, undefined),
         page.evaluate(() => document.readyState),
       ]).catch(() => null);
 
