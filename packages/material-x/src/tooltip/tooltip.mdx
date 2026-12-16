@@ -106,7 +106,7 @@ The anchor is the first element in the default slot, one element, and the text i
 
 - An anchor that takes focus itself, such as a `<button>`, and the package's buttons, icon buttons, FABs, navigation items and search bars show the tooltip on focus.
 - A page's own element of `display: contents`, and `mx-split-button`, whose focus is in a nested button, show it on hover and a long press only.
-- The tooltip is placed at its anchor, unless the page moves the anchor with styles on the anchor itself. _Layout_ says which styles those are, and how to move the two together.
+- The tooltip is placed at its anchor. Styles on the anchor itself can separate the two, and so can Firefox. _Layout_ says which styles those are and how to move the two together, and _Placement_ says where Firefox misplaces a tooltip.
 
 ## Layout
 
@@ -114,7 +114,7 @@ The tooltip's box is its anchor's: the anchor keeps its size and place in a line
 
 - Write an item's properties, such as `flex`, `grid-area`, `align-self`, `order` and its margins, on the tooltip, not on the anchor. On the anchor, they apply inside the tooltip's box.
 - Write `position` and its insets on the tooltip, not on the anchor. For example, to keep a floating action button in the window's corner, give `position: fixed` and the insets to the tooltip around it.
-- A tooltip isn't at an anchor that the page moves with styles on the anchor: `position: fixed` or `position: absolute`, `position: relative` with insets, or a transform. To move the anchor and its tooltip together, write `position` and its insets, or margins, on the tooltip. Don't write a transform there: in Firefox, it moves the anchor and leaves the tooltip's text behind.
+- A tooltip isn't at an anchor that the page moves with styles on the anchor: `position: fixed` or `position: absolute`, `position: relative` with insets, or a transform. To move the anchor and its tooltip together, write `position` and its insets, or margins, on the tooltip. Don't write a transform there: in Firefox, it moves the anchor and leaves the tooltip's text behind, as _Placement_ says.
 - A percentage size on the anchor resolves against the tooltip's box, so size the tooltip.
 - A page's `anchor-name` goes on the anchor. On the tooltip, it replaces the tooltip's own, and the tooltip has no place.
 
@@ -131,6 +131,7 @@ Or 8px from an anchor that has no visual boundary, such as a text:
 <Source code={textSnippet} language="css" />
 
 - **Firefox misplaces a tooltip whose direction isn't the page's,** such as one in a right-to-left part of a left-to-right page, or a left-to-right part of a right-to-left page: the tooltip lands far from its anchor, often outside the window. That is Mozilla's bug 2019601, and it applies to a placement that the page gives through `impl` too. A page that is right-to-left throughout is placed right.
+- **Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip where its anchor would be without the transform. For example, in a card centred with `translate(-50%, -50%)`, the tooltip is half the card's width and half its height away from its place. Centre the card with `inset: 0` and `margin: auto` instead. That is Mozilla's bug 1993692.
 
 ## Accessibility
 
