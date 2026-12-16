@@ -1,0 +1,905 @@
+# #770, proof-8: the docked view opened or docked while another popover opens or closes, at e9fe209c9, whose source is 234d0e9b5's.
+# Run with run-refused-read.sh. Candidates: head, no patch. in place, refused-read.patch, the decided one. later, refused-read-later.patch. kept, refused-read-kept.patch.
+# R: each moment with each style of the page on the part impl. W: the bar scrolled out above. D: what is drawn when the page opens the popover in a frame callback. N, A: a view that the page adds. O: the page's popovers in the view. M: the bar and the view in a surface of the page that opens after them.
+# "not read" is a place in the middle of an animation. "drawn first" is read after the next frame.
+
+## Summary: the lines of refused-read.browser.test.ts, 118 in each run
+candidate | engine | lines | throws, or an uncaught error | off at once | off as drawn | off later | moves with a scroll
+head | chromium | 118 | 93 | 24 | 27 | 27 | 72
+head | firefox | 118 | 93 | 16 | 31 | 31 | 72
+head | webkit | 118 | 93 | 12 | 27 | 27 | 72
+in place | chromium | 118 | 0 | 31 | 2 | 0 | 0
+in place | firefox | 118 | 0 | 31 | 2 | 0 | 0
+in place | webkit | 118 | 0 | 31 | 2 | 0 | 0
+later | chromium | 118 | 0 | 24 | 3 | 0 | 0
+later | firefox | 118 | 0 | 16 | 3 | 0 | 0
+later | webkit | 118 | 0 | 12 | 3 | 0 | 0
+kept | chromium | 118 | 0 | 8 | 0 | 4 | 0
+kept | firefox | 118 | 0 | 8 | 0 | 4 | 0
+kept | webkit | 118 | 0 | 8 | 0 | 4 | 0
+
+## The witnesses of #770 r6, refused-read-witnesses.browser.test.ts
+witness | candidate | chromium | firefox | webkit
+W1 opened again at the beforetoggle, opening | head | FAILS: threw InvalidStateError, OFF (600,400, bar 600,150) | FAILS: threw InvalidStateError, OFF (600,400, bar 600,150) | FAILS: threw InvalidStateError, OFF (600,400, bar 600,150)
+W1 opened again at the beforetoggle, opening | in place | HOLDS | HOLDS | HOLDS
+W1 opened again at the beforetoggle, opening | later | FAILS: threw no, OFF (600,400, bar 600,150) | FAILS: threw no, OFF (600,400, bar 600,150) | FAILS: threw no, OFF (600,400, bar 600,150)
+W1 opened again at the beforetoggle, opening | kept | HOLDS | HOLDS | HOLDS
+W1 opened again at the beforetoggle, opening | in place, an auto popover | HOLDS | HOLDS | HOLDS
+W1 opened again at the focus returned at Escape | head | FAILS: threw InvalidStateError, OFF (600,400, bar 600,150) | FAILS: threw InvalidStateError, OFF (600,400, bar 600,150) | FAILS: threw InvalidStateError, OFF (600,400, bar 600,150)
+W1 opened again at the focus returned at Escape | in place | HOLDS | HOLDS | HOLDS
+W1 opened again at the focus returned at Escape | later | FAILS: threw no, OFF (600,400, bar 600,150) | FAILS: threw no, OFF (600,400, bar 600,150) | FAILS: threw no, OFF (600,400, bar 600,150)
+W1 opened again at the focus returned at Escape | kept | HOLDS | HOLDS | HOLDS
+W1 opened again at the focus returned at Escape | in place, an auto popover | HOLDS | HOLDS | HOLDS
+W2 docked again at the beforetoggle, opening | head | FAILS: errors 1, OFF (600,400, bar 600,150) | FAILS: errors 1, OFF (600,400, bar 600,150) | FAILS: errors 1, OFF (600,400, bar 600,150)
+W2 docked again at the beforetoggle, opening | in place | HOLDS | HOLDS | HOLDS
+W2 docked again at the beforetoggle, opening | later | FAILS: errors 0, OFF (600,400, bar 600,150) | FAILS: errors 0, OFF (600,400, bar 600,150) | FAILS: errors 0, OFF (600,400, bar 600,150)
+W2 docked again at the beforetoggle, opening | kept | HOLDS | HOLDS | HOLDS
+W2 docked again at the beforetoggle, opening | in place, an auto popover | HOLDS | HOLDS | HOLDS
+W3 the page moves the bar right after | head | FAILS: threw InvalidStateError, OFF (600,400, bar 600,250) | FAILS: threw InvalidStateError, OFF (600,400, bar 600,250) | FAILS: threw InvalidStateError, OFF (600,400, bar 600,250)
+W3 the page moves the bar right after | in place | HOLDS | HOLDS | HOLDS
+W3 the page moves the bar right after | later | HOLDS | HOLDS | HOLDS
+W3 the page moves the bar right after | kept | HOLDS | HOLDS | HOLDS
+W3 the page moves the bar right after | in place, an auto popover | HOLDS | HOLDS | HOLDS
+W4 a filter on the part, after the second frame | head | FAILS: threw InvalidStateError, OFF (600,400, bar 600,150) | FAILS: threw InvalidStateError, OFF (600,400, bar 600,150) | FAILS: threw InvalidStateError, OFF (600,400, bar 600,150)
+W4 a filter on the part, after the second frame | in place | HOLDS | HOLDS | HOLDS
+W4 a filter on the part, after the second frame | later | HOLDS | HOLDS | HOLDS
+W4 a filter on the part, after the second frame | kept | HOLDS | HOLDS | HOLDS
+W4 a filter on the part, after the second frame | in place, an auto popover | HOLDS | HOLDS | HOLDS
+W5 in a modal dialog of the page that opens later | head | HOLDS | HOLDS | HOLDS
+W5 in a modal dialog of the page that opens later | in place | HOLDS | HOLDS | HOLDS
+W5 in a modal dialog of the page that opens later | later | HOLDS | HOLDS | HOLDS
+W5 in a modal dialog of the page that opens later | kept | FAILS: OFF (212,0, bar 700,450) | FAILS: OFF (212,450, bar 700,450) | FAILS: OFF (212,450, bar 700,450)
+W5 in a modal dialog of the page that opens later | in place, an auto popover | HOLDS | HOLDS | HOLDS
+W6 an auto popover in the view stays open over a resize | head | HOLDS | HOLDS | HOLDS
+W6 an auto popover in the view stays open over a resize | in place | HOLDS | HOLDS | HOLDS
+W6 an auto popover in the view stays open over a resize | later | HOLDS | HOLDS | HOLDS
+W6 an auto popover in the view stays open over a resize | kept | HOLDS | HOLDS | HOLDS
+W6 an auto popover in the view stays open over a resize | in place, an auto popover | FAILS: closed | FAILS: closed | FAILS: closed
+
+## An auto popover in place of the manual one, with the decided patch: the lines O
+### chromium
+O | auto | open after a resize false | after a refused docking false | focus kept true | uncaught none
+O | hint | open after a resize false | after a refused docking false | focus kept true | uncaught none
+O | manual | open after a resize true | after a refused docking true | focus kept true | uncaught none
+### firefox
+O | auto | open after a resize false | after a refused docking false | focus kept true | uncaught none
+O | hint | open after a resize false | after a refused docking false | focus kept true | uncaught none
+O | manual | open after a resize true | after a refused docking true | focus kept true | uncaught none
+### webkit
+O | auto | open after a resize false | after a refused docking false | focus kept true | uncaught none
+O | hint | open after a resize false | after a refused docking false | focus kept true | uncaught none
+O | manual | open after a resize true | after a refused docking true | focus kept true | uncaught none
+
+## in place | chromium, every line
+# Chrome/158.0.0.0 Safari/537.36
+R | nothing | opens | beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | opens | beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens | focus returned at Escape | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens | focus of autofocus | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | opens again | beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus returned at Escape | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus of autofocus | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | docks | beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | focus returned at Escape | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | focus of autofocus | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | docks | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | docks | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | docks | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | docks | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | docks | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | opens | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | opens again | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | docks | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | docks | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | docks | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | docks | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | docks | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | opens | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | opens again | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | docks | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | docks | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | docks | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | docks | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | docks | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | opens | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | docks | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | docks | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | docks | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+W | beforetoggle, opening | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | beforetoggle, closing | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus returned at Escape | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus of autofocus | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | no popover | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+D | nothing | threw no | drawn in that frame ok | later ok
+D | filter | threw no | drawn in that frame OFF (388,400, bar 600,150) | later ok
+D | contain | threw no | drawn in that frame OFF (388,400, bar 600,150) | later ok
+N | threw no, uncaught none | ok
+O | auto | open after a resize true | after a refused docking true | focus kept true | uncaught none
+O | hint | open after a resize true | after a refused docking true | focus kept true | uncaught none
+O | manual | open after a resize true | after a refused docking true | focus kept true | uncaught none
+A | nothing | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok
+A | nothing | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | removed and added again, then opened at the beforetoggle of an opening popover | threw no, uncaught none | at once OFF (388,150, bar 600,150) | later ok
+A | moved with moveBefore, then opened at the beforetoggle of an opening popover | threw no, uncaught none | at once OFF (388,150, bar 600,150) | later ok
+A | wrapped in a hidden parent and shown, then opened at the beforetoggle of an opening popover | threw no, uncaught none | at once OFF (388,150, bar 600,150) | later ok
+A | the page adds a view, closed, and removes it beside an open popover auto | still open true, true | focus kept true | events none
+A | the page adds a view, closed, and removes it beside an open popover hint | still open true, true | focus kept true | events none
+A | the page adds a view, closed, and removes it beside an open popover manual | still open true, true | focus kept true | events none
+M | in a modal dialog | opened at no popover | threw no, uncaught none | at once ok | later ok
+M | in a modal dialog | opened at beforetoggle, opening | threw no, uncaught none | at once ok | later ok
+M | in a popover | opened at no popover | threw no, uncaught none | at once ok | later ok
+M | in a popover | opened at beforetoggle, opening | threw no, uncaught none | at once ok | later ok
+
+## in place | firefox, every line
+# Firefox/159.0
+R | nothing | opens | beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | opens | beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens | focus returned at Escape | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens | focus of autofocus | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | opens again | beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus returned at Escape | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus of autofocus | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | docks | beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | focus returned at Escape | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | focus of autofocus | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | docks | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | docks | beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | focus returned at Escape | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | focus of autofocus | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | docks | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus of autofocus | threw no, uncaught none | at once OFF (388,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | docks | beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | focus returned at Escape | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | focus of autofocus | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | docks | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | opens | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | opens again | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | docks | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | docks | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | docks | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | docks | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | docks | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | opens | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | opens again | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | docks | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | docks | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | docks | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | docks | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | docks | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | opens | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | docks | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | docks | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | docks | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+W | beforetoggle, opening | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | beforetoggle, closing | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus returned at Escape | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus of autofocus | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | no popover | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+D | nothing | threw no | drawn in that frame ok | later ok
+D | filter | threw no | drawn in that frame OFF (388,400, bar 600,150) | later ok
+D | contain | threw no | drawn in that frame OFF (388,400, bar 600,150) | later ok
+N | threw no, uncaught none | ok
+O | auto | open after a resize true | after a refused docking true | focus kept true | uncaught none
+O | hint | open after a resize true | after a refused docking true | focus kept true | uncaught none
+O | manual | open after a resize true | after a refused docking true | focus kept true | uncaught none
+A | nothing | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok
+A | nothing | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | removed and added again, then opened at the beforetoggle of an opening popover | threw no, uncaught none | at once OFF (388,150, bar 600,150) | later ok
+A | moved with moveBefore, then opened at the beforetoggle of an opening popover | threw no, uncaught none | at once OFF (388,150, bar 600,150) | later ok
+A | wrapped in a hidden parent and shown, then opened at the beforetoggle of an opening popover | threw no, uncaught none | at once OFF (388,150, bar 600,150) | later ok
+A | the page adds a view, closed, and removes it beside an open popover auto | still open true, true | focus kept true | events none
+A | the page adds a view, closed, and removes it beside an open popover hint | still open true, true | focus kept true | events none
+A | the page adds a view, closed, and removes it beside an open popover manual | still open true, true | focus kept true | events none
+M | in a modal dialog | opened at no popover | threw no, uncaught none | at once ok | later ok
+M | in a modal dialog | opened at beforetoggle, opening | threw no, uncaught none | at once ok | later ok
+M | in a popover | opened at no popover | threw no, uncaught none | at once ok | later ok
+M | in a popover | opened at beforetoggle, opening | threw no, uncaught none | at once ok | later ok
+
+## in place | webkit, every line
+# Version/27.2 Safari/605.1.15
+R | nothing | opens | beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | opens | beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens | focus returned at Escape | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens | focus of autofocus | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | opens again | beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus returned at Escape | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus of autofocus | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | docks | beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | focus returned at Escape | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | focus of autofocus | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | docks | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens | beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | focus returned at Escape | threw no, uncaught none | at once OFF (988,480, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | focus of autofocus | threw no, uncaught none | at once OFF (988,480, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus of autofocus | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | docks | beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | focus returned at Escape | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | focus of autofocus | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | docks | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens | beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | focus returned at Escape | threw no, uncaught none | at once OFF (988,480, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | focus of autofocus | threw no, uncaught none | at once OFF (988,480, bar 600,400) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus of autofocus | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | docks | beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | focus returned at Escape | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | focus of autofocus | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | docks | no popover | threw no, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | opens | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | opens again | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | opens again | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | docks | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | docks | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | docks | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated transform | docks | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated transform | docks | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | opens | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | opens again | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | opens again | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | docks | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | docks | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | docks | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale | docks | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale | docks | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | opens | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | opens again | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | docks | beforetoggle, opening | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | docks | beforetoggle, closing | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus returned at Escape | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus of autofocus | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | animated scale from 0 | docks | no popover | threw no, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+W | beforetoggle, opening | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | beforetoggle, closing | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus returned at Escape | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus of autofocus | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | no popover | threw no, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+D | nothing | threw no | drawn in that frame ok | later ok
+D | filter | threw no | drawn in that frame OFF (988,480, bar 600,150) | later ok
+D | contain | threw no | drawn in that frame OFF (988,480, bar 600,150) | later ok
+N | threw no, uncaught none | ok
+O | auto | open after a resize true | after a refused docking true | focus kept true | uncaught none
+O | hint | open after a resize true | after a refused docking true | focus kept true | uncaught none
+O | manual | open after a resize true | after a refused docking true | focus kept true | uncaught none
+A | nothing | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once ok | drawn first ok | later ok
+A | nothing | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once ok | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok
+A | removed and added again, then opened at the beforetoggle of an opening popover | threw no, uncaught none | at once OFF (988,480, bar 600,150) | later ok
+A | moved with moveBefore, then opened at the beforetoggle of an opening popover | threw not supported, uncaught none | at once OFF (988,480, bar 600,150) | later ok
+A | wrapped in a hidden parent and shown, then opened at the beforetoggle of an opening popover | threw no, uncaught none | at once OFF (988,480, bar 600,150) | later ok
+A | the page adds a view, closed, and removes it beside an open popover auto | still open true, true | focus kept true | events none
+A | the page adds a view, closed, and removes it beside an open popover hint | still open true, true | focus kept true | events none
+A | the page adds a view, closed, and removes it beside an open popover manual | still open true, true | focus kept true | events none
+M | in a modal dialog | opened at no popover | threw no, uncaught none | at once ok | later ok
+M | in a modal dialog | opened at beforetoggle, opening | threw no, uncaught none | at once ok | later ok
+M | in a popover | opened at no popover | threw no, uncaught none | at once ok | later ok
+M | in a popover | opened at beforetoggle, opening | threw no, uncaught none | at once ok | later ok
+
+## head | chromium, the lines with a fault
+# Chrome/158.0.0.0 Safari/537.36
+R | nothing | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | nothing | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | nothing | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | nothing | docks | beforetoggle, opening | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | nothing | docks | beforetoggle, closing | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | docks | focus returned at Escape | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | docks | focus of autofocus | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | filter | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | filter | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | filter | docks | beforetoggle, opening | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | filter | docks | beforetoggle, closing | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | docks | focus returned at Escape | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | docks | focus of autofocus | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | contain | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | contain | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | contain | docks | beforetoggle, opening | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | contain | docks | beforetoggle, closing | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | docks | focus returned at Escape | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | docks | focus of autofocus | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | docks | beforetoggle, opening | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | docks | beforetoggle, closing | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | docks | focus returned at Escape | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | docks | focus of autofocus | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | docks | beforetoggle, opening | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | docks | beforetoggle, closing | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | docks | focus returned at Escape | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | docks | focus of autofocus | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | docks | beforetoggle, opening | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | docks | beforetoggle, closing | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus returned at Escape | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus of autofocus | threw no, uncaught Uncaught InvalidStateError: Failed to ex | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+W | beforetoggle, opening | threw InvalidStateError, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | beforetoggle, closing | threw InvalidStateError, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus returned at Escape | threw InvalidStateError, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus of autofocus | threw InvalidStateError, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+D | nothing | threw InvalidStateError | drawn in that frame OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150)
+D | filter | threw InvalidStateError | drawn in that frame OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150)
+D | contain | threw InvalidStateError | drawn in that frame OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150)
+O | auto | open after a resize true | after a refused docking true | focus kept true | uncaught Uncaught InvalidStateError: Failed to ex
+O | hint | open after a resize true | after a refused docking true | focus kept true | uncaught Uncaught InvalidStateError: Failed to ex; Uncaught InvalidStateError: Failed to ex
+O | manual | open after a resize true | after a refused docking true | focus kept true | uncaught Uncaught InvalidStateError: Failed to ex; Uncaught InvalidStateError: Failed to ex; Uncaught InvalidStateError: Failed to ex
+A | nothing | added and opened at the same beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | nothing | added and opened at the same beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | removed and added again, then opened at the beforetoggle of an opening popover | threw InvalidStateError, uncaught none | at once ok | later ok
+A | moved with moveBefore, then opened at the beforetoggle of an opening popover | threw InvalidStateError, uncaught none | at once ok | later ok
+A | wrapped in a hidden parent and shown, then opened at the beforetoggle of an opening popover | threw InvalidStateError, uncaught none | at once ok | later ok
+M | in a modal dialog | opened at beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | later ok
+M | in a popover | opened at beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | later ok
+
+## head | firefox, the lines with a fault
+# Firefox/159.0
+R | nothing | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | nothing | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | nothing | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | nothing | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | nothing | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | docks | focus returned at Escape | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | docks | focus of autofocus | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | filter | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | filter | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | filter | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | filter | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | docks | focus returned at Escape | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | docks | focus of autofocus | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | contain | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | contain | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | contain | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | contain | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | docks | focus returned at Escape | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | docks | focus of autofocus | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | docks | focus returned at Escape | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | docks | focus of autofocus | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | docks | focus returned at Escape | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | docks | focus of autofocus | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus returned at Escape | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus of autofocus | threw no, uncaught InvalidStateError: HTMLElement.showPopov | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+W | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OUT (top -1484) | drawn first OUT (top -1484) | later OUT (top -1484) | scrolled to 1500
+W | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OUT (top -1484) | drawn first OUT (top -1484) | later OUT (top -1484) | scrolled to 1500
+W | focus returned at Escape | threw InvalidStateError, uncaught none | at once OUT (top -1484) | drawn first OUT (top -1484) | later OUT (top -1484) | scrolled to 1500
+W | focus of autofocus | threw InvalidStateError, uncaught none | at once OUT (top -1484) | drawn first OUT (top -1484) | later OUT (top -1484) | scrolled to 1500
+D | nothing | threw InvalidStateError | drawn in that frame OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150)
+D | filter | threw InvalidStateError | drawn in that frame OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150)
+D | contain | threw InvalidStateError | drawn in that frame OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150)
+O | auto | open after a resize true | after a refused docking true | focus kept true | uncaught InvalidStateError: HTMLElement.showPopov
+O | hint | open after a resize true | after a refused docking true | focus kept true | uncaught InvalidStateError: HTMLElement.showPopov; InvalidStateError: HTMLElement.showPopov
+O | manual | open after a resize true | after a refused docking true | focus kept true | uncaught InvalidStateError: HTMLElement.showPopov; InvalidStateError: HTMLElement.showPopov; InvalidStateError: HTMLElement.showPopov
+A | nothing | added and opened at the same beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | nothing | added and opened at the same beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | removed and added again, then opened at the beforetoggle of an opening popover | threw InvalidStateError, uncaught none | at once ok | later ok
+A | moved with moveBefore, then opened at the beforetoggle of an opening popover | threw InvalidStateError, uncaught none | at once ok | later ok
+A | wrapped in a hidden parent and shown, then opened at the beforetoggle of an opening popover | threw InvalidStateError, uncaught none | at once ok | later ok
+M | in a modal dialog | opened at beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | later ok
+M | in a popover | opened at beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | later ok
+
+## head | webkit, the lines with a fault
+# Version/27.2 Safari/605.1.15
+R | nothing | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | nothing | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | nothing | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | nothing | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | nothing | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | nothing | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | docks | focus returned at Escape | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | nothing | docks | focus of autofocus | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | filter | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | filter | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | filter | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | filter | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | filter | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | docks | focus returned at Escape | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | filter | docks | focus of autofocus | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | contain | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | contain | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | contain | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once OFF (600,400, bar 600,150) | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | contain | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | contain | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | docks | focus returned at Escape | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | contain | docks | focus of autofocus | threw no, uncaught InvalidStateError: Cannot show a popover | at once ok | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated transform | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | docks | focus returned at Escape | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated transform | docks | focus of autofocus | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | docks | focus returned at Escape | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale | docks | focus of autofocus | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | opens | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | opens | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, opening | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | opens again | beforetoggle, closing | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus returned at Escape | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | opens again | focus of autofocus | threw InvalidStateError, uncaught none | at once not read | drawn first OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150) | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | docks | beforetoggle, opening | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+R | animated scale from 0 | docks | beforetoggle, closing | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus returned at Escape | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open false | box between reads false
+R | animated scale from 0 | docks | focus of autofocus | threw no, uncaught InvalidStateError: Cannot show a popover | at once not read | drawn first ok | later ok | stays over a scroll false | the popover open true | box between reads false
+W | beforetoggle, opening | threw InvalidStateError, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | beforetoggle, closing | threw InvalidStateError, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus returned at Escape | threw InvalidStateError, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+W | focus of autofocus | threw InvalidStateError, uncaught none | at once whole | drawn first whole | later whole | scrolled to 1500
+D | nothing | threw InvalidStateError | drawn in that frame OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150)
+D | filter | threw InvalidStateError | drawn in that frame OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150)
+D | contain | threw InvalidStateError | drawn in that frame OFF (600,400, bar 600,150) | later OFF (600,400, bar 600,150)
+O | auto | open after a resize true | after a refused docking true | focus kept true | uncaught InvalidStateError: Cannot show a popover
+O | hint | open after a resize true | after a refused docking true | focus kept true | uncaught InvalidStateError: Cannot show a popover; InvalidStateError: Cannot show a popover
+O | manual | open after a resize true | after a refused docking true | focus kept true | uncaught InvalidStateError: Cannot show a popover; InvalidStateError: Cannot show a popover; InvalidStateError: Cannot show a popover
+A | nothing | added and opened at the same beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | nothing | added and opened at the same beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, closing | threw InvalidStateError, uncaught none | at once ok | drawn first ok | later ok
+A | removed and added again, then opened at the beforetoggle of an opening popover | threw InvalidStateError, uncaught none | at once ok | later ok
+A | moved with moveBefore, then opened at the beforetoggle of an opening popover | threw InvalidStateError, uncaught none | at once ok | later ok
+A | wrapped in a hidden parent and shown, then opened at the beforetoggle of an opening popover | threw InvalidStateError, uncaught none | at once ok | later ok
+M | in a modal dialog | opened at beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | later ok
+M | in a popover | opened at beforetoggle, opening | threw InvalidStateError, uncaught none | at once ok | later ok
+
+## later | chromium, the lines with a fault
+# Chrome/158.0.0.0 Safari/537.36
+R | nothing | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | docks | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | docks | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | docks | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | docks | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | docks | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | docks | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+D | nothing | threw no | drawn in that frame OFF (600,400, bar 600,150) | later ok
+D | filter | threw no | drawn in that frame OFF (600,400, bar 600,150) | later ok
+D | contain | threw no | drawn in that frame OFF (600,400, bar 600,150) | later ok
+
+## later | firefox, the lines with a fault
+# Firefox/159.0
+R | nothing | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+W | beforetoggle, opening | threw no, uncaught none | at once OUT (top -1484) | drawn first whole | later whole | scrolled to 1500
+W | beforetoggle, closing | threw no, uncaught none | at once OUT (top -1484) | drawn first whole | later whole | scrolled to 1500
+W | focus returned at Escape | threw no, uncaught none | at once OUT (top -1484) | drawn first whole | later whole | scrolled to 1500
+W | focus of autofocus | threw no, uncaught none | at once OUT (top -1484) | drawn first whole | later whole | scrolled to 1500
+D | nothing | threw no | drawn in that frame OFF (600,400, bar 600,150) | later ok
+D | filter | threw no | drawn in that frame OFF (600,400, bar 600,150) | later ok
+D | contain | threw no | drawn in that frame OFF (600,400, bar 600,150) | later ok
+
+## later | webkit, the lines with a fault
+# Version/27.2 Safari/605.1.15
+R | nothing | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | nothing | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | nothing | opens again | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | filter | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | filter | opens again | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | beforetoggle, opening | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open true | box between reads false
+R | contain | opens again | beforetoggle, closing | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus returned at Escape | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+R | contain | opens again | focus of autofocus | threw no, uncaught none | at once OFF (600,400, bar 600,150) | drawn first ok | later ok | stays over a scroll true | the popover open false | box between reads false
+D | nothing | threw no | drawn in that frame OFF (600,400, bar 600,150) | later ok
+D | filter | threw no | drawn in that frame OFF (600,400, bar 600,150) | later ok
+D | contain | threw no | drawn in that frame OFF (600,400, bar 600,150) | later ok
+
+## kept | chromium, the lines with a fault
+# Chrome/158.0.0.0 Safari/537.36
+A | filter | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+M | in a modal dialog | opened at no popover | threw no, uncaught none | at once OFF (212,0, bar 700,450) | later OFF (212,0, bar 700,450)
+M | in a modal dialog | opened at beforetoggle, opening | threw no, uncaught none | at once OFF (212,0, bar 700,450) | later OFF (212,0, bar 700,450)
+M | in a popover | opened at no popover | threw no, uncaught none | at once OFF (212,0, bar 700,450) | later OFF (212,0, bar 700,450)
+M | in a popover | opened at beforetoggle, opening | threw no, uncaught none | at once OFF (212,0, bar 700,450) | later OFF (212,0, bar 700,450)
+
+## kept | firefox, the lines with a fault
+# Firefox/159.0
+A | filter | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (388,150, bar 600,150) | drawn first ok | later ok
+M | in a modal dialog | opened at no popover | threw no, uncaught none | at once OFF (488,450, bar 700,450) | later OFF (212,450, bar 700,450)
+M | in a modal dialog | opened at beforetoggle, opening | threw no, uncaught none | at once OFF (488,450, bar 700,450) | later OFF (212,450, bar 700,450)
+M | in a popover | opened at no popover | threw no, uncaught none | at once OFF (488,450, bar 700,450) | later OFF (212,450, bar 700,450)
+M | in a popover | opened at beforetoggle, opening | threw no, uncaught none | at once OFF (488,450, bar 700,450) | later OFF (212,450, bar 700,450)
+
+## kept | webkit, the lines with a fault
+# Version/27.2 Safari/605.1.15
+A | filter | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok
+A | filter | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, opening | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok
+A | contain | added and opened at the same beforetoggle, closing | threw no, uncaught none | at once OFF (988,480, bar 600,150) | drawn first ok | later ok
+M | in a modal dialog | opened at no popover | threw no, uncaught none | at once OFF (488,450, bar 700,450) | later OFF (212,450, bar 700,450)
+M | in a modal dialog | opened at beforetoggle, opening | threw no, uncaught none | at once OFF (488,450, bar 700,450) | later OFF (212,450, bar 700,450)
+M | in a popover | opened at no popover | threw no, uncaught none | at once OFF (488,450, bar 700,450) | later OFF (212,450, bar 700,450)
+M | in a popover | opened at beforetoggle, opening | threw no, uncaught none | at once OFF (488,450, bar 700,450) | later OFF (212,450, bar 700,450)
+
+## The probe of the fifth amendment, page-styles.browser.test.ts, with the decided patch
+chromium | 131 lines, with a place off: 0
+S | events at an opening: focusin at mx-search-view, host focusin
+S | events at a resize: none | focus in the field true | selection 1-2
+S | a page popover in the view stays open over a resize: true
+S | one Escape after the reads: open false, host blur, host focusout, host close
+S | a click on the scrim after a read: open false
+S | removed in the task of the opening, then docked | threw no | errors none
+S | opened while hidden, shown, then a resize ok | errors none
+S | hidden over a resize and shown ok, ok
+S | the measured element has a box between reads: false
+firefox | 131 lines, with a place off: 0
+S | events at an opening: focusin at mx-search-view, host focusin
+S | events at a resize: none | focus in the field true | selection 1-2
+S | a page popover in the view stays open over a resize: true
+S | one Escape after the reads: open false, host blur, host focusout, host close
+S | a click on the scrim after a read: open false
+S | removed in the task of the opening, then docked | threw no | errors none
+S | opened while hidden, shown, then a resize ok | errors none
+S | hidden over a resize and shown ok, ok
+S | the measured element has a box between reads: false
+webkit | 131 lines, with a place off: 0
+S | events at an opening: focusin at mx-search-view, host focusin
+S | events at a resize: none | focus in the field true | selection 1-2
+S | a page popover in the view stays open over a resize: true
+S | one Escape after the reads: open false, host close, host blur, host focusout
+S | a click on the scrim after a read: open false
+S | removed in the task of the opening, then docked | threw no | errors none
+S | opened while hidden, shown, then a resize ok | errors none
+S | hidden over a resize and shown ok, ok
+S | the measured element has a box between reads: false
+# kept, in webkit, had 3 lines with a place off, at a load average of 60 to 80 on the machine. They weren't read again. head and in place had none, at a load of 5 to 20.
+
+## The second recheck's probe, recheck-2-probe.browser.test.ts, with the decided patch: the lines J, and those of F with a fault
+### chromium
+J | an ancestor with content-visibility: hidden | threw no | no box | uncaught none
+J | an ancestor with content-visibility: auto | threw no | on its bar | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+### firefox
+J | an ancestor with content-visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with content-visibility: auto | threw no | on its bar | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+### webkit
+J | an ancestor with content-visibility: hidden | threw no | no box | uncaught none
+J | an ancestor with content-visibility: auto | threw no | no box | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+
+## The rows, with the decided patch: search-view-window, search-view.spec, search-view, core/hidden and private-properties
+chromium | 639 passed
+firefox | 636 passed, 3 skipped
+webkit | 635 passed, 4 skipped
+
+## Size after Brotli, aube exec just size
+source | search/search-view | complete
+head | 4432 | 54920
+in place | 4444 | 54877
+later | 4442 | 54937
+# complete varies between two builds by more than the change.

@@ -1,0 +1,45 @@
+---
+/**
+ * A component's tile (`repo:RD-172` property 5), which the Components page
+ * draws and Home's coverage section will: one `mx-link-card` that holds a
+ * preview, the status glyph, the component's name, its status as text and,
+ * for an available component, its first element's tag. The preview is
+ * `inert`, so it is no tab stop, and hidden, so it is no part of the card's
+ * name: Chromium names a link from an inert element whose role comes from
+ * its ElementInternals. The tag
+ * is hidden from assistive technology, so the name is the component's name and
+ * status.
+ */
+import { STATUS_TITLES } from './labels.ts';
+import type { Tile } from './pages.ts';
+
+type Props = { tile: Tile };
+
+const {
+  tile: { title, status, firstElement, href, preview, icon },
+} = Astro.props;
+---
+
+<mx-link-card class="tile" href={href} data-status={status}>
+  {preview ? (
+    <div
+      class="tile-preview"
+      inert=""
+      aria-hidden="true"
+      data-pagefind-ignore
+      set:html={preview}
+    />
+  ) : (
+    <div class="tile-preview" data-pagefind-ignore>
+      <span class="tile-placeholder" data-icon={icon} aria-hidden="true" />
+    </div>
+  )}
+  <span class="tile-name">
+    <span class="glyph" data-status={status} aria-hidden="true"></span>
+    {title}
+  </span>
+  <span class="tile-status">
+    {STATUS_TITLES[status]}
+    {firstElement && <code aria-hidden="true">{firstElement}</code>}
+  </span>
+</mx-link-card>

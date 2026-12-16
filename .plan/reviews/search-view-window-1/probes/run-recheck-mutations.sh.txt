@@ -1,0 +1,76 @@
+#!/usr/bin/env bash
+# #770 recheck: the mutations of src/search in one engine. run-recheck-mutations.sh <engine> [names], from slot d at c12cc75a8.
+# Each mutation runs the window rows and the spec rows of the view, and src/search is restored after it.
+set -uo pipefail
+e=${1:?engine}
+W=/workspaces/worktrees/d
+pkg="${W:?}/packages/material-x"
+ts="${pkg:?}/src/search/search-view.ts"
+css="${pkg:?}/src/search/styles/view/main.styles.css"
+cd "${pkg:?}"
+restore() { git -C "${W:?}" checkout -q HEAD -- packages/material-x/src/search; }
+trap restore EXIT
+replace() { python3 -I -c 'import sys
+p, a, b = sys.argv[1:]
+s = open(p).read()
+assert s.count(a) == 1, (p, a, s.count(a))
+open(p, "w").write(s.replace(a, b))' "$1" "$2" "$3" || { echo "MUTATION NOT APPLIED"; }; }
+clean() { sed -E 's/\x1b\[[0-9;]*m//g'; }
+rows() { MX_TEST_ENGINES=$e aube exec vitest run -c vitest.config.ts --reporter=verbose tests/search/search-view-window.browser.test.ts tests/search/search-view.spec.browser.test.ts 2>&1 | clean | grep -E '^ +Test Files |^ +Tests |^ +Errors |^ +× |Unhandled' | sed -E 's/ [0-9]+ms$//; s/^( +×) .*(tests\/search)/\1 \2/'; restore; }
+only=${2:-}
+want() { [ -z "$only" ] || [[ " $only " == *" $1 "* ]]; }
+if want M0; then echo "### $e unmutated"; rows; fi
+if want B2; then echo "### $e B2 (proof-2 and proof-3): src/search as at 39a29e7ae, the merge without the remediation"
+git -C "${W:?}" checkout -q 39a29e7ae -- packages/material-x/src/search; rows; fi
+if want R1; then echo "### $e R1 (zoom): the lengths not divided by the zoom"
+replace "$ts" 'const zoom = width / 100;' 'const zoom = 1;'; rows; fi
+if want R2; then echo "### $e R2 (zoom): 200dvh for 200%"
+replace "$css" '          200%,' '          200dvh,'; rows; fi
+if want R3; then echo "### $e R3 (zoom): currentCSSZoom for the measured width"
+replace "$ts" 'const zoom = width / 100;' 'const zoom = dialog.currentCSSZoom ?? 1;'; rows; fi
+if want R4; then echo "### $e R4 (two frames): one later read, in the next frame alone"
+replace "$ts" '        requestAnimationFrame(readPlace);
+' ''; rows; fi
+if want R5; then echo "### $e R5 (where the page leaves the bar): no later read, a resize reads in its event"
+replace "$ts" '      requestAnimationFrame(() => {
+        readPlace();
+        requestAnimationFrame(readPlace);
+      });' '      if (!reading) { reading = true; readPlace(); reading = false; }'
+replace "$ts" '    const readPlaceInNextFrames = ' '    let reading = false;
+    const readPlaceInNextFrames = '; rows; fi
+if want R6; then echo "### $e R6: no read in the next frames at an opening or a docking"
+replace "$ts" '      readPlace();
+      readPlaceInNextFrames();' '      readPlace();'; rows; fi
+if want R7; then echo "### $e R7 (at once): no read at once at a docking"
+replace "$ts" '        );
+        place();' '        );
+        readPlaceInNextFrames();'; rows; fi
+if want R8; then echo "### $e R8 (at once): no read at once at an opening"
+replace "$ts" '    this.#place = place;' '    this.#place = readPlaceInNextFrames;'; rows; fi
+if want R9; then echo "### $e R9: no listener for the resize"
+replace "$ts" "          'resize',
+          readPlaceInNextFrames," "          'resize',
+          () => {},"; rows; fi
+if want M6; then echo "### $e M6 (in place): showModal() on an open view reads"
+replace "$ts" 'if (!wasOpen) {' 'if (wasOpen || !wasOpen) {'; rows; fi
+if want M7; then echo "### $e M7 (a fresh read): the element keeps its box between reads"
+replace "$ts" '      anchor.hidden = true;
+' ''; rows; fi
+if want M11; then echo "### $e M11 (a hidden view): a view without a box is read"
+replace "$ts" 'if (width > 0) {' 'if (width >= 0) {'; rows; fi
+if want M12; then echo "### $e M12 (a removed view): the listener stays"
+replace "$ts" '        resizing.abort();
+' ''; rows; fi
+if want M13; then echo "### $e M13 (two thirds): the division inside min()"
+replace "$css" '      min(
+          200%,
+          (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) *
+            3
+        ) /
+        3
+    );' '      min(
+          100% * 2 / 3,
+          100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))
+        )
+    );'; rows; fi
+git -C "${W:?}" status --short

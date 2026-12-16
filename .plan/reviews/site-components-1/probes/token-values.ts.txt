@@ -1,0 +1,18 @@
+
+import { readFile, readdir } from 'node:fs/promises'; import { createRequire } from 'node:module';
+const { parse } = await import(createRequire('<worktree>/packages/site/x.js').resolve('parse5'));
+const { default: store } = await import('<worktree>/packages/tproc/'+'store/index.js').catch(async()=>import(createRequire('<worktree>/packages/site/x.js').resolve('@ydinjs/tproc/store/index.js')));
+const walk=(n:any,f:any,o:any[]=[])=>{if(n.tagName&&f(n))o.push(n);for(const c of n.childNodes??[])walk(c,f,o);return o};
+const txt=(n:any):string=>n.value??(n.childNodes??[]).map(txt).join('');
+let rows=0;const sample:any[]=[];const diff:any[]=[];
+for(const d of await readdir('<worktree>/packages/site/dist/components',{withFileTypes:true})){if(!d.isDirectory())continue;const h=parse(await readFile('<worktree>/packages/site/dist/components/'+d.name+'/index.html','utf8'));
+ for(const tr of walk(h,(n:any)=>n.tagName==='tr')){const td=walk(tr,(n:any)=>n.tagName==='td').map(txt);if(td.length!==3)continue;rows++;const tok=td[0].trim();const set=store.getSetOf?.(tok);if(sample.length<3)sample.push(td);(globalThis as any).all??=[];(globalThis as any).all.push(td)}}
+
+const all=(globalThis as any).all.filter((t:any)=>t[0].startsWith('md.'));
+const bad:any[]=[];let roles=0,refs=0,lits=0;
+for(const [tok,val,res] of all){const s:any=store.select(store.getToken(tok) as any);const tree=s?.entry?.referenceTree;if(!tree){bad.push([tok,'no tree',val]);continue}
+ const next=tree.childNodes?.[0]?.tokenName;const first=val.replace(/^deprecated, /,'');
+ if(next){refs++;if(first!==next)bad.push([tok,val,next])}else lits++;
+ const find=(n:any):any=>n.tokenName.startsWith('md.sys.color.')?n.tokenName:(n.childNodes??[]).map(find).find(Boolean);const role=find(tree);
+ if(role){roles++;if(res.trim()!==role)bad.push([tok,'role',res,role])}}
+console.log(JSON.stringify({rows:all.length,refs,lits,roles,bad:bad.length,first:bad.slice(0,8)}));

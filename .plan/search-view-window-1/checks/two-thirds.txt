@@ -1,0 +1,123 @@
+Readings of how each engine rounds two thirds of the window, for #770.
+Read 2026-12-15 at d6ff2dd99, which is origin/main, with the package's source unchanged.
+The probe is ../probes/two-thirds.browser.test.ts.txt. It was copied to packages/material-x/tests/search/ and run once per engine with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. The window is 1280x720 unless a line says otherwise.
+Heights are the drawn box's, then the computed max-block-size. The probe's styles are written into the page as they are, and the package's build rewrites a stylesheet's calc().
+
+== chromium
+# Chrome/158.0.0.0 Safari/537.36
+window 720 tall, two thirds 480
+  calc(100dvh * 2 / 3): 480, computed 480px
+  min(100dvh * 2 / 3, 600px): 480, computed 480px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 480, computed 480px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 480, computed 480px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 480, computed 480px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 480, computed 480px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 480, computed 480px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 480, computed calc(0.333333 * min(1440px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+window 768 tall, two thirds 512
+  calc(100dvh * 2 / 3): 512, computed 512px
+  min(100dvh * 2 / 3, 600px): 512, computed 512px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 512, computed 512px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 512, computed 512px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 512, computed 512px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 512, computed 512px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 512, computed 512px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 512, computed calc(0.333333 * min(1536px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+window 700 tall, two thirds 466.6666666666667
+  calc(100dvh * 2 / 3): 466.65625, computed 466.667px
+  min(100dvh * 2 / 3, 600px): 466.65625, computed 466.667px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 466.65625, computed 466.667px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 466.65625, computed 466.667px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 466.65625, computed 466.667px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 466.65625, computed 466.667px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 466.65625, computed 466.667px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 466.65625, computed calc(0.333333 * min(1400px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+window 1000 tall, two thirds 666.6666666666666
+  calc(100dvh * 2 / 3): 666.65625, computed 666.667px
+  min(100dvh * 2 / 3, 600px): 600, computed 600px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 666.65625, computed 666.667px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 666.65625, computed 666.667px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 666.65625, computed 666.667px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 666.65625, computed 666.667px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 666.65625, computed 666.667px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 666.65625, computed calc(0.333333 * min(2000px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+
+== firefox
+# Firefox/159.0
+window 720 tall, two thirds 480
+  calc(100dvh * 2 / 3): 479.98333740234375, computed 479.983px
+  min(100dvh * 2 / 3, 600px): 479.98333740234375, computed 479.983px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 479.98333740234375, computed 479.983px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 479.98333740234375, computed 479.983px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 479.98333740234375, computed 479.983px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 480, computed 480px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 480, computed 480px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 480, computed calc(0.333333 * min(1440px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+window 768 tall, two thirds 512
+  calc(100dvh * 2 / 3): 511.98333740234375, computed 511.983px
+  min(100dvh * 2 / 3, 600px): 511.98333740234375, computed 511.983px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 511.98333740234375, computed 511.983px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 511.98333740234375, computed 511.983px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 511.98333740234375, computed 511.983px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 512, computed 512px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 512, computed 512px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 512, computed calc(0.333333 * min(1536px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+window 700 tall, two thirds 466.6666666666667
+  calc(100dvh * 2 / 3): 466.6499938964844, computed 466.65px
+  min(100dvh * 2 / 3, 600px): 466.6499938964844, computed 466.65px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 466.6499938964844, computed 466.65px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 466.6499938964844, computed 466.65px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 466.6499938964844, computed 466.65px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 466.66668701171875, computed 466.667px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 466.66668701171875, computed 466.667px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 466.66668701171875, computed calc(0.333333 * min(1400px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+window 1000 tall, two thirds 666.6666666666666
+  calc(100dvh * 2 / 3): 666.6500244140625, computed 666.65px
+  min(100dvh * 2 / 3, 600px): 600, computed 600px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 666.6500244140625, computed 666.65px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 666.6500244140625, computed 666.65px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 666.6500244140625, computed 666.65px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 666.6666870117188, computed 666.667px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 666.6666870117188, computed 666.667px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 666.6666870117188, computed calc(0.333333 * min(2000px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+
+== webkit
+# Version/27.2 Safari/605.1.15
+window 720 tall, two thirds 480
+  calc(100dvh * 2 / 3): 480, computed 480px
+  min(100dvh * 2 / 3, 600px): 480, computed 480px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 480, computed 480px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 480, computed 480px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 480, computed 480px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 480, computed 480px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 480, computed 480px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 480, computed calc(0.333333 * min(1440px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+window 768 tall, two thirds 512
+  calc(100dvh * 2 / 3): 512, computed 512px
+  min(100dvh * 2 / 3, 600px): 512, computed 512px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 512, computed 512px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 512, computed 512px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 512, computed 512px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 512, computed 512px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 512, computed 512px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 512, computed calc(0.333333 * min(1536px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+window 700 tall, two thirds 466.6666666666667
+  calc(100dvh * 2 / 3): 466.65625, computed 466.666656px
+  min(100dvh * 2 / 3, 600px): 466.65625, computed 466.666656px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 466.65625, computed 466.666656px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 466.65625, computed 466.666656px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 466.65625, computed 466.666656px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 466.65625, computed 466.666656px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 466.65625, computed 466.666656px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 466.65625, computed calc(0.333333 * min(1400px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))
+window 1000 tall, two thirds 666.6666666666666
+  calc(100dvh * 2 / 3): 666.65625, computed 666.666687px
+  min(100dvh * 2 / 3, 600px): 600, computed 600px
+  min(100dvh * 2 / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 666.65625, computed 666.666687px
+  min(200dvh / 3, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 666.65625, computed 666.666687px
+  min(100dvh / 3 * 2, 100dvh - clamp(0px, 40px, 100dvh - 240px)): 666.65625, computed 666.666687px
+  calc(min(100dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 1.5) * 2 / 3): 666.65625, computed 666.666687px
+  calc(min(200dvh, (100dvh - clamp(0px, 40px, 100dvh - 240px)) * 3) / 3): 666.65625, computed 666.666687px
+  calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3): 666.65625, computed calc(0.333333 * min(2000px, 3 * (100% - clamp(0px, 40px, 100% - 240px))))

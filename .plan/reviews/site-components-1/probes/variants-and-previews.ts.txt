@@ -1,0 +1,16 @@
+
+import { serveSite } from '<worktree>/packages/site/tests/support/serve.ts';
+import { launchBrowser, DIST, ENGINE } from '<worktree>/packages/site/tests/support/site.ts';
+import { readdirSync } from 'node:fs';
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+const p=await (await browser.newContext({viewport:{width:1280,height:900}})).newPage();
+console.log('engine',ENGINE);
+const names=readdirSync(DIST+'/components',{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>d.name);
+const painted=`(e)=>{let w=0,h=0;const v=(n)=>{if(n instanceof Element){const c=getComputedStyle(n);if(c.display==='none'||c.visibility==='hidden')return;const r=n.getBoundingClientRect();if(c.display!=='contents'){w=Math.max(w,r.width);h=Math.max(h,r.height)}if(n.shadowRoot)for(const k of n.shadowRoot.children)v(k)}for(const k of n.children??[])v(k)};v(e);return [Math.round(w),Math.round(h)]}`;
+for(const n of names){await p.goto(server.url+'components/'+n+'/');await p.waitForTimeout(300);
+ const r=await p.evaluate(`(()=>{const f=${painted};const rows=[...document.querySelectorAll('#variants ~ *, section')];const inst=[...document.querySelectorAll('.variant-row > li')];const list=(inst.length?inst:[]).map(v=>[v.querySelector('.variant-label').textContent,f(v.firstElementChild)]);return {n:list.length,empty:list.filter(([,b])=>b[0]<6||b[1]<6)}})()`) as any;
+ if(r.empty.length||!r.n) console.log(n,JSON.stringify(r));}
+await p.goto(server.url+'components/');await p.waitForTimeout(500);
+console.log('index', JSON.stringify(await p.evaluate(()=>['mx-slider','mx-linear-progress-indicator'].map(t=>{const e=document.querySelector('.tile '+t)!.getBoundingClientRect();return [t,e.width,e.height]}))));
+for(const n of ['sliders','progress-indicators']){await p.goto(server.url+'components/'+n+'/');await p.waitForTimeout(300);console.log(n,JSON.stringify(await p.evaluate(()=>[...document.querySelectorAll('.playground-instance mx-slider,.playground-instance mx-linear-progress-indicator')].map(e=>{const r=e.getBoundingClientRect();return [e.localName,r.width,r.height]}))));}
+await browser.close(); await server.close();

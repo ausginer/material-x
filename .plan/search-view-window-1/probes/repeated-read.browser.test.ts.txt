@@ -1,0 +1,71 @@
+// Probe for #770, saved as .plan/search-view-window-1/probes/repeated-read.browser.test.ts.txt.
+// It reads the anchor's place from an open docked view after the page scrolled: from the
+// dialog, as the plan's Design has it, and from a new popover in the dialog for each read.
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+const part = (h: Element): HTMLElement => h.shadowRoot!.querySelector<HTMLElement>('.host')!;
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const at = (e: Element) => { const b = e.getBoundingClientRect(); return n(b.left + b.width / 2) + ',' + n(b.top); };
+const WAYS: Record<string, string> = { 'as planned': '', 'a new element for each read': 'P' };
+const CASES: Record<string, { bar: string; wrap?: (b: string) => string; x?: number }> = {
+  'in the page': { bar: 'position: absolute; top: 400px; left: 400px' },
+  'in a pane': { bar: 'position: absolute; top: 250px; left: 100px', wrap: (b) => '<div class="pane" style="position: absolute; top: 100px; left: 200px; width: 900px; height: 500px; overflow: auto"><div style="position: relative; height: 3000px">' + b + '</div></div>' },
+  'in a fixed app bar': { bar: 'position: fixed; top: 104px; left: 400px' },
+  'sticky': { bar: 'position: sticky; top: 4px; margin: 300px 0 0 400px; width: 400px' },
+  'transformed': { bar: 'position: absolute; top: 400px; left: 400px; transform: translate(20px, 10px)' },
+};
+it('reads', async () => {
+  const lines = [navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1')];
+  for (const dir of ['ltr', 'rtl']) for (const [where, { bar, wrap = (b: string) => b }] of Object.entries(CASES)) for (const when of ['before', 'after', 'twice', 'sideways', 'read between', 'reopened']) for (const [way, css] of Object.entries(WAYS)) {
+    if (dir === 'rtl' && when === 'sideways') continue;
+    document.documentElement.dir = dir;
+    document.body.innerHTML = '<style>mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } mx-search-view::part(impl) { position-anchor: --s; }</style><div style="height: 10px"></div>' + wrap('<div style="' + bar + '"><mx-search-bar>Search</mx-search-bar></div>') + '<div style="height: 4000px' + (when === 'sideways' ? '; width: 4000px' : '') + '"></div><mx-search-view layout="docked" placeholder="Search"></mx-search-view>';
+    const view = document.querySelector('mx-search-view')!;
+    view.innerHTML = '<p style="height: 3000px">x</p>';
+    const d = part(view);
+    const s = new CSSStyleSheet();
+    if (css && !['P'].includes(css)) s.replaceSync(".host.measuring {" + css + "}");
+    view.shadowRoot!.adoptedStyleSheets.push(s);
+    const results = view.shadowRoot!.querySelector<HTMLElement>('.results')!;
+    const scroll = (y: number) => { scrollTo(when === 'sideways' ? 150 : 0, y); const p = document.querySelector('.pane'); if (p) p.scrollTop = y / 2; };
+    if (when === 'before') scroll(200);
+    await nextPaint();
+    view.showModal();
+    const hold = () => { if (css === 'W') d.style.setProperty('inline-size', d.offsetWidth + 'px'); };
+    hold();
+    await nextPaint();
+    results.scrollTop = 77;
+    if (when !== 'before') { scroll(200); await nextPaint(); }
+    if (when === 'twice') { scroll(120); await nextPaint(); }
+    if (when === 'read between') { d.style.inlineSize = ''; d.classList.add('measuring'); d.getBoundingClientRect(); d.classList.remove('measuring'); hold(); await nextPaint(); scroll(60); await nextPaint(); }
+    if (when === 'reopened') { view.close(); scroll(90); d.style.inlineSize = ''; view.showModal(); hold(); results.scrollTop = 77; }
+    let blurs = 0;
+    view.addEventListener('focusout', () => { blurs += 1; });
+    d.style.inlineSize = '';
+    d.classList.add('measuring');
+    let b = d.getBoundingClientRect();
+    d.classList.remove('measuring');
+    if (css === 'P') {
+      const m = document.createElement('div');
+      m.popover = 'manual';
+      m.style.cssText = 'all: initial; position: fixed; position-anchor: inherit; inset: auto; top: anchor(top); left: anchor(left); width: anchor-size(width); height: 1px; visibility: hidden';
+      d.append(m);
+      m.showPopover();
+      b = m.getBoundingClientRect();
+      m.remove();
+    }
+    const early = at(part(document.querySelector('mx-search-bar')!));
+    const got = n(b.left + b.width / 2) + ',' + n(b.top);
+    const y = scrollY;
+    await nextPaint();
+    const want = at(part(document.querySelector('mx-search-bar')!));
+    lines.push([dir, where, when, way].join(' | ') + ': bar ' + want + ' read ' + got + (want === got ? ' ok' : ' WRONG') + (results.scrollTop === 77 ? '' : ' results at ' + results.scrollTop) + (document.activeElement === view && !blurs ? '' : ' FOCUS LOST ' + blurs) + (early === want ? '' : ' (the bar read ' + early + ' in the same task)') + (scrollY === y ? '' : ' PAGE MOVED'));
+    view.close();
+    scrollTo(0, 0);
+  }
+  document.documentElement.dir = ''; document.body.innerHTML = '';
+  console.log('@@' + lines.join('\n') + '@@');
+}, 300_000);

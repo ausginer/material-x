@@ -1,0 +1,31 @@
+// Probe for #770, saved as .plan/search-view-window-1/probes/page-stays.browser.test.ts.txt.
+// It reads the page's scroll position while a view opens, docks and closes, 60 times for each way.
+import { it } from 'vitest';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('reads', async () => {
+  const count: Record<string, number> = {};
+  const ways = ['dock, frames, close', 'dock, close in a task', 'docked from the start, close', 'full-screen throughout, close', 'dock, close in a task, page replaced'];
+  for (let i = 0; i < 300; i++) {
+    const way = ways[i % ways.length]!;
+    const html = '<style>mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } mx-search-view::part(impl) { position-anchor: --s; }</style><div style="height: 10px"></div><button style="position: absolute; top: 600px">o</button><div style="position: absolute; top: 400px; left: 400px"><mx-search-bar>Search</mx-search-bar></div><div style="height: 4000px"></div><mx-search-view layout="docked" placeholder="Search"><p style="height: 3000px">x</p></mx-search-view>';
+    document.body.innerHTML = html;
+    document.querySelector('button')!.focus({ preventScroll: true });
+    const s: string[] = [];
+    const v = document.querySelector('mx-search-view')!;
+    if (way !== ways[2]) v.removeAttribute('layout');
+    await nextPaint(); v.showModal(); await nextPaint(); s.push('opened ' + scrollY);
+    scrollTo(0, 200); await nextPaint(); s.push('scrolled ' + scrollY);
+    if (way.startsWith('dock,')) v.setAttribute('layout', 'docked');
+    if (way === ways[0]) { await nextPaint(); s.push('frame ' + scrollY); await wait(60); s.push('later ' + scrollY); }
+    v.close(); s.push('closed ' + scrollY);
+    if (way === ways[4]) { scrollTo(0, 0); document.body.innerHTML = html; scrollTo(0, 200); s.push('replaced ' + scrollY); }
+    await nextPaint(); s.push('frame ' + scrollY); await wait(60); s.push('later ' + scrollY);
+    document.body.innerHTML = ''; scrollTo(0, 0); await nextPaint(); await wait(30);
+    const k = way + ': ' + s.join(' > ');
+    count[k] = (count[k] ?? 0) + 1;
+  }
+  console.log('@@' + Object.entries(count).map(([k, n]) => n + 'x ' + k).sort((a, b) => a.slice(4).localeCompare(b.slice(4))).join('\n') + '@@');
+}, 280_000);

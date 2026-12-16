@@ -1,0 +1,328 @@
+# checks/witnesses.ts in Chromium, 2026-12-16, in two scratch worktrees of aed79b904.
+# CG2 ran again after its mutation's text was corrected. CG4 and the first mutation of
+# PL-7 ran again because their first builds timed out on a loaded machine, before any row ran.
+== CC4: the scroll's selection removed
+exit 1; Tests  4 failed | 2 passed | 492 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:805 > CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+FAIL  |rows| tests/rows/components.node.test.ts:805 > CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: expected { Object (selected, current, ...) } to deeply equal { selected: [ '#playground' ], …(2) }
+FAIL  |rows| tests/rows/components.node.test.ts:831 > CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+FAIL  |rows| tests/rows/components.node.test.ts:831 > CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+== CC4: a selection that only a section entering the window's top changes
+exit 1; Tests  4 failed | 2 passed | 492 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:805 > CC4: the section bar > should select the section that /components/buttons/'s address names, and the one of a pressed tab, until a scroll
+FAIL  |rows| tests/rows/components.node.test.ts:805 > CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: loaded at accessibility: expected { selected: [ '#tokens' ], …(2) } to deeply equal { Object (selected, current, ...) }
+FAIL  |rows| tests/rows/components.node.test.ts:831 > CC4: the section bar > should select the last section that has reached its place after a scroll on /components/buttons/, and the last of all at the end
+FAIL  |rows| tests/rows/components.node.test.ts:831 > CC4: the section bar > should select the last section that has reached its place after a scroll on /components/divider/, and the last of all at the end
+AssertionError: expected { selected: [ '#tokens' ], …(2) } to deeply equal { selected: [ '#playground' ], …(2) }
+== CC4: the press left out of the selection
+exit 1; Tests  1 failed | 5 passed | 492 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:805 > CC4: the section bar > should select the section that /components/divider/'s address names, and the one of a pressed tab, until a scroll
+AssertionError: pressed tokens: expected { Object (selected, current, ...) } to deeply equal { selected: [ '#tokens' ], …(2) }
+== CC6: the code not updated on a change
+exit 1; Tests  2 failed | 1 passed | 495 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1020 > CC6: a control changes the subject > should set color="tonal", remove it, and set disabled on the subject and in the code
+AssertionError: expected { color: 'tonal', …(2) } to deeply equal { color: 'tonal', …(2) }
+FAIL  |rows| tests/rows/components.node.test.ts:1051 > CC6: a control changes the subject > should copy the code as shown
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+== CC7: the absence left out of a variant row
+exit 1; Tests  1 failed | 2 passed | 495 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1095 > CC7: variants > should draw a row for each controlled attribute with a choice, one labelled instance for each choice, its absence included
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+== CC7: the variants of Dialogs drawn again
+exit 1; Tests  2 failed | 1 passed | 495 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1135 > CC7: variants > should draw each variant instance's subject on every component page
+AssertionError: components/dialogs: expected [ …(2) ] to deeply equal []
+FAIL  |rows| tests/rows/components.node.test.ts:1169 > CC7: variants > should give no Variants to a subject that only a script opens, nor a tab for them
+AssertionError: dialogs: expected [ 'playground', 'variants', …(2) ] to deeply equal [ 'playground', 'tokens', …(1) ]
+== CC8: every value written as wrong
+exit 1; Tests  1 failed | 2 passed | 495 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1188 > CC8: tokens > should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or colour role
+AssertionError: components/button-groups: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) } ]
+== CC8: every role written as md.sys.color.error
+exit 1; Tests  1 failed | 2 passed | 495 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1188 > CC8: tokens > should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or colour role
+AssertionError: components/buttons: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) } ]
+== CC8: a swatch drawn from the store's light value
+exit 1; Tests  2 failed | 1 passed | 495 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1188 > CC8: tokens > should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or colour role
+AssertionError: components/buttons: expected [ { …(2) }, { …(2) } ] to deeply equal [ { …(2) }, { …(2) } ]
+FAIL  |rows| tests/rows/components.node.test.ts:1281 > CC8: tokens > should draw a colour's swatch in its role's colour, in the light and the dark scheme
+AssertionError: expected [ [ 'rgb(73, 69, 79)', …(1) ], …(16) ] to deeply equal []
+== CC12: the 840px query removed
+exit 1; Tests  4 failed | 11 passed | 483 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1572 > CC12: columns > should lay out /components/buttons/ beside at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:1572 > CC12: columns > should lay out /components/buttons/ beside at 1280px
+FAIL  |rows| tests/rows/components.node.test.ts:1572 > CC12: columns > should lay out /components/buttons/ beside at 840px, scripts off
+FAIL  |rows| tests/rows/components.node.test.ts:1572 > CC12: columns > should lay out /components/buttons/ beside at 1280px, scripts off
+AssertionError: expected 'above, closed' to be 'beside' // Object.is equality
+== CC12: tiles narrower than 200px
+exit 1; Tests  2 failed | 13 passed | 483 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1590 > CC12: columns > should lay out the tiles in one column at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:1590 > CC12: columns > should lay out the tiles in one column at 360px, scripts off
+AssertionError: expected false to be true // Object.is equality
+== CC12: a row of choices that clips and does not scroll
+exit 1; Tests  2 failed | 13 passed | 483 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1614 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+FAIL  |rows| tests/rows/components.node.test.ts:1614 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+== CC12: a variant instance as wide as its content
+exit 1; Tests  3 failed | 12 passed | 483 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1614 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+AssertionError: components/button-groups/: expected 296 to be +0 // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1614 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: components/button-groups/: expected 244 to be +0 // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1614 > CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+AssertionError: components/button-groups/: expected 57 to be +0 // Object.is equality
+== CP4: the filter hides tiles and not their empty groups
+exit 1; Tests  1 failed | 3 passed | 494 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:434 > CP4: the filter > should show only the tiles that are not started and their groups, then every tile again
+AssertionError: expected { Object (tiles, groups) } to deeply equal { Object (tiles, groups) }
+== CP4: the choice is stored
+exit 1; Tests  1 failed | 3 passed | 494 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:467 > CP4: the filter > should show All again after a reload
+AssertionError: expected { Object (tiles, groups) } to match object { tiles: [ 'available', …(35) ] }
+== CC1: a page for Carousel, which has no elements
+exit 1; Tests  1 failed | 1 passed | 496 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:604 > CC1: routes > should build a page for each component with a page, and no other route under /components/
+AssertionError: expected [ 'components', …(28) ] to deeply equal [ 'components', …(27) ]
+== CC13: the closing left out
+exit 1; Tests  9 failed | 1 passed | 488 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1662 > CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by a mouse
+FAIL  |rows| tests/rows/components.node.test.ts:1662 > CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by a mouse
+FAIL  |rows| tests/rows/components.node.test.ts:1662 > CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by a mouse
+FAIL  |rows| tests/rows/components.node.test.ts:1662 > CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by touch
+FAIL  |rows| tests/rows/components.node.test.ts:1662 > CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by touch
+FAIL  |rows| tests/rows/components.node.test.ts:1662 > CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by touch
+FAIL  |rows| tests/rows/components.node.test.ts:1662 > CC13: opening and closing > should open the mx-dialog by Show, close it by each of its buttons and open it again, by a keyboard
+FAIL  |rows| tests/rows/components.node.test.ts:1662 > CC13: opening and closing > should open a full-screen mx-dialog by Show, close it by each of its buttons and open it again, by a keyboard
+FAIL  |rows| tests/rows/components.node.test.ts:1662 > CC13: opening and closing > should open the mx-snackbar by Show, close it by each of its buttons and open it again, by a keyboard
+AssertionError: expected true to be false // Object.is equality
+== CC14: the checkbox's answer left out
+exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+== CC14: the switch's answer left out
+exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+== CC14: the radio button's answer left out
+exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+== CC14: the select's answer left out
+exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+== CC14: the tab's answer left out
+exit 1; Tests  2 failed | 6 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/tabs/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+FAIL  |rows| tests/rows/components.node.test.ts:1892 > CC14: the instance's state > should show the pressed tab's panel, and select in the pressed variant instance alone
+AssertionError: expected false to be true // Object.is equality
+== CC14: the navigation item's answer left out
+exit 1; Tests  2 failed | 6 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+== CC14: the code left unchanged
+exit 1; Tests  7 failed | 1 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/tabs/'s playground, in its code and in its controls
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/navigation-bar/'s playground, in its code and in its controls
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/navigation-rail/'s playground, in its code and in its controls
+== CC14: the control left unchanged
+exit 1; Tests  3 failed | 5 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+FAIL  |rows| tests/rows/components.node.test.ts:1851 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+== CC14: the variants without an answer
+exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1892 > CC14: the instance's state > should show the pressed tab's panel, and select in the pressed variant instance alone
+AssertionError: expected [ 1, +0, +0, +0, +0 ] to deeply equal [ 1, +0, 1, +0, +0 ]
+== CC15: aria-describedby="" in the entry again
+exit 1; Tests  2 failed | 496 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1936 > CC15: the tooltip's description > should describe the playground's anchor with the tooltip's text
+AssertionError: expected [] to deeply equal [ 'Settings' ]
+FAIL  |rows| tests/rows/components.node.test.ts:1961 > CC15: the tooltip's description > should have no aria-describedby on the anchor, in the HTML and in the code
+AssertionError: expected '' to be undefined
+== CC16: the width's rule removed
+exit 1; Tests  2 failed | 496 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1977 > CC16: width > should draw each slider and linear progress indicator at least 120px wide at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:1977 > CC16: width > should draw each slider and linear progress indicator at least 120px wide at 1280px
+AssertionError: components/sliders/: expected 56.375 to be greater than or equal to 120
+== CP6: a tag that widens its tile
+exit 1; Tests  2 failed | 2 passed | 494 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:487 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:487 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ …(8) ] to deeply equal []
+== CP6: the navigation rail's preview as it was
+exit 1; Tests  4 failed | 494 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:487 > CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:487 > CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+FAIL  |rows| tests/rows/components.node.test.ts:487 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:487 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ …(4) ] to deeply equal []
+== CG1: the previews' elements left out of the serialization
+exit 1; Tests  4 failed | 5 passed | 489 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:2097 > CG1: no jump, no flash, no runtime > should draw /components/ at 599px, off, as upgraded
+FAIL  |rows| tests/rows/components.node.test.ts:2097 > CG1: no jump, no flash, no runtime > should draw /components/ at 599px, held, as upgraded
+AssertionError: expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+FAIL  |rows| tests/rows/components.node.test.ts:2097 > CG1: no jump, no flash, no runtime > should draw /components/ at 1280px, off, as upgraded
+FAIL  |rows| tests/rows/components.node.test.ts:2097 > CG1: no jump, no flash, no runtime > should draw /components/ at 1280px, held, as upgraded
+== CR1: the rest check's exemption removed
+exit 1; Tests  no tests; the build failed
+Error: aube exec -- astro build exited with 1
+Error: The snapshot failed:
+components/index.html: mx-loading-indicator: CSSAnimation still runs
+components/loading-indicator/index.html: mx-loading-indicator: CSSAnimation still runs
+components/progress-indicators/index.html: div.indicator: CSSAnimation still runs
+components/progress-indicators/index.html: svg.indicator: CSSAnimation still runs
+components/progress-indicators/index.html: g: CSSAnimation still runs
+== CC5: color's values listed in the site, not read from the manifest
+exit 1; Tests  1 failed | 1 passed | 496 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:975 > CC5: controls from the manifest > should give the control a value that a fixture manifest adds to color
+AssertionError: expected [ null, 'outlined', 'elevated', …(2) ] to deeply equal [ null, 'outlined', 'elevated', …(3) ]
+== CG2: the page's code outside data-pagefind-ignore
+exit 1; Tests  1 failed | 1 passed | 496 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:2431 > CG2: search > should find no component page by a word of its code or its token tables
+AssertionError: expected [ [ …(2) ], [ …(2) ], [ …(2) ], …(7) ] to deeply equal []
++     "/material-x/components/app-bars/",
++     "/material-x/components/tooltips/",
++     "/material-x/components/lists/",
++     "/material-x/components/chips/",
++     "/material-x/components/buttons/",
++     "/material-x/components/navigation-rail/",
++     "/material-x/components/navigation-bar/",
++     "/material-x/components/floating-action-button/",
++     "/material-x/components/search/",
++     "/material-x/components/split-button/",
+== CG4: the icons of the entries' markup alone
+exit 1; Tests  1 failed | 497 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:2354 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+AssertionError: components/: expected [ 'keyboard_arrow_down', …(3) ] to deeply equal []
+== PL-7: the exemption of an element reference removed
+exit 1; Tests  no tests; the build failed
+Error: aube exec -- astro build exited with 1
+Error: The snapshot failed:
+components/tooltips/index.html: html > body > div.frame > div.content > main.component-page > div.component-body > section#playground.component-section > div.playground > div.playground-instance > mx-tooltip > mx-icon-button: added aria-describedby=""
+== PL-7: the exemption removed, with the attribute in the entry
+exit 1; Tests  no tests; the build failed
+Error: aube exec -- astro build --root tests/fixture --outDir dist/pass exited with 1
+Error: The snapshot failed:
+reference/index.html: html > body > x-odd: added aria-describedby=""
+== PL-7: every empty ARIA attribute exempted
+exit 1; Tests  1 failed | 497 skipped (498)
+FAIL  |rows| tests/snapshot.node.test.ts:559 > PL-7: the serialization > a build that fails > should name empty-aria/index.html
+AssertionError: expected 'aube exec -- astro build --root tests…' to contain 'empty-aria/index.html: html > body > …'
+
+# At 955bc25a1, with the Radio button page's Checked control: the new mutation of
+# CC14, and the two earlier ones whose code or row changed.
+== CC14: the radio button's answer left out
+exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+== CC14: the control left unchanged
+exit 1; Tests  3 failed | 5 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+== CC14: the Checked control sets the subject's attribute alone
+exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+AssertionError: press 4: expected { …(3) } to deeply equal { …(3) }
+
+# At 7f5b5d0bc, after the ruling on the recheck: every mutation of CC12 and CP6, in slot g.
+== CC12: the 840px query removed
+exit 1; Tests  4 failed | 16 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1655 > CC12: columns > should lay out /components/buttons/ beside at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:1655 > CC12: columns > should lay out /components/buttons/ beside at 840px, scripts off
+FAIL  |rows| tests/rows/components.node.test.ts:1655 > CC12: columns > should lay out /components/buttons/ beside at 1280px, scripts off
+AssertionError: expected 'above, closed' to be 'beside' // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1655 > CC12: columns > should lay out /components/buttons/ beside at 1280px
+== CC12: tiles narrower than 200px
+exit 1; Tests  2 failed | 18 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1673 > CC12: columns > should lay out the tiles in one column at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:1673 > CC12: columns > should lay out the tiles in one column at 360px, scripts off
+AssertionError: expected false to be true // Object.is equality
+== CC12: a row of choices that clips and does not scroll
+exit 1; Tests  4 failed | 16 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: http://127.0.0.1:38655/material-x/components/: Not started 6 in view: expected false to be true // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected -223.875 to be greater than or equal to 5
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -98.359375 to be greater than or equal to 5
+== CC12: a row of choices that only a script scrolls
+exit 1; Tests  2 failed | 18 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: http://127.0.0.1:46663/material-x/components/: Not started 6 in view: expected false to be true // Object.is equality
+== CC12: the playground's rows of choices as at 94b52b6ef
+exit 1; Tests  2 failed | 18 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: http://127.0.0.1:43033/material-x/components/button-groups/: Xlarge in view: expected false to be true // Object.is equality
+== CC12: the labels of choices allowed to wrap
+exit 1; Tests  4 failed | 16 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1722 > CC12: columns > should keep each choice's label, its count included, on one line at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:1722 > CC12: columns > should keep each choice's label, its count included, on one line at 412px
+AssertionError: components/: expected [ 'In progress 0', 'Not started 6' ] to deeply equal []
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.078125 to be greater than or equal to 5
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
+== CC12: a group no wider than its row, with its labels on one line
+exit 1; Tests  2 failed | 18 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.125 to be greater than or equal to 5
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
+== CC12: a variant instance as wide as its content
+exit 1; Tests  3 failed | 17 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+AssertionError: components/button-groups/: expected 296 to be +0 // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: components/button-groups/: expected 244 to be +0 // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+AssertionError: components/button-groups/: expected 57 to be +0 // Object.is equality
+== CP6: a tag that widens its tile
+exit 1; Tests  2 failed | 2 passed | 499 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ …(8) ] to deeply equal []
+== CP6: the navigation rail's preview as it was
+exit 1; Tests  4 failed | 499 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ …(18) ] to deeply equal []
+== CP6: the rule for the tabs' width removed
+exit 1; Tests  4 failed | 499 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ 'Tabs: slot cuts its content' ] to deeply equal []
+
+# At 80e5da78e, whose label row names every page: the labels' mutation again.
+== CC12: the labels of choices allowed to wrap
+exit 1; Tests  4 failed | 16 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1722 > CC12: columns > should keep each choice's label, its count included, on one line at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:1722 > CC12: columns > should keep each choice's label, its count included, on one line at 412px
+AssertionError: expected [ '/components/: In progress 0', …(2) ] to deeply equal []
++   "/components/: In progress 0",
++   "/components/: Not started 6",
++   "/components/sliders/: Extra small",
+FAIL  |rows| tests/rows/components.node.test.ts:1759 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.078125 to be greater than or equal to 5
+FAIL  |rows| tests/rows/components.node.test.ts:1759 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5

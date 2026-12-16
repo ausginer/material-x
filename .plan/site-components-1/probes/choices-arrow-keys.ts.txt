@@ -1,0 +1,21 @@
+// node walk.ts, from the worktree, with SITE_ENGINE=<engine>. Reads packages/site/dist as built.
+// Moves focus by the arrow keys through every choice of each row, forward and back, and reads the
+// least room between the focused choice and its scroll area's edges (the ring takes 5px).
+const W=process.cwd();
+const { serveSite } = await import(W+'/packages/site/tests/support/serve.ts');
+const { launchBrowser, DIST, ENGINE } = await import(W+'/packages/site/tests/support/site.ts');
+const b=await launchBrowser();const s=await serveSite(DIST);console.log('engine',ENGINE);
+const FIX={head:'',nowrap:'.choices{white-space:nowrap}',all:'.choices{white-space:nowrap;scroll-padding-inline:8px}.choices>*{inline-size:max-content}'};
+for(const fonts of [true,false])for(const [k,fix] of Object.entries(FIX))for(const w of [360,412,599,700,840])for(const path of ['components/','components/buttons/','components/sliders/']){
+ const c=await b.newContext({viewport:{width:w,height:900}});if(!fonts)await c.route('**/*',r=>new URL(r.request().url()).hostname===new URL(s.url).hostname?r.continue():r.abort());
+ const p=await c.newPage();await p.goto(s.url+path);await p.waitForFunction(()=>customElements.get('mx-connected-button-group'));if(fix)await p.addStyleTag({content:fix});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(150);
+ const res:any[]=[];const rows=p.locator('.choices');for(let i=0;i<await rows.count();i++){const row=rows.nth(i);const n=await row.locator('mx-switch-button').count();
+  await row.locator('mx-switch-button').first().click();let least=99,ring=0,seen=new Set<string>();
+  for(const key of [...Array(n-1).fill('ArrowRight'),...Array(n-1).fill('ArrowLeft')]){await p.keyboard.press(key);await p.waitForTimeout(60);
+   const q=await row.evaluate(e=>{const f=document.activeElement as HTMLElement;if(!e.contains(f))return null;const h=f.shadowRoot!.querySelector('.host') as HTMLElement;const a=e.getBoundingClientRect(),x=h.getBoundingClientRect(),st=getComputedStyle(h);return{t:f.textContent!.trim(),room:Math.min(x.left-a.left,a.right-x.right),ring:st.outlineStyle==='none'?0:parseFloat(st.outlineWidth)+parseFloat(st.outlineOffset)}});
+   if(q){least=Math.min(least,q.room);ring=Math.max(ring,q.ring);seen.add(q.t)}}
+  const lines=await row.evaluate(e=>[...e.querySelectorAll('mx-switch-button')].filter(x=>{const tops:number[]=[];const tw=document.createTreeWalker(x,NodeFilter.SHOW_TEXT);while(tw.nextNode()){const t=tw.currentNode as Text;if(!t.data.trim())continue;const g=document.createRange();g.selectNodeContents(t);for(const q of g.getClientRects())if(q.width>1)tops.push((q.top+q.bottom)/2)}return Math.max(...tops)-Math.min(...tops)>5}).map(x=>x.textContent!.trim().replace(/\s+/g,' ')));
+  res.push({least:Math.round(least*10)/10,ring,seen:seen.size+'/'+n,...(lines.length&&{lines})})}
+ const over=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);
+ console.log(fonts?'fonts':'fallback',k,w,path,over,JSON.stringify(res));await c.close()}
+await b.close();await s.close();
