@@ -47,7 +47,7 @@ menu.addEventListener('toggle', (event) => {
 });
 ```
 
-Another form that has `RD-179`'s properties is as good. The reset at the end is for a `click()` with no pointer and no key after a press that closed the menu.
+Another form that has `RD-179`'s properties is as good. The reset at the end is for a `click()` with no pointer and no key after a press that closed the menu. `RD-179` states the limit of the note.
 
 ## Readings
 
@@ -108,6 +108,24 @@ Size: medium. No visual row changes, so the pull request needs no `record-baseli
 **The stories and the pages,** which no row renders: in a build of the documentation, in Chromium, each `WithMenu` story's menu is at the part `impl` after a press, closed after a second, open after a third, closed at <kbd>Escape</kbd> and open at <kbd>Enter</kbd>, and the split button's `open` follows it. `just docs-smoke` passes 289 of 289 pages.
 
 **Not read here:** the rows in Firefox and WebKit, which CI runs, and the mutations there, which the feature proof owes.
+
+## After the feature proof
+
+**Ruled 2026-12-16 by the architect** on the three findings of #798's [feature proof](../reviews/menu-docs-1/feature-proof-claude.md), at `68af9b1d8`.
+
+- **proof-1, the tooltip's page: repaired here, before the merge.** The contract's sentence was wrong, and #772 is amended to revision 2. The [reading](checks/tooltip-moved-anchor.txt) ([probe](probes/tooltip-moved-anchor.browser.test.ts.txt)) puts other properties on the anchor and on the tooltip. On the anchor, insets, a transform and the other transform properties move it away from its tooltip in the three engines. On the tooltip, `position` with insets and margins keep the two together in the three engines. A transform there does so in Chromium and WebKit, and leaves the popover behind in Firefox. So the page sends the reader to `position` and margins, and not to a transform.
+- **proof-2, the last case of `RD-179` property 4: a row is owed.** The decision states the case, and two parts of the listeners are there for it alone, so a later edit can lose it unseen. It is one row for each of the four elements. #428 is amended to revision 7, and #774 to revision 4.
+- **proof-3, the error of a tooltip whose button gets focus back: #799, tier A, a unit of its own.** It is on `main`, and this unit changes no code of the tooltips. Its [readings](checks/tooltip-focus-during-popover.txt) are here, because this branch merges first.
+
+**The implementer's work,** on this branch. No code that a page runs changes.
+
+| File, under `packages/material-x/` | Change | Finding |
+| --- | --- | --- |
+| `src/tooltip/tooltip.mdx`, _Anchors_ and _Layout_ | Which anchors the tooltip is at, and how a page moves one | #772 |
+| `tests/menu/menu-anchor.browser.test.ts`, `tests/chip/chip.browser.test.ts` | The row of a `click()` | #428 |
+| `tests/button/split-button.browser.test.ts` | The same row, on the trailing button | #774 |
+
+The two mutations of the new rows edit `tests/menu/menu-opener.ts`. The rows and the page's sentences owe a recheck, of that change alone.
 
 ## The units beside this one
 

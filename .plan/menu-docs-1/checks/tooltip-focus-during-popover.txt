@@ -1,0 +1,138 @@
+# ../probes/tooltip-focus-during-popover.browser.test.ts.txt, run 2026-12-16 on material-x/menu-docs-1 at 68af9b1d8, whose code is 9868a57db's.
+# The probe copied into packages/material-x/tests/ as zz-esc.browser.test.ts, and run from packages/material-x, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/zz-esc.browser.test.ts --silent=false
+# Playwright 1.65.0's Chromium, Firefox and WebKit, headless, on Linux. Vitest 5.1.0. Node 26.13.1.
+# "as now" is the tooltip's own code. The other two replace showPopover() on the tooltip's popover with one that tries once more after a refusal, in a microtask or in a task. "refused" counts the refusals.
+
+== chromium
+as now | Escape in a menu | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | Enter on a menu item | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | a press on a menu item | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | hidePopover() of a plain popover with focus in it | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | a popover opens with its autofocus on the anchor | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | Escape in a dialog | uncaught: none | tooltip open | focus on the anchor true, visible true
+again in a microtask | Escape in a menu | uncaught: none | refused 2 | tooltip closed | focus on the anchor true, visible true
+again in a microtask | Enter on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | a press on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | hidePopover() of a plain popover with focus in it | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | a popover opens with its autofocus on the anchor | uncaught: none | refused 2 | tooltip closed | focus on the anchor true, visible true
+again in a microtask | Escape in a dialog | uncaught: none | refused 0 | tooltip open | focus on the anchor true, visible true
+again in a task | Escape in a menu | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | Enter on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | a press on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | hidePopover() of a plain popover with focus in it | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | a popover opens with its autofocus on the anchor | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | Escape in a dialog | uncaught: none | refused 0 | tooltip open | focus on the anchor true, visible true
+
+== firefox
+as now | Escape in a menu | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | Enter on a menu item | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | a press on a menu item | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | hidePopover() of a plain popover with focus in it | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | a popover opens with its autofocus on the anchor | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | Escape in a dialog | uncaught: none | tooltip open | focus on the anchor true, visible true
+again in a microtask | Escape in a menu | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | Enter on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | a press on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | hidePopover() of a plain popover with focus in it | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | a popover opens with its autofocus on the anchor | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | Escape in a dialog | uncaught: none | refused 0 | tooltip open | focus on the anchor true, visible true
+again in a task | Escape in a menu | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | Enter on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | a press on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | hidePopover() of a plain popover with focus in it | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | a popover opens with its autofocus on the anchor | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | Escape in a dialog | uncaught: none | refused 0 | tooltip open | focus on the anchor true, visible true
+
+== webkit
+as now | Escape in a menu | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | Enter on a menu item | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | a press on a menu item | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | hidePopover() of a plain popover with focus in it | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | a popover opens with its autofocus on the anchor | uncaught: InvalidStateError | tooltip closed | focus on the anchor true, visible true
+as now | Escape in a dialog | uncaught: none | tooltip open | focus on the anchor true, visible true
+again in a microtask | Escape in a menu | uncaught: none | refused 2 | tooltip closed | focus on the anchor true, visible true
+again in a microtask | Enter on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | a press on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | hidePopover() of a plain popover with focus in it | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a microtask | a popover opens with its autofocus on the anchor | uncaught: none | refused 2 | tooltip closed | focus on the anchor true, visible true
+again in a microtask | Escape in a dialog | uncaught: none | refused 0 | tooltip open | focus on the anchor true, visible true
+again in a task | Escape in a menu | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | Enter on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | a press on a menu item | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | hidePopover() of a plain popover with focus in it | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | a popover opens with its autofocus on the anchor | uncaught: none | refused 1 | tooltip open | focus on the anchor true, visible true
+again in a task | Escape in a dialog | uncaught: none | refused 0 | tooltip open | focus on the anchor true, visible true
+
+# ../probes/tooltip-focus-pointer.browser.test.ts.txt, run the same way as zz-esc2.browser.test.ts.
+# "pointer on the anchor, opened by a press" shows the tooltip by hover over the open menu, and Escape closes the tooltip first.
+# In Firefox, the lines of mx-rich-tooltip follow presses of the mouse, and the anchor is focused by focus(). Whether it matched :focus-visible isn't in the line.
+
+== chromium
+mx-tooltip | pointer away, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer away, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer on the anchor, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer on the anchor, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer on the anchor, opened by a press | {Escape} | 10 of 10: menu opened, then uncaught 0, tooltip closed, focus on the anchor false
+mx-tooltip | pointer on the anchor, opened by a press | {Enter} | 10 of 10: menu opened, then uncaught 0, tooltip open, focus on the anchor true
+mx-rich-tooltip | pointer away, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer away, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer on the anchor, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer on the anchor, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer on the anchor, opened by a press | {Escape} | 10 of 10: menu opened, then uncaught 0, tooltip closed, focus on the anchor false
+mx-rich-tooltip | pointer on the anchor, opened by a press | {Enter} | 10 of 10: menu opened, then uncaught 0, tooltip open, focus on the anchor true
+
+== firefox
+mx-tooltip | pointer away, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer away, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer on the anchor, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer on the anchor, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer on the anchor, opened by a press | {Escape} | 10 of 10: menu opened, then uncaught 0, tooltip closed, focus on the anchor false
+mx-tooltip | pointer on the anchor, opened by a press | {Enter} | 10 of 10: menu opened, then uncaught 0, tooltip open, focus on the anchor true
+mx-rich-tooltip | pointer away, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 0, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer away, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 0, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer on the anchor, opened by Enter | {Escape} | 1 of 10: menu opened, then uncaught 0, tooltip open, focus on the anchor true | 9 of 10: menu opened, then uncaught 0, tooltip closed, focus on the anchor false
+mx-rich-tooltip | pointer on the anchor, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 0, tooltip open, focus on the anchor true
+mx-rich-tooltip | pointer on the anchor, opened by a press | {Escape} | 10 of 10: menu opened, then uncaught 0, tooltip closed, focus on the anchor false
+mx-rich-tooltip | pointer on the anchor, opened by a press | {Enter} | 10 of 10: menu opened, then uncaught 0, tooltip open, focus on the anchor true
+
+== webkit
+mx-tooltip | pointer away, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer away, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer on the anchor, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer on the anchor, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-tooltip | pointer on the anchor, opened by a press | {Escape} | 10 of 10: menu opened, then uncaught 0, tooltip closed, focus on the anchor false
+mx-tooltip | pointer on the anchor, opened by a press | {Enter} | 10 of 10: menu opened, then uncaught 0, tooltip open, focus on the anchor true
+mx-rich-tooltip | pointer away, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer away, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer on the anchor, opened by Enter | {Escape} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer on the anchor, opened by Enter | {Enter} | 10 of 10: menu opened, then uncaught 1, tooltip closed, focus on the anchor true
+mx-rich-tooltip | pointer on the anchor, opened by a press | {Escape} | 10 of 10: menu opened, then uncaught 0, tooltip closed, focus on the anchor false
+mx-rich-tooltip | pointer on the anchor, opened by a press | {Enter} | 10 of 10: menu opened, then uncaught 0, tooltip open, focus on the anchor true
+
+# ../probes/tooltip-focus-tab.browser.test.ts.txt, run the same way as zz-esc3.browser.test.ts.
+# Each case follows a press of the mouse elsewhere, and reaches its first button by Tab.
+
+== chromium
+mx-tooltip | Escape in a menu | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-tooltip | Enter on a menu item | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-tooltip | a popover opens with its autofocus on the anchor | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-rich-tooltip | Escape in a menu | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-rich-tooltip | Enter on a menu item | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-rich-tooltip | a popover opens with its autofocus on the anchor | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+
+== firefox
+mx-tooltip | Escape in a menu | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-tooltip | Enter on a menu item | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-tooltip | a popover opens with its autofocus on the anchor | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-rich-tooltip | Escape in a menu | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-rich-tooltip | Enter on a menu item | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-rich-tooltip | a popover opens with its autofocus on the anchor | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+
+== webkit
+mx-tooltip | Escape in a menu | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-tooltip | Enter on a menu item | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-tooltip | a popover opens with its autofocus on the anchor | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-rich-tooltip | Escape in a menu | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-rich-tooltip | Enter on a menu item | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true
+mx-rich-tooltip | a popover opens with its autofocus on the anchor | 10 of 10: uncaught 1, tooltip closed, focus on the anchor true, visible true

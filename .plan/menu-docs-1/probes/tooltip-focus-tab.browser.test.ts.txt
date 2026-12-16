@@ -1,0 +1,49 @@
+// Third probe of the same error: the anchor reached by Tab, after a press of the
+// mouse elsewhere. Copied into packages/material-x/tests/ to run, and removed
+// after.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/menu/menu-item.ts';
+import '../src/menu/menu.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const settle = async () => { await nextFrame(); await nextFrame(); await new Promise((r) => { setTimeout(r, 80); }); };
+const MENU = '<mx-menu id="m" aria-label="Menu"><mx-menu-item>One</mx-menu-item></mx-menu>';
+const wrap = (tag: string, attributes: string) => '<' + tag + '><button id="b" ' + attributes + '>B</button><span slot="supporting-text">Text</span></' + tag + '>';
+const CASES: Record<string, { html: (tag: string) => string; keys: string }> = {
+  'Escape in a menu': { html: (tag) => '<button id="first">F</button>' + wrap(tag, 'popovertarget="m"') + MENU, keys: '{Tab}{Enter}|{Escape}' },
+  'Enter on a menu item': { html: (tag) => '<button id="first">F</button>' + wrap(tag, 'popovertarget="m"') + MENU, keys: '{Tab}{Enter}|{Enter}' },
+  'a popover opens with its autofocus on the anchor': { html: (tag) => '<button id="first">F</button><button popovertarget="p">O</button><div id="p" popover>' + wrap(tag, 'autofocus') + '</div>', keys: '{Tab}|{Enter}' },
+};
+
+it('reads the anchor reached by Tab', async () => {
+  const lines: string[] = [];
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) {
+    for (const [name, { html, keys }] of Object.entries(CASES)) {
+      const seen = new Map<string, number>();
+      for (let i = 0; i < 10; i++) {
+        document.body.innerHTML = '<div style="padding: 150px">' + html(tag) + '</div>';
+        const popover = document.querySelector(tag)!.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+        const first = document.querySelector<HTMLElement>('#first')!;
+        const b = document.querySelector<HTMLElement>('#b')!;
+        const r = first.getBoundingClientRect();
+        await commands.pointerPress(r.x + 3, r.y + 3);
+        await commands.pointerMove(900, 600, 2);
+        await commands.pointerRelease();
+        first.focus();
+        await settle();
+        let errors = 0;
+        const onError = (e: ErrorEvent) => { e.preventDefault(); e.stopImmediatePropagation(); errors++; };
+        window.addEventListener('error', onError, true);
+        for (const part of keys.split('|')) { await userEvent.keyboard(part); await settle(); }
+        window.removeEventListener('error', onError, true);
+        const line = 'uncaught ' + errors + ', tooltip ' + (popover.matches(':popover-open') ? 'open' : 'closed') + ', focus on the anchor ' + b.matches(':focus') + ', visible ' + b.matches(':focus-visible');
+        seen.set(line, (seen.get(line) ?? 0) + 1);
+      }
+      lines.push(tag + ' | ' + name + ' | ' + [...seen].map(([l, n]) => n + ' of 10: ' + l).join(' | '));
+    }
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 240_000);
