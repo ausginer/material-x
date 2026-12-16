@@ -138,6 +138,31 @@ By the architect, on `repo/site-home-1` at `7bde2988a`, on the coordinator's tas
    - **It is larger than the report read.** On Home it happens at each phone width read from 402px to 440px, by 40px to 84px, and at 480px and 600px in at least two of the engines. It isn't Home's alone: 5 of the 6 pages read move by more than 8px at some width, and `/spec/`, which is on `main`, by 97px in WebKit, 98px in Chromium and 62px in Firefox from 840px ([readings](checks/font-replacement.txt)). Any text that wraps otherwise in the fallback font does it, not only a heading.
    - **A repair in Home's heading alone** would leave the other pages, so it isn't asked of S4. HM1 stays without the fonts: a row that reads them from Google depends on Google's answer, which #767 is there to end.
 
+## Rulings on the feature proof's findings, 2026-12-16
+
+By the architect, on `repo/site-home-1` at `d80a93e96`, on the coordinator's task. The [feature proof](../reviews/site-home-1/feature-proof-claude.md) read `a12a53dbc` and didn't accept it. The readings here are in [`early-press.txt`](checks/early-press.txt).
+
+1. **`reviewer-2`, a seed pressed before the bar's elements upgrade: it is a pick, and #794 waits for it.** [`repo:RD-184`](../decisions/RD-184.md) decides it and says why. The bar keeps the seed marked, and the scripts recolour the page when they arrive.
+2. **`reviewer-1` is the implementer's, as the review routes it, and it is wider than the review read.**
+   - **Firefox and WebKit have the fault too, before the upgrade.** The review's cases had a stored theme. When the visitor has chosen the starting selection elsewhere, nothing is stored, the bar's early script writes nothing, and the radio that the browser restored stays marked on a page with the default colours. That is so in Firefox after a step back and after a reload, and in WebKit after a step back, until the elements upgrade. In Chromium the wrong seed comes after the upgrade, as the review says, and in this case too.
+   - **The ruling on `reviewer-2` binds the repair.** A restored seed mustn't be taken for a pick: with the press honoured and nothing else changed, Firefox and WebKit stored Blue again after the visitor had reset it. And a repair that writes the stored selection again once the page has loaded drops the visitor's own pick. So the restored state has to be kept out, and not written over later (`RD-184` property 3).
+   - **The popover isn't affected.** After a step back to Home it marks the right seed in the three engines.
+3. **`reviewer-3` is the implementer's, as the review routes it.** CC5's text stands: the longest line of a card is the longest of all its tabs, so the row selects each tab.
+4. **`reviewer-4` is registered as #807,** and #794 doesn't wait for it. The fault is on `main`, with the stored light or dark scheme as well as the colours ([reading](checks/back-forward-cache.txt)).
+
+**The rows that #794 owes,** beside CC5's repair. [PK12](../site-picker-1/site-picker-plan.md#rows) states them, and they run in each engine's job:
+
+- **The press before the upgrade.** Violet _Vibrant_ is stored. The modules are held until a frame has drawn Blue marked after a press on it. Each frame from the press on marks Blue alone, until 500 ms after the page has its new colours. Then the text is _#2F6BFF · Vibrant_, the page's colours and the entry are Blue _Vibrant_'s, and the popover marks Blue.
+- **The state that the browser restores.** Blue is picked on Home. Then Coral is picked on another page in one case, and the starting selection in the other. Each case is read after a step back to Home, and after a reload of Home when another tab has made the pick. The modules are held until a frame has drawn the controls. Each frame that draws a control marks the seed of the page's theme alone, from before the definitions until 500 ms after the page's `load` event and the definitions. The entry is what the other page left. Then one press on Blue picks it.
+
+**Their witnesses:**
+
+- the module that binds the bar's controls doesn't read the pressed seed, which is `a12a53dbc`'s code: the first row fails;
+- the pressed seed becomes the selection, but the picker isn't loaded for it: the first row fails on the page's colours;
+- the restored state is let through: the second row fails in each engine, in the cases that point 2 names.
+
+**A prototype held all of it.** In a copy of the build, about four statements in Home's entry and one attribute on the bar's radios gave the right state in 12 cases of 12 in each of Chromium, Firefox and WebKit. It is evidence that the rows can be met, and not the required form.
+
 ## Measurement
 
 The report gives, gzipped and not: Home's and Get started's HTML, before and after S4, and the client script that each page loads before any interaction. Nothing budgets them (`documentation.md` §7, _report a figure before budgeting it_).
@@ -165,7 +190,7 @@ None for users: Home and Get started are the site's own pages. Their modules car
 
 ## The owner's questions
 
-None that S4 waits for. _(Dated 2026-12-16: #804, on the fonts, asks him one for the whole site, and he answered `repo:RD-182`'s question on the recolour bar's early script.)_ The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
+None that S4 waits for. _(Dated 2026-12-16: #804, on the fonts, asks him one for the whole site, and he answered `repo:RD-182`'s question on the recolour bar's early script. `repo:RD-184`, on a press before the bar's elements upgrade, asks him nothing.)_ The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
 
 ## Issues
 
