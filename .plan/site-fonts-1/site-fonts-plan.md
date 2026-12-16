@@ -1,0 +1,116 @@
+# The site serves its own fonts, and a page waits for them
+
+**Status: decided as [`repo:RD-183`](../decisions/RD-183.md), on the owner's answer of 2026-12-16 to Q1 of #804. Ready for an implementer once #794 has merged.** Written by the architect on 2026-12-16, on `repo/site-fonts-1` from `6e0c49660`. The unit repairs #804 and, if its check passes, #767.
+
+## The answer in short
+
+- **What a visitor gets:** a page that never moves under him because of a font, and never waits for Google. On a first visit on a slow connection he sees a small turning ring for about half a second. If the font files don't come, he sees the page in Arial after 3 s.
+- **What changes in the code:** the font files and the recipe that writes them, the head of `Page.astro`, the ring and its styles, and the tests that read a page's first frames.
+- **Nothing in material-x changes.**
+
+## Inputs
+
+- **The contract:** `RD-183`, and #804 at the revision that the prompt pins. #767 at its revision for step 6.
+- **The readings:** [how the forms compare](site-fonts-reading.md), and [four throwaway builds](checks/wait-prototype.txt) of the chosen one, with [what they changed](probes/wait-prototype-page.txt). The builds aren't a model for the code.
+- **Records:** `repo:RD-139` properties 4, 7, 8 and 11, `repo:RD-143` properties 2 and 3, `repo:RD-182`, `repo:RD-170` property 5 for the head's script.
+
+## What the readings ask of the code
+
+Each of these failed in a throwaway build, or would have failed unseen.
+
+1. **WebKit draws no frame until the page has something that it counts as content.** A hidden page with a ring made of a `<div>`, or with `mx-loading-indicator`, has nothing that counts. WebKit then drew neither the ring nor the page at the 3 s limit, and waited for the fonts for 5 s. An `<svg>` in the page counts. So the ring is an inline `<svg>`.
+2. **`visibility: hidden` on the page doesn't hide all of it.** The bar of a selected tab has `visibility: visible` in its own root, and so has a populated field's prefix and suffix. The page also needs a property that a descendant can't undo, such as `opacity: 0`. Keep `visibility: hidden` too, because it takes the hidden page out of the Tab order and the accessibility tree.
+3. **A wait for all the fonts to succeed ends at the first that fails,** and the others then move the page. Wait until each has loaded or failed.
+4. **After the limit, the text fonts' rules have to stop applying.** The builds disabled the rules' own style sheet, which the icon font's rule wasn't in, so the icons still came. It leaves no trace in the page's HTML, which `RD-183` property 9 asks for. A class on the root would have to repeat each font variable.
+5. **The script needs the fonts' rules when it runs.** They come before it in the head, and no style sheet from a file comes before it, because a script waits for those.
+6. **The attribute that marks the wait is removed, and not emptied.** The snapshot compares each attribute of the page with the HTML that the build wrote, and `class=""` is a change that fails the build.
+
+## What the unit builds
+
+1. **The files** (`RD-183` properties 1 to 3). A recipe of the site's `Justfile`, beside `roadmap`, asks Google for the two style sheets that `Page.astro` names today and writes the font files, their rules and the list of the icons. It takes the icons from the same list as the pages do, so that list moves out of `Page.astro` into a module that both read. The output is marked `linguist-generated` in `.gitattributes`. The licence texts, SIL OFL 1.1 for the three text families and Apache 2.0 for Material Symbols, are beside the files and reach the built site.
+   - Google's 22 files are 556 kB together. The repository gains that once, and again for each file that a later run changes.
+   - A browser keeps a file by its address, so a changed file needs a new one. The site's bundler already gives its assets a name with a hash.
+2. **The check of the icons.** The build compares the pages' list with the committed one, and fails as `RD-183` property 3 says. An icon that the font holds and no page names doesn't fail it.
+3. **The head.** The preloads of the four files, the rules, and the wait's script as a TypeScript module that joins the one inline script, as `applyStoredScheme` and `applyStoredTheme` do. The links to Google go.
+4. **The ring and its styles** (property 7), first in the page's body.
+5. **The rows,** below, and the changes of the existing ones.
+6. **#767's check.** Run the witness of its property 1 on the finished unit. The spec pages' images still come from Google's storage, all with `loading="lazy"`. If a row fails on them, `openPage` refuses requests to other origins, as `refuseOtherOrigins` does. Its property 2 asks for a record: the rows that read a layout read it in Roboto and Roboto Flex from now on, where some read it in Arial. The report names each row whose number or width changes, and shows that it still fails for its fault.
+
+## What the unit doesn't build
+
+- **Anything for an icon font that never comes.** The icons are then clipped words after about 3 s, [as they are today](screenshots/after-the-limit.png).
+- **Storybook's and the API reference's fonts.** They stay Google's.
+- **The images of the spec pages.** They stay on Google's storage.
+- **`mx-loading-indicator` in place of the ring,** unless the owner answers `RD-183` Q1 with (b). The architect then amends property 7, and reads the upgrade of an animated element during the wait.
+
+## The rows
+
+FN1 to FN8 are the witnesses of #804, which states what each reads. They run in the three engines' jobs, in a new file of `tests/rows`. This table adds only how each stays cheap and what makes it fail.
+
+| Row | Reads | Pages | Fails with |
+| --- | --- | --- | --- |
+| FN1 | Every page of the build, and the requests of a load | all in the HTML, `/` in a browser | a link to Google's fonts put back |
+| FN2 | Places from the first drawn frame, with the text fonts after 1 s and after 5 s | `/` at 440px, `/get-started/` at 375px, `/roadmap/` and `/spec/` at 1280px, the navigation rail's page at 440px | the wait removed; the rules left on after the limit |
+| FN3 | The text with the fonts never answered, scripts on and off | the six pages | the limit removed |
+| FN4 | Images during the wait, with the scripts held too, and the frames of a second page | `/` and `/get-started/`, which has a selected tab | the ring as a `<div>`; `opacity` removed; the 200 ms removed |
+| FN5 | Places, with one text font missing and another late | `/` at 412px | a wait for all to succeed |
+| FN6 | The output of a build that names an icon that the font lacks | a fixture | the check removed |
+| FN7 | The loaded faces and the width of a line | `/` | a wrong file for a family |
+| FN8 | The ring with scripts disabled | `/` | the ring displayed by its own rule |
+
+- **FN2's widths** are those at which each page moved most in [the readings](../site-home-1/checks/font-replacement.txt). `/components/` didn't move while it was a stub. The review repeats the probe once at all 23 widths.
+- **FN4 in WebKit alone** shows the `<div>` fault, because only that engine holds its frames back. A screenshot waits for the fonts by default, so the row turns that off.
+- **FN6** can use the fixture roadmaps, whose cards name icons. The existing ones have to name icons that the font holds.
+
+**Rows that change.** _A frame of the wait isn't a frame that draws the page._ The rows that record frames count such a frame today, so they need one shared way to leave it out:
+
+- **HM1's row for a page that arrives in parts** reads the places in every frame. In a hidden frame the text can still be in Arial, so the row would fail without a fault. It starts when the wait has ended.
+- **PK12's two rows of frames** use `checkVisibility()`, which by default answers for a hidden control as for a drawn one. They would count frames that show nothing, and could pass without a drawn one.
+- **PK7** reads the first frame's surface, which is now often the wait's. It still holds, and the report says what it reads.
+- **`settle`, `waitForFonts` and `openState`** of the tests' support wait for the fonts. They also wait for the end of the wait.
+- **G2** lists the page's scripts. The count doesn't change, because the wait's script joins the first.
+
+## What it shares with #794 and #743
+
+| File | #794, `repo/site-home-1` | #743, `repo/site-components-1` |
+| --- | --- | --- |
+| `src/layouts/Page.astro` | adds icons to the list | adds icons from the components' pages to the list |
+| `src/styles/chrome.styles.css` | — | changes it |
+| `src/snapshot/page.ts` | — | changes the rest check for endless animations (`repo:RD-175`) |
+| `tests/support/snapshot.ts` | changes it with PK12's new row | changes `settle` and the comparison of images |
+| `tests/support/build-site.node.ts` | adds fixtures' builds | adds one |
+| `tests/rows/home.node.test.ts`, `picker.node.test.ts` | adds HM1 and PK12 | changes `picker` |
+| `tests/rows/output.node.test.ts` | changes it | changes G2's list of scripts |
+
+- **The unit stacks on #794** and starts when it has merged, with `origin/main` merged into this branch. PK12's third row arrives with it.
+- **With #743, the second to merge has the work.** #743 names about 40 more icons. If it merges first, this unit's recipe takes them. If this unit merges first, #743's build fails with the icons' names until its branch moves its list into the shared module, runs the recipe and commits the new font. Neither branch waits for the other.
+- **A conflict in the icon font's file** is resolved by running the recipe again, and never by choosing a side.
+- **The ring doesn't depend on `RD-175`.** It isn't displayed at rest, so no animation of it runs when the build serializes a page.
+
+## Measures for the report
+
+The report gives, gzipped, the HTML of Home and `/spec/` before and after. The throwaway build added 1.9 kB to each page, of which the ring is about 0.2 kB. It gives the icon font's size, and the time of the new rows in each engine's job.
+
+## The proof
+
+A **feature proof**, because the pages of the whole site change and the rows read frames, which the engines draw differently. The reviewer reads #804's property 2, the loaded fonts and the pages' images against `4f53bc042`.
+
+## Documentation
+
+None for users. The recipe has its comment in the `Justfile`. A notice beside the files says where they come from, which licence each has, and that the recipe writes them.
+
+## Stop and ask
+
+Stop and return to the architect when:
+
+- a page needs more than one inline script in its head, or a wait longer than 3 s;
+- a row of another unit can pass only by reading less than it does now;
+- Google no longer sends the same axes or character sets as `RD-183` property 2 asks for;
+- the icon font holds more than 20 kB, because every page downloads it before its text.
+
+## Not read
+
+- Safari, a real phone, and a system whose fallback font isn't Arial.
+- The ring under `prefers-reduced-motion: reduce` and in forced colours. The review looks at both.
+- The time that 22 files add to a build.
+- Whether an address with a fragment, such as a heading of `/spec/`, is still at its place when the wait ends. The report reads it once on a slow load.

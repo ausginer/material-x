@@ -1,6 +1,6 @@
 # How the site's pages may load their fonts — a reading for #804's Q1
 
-By the architect, 2026-12-16, on `repo/site-fonts-1`, of the site's build at `4f53bc042`. It answers two ideas that the owner proposed for #804's Q1: that a page waits for its fonts behind a loading indicator, and that the site serves the fonts itself. The choice is his, in the issue. Nothing here plans the repair.
+By the architect, 2026-12-16, on `repo/site-fonts-1`, of the site's build at `4f53bc042`. It answers two ideas that the owner proposed for #804's Q1: that a page waits for its fonts behind a loading indicator, and that the site serves the fonts itself. The choice is his, in the issue.
 
 The output is in [font-wait.txt](checks/font-wait.txt) and [fitted-face.txt](checks/fitted-face.txt), with their probes in `probes/`.
 
@@ -25,6 +25,8 @@ Home in a window 412px wide, on a first visit unless the column says otherwise. 
 - **With scripts disabled,** nothing can wait. A page that loads Google's fonts stays blank when Google doesn't answer. A page with its own fonts shows its text at once, and can jump once, as today's does.
 - **On `/spec/` at 1280px** the order of the forms is the same. Today's page jumps by 97px in Chromium and 60px in Firefox. The page that waits for its own fonts doesn't jump.
 
+**The owner chose the site's own fonts with the wait, option (d), on 2026-12-16** ([`repo:RD-183`](../decisions/RD-183.md), [plan](site-fonts-plan.md)).
+
 ## Findings
 
 1. **Today, when Google's font service doesn't answer, the page stays blank.** Its style sheets are in the head, and a browser draws nothing until they have loaded or failed. Nothing was drawn in 60 s in any engine. Options (a) and (b) keep this. When Google refuses at once, the page is drawn in Arial.
@@ -43,7 +45,7 @@ Home in a window 412px wide, on a first visit unless the column says otherwise. 
 - **Cache.** GitHub Pages tells a browser to keep a file for 10 minutes, and Google for a year. A later visit asks again whether the files have changed, without downloading them. On the slow connection, that visit's text came about 0.15 s later in Chromium and Firefox, and 0.3 s earlier in WebKit.
 - **Licences.** Roboto, Roboto Flex and Roboto Mono are under the SIL Open Font License 1.1, and Material Symbols is under Apache 2.0. Both allow the site to host the files, with the licence texts beside them.
 - **Upkeep.** Google cuts the icon font to the icons that the pages name. Served from the site, that cut is the repository's: a page that names a new icon needs a new file. Google's updates of the fonts arrive only when the repository takes them.
-- **Privacy.** A visitor's browser no longer contacts Google.
+- **Privacy.** A visitor's browser no longer asks Google for fonts. The pages of `/spec/` still load their images from Google's storage, as a visitor scrolls to them. _(Corrected 2026-12-16: the first text said that the browser no longer contacts Google.)_
 
 ## What it changes in the record
 
@@ -51,7 +53,7 @@ Home in a window 412px wide, on a first visit unless the column says otherwise. 
 - **`repo:RD-48` property 5:** its last sentence, which says the same of Roboto, Roboto Mono and Material Symbols.
 - **`repo:RD-139` property 8** stays. A build reads no font from the network, so the files are in the repository or come from a package.
 - **`repo:RD-143`** stays. It rejected the site's own fonts only as a means for the build's serialization.
-- **#767:** the site's pages would ask Google for nothing, so its first property would hold without a repair of the rows. Its sentence that a visitor's fonts load as today would be false. The rows that read a layout would read it in the site's typefaces, and its second property still asks for that reading. It is amended when the answer is known, and not before.
+- **#767:** the site's pages would ask Google for no font, so what is left of its first property is the spec pages' images. _(Corrected 2026-12-16: the first text said that the pages would ask Google for nothing.)_ Its sentence that a visitor's fonts load as today would be false. The rows that read a layout would read it in the site's typefaces, and its second property still asks for that reading. It is amended when the answer is known, and not before.
 
 A decision records these when the owner has answered.
 
@@ -59,5 +61,5 @@ A decision records these when the owner has answered.
 
 - **The connection is a model,** and the machine ran other work. The times compare the forms and don't predict a visitor's. An earlier run on a busier machine isn't cited.
 - **Whether a load jumps depends on what comes first,** so a form that jumps didn't do so on each load. WebKit's `/spec/` at 1280px showed no jump today in this run, and jumps by 97px when the fonts come after its first frame ([readings](../site-home-1/checks/font-replacement.txt)).
-- **The indicator was a plain spinner.** `mx-loading-indicator` before its script has run wasn't read.
+- **The indicator was a plain spinner.** `mx-loading-indicator` before its script has run wasn't read here. It was read afterwards, in [a throwaway build of option (d)](checks/wait-prototype.txt).
 - **Safari, a real phone, and a system whose fallback font isn't Arial weren't read.**

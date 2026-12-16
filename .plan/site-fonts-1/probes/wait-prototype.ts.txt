@@ -1,0 +1,60 @@
+// The architect's probe of a throwaway build of #804's option (d), 2026-12-16: the site's own fonts,
+// the wait with a 3 s limit and the loading indicator. Nothing here is the site's code.
+// The four builds' head, markup and styles are in wait-prototype-page.txt.
+// Run with node from packages/site, with PW_TEST_SCREENSHOT_NO_FONTS_READY=1:
+// SITE_ENGINE=<engine> node wait-prototype.ts <a built site> <a directory for images> <name>
+import { createServer } from 'node:http';
+import { readFile, stat, writeFile } from 'node:fs/promises';
+import { extname, join, resolve } from 'node:path';
+import { createRequire } from 'node:module';
+const { PNG } = createRequire(resolve('package.json'))('pngjs');
+const { ENGINE, launchBrowser, openPage } = await import(resolve('tests/support/site.ts'));
+const [DIST, SHOTS, NAME] = process.argv.slice(2);
+const TYPES = { '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.woff2': 'font/woff2', '.json': 'application/json' };
+const sleep = (ms) => new Promise((f) => setTimeout(f, ms));
+const LATIN = ['8.woff2', '14.woff2', '20.woff2', '21.woff2'];
+// delays in ms by file: a number, or null for never, or 404
+async function serve({ fonts = 0, scripts = 0, one = {} }) {
+  const server = createServer(async (q, r) => { try {
+    let p = join(DIST, decodeURIComponent(new URL(q.url, 'http://x').pathname).replace('/material-x/', '')); if ((await stat(p)).isDirectory()) p = join(p, 'index.html');
+    const ext = extname(p), file = p.split('/').at(-1); const wait = file in one ? one[file] : ext === '.woff2' ? fonts : ext === '.js' ? scripts : 0;
+    if (wait === null) return; if (wait === 404) return void r.writeHead(404).end(); await sleep(wait);
+    r.writeHead(200, { 'content-type': TYPES[ext] ?? 'application/octet-stream', 'cache-control': 'max-age=600' }).end(await readFile(p));
+  } catch { r.writeHead(404).end(); } });
+  await new Promise((f) => server.listen(0, '127.0.0.1', f));
+  return { url: 'http://127.0.0.1:' + server.address().port + '/material-x/', close() { server.closeAllConnections(); server.close(); } };
+}
+function record() {
+  const frames = window.__frames = [];
+  const read = () => { const root = document.documentElement; if (document.querySelector('main h1')) { const waits = root.hasAttribute('data-fonts'); const tops = new Map();
+    if (!waits) for (const e of document.querySelectorAll('main, main *')) { const b = e.getBoundingClientRect(); if (b.width && b.height && b.top + scrollY < 900) tops.set(e, b.top + scrollY); }
+    const l = [...document.querySelectorAll('.page-loader')].at(-1); const s = l && getComputedStyle(l); const b = l?.getBoundingClientRect();
+    frames.push({ at: performance.now(), waits, tops, loader: !!s && s.display !== 'none' && s.visibility === 'visible', box: b ? [b.x, b.y, b.width, b.height].map(Math.round).join() : '', defined: !!l?.matches(':defined') }); } requestAnimationFrame(read); };
+  requestAnimationFrame(read);
+}
+const result = () => { const f = window.__frames, shown = f.findIndex((x) => !x.waits); const firsts = new Map(); let most = 0; const last = f.at(-1);
+  if (shown >= 0) for (const x of f.slice(shown)) for (const [e, t] of x.tops) if (!firsts.has(e)) firsts.set(e, t);
+  for (const [e, t] of firsts) { const n = last.tops.get(e); if (n !== undefined && Math.abs(n - t) > Math.abs(most)) most = Math.round((n - t) * 10) / 10; }
+  const width = (font) => { const h = document.createElement('span'); h.textContent = 'Material 3 Expressive, components'; h.style.cssText = 'position:absolute;white-space:nowrap;font:' + font; document.body.append(h); const w = Math.round(h.getBoundingClientRect().width); h.remove(); return w; };
+  const loaders = f.filter((x) => x.loader); return { shown: shown < 0 ? null : Math.round(f[shown].at), loaderFrom: loaders.length ? Math.round(loaders[0].at) : null, loaderUntil: loaders.length ? Math.round(loaders.at(-1).at) : null, boxes: [...new Set(loaders.map((x) => x.box))].join(' '), definedIn: loaders.map((x) => x.defined).filter(Boolean).length + '/' + loaders.length, move: most, display: width('1000 100px ' + getComputedStyle(document.documentElement).getPropertyValue('--site-display-font')), attribute: document.documentElement.getAttribute('data-fonts') }; };
+const browser = await launchBrowser();
+const shot = async (page, name) => { const b = await page.screenshot({ timeout: 10000 }); await writeFile(join(SHOTS, NAME + '-' + ENGINE + '-' + name + '.png'), b); return PNG.sync.read(b); };
+const differ = (a, b, box) => { let inside = 0, outside = 0; for (let y = 0; y < a.height; y++) for (let x = 0; x < a.width; x++) { const i = (y * a.width + x) * 4; if (a.data[i] !== b.data[i] || a.data[i + 1] !== b.data[i + 1] || a.data[i + 2] !== b.data[i + 2]) { if (box && x >= box[0] && x < box[0] + box[2] && y >= box[1] && y < box[1] + box[3]) inside++; else outside++; } } return { inside, outside }; };
+const PATHS = [['', 412], ['get-started/', 1280], ['spec/components/navigation-rail/', 1280]];
+const say = (...x) => console.log([NAME, ENGINE, ...x].join(' | '));
+for (const [path, width] of PATHS) {
+  const size = { viewport: { width, height: 900 } };
+  { // The scripts and the fonts are late: what is drawn during the wait.
+    const s = await serve({ fonts: 2500, scripts: 1500 }); const page = await openPage(browser, size); await page.addInitScript(record); await page.goto(s.url + path, { waitUntil: 'commit' });
+    await sleep(900); const a = await shot(page, (path || 'home').replaceAll('/', '-') + '-wait'); await sleep(170); const b = await shot(page, 'again');
+    const box = (await page.evaluate(() => { const r = document.querySelector('.page-loader').getBoundingClientRect(); return [r.x, r.y, r.width, r.height].map(Math.round); }));
+    const plain = new PNG({ width: a.width, height: a.height }); for (let i = 0; i < plain.data.length; i += 4) a.data.copy(plain.data, i, 0, 4);
+    await sleep(3500); const r = await page.evaluate(result);
+    say('/' + path + ' ' + width, 'fonts after 2.5 s, scripts after 1.5 s', 'pixels other than the surface in/outside the indicator ' + Object.values(differ(a, plain, box)).join('/'), 'pixels that change in 170 ms or more ' + Object.values(differ(a, b, box)).join('/'), JSON.stringify(r)); await page.context().close(); s.close(); }
+  { const s = await serve({ fonts: 5000 }); const page = await openPage(browser, size); await page.addInitScript(record); await page.goto(s.url + path, { waitUntil: 'commit' });
+    await sleep(4200); await shot(page, (path || 'home').replaceAll('/', '-') + '-late'); await sleep(3500); const r = await page.evaluate(result); await shot(page, (path || 'home').replaceAll('/', '-') + '-after-late'); say('/' + path + ' ' + width, 'fonts after 5 s', JSON.stringify(r)); await page.context().close(); s.close(); }
+  { const s = await serve({ one: { '14.woff2': 404, '8.woff2': 1200 } }); const page = await openPage(browser, size); await page.addInitScript(record); await page.goto(s.url + path, { waitUntil: 'commit' }); await sleep(3000); say('/' + path + ' ' + width, 'Roboto Flex missing, Roboto after 1.2 s', JSON.stringify(await page.evaluate(result))); await page.context().close(); s.close(); }
+  { const s = await serve({ fonts: 1500, one: Object.fromEntries(LATIN.map((f) => [f, 0])) }); const page = await openPage(browser, size); await page.addInitScript(record); await page.goto(s.url + path, { waitUntil: 'commit' }); await sleep(4000); say('/' + path + ' ' + width, 'the other subsets after 1.5 s', JSON.stringify(await page.evaluate(result))); await page.context().close(); s.close(); }
+  { const s = await serve({ fonts: 1000 }); const page = await openPage(browser, { ...size, javaScriptEnabled: false }); await page.goto(s.url + path, { waitUntil: 'commit' }); await sleep(600); await shot(page, (path || 'home').replaceAll('/', '-') + '-off'); say('/' + path + ' ' + width, 'scripts off, fonts after 1 s', 'the indicator is ' + await page.evaluate(() => getComputedStyle(document.querySelector('.page-loader')).display), 'h1 is ' + await page.evaluate(() => getComputedStyle(document.querySelector('main h1')).visibility)); await page.context().close(); s.close(); }
+}
+await browser.close();
