@@ -261,6 +261,18 @@ The largest page after the snapshot is still `/components/`, at 1,176,783 B and 
 
 ### Open
 
-- **The radio page's _Checked_ control can leave two radio buttons checked.** Property 7 says that a control sets or removes the subject's attribute, and no more. After a press on _Large_, turning _Checked_ on for _Small_ leaves _Large_ checked. Whether a control should answer as a press does is the architect's. _Ruled on 2026-12-16 by the architect:_ it does. `RD-172` property 7 and CC14 changed ([ruling](site-components-plan.md#rulings-on-the-feature-proof)), and the code and the row are owed before the recheck.
+- **The radio page's _Checked_ control can leave two radio buttons checked.** Property 7 says that a control sets or removes the subject's attribute, and no more. After a press on _Large_, turning _Checked_ on for _Small_ leaves _Large_ checked. Whether a control should answer as a press does is the architect's. _Ruled on 2026-12-16 by the architect:_ it does. `RD-172` property 7 and CC14 changed ([ruling](site-components-plan.md#rulings-on-the-feature-proof)), and the code and the row are owed before the recheck. _Done_ at `955bc25a1`: [_The Radio button page's Checked control_](#the-radio-button-pages-checked-control).
 - **The recheck** of what changed, with CC4's, CC13's, CC14's, CP6's and CC12's witnesses in the three engines, as the plan asks.
 - **Home's eight tiles, with HM8,** go to whichever of S3 and S4 merges second.
+
+## The Radio button page's Checked control
+
+_Added 2026-12-16 by the implementer,_ at `955bc25a1`, for `RD-172`'s second amendment of that day and the plan's [ruling](site-components-plan.md#rulings-on-the-feature-proof).
+
+- **The control.** Turning _Checked_ on selects the subject through `instance-state.ts`'s `selectRadio`, which also answers a press on a radio button. Turning it off removes the subject's attribute, as before. No other control changed.
+- **CC14** on `/components/radio-button/` has three more steps after its first two: a press on the second radio button, _Checked_ on, which leaves the first alone selected, and _Checked_ off, which leaves none. Each step reads the instance, the code and the control.
+- **In Chromium,** the component rows' file passes, 104 of 104 ([run](checks/suite-2026-12-16.txt)). `verify` on the pull request runs the file in the other two engines.
+- **The witness:** with the control setting the subject's attribute alone, CC14 fails at the step that turns _Checked_ on. The two earlier mutations whose code or row changed, the radio button's answer left out and the control left unchanged, ran again and fail too ([transcript](checks/witnesses-2026-12-16.txt)).
+- **`components-entry.js`** is 171,746 B, 38,085 B after gzip. It was 171,655 B and 38,080 B.
+
+Nothing differs from the plan. The recheck and Home's eight tiles stay open.

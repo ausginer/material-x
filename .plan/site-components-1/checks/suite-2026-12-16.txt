@@ -16,3 +16,7 @@ CC7: should draw each variant instance's subject on every component page: timed 
 == The same three, with CC7's row given a limit of 180 s as the other rows over every page
 MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site -t 'same bytes|should find a page by a word|CC7'
       Tests  6 passed | 492 skipped (498), 194.34s
+
+== At 955bc25a1, with the Radio button page's Checked control, from packages/site
+MX_TEST_ENGINES=chromium aube exec -- vitest run -c vitest.config.ts tests/rows/components.node.test.ts
+      Tests  104 passed (104), 236.31s

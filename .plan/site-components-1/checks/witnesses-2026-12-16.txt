@@ -220,3 +220,20 @@ reference/index.html: html > body > x-odd: added aria-describedby=""
 exit 1; Tests  1 failed | 497 skipped (498)
 FAIL  |rows| tests/snapshot.node.test.ts:559 > PL-7: the serialization > a build that fails > should name empty-aria/index.html
 AssertionError: expected 'aube exec -- astro build --root tests…' to contain 'empty-aria/index.html: html > body > …'
+
+# At 955bc25a1, with the Radio button page's Checked control: the new mutation of
+# CC14, and the two earlier ones whose code or row changed.
+== CC14: the radio button's answer left out
+exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+== CC14: the control left unchanged
+exit 1; Tests  3 failed | 5 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/checkbox/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/switch/'s playground, in its code and in its controls
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+== CC14: the Checked control sets the subject's attribute alone
+exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
+FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
+AssertionError: press 4: expected { …(3) } to deeply equal { …(3) }
