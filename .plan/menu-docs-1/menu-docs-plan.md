@@ -87,6 +87,28 @@ Size: medium. No visual row changes, so the pull request needs no `record-baseli
 
 **For the pages:** #786 is open, so no page says that a second press on a native button closes the menu.
 
+## Implementation
+
+**Implemented 2026-12-16 at `a0c896830`,** with `origin/main` at `58120f554` merged first. The rows pass in Chromium.
+
+**What differs from the work list:**
+
+- The rows' rule, listeners and presses are in one file that the plan doesn't name, `tests/menu/menu-opener.ts`, which the three test files import. Its listeners note the open state through one function that both events share, because oxlint's `no-loop-func` refuses the snippets' closure in the loop. They do the same as the snippets.
+- `menu.mdx` has the package's buttons in a subsection of _Opening and placement_, with the markup as a third snippet.
+- The return of focus at <kbd>Escape</kbd> is a row of its own, beside the row of the place.
+
+**The witnesses' mutations, in Chromium** ([readings](checks/mutations.txt)):
+
+| Mutation | Rows that fail |
+| --- | --- |
+| Without the page's rule | The place, for each of the four elements |
+| Without the `pointerdown` listener | The second press, for each of the four, and the split button's expanded state after it |
+| Without the `keydown` listener | `Enter` after a press that ends elsewhere, for each of the four |
+
+**The stories and the pages,** which no row renders: in a build of the documentation, in Chromium, each `WithMenu` story's menu is at the part `impl` after a press, closed after a second, open after a third, closed at <kbd>Escape</kbd> and open at <kbd>Enter</kbd>, and the split button's `open` follows it. `just docs-smoke` passes 289 of 289 pages.
+
+**Not read here:** the rows in Firefox and WebKit, which CI runs, and the mutations there, which the feature proof owes.
+
 ## The units beside this one
 
 **The placement unit,** #768, #769, #775, #776 and #365 on `material-x/menu-placement-1`, shares these files:
