@@ -1517,10 +1517,39 @@ describe("PK12: Home's bar", () => {
         ).resolves.toBe('dark');
         expect(held.requests.filter(isPickerFile)).toEqual([]);
 
+        // The page is light, so this press changes its scheme, and nothing else.
+        await page.locator(`${BAR} mx-switch`).click();
+        await page.waitForTimeout(500);
+
+        const drawn = (await page.evaluate(() => window.__frames!)).map(
+          ({ seeds, variants, texts }) => ({ seeds, variants, texts }),
+        );
+
+        expect([...new Set(drawn.map((each) => JSON.stringify(each)))]).toEqual(
+          [
+            JSON.stringify({
+              seeds: frame.seeds,
+              variants: frame.variants,
+              texts: frame.texts,
+            }),
+          ],
+        );
+        await expect(readControlsOf(page, BAR)).resolves.toMatchObject({
+          dark: true,
+        });
+        await expect(readColors(page)).resolves.toEqual(
+          expectedColors(schemeOf(seed, variant), 'dark'),
+        );
+        await expect(readEntry(page)).resolves.toBe(otherEntry);
+        await expect(
+          page.evaluate((key) => localStorage.getItem(key), SCHEME_KEY),
+        ).resolves.toBe('dark');
+        expect(held.requests.filter(isPickerFile)).toEqual([]);
+
         await page.locator(`${BAR} input[value="coral"]`).click();
         await expect
           .poll(() => readColors(page))
-          .toEqual(expectedColors(schemeOf('coral', variant), 'light'));
+          .toEqual(expectedColors(schemeOf('coral', variant), 'dark'));
         await expect(readEntry(page)).resolves.toBe(entryOf('coral', variant));
       });
     } finally {
@@ -1532,7 +1561,7 @@ describe("PK12: Home's bar", () => {
     ['a stored theme', ['violet', 'vibrant'], 'expressive'],
     ['no stored theme', null, STARTING_VARIANT],
   ] as const) {
-    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, and pick that tab's seed with one press`, async () => {
+    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, keep the theme on a press on Dark, and pick that tab's seed with one press`, async () => {
       await expectPageSelection(stored, otherVariant);
     });
   }
@@ -1562,8 +1591,13 @@ describe("PK12: Home's bar", () => {
   });
 });
 
-describe('HM9: the recolour bar loads nothing before its first change', () => {
-  it("should request neither the picker's script nor the schemes, and then both", async () => {
+describe('HM9: the recolour bar loads nothing before its first pick', () => {
+  /** Presses the switch, and then `control`, which picks `seed` and `variant`. */
+  const expectFirstPick = async (
+    control: string,
+    seed: string,
+    variant: string,
+  ): Promise<void> => {
     const start = server.requests.length;
     const readRequests = () =>
       server.requests.slice(start).filter(isPickerFile).length;
@@ -1572,13 +1606,31 @@ describe('HM9: the recolour bar loads nothing before its first change', () => {
       await page.waitForLoadState('networkidle');
       expect(readRequests()).toBe(0);
 
-      await page.locator(`${BAR} input[value="blue"]`).click();
+      await page.locator(`${BAR} mx-switch`).click();
       await expect
         .poll(() => readColors(page))
-        .toEqual(expectedColors(schemeOf('blue', STARTING_VARIANT), 'light'));
+        .toEqual(
+          expectedColors(schemeOf(STARTING_SEED, STARTING_VARIANT), 'dark'),
+        );
+      await page.waitForTimeout(500);
+      expect(readRequests()).toBe(0);
+
+      await page.locator(`${BAR} ${control}`).click();
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf(seed, variant), 'dark'));
       expect(readRequests()).toBe(2);
     });
-  });
+  };
+
+  for (const [name, control, seed, variant] of [
+    ['seed', 'input[value="blue"]', 'blue', STARTING_VARIANT],
+    ['variant', 'mx-switch-button[value="vibrant"]', STARTING_SEED, 'vibrant'],
+  ] as const) {
+    it(`should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a ${name}`, async () => {
+      await expectFirstPick(control, seed, variant);
+    });
+  }
 
   it('should request neither with a stored theme', async () => {
     const start = server.requests.length;

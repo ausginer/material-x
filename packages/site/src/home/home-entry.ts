@@ -1,10 +1,15 @@
 /**
  * Home's entry (`repo:RD-173`): the code card, the element that it renders, and
- * the recolour bar, whose first change loads the picker.
+ * the recolour bar, whose first pick loads the picker.
  */
+import { effect } from '@preact/signals-core';
 import '@ydinjs/material-x/button/button.js';
 import '../code/code-card.ts';
-import { bindControls, selection } from '../picker/controls.ts';
+import {
+  bindControls,
+  initialSelection,
+  selection,
+} from '../picker/controls.ts';
 import { loadPicker } from '../picker/load-picker.ts';
 
 const bar = document.querySelector<HTMLElement>('.recolour')!;
@@ -15,18 +20,17 @@ const bar = document.querySelector<HTMLElement>('.recolour')!;
 const { value: seed } = bar.querySelector<HTMLInputElement>(
   '.seeds input:checked',
 )!;
-const { seed: pageSeed, variant } = selection.value;
 
-if (seed !== pageSeed) {
-  selection.value = { seed, variant };
-  void loadPicker();
+if (seed !== initialSelection.seed) {
+  selection.value = { seed, variant: initialSelection.variant };
 }
 
 bindControls(bar);
-bar.addEventListener(
-  'change',
-  () => {
+
+// A pick of a seed or a variant gives the selection a new value, and the bar's
+// _Dark_ switch leaves it as it is (`repo:RD-187`).
+effect(() => {
+  if (selection.value !== initialSelection) {
     void loadPicker();
-  },
-  { once: true },
-);
+  }
+});
