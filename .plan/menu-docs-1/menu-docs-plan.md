@@ -162,6 +162,13 @@ For example, for _Anchors_: _"The tooltip is placed at its anchor. Styles on the
 
 The change owes a recheck of those sentences alone. #772's acceptance for closure follows it.
 
+**Implemented 2026-12-16,** with `origin/main` at `a1a4504b2` merged first. Two things go further than the examples above:
+
+- _Anchors_ says that _Placement_ says where Firefox misplaces a tooltip, so the reference covers the bullet on direction too.
+- _Placement_ says that the tooltip is half the card's width and half its height away from its place, on both pages. In the [readings](checks/around-the-anchor.txt), a box of 700px by 400px puts both tooltips 350px and 200px away.
+
+No test and no probe was run for this change. `verify`'s `docs` job renders the two pages.
+
 ## The units beside this one
 
 **The placement unit,** #768, #769, #775, #776 and #365 on `material-x/menu-placement-1`, shares these files:
