@@ -141,3 +141,9 @@ The workflow's result is red because of the 16 rows, so the report compares the 
 **No Safari run is owed, and the two in reserve stay.** Run 2 read `5db52f674`. The hook does nothing for an untagged row, and each tagged row of today is skipped before it, so run 2 still stands for every row that these points don't change. The four new rows and the three chip rows have no reading in Safari on this head. The first scheduled run after the merge gives it, on a Monday at 05:00 UTC. For the new rows, some parts are read in Safari: a press focuses neither a native button nor an `mx-button`, and a menu that a press on a native button opened leaves focus on the page. A press on the assist chip isn't. If one of these rows fails there, its finding comes back.
 
 **Stop and report to the architect** if the work changes which of today's rows a Safari project skips, or changes the setup file in another way that Safari would run before an untagged row. Then one run of the reserve would be needed.
+
+## The ruling on the recheck
+
+**Ruled 2026-12-16 by the architect, at `200fb5f3b`,** on the coordinator's task, on recheck-1 of the [recheck](../reviews/safari-triage-1/recheck-claude.md) of #806.
+
+**`RD-12` property 5 says that it doesn't cover the two forms, and the code stays as it is.** An `aroundEach` or an automatic fixture that calls a Playwright command, for a tagged row with a condition of its own, runs before the hook that skips the row. The property now names this as its one exception, and its rationale says why it is accepted and when it ends. **#806 doesn't wait for a repair, and no later unit is owed.** #650 r7 stays true: its witness is a row with a condition of its own and without either form.
