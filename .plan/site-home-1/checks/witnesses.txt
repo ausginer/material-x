@@ -25,8 +25,8 @@ FAIL  |rows| tests/rows/code-card.node.test.ts:298 > CC5: long lines > should wr
 FAIL  |rows| tests/rows/code-card.node.test.ts:298 > CC5: long lines > should wrap each card's longest line inside the card on /get-started/ at 320px
 == HM1: the shape row's room placed by its order, with no row kept for it
 exit 1; Tests  2 failed | 6 passed | 448 skipped (456)
-FAIL  |rows| tests/rows/home.node.test.ts:276 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
-FAIL  |rows| tests/rows/home.node.test.ts:276 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+FAIL  |rows| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
 == HM2: the size numeral read from button/button
 exit 1; Tests  2 failed | 3 passed | 439 skipped (444)
 FAIL  |rows| tests/rows/home.node.test.ts:315 > HM2: the dependencies and the size > should give the size of every element together, in kB

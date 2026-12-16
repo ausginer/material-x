@@ -48,7 +48,7 @@ The implementer's report for #737, on `repo/site-home-1`, against [`repo:RD-173`
 Repaired on 2026-12-16. When Home arrived in parts in a window under 600px, the hero, the code card and the bar moved down by 136px once the shape row's room arrived ([the architect's reading](checks/pk12-ruling.txt)). The room follows the bar in the HTML, and `order: -1` placed it above the hero.
 
 - **The repair:** under 600px, `home.styles.css` gives the grid's third row the room's size, with its margin, and gives the room, the hero, the code card and the bar their rows. The row keeps its size while it is empty, so nothing moves when the room arrives. The HTML is unchanged, and so is the loaded page: at 320px, 360px and 599px in Chromium, each element of `<main>` and the footer has the box that it had ([readings](checks/first-screen.txt)).
-- **The row:** HM1 has a row more, at 320px and at 599px. It sends the page in parts and reads the place of the heading, the hero, the code card and the bar in each frame. With the old form put back, it fails at both widths in Chromium, Firefox and WebKit ([output](checks/first-screen.txt)).
+- **The row:** HM1 has a row more, at 320px and at 599px. It sends the page in parts and reads the place of the heading, the hero, the code card and the bar in each frame. A part is sent once a frame has drawn the one before it. With the old form put back, it fails at both widths in Chromium, Firefox and WebKit ([output](checks/first-screen.txt)).
 - **Not repaired: the heading's font can still move the hero.** Google's fonts load with `display=swap`, which S1 set for every page. At 412px, the heading's line count changes when Roboto Flex replaces the fallback font, and the hero then moves by 41px. At 320px, 360px, 599px and 1280px it doesn't move. The old form has the same movement ([readings](checks/first-screen.txt)). The rows refuse other origins, so they don't read it.
 
 ## PK12 against its amended text
@@ -66,7 +66,7 @@ The [picker's plan](../site-picker-1/site-picker-plan.md#rows) amended PK12 on 2
 
 ## Rows
 
-On 2026-12-16, after the hero's repair, Chromium's suite passed whole: 456 rows in 15 files. HM1 and PK12 passed in Firefox and WebKit too. Before it, from the repository's root, each engine's suite passed whole: 454 rows in 15 files in Chromium, and 419 in 13 in Firefox and in WebKit. `verify` passed on `b3f4dcb34`, the head before the repair.
+On 2026-12-16, after the hero's repair, Chromium's suite passed whole: 456 rows in 15 files. HM1 and PK12 passed in Firefox and WebKit too. `verify` [run 49750836734](https://github.com/ausginer/material-x/actions/runs/49750836734) on `a9bc758ed` passed in each job but `webkit`, where HM1's new row failed alone: it paused for 100 ms after each part, and on a slow machine WebKit draws two parts in one frame. The row now waits for the frame, and it passed in WebKit at a load average of 81 on 12 cores. Before it, from the repository's root, each engine's suite passed whole: 454 rows in 15 files in Chromium, and 419 in 13 in Firefox and in WebKit. `verify` passed on `b3f4dcb34`, the head before the repair.
 
 In Chromium, on 2026-12-15, the suite had 444 rows in 15 files:
 

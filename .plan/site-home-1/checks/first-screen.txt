@@ -5,20 +5,20 @@
 # chromium
 == HM1: the shape row's room placed by its order, with no row kept for it
 exit 1; Tests  2 failed | 6 passed | 448 skipped (456)
-FAIL  |rows| tests/rows/home.node.test.ts:276 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
-FAIL  |rows| tests/rows/home.node.test.ts:276 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+FAIL  |rows| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
 
 # firefox
 == HM1: the shape row's room placed by its order, with no row kept for it
 exit 1; Tests  2 failed | 6 passed | 413 skipped (421)
-FAIL  |rows/firefox| tests/rows/home.node.test.ts:276 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
-FAIL  |rows/firefox| tests/rows/home.node.test.ts:276 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
 
 # webkit
 == HM1: the shape row's room placed by its order, with no row kept for it
 exit 1; Tests  2 failed | 6 passed | 413 skipped (421)
-FAIL  |rows/webkit| tests/rows/home.node.test.ts:276 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
-FAIL  |rows/webkit| tests/rows/home.node.test.ts:276 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
 
 # probes/first-screen.ts.txt, in Chromium. "layout" counts the elements of <main> and the
 # footer whose box differs once loaded when the old form is put back.
