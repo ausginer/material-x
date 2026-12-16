@@ -6,8 +6,8 @@ Implementation of the [plan](safari-tests-plan.md) in pull request [#806](https:
 
 | What | Reading |
 | --- | --- |
-| Last commit that changes more than records | `1a1a2ab70`, with the [rulings on the feature proof](#the-rulings-on-the-feature-proof) |
-| `verify` on it | [49853413816](https://github.com/ausginer/material-x/actions/runs/49853413816), passed |
+| Last commit that changes more than records | `4a50d0931`, the [merge of `main`](#the-merge-of-main-at-86a880f47) at `86a880f47`. Before it, `1a1a2ab70`, with the [rulings on the feature proof](#the-rulings-on-the-feature-proof) |
+| `verify` on `1a1a2ab70` | [49853413816](https://github.com/ausginer/material-x/actions/runs/49853413816), passed. The run on the merge is in #806's checks |
 | Head that Safari run 2 read | `5db52f674`. The rows that changed after it have no reading in Safari, [below](#the-rows-without-a-reading-in-safari) |
 | Safari run 1 | [49794968152](https://github.com/ausginer/material-x/actions/runs/49794968152) on `8a4387c2f`, 36 minutes: 18 rows failed |
 | Safari run 2 | [49820021429](https://github.com/ausginer/material-x/actions/runs/49820021429) on `5db52f674`, 36 minutes: 17 rows failed |
@@ -76,7 +76,7 @@ The plan's [five points](safari-tests-plan.md#what-the-implementer-owes), on the
 
 ### The rows without a reading in Safari
 
-The first scheduled run after the merge reads these 9 rows, on a Monday at 05:00 UTC. A failure there brings the row's finding back.
+The first scheduled run after the merge of #806 reads these 9 rows, on a Monday at 05:00 UTC. A failure there brings the row's finding back. The same run is the first to read the 63 rows that [`main` brought](#the-merge-of-main-at-86a880f47).
 
 | Rows | File | Titles |
 | --- | --- | --- |
@@ -85,3 +85,17 @@ The first scheduled run after the merge reads these 9 rows, on a Monday at 05:00
 | 1 | `split-button` | _"should focus the trailing button at Escape after a press, where a press focuses a native button"_ |
 | 3 | `chip` | _"should keep selected at a real click"_, twice, and _"should leave the chip in the document after remove"_ |
 | 2 | `chip` | _"should keep selected"_ at Enter and at Space. They share the body of the two rows with a click, so they expect the events too |
+
+## The merge of `main` at `86a880f47`
+
+`4a50d0931` merges #809, #779 and #743. The one conflict was the import of `tests/browser.ts` in `rich-tooltip.browser.test.ts`. Both sides are kept: #809's two imports of the menu's modules, and this unit's `pressFocuses`. No row changed on either side. In Chromium, the files of the tooltip and the search and `menu-anchor` run with 476 rows passed and 2 skipped.
+
+**None of the new rows has a cause that this unit repairs,** by a reading of their code and not in Safari, so none changed. None calls a Playwright command, captures a picture or presses the pointer.
+
+| Rows | File | Why the causes don't apply |
+| --- | --- | --- |
+| 3 | `tooltip.browser.test.ts`, #809 | They focus the button through `tabOnto`, which presses Option-Tab in Safari. Two then open the menu or the popover with Enter, and the third opens its popover by script. So the focus that returns doesn't depend on a press (#791) |
+| 2 | `rich-tooltip.browser.test.ts`, #809 | The same as the first two of the plain tooltip |
+| 58 | `search-view-window.browser.test.ts`, #779 | They open the view by a key or by script, and focus buttons by script. The rows that read the window's edges and its size rely on the job's scroll bars (#793) and on the window that grows after `page.viewport` (#796), which this unit has for every file |
+
+**These 63 rows have no reading in Safari.** Whether Safari matches `:focus-visible` on the button that gets its focus back, which #809's rows need, isn't read either. Run 2 also read the older rows of the tooltip and the search view before #809 and #779 changed those components. #743 adds only the site's rows, which no Safari project runs.
