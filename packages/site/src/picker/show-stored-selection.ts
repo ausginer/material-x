@@ -44,8 +44,12 @@ export function showStoredSelection(
     ) as Readonly<{ seed: string; variant: string }>;
 
     if (Object.hasOwn(hexes, seed) && Object.hasOwn(labels, variant)) {
-      bar.querySelector<HTMLInputElement>(`input[value="${seed}"]`)!.checked =
-        true;
+      // The attribute, so that `home-entry.ts` can tell a seed that the visitor
+      // presses from this one.
+      for (const radio of bar.querySelectorAll('input')) {
+        radio.toggleAttribute('checked', radio.value === seed);
+      }
+
       bar
         .querySelector('mx-connected-button-group')!
         .setAttribute('value', variant);

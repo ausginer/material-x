@@ -28,7 +28,7 @@ import {
   waitForChrome,
   waitForFonts,
 } from '../support/site.ts';
-import { readAnimations } from '../support/snapshot.ts';
+import { readAnimations, refuseOtherOrigins } from '../support/snapshot.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -1167,6 +1167,21 @@ describe("PK12: Home's bar", () => {
     return [...new Set(frames)].map((frame) => JSON.parse(frame) as Frame);
   };
 
+  /** The seeds that the recorded frames mark, in order, without repeats. */
+  const readMarks = async (
+    page: Page,
+  ): Promise<ReadonlyArray<Pick<Frame, 'isDefined' | 'seeds'>>> => {
+    const marks = await page.evaluate(() =>
+      window.__frames!.map(({ isDefined, seeds }) =>
+        JSON.stringify({ isDefined, seeds }),
+      ),
+    );
+
+    return marks
+      .filter((mark, index) => mark !== marks[index - 1])
+      .map((mark) => JSON.parse(mark) as Frame);
+  };
+
   /** A frame that draws the stored selection, whole and at rest. */
   const STORED_FRAME: Omit<Frame, 'isDefined'> = {
     seeds: ['violet'],
@@ -1268,6 +1283,134 @@ describe("PK12: Home's bar", () => {
       await page.context().close();
     }
   });
+
+  it('should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on', async () => {
+    const page = await openStored(server.url, false, async (opened) => {
+      await recordFrames(opened);
+
+      const press = async () => {
+        await opened.waitForFunction(() => window.__frames!.length > 0);
+        await opened.locator(`${BAR} input[value="blue"]`).click();
+        await opened.waitForFunction(() =>
+          window.__frames!.some(({ seeds }) => seeds.includes('blue')),
+        );
+      };
+      let pressed: Promise<void> | undefined;
+
+      // No module arrives until a frame has drawn the press.
+      await opened.route('**/*.js', async (route) => {
+        pressed ??= press();
+        await pressed;
+        await route.fallback();
+      });
+    });
+
+    try {
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf('blue', 'vibrant'), 'dark'));
+      await page.waitForTimeout(500);
+
+      await expect(readMarks(page)).resolves.toEqual([
+        { isDefined: false, seeds: ['violet'] },
+        { isDefined: false, seeds: ['blue'] },
+        { isDefined: true, seeds: ['blue'] },
+      ]);
+
+      const expected = {
+        seed: 'blue',
+        variant: 'vibrant',
+        dark: true,
+        text: '#2F6BFF · Vibrant',
+      };
+
+      await expect(readControlsOf(page, BAR)).resolves.toEqual(expected);
+      await expect(readEntry(page)).resolves.toBe(entryOf('blue', 'vibrant'));
+      await openPicker(page);
+      await expect(readControlsOf(page, '#picker')).resolves.toEqual(expected);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  /**
+   * Picks Blue in Home's bar and then `seed` on another page, and reads the
+   * bar once Home is back by `way`. Blue is the state that the browser could
+   * restore.
+   */
+  const expectPageSeed = async (
+    way: 'a step back' | 'a reload',
+    seed: string,
+  ): Promise<void> => {
+    const home = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+      colorScheme: 'light',
+    });
+
+    await withPage(home, async (page) => {
+      const blue = page.locator(`${BAR} input[value="blue"]`);
+      const blueEntry = entryOf('blue', STARTING_VARIANT);
+      const entry =
+        seed === STARTING_SEED ? null : entryOf(seed, STARTING_VARIANT);
+
+      await refuseOtherOrigins(page.context(), server.url);
+      await recordFrames(page);
+      await page.goto(server.url);
+      await waitForChrome(page);
+      await blue.click();
+      await expect.poll(() => readEntry(page)).toBe(blueEntry);
+
+      const elsewhere =
+        way === 'a step back' ? page : await page.context().newPage();
+
+      await elsewhere.goto(`${server.url}components/`);
+      await waitForChrome(elsewhere);
+      await openPicker(elsewhere);
+      await chooseSeed(elsewhere, seed);
+      await expect.poll(() => readEntry(elsewhere)).toBe(entry);
+
+      // No module arrives until a frame has drawn the controls.
+      await page.route('**/*.js', async (route) => {
+        await page.waitForFunction(() => window.__frames!.length > 0);
+        await route.fallback();
+      });
+
+      // Each resolves after the page's `load` event.
+      if (way === 'a step back') {
+        await page.goBack();
+      } else {
+        await elsewhere.close();
+        await page.reload();
+      }
+
+      await waitForChrome(page);
+      // An engine can restore a control's state after the page has loaded.
+      await page.waitForTimeout(500);
+
+      await expect(readMarks(page)).resolves.toEqual([
+        { isDefined: false, seeds: [seed] },
+        { isDefined: true, seeds: [seed] },
+      ]);
+      await expect(readEntry(page)).resolves.toBe(entry);
+
+      await blue.click();
+      await expect
+        .poll(() => readColors(page))
+        .toEqual(expectedColors(schemeOf('blue', STARTING_VARIANT), 'light'));
+      await expect(readEntry(page)).resolves.toBe(blueEntry);
+    });
+  };
+
+  for (const way of ['a step back', 'a reload'] as const) {
+    for (const [name, seed] of [
+      ['another seed', 'coral'],
+      ['the starting seed', STARTING_SEED],
+    ] as const) {
+      it(`should mark the page's seed alone after ${way} when ${name} was picked elsewhere, and pick the earlier one with one press`, async () => {
+        await expectPageSeed(way, seed);
+      });
+    }
+  }
 
   it('should draw the check on the selected swatch alone', async () => {
     await withPage(await open({ path: '' }), async (page) => {

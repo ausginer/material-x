@@ -98,6 +98,17 @@ const MUTATIONS: readonly Mutation[] = [
     ],
   },
   {
+    name: "CC5: white-space: pre on each snippet but a card's first",
+    rows: 'CC5:',
+    edits: [
+      [
+        'src/styles/code-card.styles.css',
+        '  mx-tab-panel pre {\n',
+        '  mx-tab-panel ~ mx-tab-panel pre {\n    white-space: pre;\n  }\n\n  mx-tab-panel pre {\n',
+      ],
+    ],
+  },
+  {
     name: "HM1: the shape row's room placed by its order, with no row kept for it",
     rows: 'HM1:',
     edits: [
@@ -247,6 +258,31 @@ const MUTATIONS: readonly Mutation[] = [
         'export const selection: Signal<Selection> = signal(initialSelection);\n',
         'export const selection: Signal<Selection> = signal(STARTING_SELECTION);\n\nrequestAnimationFrame(() => {\n  requestAnimationFrame(() => {\n    selection.value = initialSelection;\n  });\n});\n',
       ],
+    ],
+  },
+  {
+    name: "PK12: the module that binds the bar's controls not reading the pressed seed",
+    rows: 'PK12:',
+    edits: [
+      ['src/home/home-entry.ts', 'if (picked) {', 'if (picked && !bar) {'],
+    ],
+  },
+  {
+    name: 'PK12: the pressed seed shown, but the picker not loaded for it',
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'variant: selection.value.variant };\n  void loadPicker();',
+        'variant: selection.value.variant };',
+      ],
+    ],
+  },
+  {
+    name: "PK12: the state that the browser restores to the bar's radios let through",
+    rows: 'PK12:',
+    edits: [
+      ['src/picker/ThemeControls.astro', '          autocomplete="off"\n', ''],
     ],
   },
   {

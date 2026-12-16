@@ -1,0 +1,307 @@
+# The repair of the feature proof's reviewer-1, reviewer-2 and reviewer-3 (repo:RD-184, PK12's
+# third amendment, CC5), read on 2026-12-16 on the branch with origin/main at 6cda2cc2c merged.
+# Commands run from packages/site, the witnesses from the repository's root.
+
+# 1. The two files of the rows, whole:
+# MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts tests/rows/picker.node.test.ts tests/rows/code-card.node.test.ts
+== chromium
+ Test Files  2 passed (2)
+      Tests  66 passed (66)
+   Duration  138.26s (tests 97%, import 2%, transform 1%)
+== firefox
+ Test Files  2 passed (2)
+      Tests  66 passed (66)
+   Duration  130.63s (tests 99%, import 1%)
+== webkit
+ Test Files  2 passed (2)
+      Tests  66 passed (66)
+   Duration  121.33s (tests 99%, import 1%)
+
+# 2. PK12's five new rows with `repeats: 9`, so 50 runs an engine:
+# MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts --testTimeout=300000 -t 'from the press on|the page.s seed alone' tests/rows/picker.node.test.ts
+== chromium
+ Test Files  1 passed (1)
+      Tests  5 passed | 47 skipped (52)
+   Duration  140.70s (tests 99%, import 1%)
+== firefox
+ Test Files  1 passed (1)
+      Tests  5 passed | 47 skipped (52)
+   Duration  155.72s (tests 100%)
+== webkit
+ Test Files  1 passed (1)
+      Tests  5 passed | 47 skipped (52)
+   Duration  170.07s (tests 99%)
+
+# 3. Chromium's suite. The first run had three timeouts of 30 s, in rows that the repair doesn't
+# touch. Their cause wasn't found. The second run passed whole.
+# MX_TEST_ENGINES=chromium aube exec -- vitest run -c vitest.config.ts
+== run 1
+ FAIL  |rows| tests/snapshot.node.test.ts:503 > PL-7: the serialization > should serialize the site to the same bytes with the network available
+TimeoutError: page.goto: Timeout 30000ms exceeded.
+ FAIL  |rows| tests/rows/chrome.node.test.ts:307 > G4: selected destination > should select no item on 404.html
+Error: Test timed out in 30000ms.
+ FAIL  |rows| tests/rows/roadmap.node.test.ts:550 > RM11: search > should find /roadmap/ by a word of an entry's summary alone, in the section Roadmap
+Error: Test timed out in 30000ms.
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  3 failed | 12 passed (15)
+      Tests  3 failed | 459 passed (462)
+   Duration  181.72s (tests 97%, import 3%)
+== run 2
+ Test Files  15 passed (15)
+      Tests  462 passed (462)
+   Duration  178.26s (tests 97%, import 3%)
+
+# 4. The witnesses of PK12, CC5, HM9 and SR1, whose files the repair changes, in the three engines.
+# "|rows|" is Chromium.
+# MX_TEST_ENGINES=chromium,firefox,webkit node .plan/site-home-1/checks/witnesses.ts <PK12:|CC5:|HM9:|SR1:>
+== PK12: the stored selection shown by the entry, not at the first frame
+exit 1; Tests  30 failed | 6 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1415 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1415 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1415 > PK12: Home's bar > should draw the check on the selected swatch alone
+== PK12: the bar's controls displayed before the script after them has run
+exit 1; Tests  5 failed | 31 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== PK12: the bar's script without its write of the marker attribute
+exit 1; Tests  3 failed | 33 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+== PK12: the bar's switch not bound to the scheme choice
+exit 1; Tests  6 failed | 30 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+== PK12: the module that binds the bar's controls showing the starting selection for two frames
+exit 1; Tests  14 failed | 22 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+== PK12: the module that binds the bar's controls not reading the pressed seed
+exit 1; Tests  3 failed | 33 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== PK12: the pressed seed shown, but the picker not loaded for it
+exit 1; Tests  3 failed | 33 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== PK12: the state that the browser restores to the bar's radios let through
+exit 1; Tests  8 failed | 28 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+== CC5: white-space: pre on the code
+exit 1; Tests  6 failed | 1310 skipped (1316)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+== CC5: white-space: pre on each snippet but a card's first
+exit 1; Tests  6 failed | 1310 skipped (1316)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+== HM9: the picker's module imported at the top of Home's entry
+exit 1; Tests  3 failed | 1313 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1441 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1441 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+FAIL  |rows| tests/rows/picker.node.test.ts:1441 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+== SR1: the teaser's issue links drawn by a script
+exit 1; Tests  3 failed | 3 passed | 1310 skipped (1316)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:926 > SR1: links before the script > should have Home's links with scripts disabled
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:926 > SR1: links before the script > should have Home's links with scripts disabled
+FAIL  |rows| tests/rows/home.node.test.ts:926 > SR1: links before the script > should have Home's links with scripts disabled
+
+# 5. The architect's probe, probes/early-press.ts.txt, on a copy of this build. Each line is as in
+# early-press.txt, with the page's primary colour as the property gives it, light-dark() included.
+chromium final early press on Blue, nothing stored -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+chromium final early press on Blue, Violet Vibrant stored -> stored blue/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      before | blue | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | blue | vibrant | light | #2F6BFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | blue | vibrant | light | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+chromium final early press on Green, Violet Vibrant stored -> stored green/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      before | green | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | green | vibrant | light | #63A002 · Vibrant | light-dark(#750cff, #d2bcff)
+      after | green | vibrant | light | #63A002 · Vibrant | light-dark(#3f6900, #8adc00)
+chromium final early arrow key from Green -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+chromium final early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium final early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium final early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium final no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+chromium final Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium final Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+chromium final Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium final Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+chromium final Blue in Home's popover, Coral elsewhere, then back: the popover marks coral
+firefox final early press on Blue, nothing stored -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+firefox final early press on Blue, Violet Vibrant stored -> stored blue/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      before | blue | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | blue | vibrant | light | #2F6BFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | blue | vibrant | light | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+firefox final early press on Green, Violet Vibrant stored -> stored green/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      before | green | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | green | vibrant | light | #63A002 · Vibrant | light-dark(#750cff, #d2bcff)
+      after | green | vibrant | light | #63A002 · Vibrant | light-dark(#3f6900, #8adc00)
+firefox final early arrow key from Green -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+firefox final early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox final early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox final early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox final no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+firefox final Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox final Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+firefox final Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox final Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+firefox final Blue in Home's popover, Coral elsewhere, then back: the popover marks coral
+webkit final early press on Blue, nothing stored -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+webkit final early press on Blue, Violet Vibrant stored -> stored blue/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      before | blue | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | blue | vibrant | light | #2F6BFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | blue | vibrant | light | #2F6BFF · Vibrant | light-dark(#0051e0, #b5c4ff)
+webkit final early press on Green, Violet Vibrant stored -> stored green/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      before | green | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | green | vibrant | light | #63A002 · Vibrant | light-dark(#750cff, #d2bcff)
+      after | green | vibrant | light | #63A002 · Vibrant | light-dark(#3f6900, #8adc00)
+webkit final early arrow key from Green -> stored blue/tonal-spot scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      before | blue | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | blue | tonal-spot | light | #2F6BFF · Tonal spot | light-dark(#4c5c92, #b5c4ff)
+webkit final early press on Vibrant -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit final early press on the Dark switch -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit final early press on the word Dark -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit final no press, Violet Vibrant stored -> stored violet/vibrant scheme null
+      before | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+      after | violet | vibrant | light | #8A4DFF · Vibrant | light-dark(#750cff, #d2bcff)
+webkit final Blue on Home, Coral elsewhere, then back -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit final Blue on Home, Coral elsewhere, then reload -> stored coral/tonal-spot scheme null
+      before | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+      after | coral | tonal-spot | light | #F0553C · Tonal spot | light-dark(#904b3e, #ffb4a6)
+webkit final Blue on Home, Green (the reset) elsewhere, then back -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit final Blue on Home, Green (the reset) elsewhere, then reload -> stored none scheme null
+      before | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+      after | green | tonal-spot | light | #63A002 · Tonal spot | light-dark(#4c662b, #b1d18a)
+webkit final Blue in Home's popover, Coral elsewhere, then back: the popover marks coral

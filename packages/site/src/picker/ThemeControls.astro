@@ -16,6 +16,13 @@ type Props = {
   name?: string;
 };
 
+/*
+ * A browser can give a page's radios the state that they had on an earlier
+ * visit, which isn't the page's theme, and which a script can't tell from a
+ * press. `autocomplete="off"` keeps that state out in Chromium, Firefox and
+ * WebKit, although HTML doesn't allow the attribute on a radio (`repo:RD-184`
+ * property 3).
+ */
 const { name: radioName = 'seed' } = Astro.props;
 const seed = SEEDS.find(({ id }) => id === STARTING_SEED)!;
 const variant = VARIANTS.find(({ id }) => id === STARTING_VARIANT)!;
@@ -30,6 +37,7 @@ const variant = VARIANTS.find(({ id }) => id === STARTING_VARIANT)!;
           name={radioName}
           value={id}
           checked={id === seed.id}
+          autocomplete="off"
           aria-label={`${name} seed ${hex}`}
         />
         <span class="shape" />

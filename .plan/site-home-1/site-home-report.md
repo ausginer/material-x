@@ -22,7 +22,7 @@ The implementer's report for #737, on `repo/site-home-1`, against [`repo:RD-173`
 
 ## Readings that differ from the plan's
 
-- **The size is 54.6 kB,** where the plan read 54.5 on 2026-12-13.
+- **The size is 54.8 kB,** where the plan read 54.5 on 2026-12-13. The figure follows material-x's sources.
 - **The root's `build` doesn't work in a fresh clone (R6).** It builds the site too, whose snapshot needs Playwright's browser. Tarballs of `aube pack` don't install either, because material-x depends on `@ydinjs/core`, which isn't on npm. Step 1 links the two packages' directories.
 
 ## A defect found and fixed on the way
@@ -67,9 +67,24 @@ The [picker's plan](../site-picker-1/site-picker-plan.md#rows) amended PK12 on 2
   - **The two rows share their reader of frames,** so the row on a page that arrives in parts now reads the animations in the bar, where it read the whole page's. It also requires, in each of its frames, that the bar's elements aren't all defined. Its own witness still fails it.
 - **G5's measure on the bar's elements: no row is owed.** G5's measure is the chrome's, and PK12's sentence is corrected. SR2 reads the boxes of the bar's material-x elements at 599px and 1280px, and the comparison of images reads the swatches, the label and the text.
 
+## The feature proof's findings
+
+Repaired on 2026-12-16. The [feature proof](../reviews/site-home-1/feature-proof-claude.md) didn't accept `a12a53dbc`, and [`repo:RD-184`](../decisions/RD-184.md) and the [rulings](site-home-plan.md#rulings-on-the-feature-proofs-findings-2026-12-16) say what is owed. The readings are in [`early-pick.txt`](checks/early-pick.txt).
+
+- **`reviewer-2`, a seed pressed before the upgrade, is a pick.** Home's entry reads the pressed seed, makes it the selection with the variant in effect, and loads the picker, as a press after the upgrade does.
+- **`reviewer-1`, the state that the browser restores, is kept out.** The radios of the controls have `autocomplete="off"`, which `RD-184` leaves to the implementer. HTML doesn't allow it on a radio, and a comment says why it is there.
+- **How the entry tells a press from the stored seed.** The bar's inline script now writes the stored seed as the radios' `checked` attribute, where it set the property of one. A radio that is checked without the attribute is the visitor's. The prototype compared the checked seed with the stored one instead. In that form, a theme that another tab stores while Home loads would count as a press. No row reads that case.
+- **PK12 has five rows more:** the press before the upgrade, and the step back and the reload, each after Coral and after the starting seed was picked elsewhere. Each reads the seeds of every frame, in order.
+- **`reviewer-3`: CC5 selects each tab of each card** and reads the snippet that the card then shows. A script selects the tab, because at 320px the window's fixed navigation bar can cover it, and Playwright doesn't scroll to an element that is in the window. CC1 presses the tabs.
+- **The architect's probe** gives the right state in its 13 cases in each of Chromium, Firefox and WebKit on this build, with the arrow key, and with an early press on a variant and on the _Dark_ switch, which does nothing.
+
+**The witnesses** of PK12's three new cases and CC5's second one, the review's R5, fail their rows in the three engines. One reading differs from the rulings. With the restored state let through, more cases fail than those that they name: Firefox also fails after Coral, after a step back and after a reload, and WebKit after Coral and a step back. The stored seed is now an attribute, which doesn't take the mark from a restored radio.
+
 ## Rows
 
-On 2026-12-16, with PK12's row on the frames of the upgrade, Chromium's suite passed whole: 457 rows in 15 files. `picker.node.test.ts`, the file of that row, passed whole in the three engines, with 47 rows ([output](checks/pk12-upgrade-row.txt)).
+On 2026-12-16, after the repair of the feature proof's findings, `picker.node.test.ts` and `code-card.node.test.ts` passed whole in the three engines, 66 rows, and PK12's five new rows passed 50 runs of 50 in each ([output](checks/early-pick.txt)). Chromium's suite passed whole in its second run: 462 rows in 15 files. In its first, three rows ran into their limit of 30 s: G4 on `404.html`, RM11's search, and PL-7's serialization with the network available. The repair changes nothing that they read, and the cause wasn't found.
+
+Earlier that day, with PK12's row on the frames of the upgrade, Chromium's suite passed whole: 457 rows in 15 files. `picker.node.test.ts`, the file of that row, passed whole in the three engines, with 47 rows ([output](checks/pk12-upgrade-row.txt)).
 
 Earlier that day, after the hero's repair, Chromium's suite passed whole: 456 rows in 15 files. HM1 and PK12 passed in Firefox and WebKit too. `verify` [run 49750836734](https://github.com/ausginer/material-x/actions/runs/49750836734) on `a9bc758ed` passed in each job but `webkit`, where HM1's new row failed alone: it paused for 100 ms after each part, and on a slow machine WebKit draws two parts in one frame. The row now waits for the frame, and it passed in WebKit at a load average of 81 on 12 cores. Before it, from the repository's root, each engine's suite passed whole: 454 rows in 15 files in Chromium, and 419 in 13 in Firefox and in WebKit. `verify` passed on `b3f4dcb34`, the head before the repair.
 
@@ -107,6 +122,8 @@ Each mutation was written into the source, the site built, the row run in Chromi
 
 HM1's, PK12's five and HM2's three ran on 2026-12-16, after the repairs, and the others on 2026-12-15. HM1's and PK12's last ran in the three engines.
 
+After the repair of the feature proof's findings, the witnesses of PK12, CC5, HM9 and SR1, whose files it changes, ran again in the three engines, with four new ones. Each failed its row ([output](checks/early-pick.txt), section 4). `witnesses.txt` keeps the earlier runs of these rows.
+
 Two of the plan's witnesses differ in form. SR1's script draws the links on the first move of the pointer, because the snapshot refuses a page that a script changes as it loads. HM11's surface is the page's `background`.
 
 ## Checked by hand
@@ -128,6 +145,8 @@ Raw and gzipped bytes ([output](checks/measure.txt)). The JavaScript is what the
 | --- | --- | --- | --- | --- |
 | `/` | 213,726 / 14,944 | 506,565 / 34,143 | 92,920 / 25,903 | 129,509 / 39,564 |
 | `/get-started/` | 213,604 / 14,921 | 481,097 / 32,803 | 92,920 / 25,903 | 115,655 / 34,817 |
+
+After the repair of the feature proof's findings, on `main` at `6cda2cc2c`, Home's HTML is 506,762 / 34,197 and its JavaScript 129,634 / 39,639. Get started's are 481,353 / 32,937 and 115,655 / 34,833.
 
 Home also loads its own CSS file. Its two files are 21,492 / 5,797, where the one was 4,510 / 872.
 
