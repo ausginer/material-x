@@ -174,8 +174,8 @@
     min-block-size: var(--_docked-container-min-height);
     /*
      * Two thirds of the window, or the room below the view's top where that is
-     * less. The division is outside `min()`, because Firefox rounds two thirds
-     * of the window down inside it. The percentage is of the window, and a CSS
+     * less. The division is outside `min()`, because two thirds of the window
+     * can be rounded down inside it. The percentage is of the window, and a CSS
      * `zoom` doesn't multiply it, as it does `dvh`.
      */
     max-block-size: calc(
@@ -191,15 +191,22 @@
   /*
    * Lies on the centre of the anchor's top, for the view to read. It has a box
    * only during a read, so it is never painted. Its width in the window, over
-   * the 100px here, is the dialog's CSS `zoom`.
+   * the 100px here, is the dialog's CSS `zoom`. It is a popover, so it is in
+   * the top layer, where the page's transform, filter or containment of the
+   * dialog doesn't place it. The browser's insets, margin, padding and border
+   * of a popover would move its box.
    */
   .anchor {
     position: fixed;
     position-anchor: inherit;
+    inset: auto;
     top: anchor(top);
     left: anchor(center);
     inline-size: 100px;
     block-size: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   .host::backdrop {

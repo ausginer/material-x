@@ -322,6 +322,21 @@ describe('mx-search-view docked again while it is open', () => {
     ]);
   });
 
+  it('should cover the anchor’s new place as showModal() returns when it opens again after the page scrolled', async () => {
+    const { view, header, opener } = await openPlaced({
+      anchor: 'top: 400px; left: 400px',
+    });
+    view.close();
+    scrollTo(0, 250);
+    await nextPaint();
+    view.showModal();
+
+    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
+      150,
+      centreOf(opener),
+    ]);
+  });
+
   it('should take its place at a resize after it shows, when it opened hidden', async () => {
     const view = await createPlaced({
       anchor: 'top: 16px; left: calc(50% - 200px)',
@@ -351,14 +366,29 @@ describe('mx-search-view docked again while it is open', () => {
     expect(boxOf(view.dialog)).toEqual(before);
   });
 
-  it('should not read its place at a resize after the page removes it', async () => {
-    const { view } = await openPlaced({ anchor: 'top: 100px; left: 400px' });
-    view.remove();
-    const read = vi.spyOn(part(view, '.anchor'), 'getBoundingClientRect');
-    dispatchEvent(new Event('resize'));
+  it('should not read its place in the next frames when the page removes it in the task that opened it', async () => {
+    const view = await createPlaced({ anchor: 'top: 100px; left: 400px' });
+    const read = vi.spyOn(part(view.view, '.anchor'), 'showPopover');
+    view.view.showModal();
+    view.view.remove();
+    read.mockClear();
     await nextPaint();
 
     expect(read).not.toHaveBeenCalled();
+  });
+
+  // A read of a removed view ends at the dialog's visibility, before it reaches
+  // `.anchor`, so the row watches that call.
+  it('should start no read at a resize after the page removes it', async () => {
+    const { view, dialog } = await openPlaced({
+      anchor: 'top: 100px; left: 400px',
+    });
+    view.remove();
+    const visibility = vi.spyOn(dialog, 'checkVisibility');
+    dispatchEvent(new Event('resize'));
+    await nextPaint();
+
+    expect(visibility).not.toHaveBeenCalled();
   });
 });
 
@@ -415,6 +445,70 @@ describe('mx-search-view docked on an anchor that the page moves in the same cha
     move(view);
 
     await expectOnAnchor(view);
+  });
+});
+
+describe('mx-search-view docked under the page’s effects on its dialog', () => {
+  const ANCHOR = 'top: 100px; left: 400px';
+
+  /** Opens the view with the page's `declarations` on the part `impl`. */
+  async function openStyled(declarations: string, rules = ''): Promise<View> {
+    const view = await createPlaced({ anchor: ANCHOR });
+    const style = document.createElement('style');
+    style.textContent = `mx-search-view::part(impl) { ${declarations} } ${rules}`;
+    document.body.append(style);
+    await openByKey(view);
+    return view;
+  }
+
+  it.each([
+    ['moves', 'translateY(-40px)'],
+    ['scales', 'scale(0.8)'],
+  ])(
+    'should cover the anchor’s top, centred on it, after an opening animation that %s it has ended',
+    async (_, transform) => {
+      // The view's reads run in the animation's first frames, so the animation
+      // is long and the row ends it.
+      const { dialog, header, opener } = await openStyled(
+        'animation: search-view-in 60s linear;',
+        `@keyframes search-view-in { from { transform: ${transform}; } }`,
+      );
+      const animations = dialog.getAnimations();
+      animations.forEach((animation) => animation.finish());
+      await nextPaint();
+
+      expect([
+        animations.length,
+        boxOf(header)['top'],
+        centreOf(header),
+      ]).toEqual([1, 100, centreOf(opener)]);
+    },
+  );
+
+  it('should cover the anchor’s top, centred on it, with a filter', async () => {
+    const { header, opener } = await openStyled(
+      'filter: drop-shadow(0 2px 4px black);',
+    );
+
+    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
+      100,
+      centreOf(opener),
+    ]);
+  });
+
+  it('should cover the anchor’s new place after a resize with a filter', async () => {
+    const { header, opener } = await openStyled(
+      'filter: drop-shadow(0 2px 4px black);',
+    );
+    opener.style.top = '200px';
+    opener.style.left = '100px';
+    dispatchEvent(new Event('resize'));
+    await nextPaint();
+
+    expect([boxOf(header)['top'], centreOf(header)]).toEqual([
+      200,
+      centreOf(opener),
+    ]);
   });
 });
 

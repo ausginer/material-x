@@ -151,26 +151,29 @@ export default class SearchView extends SearchViewConstructor {
     // An anchored element keeps the scroll offset that its anchor had when its
     // box began, so in Chromium an open dialog gives the anchor's place from
     // before the page scrolled.
+    //
+    // The element is a popover, because the top layer places it in the window.
+    // Otherwise a transform, a filter or containment that the page gives the
+    // dialog makes the dialog its containing block, and a transform also moves
+    // and scales its box.
     const readPlace = () => {
-      if (!dialog.open || this.layout !== 'docked') {
+      // A closed view, a removed one and one under the host's `hidden` have no
+      // box, and the dialog keeps the place it had. Showing a popover of a
+      // removed view throws.
+      if (this.layout !== 'docked' || !dialog.checkVisibility()) {
         return;
       }
 
-      anchor.hidden = false;
+      anchor.showPopover();
       const { top, left, width } = anchor.getBoundingClientRect();
-      anchor.hidden = true;
+      anchor.hidePopover();
 
-      // Under the host's `hidden` nothing has a box, and the dialog keeps the
-      // place it had.
-      if (width > 0) {
-        // The read is in the window's pixels, and a CSS `zoom` multiplies the
-        // dialog's lengths. The sheet makes the element 100px wide, so its
-        // width in the window gives the zoom. WebKit's `currentCSSZoom`
-        // doesn't give it for a dialog.
-        const zoom = width / 100;
-        dialog.style.setProperty('--_anchor-top', `${top / zoom}px`);
-        dialog.style.setProperty('--_anchor-center', `${left / zoom}px`);
-      }
+      // The read is in the window's pixels, and a CSS `zoom` multiplies the
+      // dialog's lengths. The sheet makes the element 100px wide, so its width
+      // in the window gives the zoom.
+      const zoom = width / 100;
+      dialog.style.setProperty('--_anchor-top', `${top / zoom}px`);
+      dialog.style.setProperty('--_anchor-center', `${left / zoom}px`);
     };
 
     // The page may move the anchor after the view's listener, in the same
