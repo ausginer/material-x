@@ -1,0 +1,87 @@
+The rows of #775 property 3 and of the third place of RD-178 property 2, after the architect's ruling on proof-1. Read 2026-12-16 in Playwright's builds on the working tree that follows eddbd958b, one run at a time. Each run is the whole of tests/menu/menu.browser.test.ts and tests/select/select.browser.test.ts, 203 rows, of which 4 are skipped in each engine. "The ruling's rows" are:
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: the same, at right: 4px; (#775)
+select: should open above a low field, as high as the room, with a bound of none (#775)
+
+=== ddce63a75's stylesheets, chromium
+3 failed, 196 passed: the ruling's three rows. The menu is 604px high with a bound of 120px, and from 680 to 720 below its field with a bound of none.
+
+=== With the bound on the options' scroll container
+chromium: 199 passed
+webkit: 199 passed
+chromium, the browser and spec rows of tests/menu/ and tests/select/: 10 files, 531 passed, 4 skipped
+
+=== No page's bound on the options' scroll container (select)
+== chromium and webkit: 3 failed, 196 passed in each
+select: should be no higher than a bound of the page that is lower than three options
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+select: should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+
+=== No flip-inline (menu)
+== chromium: 2 failed, 197 passed
+menu: in a page that is ltr, should open below a button near the window’s inline end, with room above it too (#768)
+menu: in a page that is rtl, the same
+
+=== No 1px bound (menu)
+== chromium: 199 passed
+== webkit: 2 failed, 197 passed
+menu: should stay within 1px of its list’s end while the pointer rests on an item, in a window without room for three items (#365)
+select: should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+
+=== No largest height (menu), whole runs
+== chromium: 12 failed, 187 passed
+menu: mx-menu placement > in a page that is ltr > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > in a page that is rtl > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > in a page that is ltr > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > in a page that is rtl > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: mx-menu placement > should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+select: mx-select popup > should show at least three options when shrunk
+select: mx-select popup > should open above a low field, as high as the room, with a bound of none (#775)
+select: mx-select popup > in a page that is ltr > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > in a page that is rtl > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > in a page that is ltr > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > in a page that is rtl > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+== webkit: 21 failed, 178 passed
+menu: mx-menu placement > in a page that is ltr > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > in a page that is rtl > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > in a page that is ltr > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > in a page that is rtl > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: mx-menu placement > should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+menu: mx-menu placement > should keep the item that {ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown}{ArrowDown} focuses in view in a menu with room on neither side (#365)
+menu: mx-menu placement > should keep the item that {End} focuses in view in a menu with room on neither side (#365)
+menu: mx-menu placement > should stay within 1px of its list’s end while the pointer rests on an item, in a window without room for three items (#365)
+select: mx-select active option in view > should scroll the active option into the menu’s view after End (#365)
+select: mx-select popup > should show at least three options when shrunk
+select: mx-select popup > should stay off a field low in the window, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: mx-select popup > should stay off a field in a window without room for three options, and stay scrolled to the last of 60 options while the pointer rests on one (#775)
+select: mx-select popup > should open above a low field, as high as the room, with a bound of none (#775)
+select: mx-select popup > in a page that is ltr > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > in a page that is rtl > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > in a page that is ltr > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > in a page that is rtl > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > should keep the selected option in view after a shrunk menu’s opening animations (#365)
+select: mx-select popup > should keep the position that ArrowDown reveals while the pointer rests on an option (#365)
+select: mx-select popup > should keep a set position while the pointer rests on an option (#365)
+
+=== Largest height 100% without the three items (menu)
+== chromium: 13 failed, 186 passed
+menu: mx-menu placement > in a page that is ltr > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > in a page that is rtl > should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > in a page that is ltr > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > in a page that is rtl > should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+menu: mx-menu placement > should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+menu: mx-menu placement > should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+select: mx-select popup > should open above the field at the viewport’s bottom
+select: mx-select popup > should show at least three options when shrunk
+select: mx-select popup > should open above a low field, as high as the room, with a bound of none (#775)
+select: mx-select popup > in a page that is ltr > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > in a page that is rtl > should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > in a page that is ltr > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+select: mx-select popup > in a page that is rtl > should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+
+=== Size, Brotli bytes from "just size": the stylesheets of 6cda2cc2c, of ddce63a75, and with the bound on the container
+menu/menu 4544 4614 4580
+select/select 9326 9331 9339
+complete 54764 54723 54631

@@ -82,7 +82,7 @@ Choosing the selected option fires nothing. An option's `value` defaults to its 
 
 ### A long list
 
-The menu shrinks to the space on its side of the field and scrolls. Set `--md-select-menu-max-block-size` to bound it further.
+The menu shrinks to the space on its side of the field and scrolls. Set `--md-select-menu-max-block-size` to a length, and the menu is never higher than it. A percentage sets no bound.
 
 <Canvas of={Stories.LongList} />
 
@@ -174,7 +174,7 @@ A press on the field opens and closes the menu. A press on an option chooses it.
 ## Theming
 
 - The field takes the text field's `--md-text-field-*` custom properties that apply to a field without an input.
-- `--md-select-menu-max-block-size` bounds the menu.
+- `--md-select-menu-max-block-size` bounds the height of the menu. It is a length, not a percentage.
 - Works with the global Storybook light/dark theme toggle. <ThemeToggleLink>{THEME_TOGGLE_LABEL}</ThemeToggleLink>
 
 ## API reference

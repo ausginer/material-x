@@ -1247,6 +1247,37 @@ describe('mx-select popup', () => {
     expect(menu.height).toBe(100);
   });
 
+  it.each(['left: 20px;', 'right: 4px;'])(
+    'should be no higher than the page’s bound after the window grows, with no room for three options before and the field at %s (#775)',
+    async (inline) => {
+      await setWindow(1280, 200);
+      const select = createPlacedSelect(`top: 60px; ${inline}`, 60);
+      select.style.setProperty('--md-select-menu-max-block-size', '120px');
+
+      await open(select);
+      const [, before] = rects(select);
+      await setWindow(1280, 720);
+      await nextPaint();
+      const [field, after] = rects(select);
+
+      expect({
+        lowerBefore: before.height < 120,
+        height: after.height,
+        top: after.top,
+      }).toEqual({ lowerBefore: true, height: 120, top: field.bottom });
+    },
+  );
+
+  it('should open above a low field, as high as the room, with a bound of none (#775)', async () => {
+    const select = createPlacedSelect('bottom: 40px; left: 20px;', 60);
+    select.style.setProperty('--md-select-menu-max-block-size', 'none');
+
+    await open(select);
+    const [field, menu] = rects(select);
+
+    expect([menu.top, menu.bottom]).toEqual([0, field.top]);
+  });
+
   describe.each(['ltr', 'rtl'] as const)('in a page that is %s', (dir) => {
     it('should open at the inline end of a field near the window’s, with its labels whole (#768)', async () => {
       setPageDirection(dir);

@@ -1,4 +1,5 @@
 Each rule of the two stylesheets removed or replaced alone, and the rows that fail without it. Read 2026-12-16 on the sources of 91a9b024e, one run at a time.
+The select's sheet had a largest height of its own there. It has none any more, so W5 to W9 don't describe the source as it is. bound-rows.txt has those mutations on it.
 The 20px of the largest width has no row: the test runner hides scrollbars. ../probes/scrollbar.node.ts.txt reads it.
 
 === W1 logical base area, chromium
@@ -142,6 +143,7 @@ mx-menu placement should keep the item that {End} focuses in view in a menu with
 
 === W7 no largest height but the page's bound (select), webkit
 == select, webkit: 4 failed, 98 passed, 31 skipped
+This run was cut short: a whole run skips 2 of the rows, so about 29 didn't run, and the four below aren't all that fail. ../../reviews/menu-placement-1/checks/mutations.txt has whole runs, with more of #365's rows.
 mx-select active option in view should scroll the active option into the menu’s view after End (#365)
 mx-select popup should show at least three options when shrunk
 mx-select popup in a page that is ltr should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)

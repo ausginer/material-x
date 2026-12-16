@@ -737,6 +737,22 @@ describe('mx-menu placement', () => {
       },
     );
 
+    it('should open below a button near the window’s inline end, with room above it too (#768)', async () => {
+      setPageDirection(dir);
+      const { button, menu } = createPlacedMenu(
+        LABELS,
+        'inset-block-start: 350px; inset-inline-end: 4px; inline-size: 32px;',
+      );
+
+      await open(button, menu);
+      const menuBox = menu.getBoundingClientRect();
+
+      expect({
+        top: menuBox.top,
+        end: inlineEdges(menuBox, dir).end,
+      }).toEqual({ top: button.getBoundingClientRect().bottom, end: 1276 });
+    });
+
     it.each([
       [300, 'start'],
       [800, 'end'],
