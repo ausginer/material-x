@@ -1,0 +1,55 @@
+// Probe for the uncaught error of a tooltip whose anchor takes focus while
+// another popover opens or closes. Copied into packages/material-x/tests/ to
+// run, and removed after.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/menu/menu-item.ts';
+import '../src/menu/menu.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const settle = async () => { await nextFrame(); await nextFrame(); await new Promise((r) => { setTimeout(r, 80); }); };
+const MENU = '<mx-menu id="m" aria-label="Menu"><mx-menu-item>One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>';
+const tip = (button: string) => '<mx-tooltip><span data-text>Text</span></mx-tooltip>'.replace('<span', button + '<span');
+type Case = { html: string; act: (button: HTMLElement) => Promise<void> };
+const open = async (button: HTMLElement) => { button.focus(); await userEvent.keyboard('{Enter}'); await settle(); };
+const CASES: Record<string, Case> = {
+  'Escape in a menu': { html: tip('<button id="b" popovertarget="m">B</button>') + MENU, act: async (b) => { await open(b); await userEvent.keyboard('{Escape}'); } },
+  'Enter on a menu item': { html: tip('<button id="b" popovertarget="m">B</button>') + MENU, act: async (b) => { await open(b); await userEvent.keyboard('{Enter}'); } },
+  'a press on a menu item': { html: tip('<button id="b" popovertarget="m">B</button>') + MENU, act: async (b) => { await open(b); await userEvent.click(document.querySelector('mx-menu-item')!); } },
+  'hidePopover() of a plain popover with focus in it': { html: tip('<button id="b" popovertarget="p">B</button>') + '<div id="p" popover><button autofocus>In</button></div>', act: async (b) => { await open(b); document.querySelector<HTMLElement>('#p')!.hidePopover(); } },
+  'a popover opens with its autofocus on the anchor': { html: '<button id="o" popovertarget="p">O</button><div id="p" popover>' + tip('<button id="b" autofocus>B</button>') + '</div>', act: async () => { await open(document.querySelector<HTMLElement>('#o')!); } },
+  'Escape in a dialog': { html: tip('<button id="b">B</button>') + '<dialog id="d"><button>In</button></dialog>', act: async (b) => { b.addEventListener('click', () => document.querySelector('dialog')!.showModal()); await open(b); await userEvent.keyboard('{Escape}'); } },
+};
+
+// How the tooltip shows itself: as it does now, or again after a refusal, in a
+// microtask or in a task.
+it('reads the anchor taking focus while another popover opens or closes', async () => {
+  const lines: string[] = [];
+  const own = HTMLElement.prototype.showPopover;
+  for (const how of ['as now', 'again in a microtask', 'again in a task'] as const) {
+    for (const [name, { html, act }] of Object.entries(CASES)) {
+      document.body.innerHTML = '<div style="padding: 150px">' + html + '</div>';
+      const tooltip = document.querySelector<HTMLElement>('mx-tooltip')!;
+      const popover = tooltip.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+      const slot = tooltip.shadowRoot!.querySelector<HTMLSlotElement>('slot[name]')?.name;
+      if (slot) tooltip.querySelector<HTMLElement>('[data-text]')!.slot = slot;
+      let refused = 0;
+      if (how !== 'as now') {
+        popover.showPopover = function (this: HTMLElement) {
+          try { own.call(this); } catch { refused++; (how === 'again in a task' ? (f: () => void) => setTimeout(f) : queueMicrotask)(() => { try { own.call(this); } catch { refused++; } }); }
+        } as typeof own;
+      }
+      const errors: string[] = [];
+      const onError = (e: ErrorEvent) => { e.preventDefault(); e.stopImmediatePropagation(); errors.push(e.error?.name ?? e.message); };
+      window.addEventListener('error', onError, true);
+      await commands.pointerRelease().catch(() => {});
+      await settle();
+      const b = document.querySelector<HTMLElement>('#b')!;
+      await act(b); await settle();
+      window.removeEventListener('error', onError, true);
+      lines.push(how + ' | ' + name + ' | uncaught: ' + (errors.join(', ') || 'none') + (how === 'as now' ? '' : ' | refused ' + refused) + ' | tooltip ' + (popover.matches(':popover-open') ? 'open' : 'closed') + ' | focus on the anchor ' + b.matches(':focus') + ', visible ' + b.matches(':focus-visible'));
+    }
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 120_000);

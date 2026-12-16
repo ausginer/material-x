@@ -107,7 +107,7 @@ The anchor is the first element in the default slot, one element. The subhead, t
 
 The rich tooltip takes the same anchors as the plain tooltip: one that takes focus itself, such as a `<button>`, and the package's buttons, FABs, navigation items and search bars show it on focus. A page's own element of `display: contents`, and `mx-split-button`, show it on hover, a long press or a click only.
 
-The tooltip's box is its anchor's, and the tooltip is the item of the page's flex or grid container: write an item's properties, such as `flex`, `grid-area`, `align-self`, `order` and its margins, on the tooltip, size the tooltip for a percentage size on the anchor, and put a page's `anchor-name` on the anchor.
+The tooltip's box is its anchor's, and the tooltip is the item of the page's flex or grid container: write an item's properties, such as `flex`, `grid-area`, `align-self`, `order`, its margins, and `position` and its insets, on the tooltip, size the tooltip for a percentage size on the anchor, and put a page's `anchor-name` on the anchor.
 
 ## Placement
 
@@ -116,6 +116,7 @@ The tooltip is at its anchor's bottom inline-end corner, outside it, 4px below i
 <Source code={placeSnippet} language="css" />
 
 - **Firefox misplaces a tooltip whose direction isn't the page's,** such as one in a right-to-left part of a left-to-right page, or a left-to-right part of a right-to-left page: the tooltip lands far from its anchor, often outside the window. That is Mozilla's bug 2019601, and it applies to a placement that the page gives through `impl` too. A page that is right-to-left throughout is placed right.
+- **Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip where its anchor would be without the transform. For example, in a card centred with `translate(-50%, -50%)`, the tooltip is half the card's width and half its height away from its place. Centre the card with `inset: 0` and `margin: auto` instead. If the card has no height or no width of its own, those two stretch it, so add `height: fit-content` or `width: fit-content`. With `width: fit-content`, a long text can make the card wider than it was with the transform, and a `max-width` limits that. Firefox's fault is Mozilla's bug 1993692.
 
 ## Accessibility
 

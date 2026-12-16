@@ -1,0 +1,192 @@
+Read on 2026-12-16 at 5cccabf65, on material-x/menu-docs-1, one engine at a time, from packages/material-x:
+MX_TEST_ENGINES=<engine> aube exec just test tests/menu/menu-anchor.browser.test.ts tests/chip/chip.browser.test.ts tests/button/split-button.browser.test.ts -t menu
+The first block is the three files whole, in Chromium, without -t.
+Each mutation edits tests/menu/menu-opener.ts, which was restored after each run. Other worktrees' processes ran on the machine.
+Under the two mutations of the click() rows, each block ends with the lines of the assertions' differences: "-" is expected and "+" is received. A difference that two rows share is printed once.
+
+== chromium, the three files whole
+Test Files  3 passed (3)
+Tests  188 passed (188)
+
+== chromium, no mutation
+Test Files  3 passed (3)
+Tests  22 passed | 166 skipped (188)
+
+== chromium, without the page's rule: `#opener::part(impl) { anchor-name: --opener; }` removed from ANCHOR_RULE
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:660 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:909 > mx-assist-chip menu > should open at a press, at the lower edge of the chip's part impl and its inline start
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:51 > a menu opened from mx-button > should open at a press, at the lower edge of the button's part impl and its inline start
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:51 > a menu opened from mx-icon-button > should open at a press, at the lower edge of the button's part impl and its inline start
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== chromium, without the `pointerdown` listener
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:673 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:713 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:939 > mx-assist-chip menu > should close the menu at a second press, and open it at a third
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:77 > a menu opened from mx-button > should close at a second press, and open at a third
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:77 > a menu opened from mx-icon-button > should close at a second press, and open at a third
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+Test Files  3 failed (3)
+Tests  9 failed | 13 passed | 166 skipped (188)
+
+== chromium, without the `keydown` listener
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:683 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:949 > mx-assist-chip menu > should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:83 > a menu opened from mx-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:83 > a menu opened from mx-icon-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== chromium, without the reset of the note: the last `wasOpen = false` of addMenuListeners removed
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+- true,
++ false,
+- true,
++ false,
+- true,
++ false,
+
+== chromium, `showPopover` in place of `togglePopover`
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+- false,
++ true,
+- false,
++ true,
+- false,
++ true,
+
+== firefox, no mutation
+Test Files  3 passed (3)
+Tests  22 passed | 166 skipped (188)
+
+== firefox, without the page's rule: `#opener::part(impl) { anchor-name: --opener; }` removed from ANCHOR_RULE
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:660 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:909 > mx-assist-chip menu > should open at a press, at the lower edge of the chip's part impl and its inline start
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:51 > a menu opened from mx-button > should open at a press, at the lower edge of the button's part impl and its inline start
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:51 > a menu opened from mx-icon-button > should open at a press, at the lower edge of the button's part impl and its inline start
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== firefox, without the `pointerdown` listener
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:673 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:713 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:939 > mx-assist-chip menu > should close the menu at a second press, and open it at a third
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:77 > a menu opened from mx-button > should close at a second press, and open at a third
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:77 > a menu opened from mx-icon-button > should close at a second press, and open at a third
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+Test Files  3 failed (3)
+Tests  9 failed | 13 passed | 166 skipped (188)
+
+== firefox, without the `keydown` listener
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:683 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:949 > mx-assist-chip menu > should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:83 > a menu opened from mx-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:83 > a menu opened from mx-icon-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== firefox, without the reset of the note: the last `wasOpen = false` of addMenuListeners removed
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+- true,
++ false,
+- true,
++ false,
+- true,
++ false,
+
+== firefox, `showPopover` in place of `togglePopover`
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+- false,
++ true,
+- false,
++ true,
+- false,
++ true,
+
+== webkit, no mutation
+Test Files  3 passed (3)
+Tests  22 passed | 166 skipped (188)
+
+== webkit, without the page's rule: `#opener::part(impl) { anchor-name: --opener; }` removed from ANCHOR_RULE
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:660 > mx-split-button menu > should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:909 > mx-assist-chip menu > should open at a press, at the lower edge of the chip's part impl and its inline start
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:51 > a menu opened from mx-button > should open at a press, at the lower edge of the button's part impl and its inline start
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:51 > a menu opened from mx-icon-button > should open at a press, at the lower edge of the button's part impl and its inline start
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== webkit, without the `pointerdown` listener
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:673 > mx-split-button menu > should close at a second press on the trailing button, and open at a third
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:713 > mx-split-button menu > should expand the trailing button while the menu is open, and collapse it after a second press
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:939 > mx-assist-chip menu > should close the menu at a second press, and open it at a third
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:77 > a menu opened from mx-button > should close at a second press, and open at a third
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:77 > a menu opened from mx-icon-button > should close at a second press, and open at a third
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+Test Files  3 failed (3)
+Tests  9 failed | 13 passed | 166 skipped (188)
+
+== webkit, without the `keydown` listener
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:683 > mx-split-button menu > should open at Enter after a press that begins on the trailing button with the menu open and ends away from it
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:949 > mx-assist-chip menu > should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:83 > a menu opened from mx-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:83 > a menu opened from mx-icon-button > should open at Enter after a press that begins on the button with the menu open and ends away from it
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== webkit, without the reset of the note: the last `wasOpen = false` of addMenuListeners removed
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+- true,
++ false,
+- true,
++ false,
+- true,
++ false,
+
+== webkit, `showPopover` in place of `togglePopover`
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+- false,
++ true,
+- false,
++ true,
+- false,
++ true,

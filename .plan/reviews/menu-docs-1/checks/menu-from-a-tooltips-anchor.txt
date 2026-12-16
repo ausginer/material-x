@@ -1,0 +1,77 @@
+######## chromium
+vitest run -c vitest.config.ts tests/zz-docs-proof.browser.test.ts --silent=false
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stderr | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+stdout | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+== chromium, a menu from an anchor in a tooltip
+mx-icon-button with the documented listeners | mx-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+mx-icon-button with the documented listeners | mx-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+mx-icon-button with the documented listeners | mx-rich-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+mx-icon-button with the documented listeners | mx-rich-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+a native button with popovertarget | mx-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+a native button with popovertarget | mx-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+a native button with popovertarget | mx-rich-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+a native button with popovertarget | mx-rich-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+a native button and a plain popover | mx-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+a native button and a plain popover | mx-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+a native button and a plain popover | mx-rich-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+a native button and a plain popover | mx-rich-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT Uncaught InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:01:43
+   Duration  5.80s (tests 73%, import 18%, worker 8%, setup 2%)
+
+######## firefox
+vitest run -c vitest.config.ts tests/zz-docs-proof.browser.test.ts --silent=false
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+stdout | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+== firefox, a menu from an anchor in a tooltip
+mx-icon-button with the documented listeners | mx-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed
+mx-icon-button with the documented listeners | mx-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip open
+mx-icon-button with the documented listeners | mx-rich-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip open
+mx-icon-button with the documented listeners | mx-rich-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip open
+a native button with popovertarget | mx-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip open
+a native button with popovertarget | mx-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip open
+a native button with popovertarget | mx-rich-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip open
+a native button with popovertarget | mx-rich-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip open
+a native button and a plain popover | mx-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip open
+a native button and a plain popover | mx-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: HTMLElement.showPopover: Cannot show a popover during the show or hide of another popover.
+a native button and a plain popover | mx-rich-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip open
+a native button and a plain popover | mx-rich-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: HTMLElement.showPopover: Cannot show a popover during the show or hide of another popover.
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:01:50
+   Duration  6.92s (tests 71%, import 17%, worker 9%, setup 2%)
+
+######## webkit
+vitest run -c vitest.config.ts tests/zz-docs-proof.browser.test.ts --silent=false
+ RUN  v5.1.0 /workspaces/worktrees/c/packages/material-x
+stdout | tests/zz-docs-proof.browser.test.ts:105 > an anchor in a tooltip that opens a menu, step by step
+== webkit, a menu from an anchor in a tooltip
+mx-icon-button with the documented listeners | mx-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+mx-icon-button with the documented listeners | mx-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+mx-icon-button with the documented listeners | mx-rich-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+mx-icon-button with the documented listeners | mx-rich-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+a native button with popovertarget | mx-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+a native button with popovertarget | mx-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+a native button with popovertarget | mx-rich-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+a native button with popovertarget | mx-rich-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+a native button and a plain popover | mx-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+a native button and a plain popover | mx-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+a native button and a plain popover | mx-rich-tooltip | opened by a press: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+a native button and a plain popover | mx-rich-tooltip | opened by Enter: menu open, tooltip closed | Escape: menu closed, tooltip closed, UNCAUGHT InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  07:01:59
+   Duration  5.46s (tests 71%, import 18%, worker 8%, setup 3%)
