@@ -106,3 +106,38 @@ The workflow's result is red because of the 16 rows, so the report compares the 
 - **A project that passed on 2026-12-14 fails with the new setting of the scroll bars.** Stop.
 - **The scroll bars still take space after the step.** Stop, under `RD-12` property 10.
 - **One exception:** _"should draw the hovered state layer and label in the action’s colours"_ of `rich-tooltip.spec`, in `rtl`, failed once in the triage and then passed 30 times of 30. If it fails alone, record its error and go on.
+
+## The rulings on the feature proof
+
+**Ruled 2026-12-16 by the architect, at `33986a909`,** on the coordinator's task, on the [feature proof](../reviews/safari-triage-1/feature-proof-claude.md) of #806. The [readings](checks/feature-proof-rulings.txt) are the architect's, in Chromium, with the [probes](probes/feature-proof-rulings.txt).
+
+| Finding | Ruling | #806 waits for it |
+| --- | --- | --- |
+| proof-1 | A Safari project skips a tagged row whatever its own condition. `RD-12` property 5 says so, and #650 r7 has the witness | Yes |
+| proof-2 | Both contracts hold. The four rows with a key stay, and each gets a row beside it that opens the menu by a press. #791 r2 | Yes |
+| proof-3 | As the review asks: a row that expects no change also shows that its click arrived | Yes |
+| proof-4 | `capture()` doesn't cover such a descendant, and its comment says so. #790 r2 | Yes, for the comment |
+| proof-5 | #650 r7 no longer names the row. Nothing is owed in the code | No |
+
+### The reasons
+
+- **proof-1.** The gate can't refuse the form: a false `it.skipIf` leaves nothing on the row that an engine of `verify` could read. So the Safari project itself has to skip the row. A `beforeEach` of the setup file that skips each tagged row does it for every form that the review tried, and for `{ skip: false }`. It stays beside the tag's own `skip`, which still skips the rows of today before any hook runs. Alone, the hook would be one mechanism in place of two, but it would change how all 457 rows are skipped, and Safari run 2 wouldn't read that. This replaces the plan's sentence _"Vitest then skips the tagged rows, whatever else their `describe` says"_, which holds for a `describe` and not for a row.
+- **proof-2.** #791 property 1 is about a row that needs focus, and a row that reads where focus goes after a press is about what a press does, which is its property 2. #428 and #774 ask for the press. Focus returns after a press exactly where a press focuses a native button, so a comparison with one holds in each engine, and the row isn't limited in Safari. The rows with a key stay, because in Safari they alone read a return.
+- **proof-4.** Paint containment makes the frame the containing block of its fixed descendants, and also of an absolute descendant whose containing block was outside the frame. Both move into the picture in the reading. No row is affected. Another way to cut the picture, such as `clip-path`, would have to be read in Safari first, and no row needs it.
+
+### What the implementer owes
+
+1. **The skip of proof-1,** in the setup file of the `browser` and `spec` projects, in Safari alone. The comment in `playwright-commands.ts` that tells a row to take its condition from its `describe` goes, because the rule isn't needed any more. The rows that moved to a `describe` can stay.
+   - **Witness, in Chromium with Safari simulated** as the review's [edits](../reviews/safari-triage-1/probes/mutations.txt) do it, and with the hook's own condition on Safari taken as true: each tagged row of the review's [probe](../reviews/safari-triage-1/probes/conditional-tag.browser.test.ts.txt) is skipped, and an untagged row of the same file runs. Without the hook, the four rows with their own condition fail.
+   - Without the simulation, no row is newly skipped in Chromium, Firefox or WebKit.
+2. **Four rows for proof-2,** for `mx-assist-chip`, `mx-button`, `mx-icon-button` and `mx-split-button`. Each opens the menu by a press and closes it with <kbd>Escape</kbd>. Focus is then in the element exactly when a press focuses a native `<button>` in the same engine, which `pressFocuses` reads.
+   - **Witness:** with the review's edit that gives the package's elements no focus at a press, each of the four fails in Chromium. The feature proof's recheck reads `verify` for the other two engines.
+3. **The three chip rows of proof-3.** Witness: each fails when `clickCentre` presses nothing.
+4. **The comment of `capture()`** says that a descendant positioned against a box outside the frame can be drawn in the picture at a place where the page doesn't draw it.
+5. **The status of `RD-12`'s second amendment of 2026-12-16,** and the report.
+
+### Safari
+
+**No Safari run is owed, and the two in reserve stay.** Run 2 read `5db52f674`. The hook does nothing for an untagged row, and each tagged row of today is skipped before it, so run 2 still stands for every row that these points don't change. The four new rows and the three chip rows have no reading in Safari on this head. The first scheduled run after the merge gives it, on a Monday at 05:00 UTC. For the new rows, some parts are read in Safari: a press focuses neither a native button nor an `mx-button`, and a menu that a press on a native button opened leaves focus on the page. A press on the assist chip isn't. If one of these rows fails there, its finding comes back.
+
+**Stop and report to the architect** if the work changes which of today's rows a Safari project skips, or changes the setup file in another way that Safari would run before an untagged row. Then one run of the reserve would be needed.
