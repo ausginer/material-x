@@ -1,0 +1,21 @@
+
+import { serveSite } from '<worktree>/packages/site/tests/support/serve.ts';
+import { launchBrowser, DIST } from '<worktree>/packages/site/tests/support/site.ts';
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+const out=(k:string,v:unknown)=>console.log(k, JSON.stringify(v));
+const open=async(path:string,o:any={})=>{const c=await browser.newContext({viewport:{width:1280,height:900},deviceScaleFactor:1,...o});const p=await c.newPage();p.on('pageerror',e=>out('PAGEERROR '+path,e.message));await p.goto(server.url+path);await p.waitForFunction(()=>customElements.get('mx-link-tabs')&&customElements.get('mx-tooltip'));await p.waitForTimeout(300);return p;};
+const sel=(p:any)=>p.evaluate(()=>{const band=[64,innerHeight*0.25];return {tab:[...document.querySelectorAll('.section-bar mx-link-tab')].filter((t:any)=>t.selected).map(t=>t.textContent!.trim()).join(), y:scrollY, max:document.documentElement.scrollHeight-innerHeight, inBand:[...document.querySelectorAll('.component-section')].filter(s=>{const r=s.getBoundingClientRect();return r.top<band[1]!&&r.bottom>band[0]!}).map(s=>s.id+':'+Math.round(s.getBoundingClientRect().top))}});
+{ // section bar
+ const p=await open('components/buttons/');
+ out('load',await sel(p));
+ const top=(id:string)=>p.evaluate((i:string)=>document.getElementById(i)!.getBoundingClientRect().top+scrollY,id);
+ const t=await top('tokens');
+ const go=async(y:number)=>{await p.evaluate((v:number)=>scrollTo({top:v,behavior:'instant'}),y);await p.waitForTimeout(250);return sel(p)};
+ out('tokens heading 150px from top', await go(t-150));
+ out('scrolled back 150px (heading at 300)', await go(t-300));
+ out('scrolled back 300 (heading 450)', await go(t-450));
+ out('back',await go(t-450)); for (const id of ['variants','tokens','variants','accessibility','playground']) { await p.locator('.section-bar mx-link-tab[href="#'+id+'"]').click(); await p.waitForTimeout(700); out('press '+id, await sel(p)); }
+ await p.context().close();
+  for (const h of ['tokens','accessibility']) { const q=await open('components/buttons/#'+h); await q.waitForTimeout(400); out('load #'+h, await sel(q)); await q.context().close(); }
+}
+await browser.close(); await server.close();
