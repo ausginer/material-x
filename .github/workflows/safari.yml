@@ -78,14 +78,6 @@ jobs:
           value="$(defaults read com.apple.universalaccess reduceMotion)"
           echo "reduceMotion: $value"
           [ "$value" = 0 ]
-      # Temporary, for one run: the setup file's error while scroll bars take
-      # space.
-      - name: One file before the scroll bars' setting
-        continue-on-error: true
-        run: |
-          defaults read -g AppleShowScrollBars || true
-          aube exec -- just _test-builds
-          MX_TEST_ENGINES=safari aube exec vitest run --project browser/box-quad/safari packages/box-quad/tests/api.browser.test.ts
       # Scroll bars take no space in a page then, as in the other engines that
       # the tests run (`repo:RD-12` property 10). Safari reads the setting when it
       # starts. It may not be running, and Safari's setup file checks the result.
