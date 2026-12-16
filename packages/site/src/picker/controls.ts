@@ -8,19 +8,14 @@ import '@ydinjs/material-x/button-group/connected-button-group.js';
 import '@ydinjs/material-x/button/switch-button.js';
 import '@ydinjs/material-x/switch/switch.js';
 import { bindSchemeControl } from '../theme/scheme-switch.ts';
-import type { ColorPair } from '../theme/schemes.ts';
 import {
   SEEDS,
   STARTING_SEED,
   STARTING_VARIANT,
-  THEME_KEY,
   VARIANTS,
 } from '../theme/seeds.ts';
 
 export type Selection = Readonly<{ seed: string; variant: string }>;
-
-export type StoredTheme = Selection &
-  Readonly<{ version: string; colors: Readonly<Record<string, ColorPair>> }>;
 
 /** The starting selection, which is the default theme's. */
 export const STARTING_SELECTION: Selection = {
@@ -28,30 +23,18 @@ export const STARTING_SELECTION: Selection = {
   variant: STARTING_VARIANT,
 };
 
+const { seed: pageSeed, variant: pageVariant } =
+  document.documentElement.dataset;
+
 /**
- * The stored entry, which the head's script has checked and applied, when its
- * seed and variant are the picker's. Otherwise `null`.
+ * The selection of the theme that the head's script applied to the page, until
+ * `picker.ts` reads the stored one.
  */
-export function readStoredTheme(): StoredTheme | null {
-  try {
-    const entry = JSON.parse(
-      localStorage.getItem(THEME_KEY) ?? 'null',
-    ) as StoredTheme | null;
-
-    return SEEDS.some(({ id }) => id === entry?.seed) &&
-      VARIANTS.some(({ id }) => id === entry?.variant)
-      ? entry
-      : null;
-  } catch {
-    // Without storage, or with an entry that isn't a theme, the page has the
-    // default theme.
-    return null;
-  }
-}
-
-/** The selection that the page loads with, until `picker.ts` checks it. */
 export const initialSelection: Selection =
-  readStoredTheme() ?? STARTING_SELECTION;
+  SEEDS.some(({ id }) => id === pageSeed) &&
+  VARIANTS.some(({ id }) => id === pageVariant)
+    ? { seed: pageSeed!, variant: pageVariant! }
+    : STARTING_SELECTION;
 
 export const selection: Signal<Selection> = signal(initialSelection);
 

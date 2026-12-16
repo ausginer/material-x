@@ -10,6 +10,7 @@ import type { Browser, BrowserContextOptions, Page } from 'playwright';
 import { PNG } from 'pngjs';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import theme from '../../material-theme.json' with { type: 'json' };
+import { SCHEME_KEY } from '../../src/theme/apply-stored-scheme.ts';
 import type { ColorPair, Schemes } from '../../src/theme/schemes.ts';
 import {
   schemeKey,
@@ -1412,6 +1413,119 @@ describe("PK12: Home's bar", () => {
     }
   }
 
+  /**
+   * Loads Home with `stored`, or with no theme, while another tab stores
+   * Coral with `otherVariant` and the dark choice. The other tab stores them
+   * between the head's script and the bar's, so the modules run later too.
+   */
+  const expectPageSelection = async (
+    stored: readonly [seed: string, variant: string] | null,
+    otherVariant: string,
+  ): Promise<void> => {
+    const [seed, variant] = stored ?? [STARTING_SEED, STARTING_VARIANT];
+    const otherEntry = entryOf('coral', otherVariant);
+    const isOtherStored = Promise.withResolvers<null>();
+    const held = await serveSite(DIST, undefined, {
+      splitPage: (html) => [html.indexOf('<section class="recolour"')],
+      pause: async (part) => {
+        if (part === 0) {
+          await isOtherStored.promise;
+        }
+      },
+    });
+
+    try {
+      const home = await openPage(browser, {
+        viewport: { width: 1280, height: 900 },
+        colorScheme: 'light',
+      });
+
+      await withPage(home, async (page) => {
+        await refuseOtherOrigins(page.context(), held.url);
+        await recordFrames(page);
+
+        if (stored) {
+          await page.addInitScript(
+            ([key, value]) => {
+              localStorage.setItem(key, value);
+            },
+            [THEME_KEY, entryOf(seed, variant)] as const,
+          );
+        }
+
+        // No module arrives until a frame has drawn the controls.
+        await page.route('**/*.js', async (route) => {
+          await page.waitForFunction(() => window.__frames!.length > 0);
+          await route.fallback();
+        });
+        await page.goto(held.url, { waitUntil: 'commit' });
+        await page.waitForFunction(() => document.querySelector('main'));
+        await expect(page.locator(BAR).count()).resolves.toBe(0);
+
+        const other = await page.context().newPage();
+
+        // Any document of the origin shares the storage, and this one makes no
+        // request that the row counts.
+        await other.goto(`${held.url}llms.txt`);
+        await other.evaluate(
+          ([themeKey, theirTheme, schemeKeyName]) => {
+            localStorage.setItem(themeKey, theirTheme);
+            localStorage.setItem(schemeKeyName, 'dark');
+          },
+          [THEME_KEY, otherEntry, SCHEME_KEY] as const,
+        );
+        await other.close();
+        isOtherStored.resolve(null);
+
+        await waitForChrome(page);
+        await page.waitForFunction(() =>
+          window.__frames!.some(({ isDefined }) => isDefined),
+        );
+        await page.waitForTimeout(500);
+
+        const frame: Omit<Frame, 'isDefined'> = {
+          seeds: [seed],
+          variants: [variant],
+          schemes: ['light'],
+          texts: [
+            `${SEEDS.find(({ id }) => id === seed)!.hex} · ${VARIANTS.find(({ id }) => id === variant)!.label}`,
+          ],
+          animations: [],
+        };
+
+        await expect(readFrames(page)).resolves.toEqual([
+          { isDefined: false, ...frame },
+          { isDefined: true, ...frame },
+        ]);
+        await expect(readColors(page)).resolves.toEqual(
+          expectedColors(schemeOf(seed, variant), 'light'),
+        );
+        await expect(readEntry(page)).resolves.toBe(otherEntry);
+        await expect(
+          page.evaluate((key) => localStorage.getItem(key), SCHEME_KEY),
+        ).resolves.toBe('dark');
+        expect(held.requests.filter(isPickerFile)).toEqual([]);
+
+        await page.locator(`${BAR} input[value="coral"]`).click();
+        await expect
+          .poll(() => readColors(page))
+          .toEqual(expectedColors(schemeOf('coral', variant), 'light'));
+        await expect(readEntry(page)).resolves.toBe(entryOf('coral', variant));
+      });
+    } finally {
+      await held.close();
+    }
+  };
+
+  for (const [name, stored, otherVariant] of [
+    ['a stored theme', ['violet', 'vibrant'], 'expressive'],
+    ['no stored theme', null, STARTING_VARIANT],
+  ] as const) {
+    it(`should show the page's selection and scheme when another tab stores its own while Home loads with ${name}, and pick that tab's seed with one press`, async () => {
+      await expectPageSelection(stored, otherVariant);
+    });
+  }
+
   it('should draw the check on the selected swatch alone', async () => {
     await withPage(await open({ path: '' }), async (page) => {
       const whites = await Promise.all(
@@ -1453,5 +1567,22 @@ describe('HM9: the recolour bar loads nothing before its first change', () => {
         .toEqual(expectedColors(schemeOf('blue', STARTING_VARIANT), 'light'));
       expect(readRequests()).toBe(2);
     });
+  });
+
+  it('should request neither with a stored theme', async () => {
+    const start = server.requests.length;
+
+    await withPage(
+      await open({ path: '', entry: entryOf('violet', 'vibrant') }),
+      async (page) => {
+        await page.waitForLoadState('networkidle');
+
+        await expect(readControlsOf(page, BAR)).resolves.toMatchObject({
+          seed: 'violet',
+          variant: 'vibrant',
+        });
+        expect(server.requests.slice(start).filter(isPickerFile)).toEqual([]);
+      },
+    );
   });
 });

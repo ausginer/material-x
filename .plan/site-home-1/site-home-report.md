@@ -73,14 +73,34 @@ Repaired on 2026-12-16. The [feature proof](../reviews/site-home-1/feature-proof
 
 - **`reviewer-2`, a seed pressed before the upgrade, is a pick.** Home's entry reads the pressed seed, makes it the selection with the variant in effect, and loads the picker, as a press after the upgrade does.
 - **`reviewer-1`, the state that the browser restores, is kept out.** The radios of the controls have `autocomplete="off"`, which `RD-184` leaves to the implementer. HTML doesn't allow it on a radio, and a comment says why it is there.
-- **How the entry tells a press from the stored seed.** The bar's inline script now writes the stored seed as the radios' `checked` attribute, where it set the property of one. A radio that is checked without the attribute is the visitor's. The prototype compared the checked seed with the stored one instead. In that form, a theme that another tab stores while Home loads would count as a press. No row reads that case.
+- **How the entry tells a press from the stored seed.** The bar's inline script now writes the stored seed as the radios' `checked` attribute, where it set the property of one. A radio that is checked without the attribute is the visitor's. The prototype compared the checked seed with the stored one instead. In that form, a theme that another tab stores while Home loads would count as a press. No row reads that case. _(Dated 2026-12-16: [the repair below](#the-rechecks-findings) replaces this form, and PK12 now reads the case.)_
 - **PK12 has five rows more:** the press before the upgrade, and the step back and the reload, each after Coral and after the starting seed was picked elsewhere. Each reads the seeds of every frame, in order.
 - **`reviewer-3`: CC5 selects each tab of each card** and reads the snippet that the card then shows. A script selects the tab, because at 320px the window's fixed navigation bar can cover it, and Playwright doesn't scroll to an element that is in the window. CC1 presses the tabs.
 - **The architect's probe** gives the right state in its 13 cases in each of Chromium, Firefox and WebKit on this build, with the arrow key, and with an early press on a variant and on the _Dark_ switch, which does nothing.
 
 **The witnesses** of PK12's three new cases and CC5's second one, the review's R5, fail their rows in the three engines. One reading differs from the rulings. With the restored state let through, more cases fail than those that they name: Firefox also fails after Coral, after a step back and after a reload, and WebKit after Coral and a step back. The stored seed is now an attribute, which doesn't take the mark from a restored radio.
 
+## The recheck's findings
+
+Repaired on 2026-12-16. The [recheck](../reviews/site-home-1/recheck-claude.md) read `3aed48553`, and [`repo:RD-186`](../decisions/RD-186.md) and the [rulings](site-home-plan.md#rulings-on-the-rechecks-findings-2026-12-16) say what is owed. The branch merged `origin/main` at `df988287b`, which has #779. The readings are in [`other-tab-repair.txt`](checks/other-tab-repair.txt).
+
+- **`reviewer-5`: the bar shows the page's theme.** The head's script writes the seed and the variant of the theme that it applies to the root, as `data-seed` and `data-variant`. The bar's inline script and `controls.ts` read them there, and neither reads storage. `picker.ts` alone still reads the stored theme, when it loads, which `RD-186` property 4 asks of the palette icon.
+- **A press is a seed other than the page's.** Home's entry compares the marked seed with the page's selection, so the `checked` attribute no longer tells them apart, and the bar's script sets the radio's property.
+- **The bar's script has a new name,** `showPageSelection` in `picker/show-page-selection.ts`. It was `showStoredSelection`.
+- **PK12 has two rows more,** with Violet _Vibrant_ stored and with nothing stored. Home's HTML stops before the bar until the other tab has stored Coral and the dark choice. That tab is a page of the same origin whose script writes the entry that the picker writes, so it makes no request that the row counts.
+- **`reviewer-6`: HM9 has a row more,** Home with a stored theme and no change.
+- **The architect's probe** gives the state that `RD-186` asks for in each of its cases in Chromium, Firefox and WebKit.
+
+**The witnesses** of PK12, HM9 and SR1, whose files the repair changes, fail their rows in the three engines, with five new ones. Two readings differ from the rulings:
+
+- **The modules reading the stored theme, with nothing stored:** the row fails on the stored entry, not on the frames. Green is marked and the modules have Coral, so the entry takes Green for a press. The case with Violet fails on the frames.
+- **R6 has another form,** because the bar's script now sets the property itself. The witness has the entry take each marked seed without the attribute for a press.
+
+**Open, for the architect: the first press on the bar's _Dark_ switch gives the page the other tab's theme.** Home is green, and another tab has stored Coral while it loaded. The first press on _Dark_ turns the page dark, and then Coral, with the bar, in the three engines ([output](checks/other-tab-repair.txt), section 6). Any first change in the bar loads the picker, which then reads the stored theme unless a seed or a variant was picked. A press on a variant keeps Green. `RD-186` names the palette icon alone for this, in property 4, and its property 1 holds only until the visitor changes the scheme, so it doesn't say which is right. The code is as it was, and no row reads the case.
+
 ## Rows
+
+On 2026-12-16, after the repair of the recheck's findings, `picker.node.test.ts` passed whole in the three engines, with 55 rows in each, and its three new rows passed 10 runs of 10 in each. Chromium's suite passed whole in its first run: 465 rows in 15 files ([output](checks/other-tab-repair.txt)).
 
 On 2026-12-16, after the repair of the feature proof's findings, `picker.node.test.ts` and `code-card.node.test.ts` passed whole in the three engines, 66 rows, and PK12's five new rows passed 50 runs of 50 in each ([output](checks/early-pick.txt)). Chromium's suite passed whole in its second run: 462 rows in 15 files. In its first, three rows ran into their limit of 30 s: G4 on `404.html`, RM11's search, and PL-7's serialization with the network available. The repair changes nothing that they read, and the cause wasn't found.
 
@@ -122,7 +142,7 @@ Each mutation was written into the source, the site built, the row run in Chromi
 
 HM1's, PK12's five and HM2's three ran on 2026-12-16, after the repairs, and the others on 2026-12-15. HM1's and PK12's last ran in the three engines.
 
-After the repair of the feature proof's findings, the witnesses of PK12, CC5, HM9 and SR1, whose files it changes, ran again in the three engines, with four new ones. Each failed its row ([output](checks/early-pick.txt), section 4). `witnesses.txt` keeps the earlier runs of these rows.
+After the repair of the feature proof's findings, the witnesses of PK12, CC5, HM9 and SR1, whose files it changes, ran again in the three engines, with four new ones. Each failed its row ([output](checks/early-pick.txt), section 4). `witnesses.txt` keeps the earlier runs of these rows. After the repair of the recheck's findings, those of PK12, HM9 and SR1 ran once more in the three engines, with five new ones, and each failed its row ([output](checks/other-tab-repair.txt), section 4).
 
 Two of the plan's witnesses differ in form. SR1's script draws the links on the first move of the pointer, because the snapshot refuses a page that a script changes as it loads. HM11's surface is the page's `background`.
 
@@ -147,6 +167,8 @@ Raw and gzipped bytes ([output](checks/measure.txt)). The JavaScript is what the
 | `/get-started/` | 213,604 / 14,921 | 481,097 / 32,803 | 92,920 / 25,903 | 115,655 / 34,817 |
 
 After the repair of the feature proof's findings, on `main` at `6cda2cc2c`, Home's HTML is 506,762 / 34,197 and its JavaScript 129,634 / 39,639. Get started's are 481,353 / 32,937 and 115,655 / 34,833.
+
+After the repair of the recheck's findings, on `main` at `df988287b`, Home's HTML is 507,161 / 34,277 and its JavaScript 130,656 / 39,925. Get started's are 481,889 / 33,078 and 116,733 / 35,166. Most of the growth is #779's search view, which every page loads.
 
 Home also loads its own CSS file. Its two files are 21,492 / 5,797, where the one was 4,510 / 872.
 

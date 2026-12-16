@@ -1,0 +1,366 @@
+# The implementer's readings of the repair of the recheck's reviewer-5 and reviewer-6 (repo:RD-186,
+# PK12's fourth amendment, HM9), 2026-12-16, on the branch with origin/main at df988287b merged.
+# Commands run from packages/site, the witnesses from the repository's root. MX_STAR_COUNT is empty.
+
+# 1. picker.node.test.ts, whole, in the three engines, 55 rows an engine:
+# MX_TEST_ENGINES=chromium,firefox,webkit aube exec -- vitest run -c vitest.config.ts tests/rows/picker.node.test.ts
+ Test Files  3 passed (3)
+      Tests  165 passed (165)
+   Duration  178.95s (tests 99%, import 1%)
+
+# 2. PK12's two new rows and HM9's new one with `repeats: 9`, so 10 runs of each an engine:
+# MX_TEST_ENGINES=chromium,firefox,webkit aube exec -- vitest run -c vitest.config.ts --testTimeout=300000 -t 'another tab stores|neither with a stored' tests/rows/picker.node.test.ts
+ Test Files  3 passed (3)
+      Tests  9 passed | 156 skipped (165)
+   Duration  150.72s (tests 98%, import 1%)
+
+# 3. Chromium's suite, its first run:
+# MX_TEST_ENGINES=chromium aube exec -- vitest run -c vitest.config.ts
+ Test Files  15 passed (15)
+      Tests  465 passed (465)
+   Duration  224.79s (tests 97%, import 3%)
+
+# 4. The witnesses of PK12, HM9 and SR1, whose files the repair changes, in the three engines.
+# "|rows|" is Chromium.
+# MX_TEST_ENGINES=chromium,firefox,webkit node .plan/site-home-1/checks/witnesses.ts <PK12:|HM9:|SR1:>
+== PK12: the stored selection shown by the entry, not at the first frame
+exit 1; Tests  36 failed | 6 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1046 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1195 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1220 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1262 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1529 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1046 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1195 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1220 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1262 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1529 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows| tests/rows/picker.node.test.ts:1046 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1195 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1220 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1262 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1529 > PK12: Home's bar > should draw the check on the selected swatch alone
+== PK12: the bar's controls displayed before the script after them has run
+exit 1; Tests  8 failed | 34 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1220 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1262 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1220 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1195 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1220 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+== PK12: the bar's script without its write of the marker attribute
+exit 1; Tests  3 failed | 39 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1195 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1195 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1195 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+== PK12: the bar's switch not bound to the scheme choice
+exit 1; Tests  6 failed | 36 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1046 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1069 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1046 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1069 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows| tests/rows/picker.node.test.ts:1046 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1069 > PK12: Home's bar > should show a change in the popover in the bar
+== PK12: the module that binds the bar's controls showing the starting selection for two frames
+exit 1; Tests  10 failed | 32 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1262 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1262 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1195 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1262 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+== PK12: the module that binds the bar's controls not reading the pressed seed
+exit 1; Tests  3 failed | 39 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== PK12: the pressed seed shown, but the picker not loaded for it
+exit 1; Tests  3 failed | 39 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1288 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== PK12: the state that the browser restores to the bar's radios let through
+exit 1; Tests  5 failed | 37 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1410 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+== PK12: the bar's inline script reading the stored theme
+exit 1; Tests  6 failed | 36 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+== PK12: the modules reading the stored theme
+exit 1; Tests  6 failed | 36 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+== PK12: a checked seed taken for a pick when it differs from the stored one
+exit 1; Tests  6 failed | 36 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+== PK12: the bar's inline script reading the stored light or dark choice
+exit 1; Tests  6 failed | 36 passed | 1283 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+== HM9: the picker's module imported at the top of Home's entry
+exit 1; Tests  6 failed | 1319 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1555 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1572 > HM9: the recolour bar loads nothing before its first change > should request neither with a stored theme
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1555 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1572 > HM9: the recolour bar loads nothing before its first change > should request neither with a stored theme
+FAIL  |rows| tests/rows/picker.node.test.ts:1555 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+FAIL  |rows| tests/rows/picker.node.test.ts:1572 > HM9: the recolour bar loads nothing before its first change > should request neither with a stored theme
+== HM9: a stored seed that the inline script marks taken for a pick
+exit 1; Tests  3 failed | 3 passed | 1319 skipped (1325)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1572 > HM9: the recolour bar loads nothing before its first change > should request neither with a stored theme
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1572 > HM9: the recolour bar loads nothing before its first change > should request neither with a stored theme
+FAIL  |rows| tests/rows/picker.node.test.ts:1572 > HM9: the recolour bar loads nothing before its first change > should request neither with a stored theme
+== SR1: the teaser's issue links drawn by a script
+exit 1; Tests  3 failed | 3 passed | 1319 skipped (1325)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:926 > SR1: links before the script > should have Home's links with scripts disabled
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:926 > SR1: links before the script > should have Home's links with scripts disabled
+FAIL  |rows| tests/rows/home.node.test.ts:926 > SR1: links before the script > should have Home's links with scripts disabled
+
+# 5. The assertion that each of the five new witnesses fails, in Chromium, with the runner of 4 and
+# its assertions printed. In picker.node.test.ts, line 1496 reads the frames, 1503 the stored entry,
+# and 1584 HM9's requests.
+== PK12: the bar's inline script reading the stored theme
+exit 1; Tests  2 failed | 12 passed | 451 skipped (465)
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+AssertionError: expected [ { isDefined: false, …(5) }, …(3) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+ ❯ tests/rows/picker.node.test.ts:1496:39
+ ❯ tests/rows/picker.node.test.ts:1525:7
+AssertionError: expected [ { isDefined: false, …(5) }, …(3) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+ ❯ tests/rows/picker.node.test.ts:1496:39
+ ❯ tests/rows/picker.node.test.ts:1525:7
+== PK12: the modules reading the stored theme
+exit 1; Tests  2 failed | 12 passed | 451 skipped (465)
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+AssertionError: expected [ { isDefined: false, …(5) }, …(3) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+ ❯ tests/rows/picker.node.test.ts:1496:39
+ ❯ tests/rows/picker.node.test.ts:1525:7
+AssertionError: expected null to be '{"version":"f66e0f720104","seed":"cor…' // Object.is equality
+ ❯ tests/rows/picker.node.test.ts:1503:38
+ ❯ tests/rows/picker.node.test.ts:1525:7
+== PK12: a checked seed taken for a pick when it differs from the stored one
+exit 1; Tests  2 failed | 12 passed | 451 skipped (465)
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+AssertionError: expected '{"version":"f66e0f720104","seed":"vio…' to be '{"version":"f66e0f720104","seed":"cor…' // Object.is equality
+ ❯ tests/rows/picker.node.test.ts:1503:38
+ ❯ tests/rows/picker.node.test.ts:1525:7
+AssertionError: expected null to be '{"version":"f66e0f720104","seed":"cor…' // Object.is equality
+ ❯ tests/rows/picker.node.test.ts:1503:38
+ ❯ tests/rows/picker.node.test.ts:1525:7
+== PK12: the bar's inline script reading the stored light or dark choice
+exit 1; Tests  2 failed | 12 passed | 451 skipped (465)
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1524 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+AssertionError: expected [ { isDefined: false, …(5) }, …(1) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+ ❯ tests/rows/picker.node.test.ts:1496:39
+ ❯ tests/rows/picker.node.test.ts:1525:7
+AssertionError: expected [ { isDefined: false, …(5) }, …(1) ] to deeply equal [ { isDefined: false, …(5) }, …(1) ]
+ ❯ tests/rows/picker.node.test.ts:1496:39
+ ❯ tests/rows/picker.node.test.ts:1525:7
+== HM9: a stored seed that the inline script marks taken for a pick
+exit 1; Tests  1 failed | 1 passed | 463 skipped (465)
+FAIL  |rows| tests/rows/picker.node.test.ts:1572 > HM9: the recolour bar loads nothing before its first change > should request neither with a stored theme
+AssertionError: expected [ '_astro/picker.M-C2rOyK.js', …(1) ] to deeply equal []
+ ❯ tests/rows/picker.node.test.ts:1584:67
+ ❯ tests/rows/picker.node.test.ts:1575:5
+
+# 6. The architect's probe, probes/other-tab.ts.txt, on this build, with two cases added for this
+# reading: Coral stored by the other tab, then a press in the bar on the Dark switch, and on the
+# variant Vibrant. WebKit's output is Chromium's, line for line. Firefox's lacks three lines: a
+# frame between a press and the page's new colours, which it didn't draw.
+# SITE_ENGINE=<engine> node <the probe> <a copy of dist> repaired
+chromium repaired nothing stored, Coral stored before the modules -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then .recolour input[value="coral"] -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired nothing stored, Coral stored before the modules -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then mx-icon-button.palette -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired nothing stored, Coral stored before the modules -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then reload -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired Coral stored, reset before the modules -> stored no theme, no scheme ; picker and schemes requested: 0
+chromium repaired       before | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired    then .recolour input[value="green"] -> stored no theme, no scheme ; picker and schemes requested: 2
+chromium repaired       before | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired Violet Vibrant stored, Coral stored before the modules -> stored coral/vibrant, no scheme ; picker and schemes requested: 0
+chromium repaired       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+chromium repaired       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+chromium repaired nothing stored, Coral stored before the modules -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+chromium repaired nothing stored, Coral stored before the modules -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then .recolour mx-switch-button[value="vibrant"] -> stored green/vibrant, no scheme ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Vibrant | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Vibrant | switch light | page light-dark(#3f6900, #8adc00) | light dark
+chromium repaired light, dark stored before the modules -> stored no theme, dark ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then .recolour mx-switch -> stored no theme, dark ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired dark stored, light chosen before the modules -> stored no theme, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired    then .recolour mx-switch -> stored no theme, no scheme ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then .recolour input[value="coral"] -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then mx-icon-button.palette -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then reload -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired Coral stored, reset before the bar -> stored no theme, no scheme ; picker and schemes requested: 0
+chromium repaired       before | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired    then .recolour input[value="green"] -> stored no theme, no scheme ; picker and schemes requested: 2
+chromium repaired       before | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#904b3e, #ffb4a6) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired Violet Vibrant stored, Coral stored before the bar -> stored coral/vibrant, no scheme ; picker and schemes requested: 0
+chromium repaired       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+chromium repaired       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+chromium repaired nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then .recolour mx-switch -> stored coral/tonal-spot, dark ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired       after  | coral | #F0553C · Tonal spot | switch dark | page light-dark(#904b3e, #ffb4a6) | dark
+chromium repaired nothing stored, Coral stored before the bar -> stored coral/tonal-spot, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then .recolour mx-switch-button[value="vibrant"] -> stored green/vibrant, no scheme ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Vibrant | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Vibrant | switch light | page light-dark(#3f6900, #8adc00) | light dark
+chromium repaired light, dark stored before the bar -> stored no theme, dark ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired    then .recolour mx-switch -> stored no theme, dark ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired dark stored, light chosen before the bar -> stored no theme, no scheme ; picker and schemes requested: 0
+chromium repaired       before | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired    then .recolour mx-switch -> stored no theme, no scheme ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+chromium repaired       after  | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired Blue pressed early, Violet Vibrant stored before the modules -> stored blue/tonal-spot, no scheme ; picker and schemes requested: 2
+chromium repaired       before | green | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       before | blue | #63A002 · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | blue | #2F6BFF · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+chromium repaired       after  | blue | #2F6BFF · Tonal spot | switch light | page light-dark(#4c5c92, #b5c4ff) | light dark
+chromium repaired Violet Vibrant stored, Blue pressed early -> stored blue/vibrant, no scheme ; picker and schemes requested: 2
+chromium repaired       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+chromium repaired       before | blue | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+chromium repaired       after  | blue | #2F6BFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+chromium repaired       after  | blue | #2F6BFF · Vibrant | switch light | page light-dark(#0051e0, #b5c4ff) | light dark
+chromium repaired Violet Vibrant stored, nothing pressed -> stored violet/vibrant, no scheme ; picker and schemes requested: 0
+chromium repaired       before | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+chromium repaired       after  | violet | #8A4DFF · Vibrant | switch light | page light-dark(#750cff, #d2bcff) | light dark
+
+== Firefox's differences from Chromium's
+7d6
+< E repaired       after  | coral | #F0553C · Tonal spot | switch light | page light-dark(#4c662b, #b1d18a) | light dark
+101d99
+< E repaired       after  | green | #63A002 · Tonal spot | switch dark | page light-dark(#4c662b, #b1d18a) | dark
+109d106
+< E repaired       after  | green | #63A002 · Vibrant | switch light | page light-dark(#4c662b, #b1d18a) | light dark

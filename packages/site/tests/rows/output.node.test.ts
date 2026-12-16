@@ -48,7 +48,7 @@ describe('G2: no client runtime', () => {
       // (`repo:RD-162` property 8).
       const isSpec = path.startsWith('spec/');
       // Home and Get started load their own (`repo:RD-173`), and Home shows
-      // the stored selection in its recolour bar with an inline script
+      // the page's selection in its recolour bar with an inline script
       // (`repo:RD-170` property 9).
       const isHome = path === 'index.html';
       const isGetStarted = path === 'get-started/index.html';

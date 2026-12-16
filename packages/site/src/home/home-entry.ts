@@ -9,15 +9,16 @@ import { loadPicker } from '../picker/load-picker.ts';
 
 const bar = document.querySelector<HTMLElement>('.recolour')!;
 // The seeds are native radios, so they answer a press before this module runs.
-// The page's HTML and its inline script check a radio by its `checked`
-// attribute alone, and the browser restores none, so a radio that is checked
-// without the attribute is the visitor's pick (`repo:RD-184`).
-const picked = bar.querySelector<HTMLInputElement>(
-  '.seeds input:checked:not([checked])',
-);
+// The bar's inline script marks the seed of the page's theme, and the browser
+// restores no mark, so another marked seed is the visitor's pick
+// (`repo:RD-184`).
+const { value: seed } = bar.querySelector<HTMLInputElement>(
+  '.seeds input:checked',
+)!;
+const { seed: pageSeed, variant } = selection.value;
 
-if (picked) {
-  selection.value = { seed: picked.value, variant: selection.value.variant };
+if (seed !== pageSeed) {
+  selection.value = { seed, variant };
   void loadPicker();
 }
 

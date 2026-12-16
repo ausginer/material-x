@@ -232,7 +232,7 @@ const MUTATIONS: readonly Mutation[] = [
     rows: 'PK12:',
     edits: [
       [
-        'src/picker/show-stored-selection.ts',
+        'src/picker/show-page-selection.ts',
         "    control.setAttribute(marker, [...states].join(' '));\n",
         '',
       ],
@@ -264,7 +264,7 @@ const MUTATIONS: readonly Mutation[] = [
     name: "PK12: the module that binds the bar's controls not reading the pressed seed",
     rows: 'PK12:',
     edits: [
-      ['src/home/home-entry.ts', 'if (picked) {', 'if (picked && !bar) {'],
+      ['src/home/home-entry.ts', 'if (seed !== pageSeed) {', 'if (!bar) {'],
     ],
   },
   {
@@ -273,8 +273,8 @@ const MUTATIONS: readonly Mutation[] = [
     edits: [
       [
         'src/home/home-entry.ts',
-        'variant: selection.value.variant };\n  void loadPicker();',
-        'variant: selection.value.variant };',
+        'selection.value = { seed, variant };\n  void loadPicker();',
+        'selection.value = { seed, variant };',
       ],
     ],
   },
@@ -283,6 +283,61 @@ const MUTATIONS: readonly Mutation[] = [
     rows: 'PK12:',
     edits: [
       ['src/picker/ThemeControls.astro', '          autocomplete="off"\n', ''],
+    ],
+  },
+  {
+    name: "PK12: the bar's inline script reading the stored theme",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/show-page-selection.ts',
+        'const { scheme, seed, variant } = document.documentElement.dataset;',
+        "const { scheme } = document.documentElement.dataset;\n  const { seed, variant } = JSON.parse(localStorage.getItem('mx-site-theme') ?? '{}');",
+      ],
+    ],
+  },
+  {
+    name: 'PK12: the modules reading the stored theme',
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/controls.ts',
+        'const { seed: pageSeed, variant: pageVariant } =\n  document.documentElement.dataset;',
+        "const { seed: pageSeed, variant: pageVariant } =\n  JSON.parse(localStorage.getItem('mx-site-theme') ?? '{}');",
+      ],
+    ],
+  },
+  {
+    name: 'PK12: a checked seed taken for a pick when it differs from the stored one',
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'if (seed !== pageSeed) {',
+        "if (seed !== (JSON.parse(localStorage.getItem('mx-site-theme') ?? '{}').seed ?? 'green')) {",
+      ],
+    ],
+  },
+  {
+    name: "PK12: the bar's inline script reading the stored light or dark choice",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/picker/show-page-selection.ts',
+        'const { scheme, seed, variant } = document.documentElement.dataset;',
+        "const { seed, variant } = document.documentElement.dataset;\n  const scheme = localStorage.getItem('mx-site-scheme');",
+      ],
+    ],
+  },
+  {
+    name: 'HM9: a stored seed that the inline script marks taken for a pick',
+    rows: 'HM9:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'if (seed !== pageSeed) {',
+        "if (bar.querySelector('.seeds input:checked:not([checked])')) {",
+      ],
     ],
   },
   {

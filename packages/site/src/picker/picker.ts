@@ -4,32 +4,54 @@
  */
 import { effect } from '@preact/signals-core';
 import shapeCSS from '@ydinjs/material-x/shape/cookie-9-sided.css?inline';
-import type { Schemes } from '../theme/schemes.ts';
+import type { ColorPair, Schemes } from '../theme/schemes.ts';
 import {
   schemeKey,
+  SEEDS,
   STARTING_SEED,
   STARTING_VARIANT,
   THEME_KEY,
+  VARIANTS,
 } from '../theme/seeds.ts';
 import controlsCSS from './controls.styles.css?inline';
 import {
   bindControls,
   initialSelection,
-  readStoredTheme,
   selection,
   STARTING_SELECTION,
   type Selection,
-  type StoredTheme,
 } from './controls.ts';
 import pickerCSS from './picker.styles.css?inline';
+
+type StoredTheme = Selection &
+  Readonly<{ version: string; colors: Readonly<Record<string, ColorPair>> }>;
+
+/** The stored entry when its seed and variant are the picker's, or `null`. */
+function readStoredTheme(): StoredTheme | null {
+  try {
+    const entry = JSON.parse(
+      localStorage.getItem(THEME_KEY) ?? 'null',
+    ) as StoredTheme | null;
+
+    return SEEDS.some(({ id }) => id === entry?.seed) &&
+      VARIANTS.some(({ id }) => id === entry?.variant)
+      ? entry
+      : null;
+  } catch {
+    // Without storage, or with an entry that isn't a theme, the page has the
+    // default theme.
+    return null;
+  }
+}
 
 function isStarting({ seed, variant }: Selection): boolean {
   return seed === STARTING_SEED && variant === STARTING_VARIANT;
 }
 
 /**
- * The stored selection when its colours are one of the schemes, which the
- * head's script has then applied, or the starting selection.
+ * The stored selection when its colours are one of the schemes, or the starting
+ * selection. Another tab can have stored it after the page's head script ran,
+ * and the page then takes it (`repo:RD-186` property 4).
  */
 function readSelection({ version, roles, schemes }: Schemes): Selection {
   const entry = readStoredTheme();
@@ -61,7 +83,7 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
 
   const { style } = document.documentElement;
 
-  // A change in Home's bar, which loads this module, stands.
+  // A seed or a variant picked in Home's bar, which loads this module, stands.
   if (selection.value === initialSelection) {
     selection.value = readSelection(data);
   }
