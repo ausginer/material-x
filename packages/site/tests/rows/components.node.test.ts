@@ -1721,33 +1721,34 @@ describe('CC12: columns', () => {
 
     it(`should keep each choice's label, its count included, on one line at ${width}px`, async () => {
       const page = await openComponents(width);
+      const broken: string[] = [];
 
       try {
         for (const path of PAGES) {
           // oxlint-disable-next-line no-await-in-loop -- one page at a time
           await load(page, path);
-          expect(
-            // oxlint-disable-next-line no-await-in-loop -- read after the load
-            await page.evaluate(() =>
-              [...document.querySelectorAll('.choices mx-switch-button')]
-                .filter((choice) => {
-                  const label = document.createRange();
-                  label.selectNodeContents(choice);
-                  const boxes = [...label.getClientRects()].filter(
-                    (box) => box.width > 1,
-                  );
+          // oxlint-disable-next-line no-await-in-loop -- read after the load
+          const labels = await page.evaluate(() =>
+            [...document.querySelectorAll('.choices mx-switch-button')]
+              .filter((choice) => {
+                const label = document.createRange();
+                label.selectNodeContents(choice);
+                const boxes = [...label.getClientRects()].filter(
+                  (box) => box.width > 1,
+                );
 
-                  // Boxes of one line overlap, whatever their fonts.
-                  return (
-                    Math.max(...boxes.map(({ top }) => top)) >=
-                    Math.min(...boxes.map(({ bottom }) => bottom))
-                  );
-                })
-                .map((choice) => choice.textContent.trim()),
-            ),
-            path,
-          ).toEqual([]);
+                // Boxes of one line overlap, whatever their fonts.
+                return (
+                  Math.max(...boxes.map(({ top }) => top)) >=
+                  Math.min(...boxes.map(({ bottom }) => bottom))
+                );
+              })
+              .map((choice) => choice.textContent.trim()),
+          );
+          broken.push(...labels.map((label) => `/${path}: ${label}`));
         }
+
+        expect(broken).toEqual([]);
       } finally {
         await page.context().close();
       }
