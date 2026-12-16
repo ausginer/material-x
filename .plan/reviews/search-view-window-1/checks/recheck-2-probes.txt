@@ -1,0 +1,1137 @@
+# #770 second recheck: the probes at 234d0e9b5, and with src/search of c12cc75a8 and of main at cb0f253de. An InvalidStateError's message is cut.
+# F to J: recheck-2-probe. K: recheck-2-entry. L: recheck-2-window. Each was run with run-recheck.sh.
+
+## F to J | chromium | the head, 234d0e9b5
+# Chrome/158.0.0.0 Safari/537.36
+F | the page opens at the beforetoggle of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught Uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught Uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught Uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught Uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+G | events at an opening: focus at mx-search-view, focusin at mx-search-view, selectionchange at document
+G | an open popover .a auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .h hint | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .menu auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+H | a resize while it closes | drawn while it closes true | header 600,100 then 495.5,200 | uncaught none
+H | ... opened again | on its bar
+H | closed in the task that opened it, the page scrolled | drawn while it closes true | header 600,100 then 495.5,50 | uncaught none
+H | ... opened again | on its bar
+H | removed while it closes | drawn while it closes true | header 600,100 then 0,0 | uncaught none
+I | vertical-rl on the page | dialog 0,0,240,360 | bar 400,100,56,400
+I | vertical-rl on the view | dialog 856,0,240,424 | bar 400,100,400,56
+J | an ancestor with content-visibility: hidden | threw no | no box | uncaught none
+J | an ancestor with content-visibility: auto | threw no | on its bar | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## F to J | firefox | the head, 234d0e9b5
+# Firefox/159.0
+F | the page opens at the beforetoggle of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+G | events at an opening: focus at mx-search-view, focusin at mx-search-view, selectionchange at document
+G | an open popover .a auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .h hint | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .menu auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+H | a resize while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | closed in the task that opened it, the page scrolled | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | removed while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+I | vertical-rl on the page | dialog 0,24,240,360 | bar 400,100,56,400
+I | vertical-rl on the view | dialog 856,24,240,424 | bar 400,100,400,56
+J | an ancestor with content-visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with content-visibility: auto | threw no | on its bar | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## F to J | webkit | the head, 234d0e9b5
+# Version/27.2 Safari/605.1.15
+F | the page opens at the beforetoggle of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw InvalidStateError | uncaught none | open true | at once OFF: header 600,400, bar 600,150 | later OFF: header 600,400, bar 600,150 | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught InvalidStateError | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+G | events at an opening: focus at mx-search-view, focusin at mx-search-view
+G | an open popover .a auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .h hint | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .menu auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+H | a resize while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | closed in the task that opened it, the page scrolled | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | removed while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+I | vertical-rl on the page | dialog 0,0,240,360 | bar 400,100,56,400
+I | vertical-rl on the view | dialog 856,0,240,424 | bar 400,100,400,56
+J | an ancestor with content-visibility: hidden | threw no | no box | uncaught none
+J | an ancestor with content-visibility: auto | threw no | no box | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## F to J | chromium | c12cc75a8
+# Chrome/158.0.0.0 Safari/537.36
+F | the page opens at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+G | events at an opening: focus at mx-search-view, focusin at mx-search-view, selectionchange at document
+G | an open popover .a auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .h hint | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .menu auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+H | a resize while it closes | drawn while it closes true | header 600,100 then 495.5,100 | uncaught none
+H | ... opened again | on its bar
+H | closed in the task that opened it, the page scrolled | drawn while it closes true | header 600,100 then 495.5,100 | uncaught none
+H | ... opened again | on its bar
+H | removed while it closes | drawn while it closes true | header 600,100 then 0,0 | uncaught none
+I | vertical-rl on the page | dialog 0,0,240,360 | bar 400,100,56,400
+I | vertical-rl on the view | dialog 856,0,240,424 | bar 400,100,400,56
+J | an ancestor with content-visibility: hidden | threw no | no box | uncaught none
+J | an ancestor with content-visibility: auto | threw no | on its bar | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## F to J | firefox | c12cc75a8
+# Firefox/159.0
+F | the page opens at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+G | events at an opening: focus at mx-search-view, focusin at mx-search-view, selectionchange at document
+G | an open popover .a auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .h hint | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .menu auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+H | a resize while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | closed in the task that opened it, the page scrolled | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | removed while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+I | vertical-rl on the page | dialog 0,24,240,360 | bar 400,100,56,400
+I | vertical-rl on the view | dialog 856,24,240,424 | bar 400,100,400,56
+J | an ancestor with content-visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with content-visibility: auto | threw no | on its bar | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## F to J | webkit | c12cc75a8
+# Version/27.2 Safari/605.1.15
+F | the page opens at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 150px | header after a scroll of 120 600,150 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length 400px | header after a scroll of 120 600,400 | popover open true
+G | events at an opening: focus at mx-search-view, focusin at mx-search-view
+G | an open popover .a auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .h hint | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .menu auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+H | a resize while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | closed in the task that opened it, the page scrolled | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | removed while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+I | vertical-rl on the page | dialog 0,0,240,360 | bar 400,100,56,400
+I | vertical-rl on the view | dialog 856,0,240,424 | bar 400,100,400,56
+J | an ancestor with content-visibility: hidden | threw no | no box | uncaught none
+J | an ancestor with content-visibility: auto | threw no | no box | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## F to J | chromium | main, cb0f253de
+# Chrome/158.0.0.0 Safari/537.36
+F | the page opens at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+G | events at an opening: focus at mx-search-view, focusin at mx-search-view, selectionchange at document
+G | an open popover .a auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .h hint | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .menu auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+H | a resize while it closes | drawn while it closes true | header 600,100 then 495.5,200 | uncaught none
+H | ... opened again | on its bar
+H | closed in the task that opened it, the page scrolled | drawn while it closes true | header 600,100 then 495.5,50 | uncaught none
+H | ... opened again | on its bar
+H | removed while it closes | drawn while it closes true | header 600,100 then 0,0 | uncaught none
+I | vertical-rl on the page | dialog 248,0,240,360 | bar 400,100,56,400
+I | vertical-rl on the view | dialog 388,0,240,424 | bar 400,100,400,56
+J | an ancestor with content-visibility: hidden | threw no | no box | uncaught none
+J | an ancestor with content-visibility: auto | threw no | on its bar | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## F to J | firefox | main, cb0f253de
+# Firefox/159.0
+F | the page opens at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+G | events at an opening: focus at mx-search-view, focusin at mx-search-view, selectionchange at document
+G | an open popover .a auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .h hint | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .menu auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+H | a resize while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | closed in the task that opened it, the page scrolled | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | removed while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+I | vertical-rl on the page | dialog 248,24,240,360 | bar 400,100,56,400
+I | vertical-rl on the view | dialog 388,24,240,424 | bar 400,100,400,56
+J | an ancestor with content-visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with content-visibility: auto | threw no | on its bar | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## F to J | webkit | main, cb0f253de
+# Version/27.2 Safari/605.1.15
+F | the page opens at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page opens at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page opens again after a scroll at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open true
+F | the page opens again after a scroll at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page opens again after a scroll at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,30 | popover open false
+F | the page docks the open view at the beforetoggle of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the beforetoggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the toggle of a closing popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the focus that a closing popover returns, Escape | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open false
+F | the page docks the open view at the focus of the autofocus element of an opening popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+F | the page docks the open view at the click in an open popover | ran true | threw no | uncaught none | open true | at once on its bar | later on its bar | length none | header after a scroll of 120 600,280 | popover open true
+G | events at an opening: focus at mx-search-view, focusin at mx-search-view
+G | an open popover .a auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .h hint | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+G | an open popover .menu auto | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+H | a resize while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | closed in the task that opened it, the page scrolled | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+H | ... opened again | on its bar
+H | removed while it closes | drawn while it closes false | header 600,100 then 0,0 | uncaught none
+I | vertical-rl on the page | dialog 248,0,240,360 | bar 400,100,56,400
+I | vertical-rl on the view | dialog 388,0,240,424 | bar 400,100,400,56
+J | an ancestor with content-visibility: hidden | threw no | no box | uncaught none
+J | an ancestor with content-visibility: auto | threw no | no box | uncaught none
+J | an ancestor with visibility: hidden | threw no | on its bar | uncaught none
+J | an ancestor with transform: scale(0.5) | threw no | on its bar | uncaught none
+J | an ancestor with contain: strict | threw no | on its bar | uncaught none
+J | an ancestor with display: none | threw no | no box | uncaught none
+J | an ancestor with opacity: 0 | threw no | on its bar | uncaught none
+J | an inert ancestor | on its bar
+J | in an open auto popover of the page | threw no | popover open true | on its bar | uncaught none
+J | bar and view in an open modal dialog of the page | on its bar
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## K | chromium | the head, 234d0e9b5
+# Chrome/158.0.0.0 Safari/537.36
+K | a tooltip's button, Tab and Enter | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a tooltip's button, the pointer | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu's item, its click | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its toggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its beforetoggle as it closes | calls 1 | threw InvalidStateError | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+K | a field that opens the view at focus, after a menu it opened closes | calls 1 | threw InvalidStateError | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## K | firefox | the head, 234d0e9b5
+# Firefox/159.0
+K | a tooltip's button, Tab and Enter | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a tooltip's button, the pointer | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu's item, its click | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its toggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its beforetoggle as it closes | calls 1 | threw InvalidStateError | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+K | a field that opens the view at focus, after a menu it opened closes | calls 1 | threw InvalidStateError | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## K | webkit | the head, 234d0e9b5
+# Version/27.2 Safari/605.1.15
+K | a tooltip's button, Tab and Enter | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a tooltip's button, the pointer | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu's item, its click | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its toggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its beforetoggle as it closes | calls 1 | threw InvalidStateError | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+K | a field that opens the view at focus, after a menu it opened closes | calls 1 | threw InvalidStateError | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## K | chromium | c12cc75a8
+# Chrome/158.0.0.0 Safari/537.36
+K | a tooltip's button, Tab and Enter | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a tooltip's button, the pointer | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu's item, its click | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its toggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a menu, its beforetoggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+K | a field that opens the view at focus, after a menu it opened closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read true
+K | ... then Escape | open false | uncaught none
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## K | chromium | main, cb0f253de
+# Chrome/158.0.0.0 Safari/537.36
+K | a tooltip's button, Tab and Enter | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+K | a tooltip's button, the pointer | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+K | a menu's item, its click | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+K | a menu, its toggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+K | a menu, its beforetoggle as it closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+K | a field that opens the view at focus, after a menu it opened closes | calls 1 | threw no | uncaught none | open true | anchor 200, header 200 | place read false
+K | ... then Escape | open false | uncaught none
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## L | chromium | the head, 234d0e9b5
+# Chrome/158.0.0.0 Safari/537.36
+L | opened in in a task of its own | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+L | opened in beforetoggle of a closing popover | threw InvalidStateError | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## L | firefox | the head, 234d0e9b5
+# Firefox/159.0
+L | opened in in a task of its own | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+L | opened in beforetoggle of a closing popover | threw InvalidStateError | open true | the view top -1484, bottom -1244 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## L | webkit | the head, 234d0e9b5
+# Version/27.2 Safari/605.1.15
+L | opened in in a task of its own | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+L | opened in beforetoggle of a closing popover | threw InvalidStateError | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## L | chromium | c12cc75a8
+# Chrome/158.0.0.0 Safari/537.36
+L | opened in in a task of its own | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+L | opened in beforetoggle of a closing popover | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## L | firefox | c12cc75a8
+# Firefox/159.0
+L | opened in in a task of its own | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+L | opened in beforetoggle of a closing popover | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## L | webkit | c12cc75a8
+# Version/27.2 Safari/605.1.15
+L | opened in in a task of its own | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+L | opened in beforetoggle of a closing popover | threw no | open true | the view top 0, bottom 240 in a window of 720 | the page at 1500 | after a resize event top 0, bottom 240
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## L | chromium | main, cb0f253de
+# Chrome/158.0.0.0 Safari/537.36
+L | opened in in a task of its own | threw no | open true | the view top 16, bottom 256 in a window of 720 | the page at 0 | after a resize event top 16, bottom 256
+L | opened in beforetoggle of a closing popover | threw no | open true | the view top 16, bottom 256 in a window of 720 | the page at 0 | after a resize event top 16, bottom 256
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## L | firefox | main, cb0f253de
+# Firefox/159.0
+L | opened in in a task of its own | threw no | open true | the view top -1484, bottom -1244 in a window of 720 | the page at 1500 | after a resize event top -1484, bottom -1244
+L | opened in beforetoggle of a closing popover | threw no | open true | the view top -1484, bottom -1244 in a window of 720 | the page at 1500 | after a resize event top -1484, bottom -1244
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## L | webkit | main, cb0f253de
+# Version/27.2 Safari/605.1.15
+L | opened in in a task of its own | threw no | open true | the view top -18, bottom 222 in a window of 720 | the page at 34 | after a resize event top -18, bottom 222
+L | opened in beforetoggle of a closing popover | threw no | open true | the view top -18, bottom 222 in a window of 720 | the page at 34 | after a resize event top -18, bottom 222
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+
+## G with mutation P2, an auto popover
+chromium auto popover: G | events at an opening: focus at document, focus at mx-search-view, focusin at mx-search-view, selectionchange at document
+chromium auto popover: G | an open popover .a auto | open after a resize false, after a docking false | still on top false | focus kept true | events beforetoggle at div, toggle at div | mutations attributes layout, attributes layout
+chromium auto popover: G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+chromium auto popover: G | an open popover .h hint | open after a resize false, after a docking false | still on top false | focus kept true | events beforetoggle at div, toggle at div | mutations attributes layout, attributes layout
+chromium auto popover: G | an open popover .menu auto | open after a resize false, after a docking false | still on top false | focus kept false | events beforetoggle at mx-menu, toggle at mx-menu, blur at mx-menu-item, focusout at mx-menu-item, transitionrun at mx-menu, transitionrun at mx-menu | mutations attributes layout, attributes layout
+firefox auto popover: G | events at an opening: focus at document, focus at document, focus at mx-search-view, focusin at mx-search-view, selectionchange at document
+firefox auto popover: G | an open popover .a auto | open after a resize false, after a docking false | still on top false | focus kept true | events beforetoggle at div, toggle at div | mutations attributes layout, attributes layout
+firefox auto popover: G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+firefox auto popover: G | an open popover .h hint | open after a resize false, after a docking false | still on top false | focus kept true | events beforetoggle at div, toggle at div | mutations attributes layout, attributes layout
+firefox auto popover: G | an open popover .menu auto | open after a resize false, after a docking false | still on top false | focus kept false | events beforetoggle at mx-menu, blur at mx-menu-item, focusout at mx-menu-item, toggle at mx-menu | mutations attributes layout, attributes layout
+webkit auto popover: G | events at an opening: focus at document, focus at mx-search-view, focusin at mx-search-view
+webkit auto popover: G | an open popover .a auto | open after a resize false, after a docking false | still on top false | focus kept true | events beforetoggle at div, toggle at div | mutations attributes layout, attributes layout
+webkit auto popover: G | an open popover .m manual | open after a resize true, after a docking true | still on top true | focus kept true | events none | mutations attributes layout, attributes layout
+webkit auto popover: G | an open popover .h hint | open after a resize false, after a docking false | still on top false | focus kept true | events beforetoggle at div, toggle at div | mutations attributes layout, attributes layout
+webkit auto popover: G | an open popover .menu auto | open after a resize false, after a docking false | still on top false | focus kept false | events beforetoggle at mx-menu, blur at mx-menu-item, focusout at mx-menu-item, toggle at mx-menu | mutations attributes layout, attributes layout
+
+## The first recheck's probe (recheck-probe), A to E | chromium | the head, 234d0e9b5
+# Chrome/158.0.0.0 Safari/537.36
+A | 1740 cases, 0 with a fault, furthest off 0.016px
+B | opening | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+C | opened again after a scroll, read as showModal() returns | bar 600,150 | header 600,150 ok
+C | a scroll after the second frame | in place
+C | showModal() on the open view | in place
+D | after 3 removals | ArrowDown focuses a | follows a resize true | reads for one event 2 | close events 1 | reads while closed 0
+D | removed while open | dialog open true | reads 0
+D | appended again and opened | bar 600,250 | header 600,250 ok
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | filter: drop-shadow | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | backdrop-filter | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening transition, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## The first recheck's probe (recheck-probe), A to E | firefox | the head, 234d0e9b5
+# Firefox/159.0
+A | 1740 cases, 0 with a fault, furthest off 0.017px
+B | opening | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+C | opened again after a scroll, read as showModal() returns | bar 600,150 | header 600,150 ok
+C | a scroll after the second frame | in place
+C | showModal() on the open view | in place
+D | after 3 removals | ArrowDown focuses a | follows a resize true | reads for one event 2 | close events 1 | reads while closed 0
+D | removed while open | dialog open true | reads 0
+D | appended again and opened | bar 600,250 | header 600,250 ok
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | filter: drop-shadow | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | backdrop-filter | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening transition, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## The first recheck's probe (recheck-probe), A to E | webkit | the head, 234d0e9b5
+# Version/27.2 Safari/605.1.15
+A | 1740 cases, 0 with a fault, furthest off 0.016px
+B | opening | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+C | opened again after a scroll, read as showModal() returns | bar 600,150 | header 600,150 ok
+C | a scroll after the second frame | in place
+C | showModal() on the open view | in place
+D | after 3 removals | ArrowDown focuses a | follows a resize true | reads for one event 2 | close events 1 | reads while closed 0
+D | removed while open | dialog open true | reads 0
+D | appended again and opened | bar 600,250 | header 600,250 ok
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | filter: drop-shadow | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | backdrop-filter | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening transition, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## The architect's probe (page-styles) | chromium | the head, 234d0e9b5
+# Chrome/158.0.0.0 Safari/537.36
+P | ltr | nothing | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, opacity | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, translateY | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, the translate property | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, scale | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, scale from 0 | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, rotate | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, filling both, to translate(0) | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | transition with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | transition of all with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | will-change: transform | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | backdrop-filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | contain: layout | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | contain: paint | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | container-type: inline-size | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | perspective | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | overflow: hidden | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | transform: translateY(8px), kept | opened ok (drawn 0,8 from it) | resize ok (drawn 0,8 from it) | docked again ok (drawn 0,8 from it) | opened again ok (drawn 0,8 from it) | a resize during it ok (drawn 0,8 from it) | scrolled out ok (drawn 0,8 from it)
+P | ltr | transform: scale(0.9), kept | opened ok (drawn 0,12 from it) | resize ok (drawn 0,12 from it) | docked again ok (drawn 0,12 from it) | opened again ok (drawn 0,12 from it) | a resize during it ok (drawn 0,12 from it) | scrolled out ok (drawn 0,12 from it)
+P | rtl | nothing | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, opacity | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, translateY | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, the translate property | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, scale | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, scale from 0 | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, rotate | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, filling both, to translate(0) | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | transition with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | transition of all with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | will-change: transform | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | backdrop-filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | contain: layout | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | contain: paint | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | container-type: inline-size | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | perspective | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | overflow: hidden | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | transform: translateY(8px), kept | opened ok (drawn 0,8 from it) | resize ok (drawn 0,8 from it) | docked again ok (drawn 0,8 from it) | opened again ok (drawn 0,8 from it) | a resize during it ok (drawn 0,8 from it) | scrolled out ok (drawn 0,8 from it)
+P | rtl | transform: scale(0.9), kept | opened ok (drawn 0,12 from it) | resize ok (drawn 0,12 from it) | docked again ok (drawn 0,12 from it) | opened again ok (drawn 0,12 from it) | a resize during it ok (drawn 0,12 from it) | scrolled out ok (drawn 0,12 from it)
+Z | 0.67 on html | nothing | ok
+Z | 0.67 on html | animation, opacity | ok
+Z | 0.67 on html | animation, translateY | ok
+Z | 0.67 on html | animation, the translate property | ok
+Z | 0.67 on html | animation, scale | ok
+Z | 0.67 on html | animation, scale from 0 | ok
+Z | 0.67 on html | animation, rotate | ok
+Z | 0.67 on html | animation, filling both, to translate(0) | ok
+Z | 0.67 on html | transition with @starting-style | ok
+Z | 0.67 on html | transition of all with @starting-style | ok
+Z | 0.67 on html | will-change: transform | ok
+Z | 0.67 on html | filter | ok
+Z | 0.67 on html | backdrop-filter | ok
+Z | 0.67 on html | contain: layout | ok
+Z | 0.67 on html | contain: paint | ok
+Z | 0.67 on html | container-type: inline-size | ok
+Z | 0.67 on html | perspective | ok
+Z | 0.67 on html | overflow: hidden | ok
+Z | 0.67 on view | nothing | ok
+Z | 0.67 on view | animation, opacity | ok
+Z | 0.67 on view | animation, translateY | ok
+Z | 0.67 on view | animation, the translate property | ok
+Z | 0.67 on view | animation, scale | ok
+Z | 0.67 on view | animation, scale from 0 | ok
+Z | 0.67 on view | animation, rotate | ok
+Z | 0.67 on view | animation, filling both, to translate(0) | ok
+Z | 0.67 on view | transition with @starting-style | ok
+Z | 0.67 on view | transition of all with @starting-style | ok
+Z | 0.67 on view | will-change: transform | ok
+Z | 0.67 on view | filter | ok
+Z | 0.67 on view | backdrop-filter | ok
+Z | 0.67 on view | contain: layout | ok
+Z | 0.67 on view | contain: paint | ok
+Z | 0.67 on view | container-type: inline-size | ok
+Z | 0.67 on view | perspective | ok
+Z | 0.67 on view | overflow: hidden | ok
+Z | 1.25 on html | nothing | ok
+Z | 1.25 on html | animation, opacity | ok
+Z | 1.25 on html | animation, translateY | ok
+Z | 1.25 on html | animation, the translate property | ok
+Z | 1.25 on html | animation, scale | ok
+Z | 1.25 on html | animation, scale from 0 | ok
+Z | 1.25 on html | animation, rotate | ok
+Z | 1.25 on html | animation, filling both, to translate(0) | ok
+Z | 1.25 on html | transition with @starting-style | ok
+Z | 1.25 on html | transition of all with @starting-style | ok
+Z | 1.25 on html | will-change: transform | ok
+Z | 1.25 on html | filter | ok
+Z | 1.25 on html | backdrop-filter | ok
+Z | 1.25 on html | contain: layout | ok
+Z | 1.25 on html | contain: paint | ok
+Z | 1.25 on html | container-type: inline-size | ok
+Z | 1.25 on html | perspective | ok
+Z | 1.25 on html | overflow: hidden | ok
+Z | 1.25 on view | nothing | ok
+Z | 1.25 on view | animation, opacity | ok
+Z | 1.25 on view | animation, translateY | ok
+Z | 1.25 on view | animation, the translate property | ok
+Z | 1.25 on view | animation, scale | ok
+Z | 1.25 on view | animation, scale from 0 | ok
+Z | 1.25 on view | animation, rotate | ok
+Z | 1.25 on view | animation, filling both, to translate(0) | ok
+Z | 1.25 on view | transition with @starting-style | ok
+Z | 1.25 on view | transition of all with @starting-style | ok
+Z | 1.25 on view | will-change: transform | ok
+Z | 1.25 on view | filter | ok
+Z | 1.25 on view | backdrop-filter | ok
+Z | 1.25 on view | contain: layout | ok
+Z | 1.25 on view | contain: paint | ok
+Z | 1.25 on view | container-type: inline-size | ok
+Z | 1.25 on view | perspective | ok
+Z | 1.25 on view | overflow: hidden | ok
+T | nothing | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | filter | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | backdrop-filter | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | contain: layout | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | contain: paint | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | container-type: inline-size | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | perspective | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | overflow: hidden | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+S | events at an opening: focusin at mx-search-view, host focusin
+S | events at a resize: none | focus in the field true | selection 1-2
+S | a page popover in the view stays open over a resize: true
+S | one Escape after the reads: open false, host blur, host focusout, host close
+S | a click on the scrim after a read: open false
+S | removed in the task of the opening, then docked | threw no | errors none
+S | opened while hidden, shown, then a resize ok | errors none
+S | hidden over a resize and shown ok, ok
+S | the measured element has a box between reads: false
+C | Element.prototype has currentCSSZoom: true | the dialog's under a zoom of 1.25: 1.25 | the body's: 1.25
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## The architect's probe (page-styles) | firefox | the head, 234d0e9b5
+# Firefox/159.0
+P | ltr | nothing | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, opacity | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, translateY | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, the translate property | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, scale | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, scale from 0 | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, rotate | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, filling both, to translate(0) | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | transition with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | transition of all with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | will-change: transform | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | backdrop-filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | contain: layout | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | contain: paint | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | container-type: inline-size | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | perspective | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | overflow: hidden | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | transform: translateY(8px), kept | opened ok (drawn 0,8 from it) | resize ok (drawn 0,8 from it) | docked again ok (drawn 0,8 from it) | opened again ok (drawn 0,8 from it) | a resize during it ok (drawn 0,8 from it) | scrolled out ok (drawn 0,8 from it)
+P | ltr | transform: scale(0.9), kept | opened ok (drawn 0,12 from it) | resize ok (drawn 0,12 from it) | docked again ok (drawn 0,12 from it) | opened again ok (drawn 0,12 from it) | a resize during it ok (drawn 0,12 from it) | scrolled out ok (drawn 0,12 from it)
+P | rtl | nothing | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, opacity | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, translateY | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, the translate property | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, scale | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, scale from 0 | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, rotate | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, filling both, to translate(0) | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | transition with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | transition of all with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | will-change: transform | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | backdrop-filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | contain: layout | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | contain: paint | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | container-type: inline-size | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | perspective | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | overflow: hidden | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | transform: translateY(8px), kept | opened ok (drawn 0,8 from it) | resize ok (drawn 0,8 from it) | docked again ok (drawn 0,8 from it) | opened again ok (drawn 0,8 from it) | a resize during it ok (drawn 0,8 from it) | scrolled out ok (drawn 0,8 from it)
+P | rtl | transform: scale(0.9), kept | opened ok (drawn 0,12 from it) | resize ok (drawn 0,12 from it) | docked again ok (drawn 0,12 from it) | opened again ok (drawn 0,12 from it) | a resize during it ok (drawn 0,12 from it) | scrolled out ok (drawn 0,12 from it)
+Z | 0.67 on html | nothing | ok
+Z | 0.67 on html | animation, opacity | ok
+Z | 0.67 on html | animation, translateY | ok
+Z | 0.67 on html | animation, the translate property | ok
+Z | 0.67 on html | animation, scale | ok
+Z | 0.67 on html | animation, scale from 0 | ok
+Z | 0.67 on html | animation, rotate | ok
+Z | 0.67 on html | animation, filling both, to translate(0) | ok
+Z | 0.67 on html | transition with @starting-style | ok
+Z | 0.67 on html | transition of all with @starting-style | ok
+Z | 0.67 on html | will-change: transform | ok
+Z | 0.67 on html | filter | ok
+Z | 0.67 on html | backdrop-filter | ok
+Z | 0.67 on html | contain: layout | ok
+Z | 0.67 on html | contain: paint | ok
+Z | 0.67 on html | container-type: inline-size | ok
+Z | 0.67 on html | perspective | ok
+Z | 0.67 on html | overflow: hidden | ok
+Z | 0.67 on view | nothing | ok
+Z | 0.67 on view | animation, opacity | ok
+Z | 0.67 on view | animation, translateY | ok
+Z | 0.67 on view | animation, the translate property | ok
+Z | 0.67 on view | animation, scale | ok
+Z | 0.67 on view | animation, scale from 0 | ok
+Z | 0.67 on view | animation, rotate | ok
+Z | 0.67 on view | animation, filling both, to translate(0) | ok
+Z | 0.67 on view | transition with @starting-style | ok
+Z | 0.67 on view | transition of all with @starting-style | ok
+Z | 0.67 on view | will-change: transform | ok
+Z | 0.67 on view | filter | ok
+Z | 0.67 on view | backdrop-filter | ok
+Z | 0.67 on view | contain: layout | ok
+Z | 0.67 on view | contain: paint | ok
+Z | 0.67 on view | container-type: inline-size | ok
+Z | 0.67 on view | perspective | ok
+Z | 0.67 on view | overflow: hidden | ok
+Z | 1.25 on html | nothing | ok
+Z | 1.25 on html | animation, opacity | ok
+Z | 1.25 on html | animation, translateY | ok
+Z | 1.25 on html | animation, the translate property | ok
+Z | 1.25 on html | animation, scale | ok
+Z | 1.25 on html | animation, scale from 0 | ok
+Z | 1.25 on html | animation, rotate | ok
+Z | 1.25 on html | animation, filling both, to translate(0) | ok
+Z | 1.25 on html | transition with @starting-style | ok
+Z | 1.25 on html | transition of all with @starting-style | ok
+Z | 1.25 on html | will-change: transform | ok
+Z | 1.25 on html | filter | ok
+Z | 1.25 on html | backdrop-filter | ok
+Z | 1.25 on html | contain: layout | ok
+Z | 1.25 on html | contain: paint | ok
+Z | 1.25 on html | container-type: inline-size | ok
+Z | 1.25 on html | perspective | ok
+Z | 1.25 on html | overflow: hidden | ok
+Z | 1.25 on view | nothing | ok
+Z | 1.25 on view | animation, opacity | ok
+Z | 1.25 on view | animation, translateY | ok
+Z | 1.25 on view | animation, the translate property | ok
+Z | 1.25 on view | animation, scale | ok
+Z | 1.25 on view | animation, scale from 0 | ok
+Z | 1.25 on view | animation, rotate | ok
+Z | 1.25 on view | animation, filling both, to translate(0) | ok
+Z | 1.25 on view | transition with @starting-style | ok
+Z | 1.25 on view | transition of all with @starting-style | ok
+Z | 1.25 on view | will-change: transform | ok
+Z | 1.25 on view | filter | ok
+Z | 1.25 on view | backdrop-filter | ok
+Z | 1.25 on view | contain: layout | ok
+Z | 1.25 on view | contain: paint | ok
+Z | 1.25 on view | container-type: inline-size | ok
+Z | 1.25 on view | perspective | ok
+Z | 1.25 on view | overflow: hidden | ok
+T | nothing | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | filter | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | backdrop-filter | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | contain: layout | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | contain: paint | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | container-type: inline-size | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | perspective | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | overflow: hidden | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+S | events at an opening: focusin at mx-search-view, host focusin
+S | events at a resize: none | focus in the field true | selection 1-2
+S | a page popover in the view stays open over a resize: true
+S | one Escape after the reads: open false, host close, host blur, host focusout
+S | a click on the scrim after a read: open false
+S | removed in the task of the opening, then docked | threw no | errors none
+S | opened while hidden, shown, then a resize ok | errors none
+S | hidden over a resize and shown ok, ok
+S | the measured element has a box between reads: false
+C | Element.prototype has currentCSSZoom: true | the dialog's under a zoom of 1.25: 1.25 | the body's: 1.25
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## The architect's probe (page-styles) | webkit | the head, 234d0e9b5
+# Version/27.2 Safari/605.1.15
+P | ltr | nothing | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, opacity | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, translateY | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, the translate property | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, scale | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, scale from 0 | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, rotate | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | animation, filling both, to translate(0) | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | transition with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | transition of all with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | will-change: transform | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | backdrop-filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | contain: layout | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | contain: paint | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | container-type: inline-size | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | perspective | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | overflow: hidden | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | ltr | transform: translateY(8px), kept | opened ok (drawn 0,8 from it) | resize ok (drawn 0,8 from it) | docked again ok (drawn 0,8 from it) | opened again ok (drawn 0,8 from it) | a resize during it ok (drawn 0,8 from it) | scrolled out ok (drawn 0,8 from it)
+P | ltr | transform: scale(0.9), kept | opened ok (drawn 0,12 from it) | resize ok (drawn 0,12 from it) | docked again ok (drawn 0,12 from it) | opened again ok (drawn 0,12 from it) | a resize during it ok (drawn 0,12 from it) | scrolled out ok (drawn 0,12 from it)
+P | rtl | nothing | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, opacity | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, translateY | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, the translate property | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, scale | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, scale from 0 | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, rotate | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | animation, filling both, to translate(0) | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | transition with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | transition of all with @starting-style | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | will-change: transform | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | backdrop-filter | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | contain: layout | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | contain: paint | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | container-type: inline-size | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | perspective | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | overflow: hidden | opened ok | resize ok | docked again ok | opened again ok | a resize during it ok | scrolled out ok
+P | rtl | transform: translateY(8px), kept | opened ok (drawn 0,8 from it) | resize ok (drawn 0,8 from it) | docked again ok (drawn 0,8 from it) | opened again ok (drawn 0,8 from it) | a resize during it ok (drawn 0,8 from it) | scrolled out ok (drawn 0,8 from it)
+P | rtl | transform: scale(0.9), kept | opened ok (drawn 0,12 from it) | resize ok (drawn 0,12 from it) | docked again ok (drawn 0,12 from it) | opened again ok (drawn 0,12 from it) | a resize during it ok (drawn 0,12 from it) | scrolled out ok (drawn 0,12 from it)
+Z | 0.67 on html | nothing | ok
+Z | 0.67 on html | animation, opacity | ok
+Z | 0.67 on html | animation, translateY | ok
+Z | 0.67 on html | animation, the translate property | ok
+Z | 0.67 on html | animation, scale | ok
+Z | 0.67 on html | animation, scale from 0 | ok
+Z | 0.67 on html | animation, rotate | ok
+Z | 0.67 on html | animation, filling both, to translate(0) | ok
+Z | 0.67 on html | transition with @starting-style | ok
+Z | 0.67 on html | transition of all with @starting-style | ok
+Z | 0.67 on html | will-change: transform | ok
+Z | 0.67 on html | filter | ok
+Z | 0.67 on html | backdrop-filter | ok
+Z | 0.67 on html | contain: layout | ok
+Z | 0.67 on html | contain: paint | ok
+Z | 0.67 on html | container-type: inline-size | ok
+Z | 0.67 on html | perspective | ok
+Z | 0.67 on html | overflow: hidden | ok
+Z | 0.67 on view | nothing | ok
+Z | 0.67 on view | animation, opacity | ok
+Z | 0.67 on view | animation, translateY | ok
+Z | 0.67 on view | animation, the translate property | ok
+Z | 0.67 on view | animation, scale | ok
+Z | 0.67 on view | animation, scale from 0 | ok
+Z | 0.67 on view | animation, rotate | ok
+Z | 0.67 on view | animation, filling both, to translate(0) | ok
+Z | 0.67 on view | transition with @starting-style | ok
+Z | 0.67 on view | transition of all with @starting-style | ok
+Z | 0.67 on view | will-change: transform | ok
+Z | 0.67 on view | filter | ok
+Z | 0.67 on view | backdrop-filter | ok
+Z | 0.67 on view | contain: layout | ok
+Z | 0.67 on view | contain: paint | ok
+Z | 0.67 on view | container-type: inline-size | ok
+Z | 0.67 on view | perspective | ok
+Z | 0.67 on view | overflow: hidden | ok
+Z | 1.25 on html | nothing | ok
+Z | 1.25 on html | animation, opacity | ok
+Z | 1.25 on html | animation, translateY | ok
+Z | 1.25 on html | animation, the translate property | ok
+Z | 1.25 on html | animation, scale | ok
+Z | 1.25 on html | animation, scale from 0 | ok
+Z | 1.25 on html | animation, rotate | ok
+Z | 1.25 on html | animation, filling both, to translate(0) | ok
+Z | 1.25 on html | transition with @starting-style | ok
+Z | 1.25 on html | transition of all with @starting-style | ok
+Z | 1.25 on html | will-change: transform | ok
+Z | 1.25 on html | filter | ok
+Z | 1.25 on html | backdrop-filter | ok
+Z | 1.25 on html | contain: layout | ok
+Z | 1.25 on html | contain: paint | ok
+Z | 1.25 on html | container-type: inline-size | ok
+Z | 1.25 on html | perspective | ok
+Z | 1.25 on html | overflow: hidden | ok
+Z | 1.25 on view | nothing | ok
+Z | 1.25 on view | animation, opacity | ok
+Z | 1.25 on view | animation, translateY | ok
+Z | 1.25 on view | animation, the translate property | ok
+Z | 1.25 on view | animation, scale | ok
+Z | 1.25 on view | animation, scale from 0 | ok
+Z | 1.25 on view | animation, rotate | ok
+Z | 1.25 on view | animation, filling both, to translate(0) | ok
+Z | 1.25 on view | transition with @starting-style | ok
+Z | 1.25 on view | transition of all with @starting-style | ok
+Z | 1.25 on view | will-change: transform | ok
+Z | 1.25 on view | filter | ok
+Z | 1.25 on view | backdrop-filter | ok
+Z | 1.25 on view | contain: layout | ok
+Z | 1.25 on view | contain: paint | ok
+Z | 1.25 on view | container-type: inline-size | ok
+Z | 1.25 on view | perspective | ok
+Z | 1.25 on view | overflow: hidden | ok
+T | nothing | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | filter | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | backdrop-filter | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | contain: layout | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | contain: paint | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | container-type: inline-size | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | perspective | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+T | overflow: hidden | opened again after a scroll, as showModal() returns ok | docked in the task of a scroll ok
+S | events at an opening: focusin at mx-search-view, host focusin
+S | events at a resize: none | focus in the field true | selection 1-2
+S | a page popover in the view stays open over a resize: true
+S | one Escape after the reads: open false, host close, host blur, host focusout
+S | a click on the scrim after a read: open false
+S | removed in the task of the opening, then docked | threw no | errors none
+S | opened while hidden, shown, then a resize ok | errors none
+S | hidden over a resize and shown ok, ok
+S | the measured element has a box between reads: false
+C | Element.prototype has currentCSSZoom: false | the dialog's under a zoom of 1.25: undefined | the body's: undefined
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+## The affected files, unmutated, in Chromium: tests/search without the visual rows, core/hidden, private-properties, axe, traits-baseline
+ Test Files  9 passed (9)
+      Tests  854 passed (854)

@@ -1,0 +1,46 @@
+// Third recheck probe for #770 r6, at 5e688278d: the pointer's events around a read in WebKit, and surfaces of the page that close and open again. Copied to packages/material-x/tests/search/ and run once per engine and source.
+import { beforeAll, expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+beforeAll(async () => { await page.viewport(1280, 720); });
+const CSS = '<style>body { margin: 0; } mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } mx-search-view::part(impl) { position-anchor: --s; }</style>';
+const BAR = '<div class="bar" style="position: absolute; top: 200px; left: 200px"><mx-search-bar>Search</mx-search-bar></div>';
+const VIEW = '<mx-search-view layout="docked" placeholder="Search"><p style="margin: 0; height: 56px">Result</p></mx-search-view>';
+const TALL = '<div style="height: 4000px"></div>';
+const at = (e: Element) => { const b = e.getBoundingClientRect(); return Math.round(b.left + b.width / 2) + ',' + Math.round(b.top); };
+const placed = () => { const b = at(part(document.querySelector('mx-search-bar')!)); const h = at(part(document.querySelector('mx-search-view')!, '.header')); return b === h ? 'on its bar' : 'OFF (header ' + h + ', bar ' + b + ')'; };
+
+it('P the pointer and a read', async () => {
+  for (const pointer of ['over the header, where the bar is', 'over a button in an auto popover', 'away']) for (const settle of [50, 800]) for (const when of ['nothing', 'a resize', 'a docking', 'a refused docking']) {
+    document.body.innerHTML = CSS + BAR + VIEW + TALL; const view = document.querySelector('mx-search-view')!; await nextPaint(); view.showModal(); await nextPaint(); await nextPaint();
+    const a = document.createElement('div'); a.popover = 'auto'; a.innerHTML = '<button>a</button>'; const o = document.createElement('div'); o.popover = 'manual'; view.append(a, o);
+    if (pointer.startsWith('over the header')) await userEvent.hover(part(view, '.field')); else if (pointer === 'away') await userEvent.hover(document.documentElement, { position: { x: 5, y: 5 }, force: true });
+    if (pointer.includes('auto')) { a.showPopover(); await userEvent.hover(a.querySelector('button')!); }
+    await nextPaint(); await wait(settle); const seen: string[] = []; const types = ['pointerover', 'pointerout', 'pointerenter', 'pointerleave', 'pointermove', 'mouseover', 'mouseout', 'mouseenter', 'mouseleave', 'mousemove'];
+    const log = (e: Event) => { seen.push(e.type); }; for (const t of types) addEventListener(t, log, true);
+    const dock = () => { view.removeAttribute('layout'); view.setAttribute('layout', 'docked'); };
+    if (when === 'a resize') dispatchEvent(new Event('resize')); else if (when === 'a docking') dock(); else if (when === 'a refused docking') { o.addEventListener('beforetoggle', dock, { once: true }); o.showPopover(); }
+    await nextPaint(); await nextPaint(); await wait(300); for (const t of types) removeEventListener(t, log, true);
+    lines.push('P | pointer ' + pointer + ' | ' + settle + 'ms before | ' + when + ' | events ' + (seen.join(', ') || 'none')); view.close(); document.body.innerHTML = ''; await nextPaint();
+  }
+}, 120_000);
+
+it('Q a surface that closes and opens again around a view that was open', async () => {
+  for (const kind of ['modal dialog', 'popover']) {
+    document.body.innerHTML = CSS + (kind === 'popover' ? '<div class="s" popover="manual"' : '<dialog class="s"') + ' style="margin: 0; padding: 0; border: 0; inset: 50px auto auto 100px; width: 900px; height: 600px">' + BAR + VIEW + (kind === 'popover' ? '</div>' : '</dialog>') + TALL;
+    const s = document.querySelector<HTMLElement>('.s')!; const view = document.querySelector('mx-search-view')!; const show = () => { if (s instanceof HTMLDialogElement) s.showModal(); else s.showPopover(); }; const hide = () => { if (s instanceof HTMLDialogElement) s.close(); else s.hidePopover(); };
+    for (let i = 1; i < 4; i += 1) { show(); await nextPaint(); view.showModal(); const once = placed(); await nextPaint(); await nextPaint(); lines.push('Q | a ' + kind + ', opened for the ' + i + '. time | at once ' + once + ' | later ' + placed()); view.close(); await nextPaint(); hide(); await nextPaint(); }
+  }
+  document.body.innerHTML = CSS + '<dialog class="s" style="margin: 0; padding: 0; border: 0; inset: 50px auto auto 100px; width: 900px; height: 600px"></dialog>' + BAR + VIEW + TALL; const view = document.querySelector('mx-search-view')!; await nextPaint();
+  view.showModal(); await nextPaint(); view.close(); await nextPaint(); const s = document.querySelector<HTMLDialogElement>('.s')!; s.append(document.querySelector('.bar')!); s.showModal(); await nextPaint(); s.append(view); view.showModal(); await nextPaint(); await nextPaint(); lines.push('Q | opened in the page, then moved to a modal dialog that opens later | ' + placed()); view.close(); s.close();
+  document.body.innerHTML = '';
+}, 60_000);
+
+it('prints', () => { console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });

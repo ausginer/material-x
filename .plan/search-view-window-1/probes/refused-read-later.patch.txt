@@ -1,0 +1,17 @@
+diff --git a/packages/material-x/src/search/search-view.ts b/packages/material-x/src/search/search-view.ts
+index 046b8cbd5..ade3a2e0c 100644
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -164,7 +164,11 @@ export default class SearchView extends SearchViewConstructor {
+         return;
+       }
+ 
+-      anchor.showPopover();
++      try {
++        anchor.showPopover();
++      } catch {
++        return;
++      }
+       const { top, left, width } = anchor.getBoundingClientRect();
+       anchor.hidePopover();
+ 
