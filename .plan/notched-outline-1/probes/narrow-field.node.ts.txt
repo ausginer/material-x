@@ -1,0 +1,20 @@
+// base.js and proto.js: esbuild bundles of the built text-field, multiline-text-field, select and option modules.
+import { createRequire } from 'node:module'; import { readFileSync, writeFileSync } from 'node:fs';
+const require = createRequire('/workspaces/worktrees/e/packages/site/package.json');
+const pw=require('playwright'); const SP='/path/to/scratch';
+const L='<span slot="label">Label text</span>', LL='<span slot="label">A label that is as long as both of them and more</span>';
+const opt='<mx-option value="a">Alpha</mx-option><mx-option value="b">Beta</mx-option>';
+const sup='<span slot="support">A supporting text that is long enough</span>', tr='<svg slot="trail" width=24 height=24><rect width=24 height=24 fill="#c33"/></svg>', suf='<span slot="suffix">.00</span>';
+const rows:any[]=[];
+for (const w of [60,70,80,100]) { rows.push(['tf w'+w,'mx-text-field',' value="Some text"',L,w],['tf rest w'+w,'mx-text-field','',L,w],['ml w'+w,'mx-multiline-text-field',' value="Some text"',L,w],['sel w'+w,'mx-select',' value="a"',L+opt,w],['sel rest w'+w,'mx-select','',L+opt,w]); }
+for (const pop of ['',' value="Some text"']) rows.push(['tf supLL'+(pop&&' pop'),'mx-text-field',pop,LL+sup,200],['tf LL'+(pop&&' pop'),'mx-text-field',pop,LL,200],['tf LL trail'+(pop&&' pop'),'mx-text-field',pop,LL+tr,200],['tf LL suffix'+(pop&&' pop'),'mx-text-field',pop,LL+suf,200],['ml LL'+(pop&&' pop'),'mx-multiline-text-field',pop&&' value="Some text that is longer than the field is wide"',LL,200],['sel supLL'+(pop&&' pop'),'mx-select',pop&&' value="a"',LL+opt+sup,200],['tf L sup w200'+(pop&&' pop'),'mx-text-field',pop,L+sup,200]);
+const fills=['outlined',''];
+for (const engine of ['chromium','firefox','webkit']) { const b=await pw[engine].launch();
+ for (const v of ['base','proto']) { const p=await b.newPage({viewport:{width:1000,height:900}});
+  let html=''; rows.forEach(([n,tag,pop,inner,w],i)=>fills.forEach((o,j)=>{ html+='<div data-k="'+n+(o?' out':' fill')+'" style="position:absolute;left:'+(130+j*420)+'px;top:'+(10+i*120)+'px"><'+tag+' '+o+pop+' style="width:'+w+'px">'+inner+'</'+tag+'></div>'+(j?'':'<small style="position:absolute;left:4px;top:'+(20+i*120)+'px;width:110px">'+n+'</small>') }));
+  await p.setContent('<!doctype html><style>:root{--md-sys-color-outline:#777;--md-sys-color-primary:#63a;--md-sys-color-on-surface:#111;--md-sys-color-surface-container-highest:#ddd}body{margin:0;font-family:sans-serif}</style>'+html);
+  await p.addScriptTag({type:'module',content:readFileSync(SP+'/'+v+'.js','utf8')}); await p.waitForTimeout(1200);
+  writeFileSync(SP+'/'+engine+'-'+v+'.png',await p.screenshot({fullPage:true,animations:'disabled'}));
+  const boxes=await p.evaluate(()=>Object.fromEntries([...document.querySelectorAll('[data-k]')].map((c:any)=>{const e:any=c.querySelector('mx-text-field,mx-multiline-text-field,mx-select');const r=e.shadowRoot,h=e.getBoundingClientRect();const f=(x:any)=>{const q=x.getBoundingClientRect();return [q.x-h.x,q.right-h.x,q.height].map(v=>Math.round(v*10)/10).join('/')};const o=r.querySelector('.notched-outline');return [c.dataset.k,'cols '+getComputedStyle(e).gridTemplateColumns.replaceAll('px','')+' host '+Math.round(h.width)+'x'+Math.round(h.height)+' outl '+f(o)+' notch '+f(o.children[1])+' last '+f(o.children[2])+' in '+f(r.querySelector('.input')??o)]})));
+  for (const [k,s] of Object.entries(boxes)) console.log(engine,v,k,'|',s); await p.close(); }
+ await b.close(); }

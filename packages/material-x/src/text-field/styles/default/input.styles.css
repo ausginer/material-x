@@ -25,6 +25,7 @@ textarea.input {
     --_active-indicator-opacity: initial;
     --_container-opacity: initial;
     --_input-text-opacity: initial;
+    --_label-column-size: initial;
     --_label-text-opacity: initial;
     --_lead-column-size: initial;
     --_leading-icon-gap: initial;

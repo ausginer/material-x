@@ -1,0 +1,21 @@
+    <section>
+      {[['Supporting text', ''], ['', '0 / 100'], ['At least 8 characters', '0 / 100']].map(([support, counter]) => ['Name', 'The name on your passport'].map((label) => (
+        <Fragment>
+          <mx-text-field outlined>
+            <span slot="label">{label}</span>
+            {support && <span slot="support">{support}</span>}
+            {counter && <span slot="counter">{counter}</span>}
+          </mx-text-field>
+          <mx-multiline-text-field outlined>
+            <span slot="label">{label}</span>
+            {support && <span slot="support">{support}</span>}
+            {counter && <span slot="counter">{counter}</span>}
+          </mx-multiline-text-field>
+          <mx-select outlined tabindex="0">
+            <span slot="label">{label}</span>
+            {support && <span slot="support">{support}</span>}
+            <mx-option value="a">Apple</mx-option>
+          </mx-select>
+        </Fragment>
+      )))}
+    </section>

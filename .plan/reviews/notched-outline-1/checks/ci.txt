@@ -1,0 +1,50 @@
+verify run 49509101304 on 497901ff6, attempt 2, read on 2026-12-15: success. The jobs' logs check out the merge of 497901ff6 into d6ff2dd99.
+The affected files in its firefox and webkit jobs:
+
+== firefox
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/select/select.browser.test.ts ^[[2m(^[[22m^[[2m117 tests^[[22m^[[2m | ^[[22m^[[33m1 skipped^[[39m^[[2m)^[[22m^[[33m 9768^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/text-field/text-field.browser.test.ts ^[[2m(^[[22m^[[2m86 tests^[[22m^[[2m)^[[22m^[[33m 7397^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/dialog/dialog.browser.test.ts ^[[2m(^[[22m^[[2m51 tests^[[22m^[[2m | ^[[22m^[[33m4 skipped^[[39m^[[2m)^[[22m^[[33m 4859^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/validatable.browser.test.ts ^[[2m(^[[22m^[[2m132 tests^[[22m^[[2m | ^[[22m^[[33m9 skipped^[[39m^[[2m)^[[22m^[[33m 6177^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/select/select-a11y.browser.test.ts ^[[2m(^[[22m^[[2m30 tests^[[22m^[[2m | ^[[22m^[[33m23 skipped^[[39m^[[2m)^[[22m^[[33m 385^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/private-properties.browser.test.ts ^[[2m(^[[22m^[[2m63 tests^[[22m^[[2m)^[[22m^[[33m 3482^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/slotted-content.browser.test.ts ^[[2m(^[[22m^[[2m29 tests^[[22m^[[2m)^[[22m^[[33m 3072^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/dialog/dialog-motion.browser.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m | ^[[22m^[[33m2 skipped^[[39m^[[2m)^[[22m^[[33m 661^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/select/select-motion.browser.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 855^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/select/option.browser.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[33m 992^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/custom-states-collected.browser.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 529^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/select/select-option-order.browser.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 107^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m browser/material-x/firefox (firefox) ^[[49m^[[39m tests/core/polyfills/has-slotted.browser.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[32m 121^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m spec/material-x/firefox (firefox) ^[[49m^[[39m tests/forced-colors/forced-colors.spec.browser.test.ts ^[[2m(^[[22m^[[2m213 tests^[[22m^[[2m)^[[22m^[[33m 20152^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m spec/material-x/firefox (firefox) ^[[49m^[[39m tests/select/select.spec.browser.test.ts ^[[2m(^[[22m^[[2m214 tests^[[22m^[[2m)^[[22m^[[33m 19925^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m spec/material-x/firefox (firefox) ^[[49m^[[39m tests/text-field/text-field.spec.browser.test.ts ^[[2m(^[[22m^[[2m390 tests^[[22m^[[2m)^[[22m^[[33m 41046^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m spec/material-x/firefox (firefox) ^[[49m^[[39m tests/dialog/dialog.spec.browser.test.ts ^[[2m(^[[22m^[[2m49 tests^[[22m^[[2m)^[[22m^[[33m 15563^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/roadmap.node.test.ts ^[[2m(^[[22m^[[2m34 tests^[[22m^[[2m)^[[22m^[[33m 13965^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/spec-page.node.test.ts ^[[2m(^[[22m^[[2m39 tests^[[22m^[[2m)^[[22m^[[33m 29090^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/snapshot-fixture.node.test.ts ^[[2m(^[[22m^[[2m45 tests^[[22m^[[2m)^[[22m^[[33m 32064^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[46m rows/site/firefox ^[[49m^[[39m tests/rows/snapshot.node.test.ts ^[[2m(^[[22m^[[2m63 tests^[[22m^[[2m)^[[22m^[[33m 34099^[[2mms^[[22m^[[39m
+== webkit
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/select/select.browser.test.ts ^[[2m(^[[22m^[[2m117 tests^[[22m^[[2m | ^[[22m^[[33m3 skipped^[[39m^[[2m)^[[22m^[[33m 18108^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/text-field/text-field.browser.test.ts ^[[2m(^[[22m^[[2m86 tests^[[22m^[[2m)^[[22m^[[33m 7903^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/dialog/dialog.browser.test.ts ^[[2m(^[[22m^[[2m51 tests^[[22m^[[2m | ^[[22m^[[33m3 skipped^[[39m^[[2m)^[[22m^[[33m 6540^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/validatable.browser.test.ts ^[[2m(^[[22m^[[2m132 tests^[[22m^[[2m | ^[[22m^[[33m9 skipped^[[39m^[[2m)^[[22m^[[33m 6263^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/select/select-a11y.browser.test.ts ^[[2m(^[[22m^[[2m30 tests^[[22m^[[2m | ^[[22m^[[33m23 skipped^[[39m^[[2m)^[[22m^[[33m 714^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/private-properties.browser.test.ts ^[[2m(^[[22m^[[2m63 tests^[[22m^[[2m)^[[22m^[[33m 3455^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/slotted-content.browser.test.ts ^[[2m(^[[22m^[[2m29 tests^[[22m^[[2m)^[[22m^[[33m 3217^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/dialog/dialog-motion.browser.test.ts ^[[2m(^[[22m^[[2m5 tests^[[22m^[[2m | ^[[22m^[[33m2 skipped^[[39m^[[2m)^[[22m^[[33m 776^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/select/select-motion.browser.test.ts ^[[2m(^[[22m^[[2m4 tests^[[22m^[[2m)^[[22m^[[33m 1921^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/select/option.browser.test.ts ^[[2m(^[[22m^[[2m11 tests^[[22m^[[2m)^[[22m^[[33m 2184^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/custom-states-collected.browser.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 933^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/select/select-option-order.browser.test.ts ^[[2m(^[[22m^[[2m1 test^[[22m^[[2m)^[[22m^[[32m 119^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m browser/material-x/webkit (webkit) ^[[49m^[[39m tests/core/polyfills/has-slotted.browser.test.ts ^[[2m(^[[22m^[[2m2 tests^[[22m^[[2m)^[[22m^[[33m 301^[[2mms^[[22m^[[39m
+ ^[[2m^[[90m↓^[[39m^[[22m ^[[30m^[[45m spec/material-x/webkit (webkit) ^[[49m^[[39m tests/forced-colors/forced-colors.spec.browser.test.ts ^[[2m(^[[22m^[[2m213 tests^[[22m^[[2m | ^[[22m^[[33m213 skipped^[[39m^[[2m)^[[22m
+ ^[[32m✓^[[39m ^[[30m^[[45m spec/material-x/webkit (webkit) ^[[49m^[[39m tests/select/select.spec.browser.test.ts ^[[2m(^[[22m^[[2m214 tests^[[22m^[[2m)^[[22m^[[33m 22668^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m spec/material-x/webkit (webkit) ^[[49m^[[39m tests/dialog/dialog.spec.browser.test.ts ^[[2m(^[[22m^[[2m49 tests^[[22m^[[2m | ^[[22m^[[33m2 skipped^[[39m^[[2m)^[[22m^[[33m 15542^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[45m spec/material-x/webkit (webkit) ^[[49m^[[39m tests/text-field/text-field.spec.browser.test.ts ^[[2m(^[[22m^[[2m390 tests^[[22m^[[2m)^[[22m^[[33m 42454^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/roadmap.node.test.ts ^[[2m(^[[22m^[[2m34 tests^[[22m^[[2m)^[[22m^[[33m 15003^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/spec-page.node.test.ts ^[[2m(^[[22m^[[2m39 tests^[[22m^[[2m)^[[22m^[[33m 48979^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/snapshot-fixture.node.test.ts ^[[2m(^[[22m^[[2m45 tests^[[22m^[[2m)^[[22m^[[33m 38116^[[2mms^[[22m^[[39m
+ ^[[32m✓^[[39m ^[[30m^[[43m rows/site/webkit ^[[49m^[[39m tests/rows/snapshot.node.test.ts ^[[2m(^[[22m^[[2m63 tests^[[22m^[[2m)^[[22m^[[33m 39976^[[2mms^[[22m^[[39m
+Attempt 1: in webkit, one row failed, "SP7: a token's copy button > should copy the token's full name and say so" (#753, closed; #764 is merged).
+In firefox, "The firefox page crashed while running tests", with no failed row. select.browser.test.ts and text-field.browser.test.ts
+passed in both jobs of attempt 1 too.

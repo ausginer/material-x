@@ -57,12 +57,6 @@
   opacity: var(--_trailing-icon-opacity);
 }
 
-/* The field's container is the menu's anchor, so that the menu opens at the
- * field and not at the supporting text. */
-.notched-outline {
-  anchor-name: --field;
-}
-
 /* =======================
  * Menu
  * =======================
@@ -70,9 +64,10 @@
  * The menu is an `mx-menu`, which draws its surface, its elevation and its
  * motion. These rules are the select's placement, which stand over the
  * menu's own: at the field, at least as wide as it, and with room for at
- * least three options. The custom properties that the calculations read are
- * the menu's own. A change to `mx-menu` or to its items' styles runs the
- * select's rows, because the select draws through them.
+ * least three options. The anchor, `--field`, is the notched outline's box,
+ * which leaves the supporting text out. The custom properties that the
+ * calculations read are the menu's own. A change to `mx-menu` or to its
+ * items' styles runs the select's rows, because the select draws through them.
  */
 .menu {
   --_menu-min-block-size: calc(
@@ -148,6 +143,7 @@
     --_input-text-prefix-gap: initial;
     --_input-text-suffix-color: initial;
     --_input-text-suffix-gap: initial;
+    --_label-column-size: initial;
     --_label-text-opacity: initial;
     --_lead-column-size: initial;
     --_leading-icon-gap: initial;
