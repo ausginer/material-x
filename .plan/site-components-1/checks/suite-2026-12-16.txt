@@ -20,3 +20,22 @@ MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site -t 'same by
 == At 955bc25a1, with the Radio button page's Checked control, from packages/site
 MX_TEST_ENGINES=chromium aube exec -- vitest run -c vitest.config.ts tests/rows/components.node.test.ts
       Tests  104 passed (104), 236.31s
+
+== At 80e5da78e, after the ruling on the recheck, with main merged up to df988287b, the site's suite in Chromium, with other sessions loading the machine (a load average of up to 22)
+MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site
+      Tests  5 failed | 498 passed (503), 430.23s
+PL-7: should serialize the site to the same bytes a second time: timed out in 120000ms
+CP6: should draw each tile in its column and each preview whole at 1280px: page.goto: Page crashed
+CC7: should draw each variant instance's subject on every component page: page.goto: Page crashed
+SP16: /spec/components/navigation-rail/ at 1280px, off and held: page.screenshot: Unable to capture screenshot
+
+== Those rows again, with SP16's others
+MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site -t 'same bytes a second time|preview whole at 1280px|CC7:|SP16:'
+      Tests  2 failed | 11 passed | 490 skipped (503), 180.33s
+CC7: should draw each variant instance's subject on every component page: page.waitForFunction: Target crashed
+SP16: /spec/components/navigation-rail/ at 1280px, off: page.screenshot: Unable to capture screenshot
+
+== CC7's rows and SP16's two, alone
+MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site -t 'CC7:|/spec/components/navigation-rail/ at 1280px'
+      Tests  5 passed | 498 skipped (503), 128.59s
+The machine's swap was full and the container is limited to 16 GiB. The container's count of out-of-memory kills, 171, was the same before and after this run. It wasn't read during the two runs above.

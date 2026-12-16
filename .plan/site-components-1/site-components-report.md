@@ -276,3 +276,43 @@ _Added 2026-12-16 by the implementer,_ at `955bc25a1`, for `RD-172`'s second ame
 - **`components-entry.js`** is 171,746 B, 38,085 B after gzip. It was 171,655 B and 38,080 B.
 
 Nothing differs from the plan. The recheck and Home's eight tiles stay open.
+
+## The recheck's three findings
+
+_Added 2026-12-16 by the implementer,_ at `80e5da78e`, on the plan's [_Ruling on the recheck_](site-components-plan.md#ruling-on-the-recheck) and `RD-172`'s third amendment of that day. `main` is merged up to `df988287b` (#798 and #779), before the readings.
+
+| Finding | Repair | Row |
+| --- | --- | --- |
+| recheck-1 | CC12 scrolls to each choice itself, through the window and the areas whose `overflow` is `auto` or `scroll` alone. It then reads that the choice is whole in the window and in every area that clips it, and presses it | CC12 |
+| recheck-2 | CP6 no longer leaves out a `display: contents` host, so it reads what each one holds | CP6 |
+| recheck-3 | The group of a row of choices is as wide as its content (`inline-size: max-content`), for the filter and for every playground's controls | CC12 |
+
+- **CC12 has five new rows.** At 360px, 412px and 599px, each choice's label is on one line on the 28 pages. At 360px, on `/components/` and `/components/buttons/`, the last choice of each row is focused by the keyboard, and its focus indicator is inside the row's area once the row is scrolled to its end.
+- **One declaration holds both sentences of property 14.** With the group as wide as its content, no label breaks. `white-space: nowrap` beside it changed no reading in Chromium, at 360px, 599px and 840px with the fonts and at those widths and 1280px without them, on `/components/`, `/components/sliders/` and `/components/buttons/`. So it isn't there.
+
+### Verification, in Chromium
+
+- **The site's suite:** 498 of 503 in one run. The other five are a time limit, two crashed pages and two screenshots that the browser refused, and no assertion on a page's content failed. Each passes in a later run, CC7's and one of SP16's only in the second ([runs](checks/suite-2026-12-16.txt)). Other sessions filled the machine's memory during the runs, which can cause all five, but nothing read shows that it did.
+- **Viewed with the fonts:** the filter at 360px, and the Sliders page's _Size_ at 360px and 840px, each scrolled to its end with the last choice focused. The labels and the indicator are whole.
+- typecheck (`tsrs`, `astro check`), `fmt`, `lint-fix`, `fmt` and `lint` on the changed files: no error.
+
+Firefox and WebKit: CI's `verify`.
+
+### Witnesses
+
+[`checks/witnesses.ts`](checks/witnesses.ts) has five new mutations. They and the six earlier ones of CC12 and CP6 ran one at a time, and each fails its row ([transcript](checks/witnesses-2026-12-16.txt)):
+
+| Mutation | What fails |
+| --- | --- |
+| `overflow-x: hidden` on the rows of choices | the reach of a choice, at 360px and 412px |
+| the playground's rows of choices as at `94b52b6ef` | the same, at `/components/button-groups/` |
+| the labels allowed to wrap: the new declaration removed | the labels at 360px and 412px, on `/components/` and `/components/sliders/`, and the focus indicator |
+| the group no wider than its row: `white-space: nowrap` in place of the new declaration | the focus indicator alone, on both pages |
+| the rule for the width of `mx-tabs` removed | CP6 at its four widths: the tab's label is cut |
+
+At 599px every row of choices fits with the fallback fonts, so none of these mutations fails there.
+
+### Open
+
+- **The recheck** limited to the three findings, with the witnesses of CC12 and CP6 in the three engines, as the plan asks.
+- **Home's eight tiles, with HM8,** go to whichever of S3 and S4 merges second.

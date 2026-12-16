@@ -237,3 +237,92 @@ FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's stat
 exit 1; Tests  1 failed | 7 passed | 490 skipped (498)
 FAIL  |rows| tests/rows/components.node.test.ts:1861 > CC14: the instance's state > should keep the state of each press in /components/radio-button/'s playground, in its code and in its controls
 AssertionError: press 4: expected { …(3) } to deeply equal { …(3) }
+
+# At 7f5b5d0bc, after the ruling on the recheck: every mutation of CC12 and CP6, in slot g.
+== CC12: the 840px query removed
+exit 1; Tests  4 failed | 16 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1655 > CC12: columns > should lay out /components/buttons/ beside at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:1655 > CC12: columns > should lay out /components/buttons/ beside at 840px, scripts off
+FAIL  |rows| tests/rows/components.node.test.ts:1655 > CC12: columns > should lay out /components/buttons/ beside at 1280px, scripts off
+AssertionError: expected 'above, closed' to be 'beside' // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1655 > CC12: columns > should lay out /components/buttons/ beside at 1280px
+== CC12: tiles narrower than 200px
+exit 1; Tests  2 failed | 18 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1673 > CC12: columns > should lay out the tiles in one column at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:1673 > CC12: columns > should lay out the tiles in one column at 360px, scripts off
+AssertionError: expected false to be true // Object.is equality
+== CC12: a row of choices that clips and does not scroll
+exit 1; Tests  4 failed | 16 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: http://127.0.0.1:38655/material-x/components/: Not started 6 in view: expected false to be true // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected -223.875 to be greater than or equal to 5
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -98.359375 to be greater than or equal to 5
+== CC12: a row of choices that only a script scrolls
+exit 1; Tests  2 failed | 18 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: http://127.0.0.1:46663/material-x/components/: Not started 6 in view: expected false to be true // Object.is equality
+== CC12: the playground's rows of choices as at 94b52b6ef
+exit 1; Tests  2 failed | 18 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: http://127.0.0.1:43033/material-x/components/button-groups/: Xlarge in view: expected false to be true // Object.is equality
+== CC12: the labels of choices allowed to wrap
+exit 1; Tests  4 failed | 16 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1722 > CC12: columns > should keep each choice's label, its count included, on one line at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:1722 > CC12: columns > should keep each choice's label, its count included, on one line at 412px
+AssertionError: components/: expected [ 'In progress 0', 'Not started 6' ] to deeply equal []
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.078125 to be greater than or equal to 5
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
+== CC12: a group no wider than its row, with its labels on one line
+exit 1; Tests  2 failed | 18 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.125 to be greater than or equal to 5
+FAIL  |rows| tests/rows/components.node.test.ts:1758 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
+== CC12: a variant instance as wide as its content
+exit 1; Tests  3 failed | 17 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach
+AssertionError: components/button-groups/: expected 296 to be +0 // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach
+AssertionError: components/button-groups/: expected 244 to be +0 // Object.is equality
+FAIL  |rows| tests/rows/components.node.test.ts:1697 > CC12: columns > should keep each page as wide as a 599px window, with every choice in reach
+AssertionError: components/button-groups/: expected 57 to be +0 // Object.is equality
+== CP6: a tag that widens its tile
+exit 1; Tests  2 failed | 2 passed | 499 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ …(8) ] to deeply equal []
+== CP6: the navigation rail's preview as it was
+exit 1; Tests  4 failed | 499 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ …(18) ] to deeply equal []
+== CP6: the rule for the tabs' width removed
+exit 1; Tests  4 failed | 499 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:563 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+AssertionError: expected [ 'Tabs: slot cuts its content' ] to deeply equal []
+
+# At 80e5da78e, whose label row names every page: the labels' mutation again.
+== CC12: the labels of choices allowed to wrap
+exit 1; Tests  4 failed | 16 passed | 483 skipped (503)
+FAIL  |rows| tests/rows/components.node.test.ts:1722 > CC12: columns > should keep each choice's label, its count included, on one line at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:1722 > CC12: columns > should keep each choice's label, its count included, on one line at 412px
+AssertionError: expected [ '/components/: In progress 0', …(2) ] to deeply equal []
++   "/components/: In progress 0",
++   "/components/: Not started 6",
++   "/components/sliders/: Extra small",
+FAIL  |rows| tests/rows/components.node.test.ts:1759 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px
+AssertionError: expected 0.078125 to be greater than or equal to 5
+FAIL  |rows| tests/rows/components.node.test.ts:1759 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px
+AssertionError: expected -0.359375 to be greater than or equal to 5
