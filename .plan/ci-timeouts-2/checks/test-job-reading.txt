@@ -1,0 +1,125 @@
+The test jobs' durations in the 30 latest runs of `verify`, every event, read by the implementer at
+2026-12-16T07:27:41Z. `verify.yml` at `cb0f253de` gives `chromium` 25 minutes (1500 s), `firefox` 33
+(1980 s) and `webkit` 16 (960 s).
+
+The runs:   gh run list --workflow verify.yml --limit 30 --json databaseId,event,headSha,createdAt
+Each run:   gh api "repos/ausginer/material-x/actions/runs/<id>/jobs?filter=all&per_page=100"
+            a job's duration is completed_at - started_at, in seconds, for each attempt.
+The newest run read is 49741870656, the oldest 49533898480. Runs in reduced mode have no test jobs, and a
+skipped job isn't listed. A job cancelled before it started has a duration of 0 or -1 s. The `firefox` job
+of 49740858609 was still running at that time, and was read again at 2026-12-16T07:33:46Z, after it ended.
+
+`chromium`, every attempt, longest first:
+
+run          event         attempt  conclusion  seconds
+49612061389  pull_request  1        success     1308
+49568765342  pull_request  1        success     1288
+49732003833  merge_group   1        success     1258
+49541687618  pull_request  1        success     1228
+49554665521  merge_group   1        success     1216
+49563095827  pull_request  1        failure     1205
+49534703461  pull_request  1        failure     1192
+49555838769  pull_request  1        failure     1171
+49740858609  pull_request  1        success     1169
+49739458106  pull_request  1        success     1168
+49735844483  push          1        success     1140
+49554537735  push          1        success     1137
+49537301490  push          1        success     1135
+49549310229  merge_group   1        success     1134
+49560428939  push          1        success     1131
+49536218317  pull_request  1        success     1122
+49547133507  pull_request  1        success     1115
+49733214022  pull_request  1        success     1082
+49546489008  pull_request  1        cancelled   657
+49739698454  pull_request  1        cancelled   449
+49555770862  pull_request  1        cancelled   0
+49733194224  pull_request  1        cancelled   -1
+
+`firefox`, every attempt, longest first:
+
+run          event         attempt  conclusion  seconds
+49568765342  pull_request  1        success     1653
+49554665521  merge_group   1        success     1649
+49547133507  pull_request  1        success     1618
+49537301490  push          1        success     1616
+49735844483  push          1        success     1613
+49733214022  pull_request  1        success     1609
+49739458106  pull_request  1        success     1568
+49563095827  pull_request  1        cancelled   1564
+49555838769  pull_request  1        failure     1548
+49560428939  push          1        success     1541
+49549310229  merge_group   1        success     1539
+49536218317  pull_request  1        success     1537
+49534703461  pull_request  1        success     1535
+49740858609  pull_request  1        success     1531
+49612061389  pull_request  1        success     1529
+49554537735  push          1        success     1521
+49541687618  pull_request  1        success     1514
+49732003833  merge_group   1        success     1503
+49546489008  pull_request  1        cancelled   657
+49739698454  pull_request  1        cancelled   449
+49555770862  pull_request  1        cancelled   0
+49733194224  pull_request  1        cancelled   -1
+
+`webkit`, every attempt, longest first:
+
+run          event         attempt  conclusion  seconds
+49555838769  pull_request  1        cancelled   976
+49739458106  pull_request  1        cancelled   975
+49547133507  pull_request  1        success     919
+49560428939  push          1        success     912
+49568765342  pull_request  1        success     892
+49732003833  merge_group   1        success     885
+49554665521  merge_group   1        success     878
+49563095827  pull_request  1        failure     872
+49735844483  push          1        success     866
+49612061389  pull_request  1        success     839
+49537301490  push          1        success     829
+49740858609  pull_request  1        success     809
+49549310229  merge_group   1        success     806
+49554537735  push          1        success     804
+49534703461  pull_request  1        success     796
+49733214022  pull_request  1        success     787
+49536218317  pull_request  1        success     783
+49541687618  pull_request  1        success     743
+49546489008  pull_request  1        cancelled   659
+49739698454  pull_request  1        cancelled   450
+49555770862  pull_request  1        cancelled   0
+49733194224  pull_request  1        cancelled   -1
+
+The longest successful job of each test job, and the limit it gives: twice its duration, rounded up
+to a whole minute.
+
+job        seconds  run          2 x seconds  timeout-minutes
+chromium   1308     49612061389  2616         44
+firefox    1653     49568765342  3306         56
+webkit     919      49547133507  1838         31
+
+The check for the site rows that #794 and #743 add
+--------------------------------------------------
+
+Neither pull request is merged at this reading. The durations are each test file's, from the job logs of
+#794's run 49739458106 and #743's run 49568765342, in seconds:
+
+                                  chromium  firefox  webkit
+#794  home.node.test.ts           24.5      25.1     44.8
+#794  code-card.node.test.ts      5.5       6.2      10.5
+#743  components.node.test.ts     83.5      92.7     105.5
+#743  snapshot-rest.node.test.ts  5.9       10.1     6.9
+
+`webkit` of 49739458106 was cancelled at the limit, 975 s after it started, but every row had passed: its
+log has "Test Files 266 passed | 2 skipped (268)" and "Duration 903.54s" 0.14 s before the cancellation. So
+975 s is about the whole job's duration with #794's rows. `webkit` of 49555838769, also #794's, was cancelled
+before its last files reported.
+
+An estimate of each job with both pull requests merged takes the longest job above and adds the whole
+duration of the new files that it didn't run, as if they ran after all the others. The files partly run
+at the same time, so this is high for these files. The few rows that the pull requests add to existing
+files aren't added.
+
+job        longest job                                added     estimate  limit
+chromium   1308 (49612061389, neither's rows)         119.4     1427      2640
+firefox    1653 (49568765342, with #743's rows)       31.3      1684      3360
+webkit     975  (49739458106, with #794's rows)       112.4     1087      1860
+
+Each estimate is inside its limit.
