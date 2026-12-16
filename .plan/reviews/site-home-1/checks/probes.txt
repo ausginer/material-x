@@ -1,0 +1,113 @@
+# The probes of probes/review-probes.ts.txt on a copy of the clean build of a12a53dbc, 2026-12-16.
+# A bar state is: before or after the definitions, the checked seed, the checked variant, whether
+# the Dark switch is on, the text, and the page's --md-sys-color-primary.
+# "arrival" names an element by its id or class, so a name that several elements share lists each
+# one's place: "coverage" is a heading and a box, and "home-buttons" is three rows of buttons.
+# "recolour" is the bar's label, which is centred in the bar and moves as the bar grows (RD-182).
+
+== chromium: restoration
+chromium restoration back
+chromium     ["before","coral","tonal-spot",true,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+chromium     ["after","blue","tonal-spot",true,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+chromium restoration reload
+chromium     ["before","coral","tonal-spot",false,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+chromium     ["after","coral","tonal-spot",false,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+== chromium: settled
+chromium settled, back 1 {"checked":"blue","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+chromium    then a press on Blue {"checked":"blue","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+chromium settled, back 2 {"checked":"blue","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+chromium settled, back 3 {"checked":"blue","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+chromium settled, back, no pick on Home {"checked":"green","variant":"tonal-spot","dark":false,"text":"#F0553C · Tonal spot","primary":"light-dark(#904b3e, #ffb4a6)","stored":"coral"}
+== chromium: early
+chromium early pick of Blue
+chromium     ["before","green","tonal-spot",false,"#63A002 · Tonal spot","light-dark(#4c662b, #b1d18a)"]
+chromium     ["before","blue","tonal-spot",false,"#63A002 · Tonal spot","light-dark(#4c662b, #b1d18a)"]
+chromium     ["after","green","tonal-spot",false,"#63A002 · Tonal spot","light-dark(#4c662b, #b1d18a)"]
+== chromium: overflow
+chromium overflow / 320 to 1600 by 16, each tab: 0 
+chromium overflow /get-started/ 320 to 1600 by 16, each tab: 0
+== chromium: copy
+chromium copy by keyboard / 3 snippets, 0 wrong; statuses ["Copied Vue"]
+chromium copy by keyboard /get-started/ 10 snippets, 0 wrong; statuses ["Copied yarn","Copied the code","Copied the code","Copied the code","Copied Angular"]
+== chromium: arrival
+chromium arrival at 320 sections that moved: recolour 1201>1213 ; coverage 3553>3801 ; home-buttons 4545>7140>8309
+chromium arrival at 412 sections that moved: recolour 1086>1098 ; coverage 3099>3283 ; home-buttons 3919>6050>7019
+chromium arrival at 599 sections that moved: recolour 1009>1021>1081 ; coverage 2689>2809 ; home-buttons 3261>5096>6065
+chromium arrival at 600 sections that moved: recolour 883>895>955 ; coverage 2839>2999 ; home-buttons 3483>5518>6511
+chromium arrival at 700 sections that moved: recolour 813>825>885 ; coverage 2725>2885 ; home-buttons 3337>5248>6241
+chromium arrival at 839 sections that moved: recolour 793>805>861 ; coverage 2603>2723 ; home-buttons 3147>4862>5831
+chromium arrival at 840 sections that moved: recolour 677>689>745 ; coverage 2449>2569 ; home-buttons 2993>4528>5363
+chromium arrival at 1280 sections that moved: recolour 618>630>642 ; coverage 1878>1998 ; home-buttons 2342>3509>4238
+== chromium: contrast
+chromium contrast of each text of Home in 12 schemes, light and dark: below 4.5 in 0
+== chromium: bfcache
+chromium back/forward cache on, back to / {"persisted":true,"checked":"green","text":"#63A002 · Tonal spot","primary":"light-dark(#4c662b, #b1d18a)"}
+chromium back/forward cache on, back to /roadmap/ {"persisted":true,"primary":"light-dark(#4c662b, #b1d18a)"}
+== firefox: restoration
+firefox restoration back
+firefox     ["before","coral","tonal-spot",true,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+firefox     ["after","coral","tonal-spot",true,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+firefox restoration reload
+firefox     ["before","coral","tonal-spot",false,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+firefox     ["after","coral","tonal-spot",false,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+== firefox: settled
+firefox settled, back 1 {"checked":"coral","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+firefox    then a press on Blue {"checked":"blue","variant":"vibrant","dark":false,"text":"#2F6BFF · Vibrant","primary":"light-dark(#0051e0, #b5c4ff)","stored":"blue"}
+firefox settled, back 2 {"checked":"coral","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+firefox settled, back 3 {"checked":"coral","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+firefox settled, back, no pick on Home {"checked":"coral","variant":"tonal-spot","dark":false,"text":"#F0553C · Tonal spot","primary":"light-dark(#904b3e, #ffb4a6)","stored":"coral"}
+== firefox: early
+firefox early pick of Blue
+firefox     ["before","green","tonal-spot",false,"#63A002 · Tonal spot","light-dark(#4c662b, #b1d18a)"]
+firefox     ["before","blue","tonal-spot",false,"#63A002 · Tonal spot","light-dark(#4c662b, #b1d18a)"]
+firefox     ["after","green","tonal-spot",false,"#63A002 · Tonal spot","light-dark(#4c662b, #b1d18a)"]
+== firefox: overflow
+firefox overflow / 320 to 1600 by 16, each tab: 0 
+firefox overflow /get-started/ 320 to 1600 by 16, each tab: 0
+== firefox: copy
+firefox copy by keyboard / 3 snippets, 0 wrong; statuses ["Copied Vue"]
+firefox copy by keyboard /get-started/ 10 snippets, 0 wrong; statuses ["Copied yarn","Copied the code","Copied the code","Copied the code","Copied Angular"]
+== firefox: arrival
+firefox arrival at 320 sections that moved: recolour 1201>1213 ; coverage 3553>3801 ; home-buttons 4545>7140>8309
+firefox arrival at 412 sections that moved: recolour 1086>1098 ; coverage 3099>3283 ; home-buttons 3919>6050>7019
+firefox arrival at 599 sections that moved: recolour 1009>1021>1081 ; coverage 2689>2809 ; home-buttons 3261>5096>6065
+firefox arrival at 600 sections that moved: recolour 883>895>955 ; coverage 2839>2999 ; home-buttons 3483>5518>6511
+firefox arrival at 700 sections that moved: recolour 813>825>885 ; coverage 2725>2885 ; home-buttons 3337>5248>6241
+firefox arrival at 839 sections that moved: recolour 793>805>861 ; coverage 2603>2723 ; home-buttons 3147>4862>5831
+firefox arrival at 840 sections that moved: recolour 677>689>745 ; coverage 2449>2569 ; home-buttons 2993>4528>5363
+firefox arrival at 1280 sections that moved: recolour 618>630>642 ; coverage 1878>1998 ; home-buttons 2342>3509>4238
+== webkit: restoration
+webkit restoration back
+webkit     ["before","coral","tonal-spot",true,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+webkit     ["after","coral","tonal-spot",true,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+webkit restoration reload
+webkit     ["before","coral","tonal-spot",false,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+webkit     ["after","coral","tonal-spot",false,"#F0553C · Tonal spot","light-dark(#904b3e, #ffb4a6)"]
+== webkit: settled
+# From the first run. In three later runs Playwright left a call after goBack unanswered, so
+# webkit-back.txt reads the same case with no driver.
+webkit settled, back 1 {"checked":"coral","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+webkit    then a press on Blue {"checked":"blue","variant":"vibrant","dark":false,"text":"#2F6BFF · Vibrant","primary":"light-dark(#0051e0, #b5c4ff)","stored":"blue"}
+webkit settled, back 2 {"checked":"coral","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+webkit settled, back 3 {"checked":"coral","variant":"vibrant","dark":false,"text":"#F0553C · Vibrant","primary":"light-dark(#bc1500, #ffb4a6)","stored":"coral"}
+webkit settled, back, no pick on Home {"checked":"coral","variant":"tonal-spot","dark":false,"text":"#F0553C · Tonal spot","primary":"light-dark(#904b3e, #ffb4a6)","stored":"coral"}
+== webkit: early
+webkit early pick of Blue
+webkit     ["before","green","tonal-spot",false,"#63A002 · Tonal spot","light-dark(#4c662b, #b1d18a)"]
+webkit     ["before","blue","tonal-spot",false,"#63A002 · Tonal spot","light-dark(#4c662b, #b1d18a)"]
+webkit     ["after","green","tonal-spot",false,"#63A002 · Tonal spot","light-dark(#4c662b, #b1d18a)"]
+== webkit: overflow
+webkit overflow / 320 to 1600 by 16, each tab: 0 
+webkit overflow /get-started/ 320 to 1600 by 16, each tab: 0
+== webkit: copy
+webkit copy by keyboard / 3 snippets, 0 wrong; statuses ["Copied Vue"]
+webkit copy by keyboard /get-started/ 10 snippets, 0 wrong; statuses ["Copied yarn","Copied the code","Copied the code","Copied the code","Copied Angular"]
+== webkit: arrival
+webkit arrival at 320 sections that moved: recolour 1201>1213 ; coverage 3553>3801 ; home-buttons 4545>7140>8309
+webkit arrival at 412 sections that moved: recolour 1086>1098 ; coverage 3099>3283 ; home-buttons 3919>6050>7019
+webkit arrival at 599 sections that moved: recolour 1009>1021>1081 ; coverage 2689>2809 ; home-buttons 3261>5096>6065
+webkit arrival at 600 sections that moved: recolour 883>895>955 ; coverage 2839>2999 ; home-buttons 3483>5518>6511
+webkit arrival at 700 sections that moved: recolour 813>825>885 ; coverage 2725>2885 ; home-buttons 3337>5248>6241
+webkit arrival at 839 sections that moved: recolour 793>805>861 ; coverage 2603>2723 ; home-buttons 3147>4862>5831
+webkit arrival at 840 sections that moved: recolour 677>689>745 ; coverage 2449>2569 ; home-buttons 2993>4528>5363
+webkit arrival at 1280 sections that moved: recolour 618>630>642 ; coverage 1878>1998 ; home-buttons 2342>3509>4238
