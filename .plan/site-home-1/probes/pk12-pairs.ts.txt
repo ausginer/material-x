@@ -1,0 +1,50 @@
+// Ran as packages/site/tests/probe-pk12.ts, with SITE_ENGINE set to an engine.
+
+import { mkdir, writeFile } from 'node:fs/promises';
+import { PNG } from 'pngjs';
+import { serveSite } from './support/serve.ts';
+import { DIST, launchBrowser, openPage, readBuiltFile, waitForChrome, waitForFonts } from './support/site.ts';
+const OUT = process.argv[2]!; const N = Number(process.argv[3]); const PAR = Number(process.argv[4] ?? 1);
+await mkdir(OUT, { recursive: true });
+const data = JSON.parse(await readBuiltFile('schemes.json'));
+const KEY = (await import('../src/theme/seeds.ts')).THEME_KEY;
+const { schemeKey } = await import('../src/theme/seeds.ts');
+const pairs = data.schemes[schemeKey('violet','vibrant')];
+const entry = JSON.stringify({version:data.version,seed:'violet',variant:'vibrant',colors:Object.fromEntries(data.roles.map((r:string,i:number)=>[r,pairs[i]]))});
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+const state = () => {
+  const roots: any[] = [document]; const anim: string[] = [];
+  for (const r of roots) for (const e of r.querySelectorAll('*')) { if (e.shadowRoot) roots.push(e.shadowRoot); }
+  const seen = new Set<any>();
+  for (const r of roots) for (const a of r.getAnimations()) { if (seen.has(a)) continue; seen.add(a); const t=a.effect?.target; anim.push([t?.getRootNode()?.host?.localName, t?.localName, t?.className?.baseVal ?? t?.className, a.effect?.pseudoElement, a.transitionProperty ?? a.animationName, a.currentTime, a.playState].join('|')); }
+  const bar = document.querySelector('.recolour')!; const b = bar.getBoundingClientRect();
+  return { anim, scrollY, bar:[b.x,b.y,b.width,b.height], fonts:[...document.fonts].map((f:any)=>f.family+' '+f.weight+' '+f.status).filter(s=>!s.endsWith('unloaded')), active: document.activeElement?.localName, defined: ['mx-switch','mx-switch-button','mx-connected-button-group','mx-icon'].map(n=>!!customElements.get(n)), ready: document.readyState };
+};
+async function read(held: boolean) {
+  const page = await openPage(browser, { viewport:{width:1280,height:900}, colorScheme:'dark' });
+  try {
+    await page.route('**/*', async (route) => { const {origin,pathname}=new URL(route.request().url()); await (origin!==new URL(server.url).origin||(held&&pathname.endsWith('.js'))?route.abort():route.continue()); });
+    await page.addInitScript(([k,v])=>{localStorage.setItem(k!,v!)},[KEY,entry]);
+    await page.goto(server.url);
+    await (held?waitForFonts(page):waitForChrome(page));
+    const before = await page.evaluate(state);
+    const shot = await page.locator('.recolour').screenshot();
+    const after = await page.evaluate(state);
+    await new Promise(r=>setTimeout(r,800));
+    const late = await page.locator('.recolour').screenshot();
+    return { shot, late, before, after };
+  } finally { await page.context().close(); }
+}
+function diff(a: Buffer, b: Buffer) {
+  if (a.equals(b)) return null; const p=PNG.sync.read(a), q=PNG.sync.read(b);
+  if (p.width!==q.width||p.height!==q.height) return {size:[p.width,p.height,q.width,q.height]};
+  let n=0,max=0,x0=1e9,y0=1e9,x1=-1,y1=-1;
+  for(let i=0;i<p.data.length;i+=4){const d=Math.max(...[0,1,2].map(k=>Math.abs(p.data[i+k]!-q.data[i+k]!))); if(d){n++;max=Math.max(max,d);const x=(i/4)%p.width,y=Math.floor(i/4/p.width);x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);}}
+  return {n,max,box:[x0,y0,x1,y1]};
+}
+let k=0, bad=0;
+await Promise.all(Array.from({length:PAR},async()=>{ while(k<N){ const i=k++; const [h,d]= [await read(true), await read(false)];
+  const r={i, hd:diff(h.shot,d.shot), hLate:diff(h.shot,h.late), dLate:diff(d.shot,d.late), late:diff(h.late,d.late)};
+  if(r.hd||r.hLate||r.dLate||r.late||i===0){ if(r.hd) bad++; console.log(JSON.stringify({...r, h:[h.before,h.after], d:[d.before,d.after]})); for(const [n,b] of Object.entries({h:h.shot,d:d.shot,hl:h.late,dl:d.late})) await writeFile(OUT+'/'+i+'-'+n+'.png',b); } } }));
+console.log('pairs',N,'bad',bad);
+await browser.close(); await server.close();

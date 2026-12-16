@@ -187,6 +187,17 @@ const MUTATIONS: readonly Mutation[] = [
     ],
   },
   {
+    name: "PK12: the bar's controls displayed before the script after them has run",
+    rows: 'PK12:',
+    edits: [
+      [
+        'src/styles/home.styles.css',
+        '.recolour:not(:has(+ script + *)) .controls {\n  display: none;',
+        '.recolour:not(:has(+ script + *)) .controls {',
+      ],
+    ],
+  },
+  {
     name: "HM10: the hero's paragraph on one line",
     rows: 'HM10:',
     edits: [

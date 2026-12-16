@@ -49,8 +49,14 @@ FAIL  |rows| tests/rows/home.node.test.ts:507 > HM7: the spec excerpt > should s
 exit 1; Tests  1 failed | 443 skipped (444)
 FAIL  |rows| tests/rows/picker.node.test.ts:1130 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
 == PK12: the stored selection shown by the entry, not at the first frame
-exit 1; Tests  1 failed | 4 passed | 439 skipped (444)
-FAIL  |rows| tests/rows/picker.node.test.ts:1062 > PK12: Home's bar > should show a stored theme's selection and the dark scheme at its first frame, as it draws them once defined
+exit 1; Tests  4 failed | 2 passed | 448 skipped (454)
+FAIL  |rows| tests/rows/picker.node.test.ts:1043 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1114 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1139 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1234 > PK12: Home's bar > should draw the check on the selected swatch alone
+== PK12: the bar's controls displayed before the script after them has run
+exit 1; Tests  1 failed | 5 passed | 448 skipped (454)
+FAIL  |rows| tests/rows/picker.node.test.ts:1139 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
 == HM10: the hero's paragraph on one line
 exit 1; Tests  4 failed | 4 passed | 436 skipped (444)
 FAIL  |rows| tests/rows/home.node.test.ts:538 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px

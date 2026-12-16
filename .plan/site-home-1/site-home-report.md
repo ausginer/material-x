@@ -1,6 +1,6 @@
 # The site's unit S4, Home and Get started: the implementer's report
 
-The implementer's report for #737, on `repo/site-home-1`, against [`repo:RD-173`](../decisions/RD-173.md) and its [plan](site-home-plan.md). The branch merged `origin/main` at `325b52aae`, which has #735 and #732. It implements `RD-173` properties 1 to 5 and 7 to 11, `RD-173` property 6 without its tiles, and `repo:RD-170` property 9, Home's recolour bar. **The eight tiles and HM8 are S3's**, because S3 (#743) hasn't merged. The list of the eight is `packages/site/src/components/home-components.ts`, which nothing imports until then.
+The implementer's report for #737, on `repo/site-home-1`, against [`repo:RD-173`](../decisions/RD-173.md) and its [plan](site-home-plan.md). The branch merged `origin/main` at `325b52aae`, which has #735 and #732, and again on 2026-12-16 for the repairs after `verify`'s [first run](#the-repairs-after-verifys-first-run). It implements `RD-173` properties 1 to 5 and 7 to 11, `RD-173` property 6 without its tiles, and `repo:RD-170` property 9, Home's recolour bar. **The eight tiles and HM8 are S3's**, because S3 (#743) hasn't merged. The list of the eight is `packages/site/src/components/home-components.ts`, which nothing imports until then.
 
 **No stop for the architect was reached.** Size-limit runs from the site's build with no new entry in the lockfile, the repository's commands leave material-x installed, the snapshot serializes both pages, #735 and #732 merged as the plan read them, and no row needed an integration, an island or a script beyond signals.
 
@@ -15,7 +15,7 @@ The implementer's report for #737, on `repo/site-home-1`, against [`repo:RD-173`
 
 ### Choices that the plan left to the implementer
 
-- **Home has one inline script more,** after its bar. It shows a stored seed and variant, and the dark scheme's switch, in the bar's first frame, which `RD-170` property 9 and PK12 ask for. The head's script can't do it, because the bar isn't parsed yet. G2's row now expects that script on Home, and an entry each on Home and Get started.
+- **Home has one inline script more,** after its bar. It shows a stored seed and variant, and the dark scheme's switch, in the bar's first frame, which `RD-170` property 9 and PK12 ask for. The head's script can't do it, because the bar isn't parsed yet. `home.styles.css` displays the bar's controls only once the parser has passed that script. G2's row now expects that script on Home, and an entry each on Home and Get started.
 - **An icon's name isn't searched.** `pagefind.yml` leaves out `mx-icon`, whose text is its glyph's name.
 - **Get started's step 3 shows `mx-switch-button`,** where its board shows `mx-switch`. The snapshot requires a `tabindex="0"` in the page's HTML of an `mx-switch`, which the snippet would then have to show. Step 5 shows `mx-switch`, which it doesn't render.
 - **Step 1 builds material-x alone,** with `aube exec nx build @ydinjs/material-x`. See _Readings that differ_.
@@ -29,9 +29,25 @@ The implementer's report for #737, on `repo/site-home-1`, against [`repo:RD-173`
 
 **The dark scheme's switch didn't show dark.** `theme/scheme-switch.ts` set `checked` on the top bar's switch and imported only its type. With the bar's controls in a shared chunk, the bundler ran that module before the module that defines the element, and the value stayed on the element that wasn't upgraded. The module now imports the element. G7's row fails without it.
 
+## The repairs after `verify`'s first run
+
+`verify` run 49555838769 failed on `4bc217113`. Repaired on 2026-12-16:
+
+- **PK12 in Firefox: the page was wrong, and the row read it rightly.** An engine can style and draw the bar before it parses the script after it. The bar then showed the default theme, Green and _Tonal spot_, and reached the stored one through the controls' own transitions: the swatches' `rotate`, the switch's handle and the buttons' colours. In Firefox, 12 of 12 loads ran those transitions, and in 6 of them a frame with Green was seen ([readings](checks/pk12-first-frame.txt)). In CI, the images differed while the transitions ran.
+  - **The fault was in every engine.** When the page arrives in parts, the old page shows the default theme first in Chromium and WebKit too.
+  - **The repair:** `home.styles.css` doesn't display the bar's controls until the parser has passed the script. Nothing after the bar is parsed until then, so nothing moves, and with scripts off the controls are displayed in the same way. A script at the start of the bar that gives each control its state from a `MutationObserver` held in Chromium and Firefox, but WebKit still drew a frame with Green.
+  - **The row:** PK12 has a row more, which sends the page in parts and reads each frame. The comparison of images no longer allows a second pair of pages, which hid this fault. After the repair, 40 pairs an engine had no difference.
+- **CC4** gives `readDeclaredElements` the manifest's path, so it runs from the repository's root.
+- **`static`:** the fixture's two modules export what they import and call nothing. ESLint, which runs after oxlint and so hadn't run in CI, refused the fixture's modules too, because no tsconfig has them. The site's configuration now ignores `tests/fixture/packages/` and the rows' builds, as `vite-traits-plugin`'s does its fixtures.
+- **Step 1 says what a TypeScript project with React needs** until the release: `paths` that map `react` to its own types. See _Checked by hand_.
+
+**A contradiction in the records, for the architect.** `RD-143` property 6 says that no script of the site writes an element's state before the element upgrades. The bar's script does, as `RD-170` property 9 and PK12 need. The repair doesn't change what the script writes.
+
 ## Rows
 
-In Chromium, on 2026-12-15: the suite has 444 rows in 15 files.
+On 2026-12-16, from the repository's root, each engine's suite passed whole: 454 rows in 15 files in Chromium, and 419 in 13 in Firefox and in WebKit.
+
+In Chromium, on 2026-12-15, the suite had 444 rows in 15 files:
 
 - **One run passed whole,** before the last changes to the rows and the fixtures.
 - **No later run passed whole, and each row passed in at least one of them.** Other work held the machine's load average between 23 and 62, and the runs failed in different rows:
@@ -43,9 +59,9 @@ In Chromium, on 2026-12-15: the suite has 444 rows in 15 files.
   | The four files of those rows, at 55 | 1 timeout, the serialization with the network available |
 
 - **The serialization** of the 85 pages has a limit of 120 s in its rows. Alone, it took 39 s without the network and 37 s with it.
-- **PK12's images didn't differ again.** In 40 loads, some with the processor slowed 6 and 20 times, the bar's first frame and the defined bar had no pixel of difference, and nothing in the page was animating. The cause of the one difference isn't established. The row now counts a difference only when a second pair of pages has it too, as `compareWithUpgraded` does.
+- **PK12's images didn't differ again** in 40 loads in Chromium. The cause found in Firefox on 2026-12-16 can explain that difference, but it wasn't reproduced in Chromium on a page that arrives whole.
 
-SR2 leaves the chrome out of its comparison, as S2's SP16 does. On Get started at 1280px the edge of the top app bar's _GitHub_ button differs from the upgraded page's in 72 pixels, by at most 2 of 255 levels. `/spec/`, whose content this unit doesn't change, has the same difference in this branch's build. G5 and PL-3 are the chrome's rows.
+SR2 leaves the chrome out of its comparison, as S2's SP16 does. On Get started at 1280px the edge of the top app bar's _GitHub_ button differs from the upgraded page's in 72 pixels, by at most 2 of 255 levels. `/spec/`, whose content this unit doesn't change, has the same difference in this branch's build. It comes from Playwright's full-page capture in Chromium, as [S2's feature proof](../reviews/site-spec-1/feature-proof-claude.md#the-github-button-the-implementers-proposed-finding) read. G5 and PL-3 are the chrome's rows.
 
 ## Witnesses
 
@@ -55,8 +71,11 @@ Each mutation was written into the source, the site built, the row run in Chromi
 | --- | --- |
 | The imports of core's built files not read | HM2 |
 | The stored selection shown by the entry, not at the first frame | PK12 |
+| The bar's controls displayed before the script after them has run | PK12 |
 | The hero's paragraph on one line | HM10 |
 | `scheme-switch.ts` without its import of the element | G7 |
+
+PK12's two and HM2's three ran on 2026-12-16, after the repairs, and the others on 2026-12-15.
 
 Two of the plan's witnesses differ in form. SR1's script draws the links on the first move of the pointer, because the snapshot refuses a page that a script changes as it loads. HM11's surface is the page's `background`.
 
@@ -64,6 +83,7 @@ Two of the plan's witnesses differ in form. SR1's script draws the links on the 
 
 - **Step 1's commands,** run as written in an empty directory from GitHub's `main`, leave both packages installed, and the imports of steps 2 and 5 resolve ([transcript](checks/step-1.txt)). The npm, pnpm and yarn commands weren't run: nothing is on npm to install, and `AGENTS.md` asks for aube.
 - **The snippets of steps 2 to 5 and of the hero's card** were built with Vite in that project and opened in Chromium ([transcript](checks/frameworks.txt)). In React, Vue and Angular the switch is off at rest, on after one press and off after the next.
+- **Step 1's text for TypeScript with React.** In a project made by step 1, `tsc --strict` refuses step 5's React snippet without the `paths` entry, with TS2339 on `mx-switch`, and accepts it with the entry ([transcript](checks/frameworks.txt)). The linked material-x declares its elements on the React types of its own repository. The published package isn't linked, so the text goes away with the release.
 - **The frameworks' documentation:**
   - React, [_React DOM components_, _Custom HTML elements_](https://react.dev/reference/react-dom/components#custom-html-elements): a custom element takes a property that its class has, and an event through `on` and its name, with no setting. By that page the name keeps its case, which gives `onchange`. The snippet has `onChange`, which material-x's JSX types declare and which worked in React 19.3.1;
   - Vue, [_Vue and Web Components_](https://vuejs.org/guide/extras/web-components.html): `compilerOptions.isCustomElement`;
@@ -83,6 +103,5 @@ Home also loads its own CSS file. Its two files are 21,492 / 5,797, where the on
 
 ## Limits
 
-- **The rows ran in Chromium only.** HM10, CC1, CC2, CC5, SR1 and SR2 depend on the engine, so the plan asks for a feature proof.
-- **The React snippet's TypeScript types don't reach a project that links material-x as step 1 does.** The linked package declares its elements on the React types of its own repository, so `tsc` refuses `<mx-switch>`. With `paths` mapping `react` to the project's types, it accepts the snippet. The published package isn't linked. The page doesn't say this.
+- **HM10, CC1, CC2, CC5, SR1 and SR2 depend on the engine,** so the plan asks for a feature proof.
 - **The excerpt shows the copy's machine-readable comment,** which is one of the file's lines.

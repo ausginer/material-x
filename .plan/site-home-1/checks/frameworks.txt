@@ -27,3 +27,16 @@ react/Save.tsx(3,42): error TS2339: Property 'mx-button' does not exist on type 
 # declares its elements in another copy than my-app's. With "paths" mapping
 # react to my-app's copy:
 (no error)
+
+# The entry that step 1's text gives a TypeScript project with React, on
+# 2026-12-16. material-x was cloned from GitHub's main at 58120f554 and built as
+# step 1 says, and the project added react and react-dom 19.3.1, typescript
+# 7.0.2 and @types/react 19.3.4 with aube. Notifications.tsx is step 5's React
+# snippet as src/code/snippets.ts has it. Without the entry, tsc -p . gives:
+{"compilerOptions":{"strict":true,"noEmit":true,"jsx":"react-jsx","module":"esnext","moduleResolution":"bundler","target":"esnext","lib":["esnext","dom","dom.iterable"]},"files":["Notifications.tsx"]}
+Notifications.tsx(10,5): error TS2339: Property 'mx-switch' does not exist on type 'JSX.IntrinsicElements'.
+exit 1
+
+# With the entry:
+{"compilerOptions":{"strict":true,"noEmit":true,"jsx":"react-jsx","module":"esnext","moduleResolution":"bundler","target":"esnext","lib":["esnext","dom","dom.iterable"],"paths":{"react":["./node_modules/@types/react"]}},"files":["Notifications.tsx"]}
+exit 0
