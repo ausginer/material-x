@@ -12,8 +12,6 @@ export type Declaration = Readonly<{
   /** The module's path in material-x, such as `src/button/button.ts`. */
   path: string;
   attributes: readonly DeclaredAttribute[];
-  /** The names of its public methods. */
-  methods: readonly string[];
 }>;
 
 type Manifest = Readonly<{
@@ -25,9 +23,6 @@ type Manifest = Readonly<{
           tagName?: string;
           attributes?: ReadonlyArray<
             Readonly<{ name?: string; type?: Readonly<{ text: string }> }>
-          >;
-          members?: ReadonlyArray<
-            Readonly<{ kind: string; name: string; privacy?: string }>
           >;
         }>
       >;
@@ -43,7 +38,7 @@ export async function readDeclarations(
 
   return new Map(
     modules.flatMap(({ path, declarations = [] }) =>
-      declarations.flatMap(({ tagName, attributes = [], members = [] }) =>
+      declarations.flatMap(({ tagName, attributes = [] }) =>
         tagName
           ? [
               [
@@ -54,11 +49,6 @@ export async function readDeclarations(
                   attributes: attributes.flatMap(({ name, type }) =>
                     name ? [{ name, type: type?.text ?? '' }] : [],
                   ),
-                  methods: members
-                    .filter(
-                      ({ kind, privacy }) => kind === 'method' && !privacy,
-                    )
-                    .map(({ name }) => name),
                 },
               ] as const,
             ]

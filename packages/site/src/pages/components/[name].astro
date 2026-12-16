@@ -9,13 +9,13 @@
 import type { GetStaticPaths } from 'astro';
 import ComponentTree from '../../components/ComponentTree.astro';
 import { groupId, STATUS_TITLES } from '../../components/labels.ts';
+import { cutAtStartTags } from '../../components/markup.ts';
 import {
   readComponentPages,
   type ComponentPage,
 } from '../../components/pages.ts';
 import { ABSENT } from '../../components/playground-values.ts';
 import { formatSize } from '../../components/sizes.ts';
-import { writeStartTag } from '../../components/start-tag.ts';
 import Page from '../../layouts/Page.astro';
 import { url } from '../../site.ts';
 import { markdownPath, pagePath, readSpecCopy } from '../../spec/copy.ts';
@@ -157,14 +157,9 @@ const valueOf = (attribute: string) =>
       aria-labelledby="playground-title"
     >
       <h2 id="playground-title">Playground</h2>
-      <div
-        class="playground"
-        data-subject={subject.tag}
-        data-attributes={JSON.stringify(subject.attributes)}
-        data-pagefind-ignore
-      >
+      <div class="playground" data-subject={subject.tag} data-pagefind-ignore>
         <div class="playground-instance" set:html={entry.playground.markup} />
-        {page.opener && (
+        {page.isOpenedByScript && (
           <div class="playground-opener">
             <mx-button class="playground-show" color="tonal">
               Show
@@ -172,8 +167,7 @@ const valueOf = (attribute: string) =>
           </div>
         )}
         <div class="playground-code">
-          <pre class="code-block"><code>{subject.before}<span
-            class="playground-tag">{writeStartTag(subject.tag, subject.attributes)}</span>{subject.after}</code></pre>
+          <pre class="code-block"><code>{cutAtStartTags(entry.playground.markup).map(({ text, isStartTag }) => isStartTag ? <span class="playground-tag">{text}</span> : text)}</code></pre>
           <button
             type="button"
             class="copy-token copy-code"
@@ -188,20 +182,24 @@ const valueOf = (attribute: string) =>
                   <span class="control-label" aria-hidden="true">
                     {label}
                   </span>
-                  <mx-connected-button-group
-                    data-attribute={attribute}
-                    value={valueOf(attribute) ?? ABSENT}
-                    aria-label={label}
-                  >
-                    {choices.map(({ value, label: choice }) => (
-                      <mx-switch-button
-                        value={value ?? ABSENT}
-                        checked={value === valueOf(attribute) ? '' : undefined}
-                      >
-                        {choice}
-                      </mx-switch-button>
-                    ))}
-                  </mx-connected-button-group>
+                  <div class="choices">
+                    <mx-connected-button-group
+                      data-attribute={attribute}
+                      value={valueOf(attribute) ?? ABSENT}
+                      aria-label={label}
+                    >
+                      {choices.map(({ value, label: choice }) => (
+                        <mx-switch-button
+                          value={value ?? ABSENT}
+                          checked={
+                            value === valueOf(attribute) ? '' : undefined
+                          }
+                        >
+                          {choice}
+                        </mx-switch-button>
+                      ))}
+                    </mx-connected-button-group>
+                  </div>
                 </div>
               ) : (
                 <label class="control">

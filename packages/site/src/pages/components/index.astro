@@ -34,21 +34,23 @@ const count = (status: ComponentStatus) =>
     the page as a catalogue or as a roadmap.
   </p>
   <div class="components-bar">
-    <mx-connected-button-group
-      class="status-filter"
-      value="all"
-      aria-label="Status"
-    >
-      <mx-switch-button value="all" checked="">
-        All <span class="filter-count">{tiles.length}</span>
-      </mx-switch-button>
-      {statuses.map((status) => (
-        <mx-switch-button value={status}>
-          {STATUS_TITLES[status]}{' '}
-          <span class="filter-count">{count(status)}</span>
+    <div class="choices">
+      <mx-connected-button-group
+        class="status-filter"
+        value="all"
+        aria-label="Status"
+      >
+        <mx-switch-button value="all" checked="">
+          All <span class="filter-count">{tiles.length}</span>
         </mx-switch-button>
-      ))}
-    </mx-connected-button-group>
+        {statuses.map((status) => (
+          <mx-switch-button value={status}>
+            {STATUS_TITLES[status]}{' '}
+            <span class="filter-count">{count(status)}</span>
+          </mx-switch-button>
+        ))}
+      </mx-connected-button-group>
+    </div>
     <p class="components-sources">
       From the spec copy, material-x's custom elements manifest and the
       roadmap's reading of the work queue, read on{' '}

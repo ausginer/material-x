@@ -21,6 +21,14 @@
   }
 }
 
+/* At the display size, the title's one word is wider than a 360px window. */
+@media (width < 600px) {
+  .components-index > h1 {
+    font-size: var(--md-sys-typescale-display-medium-size);
+    line-height: var(--md-sys-typescale-display-medium-line-height);
+  }
+}
+
 .components-intro {
   max-inline-size: 72ch;
   margin: 0;
@@ -32,6 +40,19 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
+}
+
+/*
+ * A row of choices scrolls in its own area where it is wider. The padding
+ * keeps the choices' focus indicators and press targets inside the area,
+ * which clips them, and the margin gives its space back.
+ */
+.choices {
+  max-inline-size: calc(100% + 16px);
+  margin: -8px;
+  padding: 8px;
+  overflow-x: auto;
+  box-sizing: border-box;
 }
 
 .filter-count {
@@ -89,19 +110,41 @@
   --md-card-padding-inline: 8px;
 }
 
+/* Neither the preview nor the tag widens the tile past its column. */
+.tile-preview,
+.tile-status {
+  contain: inline-size;
+}
+
 .tile-preview {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  block-size: 112px;
+  block-size: 136px;
   margin-block-end: 8px;
   padding: 8px;
   overflow: hidden;
   box-sizing: border-box;
   border-radius: 12px;
   background-color: var(--md-sys-color-surface-container-lowest);
+}
+
+/* A rail is taller than the area at its own size. */
+.tile-preview > mx-navigation-rail {
+  zoom: 0.65;
+}
+
+/* Elements that take their width from their container. */
+.tile-preview > :is(mx-linear-progress-indicator, mx-slider, mx-tabs) {
+  inline-size: 100%;
+}
+
+:is(.playground-instance, .variant-instance)
+  > :is(mx-linear-progress-indicator, mx-slider) {
+  inline-size: 240px;
+  max-inline-size: 100%;
 }
 
 /* A component without a preview: its icon in a dashed outline. */
@@ -319,15 +362,18 @@
 .playground {
   display: grid;
   overflow: hidden;
+  grid-template-columns: minmax(0, 1fr);
   border-radius: 24px;
   background-color: var(--md-sys-color-surface-container-low);
 }
 
+/* An instance that is wider than the area scrolls inside it. */
 .playground-instance {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
+  justify-content: safe center;
+  overflow-x: auto;
   gap: 16px;
   min-block-size: 200px;
   padding: 32px;
@@ -372,6 +418,8 @@
 
 .control {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-inline-size: 100%;
   justify-items: start;
   align-content: start;
   gap: 8px;
@@ -393,15 +441,25 @@
 
   > li {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     justify-items: center;
-    gap: 8px;
+    max-inline-size: 100%;
   }
 }
 
+/*
+ * An instance that is wider than the area scrolls inside it. The padding keeps
+ * its shadow, focus indicator and press target inside the area, which clips
+ * them.
+ */
 .variant-instance {
   display: flex;
   align-items: center;
   gap: 8px;
+  max-inline-size: 100%;
+  padding: 8px;
+  overflow-x: auto;
+  box-sizing: border-box;
 }
 
 .variant-label {

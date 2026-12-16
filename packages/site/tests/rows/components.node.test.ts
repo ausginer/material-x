@@ -1,6 +1,6 @@
 /**
  * The Components page and the component pages (`repo:RD-172`): rows CP1 to
- * CP5, CC1 to CC12, CS1, CG1 and CG2 of
+ * CP6, CC1 to CC16, CS1 and CG1 to CG4 of
  * `.plan/site-components-1/site-components-plan.md`, read from the built
  * site, from the site built with the roadmap's fixture and from functions of
  * the build, in the engine of the project.
@@ -9,7 +9,7 @@ import { execFileSync } from 'node:child_process';
 import { access, readdir, readFile } from 'node:fs/promises';
 import { relative, resolve } from 'node:path';
 import { parse, type DefaultTreeAdapterMap } from 'parse5';
-import type { Browser, Page } from 'playwright';
+import type { Browser, Locator, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, inject, it } from 'vitest';
 import {
   checkContent,
@@ -137,6 +137,12 @@ function readTiles(node: DefaultTreeAdapterMap['parentNode']) {
   });
 }
 
+/** The names of the sections of `address`'s page, in order. */
+const ids = (address: string) =>
+  byClass(pages.get(address)!, 'component-section').map((section) =>
+    attribute(section, 'id')!,
+  );
+
 const STATUS_TITLES = {
   available: 'Available',
   'in-progress': 'In progress',
@@ -218,27 +224,77 @@ describe('CP2: where a tile leads', () => {
   });
 });
 
-/** `/components/` at `width`, with its elements defined. */
+/** Loads `path` in `page`, and waits until its elements are defined. */
+async function load(page: Page, path: string): Promise<void> {
+  await page.goto(`${server.url}${path}`);
+  await page.waitForFunction(
+    () =>
+      customElements.get('mx-link-card') &&
+      customElements.get('mx-connected-button-group') &&
+      customElements.get('mx-link-tabs'),
+  );
+}
+
+/**
+ * `/components/` at `width`, with its elements defined. It sends no request to
+ * another origin, so a load never waits for the fonts' host.
+ */
 async function openComponents(
   width: number,
-  { javaScriptEnabled = true, path = 'components/' } = {},
+  { javaScriptEnabled = true, hasTouch = false, path = 'components/' } = {},
 ): Promise<Page> {
   const page = await openPage(browser, {
     viewport: { width, height: 900 },
     javaScriptEnabled,
+    hasTouch,
   });
-  await page.goto(`${server.url}${path}`);
+  await page.context().route(
+    ({ origin }) => origin !== new URL(server.url).origin,
+    (route) => route.abort(),
+  );
 
   if (javaScriptEnabled) {
-    await page.waitForFunction(
-      () =>
-        customElements.get('mx-link-card') &&
-        customElements.get('mx-connected-button-group') &&
-        customElements.get('mx-link-tabs'),
-    );
+    await load(page, path);
+  } else {
+    await page.goto(`${server.url}${path}`);
   }
 
   return page;
+}
+
+/**
+ * Presses each choice of the filter or of the playground's controls, the last
+ * of a group first, so that each press changes it, and calls `read` after
+ * each.
+ */
+async function pressChoices(
+  page: Page,
+  read: () => Promise<void>,
+): Promise<void> {
+  const choices = page.locator(
+    '.status-filter mx-switch-button, .control mx-switch-button, .control mx-switch',
+  );
+
+  for (let at = (await choices.count()) - 1; at >= 0; at -= 1) {
+    const choice = choices.nth(at);
+    const isChecked = () =>
+      choice.evaluate(
+        (element) => (element as HTMLElement & { checked: boolean }).checked,
+      );
+    // oxlint-disable-next-line no-await-in-loop -- one press at a time
+    const before = await isChecked();
+
+    // oxlint-disable-next-line no-await-in-loop -- one press at a time
+    await choice.click();
+    // oxlint-disable-next-line no-await-in-loop -- read after the press
+    const isSwitch = await choice.evaluate(
+      ({ localName }) => localName === 'mx-switch',
+    );
+    // oxlint-disable-next-line no-await-in-loop -- read after the press
+    expect(await isChecked()).toBe(isSwitch ? !before : true);
+    // oxlint-disable-next-line no-await-in-loop -- read after the press
+    await read();
+  }
 }
 
 describe('CP3: previews', () => {
@@ -430,6 +486,98 @@ describe('CP4: the filter', () => {
   });
 });
 
+describe('CP6: whole previews', () => {
+  for (const width of [360, 599, 840, 1280]) {
+    it(`should draw each tile in its column and each preview whole at ${width}px`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        const cut = await page.evaluate(() => {
+          const found: string[] = [];
+
+          /** The boxes of the preview in `area` that aren't whole. */
+          const check = (
+            name: string,
+            area: DOMRect,
+            parent: Element | ShadowRoot,
+          ) => {
+            for (const element of parent.children) {
+              const box = element.getBoundingClientRect();
+              const { overflowX, overflowY } = getComputedStyle(element);
+
+              if (!element.checkVisibility({ visibilityProperty: true })) {
+                continue;
+              }
+
+              if (
+                box.width > 0 &&
+                box.height > 0 &&
+                (box.left < area.left - 0.5 ||
+                  box.right > area.right + 0.5 ||
+                  box.top < area.top - 0.5 ||
+                  box.bottom > area.bottom + 0.5)
+              ) {
+                found.push(`${name}: ${element.localName} is outside`);
+              }
+
+              // An icon counts by its element's box: the rows load no icon
+              // font, and its name in letters is wider. An SVG's shapes are
+              // in its own viewport. A text clipped to nothing is read and not
+              // painted, as a badge's label.
+              if (
+                element.matches('mx-icon, svg') ||
+                getComputedStyle(element).clipPath !== 'none'
+              ) {
+                continue;
+              }
+
+              if (
+                (overflowX !== 'visible' &&
+                  element.scrollWidth > element.clientWidth + 1) ||
+                (overflowY !== 'visible' &&
+                  element.scrollHeight > element.clientHeight + 1)
+              ) {
+                found.push(`${name}: ${element.localName} cuts its content`);
+              }
+
+              if (element.shadowRoot) {
+                check(name, area, element.shadowRoot);
+              }
+
+              check(name, area, element);
+            }
+          };
+
+          for (const list of document.querySelectorAll('.tiles')) {
+            const column = Number.parseFloat(
+              getComputedStyle(list).gridTemplateColumns,
+            );
+
+            for (const tile of list.querySelectorAll('.tile')) {
+              const name = tile.querySelector('.tile-name')!.textContent.trim();
+              const preview = tile.querySelector('.tile-preview')!;
+
+              for (const each of [tile, ...tile.children]) {
+                if (each.getBoundingClientRect().width > column + 0.5) {
+                  found.push(`${name}: wider than its column`);
+                }
+              }
+
+              check(name, preview.getBoundingClientRect(), preview);
+            }
+          }
+
+          return found;
+        });
+
+        expect(cut).toEqual([]);
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+});
+
 describe("CP5: the sources' line", () => {
   const readDate = (document: Document5) => {
     const time = find(
@@ -598,34 +746,150 @@ describe('CC4: the section bar', () => {
     ).toEqual(['Playground', 'Tokens', 'Accessibility']);
   });
 
-  it('should select Tokens once the page scrolls to it', async () => {
-    const page = await openComponents(1280, { path: `${BUTTONS}/` });
+  /** The sections of the selected tabs and of the current ones. */
+  async function readSection(page: Page) {
+    return await page.evaluate(async () => {
+      // The page's scroll event comes with a frame.
+      for (let frame = 0; frame < 3; frame += 1) {
+        // oxlint-disable-next-line no-await-in-loop -- one frame after another
+        await new Promise((resolve) => {
+          requestAnimationFrame(resolve);
+        });
+      }
 
-    try {
-      await page.locator('#tokens').scrollIntoViewIfNeeded();
-      await page.evaluate(() => {
-        document.querySelector('#tokens')!.scrollIntoView();
-      });
-      await expect
-        .poll(() =>
-          page.evaluate(() =>
-            [
-              ...document.querySelectorAll<HTMLElement & { selected: boolean }>(
-                '.section-bar mx-link-tab',
-              ),
-            ]
-              .filter((tab) => tab.selected)
-              .map((tab) => [
-                tab.textContent.trim(),
-                tab.getAttribute('aria-current'),
-              ]),
-          ),
-        )
-        .toEqual([['Tokens', 'true']]);
-    } finally {
-      await page.context().close();
-    }
+      const tabs = [
+        ...document.querySelectorAll<HTMLElement & { selected: boolean }>(
+          '.section-bar mx-link-tab',
+        ),
+      ];
+      const href = (tab: Element) => tab.getAttribute('href');
+
+      return {
+        selected: tabs.filter(({ selected }) => selected).map(href),
+        current: tabs
+          .filter((tab) => tab.getAttribute('aria-current') === 'true')
+          .map(href),
+        marked: tabs.filter((tab) => tab.hasAttribute('aria-current')).length,
+      };
+    });
+  }
+
+  const only = (id: string) => ({
+    selected: [`#${id}`],
+    current: [`#${id}`],
+    marked: 1,
   });
+
+  const scroll = (page: Page, top: number) =>
+    page.evaluate((y) => {
+      scrollTo(0, y);
+    }, top);
+
+  /**
+   * Loads the page at `id`, and returns where its link puts the page and how
+   * far below that place the section stays.
+   */
+  async function loadAt(page: Page, path: string, id: string) {
+    await page.goto('about:blank');
+    await load(page, `${path}#${id}`);
+    const section = await readSection(page);
+    const place = await page.evaluate(
+      (name) => [
+        scrollY,
+        document.querySelector(`#${name}`)!.getBoundingClientRect().top,
+      ],
+      id,
+    );
+
+    return { section, top: place[0]!, box: place[1]! };
+  }
+
+  // On Divider, the last two sections can't reach the window's top.
+  for (const path of [BUTTONS, 'components/divider']) {
+    it(`should select the section that /${path}/'s address names, and the one of a pressed tab, until a scroll`, async () => {
+      const page = await openComponents(1280, { path: `${path}/` });
+
+      try {
+        for (const id of ids(path)) {
+          // oxlint-disable-next-line no-await-in-loop -- one load at a time
+          const { section } = await loadAt(page, `${path}/`, id);
+          expect(section, `loaded at ${id}`).toEqual(only(id));
+        }
+
+        await load(page, `${path}/`);
+
+        for (const id of ids(path)) {
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await page.locator(`.section-bar mx-link-tab[href="#${id}"]`).click();
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          expect(await readSection(page), `pressed ${id}`).toEqual(only(id));
+        }
+
+        await scroll(page, 0);
+        await expect(readSection(page)).resolves.toEqual(only('playground'));
+      } finally {
+        await page.context().close();
+      }
+    });
+
+    it(`should select the last section that has reached its place after a scroll on /${path}/, and the last of all at the end`, async () => {
+      const page = await openComponents(1280, { path: `${path}/` });
+
+      try {
+        const places = new Map<string, number>();
+        const end = await page.evaluate(
+          () => document.documentElement.scrollHeight - innerHeight,
+        );
+        let line = 0;
+
+        for (const id of ids(path)) {
+          // oxlint-disable-next-line no-await-in-loop -- one load at a time
+          const { top, box } = await loadAt(page, `${path}/`, id);
+
+          // The first section's place is every one's.
+          line ||= box;
+
+          if (Math.abs(box - line) < 1 && top < end - 2) {
+            places.set(id, top);
+          }
+        }
+
+        expect(
+          ids(path)
+            .slice(-2)
+            .some((id) => places.has(id)),
+        ).toBe(path === BUTTONS);
+
+        await scroll(page, 0);
+        await expect(readSection(page)).resolves.toEqual(only('playground'));
+
+        const reached = [...places];
+
+        // Down to each place, and back to just before it.
+        for (const [at, [id, top]] of reached.entries()) {
+          // oxlint-disable-next-line no-await-in-loop -- one scroll at a time
+          await scroll(page, top);
+          // oxlint-disable-next-line no-await-in-loop -- read after the scroll
+          expect(await readSection(page), `down to ${id}`).toEqual(only(id));
+          // oxlint-disable-next-line no-await-in-loop -- one scroll at a time
+          await scroll(page, top - 4);
+          // oxlint-disable-next-line no-await-in-loop -- read after the scroll
+          expect(await readSection(page), `back from ${id}`).toEqual(
+            only(reached[at - 1]?.[0] ?? 'playground'),
+          );
+        }
+
+        await scroll(page, end + 100);
+        await expect(readSection(page)).resolves.toEqual(only('accessibility'));
+        await scroll(page, end - 4);
+        await expect(readSection(page)).resolves.toEqual(
+          only(reached.at(-1)?.[0] ?? 'playground'),
+        );
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
 
   it('should hold each tab as a link with its href, with scripts disabled', async () => {
     const page = await openComponents(1280, {
@@ -871,26 +1135,149 @@ describe('CC7: variants', () => {
     ]);
     expect(rows[1]!.instances[0]!.attribute).toEqual([]);
   });
+
+  it("should draw each variant instance's subject on every component page", async () => {
+    const page = await openComponents(1280);
+
+    try {
+      for (const { address } of withPage) {
+        // oxlint-disable-next-line no-await-in-loop -- one page at a time
+        await load(page, `${address}/`);
+        // oxlint-disable-next-line no-await-in-loop -- read after the load
+        const empty = await page.evaluate(() => {
+          const { subject: tag } =
+            document.querySelector<HTMLElement>('.playground')!.dataset;
+
+          return [...document.querySelectorAll('.variant-instance')]
+            .filter((instance) => {
+              const subject = instance.querySelector(tag!)!;
+
+              return ![
+                subject,
+                ...(subject.shadowRoot?.querySelectorAll('*') ?? []),
+              ].some((element) => {
+                const { width, height } = element.getBoundingClientRect();
+                return width > 0 && height > 0;
+              });
+            })
+            .map(({ outerHTML }) => outerHTML);
+        });
+
+        expect(empty, address).toEqual([]);
+      }
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should give no Variants to a subject that only a script opens, nor a tab for them', () => {
+    for (const name of ['dialogs', 'snackbar']) {
+      expect(ids(`components/${name}`), name).toEqual([
+        'playground',
+        'tokens',
+        'accessibility',
+      ]);
+      expect(
+        findAll(
+          pages.get(`components/${name}`)!,
+          ({ tagName }) => tagName === 'mx-link-tab',
+        ).map(text),
+        name,
+      ).toEqual(['Playground', 'Tokens', 'Accessibility']);
+    }
+  });
 });
 
 describe('CC8: tokens', () => {
-  it("should hold each set's tokens as tproc's store gives them, with full names, values and resolved values", async () => {
-    const { default: store } = await import('@ydinjs/tproc/store/index.js');
+  it("should hold each set's tokens on every component page as tproc's store gives them: full name, value, and resolved value or colour role", async () => {
+    const [{ default: store }, { toCSSValue }] = await Promise.all([
+      import('@ydinjs/tproc/store/index.js'),
+      import('@ydinjs/tproc/processToken.js'),
+    ]);
 
-    for (const set of entries.get('buttons')!.entry.tokenSets) {
-      const table = byClass(buttons, 'token-set').find((each) =>
-        text(find(each, ({ tagName }) => tagName === 'h3')!).endsWith(set),
-      )!;
-      const rows = findAll(
-        find(table, ({ tagName }) => tagName === 'tbody')!,
-        ({ tagName }) => tagName === 'tr',
-      ).map((row) => findAll(row, ({ tagName }) => tagName === 'td').map(text));
+    type Value = ReturnType<typeof toCSSValue>;
+    type Selected = ReturnType<typeof store.select>;
+    type Tree = NonNullable<NonNullable<Selected>['entry']>['referenceTree'];
 
-      expect(rows.map(([name]) => name)).toEqual(
-        store.getSet(set)!.tokens.map(({ tokenName }) => tokenName),
-      );
-      expect(rows.every((row) => row.length === 3 && row.every(Boolean))).toBe(
-        true,
+    const write = (value: Value): string => {
+      if (value === null) {
+        return 'no CSS value';
+      }
+
+      return typeof value === 'object'
+        ? Object.entries(value)
+            .map(([key, part]) => `${key}: ${write(part)}`)
+            .join(', ')
+        : String(value);
+    };
+    const css = (value: unknown) =>
+      write(toCSSValue(value as Parameters<typeof toCSSValue>[0]));
+    const namesOf = ({ tokenName, childNodes = [] }: Tree): string[] => [
+      tokenName,
+      ...childNodes.flatMap(namesOf),
+    ];
+    const none = 'no value in the rendered context';
+    const resolvedOf = (type: string | undefined, selected: Selected) => {
+      const entry = selected?.entry;
+      const role =
+        type === 'COLOR' && entry
+          ? namesOf(entry.referenceTree).find((name) =>
+              name.startsWith('md.sys.color.'),
+            )
+          : undefined;
+
+      if (role) {
+        return role;
+      }
+
+      if (entry?.resolvedCustomCompositeValue) {
+        return Object.entries(entry.resolvedCustomCompositeValue.properties)
+          .map(([key, { resolvedValue }]) => `${key}: ${css(resolvedValue)}`)
+          .join(', ');
+      }
+
+      return entry?.resolvedValue ? css(entry.resolvedValue) : none;
+    };
+
+    for (const { address } of withPage) {
+      const tables = byClass(pages.get(address)!, 'token-set').map((table) => ({
+        set: text(
+          find(
+            find(table, ({ tagName }) => tagName === 'h3')!,
+            ({ tagName }) => tagName === 'code',
+          )!,
+        ),
+        rows: findAll(
+          find(table, ({ tagName }) => tagName === 'tbody')!,
+          ({ tagName }) => tagName === 'tr',
+        ).map((row) => {
+          const [swatch] = byClass(row, 'swatch');
+
+          return [
+            ...findAll(row, ({ tagName }) => tagName === 'td').map(text),
+            swatch ? attribute(swatch, 'style') : null,
+          ];
+        }),
+      }));
+
+      expect(tables, address).toEqual(
+        entries.get(nameOf(address))!.entry.tokenSets.map((set) => ({
+          set,
+          rows: store.getSet(set)!.tokens.map((token) => {
+            const selected = store.select(token);
+            const value = selected ? css(selected.value) : none;
+            const resolved = resolvedOf(token.tokenValueType, selected);
+
+            return [
+              token.tokenName,
+              store.isTokenDeprecated(token) ? `deprecated, ${value}` : value,
+              resolved,
+              resolved.startsWith('md.sys.color.')
+                ? `--swatch: var(--${resolved.replaceAll('.', '-')})`
+                : null,
+            ].map((cell) => cell?.replaceAll(/\s+/gu, ' ').trim() ?? null);
+          }),
+        })),
       );
     }
   });
@@ -1211,11 +1598,412 @@ describe('CC12: columns', () => {
           const columns = await readTileColumns(page);
 
           expect(many ? columns > 1 : columns === 1).toBe(true);
+          expect(
+            await page.evaluate(() =>
+              Math.min(
+                ...[...document.querySelectorAll('.tile')].map(
+                  (tile) => tile.getBoundingClientRect().width,
+                ),
+              ),
+            ),
+          ).toBeGreaterThanOrEqual(200);
         } finally {
           await page.context().close();
         }
       });
     }
+  }
+
+  for (const width of [360, 412, 599]) {
+    it(`should keep each page as wide as a ${width}px window, with every choice in reach`, async () => {
+      const page = await openComponents(width);
+      const overflow = () =>
+        page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        );
+
+      try {
+        for (const path of [
+          'components/',
+          ...withPage.map(({ address }) => `${address}/`),
+        ]) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await load(page, path);
+          // oxlint-disable-next-line no-await-in-loop -- read after the load
+          expect(await overflow(), path).toBe(0);
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await pressChoices(page, () => Promise.resolve());
+          // oxlint-disable-next-line no-await-in-loop -- read after the presses
+          expect(await overflow(), `${path} after its choices`).toBe(0);
+        }
+      } finally {
+        await page.context().close();
+      }
+    }, 300_000);
+  }
+});
+
+/** A button of the open subject, in its markup or in its own root. */
+const SUBJECT_BUTTONS = 'button:visible';
+
+describe('CC13: opening and closing', () => {
+  type Press = (page: Page, target: Locator) => Promise<void>;
+
+  const ways: Readonly<Record<string, Press>> = {
+    'a mouse': (_, target) => target.click(),
+    touch: (_, target) => target.tap(),
+    'a keyboard': (_, target) => target.press('Enter'),
+  };
+
+  for (const [way, press] of Object.entries(ways)) {
+    for (const [name, tag, layout] of [
+      ['dialogs', 'mx-dialog', null],
+      ['dialogs', 'mx-dialog', 'full-screen'],
+      ['snackbar', 'mx-snackbar', null],
+    ] as const) {
+      it(`should open ${layout ? `a ${layout}` : 'the'} ${tag} by Show, close it by each of its buttons and open it again, by ${way}`, async () => {
+        const page = await openComponents(1280, {
+          path: `components/${name}/`,
+          hasTouch: way === 'touch',
+        });
+
+        try {
+          const subject = page.locator(`.playground-instance ${tag}`);
+          const show = page.locator('.playground-show');
+          const isOpen = () =>
+            subject.evaluate(
+              (element) => (element as HTMLElement & { open: boolean }).open,
+            );
+          const buttons = subject.locator(SUBJECT_BUTTONS);
+
+          if (layout) {
+            await page
+              .locator(`.control mx-switch-button[value="${layout}"]`)
+              .click();
+          }
+
+          await expect(isOpen()).resolves.toBe(false);
+          await press(page, show);
+          await expect.poll(isOpen).toBe(true);
+          const count = await buttons.count();
+          expect(count).toBe(tag === 'mx-dialog' ? 2 : 1);
+
+          for (let at = 0; at < count; at += 1) {
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await press(page, buttons.nth(at));
+            // oxlint-disable-next-line no-await-in-loop -- read after the press
+            await expect.poll(isOpen).toBe(false);
+            // oxlint-disable-next-line no-await-in-loop -- one press at a time
+            await press(page, show);
+            // oxlint-disable-next-line no-await-in-loop -- read after the press
+            await expect.poll(isOpen).toBe(true);
+          }
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  }
+
+  it('should draw Show on those two pages alone', () => {
+    expect(
+      [...pages]
+        .filter(
+          ([, document]) => byClass(document, 'playground-show').length > 0,
+        )
+        .map(([address]) => address)
+        .sort(),
+    ).toEqual(['components/dialogs', 'components/snackbar']);
+  });
+});
+
+/**
+ * Presses on an instance's elements, in order, each with the markup that the
+ * instance and the code have after it: `changes` are the entry's start tags
+ * and what each has become.
+ */
+type InstancePress = Readonly<{
+  press: (page: Page) => Promise<void>;
+  changes: ReadonlyArray<readonly [tag: string, changed: string]>;
+}>;
+
+const pressOn =
+  (selector: string, at = 0) =>
+  (page: Page): Promise<void> =>
+    page.locator(`.playground-instance ${selector}`).nth(at).click();
+
+const item = (selected: boolean) =>
+  `<mx-navigation-item href="#playground"${selected ? ' selected' : ''}>`;
+const navigation: readonly InstancePress[] = [
+  {
+    press: pressOn('mx-navigation-item', 1),
+    changes: [
+      [item(true), item(false)],
+      [item(false), item(true)],
+    ],
+  },
+];
+const CHECKED = '<mx-checkbox tabindex="0" checked>';
+const UNCHECKED = '<mx-checkbox tabindex="0">';
+
+const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
+  checkbox: [
+    { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
+    { press: pressOn('mx-checkbox'), changes: [[CHECKED, CHECKED]] },
+    {
+      press: (page) =>
+        page.locator('.control [data-attribute="indeterminate"]').click(),
+      changes: [[CHECKED, '<mx-checkbox tabindex="0" checked indeterminate>']],
+    },
+    { press: pressOn('mx-checkbox'), changes: [[CHECKED, UNCHECKED]] },
+  ],
+  switch: [
+    {
+      press: pressOn('mx-switch'),
+      changes: [
+        ['<mx-switch tabindex="0" checked>', '<mx-switch tabindex="0">'],
+      ],
+    },
+    { press: pressOn('mx-switch'), changes: [] },
+  ],
+  'radio-button': [
+    {
+      press: pressOn('mx-radio', 1),
+      changes: [
+        ['value="small" checked>', 'value="small">'],
+        ['value="large">', 'value="large" checked>'],
+      ],
+    },
+    { press: pressOn('mx-radio', 0), changes: [] },
+  ],
+  menus: [
+    {
+      press: async (page) => {
+        await pressOn('mx-select')(page);
+        await pressOn('mx-option', 1)(page);
+      },
+      changes: [
+        [
+          '<mx-select tabindex="0" value="apple">',
+          '<mx-select tabindex="0" value="pear">',
+        ],
+      ],
+    },
+  ],
+  tabs: [
+    {
+      press: pressOn('mx-tab', 1),
+      changes: [
+        ['<mx-tab selected>', '<mx-tab>'],
+        ['<mx-tab>pnpm', '<mx-tab selected>pnpm'],
+      ],
+    },
+  ],
+  'navigation-bar': navigation,
+  'navigation-rail': navigation,
+};
+
+describe("CC14: the instance's state", () => {
+  /** The playground's code, instance, and subject's controls. */
+  function readState(page: Page) {
+    return page.evaluate(() => {
+      const playground = document.querySelector<HTMLElement>('.playground')!;
+      const code = playground.querySelector('.code-block')!.textContent;
+      const template = document.createElement('template');
+      template.innerHTML = code;
+      const elements = playground.querySelectorAll('.playground-instance *');
+      const subject = playground.querySelector(
+        `.playground-instance ${playground.dataset['subject']}`,
+      )!;
+
+      return {
+        code,
+        // Each attribute that the code has and the instance hasn't, and each
+        // boolean one of a state that the instance alone has.
+        differences: [...template.content.querySelectorAll('*')].flatMap(
+          (shown, at) =>
+            [
+              ...shown.getAttributeNames(),
+              'checked',
+              'selected',
+              'indeterminate',
+            ]
+              .filter(
+                (name) =>
+                  shown.getAttribute(name) !== elements[at]!.getAttribute(name),
+              )
+              .map((name) => `${shown.localName} ${name}`),
+        ),
+        controls: [
+          ...playground.querySelectorAll<HTMLElement & { checked: boolean }>(
+            '.control mx-switch[data-attribute]',
+          ),
+        ]
+          .filter(
+            ({ checked, dataset }) =>
+              checked !== subject.hasAttribute(dataset['attribute']!),
+          )
+          .map(({ dataset }) => dataset['attribute']),
+      };
+    });
+  }
+
+  for (const [name, presses] of Object.entries(INSTANCE_PRESSES)) {
+    it(`should keep the state of each press in /components/${name}/'s playground, in its code and in its controls`, async () => {
+      const page = await openComponents(1280, { path: `components/${name}/` });
+      const { markup } = entries.get(name)!.entry.playground;
+
+      try {
+        const address = page.url();
+        await page.locator('.playground-instance').scrollIntoViewIfNeeded();
+
+        for (const [at, { press, changes }] of presses.entries()) {
+          // oxlint-disable-next-line no-await-in-loop -- read before the press
+          const before = await page.evaluate(() => scrollY);
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await press(page);
+          // Each change is at a place of its own, the last of two equal tags.
+          let expected = markup;
+
+          for (const [tag, changed] of changes) {
+            const start = expected.lastIndexOf(tag);
+            expect(start, tag).not.toBe(-1);
+            expected = `${expected.slice(0, start)}${changed}${expected.slice(start + tag.length)}`;
+          }
+
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          expect(await readState(page), `press ${at + 1}`).toEqual({
+            code: expected,
+            differences: [],
+            controls: [],
+          });
+          expect(page.url()).toBe(address);
+
+          if (name.startsWith('navigation')) {
+            // oxlint-disable-next-line no-await-in-loop -- read after the press
+            expect(await page.evaluate(() => scrollY)).toBe(before);
+          }
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
+  }
+
+  it("should show the pressed tab's panel, and select in the pressed variant instance alone", async () => {
+    const page = await openComponents(1280, { path: 'components/tabs/' });
+    const readSelected = () =>
+      page.evaluate(() =>
+        [
+          ...document.querySelectorAll(
+            '.playground-instance, .variant-instance',
+          ),
+        ].map((instance) =>
+          [...instance.querySelectorAll('mx-tab')].findIndex((tab) =>
+            tab.hasAttribute('selected'),
+          ),
+        ),
+      );
+    const panels = page.locator('.playground-instance mx-tab-panel pre');
+
+    try {
+      const count = (await readSelected()).length;
+      expect(count).toBeGreaterThan(2);
+
+      await pressOn('mx-tab', 1)(page);
+      await expect.poll(() => panels.nth(1).isVisible()).toBe(true);
+      await expect(panels.nth(0).isVisible()).resolves.toBe(false);
+
+      await page
+        .locator('.variant-instance')
+        .nth(1)
+        .locator('mx-tab')
+        .nth(1)
+        .click();
+      await expect(readSelected()).resolves.toEqual(
+        Array.from({ length: count }, (_, at) =>
+          at === 0 || at === 2 ? 1 : 0,
+        ),
+      );
+    } finally {
+      await page.context().close();
+    }
+  });
+});
+
+describe("CC15: the tooltip's description", () => {
+  const TOOLTIPS = 'components/tooltips';
+
+  it("should describe the playground's anchor with the tooltip's text", async () => {
+    const page = await openComponents(1280, { path: `${TOOLTIPS}/` });
+
+    try {
+      await expect(
+        page.evaluate(() =>
+          document
+            .querySelector('.playground-instance mx-icon-button')!
+            .ariaDescribedByElements?.map(({ textContent, shadowRoot }) => {
+              const slots = [...(shadowRoot?.querySelectorAll('slot') ?? [])];
+              return (
+                textContent.trim() ||
+                slots
+                  .flatMap((slot) => slot.assignedElements())
+                  .map((each) => each.textContent)
+                  .join('')
+              );
+            }),
+        ),
+      ).resolves.toEqual(['Settings']);
+    } finally {
+      await page.context().close();
+    }
+  });
+
+  it('should have no aria-describedby on the anchor, in the HTML and in the code', () => {
+    const document = pages.get(TOOLTIPS)!;
+    const anchor = find(
+      byClass(document, 'playground-instance')[0]!,
+      ({ tagName }) => tagName === 'mx-icon-button',
+    )!;
+
+    expect(attribute(anchor, 'aria-describedby')).toBeUndefined();
+    expect(textOf(byClass(document, 'code-block')[0]!)).not.toContain(
+      'aria-describedby',
+    );
+  });
+});
+
+describe('CC16: width', () => {
+  for (const width of [360, 1280]) {
+    it(`should draw each slider and linear progress indicator at least 120px wide at ${width}px`, async () => {
+      const page = await openComponents(width);
+
+      try {
+        for (const [path, count] of [
+          ['components/', 2],
+          ['components/sliders/', 6],
+          ['components/progress-indicators/', 1],
+        ] as const) {
+          // oxlint-disable-next-line no-await-in-loop -- one page at a time
+          await load(page, path);
+          // oxlint-disable-next-line no-await-in-loop -- read after the load
+          const widths = await page.evaluate(() =>
+            [
+              ...document.querySelectorAll(
+                ':is(.tile-preview, .playground-instance, .variant-instance) :is(mx-slider, mx-linear-progress-indicator)',
+              ),
+            ].map((element) => element.getBoundingClientRect().width),
+          );
+
+          expect(widths.length, path).toBeGreaterThanOrEqual(count);
+          expect(Math.min(...widths), path).toBeGreaterThanOrEqual(120);
+        }
+      } finally {
+        await page.context().close();
+      }
+    });
   }
 });
 
@@ -1490,6 +2278,100 @@ describe('CG3: no finite animation on load', () => {
       await expect(readLoads(state)).resolves.toEqual([]);
     }, 600_000);
   }
+});
+
+describe('CG4: every icon', () => {
+  /** The icons that the page draws and its font request doesn't name. */
+  function readMissing(page: Page) {
+    return page.evaluate(() => {
+      const requested = new URL(
+        document.querySelector<HTMLLinkElement>('link[href*="icon_names="]')!
+          .href,
+      ).searchParams
+        .get('icon_names')!
+        .split(',');
+      const drawn = new Set<string>();
+      const read = (root: Document | ShadowRoot) => {
+        for (const element of root.querySelectorAll('*')) {
+          if (element.localName === 'mx-icon') {
+            drawn.add(element.textContent.trim());
+          } else if (
+            getComputedStyle(element).fontFamily.includes('Material Symbols')
+          ) {
+            for (const node of element.childNodes) {
+              if (node instanceof Text) {
+                drawn.add(node.data.trim());
+              }
+            }
+          }
+
+          for (const pseudo of ['::before', '::after']) {
+            const { content, fontFamily } = getComputedStyle(element, pseudo);
+
+            if (fontFamily.includes('Material Symbols')) {
+              const { groups } =
+                /^(?:"(?<name>[^"]*)"|attr\((?<from>[\w-]+)\))$/u.exec(
+                  content,
+                ) ?? {};
+              drawn.add(
+                groups?.['name'] ??
+                  element.getAttribute(groups?.['from'] ?? '') ??
+                  '',
+              );
+            }
+          }
+
+          if (element.shadowRoot) {
+            read(element.shadowRoot);
+          }
+        }
+      };
+
+      read(document);
+      drawn.delete('');
+
+      return {
+        missing: [...drawn].filter((name) => !requested.includes(name)),
+        count: drawn.size,
+      };
+    });
+  }
+
+  it("should name every icon in each page's font request, on load, after each choice and after each press on an instance", async () => {
+    const page = await openComponents(1280);
+
+    try {
+      for (const path of [
+        'components/',
+        ...withPage.map(({ address }) => `${address}/`),
+      ]) {
+        const check = async () => {
+          const { missing, count } = await readMissing(page);
+          expect(missing, path).toEqual([]);
+          expect(count, path).toBeGreaterThan(5);
+        };
+
+        // oxlint-disable-next-line no-await-in-loop -- one page at a time
+        await load(page, path);
+        // oxlint-disable-next-line no-await-in-loop -- read after the load
+        await check();
+
+        const presses = INSTANCE_PRESSES[path.split('/').at(-2) ?? ''] ?? [];
+
+        for (const { press } of presses) {
+          // oxlint-disable-next-line no-await-in-loop -- one press at a time
+          await press(page);
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          await check();
+        }
+
+        // oxlint-disable-next-line no-await-in-loop -- one page at a time
+        await pressChoices(page, check);
+      }
+    } finally {
+      await page.context().close();
+    }
+  }, 300_000);
 });
 
 describe('CG2: search', () => {

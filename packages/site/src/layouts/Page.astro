@@ -69,6 +69,13 @@ const icons = [
       ({ icon }) => (icon ? [icon] : []),
     ),
     ...tiles.map(({ icon }) => icon),
+    // The icons that the components' elements draw in their own roots, in
+    // every state.
+    'check_indeterminate_small',
+    'check_small',
+    'keyboard_arrow_down',
+    'radio_button_checked',
+    'radio_button_unchecked',
     ...componentPages.flatMap(({ entry }) => [
       ...entry.accessibility.map(({ icon }) => icon),
       // The icons that the previews and the playgrounds draw.

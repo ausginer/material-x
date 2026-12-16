@@ -6,10 +6,16 @@ const entry: ContentEntry = {
 <mx-radio tabindex="0" name="preview" aria-label="Not selected"></mx-radio>`,
   playground: {
     subject: 'mx-radio',
-    markup: `<label>
-  <mx-radio tabindex="0" name="size" value="small" checked></mx-radio>
-  Small
-</label>`,
+    markup: `<div role="radiogroup" aria-label="Size">
+  <label>
+    <mx-radio tabindex="0" name="size" value="small" checked></mx-radio>
+    Small
+  </label>
+  <label>
+    <mx-radio tabindex="0" name="size" value="large"></mx-radio>
+    Large
+  </label>
+</div>`,
   },
   omitted: ['required'],
   tokenSets: ['md.comp.radio-button'],

@@ -143,8 +143,42 @@ const MUTATIONS: readonly Mutation[] = [
     edits: [
       [
         'src/components/section-bar.ts',
-        '    observer.observe(section);',
-        '    void section;',
+        "  document.addEventListener('scroll', update, { passive: true });",
+        '  void update;',
+      ],
+    ],
+  },
+  {
+    name: "CC4: a selection that only a section entering the window's top changes",
+    rows: 'CC4:',
+    edits: [
+      [
+        'src/components/section-bar.ts',
+        "  document.addEventListener('scroll', update, { passive: true });",
+        `  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const { isIntersecting, target } of entries) {
+        if (isIntersecting) {
+          select(target);
+        }
+      }
+    },
+    { rootMargin: '-64px 0px -70%' },
+  );
+  for (const section of sections) {
+    observer.observe(section);
+  }`,
+      ],
+    ],
+  },
+  {
+    name: 'CC4: the press left out of the selection',
+    rows: 'CC4:',
+    edits: [
+      [
+        'src/components/section-bar.ts',
+        '        chosen = sections[index]!;\n        select(chosen);\n',
+        '        void index;\n',
       ],
     ],
   },
@@ -165,8 +199,8 @@ const MUTATIONS: readonly Mutation[] = [
     edits: [
       [
         'src/components/playground.ts',
-        '    startTag.textContent = writeStartTag(tag, attributes);\n',
-        '',
+        'startTags[index]!.textContent = writeStartTag(',
+        'void writeStartTag(',
       ],
     ],
   },
@@ -178,6 +212,39 @@ const MUTATIONS: readonly Mutation[] = [
         'src/components/pages.ts',
         'instances: choices.map(',
         'instances: choices.filter(({ value }) => value !== null).map(',
+      ],
+    ],
+  },
+  {
+    name: 'CC7: the variants of Dialogs drawn again',
+    rows: 'CC7:',
+    edits: [
+      [
+        'src/components/pages.ts',
+        'choices && !isOpenedByScript',
+        "choices && subject.tag !== 'mx-snackbar'",
+      ],
+    ],
+  },
+  {
+    name: 'CC8: every value written as wrong',
+    rows: 'CC8:',
+    edits: [
+      [
+        'src/components/tokens.ts',
+        'value: store.isTokenDeprecated(token) ? `deprecated, ${value}` : value,',
+        "value: value && 'wrong',",
+      ],
+    ],
+  },
+  {
+    name: 'CC8: every role written as md.sys.color.error',
+    rows: 'CC8:',
+    edits: [
+      [
+        'src/components/tokens.ts',
+        "    return {\n      role,\n      property: `--${role.replaceAll('.', '-')}`,",
+        "    return {\n      role: 'md.sys.color.error',\n      property: '--md-sys-color-error',",
       ],
     ],
   },
@@ -302,6 +369,125 @@ const MUTATIONS: readonly Mutation[] = [
     ],
   },
   {
+    name: 'CC12: tiles narrower than 200px',
+    rows: 'CC12:',
+    edits: [
+      [
+        'src/styles/components.styles.css',
+        'repeat(auto-fill, minmax(200px, 1fr))',
+        'repeat(auto-fill, minmax(150px, 1fr))',
+      ],
+    ],
+  },
+  {
+    name: 'CC12: a row of choices that clips and does not scroll',
+    rows: 'CC12:',
+    edits: [
+      [
+        'src/styles/components.styles.css',
+        '  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n}\n\n.filter-count',
+        '  padding: 8px;\n  overflow-x: clip;\n  box-sizing: border-box;\n}\n\n.filter-count',
+      ],
+    ],
+  },
+  {
+    name: 'CC12: a variant instance as wide as its content',
+    rows: 'CC12:',
+    edits: [
+      [
+        'src/styles/components.styles.css',
+        '  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n}\n\n.variant-label',
+        '  padding: 8px;\n  box-sizing: border-box;\n}\n\n.variant-label',
+      ],
+    ],
+  },
+  {
+    name: 'CC13: the closing left out',
+    rows: 'CC13:',
+    edits: [['src/components/playground.ts', '        opened.close();\n', '']],
+  },
+  ...(
+    [
+      ['checkbox', "      case 'mx-checkbox':\n", ''],
+      ['switch', "      case 'mx-switch':\n", ''],
+      ['radio button', "case 'mx-radio':", "case 'none':"],
+      ['select', "case 'mx-option':", "case 'none':"],
+      ['tab', "'mx-tab, mx-navigation-item'", "'mx-navigation-item'"],
+      ['navigation item', "'mx-tab, mx-navigation-item'", "'mx-tab'"],
+    ] as const
+  ).map(([element, old, next]) => ({
+    name: `CC14: the ${element}'s answer left out`,
+    rows: 'CC14:',
+    edits: [['src/components/instance-state.ts', old, next] as const],
+  })),
+  {
+    name: 'CC14: the code left unchanged',
+    rows: 'CC14:',
+    edits: [
+      [
+        'src/components/playground.ts',
+        'startTags[index]!.textContent = writeStartTag(',
+        'void writeStartTag(',
+      ],
+    ],
+  },
+  {
+    name: 'CC14: the control left unchanged',
+    rows: 'CC14:',
+    edits: [
+      [
+        'src/components/playground.ts',
+        '        control.checked = value !== null;\n',
+        '',
+      ],
+    ],
+  },
+  {
+    name: 'CC14: the variants without an answer',
+    rows: 'CC14:',
+    edits: [
+      [
+        'src/components/playground.ts',
+        '    keepState(variant, writeAttribute);\n',
+        '    void variant;\n',
+      ],
+    ],
+  },
+  {
+    name: 'CC15: aria-describedby="" in the entry again',
+    rows: 'CC15:',
+    edits: [
+      [
+        'src/components/content/tooltips.ts',
+        '<mx-tooltip>\n  <mx-icon-button aria-label="Settings">',
+        '<mx-tooltip>\n  <mx-icon-button aria-label="Settings" aria-describedby="">',
+      ],
+    ],
+  },
+  {
+    name: "CC16: the width's rule removed",
+    rows: 'CC16:',
+    edits: [
+      [
+        'src/styles/components.styles.css',
+        '  inline-size: 240px;\n  max-inline-size: 100%;\n',
+        '',
+      ],
+    ],
+  },
+  {
+    name: 'CP6: a tag that widens its tile',
+    rows: 'CP6:',
+    edits: [
+      ['src/styles/components.styles.css', '  contain: inline-size;\n', ''],
+    ],
+  },
+  {
+    name: "CP6: the navigation rail's preview as it was",
+    rows: 'CP6:',
+    edits: [['src/styles/components.styles.css', '  zoom: 0.65;\n', '']],
+  },
+  {
     name: "CS1: the fact's link on every component",
     rows: 'CS1:',
     edits: [
@@ -329,8 +515,62 @@ const MUTATIONS: readonly Mutation[] = [
     edits: [
       [
         'src/pages/components/[name].astro',
-        '        data-attributes={JSON.stringify(subject.attributes)}\n        data-pagefind-ignore\n',
-        '        data-attributes={JSON.stringify(subject.attributes)}\n',
+        '        data-subject={subject.tag}\n        data-pagefind-ignore\n',
+        '        data-subject={subject.tag}\n',
+      ],
+    ],
+  },
+  {
+    name: "CG4: the icons of the entries' markup alone",
+    rows: 'CG4:',
+    edits: [
+      [
+        'src/layouts/Page.astro',
+        `    'check_indeterminate_small',
+    'check_small',
+    'keyboard_arrow_down',
+    'radio_button_checked',
+    'radio_button_unchecked',
+`,
+        '',
+      ],
+    ],
+  },
+  {
+    name: 'PL-7: the exemption of an element reference removed',
+    rows: 'sets an element reference',
+    edits: [
+      [
+        'src/snapshot/page.ts',
+        "if (value !== '' || !isReference(live, name)) {",
+        'if (isReference !== undefined) {',
+      ],
+    ],
+  },
+  {
+    name: 'PL-7: the exemption removed, with the attribute in the entry',
+    rows: 'sets an element reference',
+    edits: [
+      [
+        'src/snapshot/page.ts',
+        "if (value !== '' || !isReference(live, name)) {",
+        'if (isReference !== undefined) {',
+      ],
+      [
+        'src/components/content/tooltips.ts',
+        '<mx-tooltip>\n  <mx-icon-button aria-label="Settings">',
+        '<mx-tooltip>\n  <mx-icon-button aria-label="Settings" aria-describedby="">',
+      ],
+    ],
+  },
+  {
+    name: 'PL-7: every empty ARIA attribute exempted',
+    rows: 'should name empty-aria',
+    edits: [
+      [
+        'src/snapshot/page.ts',
+        '!isReference(live, name)',
+        "(isReference(live, name), !name.startsWith('aria-'))",
       ],
     ],
   },

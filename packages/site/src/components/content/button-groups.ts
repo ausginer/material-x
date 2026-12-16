@@ -5,9 +5,7 @@ const entry: ContentEntry = {
     'Button groups hold related buttons in a row, and a connected group works as a single choice.',
   preview: `<mx-connected-button-group value="week">
   <mx-switch-button value="day">Day</mx-switch-button>
-  <mx-switch-button value="week" checked>Week</mx-switch-button>
-  <mx-switch-button value="month">Month</mx-switch-button>
-</mx-connected-button-group>`,
+  <mx-switch-button value="week" checked>Week</mx-switch-button></mx-connected-button-group>`,
   playground: {
     subject: 'mx-button-group',
     markup: `<mx-button-group size="medium">

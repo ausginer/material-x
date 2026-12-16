@@ -1,9 +1,10 @@
 /**
- * The section bar's selection (`repo:RD-172` property 6, `repo:RD-160`):
- * the tab of the section whose heading last crossed the top of the window is
- * selected and current. The page's HTML selects the first, and the selection
- * changes only when a section reaches the top, so loading the page changes
- * nothing.
+ * The section bar's selection (`repo:RD-172` property 6, `repo:RD-160`): the
+ * tab of the section in view is selected and current. A press on a tab, or an
+ * address that names a section, decides the section until the visitor scrolls.
+ * After that it is the last one that has reached the place where its tab's
+ * link puts it, and the last of all at the page's end. The page's HTML selects
+ * the first, so loading the page at its top changes nothing.
  */
 type Tab = HTMLElement & { selected: boolean };
 
@@ -14,41 +15,79 @@ export function setUpSectionBar(document: Document): void {
     return;
   }
 
-  const sections = new Map(
-    tabs.map((tab) => [
-      document.querySelector(tab.getAttribute('href')!)!,
-      tab,
-    ]),
+  const page = document.documentElement;
+  const sections = tabs.map((tab) =>
+    document.querySelector(tab.getAttribute('href')!)!,
   );
+  // The section that a press or the address chose, until the visitor scrolls.
+  let chosen = sections.find(({ id }) => `#${id}` === location.hash);
 
-  const select = (current: Tab) => {
-    for (const tab of tabs) {
-      if (tab.selected !== (tab === current)) {
-        tab.selected = tab === current;
+  const select = (section: Element) => {
+    tabs.forEach((tab, index) => {
+      const isCurrent = sections[index] === section;
 
-        if (tab === current) {
+      if (tab.selected !== isCurrent) {
+        tab.selected = isCurrent;
+
+        if (isCurrent) {
           tab.setAttribute('aria-current', 'true');
         } else {
           tab.removeAttribute('aria-current');
         }
       }
-    }
+    });
   };
 
-  // The band is the top quarter of the window, below the top app bar.
-  const observer = new IntersectionObserver(
-    (records) => {
-      const crossing = records.filter(({ isIntersecting }) => isIntersecting);
-      const last = crossing.at(-1);
+  // How far the section's start is below the place where its link puts it.
+  // Engines round a scroll position differently, so under 1px is none.
+  const offsetOf = (section: Element) => {
+    const offset =
+      section.getBoundingClientRect().top -
+      Number.parseFloat(getComputedStyle(section).scrollMarginBlockStart) -
+      Number.parseFloat(getComputedStyle(page).scrollPaddingBlockStart);
 
-      if (last) {
-        select(sections.get(last.target)!);
+    return Math.abs(offset) < 1 ? 0 : offset;
+  };
+
+  const update = () => {
+    const isAtEnd = page.scrollHeight - page.clientHeight - scrollY < 1;
+
+    if (chosen) {
+      const offset = offsetOf(chosen);
+
+      // The link itself scrolls the page, to the section's place or, for a
+      // section that can't reach it, to the page's end.
+      if (offset === 0 || (isAtEnd && offset > 0)) {
+        return;
       }
-    },
-    { rootMargin: '-64px 0px -75% 0px' },
-  );
 
-  for (const section of sections.keys()) {
-    observer.observe(section);
+      chosen = undefined;
+    }
+
+    select(
+      isAtEnd
+        ? sections.at(-1)!
+        : (sections.findLast((section) => offsetOf(section) <= 0) ??
+            sections[0]!),
+    );
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', ({ ctrlKey, metaKey, shiftKey }) => {
+      // With one of these keys, the link opens elsewhere.
+      if (!(ctrlKey || metaKey || shiftKey)) {
+        chosen = sections[index]!;
+        select(chosen);
+      }
+    });
+  });
+
+  if (chosen) {
+    select(chosen);
+  } else if (scrollY > 0) {
+    // The browser restored the visitor's place before this script ran.
+    update();
   }
+
+  document.addEventListener('scroll', update, { passive: true });
 }

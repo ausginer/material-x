@@ -62,11 +62,8 @@ export type ComponentPage = Readonly<{
   storybook: string;
   source: string;
   subject: SubjectMarkup;
-  /**
-   * The subject's method that shows it, for a subject that only a script
-   * opens, such as a dialog, or `null`.
-   */
-  opener: 'show' | 'showModal' | null;
+  /** Whether the subject draws nothing until a script opens it. */
+  isOpenedByScript: boolean;
   controls: readonly Control[];
   variants: readonly Variant[];
   tokenTables: readonly TokenTable[];
@@ -93,6 +90,13 @@ export type Components = Readonly<{
 }>;
 
 const MATERIAL_X = resolve(process.cwd(), '../material-x');
+
+/**
+ * The elements that draw nothing until a script opens them. The manifest
+ * doesn't tell them from a tooltip, which has `show()` too and opens by
+ * hover, focus and a long press.
+ */
+const OPENED_BY_SCRIPT = new Set(['mx-dialog', 'mx-snackbar']);
 
 /** The path of a component's page under the site's base. */
 export function componentPath(address: string): string {
@@ -204,6 +208,7 @@ async function readComponents(): Promise<Components> {
       );
       const declaration = declarations.get(entry.playground.subject)!;
       const controls = readControls(declaration, entry.omitted, entry.absences);
+      const isOpenedByScript = OPENED_BY_SCRIPT.has(subject.tag);
       const neighbour = (other: ComponentState | undefined): Link =>
         other
           ? { title: other.title, href: url(componentPath(other.address)) }
@@ -229,13 +234,10 @@ async function readComponents(): Promise<Components> {
         storybook: await findStories(first),
         source: `${REPOSITORY_URL}/tree/main/packages/material-x/${dirname(first.path)}/`,
         subject,
-        opener:
-          (['showModal', 'show'] as const).find((method) =>
-            declaration.methods.includes(method),
-          ) ?? null,
+        isOpenedByScript,
         controls,
         variants: controls.flatMap(({ choices, ...control }) =>
-          choices
+          choices && !isOpenedByScript
             ? [
                 {
                   control: { ...control, choices },
