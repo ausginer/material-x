@@ -2,7 +2,9 @@
  * Shows the stored selection and the scheme in effect in Home's recolour bar
  * at its first frame (`repo:RD-170` property 9). Home inlines this function's
  * source after the bar, so it runs before the elements are defined and refers
- * to nothing outside itself. It writes what the elements' own scripts later
+ * to nothing outside itself. Home's stylesheet displays the bar's controls only
+ * once the parser has passed this script, because an engine can style or draw
+ * the bar before it parses the script. It writes what the elements' own scripts later
  * read and write: their attributes, and the states that the snapshot gives
  * them as `marker`. The head's script has checked the entry.
  */

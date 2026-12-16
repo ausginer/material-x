@@ -157,6 +157,17 @@
   }
 }
 
+/*
+ * The script after the bar gives its controls the stored selection
+ * (`repo:RD-170` property 9). An engine can draw the page before it parses that
+ * script, so the controls are displayed only once the parser has passed it.
+ * Nothing after the bar is parsed until then, so nothing moves, and controls
+ * that weren't displayed have no earlier style to run a transition from.
+ */
+.recolour:not(:has(+ script + *)) .controls {
+  display: none;
+}
+
 .recolour-label {
   font-size: var(--md-sys-typescale-label-large-size);
   font-weight: var(--md-sys-typescale-label-large-weight);

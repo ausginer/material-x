@@ -3,4 +3,4 @@
 import { element } from '@ydinjs/core/element.js';
 import { label } from './label.mjs';
 
-export default element(label);
+export { element, label };

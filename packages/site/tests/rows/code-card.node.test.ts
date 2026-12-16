@@ -265,7 +265,9 @@ describe("CC4: the code is the library's", () => {
   });
 
   it("should use only tags that material-x's custom elements manifest declares", async () => {
-    const declared = await readDeclaredElements();
+    const declared = await readDeclaredElements(
+      resolve(MATERIAL_X, 'custom-elements.json'),
+    );
     const tags = find(/<\/?(mx-[\w-]+)/gu);
 
     expect(tags).not.toEqual([]);

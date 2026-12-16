@@ -28,6 +28,7 @@ import {
   waitForChrome,
   waitForFonts,
 } from '../support/site.ts';
+import { readAnimations } from '../support/snapshot.ts';
 
 let browser: Browser;
 let server: SiteServer;
@@ -990,6 +991,24 @@ function readControlsOf(page: Page, root: string): Promise<Controls> {
 
 const BAR = '.recolour';
 
+/** What Home's bar shows as a frame begins, and what runs on the page. */
+type Frame = Readonly<{
+  seeds: readonly string[];
+  variants: readonly string[];
+  schemes: readonly string[];
+  texts: readonly string[];
+  animations: readonly string[];
+}>;
+
+declare global {
+  interface Window {
+    /** The frames that display the bar's controls. */
+    __frames?: readonly Frame[];
+    /** The count of frames with controls that aren't displayed. */
+    __undisplayed?: number;
+  }
+}
+
 /** Whether a file of the picker is `path`. */
 function isPickerFile(path: string): boolean {
   return path === 'schemes.json' || /\/picker\.[^/]*\.js$/u.test(path);
@@ -1059,29 +1078,44 @@ describe("PK12: Home's bar", () => {
     });
   });
 
-  it("should show a stored theme's selection and the dark scheme at its first frame, as it draws them once defined", async () => {
+  /**
+   * Home in the dark scheme with a stored theme, from `address`. Held, no
+   * module runs, so the page keeps the state that its HTML and its inline
+   * scripts give it.
+   */
+  const openStored = async (
+    address: string,
+    isHeld: boolean,
+    prepare?: (page: Page) => Promise<void>,
+  ): Promise<Page> => {
+    const page = await openPage(browser, {
+      viewport: { width: 1280, height: 900 },
+      colorScheme: 'dark',
+    });
+
+    await page.route('**/*', async (route) => {
+      const { origin, pathname } = new URL(route.request().url());
+      await (origin !== new URL(address).origin ||
+      (isHeld && pathname.endsWith('.js'))
+        ? route.abort()
+        : route.continue());
+    });
+    await page.addInitScript(
+      ([key, value]) => {
+        localStorage.setItem(key, value);
+      },
+      [THEME_KEY, entryOf('violet', 'vibrant')] as const,
+    );
+    await prepare?.(page);
+    await page.goto(address);
+    return page;
+  };
+
+  it("should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined", async () => {
     const readBar = async (isHeld: boolean): Promise<Buffer> => {
-      const page = await openPage(browser, {
-        viewport: { width: 1280, height: 900 },
-        colorScheme: 'dark',
-      });
+      const page = await openStored(server.url, isHeld);
 
       try {
-        // Held, no module runs, so the page keeps its first frame's state.
-        await page.route('**/*', async (route) => {
-          const { origin, pathname } = new URL(route.request().url());
-          await (origin !== new URL(server.url).origin ||
-          (isHeld && pathname.endsWith('.js'))
-            ? route.abort()
-            : route.continue());
-        });
-        await page.addInitScript(
-          ([key, value]) => {
-            localStorage.setItem(key, value);
-          },
-          [THEME_KEY, entryOf('violet', 'vibrant')] as const,
-        );
-        await page.goto(server.url);
         await (isHeld ? waitForFonts(page) : waitForChrome(page));
 
         await expect(readControlsOf(page, BAR)).resolves.toEqual({
@@ -1096,12 +1130,105 @@ describe("PK12: Home's bar", () => {
         await page.context().close();
       }
     };
-    // As `compareWithUpgraded` does, a difference counts only when a second
-    // pair of pages has it too.
-    const isSame = async () =>
-      (await readBar(true)).equals(await readBar(false));
 
-    expect((await isSame()) || (await isSame())).toBe(true);
+    const [held, defined] = [await readBar(true), await readBar(false)];
+
+    expect(held.equals(defined)).toBe(true);
+  });
+
+  it('should show them in each frame that draws a control, with no transition, while the page arrives in parts', async () => {
+    // A part ends after each control and after the bar, so that the engine
+    // draws between them.
+    const arriving = await serveSite(DIST, undefined, {
+      splitPage: (html) => {
+        const start = html.indexOf('<section class="recolour"');
+        const end = html.indexOf('</section>', start);
+
+        return [
+          ...html
+            .slice(start, end)
+            .matchAll(
+              /<(?:input|mx-connected-button-group|mx-switch)\b[^>]*>|<\/(?:label|mx-switch-button|p)>/gu,
+            ),
+        ]
+          .map(({ 0: { length }, index }) => start + index + length)
+          .concat(end + '</section>'.length);
+      },
+      pause: 40,
+    });
+
+    try {
+      const page = await openStored(arriving.url, true, async (opened) => {
+        await opened.addInitScript(
+          `window.__readAnimations = ${readAnimations.toString()}`,
+        );
+        await opened.addInitScript((selector) => {
+          const frames: Frame[] = [];
+          window.__frames = frames;
+          window.__undisplayed = 0;
+
+          const read = () => {
+            const bar = document.querySelector(`${selector} .controls`);
+
+            if (bar && !bar.checkVisibility()) {
+              window.__undisplayed! += 1;
+            } else if (bar) {
+              frames.push({
+                seeds: [
+                  ...bar.querySelectorAll<HTMLInputElement>(
+                    '.seeds input:checked',
+                  ),
+                ].map(({ value }) => value),
+                variants: [
+                  ...bar.querySelectorAll('mx-switch-button[checked]'),
+                ].map((member) => member.getAttribute('value')!),
+                schemes: [...bar.querySelectorAll('mx-switch')].map((control) =>
+                  control.hasAttribute('checked') ? 'dark' : 'light',
+                ),
+                texts: [...bar.querySelectorAll('.selection')].map(
+                  ({ textContent }) => textContent.trim(),
+                ),
+                animations: window.__readAnimations!(),
+              });
+            }
+
+            requestAnimationFrame(read);
+          };
+
+          requestAnimationFrame(read);
+        }, BAR);
+      });
+
+      try {
+        await page.waitForFunction(() => window.__frames!.length > 0);
+        const [frames, undisplayed] = await page.evaluate(
+          () => [window.__frames!, window.__undisplayed!] as const,
+        );
+        const shown = (name: keyof Frame) => [
+          ...new Set(frames.flatMap((frame) => frame[name])),
+        ];
+
+        // The engine drew frames while it had only a part of the controls.
+        expect(undisplayed).toBeGreaterThan(0);
+        expect({
+          seeds: shown('seeds'),
+          variants: shown('variants'),
+          schemes: shown('schemes'),
+          texts: shown('texts').filter((text) => text !== ''),
+          animations: shown('animations'),
+        }).toEqual({
+          seeds: ['violet'],
+          variants: ['vibrant'],
+          schemes: ['dark'],
+          texts: ['#8A4DFF · Vibrant'],
+          animations: [],
+        });
+      } finally {
+        await page.context().close();
+      }
+    } finally {
+      await arriving.close();
+    }
   });
 
   it('should draw the check on the selected swatch alone', async () => {
