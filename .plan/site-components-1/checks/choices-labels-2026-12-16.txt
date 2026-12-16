@@ -1,0 +1,52 @@
+# Labels of buttons on more than one line, on /components/ and the 27 component pages, by window width.
+# The build of packages/site/dist that the recheck left in slot g, made at 13:36 UTC from 1f8168dd9's source. Read on 2026-12-16.
+# HEAD: the pages as built. FIX: the same pages with the style `.choices{white-space:nowrap}` added.
+# bad: each button of which the label, a count included, has more than one line; h its height; past the pixels that a line leaves its box.
+# scrolls: the filter's row, [its width, its content's width]. A page is listed when it has something to report, and /components/ always.
+# sizes in 120px: an mx-switch-button "Extra small" in a 120px container; a negative past is inside the box.
+# Script: ../probes/choices-labels.ts.txt
+
+engine chromium pages 28
+HEAD 360 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[328,523]},"sliders":{"bad":["choice:mx-switch-button:Extra small h40 past0"]}}
+sizes in 120px {"xsmall":{"box":[95,32],"lines":1,"past":-8},"small":{"box":[103,40],"lines":1,"past":-12},"medium":{"box":[120,56],"lines":2,"past":-6},"large":{"box":[154,96],"lines":2,"past":-18},"xlarge":{"box":[206,136],"lines":2,"past":-29}}
+HEAD 412 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[380,523]},"sliders":{"bad":["choice:mx-switch-button:Extra small h40 past0"]}}
+HEAD 599 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[567,567]}}
+HEAD 700 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[572,572]}}
+HEAD 840 fonts true {"index":{"scrolls":[573,573]},"sliders":{"bad":["choice:mx-switch-button:Extra small h40 past0"]}}
+HEAD 1280 fonts true {"index":{"scrolls":[573,573]}}
+FIX 360 fonts true {"index":{"scrolls":[328,565]}}
+FIX 412 fonts true {"index":{"scrolls":[380,565]}}
+FIX 599 fonts true {"index":{"scrolls":[567,567]}}
+FIX 700 fonts true {"index":{"scrolls":[572,572]}}
+FIX 840 fonts true {"index":{"scrolls":[573,573]}}
+FIX 1280 fonts true {"index":{"scrolls":[573,573]}}
+
+engine firefox pages 28
+HEAD 360 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[328,523]},"sliders":{"bad":["choice:mx-switch-button:Extra small h40 past0"]}}
+sizes in 120px {"xsmall":{"box":[95,32],"lines":1,"past":-7},"small":{"box":[103,40],"lines":1,"past":-11},"medium":{"box":[120,56],"lines":2,"past":-6},"large":{"box":[154,96],"lines":2,"past":-17},"xlarge":{"box":[206,136],"lines":2,"past":-29}}
+HEAD 412 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[380,523]},"sliders":{"bad":["choice:mx-switch-button:Extra small h40 past0"]}}
+HEAD 599 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[567,567]}}
+HEAD 700 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[572,572]}}
+HEAD 840 fonts true {"index":{"scrolls":[573,573]},"sliders":{"bad":["choice:mx-switch-button:Extra small h40 past0"]}}
+HEAD 1280 fonts true {"index":{"scrolls":[573,573]}}
+FIX 360 fonts true {"index":{"scrolls":[328,565]}}
+FIX 412 fonts true {"index":{"scrolls":[380,565]}}
+FIX 599 fonts true {"index":{"scrolls":[567,567]}}
+FIX 700 fonts true {"index":{"scrolls":[572,572]}}
+FIX 840 fonts true {"index":{"scrolls":[573,573]}}
+FIX 1280 fonts true {"index":{"scrolls":[573,573]}}
+
+engine webkit pages 28
+HEAD 360 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[328,523]},"sliders":{"bad":["choice:mx-switch-button:Extra small h40 past0"]}}
+sizes in 120px {"xsmall":{"box":[95,32],"lines":1,"past":-8},"small":{"box":[103,40],"lines":1,"past":-12},"medium":{"box":[120,56],"lines":2,"past":-6},"large":{"box":[154,96],"lines":2,"past":-18},"xlarge":{"box":[206,136],"lines":2,"past":-29}}
+HEAD 412 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[380,523]},"sliders":{"bad":["choice:mx-switch-button:Extra small h40 past0"]}}
+HEAD 599 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[567,567]}}
+HEAD 700 fonts true {"index":{"bad":["choice:mx-switch-button:In progress 0 h40 past0","choice:mx-switch-button:Not started 6 h40 past0"],"scrolls":[572,572]}}
+HEAD 840 fonts true {"index":{"scrolls":[573,573]},"sliders":{"bad":["choice:mx-switch-button:Extra small h40 past0"]}}
+HEAD 1280 fonts true {"index":{"scrolls":[573,573]}}
+FIX 360 fonts true {"index":{"scrolls":[328,565]}}
+FIX 412 fonts true {"index":{"scrolls":[380,565]}}
+FIX 599 fonts true {"index":{"scrolls":[567,567]}}
+FIX 700 fonts true {"index":{"scrolls":[572,572]}}
+FIX 840 fonts true {"index":{"scrolls":[573,573]}}
+FIX 1280 fonts true {"index":{"scrolls":[573,573]}}
