@@ -1,0 +1,236 @@
+######## chromium
+vitest run -c vitest.config.ts tests/zz-809-cases.browser.test.ts --silent=false
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+stdout | tests/zz-809-cases.browser.test.ts:187 > reads the cases
+
+== chromium
+mx-icon-button, the documented listeners, Escape | mx-tooltip
+    3 of 3: menu opened true | tooltip open, focus share, errors 0
+mx-icon-button, the documented listeners, Escape | mx-rich-tooltip
+    3 of 3: menu opened true | tooltip open, focus share, errors 0
+Enter on an item | mx-tooltip
+    3 of 3: menu open false | tooltip open, focus b, errors 0
+Enter on an item | mx-rich-tooltip
+    3 of 3: menu open false | tooltip open, focus b, errors 0
+Escape in the menu, then Tab away | mx-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | 1700 ms later tooltip open, focus b, errors 0 | Tab tooltip open, focus last, errors 0 | 1700 ms later tooltip closed, focus last, errors 0
+Escape in the menu, then Tab away | mx-rich-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | 1700 ms later tooltip open, focus b, errors 0 | Tab tooltip open, focus last, errors 0 | 1700 ms later tooltip closed, focus last, errors 0
+Escape in the menu, then Escape again | mx-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | tooltip closed, focus b, errors 0
+Escape in the menu, then Escape again | mx-rich-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | tooltip closed, focus b, errors 0
+an item that opens a modal dialog | mx-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+an item that opens a modal dialog | mx-rich-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+an item that opens another popover | mx-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+an item that opens another popover | mx-rich-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+blur() in a focus listener, a popover closes | mx-tooltip
+    3 of 3: tooltip closed, focus body, errors 0
+blur() in a focus listener, a popover closes | mx-rich-tooltip
+    3 of 3: tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover closes | mx-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover closes | mx-rich-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover opens | mx-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover opens | mx-rich-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+the tooltip leaves the document in the same task | mx-tooltip
+    3 of 3: open out of the document false | back tooltip closed, focus body, errors 0
+the tooltip leaves the document in the same task | mx-rich-tooltip
+    3 of 3: open out of the document false | back tooltip closed, focus body, errors 0
+a popover opens and moves focus from one tooltip to another | mx-tooltip
+    3 of 3: open closed | Enter closed open | Escape closed closed | Escape open closed | tooltip open, focus b, errors 0
+a popover opens and moves focus from one tooltip to another | mx-rich-tooltip
+    3 of 3: open closed | Enter closed open | Escape closed closed | Escape open closed | tooltip open, focus b, errors 0
+opened by a press, Escape | mx-tooltip
+    3 of 3: menu opened true, :focus-visible true | tooltip open, focus b, errors 0
+opened by a press, Escape | mx-rich-tooltip
+    3 of 3: menu opened true, :focus-visible true | tooltip open, focus b, errors 0
+a pointer that has just reached the anchor, then hidePopover() and blur() in one task | mx-tooltip
+    3 of 3: focus returned and left: before false, tooltip closed, focus body, errors 0 | focus returned elsewhere: before false, tooltip open, focus first, errors 0
+a pointer that has just reached the anchor, then hidePopover() and blur() in one task | mx-rich-tooltip
+    3 of 3: focus returned and left: before false, tooltip closed, focus body, errors 0 | focus returned elsewhere: before false, tooltip open, focus first, errors 0
+show() by the page while another popover opens or closes | mx-tooltip
+    3 of 3: beforetoggle as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | beforetoggle as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0 | focusin as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | focusin as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0
+show() by the page while another popover opens or closes | mx-rich-tooltip
+    3 of 3: beforetoggle as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | beforetoggle as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0 | focusin as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | focusin as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0
+persistent set in the same task | mx-tooltip
+    3 of 3: not a rich tooltip
+persistent set in the same task | mx-rich-tooltip
+    3 of 3: tooltip open, focus b, errors 0
+persistent, Escape in the menu | mx-tooltip
+    3 of 3: not a rich tooltip
+persistent, Escape in the menu | mx-rich-tooltip
+    3 of 3: tooltip closed, focus b, errors 0
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:46:19
+   Duration  66.92s (tests 98%, import 1%, worker 1%)
+
+######## firefox
+vitest run -c vitest.config.ts tests/zz-809-cases.browser.test.ts --silent=false
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+stdout | tests/zz-809-cases.browser.test.ts:187 > reads the cases
+
+== firefox
+mx-icon-button, the documented listeners, Escape | mx-tooltip
+    3 of 3: menu opened true | tooltip open, focus share, errors 0
+mx-icon-button, the documented listeners, Escape | mx-rich-tooltip
+    3 of 3: menu opened true | tooltip open, focus share, errors 0
+Enter on an item | mx-tooltip
+    3 of 3: menu open false | tooltip open, focus b, errors 0
+Enter on an item | mx-rich-tooltip
+    3 of 3: menu open false | tooltip open, focus b, errors 0
+Escape in the menu, then Tab away | mx-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | 1700 ms later tooltip open, focus b, errors 0 | Tab tooltip open, focus last, errors 0 | 1700 ms later tooltip closed, focus last, errors 0
+Escape in the menu, then Tab away | mx-rich-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | 1700 ms later tooltip open, focus b, errors 0 | Tab tooltip open, focus last, errors 0 | 1700 ms later tooltip closed, focus last, errors 0
+Escape in the menu, then Escape again | mx-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | tooltip closed, focus b, errors 0
+Escape in the menu, then Escape again | mx-rich-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | tooltip closed, focus b, errors 0
+an item that opens a modal dialog | mx-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+an item that opens a modal dialog | mx-rich-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+an item that opens another popover | mx-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+an item that opens another popover | mx-rich-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+blur() in a focus listener, a popover closes | mx-tooltip
+    3 of 3: tooltip closed, focus body, errors 0
+blur() in a focus listener, a popover closes | mx-rich-tooltip
+    3 of 3: tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover closes | mx-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover closes | mx-rich-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover opens | mx-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover opens | mx-rich-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+the tooltip leaves the document in the same task | mx-tooltip
+    3 of 3: open out of the document false | back tooltip closed, focus body, errors 0
+the tooltip leaves the document in the same task | mx-rich-tooltip
+    3 of 3: open out of the document false | back tooltip closed, focus body, errors 0
+a popover opens and moves focus from one tooltip to another | mx-tooltip
+    3 of 3: open closed | Enter closed open | Escape closed closed | Escape open closed | tooltip open, focus b, errors 0
+a popover opens and moves focus from one tooltip to another | mx-rich-tooltip
+    3 of 3: open closed | Enter closed open | Escape closed closed | Escape open closed | tooltip open, focus b, errors 0
+opened by a press, Escape | mx-tooltip
+    3 of 3: menu opened true, :focus-visible false | tooltip closed, focus b, errors 0
+opened by a press, Escape | mx-rich-tooltip
+    3 of 3: menu opened true, :focus-visible false | tooltip closed, focus b, errors 0
+a pointer that has just reached the anchor, then hidePopover() and blur() in one task | mx-tooltip
+    3 of 3: focus returned and left: before false, tooltip closed, focus body, errors 0 | focus returned elsewhere: before false, tooltip open, focus first, errors 0
+a pointer that has just reached the anchor, then hidePopover() and blur() in one task | mx-rich-tooltip
+    3 of 3: focus returned and left: before false, tooltip closed, focus body, errors 0 | focus returned elsewhere: before false, tooltip open, focus first, errors 0
+show() by the page while another popover opens or closes | mx-tooltip
+    3 of 3: beforetoggle as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | beforetoggle as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0 | focusin as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | focusin as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0
+show() by the page while another popover opens or closes | mx-rich-tooltip
+    3 of 3: beforetoggle as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | beforetoggle as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0 | focusin as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | focusin as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0
+persistent set in the same task | mx-tooltip
+    3 of 3: not a rich tooltip
+persistent set in the same task | mx-rich-tooltip
+    3 of 3: tooltip open, focus b, errors 0
+persistent, Escape in the menu | mx-tooltip
+    3 of 3: not a rich tooltip
+persistent, Escape in the menu | mx-rich-tooltip
+    3 of 3: tooltip closed, focus b, errors 0
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:47:27
+   Duration  64.23s (tests 98%, import 1%, worker 1%)
+
+######## webkit
+vitest run -c vitest.config.ts tests/zz-809-cases.browser.test.ts --silent=false
+
+ RUN  v5.1.0 /workspaces/worktrees/d/packages/material-x
+
+Token is deprecated:  md.sys.color.surface-tint
+stdout | tests/zz-809-cases.browser.test.ts:187 > reads the cases
+
+== webkit
+mx-icon-button, the documented listeners, Escape | mx-tooltip
+    3 of 3: menu opened true | tooltip open, focus share, errors 0
+mx-icon-button, the documented listeners, Escape | mx-rich-tooltip
+    3 of 3: menu opened true | tooltip open, focus share, errors 0
+Enter on an item | mx-tooltip
+    3 of 3: menu open false | tooltip open, focus b, errors 0
+Enter on an item | mx-rich-tooltip
+    3 of 3: menu open false | tooltip open, focus b, errors 0
+Escape in the menu, then Tab away | mx-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | 1700 ms later tooltip open, focus b, errors 0 | Tab tooltip open, focus last, errors 0 | 1700 ms later tooltip closed, focus last, errors 0
+Escape in the menu, then Tab away | mx-rich-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | 1700 ms later tooltip open, focus b, errors 0 | Tab tooltip open, focus last, errors 0 | 1700 ms later tooltip closed, focus last, errors 0
+Escape in the menu, then Escape again | mx-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | tooltip closed, focus b, errors 0
+Escape in the menu, then Escape again | mx-rich-tooltip
+    3 of 3: tooltip open, focus b, errors 0 | tooltip closed, focus b, errors 0
+an item that opens a modal dialog | mx-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+an item that opens a modal dialog | mx-rich-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+an item that opens another popover | mx-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+an item that opens another popover | mx-rich-tooltip
+    3 of 3: tooltip closed, focus in, errors 0
+blur() in a focus listener, a popover closes | mx-tooltip
+    3 of 3: tooltip closed, focus body, errors 0
+blur() in a focus listener, a popover closes | mx-rich-tooltip
+    3 of 3: tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover closes | mx-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover closes | mx-rich-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover opens | mx-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+blur() in a focusin listener on the document, a popover opens | mx-rich-tooltip
+    3 of 3: seen 1 | tooltip closed, focus body, errors 0
+the tooltip leaves the document in the same task | mx-tooltip
+    3 of 3: open out of the document false | back tooltip closed, focus body, errors 0
+the tooltip leaves the document in the same task | mx-rich-tooltip
+    3 of 3: open out of the document false | back tooltip closed, focus body, errors 0
+a popover opens and moves focus from one tooltip to another | mx-tooltip
+    3 of 3: open closed | Enter closed open | Escape closed closed | Escape open closed | tooltip open, focus b, errors 0
+a popover opens and moves focus from one tooltip to another | mx-rich-tooltip
+    3 of 3: open closed | Enter closed open | Escape closed closed | Escape open closed | tooltip open, focus b, errors 0
+opened by a press, Escape | mx-tooltip
+    3 of 3: menu opened true, :focus-visible true | tooltip open, focus b, errors 0
+opened by a press, Escape | mx-rich-tooltip
+    3 of 3: menu opened true, :focus-visible true | tooltip open, focus b, errors 0
+a pointer that has just reached the anchor, then hidePopover() and blur() in one task | mx-tooltip
+    3 of 3: focus returned and left: before false, tooltip closed, focus body, errors 0 | focus returned elsewhere: before false, tooltip open, focus first, errors 0
+a pointer that has just reached the anchor, then hidePopover() and blur() in one task | mx-rich-tooltip
+    3 of 3: focus returned and left: before false, tooltip closed, focus body, errors 0 | focus returned elsewhere: before false, tooltip open, focus first, errors 0
+show() by the page while another popover opens or closes | mx-tooltip
+    3 of 3: beforetoggle as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | beforetoggle as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0 | focusin as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | focusin as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0
+show() by the page while another popover opens or closes | mx-rich-tooltip
+    3 of 3: beforetoggle as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | beforetoggle as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0 | focusin as it goes open: throws InvalidStateError, tooltip closed, focus button, errors 0 | focusin as it goes closed: throws InvalidStateError, tooltip closed, focus first, errors 0
+persistent set in the same task | mx-tooltip
+    3 of 3: not a rich tooltip
+persistent set in the same task | mx-rich-tooltip
+    3 of 3: tooltip open, focus b, errors 0
+persistent, Escape in the menu | mx-tooltip
+    3 of 3: not a rich tooltip
+persistent, Escape in the menu | mx-rich-tooltip
+    3 of 3: tooltip closed, focus b, errors 0
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:48:33
+   Duration  63.50s (tests 98%, import 1%, worker 1%)
