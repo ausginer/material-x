@@ -133,7 +133,7 @@ By the architect, on `repo/site-home-1` at `7bde2988a`, on the coordinator's tas
    - **Nothing moves.** At 599px, 700px and 1280px, each edge of the bar and of the 26 elements in it is the same before the upgrade and after, and so is the bar's image, in 10 pairs an engine at each width ([readings](checks/bar-upgrade.txt)).
    - **700px reads nothing more.** G5 measures 700px because the rail replaces the navigation bar at 600px. The bar has the same height at 700px as at 599px, 168px. SR2, the plan's row for a page's content, has 599px and 1280px.
    - **The swatches, the label and the text can't move alone.** They are plain HTML, and no style of the site depends on an element's definition. Only a material-x element beside them can move them, and SR2 reads the box of each of those. The comparison of images reads all of them at 1280px.
-3. **The hero's move when Roboto Flex replaces the fallback font: #794 doesn't wait for it, and it is a finding of the whole site.**
+3. **The hero's move when Roboto Flex replaces the fallback font: #794 doesn't wait for it, and it is a finding of the whole site, #804.**
    - **It breaks no property of S4.** `repo:RD-139` property 4 is about the upgrade of the elements, and HM1 about the arrival of the HTML. The fonts come by `RD-139` property 7 and S1's `display=swap`, on every page.
    - **It is larger than the report read.** On Home it happens at each phone width read from 402px to 440px, by 40px to 84px, and at 480px and 600px in at least two of the engines. It isn't Home's alone: 5 of the 6 pages read move by more than 8px at some width, and `/spec/`, which is on `main`, by 97px in WebKit, 98px in Chromium and 62px in Firefox from 840px ([readings](checks/font-replacement.txt)). Any text that wraps otherwise in the fallback font does it, not only a heading.
    - **A repair in Home's heading alone** would leave the other pages, so it isn't asked of S4. HM1 stays without the fonts: a row that reads them from Google depends on Google's answer, which #767 is there to end.
@@ -165,7 +165,7 @@ None for users: Home and Get started are the site's own pages. Their modules car
 
 ## The owner's questions
 
-None before S4's merge. _(Dated 2026-12-16: he answered `repo:RD-182`'s question on the recolour bar's early script that day.)_ The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
+None that S4 waits for. _(Dated 2026-12-16: #804, on the fonts, asks him one for the whole site, and he answered `repo:RD-182`'s question on the recolour bar's early script.)_ The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
 
 ## Issues
 
