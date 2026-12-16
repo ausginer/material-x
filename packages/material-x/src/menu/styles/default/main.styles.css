@@ -40,10 +40,16 @@
    * declaration would be invalid there without the `0px`. */
   max-inline-size: max(100%, 100vw - 100% + anchor-size(width, 0px) - 20px);
   /* The room on this side, or three items where it is lower, so that the menu
-   * overflows a side without room for three. */
-  max-block-size: max(
-    100%,
-    3 * var(--_menu-item-height) + 2 * var(--_menu-container-padding-block)
+   * overflows a side without room for three. An overflow of 1px is enough for
+   * that. The height is no more than 1px over the room, because WebKit lays an
+   * open menu out in this place again and cuts the list's scroll position by as
+   * much as this height is over that of `--fit`. */
+  max-block-size: min(
+    max(
+      100%,
+      3 * var(--_menu-item-height) + 2 * var(--_menu-container-padding-block)
+    ),
+    100% + 1px
   );
   position-visibility: anchors-visible;
   border-radius: var(--_menu-container-shape);

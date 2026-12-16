@@ -927,4 +927,24 @@ describe('mx-menu placement', () => {
       expect([middle > list.top, middle < list.bottom]).toEqual([true, true]);
     },
   );
+
+  it('should stay within 1px of its list’s end while the pointer rests on an item, in a window without room for three items (#365)', async () => {
+    await setWindow(1280, 200);
+    const { button, menu, items } = createPlacedMenu(
+      createLabels(30),
+      'inset-block-start: 80px; inset-inline-start: 20px;',
+    );
+
+    await open(button, menu);
+    const list = listOf(menu);
+    const end = list.scrollHeight - list.clientHeight;
+    await userEvent.hover(items[0]!);
+    list.scrollTop = end;
+    await wait(500);
+
+    expect({
+      scrolls: end > 0,
+      atEnd: end - list.scrollTop <= 1,
+    }).toEqual({ scrolls: true, atEnd: true });
+  });
 });

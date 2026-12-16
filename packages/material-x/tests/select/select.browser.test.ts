@@ -1208,7 +1208,7 @@ describe('mx-select popup', () => {
     ['low in the window', 720, 580],
     ['in a window without room for three options', 260, 100],
   ])(
-    'should stay off a field %s, and scroll to the last of 60 options (#775)',
+    'should stay off a field %s, and stay scrolled to the last of 60 options while the pointer rests on one (#775)',
     async (_, height, top) => {
       await setWindow(1280, height);
       const select = createPlacedSelect(`top: ${top}px; left: 20px;`, 60);
@@ -1217,8 +1217,11 @@ describe('mx-select popup', () => {
       const [field, menu] = rects(select);
       const slot = menuOf(select).querySelector('slot')!;
       const scrolls = slot.scrollHeight > slot.clientHeight;
+      // WebKit cuts a position after the key, and the hover makes it do so in
+      // each run.
+      await userEvent.hover(optionNamed(select, 'Item 0'));
       await userEvent.keyboard('{End}');
-      await nextFrame();
+      await wait(500);
 
       expect({
         inWindow: isInWindow(menu),

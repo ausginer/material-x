@@ -73,14 +73,15 @@
 .menu {
   position-anchor: --field;
   min-inline-size: anchor-size(width);
-  /* The menu's own largest height, under the page's bound. The menu's `--fit`
-   * applies only where the bound is higher than the room below, so it needs no
-   * bound. */
+  /* The menu's own largest height, at most 1px over the room as there, under
+   * the page's bound. The menu's `--fit` applies only where the bound is higher
+   * than the room below, so it needs no bound. */
   max-block-size: min(
     max(
       100%,
       3 * var(--_menu-item-height) + 2 * var(--_menu-container-padding-block)
     ),
+    100% + 1px,
     var(--md-select-menu-max-block-size, 100vh)
   );
 }
