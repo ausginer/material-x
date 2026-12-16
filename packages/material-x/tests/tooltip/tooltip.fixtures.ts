@@ -193,6 +193,76 @@ export async function whenToggledClosed(host: AnyTooltip): Promise<void> {
   });
 }
 
+/** Waits a frame and a task. */
+export async function frameAndTask(): Promise<void> {
+  await nextFrame();
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve);
+  });
+}
+
+/**
+ * Counts the window's `error` events until `signal` aborts, and keeps them
+ * from the test runner, so a row reports them itself.
+ */
+export function countErrors(signal: AbortSignal): { count: number } {
+  const counter = { count: 0 };
+  window.addEventListener(
+    'error',
+    (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      counter.count += 1;
+    },
+    { capture: true, signal },
+  );
+
+  return counter;
+}
+
+/** A tooltip of `tag` with a text, around the native `<button>` `anchor`. */
+function tooltipAround(tag: string, anchor: string): string {
+  return `<${tag}>${anchor}<span slot="supporting-text">Text</span></${tag}>`;
+}
+
+/**
+ * A tooltip of `tag` around a `<button>` that opens an `mx-menu`. The row
+ * imports the menu's modules.
+ */
+export async function createMenuAnchor(
+  tag: 'mx-tooltip' | 'mx-rich-tooltip',
+): Promise<Readonly<{ host: AnyTooltip; menu: HTMLElement }>> {
+  document.body.innerHTML = `${tooltipAround(
+    tag,
+    '<button popovertarget="menu">More</button>',
+  )}<mx-menu id="menu" aria-label="More"><mx-menu-item>One</mx-menu-item></mx-menu>`;
+  await nextFrame();
+
+  return {
+    host: document.querySelector(tag)!,
+    menu: document.querySelector<HTMLElement>('#menu')!,
+  };
+}
+
+/**
+ * A popover whose `autofocus` element is the anchor of a tooltip of `tag`,
+ * and the `<button>` that opens it.
+ */
+export async function createAutofocusAnchor(
+  tag: 'mx-tooltip' | 'mx-rich-tooltip',
+): Promise<Readonly<{ host: AnyTooltip; opener: HTMLElement }>> {
+  document.body.innerHTML = `<button popovertarget="outer">Open</button><div id="outer" popover>${tooltipAround(
+    tag,
+    '<button autofocus>Save</button>',
+  )}</div>`;
+  await nextFrame();
+
+  return {
+    host: document.querySelector(tag)!,
+    opener: document.querySelector<HTMLElement>('button')!,
+  };
+}
+
 /** Counts the host's `close` events. */
 export function countCloses(host: AnyTooltip): { count: number } {
   const counter = { count: 0 };

@@ -1,0 +1,18 @@
+# Run 2026-12-16 at 80af307e2 with ../probes/close-after-a-frame.browser.test.ts.txt.
+
+== firefox: of 300, 0 ms busy, no close after a frame: 0; not one close after a task more: 0
+== firefox: of 300, 5 ms busy, no close after a frame: 0; not one close after a task more: 0
+== firefox: of 300, 20 ms busy, no close after a frame: 94; not one close after a task more: 0
+== firefox: of 300, 40 ms busy, no close after a frame: 140; not one close after a task more: 0
+== chromium: of 300, 0 ms busy, no close after a frame: 0; not one close after a task more: 0
+== chromium: of 300, 5 ms busy, no close after a frame: 0; not one close after a task more: 0
+== chromium: of 300, 20 ms busy, no close after a frame: 0; not one close after a task more: 0
+== chromium: of 300, 40 ms busy, no close after a frame: 0; not one close after a task more: 0
+== webkit: of 300, 0 ms busy, no close after a frame: 0; not one close after a task more: 0
+== webkit: of 300, 5 ms busy, no close after a frame: 0; not one close after a task more: 0
+== webkit: of 300, 20 ms busy, no close after a frame: 0; not one close after a task more: 0
+== webkit: of 300, 40 ms busy, no close after a frame: 1; not one close after a task more: 0
+
+# The two behavior files in Firefox, repeated. The row is tooltip.browser.test.ts:407, "should close on close(), with one close".
+As committed: 12 runs, the row passed in each.
+M1 (the refusal swallowed, no second try): 15 runs, the row failed in 2, with [false, 0] where [false, 1] is expected.

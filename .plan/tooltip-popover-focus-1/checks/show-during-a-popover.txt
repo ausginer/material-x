@@ -1,0 +1,209 @@
+# Run 2026-12-16 at d8f50337c with ../probes/show-during-a-popover.browser.test.ts.txt,
+# with MX_TEST_ENGINES=chromium,firefox,webkit. Each case was read three times.
+#
+# "beforetoggle", "toggle": show() is called in that listener of the other popover.
+# "beforetoggle+task": show() is called in a setTimeout that the beforetoggle listener starts.
+# "close in beforetoggle": the thing is open, and close() is called in that listener.
+# "not called": a persistent rich tooltip is an auto popover, so its show() had
+# already closed the other auto popover, whose beforetoggle then didn't fire again.
+
+== chromium
+mx-tooltip | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-tooltip | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-tooltip | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-tooltip | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other auto goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-tooltip | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-tooltip | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-tooltip | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-tooltip | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-rich-tooltip | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other auto goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-rich-tooltip | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-rich-tooltip persistent | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip persistent | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip persistent | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip persistent | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes closed | close in beforetoggle: 3x before true, not called | after: true, other open false
+mx-rich-tooltip persistent | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip persistent | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip persistent | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip persistent | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip persistent | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip persistent | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-snackbar | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-snackbar | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-snackbar | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-snackbar | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other auto goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-snackbar | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-snackbar | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-snackbar | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-snackbar | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+== firefox
+mx-tooltip | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-tooltip | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-tooltip | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-tooltip | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other auto goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-tooltip | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-tooltip | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-tooltip | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-tooltip | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-rich-tooltip | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other auto goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-rich-tooltip | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-rich-tooltip persistent | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip persistent | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip persistent | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip persistent | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes closed | close in beforetoggle: 3x before true, not called | after: true, other open false
+mx-rich-tooltip persistent | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip persistent | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip persistent | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip persistent | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip persistent | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip persistent | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-snackbar | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-snackbar | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-snackbar | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-snackbar | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other auto goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-snackbar | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-snackbar | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-snackbar | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-snackbar | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+== webkit
+mx-tooltip | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-tooltip | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-tooltip | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-tooltip | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other auto goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-tooltip | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-tooltip | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-tooltip | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-tooltip | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-tooltip | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-tooltip | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-rich-tooltip | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other auto goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-rich-tooltip | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-rich-tooltip persistent | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip persistent | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip persistent | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip persistent | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other auto goes closed | close in beforetoggle: 3x before true, not called | after: true, other open false
+mx-rich-tooltip persistent | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-rich-tooltip persistent | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip persistent | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-rich-tooltip persistent | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-rich-tooltip persistent | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-rich-tooltip persistent | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-rich-tooltip persistent | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-snackbar | other auto goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-snackbar | other auto goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other auto goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other auto goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-snackbar | other auto goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-snackbar | other auto goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other auto goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other auto goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+mx-snackbar | other manual goes open | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open true
+mx-snackbar | other manual goes open | beforetoggle+task: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other manual goes open | toggle: 3x before false, no error, open then true | after: true, other open true
+mx-snackbar | other manual goes open | close in beforetoggle: 3x before true, no error, open then false | after: false, other open true
+mx-snackbar | other manual goes closed | beforetoggle: 3x before false, throws InvalidStateError, open then false | after: false, other open false
+mx-snackbar | other manual goes closed | beforetoggle+task: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other manual goes closed | toggle: 3x before false, no error, open then true | after: true, other open false
+mx-snackbar | other manual goes closed | close in beforetoggle: 3x before true, no error, open then false | after: false, other open false
+
+ Test Files  3 passed (3)
+      Tests  3 passed (3)
+   Start at  17:52:47
+   Duration  57.44s (tests 97%, worker 2%, import 1%)

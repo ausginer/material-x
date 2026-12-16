@@ -1,0 +1,37 @@
+engine chromium 158.0.8127.18 pages 28
+[
+ {
+  "text": "edit\n  Compose",
+  "html": "<mx-fab extended=\"open\" tonal=\"\" data-snapshot-state=\"extended open tonal\">\n  <mx-icon slot=\"icon\">edit</mx-icon>\n  Comp",
+  "before": [
+   "button.host visible 134/134 134",
+   "slot.icon visible 0/0 0",
+   "slot.label hidden 70/70 70",
+   "div.ripple hidden 134/134 134"
+  ],
+  "narrow": [
+   "button.host hidden 64/36 36",
+   "slot.icon visible 0/0 0",
+   "slot.label hidden 70/0 0",
+   "div.ripple hidden 36/36 36"
+  ],
+  "icon": 24
+ },
+ {
+  "text": "add",
+  "html": "<mx-fab aria-label=\"Add\">\n  <mx-icon slot=\"icon\">add</mx-icon>\n</mx-fab>",
+  "before": [
+   "button.host visible 56/56 56",
+   "slot.icon visible 0/0 0",
+   "slot.label visible 0/0 0",
+   "div.ripple hidden 56/56 56"
+  ],
+  "narrow": [
+   "button.host hidden 4/4 4",
+   "slot.icon visible 0/0 0",
+   "slot.label visible 0/0 0",
+   "div.ripple hidden 4/4 4"
+  ],
+  "icon": 4
+ }
+]

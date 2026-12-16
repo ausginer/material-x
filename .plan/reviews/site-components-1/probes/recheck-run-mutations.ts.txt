@@ -1,0 +1,40 @@
+/*
+ * Runs one group of mutations in the three engines, one engine at a time, on one build.
+ * node run-mutations.ts <worktree> <groups.json> <out dir> <group>...
+ */
+import { execFile } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import { MUTATIONS } from './wmut.ts';
+
+type Group = { from: string[]; edits: [string, string, string][]; rows: string; files: string[]; engines?: string };
+const [W, groupsFile, out, ...names] = process.argv.slice(2) as [string, string, string, ...string[]];
+const groups = JSON.parse(await readFile(groupsFile, 'utf8')) as Record<string, Group>;
+const sh = (args: string[], env: Record<string, string>) =>
+  new Promise<string>((done) => {
+    execFile('aube', args, { cwd: W, maxBuffer: 1e9, env: { ...process.env, NO_COLOR: '1', MX_STAR_COUNT: '', ...env } }, (e, o, s) => {
+      done(`exit ${e ? (e as { code?: number }).code : 0}\n${o}\n${s}`);
+    });
+  });
+for (const name of names) {
+  const group = groups[name]!;
+  const picked = MUTATIONS.filter((m) => group.from.includes(m.name));
+  if (picked.length !== group.from.length) throw new Error('missing: ' + group.from.filter((n) => !picked.some((m) => m.name === n)));
+  const edits = [...picked.flatMap((m) => m.edits), ...group.edits];
+  const originals = new Map<string, string>();
+  const started = Date.now();
+  let output = '';
+  try {
+    for (const [path, old, next] of edits) {
+      const file = `${W}/packages/site/${path}`;
+      const text = await readFile(file, 'utf8');
+      if (!originals.has(file)) originals.set(file, text);
+      if (text.split(old).length !== 2) throw new Error(`not once in ${path}: ${old.slice(0, 80)}`);
+      await writeFile(file, text.replace(old, () => next));
+    }
+    output = await sh(['exec', '--', 'vitest', 'run', '--project', 'rows/site', '--project', 'rows/site/firefox', '--project', 'rows/site/webkit', '--no-file-parallelism', ...group.files, '-t', group.rows], { MX_TEST_ENGINES: group.engines ?? 'chromium,firefox,webkit' });
+  } finally {
+    for (const [file, text] of originals) await writeFile(file, text);
+  }
+  await writeFile(`${out}/mut-${name}.txt`, output);
+  console.log(name, Math.round((Date.now() - started) / 1000) + 's', output.match(/^\s+Tests .*/mu)?.[0] ?? 'no tests');
+}

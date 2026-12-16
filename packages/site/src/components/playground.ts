@@ -1,0 +1,132 @@
+/**
+ * The playground and the variants (`repo:RD-172` properties 7 and 8). A
+ * change of a control sets or removes the subject's attribute, or selects a
+ * radio button as a press does. The page keeps the state of each instance, and
+ * the playground's code and controls show the attributes at once. The copy
+ * button copies the code as shown. A subject that only a script opens has a
+ * _Show_ button that opens it, and its own buttons close it.
+ */
+import { announce } from '../spec/status.ts';
+import {
+  keepState,
+  selectRadio,
+  type WriteAttribute,
+} from './instance-state.ts';
+import { ABSENT } from './playground-values.ts';
+import { writeStartTag } from './start-tag.ts';
+
+type Control = HTMLElement & { value: string | null; checked: boolean };
+
+/** A dialog or a snackbar. */
+type Openable = Element & {
+  showModal?: () => void;
+  show?: () => void;
+  close: () => void;
+};
+
+const writeAttribute: WriteAttribute = (element, name, value) => {
+  if (value === null) {
+    element.removeAttribute(name);
+  } else {
+    element.setAttribute(name, value);
+  }
+};
+
+export function setUpPlayground(document: Document): void {
+  const playground = document.querySelector<HTMLElement>('.playground');
+
+  if (!playground) {
+    return;
+  }
+
+  const instance = playground.querySelector('.playground-instance')!;
+  const code = playground.querySelector('.code-block')!;
+  const elements = [...instance.querySelectorAll('*')];
+  const subject = instance.querySelector(playground.dataset['subject']!)!;
+  const startTags = code.querySelectorAll('.playground-tag');
+  const controls = playground.querySelector('.playground-controls');
+  // The elements that the code writes, with the attributes that it shows. An
+  // element of the instance also has those that it and the build write on it.
+  const markup = document.createElement('template');
+  markup.innerHTML = code.textContent;
+  const written = markup.content.querySelectorAll('*');
+
+  const write: WriteAttribute = (element, name, value) => {
+    const index = elements.indexOf(element);
+    const shown = written[index]!;
+
+    writeAttribute(element, name, value);
+    writeAttribute(shown, name, value);
+    startTags[index]!.textContent = writeStartTag(
+      shown.localName,
+      Array.from(shown.attributes, (each) => [each.name, each.value]),
+    );
+
+    if (element === subject) {
+      const control = controls?.querySelector<Control>(
+        `[data-attribute="${name}"]`,
+      );
+
+      // Each control is controlled: it takes the state that it is given.
+      if (control?.localName === 'mx-switch') {
+        control.checked = value !== null;
+      } else if (control) {
+        control.value = value ?? ABSENT;
+      }
+    }
+  };
+
+  keepState(instance, write);
+
+  for (const variant of document.querySelectorAll('.variant-instance')) {
+    keepState(variant, writeAttribute);
+  }
+
+  controls?.addEventListener('change', ({ target }) => {
+    const control = (target as Element).closest<Control>('[data-attribute]')!;
+    const attribute = control.dataset['attribute']!;
+
+    if (control.localName === 'mx-switch') {
+      // The switch still has the state from before the press.
+      if (
+        subject.localName === 'mx-radio' &&
+        attribute === 'checked' &&
+        !control.checked
+      ) {
+        selectRadio(subject, instance, write);
+      } else {
+        write(subject, attribute, control.checked ? null : '');
+      }
+    } else {
+      // The pressed member's value is the choice.
+      const { value } = target as Control;
+      write(subject, attribute, value === ABSENT ? null : value);
+    }
+  });
+
+  const show = playground.querySelector('.playground-show');
+
+  if (show) {
+    const opened = subject as Openable;
+
+    show.addEventListener('click', () => {
+      (opened.showModal ?? opened.show)!.call(opened);
+    });
+    opened.addEventListener('click', ({ target }) => {
+      if ((target as Element).closest('mx-button, mx-icon-button')) {
+        opened.close();
+      }
+    });
+  }
+
+  playground.querySelector('.copy-code')!.addEventListener('click', () => {
+    navigator.clipboard.writeText(code.textContent).then(
+      () => {
+        announce(document, 'Copied the code');
+      },
+      () => {
+        announce(document, 'The code couldn’t be copied');
+      },
+    );
+  });
+}

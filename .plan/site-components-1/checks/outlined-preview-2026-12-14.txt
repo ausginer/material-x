@@ -1,0 +1,30 @@
+Read on 2026-12-14 in Chromium, packages/site, on repo/site-components-1 at 904a04a5a with the Text fields
+entry's preview outlined again (<mx-text-field outlined>).
+
+== The full suite, MX_TEST_ENGINES=chromium aube exec just test
+× should keep .playground-instance mx-circular-progress-indicator's animations on /components/progress-indicators/ across the upgrade 658ms
+     × should keep .playground-instance mx-linear-progress-indicator's animations on /components/progress-indicators/ across the upgrade 871ms
+     × should keep the layout of /components/ at 800px with the containers defined first 1155ms
+     × should keep the layout of /components/ at 800px with the items defined first 1451ms
+     × should keep the layout of /components/ at 1280px with the containers defined first 1132ms
+     × should keep the layout of /components/ at 1280px with the items defined first 1057ms
+     × should run no animation but a sheet's infinite one on any page's load, scripts off 24074ms
+     × should run no animation but a sheet's infinite one on any page's load, scripts on 21205ms
+     × should serialize the site to the same bytes with the network available 59601ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ Test Files  4 failed | 10 passed (14)
+      Tests  9 failed | 399 passed (408)
+
+== PL-4's failure at 1280px, items first (the other three orders read the same)
+  "frame": ["mx-text-field #0"], "microtasks": ["mx-text-field #0"]
+
+== /components/, held: mx-text-field #0 (the Text fields tile's preview) before the release, at the microtask
+== checkpoint after it, and two frames later. host, outline and label are [x, y, width, height];
+== style is the root's .notched-outline style attribute.
+PROBE 800 {"before":{"host":[418.734375,3204,58.515625,56],"outline":[418.734375,3204,58.515625,56],"label":[434.734375,3223,44.6875,17],"style":"--mx-abj: 44.6875px;","html":"<mx-text-field outlined=\"\" data-snapshot-state=\"outlined has-label\">\n  <span slot=\"label\">Name</span>\n</mx-text-field>"},"micro":{"host":[431.484375,3204,33,56],"outline":[431.484375,3204,33,56],"label":[447.484375,3223,44.6875,17],"style":null,"html":"<mx-text-field outlined=\"\" data-snapshot-state=\"outlined has-label\">\n  <span slot=\"label\">Name</span>\n</mx-text-field>"},"frame":{"host":[418.734375,3204,58.515625,56],"outline":[418.734375,3204,58.515625,56],"label":[434.734375,3223,44.6875,17],"style":"--mx-abj: 44.6875px;","html":"<mx-text-field outlined=\"\" data-snapshot-state=\"outlined has-label\">\n  <span slot=\"label\">Name</span>\n</mx-text-field>"}}
+PROBE 1280 {"before":{"host":[429.125,2588,58.515625,56],"outline":[429.125,2588,58.515625,56],"label":[445.125,2607,44.6875,17],"style":"--mx-abj: 44.6875px;","html":"<mx-text-field outlined=\"\" data-snapshot-state=\"outlined has-label\">\n  <span slot=\"label\">Name</span>\n</mx-text-field>"},"micro":{"host":[441.890625,2588,33,56],"outline":[441.890625,2588,33,56],"label":[457.890625,2607,44.6875,17],"style":null,"html":"<mx-text-field outlined=\"\" data-snapshot-state=\"outlined has-label\">\n  <span slot=\"label\">Name</span>\n</mx-text-field>"},"frame":{"host":[429.125,2588,58.515625,56],"outline":[429.125,2588,58.515625,56],"label":[445.125,2607,44.6875,17],"style":"--mx-abj: 44.6875px;","html":"<mx-text-field outlined=\"\" data-snapshot-state=\"outlined has-label\">\n  <span slot=\"label\">Name</span>\n</mx-text-field>"}}
+
+== The notched outline's style in the build without the network
+dist/components/text-fields/index.html:notched-outline" style="--mx-abj: 42.515625px;"
+dist/components/index.html:notched-outline" style="--mx-abj: 0px;"
+dist/components/index.html:notched-outline" style="--mx-abj: 44.6875px;"

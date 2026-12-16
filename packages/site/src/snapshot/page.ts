@@ -101,7 +101,8 @@ export function record(name: string): void {
 
 /**
  * Waits, at most `bound` ms, for every element to be defined, the fonts to
- * load and the animations to end, and reports what is still not at rest. It
+ * load and the animations of the document and of every shadow root to end,
+ * but a sheet's infinite ones, and reports what is still not at rest. It
  * presses, focuses, scrolls and opens nothing.
  */
 export async function checkRest(bound: number): Promise<Unrest> {
@@ -110,19 +111,24 @@ export async function checkRest(bound: number): Promise<Unrest> {
     const classes = [...element.classList].map((name) => `.${name}`).join('');
     return `${element.localName}${id}${classes}`;
   };
-  const all = (): Element[] => {
-    const found: Element[] = [];
-    const walk = (root: Document | ShadowRoot) => {
+  const roots = (): Array<Document | ShadowRoot> => {
+    const found: Array<Document | ShadowRoot> = [document];
+
+    for (const root of found) {
       for (const element of root.querySelectorAll('*')) {
-        found.push(element);
         if (element.shadowRoot) {
-          walk(element.shadowRoot);
+          found.push(element.shadowRoot);
         }
       }
-    };
-    walk(document);
+    }
+
     return found;
   };
+  const all = (): Element[] =>
+    roots().flatMap((root) => [...root.querySelectorAll('*')]);
+  // `document.getAnimations()` lists none of a shadow root's nodes.
+  const animations = (): Animation[] =>
+    roots().flatMap((root) => root.getAnimations());
   const isUndefined = (element: Element) =>
     element.localName.includes('-') && !element.matches(':defined');
   const frame = () =>
@@ -143,13 +149,17 @@ export async function checkRest(bound: number): Promise<Unrest> {
     }),
   ]);
 
+  // A CSS animation that a sheet declares and that never ends, such as a
+  // loading indicator's, is the page's steady state (`repo:RD-175` property
+  // 1). A script's animation, an infinite one included, holds off rest.
   const isRunning = (animation: Animation) =>
-    animation.playState === 'running' || animation.pending;
+    (animation.playState === 'running' || animation.pending) &&
+    !(
+      animation instanceof CSSAnimation &&
+      animation.effect?.getComputedTiming().iterations === Infinity
+    );
 
-  while (
-    document.getAnimations().some(isRunning) &&
-    performance.now() < deadline
-  ) {
+  while (animations().some(isRunning) && performance.now() < deadline) {
     // oxlint-disable-next-line no-await-in-loop -- each frame reads again
     await frame();
   }
@@ -166,8 +176,7 @@ export async function checkRest(bound: number): Promise<Unrest> {
   return {
     undefinedElements: all().filter(isUndefined).map(describe),
     focused: active && active !== document.body ? describe(active) : null,
-    runningAnimations: document
-      .getAnimations()
+    runningAnimations: animations()
       .filter(isRunning)
       .map((animation) => {
         const target = (animation.effect as KeyframeEffect | null)?.target;
@@ -179,7 +188,10 @@ export async function checkRest(bound: number): Promise<Unrest> {
 
 /**
  * Compares the page's light DOM with `html` parsed, and returns each attribute
- * and node that a script added, removed or changed.
+ * and node that a script added, removed or changed. The empty attribute that
+ * the platform writes for an ARIA element reference, such as a tooltip's
+ * `ariaDescribedByElements` on its anchor, is no change (`repo:RD-181`): the
+ * element that sets the reference sets it again when it upgrades.
  */
 export function findChanges(html: string): Change[] {
   const changes: Change[] = [];
@@ -191,12 +203,28 @@ export function findChanges(html: string): Change[] {
   };
   const nodeName = (node: Node) =>
     node instanceof Element ? describe(node) : node.nodeName;
+  const references: Readonly<
+    Record<string, (element: Element) => Element | readonly Element[] | null>
+  > = {
+    'aria-activedescendant': (element) => element.ariaActiveDescendantElement,
+    'aria-controls': (element) => element.ariaControlsElements,
+    'aria-describedby': (element) => element.ariaDescribedByElements,
+    'aria-details': (element) => element.ariaDetailsElements,
+    'aria-errormessage': (element) => element.ariaErrorMessageElements,
+    'aria-flowto': (element) => element.ariaFlowToElements,
+    'aria-labelledby': (element) => element.ariaLabelledByElements,
+    'aria-owns': (element) => element.ariaOwnsElements,
+  };
+  const isReference = (element: Element, name: string) =>
+    [references[name]?.(element) ?? []].flat().length > 0;
 
   const compare = (live: Element, written: Element, path: string) => {
     for (const { name, value } of live.attributes) {
       const before = written.getAttribute(name);
       if (before === null) {
-        changes.push({ path, change: `added ${name}="${value}"` });
+        if (value !== '' || !isReference(live, name)) {
+          changes.push({ path, change: `added ${name}="${value}"` });
+        }
       } else if (before !== value) {
         changes.push({
           path,

@@ -1,0 +1,19 @@
+---
+// Fails: a script writes an empty ARIA attribute with no element reference.
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>empty-aria</title>
+  </head>
+  <body>
+    <x-odd></x-odd>
+    <script>
+      import '../../elements.ts';
+
+      document.querySelector('x-odd')!.setAttribute('aria-describedby', '');
+    </script>
+  </body>
+</html>

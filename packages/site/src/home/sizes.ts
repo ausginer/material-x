@@ -1,18 +1,10 @@
 /**
- * The sizes that Home shows (`repo:RD-173` property 2): material-x's own size
- * rows, measured by size-limit on its build as `just size` measures them.
+ * The sizes that Home shows (`repo:RD-173` property 2), from material-x's size
+ * rows.
  */
-import { execFile } from 'node:child_process';
-import { resolve } from 'node:path';
-import { promisify } from 'node:util';
+import { readSizes } from '../components/sizes.ts';
 
-type SizeRow = Readonly<{
-  name: string;
-  /** In Brotli bytes. */
-  size: number;
-}>;
-
-export type Sizes = Readonly<{
+export type HomeSizes = Readonly<{
   /** Every element together, in Brotli bytes. */
   complete: number;
   /** The chart's elements, in order. */
@@ -31,24 +23,8 @@ const CHART_ROWS = [
   'card/card',
 ];
 
-/** A size in kB of 1,000 bytes, with one decimal. */
-export function formatSize(size: number): string {
-  return (size / 1000).toFixed(1);
-}
-
-export async function readSizes(): Promise<Sizes> {
-  // eslint-disable-next-line @typescript-eslint/strict-void-return -- `promisify` takes the callback form as it is
-  const { stdout } = await promisify(execFile)(
-    'aube',
-    ['exec', '--', 'size-limit', '--json'],
-    { cwd: resolve(process.cwd(), '../material-x') },
-  );
-  const rows = new Map(
-    (JSON.parse(stdout) as readonly SizeRow[]).map(({ name, size }) => [
-      name,
-      size,
-    ]),
-  );
+export async function readHomeSizes(): Promise<HomeSizes> {
+  const rows = await readSizes();
   const sizeOf = (name: string) => {
     const size = rows.get(name);
 

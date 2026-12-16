@@ -5,9 +5,10 @@
  */
 import CodeCard from '../code/CodeCard.astro';
 import { HERO_SNIPPETS } from '../code/snippets.ts';
+import { formatSize } from '../components/sizes.ts';
 import { readThirdPartyImports } from '../home/dependencies.ts';
 import { readExcerpt } from '../home/excerpt.ts';
-import { formatSize, readSizes } from '../home/sizes.ts';
+import { readHomeSizes } from '../home/sizes.ts';
 import Page from '../layouts/Page.astro';
 import { readMaterialX, readPackages } from '../packages/packages.ts';
 import { readPreReleaseCopy } from '../packages/pre-release.ts';
@@ -43,7 +44,7 @@ const [
   readMaterialX(),
   readPackages(),
   readThirdPartyImports(),
-  readSizes(),
+  readHomeSizes(),
   readExcerpt(),
   readRoadmap(),
 ]);
