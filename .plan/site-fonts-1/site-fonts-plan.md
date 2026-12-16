@@ -46,7 +46,7 @@ Each of these failed in a throwaway build, or would have failed unseen.
 
 ## The rows
 
-FN1 to FN9 are the witnesses of #804, which states what each reads. They run in the three engines' jobs, in a new file of `tests/rows`. This table adds only how each stays cheap and what makes it fail.
+FN1 to FN10 are the witnesses of #804, which states what each reads. They run in the three engines' jobs, in a new file of `tests/rows`. This table adds only how each stays cheap and what makes it fail.
 
 | Row | Reads | Pages | Fails with |
 | --- | --- | --- | --- |
@@ -59,6 +59,7 @@ FN1 to FN9 are the witnesses of #804, which states what each reads. They run in 
 | FN7 | The loaded faces and the width of a line | `/` | a wrong file for a family |
 | FN8 | The indicator with scripts disabled | `/` | the indicator displayed by its own rule |
 | FN9 | The indicator's animations under `prefers-reduced-motion: reduce`, from its first frame until after its upgrade | `/` | the document's sheets left out of the snapshot |
+| FN10 | The head of a page that adopts two sheets into its document, and the output of a build whose page changes a rule of such a sheet | the snapshot's fixture, its passing and its failing pages | the second sheet left out; the comparison with the given text removed |
 
 - **FN2's widths** are those at which each page moved most in [the readings](../site-home-1/checks/font-replacement.txt). `/components/` didn't move while it was a stub. The review repeats the probe once at all 23 widths.
 - **FN4 in WebKit alone** fails without the `<svg>`, because only that engine holds its frames back. A screenshot waits for the fonts by default, so the row turns that off.
