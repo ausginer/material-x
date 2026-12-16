@@ -158,15 +158,22 @@ export default class SearchView extends SearchViewConstructor {
     // and scales its box.
     const readPlace = () => {
       // A closed view, a removed one and one under the host's `hidden` have no
-      // box, and the dialog keeps the place it had. Showing a popover of a
-      // removed view throws.
+      // box, and the dialog keeps the place it had.
       if (this.layout !== 'docked' || !dialog.checkVisibility()) {
         return;
       }
 
-      anchor.showPopover();
+      // The browser refuses to show a popover, with an error, while another one
+      // opens or closes. So the element is given a box whether it is shown or
+      // not. A box in the dialog is at the same place, unless the page has an
+      // effect on the dialog, and then the reads of the next frames correct it.
+      anchor.style.display = 'block';
+      try {
+        anchor.showPopover();
+      } catch {}
       const { top, left, width } = anchor.getBoundingClientRect();
       anchor.hidePopover();
+      anchor.style.display = '';
 
       // The read is in the window's pixels, and a CSS `zoom` multiplies the
       // dialog's lengths. The sheet makes the element 100px wide, so its width

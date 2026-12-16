@@ -512,6 +512,145 @@ describe('mx-search-view docked under the page’s effects on its dialog', () =>
   });
 });
 
+describe('mx-search-view docked while a popover of the page opens or closes', () => {
+  /** An `auto` popover of the page with a button in it, closed. */
+  function createPopover(parent: Element): HTMLElement {
+    const popover = document.createElement('div');
+    popover.popover = 'auto';
+    popover.append(document.createElement('button'));
+    parent.append(popover);
+    return popover;
+  }
+
+  /**
+   * A view that was closed in a page that then scrolled, so that the place of
+   * its last opening isn't its anchor's.
+   */
+  async function createClosed(): Promise<View> {
+    const view = await openPlaced({ anchor: 'top: 400px; left: 400px' });
+    view.view.close();
+    scrollTo(0, 250);
+    await nextPaint();
+    return view;
+  }
+
+  /** Runs `act` in the `beforetoggle` listener of a popover that opens. */
+  function actAsPopoverOpens(popover: HTMLElement, act: () => void): void {
+    popover.addEventListener('beforetoggle', act, { once: true });
+    popover.showPopover();
+  }
+
+  function placeOf({ header }: View): readonly number[] {
+    return [boxOf(header)['top']!, centreOf(header)];
+  }
+
+  // An error of `showModal()` ends the listener, and the row then has no place.
+  it('should cover the anchor’s new place as showModal() returns in a beforetoggle listener', async () => {
+    const view = await createClosed();
+    let place: readonly number[] = [];
+    actAsPopoverOpens(createPopover(document.body), () => {
+      view.view.showModal();
+      place = placeOf(view);
+    });
+
+    expect(place).toEqual([150, centreOf(view.opener)]);
+  });
+
+  it('should cover the anchor’s new place as showModal() returns at the focus that Escape returns', async () => {
+    const view = await createClosed();
+    const popover = createPopover(document.body);
+    view.opener.focus({ preventScroll: true });
+    popover.showPopover();
+    popover.querySelector('button')!.focus({ preventScroll: true });
+    await nextPaint();
+    let place: readonly number[] = [];
+    view.opener.addEventListener(
+      'focus',
+      () => {
+        view.view.showModal();
+        place = placeOf(view);
+      },
+      { once: true },
+    );
+    await userEvent.keyboard('{Escape}');
+
+    expect(place).toEqual([150, centreOf(view.opener)]);
+  });
+
+  it('should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener', async () => {
+    const view = await openPlaced({ anchor: 'top: 400px; left: 400px' });
+    scrollTo(0, 250);
+    await nextPaint();
+    const onError = vi.fn<() => void>();
+    addEventListener('error', onError, { once: true });
+    let place: readonly number[] = [];
+    actAsPopoverOpens(createPopover(view.view), () => {
+      view.view.removeAttribute('layout');
+      view.view.setAttribute('layout', 'docked');
+      place = placeOf(view);
+    });
+    removeEventListener('error', onError);
+
+    expect([onError.mock.calls.length, place]).toEqual([
+      0,
+      [150, centreOf(view.opener)],
+    ]);
+  });
+
+  it('should cover the place that the page gives its anchor right after showModal() in a beforetoggle listener', async () => {
+    const view = await createClosed();
+    actAsPopoverOpens(createPopover(document.body), () => {
+      view.view.showModal();
+      view.opener.style.top = '500px';
+    });
+    await nextPaint();
+
+    expect(placeOf(view)).toEqual([250, centreOf(view.opener)]);
+  });
+
+  it('should cover the anchor’s new place by the second frame with a filter, when it opens in a beforetoggle listener', async () => {
+    const view = await createClosed();
+    const style = document.createElement('style');
+    style.textContent =
+      'mx-search-view::part(impl) { filter: drop-shadow(0 2px 4px black); }';
+    document.body.append(style);
+    actAsPopoverOpens(createPopover(document.body), () => {
+      view.view.showModal();
+    });
+    await nextPaint();
+
+    expect(placeOf(view)).toEqual([150, centreOf(view.opener)]);
+  });
+
+  it('should leave an auto popover in it open at a resize', async () => {
+    const { view } = await openPlaced({ anchor: 'top: 100px; left: 400px' });
+    const popover = createPopover(view);
+    popover.showPopover();
+    dispatchEvent(new Event('resize'));
+    await nextPaint();
+
+    expect(popover.matches(':popover-open')).toBe(true);
+  });
+});
+
+describe('mx-search-view docked in a modal dialog that the page opens later', () => {
+  it('should cover the anchor’s top, centred on it', async () => {
+    const view = await createPlaced({ anchor: 'top: 100px; left: 200px' });
+    const surface = document.createElement('dialog');
+    surface.style.cssText =
+      'margin: 0; padding: 0; border: 0; inset: 50px auto auto 100px; inline-size: 900px; block-size: 600px;';
+    document.body.append(surface);
+    surface.append(view.view.parentElement!);
+    surface.showModal();
+    await openByKey(view);
+
+    expect([boxOf(view.header)['top'], centreOf(view.header)]).toEqual([
+      150,
+      centreOf(view.opener),
+    ]);
+  });
+});
+
 describe('mx-search-view docked under a CSS zoom', () => {
   /** Opens the view with a `zoom` on the root element or on the view alone. */
   async function openZoomed(
