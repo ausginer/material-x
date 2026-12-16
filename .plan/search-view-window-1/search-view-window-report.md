@@ -4,10 +4,12 @@
 
 **Changed again the same day** for the plan's ruling at `2f4c6059b` on the two docked visual rows. See [_The stop on the docked visual row_](#the-stop-on-the-docked-visual-row).
 
+**Changed a third time on 2026-12-16** for #770 r5 and the plan's [_The recheck's findings_](search-view-window-plan.md#the-rechecks-findings) at `32cb46cfc`. See [_The recheck's findings_](#the-rechecks-findings).
+
 ## What is implemented
 
-- **The placement,** as the plan's Design has it, in `src/search/search-view.ts`, `search-view.tpl.html` and `styles/view/main.styles.css`. The view reads the anchor's top and centre from `.anchor`, an element of its template that is `hidden` but during a read.
-- **The rows:** 45 in `tests/search/search-view-window.browser.test.ts`, for each witness of the issue. The row for a removed view watches `.anchor`.
+- **The placement,** as the plan's Design has it, in `src/search/search-view.ts`, `search-view.tpl.html` and `styles/view/main.styles.css`. The view reads the anchor's top and centre from `.anchor`, an element of its template. It is a `popover="manual"` that the view shows for the read and hides after it.
+- **The rows:** 51 in `tests/search/search-view-window.browser.test.ts`, for each witness of the issue.
 - **The documentation:** `src/search/search.mdx`, section _Layouts_, and the view's JSDoc.
 
 Choices that the plan didn't name:
@@ -21,6 +23,39 @@ Choices that the plan didn't name:
 - **proof-2:** the lengths that the view reads are divided by the dialog's zoom, which is the measured element's width over 100px. The height's bound is `200%`. Four rows.
 - **proof-3:** the place is read in the next frame and in the one after, after an opening, a docking and a `resize` event. An opening and a docking also read it at once. Four rows.
 - **proof-4:** the row that docks the view in the task that scrolled the page reads the header in that task. Its comment says why WebKit passes it when the element keeps its box.
+
+## The recheck's findings
+
+- **The merge of `origin/main`** at `cb0f253de` is `3c8e3fd6c`. It had no conflict.
+- **proof-5:** the measured element is a popover, so it is in the top layer during the read. The sheet takes away the browser's insets, margin, padding and border of a popover. Four rows: after an opening animation from a `transform` that moves the dialog has ended, after one that scales it has ended, with a `filter`, and with a `filter` after a `resize` event that follows a move of the bar. The animation of the first two is long and the row ends it, so each read of the opening runs while it plays.
+- **proof-6:** one row closes the view, scrolls the page, opens the view again and reads the header as `showModal()` returns.
+- **proof-7:** the comment on `max-block-size` says that two thirds of the window can be rounded down inside `min()`, and names no engine.
+- **`currentCSSZoom`:** the comment says only why the width gives the zoom.
+
+**What differs from the plan,** in two rows for a view that the page removes:
+
+- **The row for the `resize` listener watches the dialog's `checkVisibility()`,** and not `.anchor`. A removed view has no box, so a read now ends at that call. With the row as it was, a listener that stays after the removal passed every row in Chromium.
+- **A row is new for a view that the page removes in the task that opened it.** The reads of the next two frames find it removed, and `showPopover()` would throw there. The plan's _Design_ 3 has the property, and no row had it.
+
+Each new row and each changed one fails with the mutation that it is for, in the three engines ([readings](checks/recheck-witnesses.txt)), as the number that fail of the 169 rows of the window file and the view's spec file:
+
+| Source | Chromium | Firefox | WebKit |
+| --- | --- | --- | --- |
+| unmutated | 0 | 0 | 0 |
+| src/search as at c12cc75a8 | 4 | 4 | 4 |
+| the measured element is hidden, and not a popover | 4 | 4 | 4 |
+| no read at once at an opening | 1 | 1 | 1 |
+| no read at once at a docking | 1 | 1 | 1 |
+| the browser's styles of a popover are kept | 29 | 34 | 28 |
+| the element keeps its box between reads | 1 | 1 | 0 |
+| the lengths not divided by the zoom | 3 | 3 | 3 |
+| a view without a box is read | 1 | 1 | 1 |
+| a removed view is read | 1 | 1 | 1 |
+| the listener stays after a removal | 1 | 1 | 1 |
+
+- **The four rows of proof-5** are the ones that fail in the second and the third line.
+- **The row of proof-6** is the one that fails with no read at once at an opening.
+- **The element that keeps its box** passes in WebKit, as #770 and the row's comment say.
 
 ## The stop on the docked visual row
 
@@ -46,9 +81,9 @@ The first implementation measured the dialog, as the plan then said. Once the pa
 
 At the final source and rows, in Chromium:
 
-- **`tests/search`, `tests/core/hidden.browser.test.ts` and `tests/private-properties.browser.test.ts`,** without the visual rows: 688 passed. The docked rows of `search-view.spec.browser.test.ts` are unchanged.
+- **`tests/search`, `tests/core/hidden.browser.test.ts` and `tests/private-properties.browser.test.ts`,** without the visual rows: 694 passed. The docked rows of `search-view.spec.browser.test.ts` are unchanged.
 - **Format, lint and typecheck:** no error. ESLint ignores the CSS and HTML files. `search.mdx` has no formatter.
-- **Witnesses** ([readings](checks/findings-witnesses.txt)), as the number that fail of the 163 rows of the window file and the view's spec file:
+- **Witnesses after the feature proof's findings** ([readings](checks/findings-witnesses.txt)), as the number that fail of the 163 rows of the window file and the view's spec file:
 
 | Source                                                | Rows that fail |
 | ----------------------------------------------------- | -------------- |
@@ -68,22 +103,24 @@ At the final source and rows, in Chromium:
 
 At `f8ff7ca4f`, each of the eight rows for proof-2 and proof-3 fails. The row for a frame callback is the one that fails when a resize reads only in the next frame, as #770 asks.
 
+The line _no read at once at an opening or a docking_ counts the docking's row alone. The row for the opening is the recheck's, above.
+
 **Before the findings,** the three engines ran the first 37 rows, with the mutations of the sheet's bounds and height ([readings](checks/witnesses.txt)). The feature proof repeated them.
 
 ## Size
 
-After Brotli, in bytes, at `origin/main` at `325b52aae` and with this branch's `src/search`:
+After Brotli, in bytes, at `3c8e3fd6c` with the `src/search` of `origin/main` at `cb0f253de`, and with this branch's `src/search`:
 
 | Row                  | `main` | This branch | Difference |
 | -------------------- | ------ | ----------- | ---------- |
-| `search/search-view` | 4120   | 4418        | 298        |
-| `complete`           | 54648  | 54936       | 288        |
+| `search/search-view` | 4110   | 4432        | 322        |
+| `complete`           | 54764  | 54920       | 156        |
 
-Before the findings the two differences were 224 and 186. Rows whose source didn't change differ by up to 54 bytes between the two builds, so a part of `complete`'s difference may be that. The unit has no ceiling.
+At the recheck's head the two differences were 298 and 288, read over `325b52aae`. Rows whose source didn't change differ by up to 36 bytes between the two builds, so a part of each difference may be that. The unit has no ceiling.
 
 ## Not run
 
 - The visual rows as such, which run only in CI. The section on the docked visual row has what was read of the docked ones here.
-- Firefox and WebKit after the findings, which CI runs.
+- Firefox and WebKit for the files other than the window file and the view's spec file, which CI runs.
 - The suites outside the files above, which CI runs.
 - Safari, a window with classic scrollbars, the browser's page zoom and pinch zoom.
