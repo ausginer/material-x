@@ -3,17 +3,24 @@
  * alone. A Safari project skips those rows (`repo:RD-12`), and no other engine
  * of the gate fails on an untagged one, so the refusal here is in every engine.
  *
- * A tagged row takes an engine's condition from its `describe`: `it.skipIf` and
- * `it.runIf` set the row's own `skip`, which wins over the tag's.
- *
  * An emulation lasts until the row that turned it on ends, so a row turns it
  * off only to read what follows.
  */
-import { onTestFinished, TestRunner } from 'vitest';
-import { commands } from 'vitest/browser';
+import { beforeEach, onTestFinished, TestRunner } from 'vitest';
+import { commands, server } from 'vitest/browser';
 import { setReducedMotion } from '../browser.ts';
 
 const playwright = { ...commands };
+
+// `it.skipIf` and `it.runIf` set the row's own `skip`, also when it is false,
+// and it wins over the one that the tag has in a Safari project.
+if (server.browser === 'safari') {
+  beforeEach(({ skip, task }) => {
+    if (task.tags?.includes('playwright')) {
+      skip();
+    }
+  });
+}
 
 function requireTag(command: string): void {
   if (!TestRunner.getCurrentTest()?.tags?.includes('playwright')) {

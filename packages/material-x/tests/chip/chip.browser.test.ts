@@ -20,6 +20,7 @@ import {
   centreOf,
   clickCentre,
   nextFrame,
+  pressFocuses,
   setReducedMotion,
   settleAnimations,
   slotChanged,
@@ -399,6 +400,7 @@ describe('mx-filter-chip activation', () => {
         'mx-filter-chip',
         selected ? 'selected' : '',
       );
+      const log = recordEvents(chip);
 
       if (input === 'a real click') {
         await clickCentre(buttonOf(chip));
@@ -407,7 +409,10 @@ describe('mx-filter-chip activation', () => {
         await userEvent.keyboard(input === 'Enter' ? '{Enter}' : ' ');
       }
 
-      expect(chip.selected).toBe(selected);
+      expect({ log, selected: chip.selected }).toEqual({
+        log: ['click', 'input', 'change'],
+        selected,
+      });
     },
   );
 
@@ -523,10 +528,14 @@ describe('mx-input-chip removal', () => {
 
   it('should leave the chip in the document after remove', async () => {
     const chip = await createChip('mx-input-chip');
+    const log = recordEvents(chip);
 
     await clickCentre(removeButtonOf(chip));
 
-    expect(chip.isConnected).toBe(true);
+    expect({ log, isConnected: chip.isConnected }).toEqual({
+      log: ['remove'],
+      isConnected: true,
+    });
   });
 
   it('should give the remove button removelabel as its name', async () => {
@@ -928,6 +937,29 @@ describe('mx-assist-chip menu', () => {
       focusedWhileOpen: false,
       open: false,
       focused: buttonOf(chip),
+    });
+  });
+
+  it('should return focus into the chip at Escape after a press, where a press focuses a native button', async () => {
+    const isFocused = await pressFocuses('<button>Native</button>');
+    const { chip, menu } = await createWithMenu();
+
+    await press(buttonOf(chip));
+    const whileOpen = {
+      open: isOpen(menu),
+      focused: focused() === buttonOf(chip),
+    };
+    await userEvent.keyboard('{Escape}');
+    await nextFrame();
+
+    expect({
+      whileOpen,
+      open: isOpen(menu),
+      focused: focused() === buttonOf(chip),
+    }).toEqual({
+      whileOpen: { open: true, focused: false },
+      open: false,
+      focused: isFocused,
     });
   });
 

@@ -197,6 +197,10 @@ export async function slotChanged(): Promise<void> {
 /**
  * The pixels that `frame` paints, from a screenshot of it after two frames, so
  * a row can read what the engine painted rather than a box it laid out.
+ *
+ * It can show a descendant that is positioned against a box outside `frame`,
+ * such as a `position: fixed` one, at a place where the page doesn't draw it:
+ * the containment makes `frame` that descendant's containing block.
  */
 export async function capture(frame: HTMLElement): Promise<ImageData> {
   const { contain } = frame.style;

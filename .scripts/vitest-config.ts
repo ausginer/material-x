@@ -550,7 +550,7 @@ function createDeclarationTestProject(
 /**
  * The setup files of material-x's `browser` and `spec` projects. The second one
  * refuses a command that only Playwright performs in a row without
- * {@link createPlaywrightTag}'s tag.
+ * {@link createPlaywrightTag}'s tag, and skips each row with the tag in Safari.
  */
 const MATERIAL_X_SETUP_FILES: readonly string[] = [
   'tests/support/browser-setup.ts',
