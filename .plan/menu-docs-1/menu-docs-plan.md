@@ -136,6 +136,32 @@ The two mutations of the new rows edit `tests/menu/menu-opener.ts`. The rows and
 
 The work differs from the list in one thing: `tests/menu/menu-opener.ts` gains a helper, `openAfterClicks`, which the four rows share, and its loop is now common with `openAfterPresses`.
 
+## After the recheck
+
+**Ruled 2026-12-16 by the architect** on recheck-1 of #798's [recheck](../reviews/menu-docs-1/recheck-claude.md), at `e26e5450a`. The recheck accepts the code and the rows at `5cccabf65`, and nothing in them changes.
+
+**The finding holds, and the contract's sentence was wrong again.** The [reading](checks/around-the-anchor.txt) ([probe](probes/around-the-anchor.browser.test.ts.txt)) puts 17 styles on a box around the anchor, for both tooltips, `mx-menu` at three buttons, `mx-select` and a docked `mx-search-view`:
+
+- **Firefox places all of them wrong** with `transform`, `translate`, `scale` or `rotate` on the box, and right with every other style, a box centred by `inset: 0` and `margin: auto` among them. Chromium and WebKit place them right, but for one reading: in a box of two columns, Chromium places the select's menu 20px higher. The recheck's finding isn't about it, and it wasn't followed.
+- **The fault is Firefox's, and its repair is dated.** It is Mozilla's bug 1993692. Bug 2059841 switches the repair on in release 164, scheduled for 2027-01-26. With its preference on, Firefox 159 places all of them right.
+
+**What is due, and where:**
+
+- **The tooltips' pages, here, before the merge.** The merge publishes the sentence, so it has to be true on that day. #772 is amended to revision 3, and `RD-155` property 12 has the limit.
+- **The menu, the select and the search view: nothing now.** Their sentences are on `main`, and no code of the package would make up for the fault. Three more pages would state a limit that ends in six weeks, in files that the placement unit is changing. #801, tier B, has the readings. It starts when release 164 is the supported one: it runs the probe there and takes the limit off the tooltips' pages. If the repair doesn't ship, it returns to the architect, and those pages then owe the limit.
+
+**The implementer's work,** on this branch. No code and no row changes.
+
+| File, under `packages/material-x/` | Change |
+| --- | --- |
+| `src/tooltip/tooltip.mdx`, _Anchors_ | The tooltip is placed at its anchor, and the two exceptions are by reference: _Layout_ for styles on the anchor, _Placement_ for Firefox. No "unless" names one of them as the only one |
+| `src/tooltip/tooltip.mdx`, _Layout_ | The advice against a transform on the tooltip stays, and points to _Placement_ |
+| `src/tooltip/tooltip.mdx` and `src/tooltip/rich-tooltip.mdx`, _Placement_ | A bullet beside the one on direction: what Firefox ignores, the centred card as the example, the centring that works, and the bug |
+
+For example, for _Anchors_: _"The tooltip is placed at its anchor. Styles on the anchor itself can separate the two, as *Layout* says, and so can Firefox, as *Placement* says."_ And for _Placement_: _"**Firefox ignores a transform on the tooltip or on an element around it,** and places the tooltip where its anchor would be without it. For example, in a card centred with `translate(-50%, -50%)`, the tooltip is half a card away from its anchor. Centre the card with `inset: 0` and `margin: auto` instead. That is Mozilla's bug 1993692."_ The words are the implementer's.
+
+The change owes a recheck of those sentences alone. #772's acceptance for closure follows it.
+
 ## The units beside this one
 
 **The placement unit,** #768, #769, #775, #776 and #365 on `material-x/menu-placement-1`, shares these files:
