@@ -306,8 +306,34 @@
   margin-block: 64px;
 }
 
-.home-coverage > p {
-  max-inline-size: 70ch;
+.home-coverage {
+  container-type: inline-size;
+
+  > p {
+    max-inline-size: 70ch;
+  }
+}
+
+/*
+ * One, two or four columns, each at least 200px wide, so that eight tiles fill
+ * every row. A query's width is the columns' and their gaps'.
+ */
+.home-tiles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+
+  > li {
+    display: grid;
+  }
+
+  @container (inline-size >= 412px) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  @container (inline-size >= 836px) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
 
 /* The spec band */

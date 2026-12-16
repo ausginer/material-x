@@ -1,9 +1,18 @@
 /**
- * Home's entry (`repo:RD-173`): the code card, the element that it renders, and
- * the recolour bar, whose first pick loads the picker.
+ * Home's entry (`repo:RD-173`): the code card, the recolour bar, whose first
+ * pick loads the picker, and the material-x elements that the code card and the
+ * components' tiles draw, previews included. The chrome's entry defines the
+ * chrome's elements, `mx-icon` and the navigation bar's among them.
  */
 import { effect } from '@preact/signals-core';
+import '@ydinjs/material-x/badge/badge.js';
 import '@ydinjs/material-x/button/button.js';
+import '@ydinjs/material-x/button/split-button.js';
+import '@ydinjs/material-x/card/link-card.js';
+import '@ydinjs/material-x/loading-indicator/loading-indicator.js';
+import '@ydinjs/material-x/slider/slider.js';
+import '@ydinjs/material-x/switch/switch.js';
+import '@ydinjs/material-x/text-field/text-field.js';
 import '../code/code-card.ts';
 import {
   bindControls,
