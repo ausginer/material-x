@@ -127,6 +127,15 @@ Size: medium. No visual row changes, so the pull request needs no `record-baseli
 
 The two mutations of the new rows edit `tests/menu/menu-opener.ts`. The rows and the page's sentences owe a recheck, of that change alone.
 
+**Implemented 2026-12-16,** with `origin/main` at `cb0f253de` merged first. The four rows pass in Chromium, Firefox and WebKit, and the two mutations fail them in each ([readings](checks/click-mutations.txt)):
+
+| Mutation | Rows that fail in each engine |
+| --- | --- |
+| Without the reset of the note | The four new rows, at the first `click()` |
+| `showPopover()` in place of `togglePopover()` | The four new rows, at the second `click()` |
+
+The work differs from the list in one thing: `tests/menu/menu-opener.ts` gains a helper, `openAfterClicks`, which the four rows share, and its loop is now common with `openAfterPresses`.
+
 ## The units beside this one
 
 **The placement unit,** #768, #769, #775, #776 and #365 on `material-x/menu-placement-1`, shares these files:

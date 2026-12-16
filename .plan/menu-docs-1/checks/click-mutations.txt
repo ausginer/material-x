@@ -1,0 +1,124 @@
+Read on 2026-12-16 at 92dbbc65d with the new rows on top of it, on material-x/menu-docs-1, one engine at a time, with Vitest 5.1.0:
+MX_TEST_ENGINES=<engine> aube exec just test tests/menu/menu-anchor.browser.test.ts tests/chip/chip.browser.test.ts tests/button/split-button.browser.test.ts -t menu
+The first block is the three files whole, without -t.
+Each mutation edits addMenuListeners in tests/menu/menu-opener.ts, which was restored after each run.
+Each block has the lines of failures and counts, with the lines of the assertion's difference: "-" is expected and "+" is received. The array of the two presses is as expected in each, so the line that differs is a click()'s.
+An assertion's message and difference that two rows share are listed once.
+
+== chromium, the three files whole
+Test Files  3 passed (3)
+Tests  188 passed (188)
+
+== chromium, no mutation
+Test Files  3 passed (3)
+Tests  22 passed | 166 skipped (188)
+
+== chromium, without the reset of the note: the last `wasOpen = false` of addMenuListeners removed
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     true,
++     false,
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     true,
++     false,
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     true,
++     false,
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== chromium, showPopover in place of togglePopover
+FAIL  |browser (chromium)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     false,
++     true,
+FAIL  |browser (chromium)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     false,
++     true,
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser (chromium)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     false,
++     true,
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== firefox, no mutation
+Test Files  3 passed (3)
+Tests  22 passed | 166 skipped (188)
+
+== firefox, without the reset of the note: the last `wasOpen = false` of addMenuListeners removed
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     true,
++     false,
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     true,
++     false,
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     true,
++     false,
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== firefox, showPopover in place of togglePopover
+FAIL  |browser/firefox (firefox)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     false,
++     true,
+FAIL  |browser/firefox (firefox)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     false,
++     true,
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/firefox (firefox)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     false,
++     true,
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== webkit, no mutation
+Test Files  3 passed (3)
+Tests  22 passed | 166 skipped (188)
+
+== webkit, without the reset of the note: the last `wasOpen = false` of addMenuListeners removed
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     true,
++     false,
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     true,
++     false,
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     true,
++     false,
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
+
+== webkit, showPopover in place of togglePopover
+FAIL  |browser/webkit (webkit)| tests/button/split-button.browser.test.ts:701 > mx-split-button menu > should open at a click() on the trailing button after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     false,
++     true,
+FAIL  |browser/webkit (webkit)| tests/chip/chip.browser.test.ts:967 > mx-assist-chip menu > should open the menu at a click() after a second press, and close it at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     false,
++     true,
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-button > should open at a click() after a second press, and close at the next click()
+FAIL  |browser/webkit (webkit)| tests/menu/menu-anchor.browser.test.ts:101 > a menu opened from mx-icon-button > should open at a click() after a second press, and close at the next click()
+AssertionError: expected { presses: [ true, false ], …(1) } to deeply equal { presses: [ true, false ], …(1) }
+-     false,
++     true,
+Test Files  3 failed (3)
+Tests  4 failed | 18 passed | 166 skipped (188)
