@@ -1,0 +1,100 @@
+// Probe for the third recheck of #798: the centring that the tooltip pages
+// advise, applied as the pages word it: fit-content only for the size that the
+// card doesn't have. Each card is read with the transform and with the advice, in
+// two windows and in a right-to-left page. Copied into
+// packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { page, server } from 'vitest/browser';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+type Tip = HTMLElement & { show(): void; close(): void };
+const TAGS = ['mx-tooltip', 'mx-rich-tooltip'] as const;
+const round = (value: number) => Math.round(value);
+
+async function settled(popover: HTMLElement): Promise<void> {
+  for (let frame = 0; frame < 600; frame++) {
+    await nextFrame();
+    const { scale, opacity } = getComputedStyle(popover);
+    if (scale === '1' && opacity === '1' && popover.matches(':popover-open')) return;
+  }
+  throw new Error('the popover did not settle');
+}
+
+const SHORT = 'A card';
+const LONG = 'A card with a long text. '.repeat(16);
+type Card = Readonly<{ name: string; style: string; text: string; noWidth?: true; noHeight?: true }>;
+const CARDS: readonly Card[] = [
+  { name: 'width 400, height 200', style: 'width: 400px; height: 200px', text: SHORT },
+  { name: 'width 400, short text', style: 'width: 400px', text: SHORT, noHeight: true },
+  { name: 'width 400, long text', style: 'width: 400px', text: LONG, noHeight: true },
+  { name: 'width 80%, long text', style: 'width: 80%', text: LONG, noHeight: true },
+  { name: 'height 200, short text', style: 'height: 200px', text: SHORT, noWidth: true },
+  { name: 'height 300, long text', style: 'height: 300px', text: LONG, noWidth: true },
+  { name: 'no size, short text', style: '', text: SHORT, noWidth: true, noHeight: true },
+  { name: 'no size, long text', style: '', text: LONG, noWidth: true, noHeight: true },
+  { name: 'max-width 400, short text', style: 'max-width: 400px', text: SHORT, noWidth: true, noHeight: true },
+  { name: 'max-width 400, long text', style: 'max-width: 400px', text: LONG, noWidth: true, noHeight: true },
+  { name: 'min-width 300, short text', style: 'min-width: 300px', text: SHORT, noWidth: true, noHeight: true },
+  { name: 'width 400, max-height 150, long text', style: 'width: 400px; max-height: 150px; overflow: auto', text: LONG, noHeight: true },
+  { name: 'width 300, aspect-ratio 2', style: 'width: 300px; aspect-ratio: 2', text: SHORT, noHeight: true },
+  { name: 'flex column, no size, short text', style: 'display: flex; flex-direction: column; gap: 8px', text: SHORT, noWidth: true, noHeight: true },
+  { name: 'taller than the window, width 300', style: 'width: 300px', text: 'TALL', noHeight: true },
+  { name: 'wider than the window, height 200', style: 'width: 1400px; height: 200px', text: SHORT },
+];
+
+function vertical(a: DOMRect, p: DOMRect): string {
+  if (p.bottom <= a.top) return 'above ' + round(a.top - p.bottom);
+  if (p.top >= a.bottom) return 'below ' + round(p.top - a.bottom);
+  return 'over it ' + round(p.top - a.top);
+}
+function horizontal(tag: string, a: DOMRect, p: DOMRect): string {
+  if (tag === 'mx-tooltip') return 'off centre ' + round(p.x + p.width / 2 - a.x - a.width / 2);
+  if (p.left >= a.right - 1) return 'right of it ' + round(p.left - a.right);
+  if (p.right <= a.left + 1) return 'left of it ' + round(a.left - p.right);
+  return 'across it ' + round(p.left - a.left);
+}
+
+it('reads the centring that the pages advise', async () => {
+  const lines: string[] = [];
+  for (const [width, height, dir] of [[1280, 720, 'ltr'], [360, 640, 'ltr'], [1280, 720, 'rtl']] as const) {
+    await page.viewport(width, height);
+    document.documentElement.dir = dir;
+    await nextFrame();
+    lines.push('-- window ' + innerWidth + 'x' + innerHeight + ' ' + dir);
+    for (const { name, style, text, noWidth, noHeight } of CARDS) {
+      const advice = 'inset: 0; margin: auto' + (noHeight ? '; height: fit-content' : '') + (noWidth ? '; width: fit-content' : '');
+      const sizes: string[] = [];
+      const boxes: string[] = [];
+      for (const way of ['top: 50%; left: 50%; transform: translate(-50%, -50%)', advice]) {
+        const places: string[] = [];
+        let box = '';
+        for (const tag of TAGS) {
+          const tipHtml = '<' + tag + '><button>Anchor</button><span slot="supporting-text">Text</span></' + tag + '>';
+          const half = '<div style="height: ' + height / 1.5 + 'px"></div>';
+          document.body.innerHTML = '<div id="card" style="box-sizing: border-box; padding: 24px; border: 1px solid; position: fixed; ' + style + '; ' + way + '">' +
+            (text === 'TALL' ? half + tipHtml + half : tipHtml + ' ' + text) + '</div>';
+          const tip = document.querySelector<Tip>(tag)!;
+          await nextFrame();
+          tip.show();
+          const popover = tip.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+          await settled(popover);
+          const c = document.querySelector('#card')!.getBoundingClientRect();
+          const dx = c.x + c.width / 2 - document.documentElement.clientWidth / 2;
+          const dy = c.y + c.height / 2 - innerHeight / 2;
+          box = round(c.width) + 'x' + round(c.height) + (Math.abs(dx) <= 1 && Math.abs(dy) <= 1 ? ' centred' : ' off centre by ' + round(dx) + ' ' + round(dy));
+          const a = tip.firstElementChild!.getBoundingClientRect();
+          const p = popover.getBoundingClientRect();
+          places.push((tag === 'mx-tooltip' ? 'plain ' : 'rich ') + vertical(a, p) + ', ' + horizontal(tag, a, p));
+          tip.close();
+        }
+        sizes.push(box);
+        boxes.push(box + ' | ' + places.join(' | '));
+      }
+      lines.push(name + '\n    transform: ' + boxes[0] + '\n    advice:    ' + boxes[1] + '\n    the card is ' + (sizes[0] === sizes[1] ? 'the same' : 'DIFFERENT') + '   [' + advice + ']');
+    }
+  }
+  document.documentElement.dir = '';
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 240_000);
