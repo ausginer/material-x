@@ -1,0 +1,35 @@
+Read 2026-12-15 in Playwright's Chromium, from 6492cf2541945b626cb956240dd9008252d0f9af.
+.docs is a copy of the build that slot c held, made by the implementer at 083a96a7a; the branch changes no file that the docs build reads.
+"base" is .scripts/docs-smoke.ts at 083a96a7a, "head" is it at 6492cf254.
+"early" is the head with the copy of the failures made before `await settled` instead of after it.
+H = the unit's probe, .plan/docs-smoke-1/probes/docs-smoke-hold-frame.ts
+F = this review's probe, .plan/reviews/docs-smoke-1/probes/fault-before-signal.ts
+
+== The frame's request in flight at the close
+HOLD_MS=2000 CLOSE_MS=500 REPEAT=20 node --import H .scripts/docs-smoke.ts
+base   exit 1   20 of 20 loads in flight at the close   20 fail   (5 of 25 pages passed)
+head   exit 0   20 of 20 loads in flight at the close    0 fail   (25 of 25 pages passed)
+
+== The connection of the stories' chunk dropped
+BREAK='/assets/top-app-bar\.stories-' node --import H .scripts/docs-smoke.ts
+base   exit 1   284 of 288 passed   fail: docs top-app-bar--docs; stories --playground, --actions, --scrolling-page
+head   exit 1   284 of 288 passed   the same four
+early  exit 0   288 of 288 passed   the mutant hides the failure
+
+== A failure raised in the same task as the page's signal, right before it
+FAULT=<fault> FILTER=^top-app-bar node --import F .scripts/docs-smoke.ts   (9 pages)
+            base         head
+console     0 of 9 pass  0 of 9 pass
+uncaught    0 of 9 pass  0 of 9 pass
+http        0 of 9 pass  0 of 9 pass
+network     0 of 9 pass  0 of 9 pass
+
+FAULT=<fault> node --import F .scripts/docs-smoke.ts   (all pages, head)
+console     exit 1   0 of 288 pass
+uncaught    exit 1   0 of 288 pass
+http        exit 1   0 of 288 pass
+network     exit 1   0 of 288 pass
+
+== The check alone, head
+node .scripts/docs-smoke.ts
+exit 0   288 of 288 pages passed

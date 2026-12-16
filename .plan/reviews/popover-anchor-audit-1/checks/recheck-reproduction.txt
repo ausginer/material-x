@@ -1,0 +1,152 @@
+Recheck of #773, read 2026-12-15 at d92553008, whose source is e148763e1's, one engine at a time. Other worktrees ran their own tests at the same time.
+The architect's three probes, run again and compared line by line with the committed readings (- committed, + run again). answered-order ran with its patch, beside tests/menu/menu.browser.test.ts.
+The rows that ran with answered-order:
+chromium Tests  156 passed | 1 skipped (157)
+firefox Tests  156 passed | 1 skipped (157)
+webkit Tests  156 passed | 1 skipped (157)
+
+== fallback-limit, chromium: 40 of 40 lines identical
+
+
+== fallback-limit, firefox: 40 of 40 lines identical
+
+
+== fallback-limit, webkit: 5 of 40 lines identical
+- select, field top 580, 60 options, as shipped: menu 20 0 200 579.82; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, as shipped: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, --shrunk flip-block in place 1 of the list: menu 20 0 200 579.68; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, --shrunk flip-block in place 1 of the list: menu 20 0 200 579.75; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, --shrunk flip-block in place 2 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, --shrunk flip-block in place 2 of the list: menu 20 0 200 579.66; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, --shrunk flip-block in place 3 of the list: menu 20 0 200 579.61; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, --shrunk flip-block in place 3 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, --shrunk flip-block in place 5 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, --shrunk flip-block in place 5 of the list: menu 20 0 200 579.49; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, --shrunk flip-block in place 6 of the list: menu 20 0 200 579.66; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, --shrunk flip-block in place 6 of the list: menu 20 0 200 579.56; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, --shrunk flip-block in place 7 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, --shrunk flip-block in place 7 of the list: menu 20 0 200 579.69; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, --shrunk flip-block in place 8 of the list: menu 20 0 200 579.84; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, --shrunk flip-block in place 8 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, --shrunk flip-block in place 9 of the list: menu 20 0 200 579.96; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, --shrunk flip-block in place 9 of the list: menu 20 0 200 579.69; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, as shipped: menu 20 0 200 579.74; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, as shipped: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 579.73; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 14 options, as shipped: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 14 options, as shipped: menu 20 0 200 579.61; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 14 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 579.61; min/max-block 136px/min(100%, 100%); open true
++ select, field top 580, 14 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+- select, field top 580, 12 options, as shipped: menu 20 48 200 531.64; min/max-block auto/none; open true
++ select, field top 580, 12 options, as shipped: menu 20 48 200 532; min/max-block auto/none; open true
+- select, field top 580, 12 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 48 200 532; min/max-block auto/none; open true
++ select, field top 580, 12 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 48 200 531.81; min/max-block auto/none; open true
+- select, field top 500, 60 options, as shipped: menu 20 556 200 163.9; min/max-block 136px/min(100%, 100%); open true
++ select, field top 500, 60 options, as shipped: menu 20 556 200 164; min/max-block 136px/min(100%, 100%); open true
+- select, field top 500, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 556 200 163.94; min/max-block 136px/min(100%, 100%); open true
++ select, field top 500, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 556 200 164; min/max-block 136px/min(100%, 100%); open true
+- select, field top 624, 60 options, as shipped: menu 20 0 200 624; min/max-block 136px/min(100%, 100%); open true
++ select, field top 624, 60 options, as shipped: menu 20 0 200 623.71; min/max-block 136px/min(100%, 100%); open true
+- select, field top 100, 60 options, as shipped: menu 20 156 200 563.82; min/max-block 136px/min(100%, 100%); open true
++ select, field top 100, 60 options, as shipped: menu 20 156 200 564; min/max-block 136px/min(100%, 100%); open true
+- select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 156 200 564; min/max-block 136px/min(100%, 100%); open true
++ select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 156 200 563.69; min/max-block 136px/min(100%, 100%); open true
+- select, field top 100, 60 options, as shipped, in a window 260px high: menu 20 156 200 103.96; min/max-block auto/min(100%, 100%); open true
++ select, field top 100, 60 options, as shipped, in a window 260px high: menu 20 156 200 104; min/max-block auto/min(100%, 100%); open true
+- select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit", in a window 260px high: menu 20 156 200 103.94; min/max-block auto/min(100%, 100%); open true
++ select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit", in a window 260px high: menu 20 156 200 104; min/max-block auto/min(100%, 100%); open true
+- menu, button 40px from the bottom, 15 items, a shrunk place above in place 1 of the list: button 200 656 51.47 24; menu 200 0 80.42 658.41; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, a shrunk place above in place 1 of the list: button 200 656 51.47 24; menu 200 0 80.42 664.05; min/max-block 136px/100%
+- menu, button 40px from the bottom, 15 items, a shrunk place above in place 2 of the list: button 200 656 51.47 24; menu 200 0 80.42 656; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, a shrunk place above in place 2 of the list: button 200 656 51.47 24; menu 200 0 80.42 665.1; min/max-block 136px/100%
+- menu, button 40px from the bottom, 15 items, a shrunk place above in place 3 of the list: button 200 656 51.47 24; menu 200 0 80.42 656.96; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, a shrunk place above in place 3 of the list: button 200 656 51.47 24; menu 200 0 80.42 662.12; min/max-block 136px/100%
+- menu, button 40px from the bottom, 15 items, a shrunk place above in place 4 of the list: button 200 656 51.47 24; menu 200 0 80.42 657.8; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, a shrunk place above in place 4 of the list: button 200 656 51.47 24; menu 200 0 80.42 662.58; min/max-block 136px/100%
+- menu, button 40px from the bottom, 15 items, a shrunk place above in place 5 of the list: button 200 656 51.47 24; menu 200 0 80.42 657.25; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, a shrunk place above in place 5 of the list: button 200 656 51.47 24; menu 200 0 80.42 664.15; min/max-block 136px/100%
+- menu, button 40px from the bottom, 15 items, a shrunk place above in place 6 of the list: button 200 656 51.47 24; menu 200 0 80.42 656.75; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, a shrunk place above in place 6 of the list: button 200 656 51.47 24; menu 200 0 80.42 663.27; min/max-block 136px/100%
+- menu, button 40px from the bottom, 15 items, a shrunk place above in place 7 of the list: button 200 656 51.47 24; menu 200 0 80.42 659.99; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, a shrunk place above in place 7 of the list: button 200 656 51.47 24; menu 200 0 80.42 656; min/max-block 136px/100%
+- menu, button 40px from the bottom, 15 items, a shrunk place above in place 8 of the list: button 200 656 51.47 24; menu 200 0 80.42 659.88; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, a shrunk place above in place 8 of the list: button 200 656 51.47 24; menu 200 0 80.42 663.58; min/max-block 136px/100%
+- menu, button 40px from the bottom, 15 items, a shrunk place above in place 9 of the list: button 200 656 51.47 24; menu 200 0 80.42 662.24; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, a shrunk place above in place 9 of the list: button 200 656 51.47 24; menu 200 0 80.42 663.42; min/max-block 136px/100%
+- menu, button 40px from the bottom, 8 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 51.47 24; menu 200 300 72.36 360.15; min/max-block 0px/none
++ menu, button 40px from the bottom, 8 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 51.47 24; menu 200 300 72.36 356.01; min/max-block 0px/none
+- menu, button 40px from the bottom, 15 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 51.47 24; menu 200 0 80.42 655.92; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 51.47 24; menu 200 0 80.42 664.32; min/max-block 136px/100%
+- menu, button 350px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 346 51.47 24; menu 200 370 80.42 354.69; min/max-block 136px/100%
++ menu, button 350px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 346 51.47 24; menu 200 370 80.42 350; min/max-block 136px/100%
+- menu, button 600px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 96 51.47 24; menu 200 120 80.42 608.18; min/max-block 136px/100%
++ menu, button 600px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 96 51.47 24; menu 200 120 80.42 607.92; min/max-block 136px/100%
+
+== base-size, chromium: 25 of 25 lines identical
+
+
+== base-size, firefox: 25 of 25 lines identical
+
+
+== base-size, webkit: 6 of 25 lines identical
+- select, field top 580, 60 options, sized on the base place: menu 20 0 200 579.79; min/max-block 136px/100%; open true
++ select, field top 580, 60 options, sized on the base place: menu 20 0 200 580; min/max-block 136px/100%; open true
+- select, field top 580, 12 options, sized on the base place: menu 20 48 200 531.99; min/max-block 136px/100%; open true
++ select, field top 580, 12 options, sized on the base place: menu 20 48 200 531.75; min/max-block 136px/100%; open true
+- select, field top 500, 60 options, sized on the base place: menu 20 556 200 163.98; min/max-block 136px/100%; open true
++ select, field top 500, 60 options, sized on the base place: menu 20 556 200 164; min/max-block 136px/100%; open true
+- select, field top 500, 8 options, sized on the base place: menu 20 556 200 163.95; min/max-block 136px/100%; open true
++ select, field top 500, 8 options, sized on the base place: menu 20 556 200 164; min/max-block 136px/100%; open true
+- select, field top 100, 60 options, sized on the base place: menu 20 156 200 563.99; min/max-block 136px/100%; open true
++ select, field top 100, 60 options, sized on the base place: menu 20 156 200 564; min/max-block 136px/100%; open true
+- select, field top 100, 8 options, sized on the base place: menu 20 156 200 355.66; min/max-block 136px/100%; open true
++ select, field top 100, 8 options, sized on the base place: menu 20 156 200 356; min/max-block 136px/100%; open true
+- menu, button 40px from the bottom, 8 items, sized on the base place: button 200 656 51.47 24; menu 200 300 72.36 360.03; min/max-block 136px/100%
++ menu, button 40px from the bottom, 8 items, sized on the base place: button 200 656 51.47 24; menu 200 300 72.36 356.01; min/max-block 136px/100%
+- menu, button 40px from the bottom, 15 items, sized on the base place: button 200 656 51.47 24; menu 200 0 80.42 658.71; min/max-block 136px/100%
++ menu, button 40px from the bottom, 15 items, sized on the base place: button 200 656 51.47 24; menu 200 0 80.42 664.19; min/max-block 136px/100%
+- menu, button 350px from the bottom, 30 items, sized on the base place: button 200 346 51.47 24; menu 200 370 80.42 349.97; min/max-block 136px/100%
++ menu, button 350px from the bottom, 30 items, sized on the base place: button 200 346 51.47 24; menu 200 370 80.42 354.29; min/max-block 136px/100%
+- menu, button 200px from the bottom, 8 items, sized on the base place: button 200 496 51.47 24; menu 200 520 72.36 200.77; min/max-block 136px/100%
++ menu, button 200px from the bottom, 8 items, sized on the base place: button 200 496 51.47 24; menu 200 520 72.36 202.94; min/max-block 136px/100%
+- menu, button 600px from the bottom, 30 items, sized on the base place: button 200 96 51.47 24; menu 200 120 80.42 599.99; min/max-block 136px/100%
++ menu, button 600px from the bottom, 30 items, sized on the base place: button 200 96 51.47 24; menu 200 120 80.42 609.47; min/max-block 136px/100%
+- select at the window's inline end, 400px from the bottom, 5 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 224
++ select at the window's inline end, 400px from the bottom, 5 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 223.85
+- select at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 400
++ select at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1070 264 200 56; menu 970 320 300 399.79
+- select at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1070 624 200 56; menu 970 0 300 623.93
++ select at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1070 624 200 56; menu 970 0 300 624
+- menu at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1210 296 60 24; menu 970 320 300 400.55
++ menu at the window's inline end, 400px from the bottom, 60 items, sized on the base place: anchor 1210 296 60 24; menu 970 320 300 403.46
+- menu at the window's inline end, 40px from the bottom, 5 items, sized on the base place: anchor 1210 656 60 24; menu 970 432 300 225.29
++ menu at the window's inline end, 40px from the bottom, 5 items, sized on the base place: anchor 1210 656 60 24; menu 970 432 300 226.98
+- menu at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1210 656 60 24; menu 970 0 300 658.11
++ menu at the window's inline end, 40px from the bottom, 60 items, sized on the base place: anchor 1210 656 60 24; menu 970 0 300 660.02
+- select, field top 332, 60 options, sized on the base place, after End: menu 20 388 200 332; scroll position 2311 of 2312
++ select, field top 332, 60 options, sized on the base place, after End: menu 20 388 200 332; scroll position 2312 of 2312
+- select, field top 100, 60 options, sized on the base place, in a window 260px high: menu 20 156 200 103.94; min/max-block 0px/100%; open true
++ select, field top 100, 60 options, sized on the base place, in a window 260px high: menu 20 156 200 104; min/max-block 0px/100%; open true
+
+== answered-order, chromium: 28 of 29 lines identical
+- End right after the opening, 20 times, lost 600 ms later: 0; last option past the menu at once/later, position/maximum at once, position/maximum later: -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -2/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684
++ End right after the opening, 20 times, lost 600 ms later: 0; last option past the menu at once/later, position/maximum at once, position/maximum later: -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.8/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684
+
+== answered-order, firefox: 28 of 29 lines identical
+- End right after the opening, 20 times, lost 600 ms later: 0; last option past the menu at once/later, position/maximum at once, position/maximum later: -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684
++ End right after the opening, 20 times, lost 600 ms later: 0; last option past the menu at once/later, position/maximum at once, position/maximum later: -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.7/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684, -1.6/-2/684/684/684/684
+
+== answered-order, webkit: 23 of 29 lines identical
+- End right after the opening, 20 times, lost 600 ms later: 0; last option past the menu at once/later, position/maximum at once, position/maximum later: -0.8/-1/683/684/683/684, -1.7/-2/684/684/684/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -1.7/-2/684/684/684/684, -1.7/-2/684/684/684/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.9/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -1.8/-2/684/684/684/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684
++ End right after the opening, 20 times, lost 600 ms later: 0; last option past the menu at once/later, position/maximum at once, position/maximum later: -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -1.8/-2/684/684/684/684, -0.8/-1/683/684/683/684, -0.9/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684, -0.8/-1/683/684/683/684
+- mx-menu, 2 items, 60px below: button 636 660 24; menu 544 637.4 93.4
++ mx-menu, 2 items, 60px below: button 636 660 24; menu 544 636 92
+- mx-menu, 2 items, 100px below: button 596 620 24; menu 620 713.3 93.3
++ mx-menu, 2 items, 100px below: button 596 620 24; menu 620 713.2 93.2
+- mx-menu, 3 items, 100px below: button 596 620 24; menu 460 597.9 137.9
++ mx-menu, 3 items, 100px below: button 596 620 24; menu 460 598 138
+- mx-menu, 15 items, 40px below: button 656 680 24; menu 0 661.1 661.1
++ mx-menu, 15 items, 40px below: button 656 680 24; menu 0 656 656
+- mx-menu, 30 items, 350px below: button 346 370 24; menu 370 722.5 352.5
++ mx-menu, 30 items, 350px below: button 346 370 24; menu 370 720 350

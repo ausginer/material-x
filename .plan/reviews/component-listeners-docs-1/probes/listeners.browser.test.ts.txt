@@ -1,0 +1,100 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+
+const modules = import.meta.glob(['../src/**/*.ts', '!../src/**/*.css.ts', '!../src/**/*.stories.*', '!../src/shape/generate.ts', '!../src/**/tokens.ts', '!../src/**/styles/**']);
+const wait = () => new Promise((resolve) => setTimeout(resolve, 50));
+const say = (name: string, value: unknown) => console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+
+const defined: string[] = [];
+const define = customElements.define.bind(customElements);
+customElements.define = (name, ...rest) => { defined.push(name); define(name, ...rest); };
+
+type Call = { target: EventTarget; type: string; phase: string; constructing: boolean };
+let calls: Call[] | null = null;
+const add = EventTarget.prototype.addEventListener;
+EventTarget.prototype.addEventListener = function (this: EventTarget, type: string, ...rest: any[]) {
+  if (calls) { Error.stackTraceLimit = 60; calls.push({ target: this, type, phase, constructing: /\bat new /.test(new Error().stack!) }); }
+  return (add as any).call(this, type, ...rest);
+} as any;
+let phase = '';
+
+it('listeners added after construction', async () => {
+  const failed: string[] = [];
+  for (const [path, load] of Object.entries(modules)) {
+    try { await load(); } catch (error) { failed.push(path + ': ' + String(error).slice(0, 80)); }
+  }
+  const tags = defined.filter((tag) => tag.startsWith('mx-')).sort();
+  say('modules that did not load', failed);
+  say('elements', [tags.length, tags]);
+  const late: Record<string, string[]> = {};
+  for (const tag of tags) {
+    calls = [];
+    phase = 'construct';
+    const host = document.createElement(tag);
+    phase = 'connect';
+    document.body.append(host);
+    await wait();
+    phase = 'disconnect';
+    host.remove();
+    await wait();
+    phase = 'reconnect';
+    document.body.append(host);
+    await wait();
+    host.remove();
+    await wait();
+    const own = calls.filter(({ target }) => target === host || (target instanceof Node && target.getRootNode() === host.shadowRoot));
+    calls = null;
+    const after = own.filter((call) => call.phase !== 'construct' && (!call.constructing || call.target === host || !(call.target as Element).localName?.startsWith('mx-'))).map((call) => call.phase + ': ' + call.type + ' on ' + (call.target === host ? 'host' : (call.target as Element).localName));
+    if (after.length > 0) late[tag] = after;
+  }
+  say('added to the host or its shadow tree after construction', late);
+}, 120_000);
+
+it('the order after a move of mx-sortable-list', async () => {
+  const list = document.createElement('mx-sortable-list');
+  list.innerHTML = '<mx-list-item>A</mx-list-item><mx-list-item>B</mx-list-item>';
+  document.body.append(list);
+  await wait();
+  const run = async (name: string) => {
+    const item = list.querySelector('mx-list-item')!;
+    const seen: string[] = [];
+    const read = (event: Event) => seen.push('host listener: ' + event.defaultPrevented);
+    const end = (event: Event) => seen.push('document listener: ' + event.defaultPrevented);
+    list.addEventListener('keydown', read);
+    document.addEventListener('keydown', end);
+    await wait();
+    const go = () => item.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', altKey: true, ctrlKey: true, bubbles: true, composed: true, cancelable: true }));
+    go();
+    list.remove();
+    document.body.append(list);
+    await wait();
+    go();
+    list.removeEventListener('keydown', read);
+    document.removeEventListener('keydown', end);
+    say(name, seen);
+  };
+  await run('mx-sortable-list: defaultPrevented at the page keydown listener on the host, before and after a move');
+  list.remove();
+});
+
+for (const upgraded of [true, false]) {
+  it('listeners from before the definition ' + upgraded, async () => {
+    const inert = upgraded ? document.implementation.createHTMLDocument() : document;
+    const holder = inert.createElement('div');
+    holder.innerHTML = '<form><mx-button type="submit">x</mx-button></form>';
+    const host = holder.querySelector('mx-button') as HTMLElement;
+    customElements.upgrade(upgraded ? document.createElement('i') : holder);
+    const isDefined = host.matches(':defined');
+    const form = holder.firstElementChild as HTMLFormElement;
+    const seen: string[] = [];
+    host.addEventListener('click', (event) => seen.push('page capture on host, click starts at ' + (event.composedPath()[0] === host ? 'host' : 'button')), { capture: true });
+    host.addEventListener('click', () => seen.push('page bubble on host'));
+    document.adoptNode(form);
+    form.addEventListener('submit', (event) => { event.preventDefault(); seen.push('submit'); });
+    document.body.append(form);
+    await wait();
+    host.click();
+    say('mx-button click(), page listeners added ' + (upgraded ? 'before its upgrade' : 'after its construction') + ', defined then: ' + isDefined, seen);
+    form.remove();
+  });
+}

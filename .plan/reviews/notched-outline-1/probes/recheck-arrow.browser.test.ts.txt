@@ -1,0 +1,9 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+it('arrow', async () => { document.body.style.cssText='margin:0;font-family:sans-serif'; const out: string[] = [];
+ for (const w of [300, 200]) for (const label of ['Name', 'Fruit', 'A label here', 'Email address', 'First and last name', 'A label that is as long as it', 'A label that is as long as the whole field']) for (const [s, lead] of [['', 0], ['Supporting text', 0], ['', 1], ['Supporting text', 1]] as const) { const v: number[] = [];
+  for (const o of ['', 'outlined']) { document.body.innerHTML = '<mx-select ' + o + ' style="width:' + w + 'px"><span slot="label">' + label + '</span>' + (s ? '<span slot="support">' + s + '</span>' : '') + (lead ? '<span slot="lead" style="display:block;width:24px;height:24px"></span>' : '') + '</mx-select>'; await nextPaint(); await nextPaint(); const c = getComputedStyle(document.querySelector('mx-select')!).gridTemplateColumns.split(' ').map(parseFloat); v.push(Math.round(c.at(-2)! * 100) / 100); }
+  out.push([w, label, s || '-', lead ? 'lead' : '-', 'filled', v[0], 'outlined', v[1]].join(' | ')); }
+ await commands.writeFile('zz-out/arrow-' + server.browser + '-__SRC__.json', JSON.stringify(out)); }, 100000);

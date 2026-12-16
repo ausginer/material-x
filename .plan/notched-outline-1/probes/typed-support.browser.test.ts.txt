@@ -1,0 +1,39 @@
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/text-field/text-field.ts';
+import { nextPaint } from './browser.ts';
+
+const ICON = '<span slot="lead" style="display:block;width:24px;height:24px"></span>';
+
+it('reads a field of a given width while the user types, and with a supporting text added', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const out: string[] = [];
+  for (const variant of ['', 'outlined']) {
+    for (const [width, support] of [[200, 'At least 8 characters'], [280, 'As it is written in your passport']] as const) {
+      document.body.innerHTML = `<mx-text-field ${variant} style="width:${width}px"><span slot="label">Password</span><span slot="support">${support}</span></mx-text-field>`;
+      const field = document.querySelector<HTMLElement>('mx-text-field')!;
+      await nextPaint();
+      const heights = [field.getBoundingClientRect().height];
+      field.focus();
+      for (const key of 'correct horse battery staple') {
+        await userEvent.keyboard(key);
+        await nextPaint();
+        heights.push(field.getBoundingClientRect().height);
+      }
+      const at = heights.findIndex((h) => h !== heights[0]);
+      out.push(`${variant || 'filled'}, ${width}px, "${support}": ${heights[0]}px high empty, ${at < 0 ? 'the same throughout' : `${heights[at]}px from character ${at}`}, ${heights.at(-1)}px at the end`);
+    }
+    for (const support of ['Required', 'Supporting text', 'Zugangsberechtigungsnachweis']) {
+      document.body.innerHTML = `<mx-text-field ${variant} style="width:300px">${ICON}<span slot="label">Name</span></mx-text-field>`;
+      const field = document.querySelector<HTMLElement>('mx-text-field')!;
+      await nextPaint();
+      const label = field.querySelector('[slot=label]')!;
+      const start = () => Math.round((label.getBoundingClientRect().left - field.getBoundingClientRect().left) * 10) / 10;
+      const before = start();
+      field.insertAdjacentHTML('beforeend', `<span slot="support">${support}</span>`);
+      await nextPaint();
+      out.push(`${variant || 'filled'}, 300px, with a leading icon: the label starts at ${before}px, and at ${start()}px once the supporting text "${support}" is added`);
+    }
+  }
+  await commands.writeFile('zz-out/typed-' + server.browser + '.json', JSON.stringify(out));
+}, 120000);

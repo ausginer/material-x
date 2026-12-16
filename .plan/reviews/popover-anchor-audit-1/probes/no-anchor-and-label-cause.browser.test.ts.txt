@@ -1,0 +1,56 @@
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import '../../src/chip/assist-chip.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const show = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const adopt = (h: any, css: string) => { const s = new CSSStyleSheet(); s.replaceSync(css); h.shadowRoot.adoptedStyleSheets.push(s); };
+async function mount(html: string, css = '', dir = '') {
+  document.body.innerHTML = ''; document.body.style.margin = '0'; document.documentElement.dir = dir; scrollTo(0, 0);
+  document.body.innerHTML = '<style>' + css + '</style>' + html;
+  await nextFrame(); await nextFrame();
+}
+const I = '<mx-menu id="m"><mx-menu-item>Mark as read</mx-menu-item><mx-menu-item>Archive</mx-menu-item></mx-menu>';
+it('static position and the cause', async () => {
+  await page.viewport(1280, 720);
+  const lines = ['# proof-d ' + navigator.userAgent];
+  const b = getComputedStyle(document.body);
+  lines.push('tester body padding ' + b.padding + ', margin ' + b.margin + ', display ' + b.display);
+  const wheres: Record<string, string> = {
+    'a child of the body after an absolute box': '<div style="position:absolute;top:200px;left:400px">x</div>' + I,
+    'a child of the body after a 300px block': '<div style="height:300px">x</div>' + I,
+    'in an absolute box at 400 200': '<div style="position:absolute;top:200px;left:400px">' + I + '</div>',
+    'in a block padded 150px': '<div style="padding:150px">' + I + '</div>',
+    'in a flex row after a 200px item': '<div style="display:flex"><div style="width:200px;height:50px">x</div>' + I + '</div>',
+  };
+  for (const padding of ['', '0']) for (const [css, name] of [['', 'no rule'], ['#m { position-area: center; }', 'center'], ['#m { position-area: bottom right; }', 'bottom right']] as const)
+    for (const [where, html] of Object.entries(wheres)) {
+      document.body.style.padding = padding;
+      await mount(html, css); $('#m').showPopover(); await wait(500);
+      lines.push('no anchor, body padding ' + (padding || 'as the tester has') + ', ' + name + ', ' + where + ': menu ' + show($('#m')));
+    }
+  document.body.style.padding = '0';
+  // The chip as source with no rule of the page's, the menu beside it.
+  await mount('<div style="position:absolute;top:200px;left:400px"><mx-assist-chip class="a">Remind</mx-assist-chip>' + I + '</div>');
+  $('#m').showPopover({ source: $('.a') }); await wait(500);
+  lines.push('source = chip host, menu beside the chip at 400 200: menu ' + show($('#m')));
+  // 768's cause: the clip and the column's minimum, separately.
+  const combos: [string, string][] = [['as shipped', ''], ['the label not clipped', 'slot.label { overflow: visible; text-overflow: clip; }'], ['the column minimum auto', ':host { grid-template-columns: auto minmax(auto, 1fr) auto; }'], ['both', 'slot.label { overflow: visible; text-overflow: clip; } :host { grid-template-columns: auto minmax(auto, 1fr) auto; }'], ['the column minimum max-content, the label clipped', ':host { grid-template-columns: auto minmax(max-content, 1fr) auto; }']];
+  for (const [name, css] of combos) {
+    await mount('<div style="position:absolute;top:200px;right:4px"><button class="a" popovertarget="m">More</button></div>' + I);
+    if (css) for (const i of document.querySelectorAll('mx-menu-item')) adopt(i, css);
+    await userEvent.click($('.a')); await wait(600);
+    lines.push('768 menu, ' + name + ': button ' + show($('.a')) + '; menu ' + show($('#m')));
+    await mount('<div style="position:absolute;top:200px;right:10px"><mx-select class="a" style="inline-size:200px"><span slot="label">F</span><mx-option value="a">A label much longer than the field of the select is</mx-option></mx-select></div>');
+    if (css) adopt($('mx-option'), css);
+    const f = $('.a').shadowRoot.querySelector('.notched-outline');
+    await userEvent.click(f, { force: true }); await wait(600);
+    lines.push('768 select, ' + name + ': field ' + show(f) + '; menu ' + show($('.a').shadowRoot.querySelector('.menu')));
+  }
+  document.body.innerHTML = '';
+  console.log(lines.join('\n'));
+}, 240_000);

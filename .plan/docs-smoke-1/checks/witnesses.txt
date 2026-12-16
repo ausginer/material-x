@@ -1,0 +1,113 @@
+Read 2026-12-15 in Playwright's Chromium, on repo/docs-smoke-1, from 083a96a7abf09ee65c36c533c525c05eadacc3f8.
+The docs site was built there with `aube exec just docs-build`.
+"Base" is .scripts/docs-smoke.ts at 083a96a7a. "Head" is the same file with this unit's change.
+P = ./.plan/docs-smoke-1/probes/docs-smoke-hold-frame.ts
+
+== Witness 1: the frame's request is in flight when the page closes
+
+HOLD_MS=2000 CLOSE_MS=500 REPEAT=20 node --import P .scripts/docs-smoke.ts
+
+"In flight" counts the top-app-bar--docs loads whose trace has the frame's request
+before page.close() starts, and its net::ERR_ABORTED after.
+
+        exit  in flight  failed loads
+base    1     20 of 20   20 of 20
+head    0     20 of 20   0 of 20
+
+The first trace at the base:
+
+TRACE top-app-bar--docs
+     419 load event of the page
+     663 check calls page.close()
+     723 frame: request
+    1163 page.close() starts
+    1166 failed: http://mx-docs.test:40209/material-x/iframe.html?viewMode=story&id=top-app-bar--scrolling-page net::ERR_ABORTED
+    1173 page.close() resolved
+
+The first trace at the head:
+
+TRACE top-app-bar--docs
+     585 load event of the page
+    1069 check calls page.close()
+    1138 frame: request
+    1569 page.close() starts
+    1583 failed: http://mx-docs.test:37067/material-x/iframe.html?viewMode=story&id=top-app-bar--scrolling-page net::ERR_ABORTED
+    1587 page.close() resolved
+
+The head's result:
+
+API sections linked from api/index.html: api/core/index.html, api/box-quad/index.html, api/material-x/index.html
+25 of 25 pages passed at http://mx-docs.test:37067/material-x/ in 7.8 s
+== Witness 2: a failure within the observed period still counts
+
+BREAK='/assets/top-app-bar\.stories-' node --import P .scripts/docs-smoke.ts
+
+-- base, exit 1
+
+API sections linked from api/index.html: api/core/index.html, api/box-quad/index.html, api/material-x/index.html
+FAIL docs top-app-bar--docs
+  request failed: http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js (net::ERR_EMPTY_RESPONSE)
+  console error: Failed to load resource: net::ERR_EMPTY_RESPONSE (http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js:0)
+  console error: TypeError: Failed to fetch dynamically imported module: http://mx-docs.test:39877/material-x/assets/top-app-bar-4L5vC-ll.js (http://mx-docs.test:39877/material-x/assets/iframe-GSvNfpNw.js:578)
+  storyMissing: ["top-app-bar--docs"]
+FAIL story top-app-bar--playground
+  request failed: http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js (net::ERR_EMPTY_RESPONSE)
+  console error: Failed to load resource: net::ERR_EMPTY_RESPONSE (http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js:0)
+  console error: TypeError: Failed to fetch dynamically imported module: http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js (http://mx-docs.test:39877/material-x/assets/iframe-GSvNfpNw.js:578)
+  storyMissing: ["top-app-bar--playground"]
+FAIL story top-app-bar--scrolling-page
+  request failed: http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js (net::ERR_EMPTY_RESPONSE)
+  console error: Failed to load resource: net::ERR_EMPTY_RESPONSE (http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js:0)
+  console error: TypeError: Failed to fetch dynamically imported module: http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js (http://mx-docs.test:39877/material-x/assets/iframe-GSvNfpNw.js:578)
+  storyMissing: ["top-app-bar--scrolling-page"]
+FAIL story top-app-bar--actions
+  request failed: http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js (net::ERR_EMPTY_RESPONSE)
+  console error: Failed to load resource: net::ERR_EMPTY_RESPONSE (http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js:0)
+  console error: TypeError: Failed to fetch dynamically imported module: http://mx-docs.test:39877/material-x/assets/top-app-bar.stories-CKGyGvye.js (http://mx-docs.test:39877/material-x/assets/iframe-GSvNfpNw.js:578)
+  storyMissing: ["top-app-bar--actions"]
+284 of 288 pages passed at http://mx-docs.test:39877/material-x/ in 55.6 s
+-- head, exit 1
+
+API sections linked from api/index.html: api/core/index.html, api/box-quad/index.html, api/material-x/index.html
+FAIL docs top-app-bar--docs
+  request failed: http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js (net::ERR_EMPTY_RESPONSE)
+  console error: Failed to load resource: net::ERR_EMPTY_RESPONSE (http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js:0)
+  console error: TypeError: Failed to fetch dynamically imported module: http://mx-docs.test:35895/material-x/assets/top-app-bar-4L5vC-ll.js (http://mx-docs.test:35895/material-x/assets/iframe-GSvNfpNw.js:578)
+  storyMissing: ["top-app-bar--docs"]
+FAIL story top-app-bar--actions
+  request failed: http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js (net::ERR_EMPTY_RESPONSE)
+  console error: Failed to load resource: net::ERR_EMPTY_RESPONSE (http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js:0)
+  console error: TypeError: Failed to fetch dynamically imported module: http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js (http://mx-docs.test:35895/material-x/assets/iframe-GSvNfpNw.js:578)
+  storyMissing: ["top-app-bar--actions"]
+FAIL story top-app-bar--playground
+  request failed: http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js (net::ERR_EMPTY_RESPONSE)
+  console error: Failed to load resource: net::ERR_EMPTY_RESPONSE (http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js:0)
+  console error: TypeError: Failed to fetch dynamically imported module: http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js (http://mx-docs.test:35895/material-x/assets/iframe-GSvNfpNw.js:578)
+  storyMissing: ["top-app-bar--playground"]
+FAIL story top-app-bar--scrolling-page
+  request failed: http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js (net::ERR_EMPTY_RESPONSE)
+  console error: Failed to load resource: net::ERR_EMPTY_RESPONSE (http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js:0)
+  console error: TypeError: Failed to fetch dynamically imported module: http://mx-docs.test:35895/material-x/assets/top-app-bar.stories-CKGyGvye.js (http://mx-docs.test:35895/material-x/assets/iframe-GSvNfpNw.js:578)
+  storyMissing: ["top-app-bar--scrolling-page"]
+284 of 288 pages passed at http://mx-docs.test:35895/material-x/ in 49.3 s
+== 200 loads on two CPU cores, with nothing held, at the head
+
+REPEAT=200 taskset -c 0,1 node --import P .scripts/docs-smoke.ts
+
+exit 0, 0 failed loads of 200. The close cancelled the frame's request in 5 of them, such as:
+
+TRACE top-app-bar--docs
+     803 load event of the page
+    1197 check calls page.close()
+    1250 frame: request
+    1250 failed: http://mx-docs.test:39541/material-x/iframe.html?viewMode=story&id=top-app-bar--scrolling-page net::ERR_ABORTED
+    1253 page.close() resolved
+
+205 of 205 pages passed at http://mx-docs.test:39541/material-x/ in 80.9 s
+
+== The check alone, at the head
+
+aube exec just docs-smoke
+
+exit 0
+288 of 288 pages passed at http://mx-docs.test:37433/material-x/ in 47.6 s

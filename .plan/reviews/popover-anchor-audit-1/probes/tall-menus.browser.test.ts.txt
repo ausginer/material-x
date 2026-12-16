@@ -1,0 +1,30 @@
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const show = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+async function mount(html: string) { document.body.innerHTML = ''; document.body.style.margin = '0'; document.body.innerHTML = html; await nextFrame(); await nextFrame(); }
+const whole = (menu: Element, items: Element[]) => { const m = menu.getBoundingClientRect(); return items.filter((i) => { const r = i.getBoundingClientRect(); return r.top >= m.top - 0.5 && r.bottom <= m.bottom + 0.5; }).length; };
+it('a menu taller than the room', async () => {
+  const lines = ['# proof-e ' + navigator.userAgent];
+  for (const [w, h] of [[1280, 720], [740, 360]] as const) {
+    await page.viewport(w, h);
+    for (const count of [2, 8, 15, 30]) {
+      await mount('<div style="position:absolute;bottom:40px;left:200px"><button class="a" popovertarget="m">More</button></div><mx-menu id="m">' + '<mx-menu-item>Item</mx-menu-item>'.repeat(count) + '</mx-menu>');
+      await userEvent.click($('.a')); await wait(700);
+      const b = $('.a').getBoundingClientRect();
+      lines.push(w + 'x' + h + ', menu of ' + count + ': button ' + show($('.a')) + '; room above ' + n(b.top) + ', below ' + n(innerHeight - b.bottom) + '; menu ' + show($('#m')) + '; whole items in view ' + whole($('#m'), [...document.querySelectorAll('mx-menu-item')]));
+      await mount('<div style="position:absolute;bottom:40px;left:200px"><mx-select class="a" style="inline-size:200px"><span slot="label">F</span>' + Array.from({ length: count }, (_, i) => '<mx-option value="' + i + '">Item ' + i + '</mx-option>').join('') + '</mx-select></div>');
+      const f = $('.a').shadowRoot.querySelector('.notched-outline');
+      await userEvent.click(f, { force: true }); await wait(700);
+      const menu = $('.a').shadowRoot.querySelector('.menu');
+      lines.push(w + 'x' + h + ', select of ' + count + ': field ' + show(f) + '; menu ' + show(menu) + '; whole options in view ' + whole(menu, [...document.querySelectorAll('mx-option')]));
+    }
+  }
+  document.body.innerHTML = '';
+  console.log(lines.join('\n'));
+}, 240_000);
