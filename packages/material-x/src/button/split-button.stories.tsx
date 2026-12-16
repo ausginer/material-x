@@ -1,10 +1,14 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { useState, type JSX, type PropsWithChildren } from 'react';
+import { useRef, useState, type JSX, type PropsWithChildren } from 'react';
 import '../icon/icon.ts';
+import '../menu/menu-item.ts';
+import type Menu from '../menu/menu.ts';
+import '../menu/menu.ts';
 import css from '../story.module.css';
 import type { ButtonColor, ButtonShape, ButtonSize } from './ButtonCore.ts';
 // oxlint-disable-next-line import/no-duplicates
 import './split-button.ts';
+import type SplitButton from './split-button.ts';
 import type { SplitButtonProperties } from './split-button.ts';
 
 const meta: Meta = {
@@ -172,3 +176,61 @@ export const WithIcon = (): JSX.Element => (
     </ControlledSplitButton>
   </>
 );
+
+/*
+ * The page's rule that anchors the menu on the split button's part `impl`: the
+ * split button's host has no box, so the menu's `source` alone doesn't anchor
+ * it.
+ */
+const MENU_STYLE = `
+  .split-button-menu-story mx-split-button::part(impl) { anchor-name: --save; }
+  .split-button-menu-story mx-menu { position-anchor: --save; }
+`;
+
+/**
+ * A split button whose trailing button opens a menu from `secondaryaction`,
+ * with the split button as its source, at the anchor that the page's rule names
+ * on the part `impl`. A press closes an open menu before its
+ * `secondaryaction`, so the split button notes whether the menu was open, and a
+ * second press leaves it closed. `open` follows the menu's `toggle`.
+ */
+export const WithMenu = (): JSX.Element => {
+  const splitButton = useRef<SplitButton>(null);
+  const menu = useRef<Menu>(null);
+  const wasOpen = useRef(false);
+  const [open, setOpen] = useState(false);
+  const noteOpen = () => {
+    wasOpen.current = menu.current!.matches(':popover-open');
+  };
+
+  return (
+    <div className="split-button-menu-story">
+      <style>{MENU_STYLE}</style>
+      <mx-split-button
+        ref={splitButton}
+        secondarylabel="More ways to save"
+        open={open}
+        onPointerDown={noteOpen}
+        onKeyDown={noteOpen}
+        onsecondaryaction={() => {
+          if (!wasOpen.current) {
+            menu.current!.togglePopover({ source: splitButton.current! });
+          }
+          wasOpen.current = false;
+        }}
+      >
+        Save
+      </mx-split-button>
+      <mx-menu
+        ref={menu}
+        aria-label="More ways to save"
+        ontoggle={(event) => {
+          setOpen(event.newState === 'open');
+        }}
+      >
+        <mx-menu-item>Save as…</mx-menu-item>
+        <mx-menu-item>Save a copy</mx-menu-item>
+      </mx-menu>
+    </div>
+  );
+};

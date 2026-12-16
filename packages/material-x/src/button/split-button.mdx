@@ -22,6 +22,32 @@ export const importSnippet =
   "import '@ydinjs/material-x/button/split-button.js';";
 export const usageSnippet =
   '<mx-split-button secondarylabel="More actions">Save</mx-split-button>';
+export const menuStyleSnippet = `#save::part(impl) {
+  anchor-name: --save;
+}
+#save-menu {
+  position-anchor: --save;
+}`;
+export const menuSnippet = `const splitButton = document.getElementById('save');
+const menu = document.getElementById('save-menu');
+let wasOpen = false;
+
+// A press closes an open menu before its secondaryaction.
+for (const type of ['pointerdown', 'keydown']) {
+  splitButton.addEventListener(type, () => {
+    wasOpen = menu.matches(':popover-open');
+  });
+}
+
+splitButton.addEventListener('secondaryaction', () => {
+  if (!wasOpen) {
+    menu.togglePopover({ source: splitButton });
+  }
+  wasOpen = false;
+});`;
+export const openSnippet = `menu.addEventListener('toggle', (event) => {
+  splitButton.open = event.newState === 'open';
+});`;
 
 <Meta of={Stories} />
 
@@ -70,6 +96,26 @@ export const usageSnippet =
 ### With icon
 
 <Canvas of={Stories.WithIcon} />
+
+## Opening a menu
+
+The split button has nothing of its own for a popover. The page anchors one, such as `mx-menu`, to the split button, and opens and closes it from listeners on the split button. The trailing button fires `secondaryaction`, and the leading button `click`, so the menu answers `secondaryaction`.
+
+The split button's host has no box, so `source` alone doesn't place the menu at the split button. A rule of the page gives the split button's `impl` part an `anchor-name`, and gives the menu the same name as its `position-anchor`:
+
+<Source code={menuStyleSnippet} language="css" />
+
+The listeners open the menu with the split button as its source, and close it on a second press. A press closes an open menu before its `secondaryaction`, so the listeners note at `pointerdown` and `keydown` whether the menu was open, and the `secondaryaction` doesn't open it again:
+
+<Source code={menuSnippet} language="js" />
+
+The menu's `toggle` event sets `open`, so that the trailing button is expanded while the menu is open, and collapsed once it closes, whatever closes it:
+
+<Source code={openSnippet} language="js" />
+
+The menu then opens at the split button's lower edge, at its inline start. Each split button with a menu has its own anchor name, or the page puts `anchor-scope` on an element that contains the split button and its menu, so that each menu takes its own split button.
+
+<Canvas of={Stories.WithMenu} />
 
 ## States
 
@@ -124,6 +170,7 @@ The leading button's label breaks between its words and never inside one, whatev
 - Material 3 guidelines: [https://m3.material.io/components/split-button/guidelines](https://m3.material.io/components/split-button/guidelines)
 - Deltas:
   - Includes explicit `open` state and `secondaryaction` event.
+  - The documented menu opens at the split button's inline start. Material aligns the menu with the trailing button when possible, and an anchor on the trailing button's part, `trailing-impl`, fails in Firefox.
   - API metadata in this page is generated from the local CEM output.
 
 ## Changelog / stability

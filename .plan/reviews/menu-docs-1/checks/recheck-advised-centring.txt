@@ -1,0 +1,667 @@
+# ../probes/recheck-advised-centring.browser.test.ts.txt, run 2026-12-16 on material-x/menu-docs-1 at 2f54a27da.
+# The probe copied into packages/material-x/tests/ as zz-recheck-3.browser.test.ts, and run from packages/material-x, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/zz-recheck-3.browser.test.ts --silent=false
+# "advice": the centring in the brackets, which has fit-content only for the size that the card doesn't have.
+# The tooltips' own places are "plain above 4, off centre 0" and "rich below 4, right of it 0", or "left of it 0" in a right-to-left page.
+# "off centre by": the card's centre from the window's centre, across and down.
+
+== chromium
+-- window 1280x720 ltr
+width 400, height 200
+    transform: 400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto]
+width 400, short text
+    transform: 400x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 400, long text
+    transform: 400x223 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x223 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 80%, long text
+    transform: 1024x109 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1024x109 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+height 200, short text
+    transform: 158x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    158x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; width: fit-content]
+height 300, long text
+    transform: 640x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1280x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; width: fit-content]
+no size, short text
+    transform: 158x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    158x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+no size, long text
+    transform: 640x147 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1280x109 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, short text
+    transform: 158x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    158x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, long text
+    transform: 400x223 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x223 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+min-width 300, short text
+    transform: 300x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+width 400, max-height 150, long text
+    transform: 400x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 300, aspect-ratio 2
+    transform: 300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+flex column, no size, short text
+    transform: 108x98 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    108x98 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+taller than the window, width 300
+    transform: 300x1031 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x1031 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+wider than the window, height 200
+    transform: 1400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1400x200 off centre by 60 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+-- window 360x640 ltr
+width 400, height 200
+    transform: 400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x200 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+width 400, short text
+    transform: 400x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x71 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content]
+width 400, long text
+    transform: 400x223 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x223 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content]
+width 80%, long text
+    transform: 288x299 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    288x299 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+height 200, short text
+    transform: 158x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    158x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; width: fit-content]
+height 300, long text
+    transform: 180x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    360x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; width: fit-content]
+no size, short text
+    transform: 158x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    158x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+no size, long text
+    transform: 180x470 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    360x242 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, short text
+    transform: 158x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    158x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, long text
+    transform: 180x470 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    360x242 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+min-width 300, short text
+    transform: 300x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x71 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+width 400, max-height 150, long text
+    transform: 400x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x150 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content]
+width 300, aspect-ratio 2
+    transform: 300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+flex column, no size, short text
+    transform: 108x98 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    108x98 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+taller than the window, width 300
+    transform: 300x924 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x924 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+wider than the window, height 200
+    transform: 1400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1400x200 off centre by 520 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+-- window 1280x720 rtl
+width 400, height 200
+    transform: 400x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto]
+width 400, short text
+    transform: 400x71 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x71 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 400, long text
+    transform: 400x223 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x223 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 80%, long text
+    transform: 1024x109 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    1024x109 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+height 200, short text
+    transform: 158x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    158x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; width: fit-content]
+height 300, long text
+    transform: 640x300 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    1280x300 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; width: fit-content]
+no size, short text
+    transform: 158x71 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    158x71 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+no size, long text
+    transform: 640x147 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    1280x109 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, short text
+    transform: 158x71 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    158x71 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, long text
+    transform: 400x223 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x223 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+min-width 300, short text
+    transform: 300x71 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    300x71 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+width 400, max-height 150, long text
+    transform: 400x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 300, aspect-ratio 2
+    transform: 300x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    300x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+flex column, no size, short text
+    transform: 108x98 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    108x98 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+taller than the window, width 300
+    transform: 300x1031 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    300x1031 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+wider than the window, height 200
+    transform: 1400x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    1400x200 off centre by -60 0 | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+
+== firefox
+-- window 1280x720 ltr
+width 400, height 200
+    transform: 400x200 centred | plain below 49, off centre 200 | rich below 104, right of it 200
+    advice:    400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto]
+width 400, short text
+    transform: 400x73 centred | plain over it 9, off centre 200 | rich below 41, right of it 200
+    advice:    400x73 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 400, long text
+    transform: 400x225 centred | plain below 62, off centre 200 | rich below 117, right of it 200
+    advice:    400x225 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 80%, long text
+    transform: 1024x111 centred | plain below 5, off centre 512 | rich below 60, right of it 512
+    advice:    1024x111 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+height 200, short text
+    transform: 151x200 centred | plain below 49, off centre 76 | rich below 104, right of it 76
+    advice:    151x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; width: fit-content]
+height 300, long text
+    transform: 640x300 centred | plain below 99, off centre 320 | rich below 154, right of it 320
+    advice:    1280x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; width: fit-content]
+no size, short text
+    transform: 151x73 centred | plain over it 9, off centre 76 | rich below 41, right of it 76
+    advice:    151x73 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+no size, long text
+    transform: 640x149 centred | plain below 24, off centre 320 | rich below 79, right of it 320
+    advice:    1280x111 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, short text
+    transform: 151x73 centred | plain over it 9, off centre 76 | rich below 41, right of it 76
+    advice:    151x73 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, long text
+    transform: 400x225 centred | plain below 62, off centre 200 | rich below 117, right of it 200
+    advice:    400x225 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+min-width 300, short text
+    transform: 300x73 centred | plain over it 9, off centre 150 | rich below 41, right of it 150
+    advice:    300x73 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+width 400, max-height 150, long text
+    transform: 400x150 centred | plain below 24, off centre 200 | rich below 79, right of it 200
+    advice:    400x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 300, aspect-ratio 2
+    transform: 300x150 centred | plain below 24, off centre 150 | rich below 79, right of it 150
+    advice:    300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+flex column, no size, short text
+    transform: 102x100 centred | plain over it 22, off centre 51 | rich below 54, right of it 51
+    advice:    102x100 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+taller than the window, width 300
+    transform: 300x1033 centred | plain below 466, off centre 150 | rich below 449, right of it 155
+    advice:    300x1033 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+wider than the window, height 200
+    transform: 1400x200 centred | plain below 49, off centre 700 | rich below 104, right of it 700
+    advice:    1400x200 off centre by 60 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+-- window 360x640 ltr
+width 400, height 200
+    transform: 400x200 centred | plain below 49, off centre 200 | rich below 104, right of it 200
+    advice:    400x200 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+width 400, short text
+    transform: 400x73 centred | plain over it 9, off centre 200 | rich below 41, right of it 200
+    advice:    400x73 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content]
+width 400, long text
+    transform: 400x225 centred | plain below 62, off centre 200 | rich below 117, right of it 200
+    advice:    400x225 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content]
+width 80%, long text
+    transform: 288x301 centred | plain below 100, off centre 144 | rich below 155, right of it 144
+    advice:    288x301 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+height 200, short text
+    transform: 151x200 centred | plain below 49, off centre 76 | rich below 104, right of it 76
+    advice:    151x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; width: fit-content]
+height 300, long text
+    transform: 180x300 centred | plain below 99, off centre 90 | rich below 154, right of it 90
+    advice:    360x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; width: fit-content]
+no size, short text
+    transform: 151x73 centred | plain over it 9, off centre 76 | rich below 41, right of it 76
+    advice:    151x73 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+no size, long text
+    transform: 180x472 centred | plain below 185, off centre 90 | rich below 240, right of it 90
+    advice:    360x244 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, short text
+    transform: 151x73 centred | plain over it 9, off centre 76 | rich below 41, right of it 76
+    advice:    151x73 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, long text
+    transform: 180x472 centred | plain below 185, off centre 90 | rich below 240, right of it 90
+    advice:    360x244 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+min-width 300, short text
+    transform: 300x73 centred | plain over it 9, off centre 150 | rich below 41, right of it 150
+    advice:    300x73 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+width 400, max-height 150, long text
+    transform: 400x150 centred | plain below 24, off centre 200 | rich below 79, right of it 200
+    advice:    400x150 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content]
+width 300, aspect-ratio 2
+    transform: 300x150 centred | plain below 24, off centre 150 | rich below 79, right of it 150
+    advice:    300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+flex column, no size, short text
+    transform: 102x100 centred | plain over it 22, off centre 51 | rich below 54, right of it 51
+    advice:    102x100 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+taller than the window, width 300
+    transform: 300x926 centred | plain below 412, off centre 150 | rich below 396, right of it 155
+    advice:    300x926 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+wider than the window, height 200
+    transform: 1400x200 centred | plain below 49, off centre 700 | rich below 104, right of it 700
+    advice:    1400x200 off centre by 520 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+-- window 1280x720 rtl
+width 400, height 200
+    transform: 400x200 centred | plain below 49, off centre 200 | rich below 104, right of it 89
+    advice:    400x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto]
+width 400, short text
+    transform: 400x73 centred | plain over it 9, off centre 200 | rich below 41, right of it 89
+    advice:    400x73 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 400, long text
+    transform: 400x225 centred | plain below 62, off centre 200 | rich below 117, right of it 89
+    advice:    400x225 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 80%, long text
+    transform: 1024x111 centred | plain below 5, off centre 512 | rich below 60, right of it 401
+    advice:    1024x111 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+height 200, short text
+    transform: 151x200 centred | plain below 49, off centre 76 | rich below 104, across it 16
+    advice:    151x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; width: fit-content]
+height 300, long text
+    transform: 640x300 centred | plain below 99, off centre 320 | rich below 154, right of it 209
+    advice:    1280x300 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; width: fit-content]
+no size, short text
+    transform: 151x73 centred | plain over it 9, off centre 76 | rich below 41, across it 16
+    advice:    151x73 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+no size, long text
+    transform: 640x149 centred | plain below 24, off centre 320 | rich below 79, right of it 209
+    advice:    1280x111 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, short text
+    transform: 151x73 centred | plain over it 9, off centre 76 | rich below 41, across it 16
+    advice:    151x73 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, long text
+    transform: 400x225 centred | plain below 62, off centre 200 | rich below 117, right of it 89
+    advice:    400x225 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+min-width 300, short text
+    transform: 300x73 centred | plain over it 9, off centre 150 | rich below 41, right of it 39
+    advice:    300x73 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+width 400, max-height 150, long text
+    transform: 400x150 centred | plain below 24, off centre 200 | rich below 79, right of it 89
+    advice:    400x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 300, aspect-ratio 2
+    transform: 300x150 centred | plain below 24, off centre 150 | rich below 79, right of it 39
+    advice:    300x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+flex column, no size, short text
+    transform: 102x100 centred | plain over it 22, off centre 51 | rich below 54, across it -9
+    advice:    102x100 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+taller than the window, width 300
+    transform: 300x1033 centred | plain below 466, off centre 150 | rich below 449, right of it 44
+    advice:    300x1033 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+wider than the window, height 200
+    transform: 1400x200 centred | plain below 49, off centre 700 | rich below 104, right of it 589
+    advice:    1400x200 off centre by -60 0 | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+
+== webkit
+-- window 1280x720 ltr
+width 400, height 200
+    transform: 400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto]
+width 400, short text
+    transform: 400x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 400, long text
+    transform: 400x232 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x232 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 80%, long text
+    transform: 1024x118 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1024x118 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+height 200, short text
+    transform: 163x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    163x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; width: fit-content]
+height 300, long text
+    transform: 640x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1280x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; width: fit-content]
+no size, short text
+    transform: 163x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    163x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+no size, long text
+    transform: 640x156 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1280x118 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, short text
+    transform: 163x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    163x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, long text
+    transform: 400x232 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x232 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+min-width 300, short text
+    transform: 300x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+width 400, max-height 150, long text
+    transform: 400x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 300, aspect-ratio 2
+    transform: 300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+flex column, no size, short text
+    transform: 114x107 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    114x107 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+taller than the window, width 300
+    transform: 300x1040 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x1040 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+wider than the window, height 200
+    transform: 1400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1400x200 off centre by 60 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+-- window 360x640 ltr
+width 400, height 200
+    transform: 400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x200 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+width 400, short text
+    transform: 400x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x80 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content]
+width 400, long text
+    transform: 400x232 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x232 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content]
+width 80%, long text
+    transform: 288x308 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    288x308 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+height 200, short text
+    transform: 163x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    163x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; width: fit-content]
+height 300, long text
+    transform: 180x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    360x300 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; width: fit-content]
+no size, short text
+    transform: 163x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    163x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+no size, long text
+    transform: 180x479 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    360x251 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, short text
+    transform: 163x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    163x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, long text
+    transform: 180x479 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    360x251 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+min-width 300, short text
+    transform: 300x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x80 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+width 400, max-height 150, long text
+    transform: 400x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    400x150 off centre by 20 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content]
+width 300, aspect-ratio 2
+    transform: 300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x150 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+flex column, no size, short text
+    transform: 114x107 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    114x107 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+taller than the window, width 300
+    transform: 300x933 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    300x933 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+wider than the window, height 200
+    transform: 1400x200 centred | plain above 4, off centre 0 | rich below 4, right of it 0
+    advice:    1400x200 off centre by 520 0 | plain above 4, off centre 0 | rich below 4, right of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+-- window 1280x720 rtl
+width 400, height 200
+    transform: 400x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto]
+width 400, short text
+    transform: 400x80 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x80 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 400, long text
+    transform: 400x232 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x232 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 80%, long text
+    transform: 1024x118 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    1024x118 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+height 200, short text
+    transform: 163x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    163x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; width: fit-content]
+height 300, long text
+    transform: 640x300 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    1280x300 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; width: fit-content]
+no size, short text
+    transform: 163x80 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    163x80 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+no size, long text
+    transform: 640x156 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    1280x118 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, short text
+    transform: 163x80 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    163x80 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+max-width 400, long text
+    transform: 400x232 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x232 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+min-width 300, short text
+    transform: 300x80 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    300x80 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+width 400, max-height 150, long text
+    transform: 400x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    400x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+width 300, aspect-ratio 2
+    transform: 300x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    300x150 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+flex column, no size, short text
+    transform: 114x107 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    114x107 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content; width: fit-content]
+taller than the window, width 300
+    transform: 300x1040 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    300x1040 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is the same   [inset: 0; margin: auto; height: fit-content]
+wider than the window, height 200
+    transform: 1400x200 centred | plain above 4, off centre 0 | rich below 4, left of it 0
+    advice:    1400x200 off centre by -60 0 | plain above 4, off centre 0 | rich below 4, left of it 0
+    the card is DIFFERENT   [inset: 0; margin: auto]
+
+# The implementer's probe, ../../../menu-docs-1/probes/centred-card-sizes.browser.test.ts.txt, in WebKit, which its reading doesn't have.
+# The same command, with the file zz-centred-card-sizes.browser.test.ts. The columns are those of ../../../menu-docs-1/checks/centred-card-sizes.txt.
+
+== webkit
+window 1280x720
+fixed | 400x200 | translate(-50%, -50%) | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | 400x200 | inset: 0; margin: auto | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | 400x200 | inset: 0; margin: auto; height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | 400x200 | inset: 0; margin: auto; width and height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | translate(-50%, -50%) | 400x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | inset: 0; margin: auto | 400x720 centred | plain: above -58, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | inset: 0; margin: auto; height: fit-content | 400x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | inset: 0; margin: auto; width and height: fit-content | 400x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | translate(-50%, -50%) | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | inset: 0; margin: auto | 400x720 centred | plain: above -58, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | inset: 0; margin: auto; height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | translate(-50%, -50%) | 163x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | inset: 0; margin: auto | 1280x720 centred | plain: above -58, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | inset: 0; margin: auto; height: fit-content | 1280x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | inset: 0; margin: auto; width and height: fit-content | 163x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | translate(-50%, -50%) | 640x156 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | inset: 0; margin: auto | 1280x720 centred | plain: above -58, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | inset: 0; margin: auto; height: fit-content | 1280x118 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | inset: 0; margin: auto; width and height: fit-content | 1280x118 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | translate(-50%, -50%) | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | inset: 0; margin: auto | 400x720 centred | plain: above -58, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | inset: 0; margin: auto; height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | translate(-50%, -50%) | 163x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | inset: 0; margin: auto | 400x720 centred | plain: above -58, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | inset: 0; margin: auto; height: fit-content | 400x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | inset: 0; margin: auto; width and height: fit-content | 163x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | translate(-50%, -50%) | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | inset: 0; margin: auto | 400x300 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | inset: 0; margin: auto; height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | inset: 0; margin: auto; width and height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | translate(-50%, -50%) | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | inset: 0; margin: auto | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | inset: 0; margin: auto; height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | inset: 0; margin: auto; width and height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | translate(-50%, -50%) | 400x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | inset: 0; margin: auto; height: fit-content | 400x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | inset: 0; margin: auto; width and height: fit-content | 400x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | translate(-50%, -50%) | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | inset: 0; margin: auto; height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | translate(-50%, -50%) | 163x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | inset: 0; margin: auto | 1000x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | inset: 0; margin: auto; height: fit-content | 1000x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | inset: 0; margin: auto; width and height: fit-content | 163x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | translate(-50%, -50%) | 500x194 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | inset: 0; margin: auto | 1000x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | inset: 0; margin: auto; height: fit-content | 1000x118 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | inset: 0; margin: auto; width and height: fit-content | 1000x118 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | translate(-50%, -50%) | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | inset: 0; margin: auto; height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | translate(-50%, -50%) | 163x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | inset: 0; margin: auto; height: fit-content | 400x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | inset: 0; margin: auto; width and height: fit-content | 163x80 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | translate(-50%, -50%) | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | inset: 0; margin: auto | 400x300 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | inset: 0; margin: auto; height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | inset: 0; margin: auto; width and height: fit-content | 400x232 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0

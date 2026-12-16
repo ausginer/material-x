@@ -1,0 +1,150 @@
+// Probe for the recheck of #798: the tooltip page's sentences of "Anchors" and
+// "Layout". Copied into packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/fab/fab.ts';
+import '../src/menu/menu-item.ts';
+import '../src/menu/menu.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+const ANCHORS: Readonly<Record<string, string>> = {
+  button: '<button>Anchor</button>',
+  'mx-button': '<mx-button>Anchor</mx-button>',
+  'mx-icon-button': '<mx-icon-button aria-label="A">A</mx-icon-button>',
+  'mx-fab': '<mx-fab aria-label="A">A</mx-fab>',
+  'mx-split-button': '<mx-split-button>Anchor</mx-split-button>',
+};
+
+/** Resolves once the popover has finished its opening transition. */
+async function settled(popover: HTMLElement): Promise<void> {
+  for (let frame = 0; frame < 240; frame++) {
+    await nextFrame();
+    const { scale, opacity } = getComputedStyle(popover);
+    if ((scale === '1' || scale === 'none') && opacity === '1') return;
+  }
+  throw new Error('the popover did not settle');
+}
+
+const round = (value: number) => Math.round(value);
+
+async function read(
+  label: string,
+  tag: string,
+  anchorHtml: string,
+  styles: Readonly<{ anchor?: string; tooltip?: string; parent?: string; grand?: string }>,
+  before?: () => void,
+): Promise<string> {
+  document.body.innerHTML =
+    '<div id="grand"><div id="parent" style="padding: 150px 300px; width: 600px"><' + tag + '>' +
+    anchorHtml + '<span slot="supporting-text">Text</span></' + tag + '></div></div>';
+  const tooltip = document.querySelector<HTMLElement & { show(): void; open: boolean }>(tag)!;
+  const anchor = tooltip.firstElementChild as HTMLElement;
+  const impl = anchor.shadowRoot?.querySelector<HTMLElement>('[part~="impl"]') ?? anchor;
+  await nextFrame();
+  const start = impl.getBoundingClientRect();
+  // A page reaches the package's elements through ::part(impl).
+  impl.style.cssText += ';' + (styles.anchor ?? '');
+  tooltip.style.cssText = styles.tooltip ?? '';
+  document.querySelector<HTMLElement>('#parent')!.style.cssText += ';' + (styles.parent ?? '');
+  document.querySelector<HTMLElement>('#grand')!.style.cssText = styles.grand ?? '';
+  before?.();
+  await nextFrame();
+  const popover = tooltip.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+  tooltip.show();
+  await settled(popover);
+  const a = impl.getBoundingClientRect();
+  const p = popover.getBoundingClientRect();
+  return [
+    tag, anchor.localName, label, 'open ' + tooltip.open,
+    'anchor at ' + round(a.x) + ' ' + round(a.y) + ' (moved ' + round(a.x - start.x) + ' ' + round(a.y - start.y) + ')',
+    tag === 'mx-tooltip'
+      ? 'gap above ' + round(a.top - p.bottom) + ', off centre ' + round(a.x + a.width / 2 - p.x - p.width / 2)
+      : 'gap below ' + round(p.top - a.bottom) + ', right of its end ' + round(p.left - a.right),
+  ].join(' | ');
+}
+
+it('reads the place of the tooltip', async () => {
+  const lines: string[] = [];
+  const ON_ANCHOR = [
+    '', 'position: relative', 'position: relative; top: 40px; left: 60px',
+    'position: absolute; top: 200px; left: 500px', 'position: fixed; top: 200px; left: 500px',
+    'transform: translate(60px, 40px)', 'translate: 60px 40px', 'rotate: 90deg',
+  ];
+  const ON_TOOLTIP = [
+    'position: relative; top: 40px; left: 60px', 'position: absolute; top: 200px; left: 500px',
+    'position: fixed; top: 200px; left: 500px', 'position: fixed; bottom: 24px; right: 100px',
+    'margin: 40px 0 0 60px', 'transform: translate(60px, 40px)', 'translate: 60px 40px',
+  ];
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) {
+    for (const [name, html] of Object.entries(ANCHORS)) {
+      if (tag === 'mx-rich-tooltip' && name !== 'button' && name !== 'mx-fab') continue;
+      for (const style of ON_ANCHOR) lines.push(await read('on the anchor: ' + (style || 'nothing'), tag, html, { anchor: style }));
+      for (const style of ON_TOOLTIP) lines.push(await read('on the tooltip: ' + style, tag, html, { tooltip: style }));
+    }
+  }
+  // No style is on the anchor or on the tooltip: the page moves an element around them.
+  const AROUND: ReadonlyArray<readonly [string, Parameters<typeof read>[3]]> = [
+    ['on the parent: position: relative; top: 40px; left: 60px', { parent: 'position: relative; top: 40px; left: 60px' }],
+    ['on the parent: position: fixed; top: 20px; left: 40px', { parent: 'position: fixed; top: 20px; left: 40px' }],
+    ['on the parent: margin: 40px 0 0 60px', { parent: 'margin: 40px 0 0 60px' }],
+    ['on the parent: transform: translate(60px, 40px)', { parent: 'transform: translate(60px, 40px)' }],
+    ['on the parent: translate: 60px 40px', { parent: 'translate: 60px 40px' }],
+    ['on the parent: scale: 0.5', { parent: 'scale: 0.5' }],
+    ['on the grandparent: transform: translate(60px, 40px)', { grand: 'transform: translate(60px, 40px)' }],
+    ['on the parent: transform: translateX(0)', { parent: 'transform: translateX(0)' }],
+    ['on the parent: will-change: transform', { parent: 'will-change: transform' }],
+  ];
+  for (const tag of ['mx-tooltip', 'mx-rich-tooltip']) {
+    for (const name of ['button', 'mx-fab']) {
+      for (const [label, styles] of AROUND) lines.push(await read(label, tag, ANCHORS[name]!, styles));
+      lines.push(await read('in a scroller, scrolled by 40', tag, ANCHORS[name]!, { grand: 'height: 400px; overflow: auto', parent: 'height: 900px' }, () => {
+        document.querySelector('#grand')!.scrollTop = 40;
+      }));
+    }
+  }
+  // Where the tooltip's box is larger than the anchor, by the page's own styles.
+  for (const anchor of ['justify-self: end', 'margin-inline-start: 100px', 'float: right']) {
+    lines.push(await read('on the anchor: ' + anchor + ', with inline-size: 400px on the tooltip', 'mx-tooltip', ANCHORS['button']!, { anchor, tooltip: 'inline-size: 400px' }));
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 120_000);
+
+// A card that the page centres in the window, with real input: a hover for the
+// tooltip, and a press on a native button that names a menu.
+it('reads a centred card', async () => {
+  const lines: string[] = [];
+  const CENTRED: Readonly<Record<string, string>> = {
+    'translate(-50%, -50%)': 'position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%)',
+    'inset and margin: auto': 'position: fixed; inset: 0; margin: auto; height: fit-content',
+  };
+  for (const [label, style] of Object.entries(CENTRED)) {
+    document.body.innerHTML = '<div style="' + style + '; width: 400px; padding: 80px 40px; box-sizing: border-box; border: 1px solid">' +
+      '<mx-tooltip><button id="a">Anchor</button><span slot="supporting-text">Text</span></mx-tooltip> ' +
+      '<button id="b" popovertarget="menu">Menu</button><mx-menu id="menu" aria-label="Menu"><mx-menu-item>One</mx-menu-item></mx-menu></div>';
+    await nextFrame();
+    const tooltip = document.querySelector<HTMLElement & { open: boolean }>('mx-tooltip')!;
+    const anchor = document.querySelector<HTMLElement>('#a')!;
+    await userEvent.hover(anchor);
+    await new Promise((resolve) => setTimeout(resolve, 500));
+    const popover = tooltip.shadowRoot!.querySelector<HTMLElement>('[popover]')!;
+    const open = tooltip.open;
+    await settled(popover);
+    const a = anchor.getBoundingClientRect();
+    const p = popover.getBoundingClientRect();
+    lines.push('centred by ' + label + ' | hover | open ' + open + ' | gap above ' + round(a.top - p.bottom) + ', off centre ' + round(a.x + a.width / 2 - p.x - p.width / 2));
+    const button = document.querySelector<HTMLElement>('#b')!;
+    const menu = document.querySelector<HTMLElement>('#menu')!;
+    await userEvent.click(button);
+    await new Promise((resolve) => setTimeout(resolve, 800));
+    const b = button.getBoundingClientRect();
+    const m = menu.getBoundingClientRect();
+    lines.push('centred by ' + label + ' | mx-menu of a native button, popovertarget | open ' + menu.matches(':popover-open') + ' | below by ' + round(m.top - b.bottom) + ', inline start off by ' + round(m.left - b.left));
+    menu.hidePopover();
+  }
+  console.log('\n== centred, ' + server.browser + '\n' + lines.join('\n'));
+}, 60_000);

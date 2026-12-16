@@ -1,0 +1,82 @@
+# ../probes/no-pointer.browser.test.ts.txt, run 2026-12-16 on material-x/menu-docs-1 at 68af9b1d8, whose code is 9868a57db's.
+# The probe copied into packages/material-x/tests/ as zz-no-pointer.browser.test.ts, and run from packages/material-x, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/zz-no-pointer.browser.test.ts --silent=false
+# Playwright 1.65.0's Chromium, Firefox and WebKit, headless, on Linux. Vitest 5.1.0. Node 26.13.1.
+# "documented" is the listeners of tests/menu/menu-opener.ts. "detail" notes the open state at pointerdown alone, and toggles the menu at a click whose detail is 0 or whose press began with the menu closed.
+# click() is HTMLElement.click() on the native button, with no pointer and no key.
+# The split button has no "detail" lines, because its secondaryaction is a plain Event.
+
+== chromium
+mx-button | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-button | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-button | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-button | detail | press: open | a press that ends elsewhere: closed | click(): open | click details 1,0
+mx-button | detail | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-button | detail | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-icon-button | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-icon-button | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-icon-button | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-icon-button | detail | press: open | a press that ends elsewhere: closed | click(): open | click details 1,0
+mx-icon-button | detail | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-icon-button | detail | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-assist-chip | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-assist-chip | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-assist-chip | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-assist-chip | detail | press: open | a press that ends elsewhere: closed | click(): open | click details 1,0
+mx-assist-chip | detail | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-assist-chip | detail | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-split-button | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-split-button | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-split-button | documented | press: open | a press on the leading button: closed | click(): closed | click() again: open | click details 1,1,0,0
+mx-split-button | documented | after a press on the leading button: a press: open | Enter: open | Enter detail 0
+mx-split-button | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+
+== firefox
+mx-button | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-button | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-button | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-button | detail | press: open | a press that ends elsewhere: closed | click(): open | click details 1,0
+mx-button | detail | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-button | detail | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-icon-button | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-icon-button | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-icon-button | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-icon-button | detail | press: open | a press that ends elsewhere: closed | click(): open | click details 1,0
+mx-icon-button | detail | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-icon-button | detail | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-assist-chip | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-assist-chip | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-assist-chip | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-assist-chip | detail | press: open | a press that ends elsewhere: closed | click(): open | click details 1,0
+mx-assist-chip | detail | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-assist-chip | detail | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-split-button | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-split-button | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-split-button | documented | press: open | a press on the leading button: closed | click(): closed | click() again: open | click details 1,1,0,0
+mx-split-button | documented | after a press on the leading button: a press: open | Enter: open | Enter detail 0
+mx-split-button | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+
+== webkit
+mx-button | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-button | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-button | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-button | detail | press: open | a press that ends elsewhere: closed | click(): open | click details 1,0
+mx-button | detail | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-button | detail | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-icon-button | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-icon-button | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-icon-button | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-icon-button | detail | press: open | a press that ends elsewhere: closed | click(): open | click details 1,0
+mx-icon-button | detail | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-icon-button | detail | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-assist-chip | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-assist-chip | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-assist-chip | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-assist-chip | detail | press: open | a press that ends elsewhere: closed | click(): open | click details 1,0
+mx-assist-chip | detail | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-assist-chip | detail | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
+mx-split-button | documented | press: open | a press that ends elsewhere: closed | click(): closed | click() again: open | click details 1,0,0
+mx-split-button | documented | after a press that ends elsewhere: a press: open | Enter: open | Enter detail 0
+mx-split-button | documented | press: open | a press on the leading button: closed | click(): closed | click() again: open | click details 1,1,0,0
+mx-split-button | documented | after a press on the leading button: a press: open | Enter: open | Enter detail 0
+mx-split-button | documented | presses 1, 2, 3: open, closed, open | click() with the menu open: closed
