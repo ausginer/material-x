@@ -1,0 +1,50 @@
+diff --git a/packages/material-x/src/search/search-view.ts b/packages/material-x/src/search/search-view.ts
+index 046b8cbd5..be4c4c0d6 100644
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -156,6 +156,12 @@ export default class SearchView extends SearchViewConstructor {
+     // Otherwise a transform, a filter or containment that the page gives the
+     // dialog makes the dialog its containing block, and a transform also moves
+     // and scales its box.
++    const showAnchor = () => {
++      try {
++        anchor.showPopover();
++      } catch {}
++    };
++
+     const readPlace = () => {
+       // A closed view, a removed one and one under the host's `hidden` have no
+       // box, and the dialog keeps the place it had. Showing a popover of a
+@@ -164,9 +170,10 @@ export default class SearchView extends SearchViewConstructor {
+         return;
+       }
+ 
+-      anchor.showPopover();
++      showAnchor();
++      anchor.style.display = 'block';
+       const { top, left, width } = anchor.getBoundingClientRect();
+-      anchor.hidePopover();
++      anchor.style.display = '';
+ 
+       // The read is in the window's pixels, and a CSS `zoom` multiplies the
+       // dialog's lengths. The sheet makes the element 100px wide, so its width
+@@ -198,6 +205,7 @@ export default class SearchView extends SearchViewConstructor {
+ 
+     use(this, {
+       connected: () => {
++        showAnchor();
+         // Nothing is painted between the event and the next frame's callbacks,
+         // so the event itself needs no read.
+         this.ownerDocument.defaultView?.addEventListener(
+diff --git a/packages/material-x/src/search/styles/view/main.styles.css b/packages/material-x/src/search/styles/view/main.styles.css
+index 0d93e8e80..7b4375ddb 100644
+--- a/packages/material-x/src/search/styles/view/main.styles.css
++++ b/packages/material-x/src/search/styles/view/main.styles.css
+@@ -197,6 +197,7 @@
+    * of a popover would move its box.
+    */
+   .anchor {
++    display: none;
+     position: fixed;
+     position-anchor: inherit;
+     inset: auto;

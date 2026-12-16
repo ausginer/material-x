@@ -1,0 +1,130 @@
+// Architect's probe for #770, proof-5 of #779's recheck: the page's styles on the docked view's part impl.
+// Copied to packages/material-x/tests/search/ and run once per engine.
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+const PART = 'mx-search-view::part(impl)';
+const errors: string[] = [];
+addEventListener('error', (e) => { errors.push(e.message); });
+
+// [the styles, whether they leave the box where the layout puts it once they settle]
+const STYLES: Record<string, [string, boolean]> = {
+  'nothing': ['', true],
+  'animation, opacity': ['@keyframes in { from { opacity: 0; } } ' + PART + ' { animation: in 200ms linear; }', true],
+  'animation, translateY': ['@keyframes in { from { transform: translateY(-40px); } } ' + PART + ' { animation: in 200ms linear; }', true],
+  'animation, the translate property': ['@keyframes in { from { translate: 0 -40px; } } ' + PART + ' { animation: in 200ms linear; }', true],
+  'animation, scale': ['@keyframes in { from { transform: scale(0.8); } } ' + PART + ' { animation: in 200ms linear; }', true],
+  'animation, scale from 0': ['@keyframes in { from { transform: scale(0); } } ' + PART + ' { animation: in 200ms linear; }', true],
+  'animation, rotate': ['@keyframes in { from { transform: rotate(20deg); } } ' + PART + ' { animation: in 200ms linear; }', true],
+  'animation, filling both, to translate(0)': ['@keyframes in { from { transform: translateY(-40px); } to { transform: translateY(0); } } ' + PART + ' { animation: in 200ms linear both; }', true],
+  'transition with @starting-style': [PART + ' { transition: transform 200ms linear; } @starting-style { ' + PART + ' { transform: translateY(-40px); } }', true],
+  'transition of all with @starting-style': [PART + ' { transition: all 200ms linear; } @starting-style { ' + PART + ' { transform: translateY(-40px); opacity: 0; } }', true],
+  'will-change: transform': [PART + ' { will-change: transform; }', true],
+  'filter': [PART + ' { filter: drop-shadow(0 2px 4px black); }', true],
+  'backdrop-filter': [PART + ' { backdrop-filter: blur(2px); }', true],
+  'contain: layout': [PART + ' { contain: layout; }', true],
+  'contain: paint': [PART + ' { contain: paint; }', true],
+  'container-type: inline-size': [PART + ' { container-type: inline-size; }', true],
+  'perspective': [PART + ' { perspective: 400px; }', true],
+  'overflow: hidden': [PART + ' { overflow: hidden; }', true],
+  'transform: translateY(8px), kept': [PART + ' { transform: translateY(8px); }', false],
+  'transform: scale(0.9), kept': [PART + ' { transform: scale(0.9); }', false],
+};
+
+type Options = { bar?: string; results?: number; css?: string; docked?: boolean; inside?: string };
+function build({ bar = 'top: 400px; left: 400px', results = 3, css = '', docked = true, inside = '' }: Options = {}) {
+  document.body.innerHTML = '<style>body { margin: 0; } html { overflow-x: clip; } mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } ' + PART + ' { position-anchor: --s; } ' + css + '</style><div class="bar" style="position: absolute; ' + bar + '"><mx-search-bar>Search</mx-search-bar></div><mx-search-view' + (docked ? ' layout="docked"' : '') + ' placeholder="Search">' + inside + '<p style="margin: 0; height: 56px">Result</p>'.repeat(results) + '</mx-search-view><div style="height: 4000px"></div>';
+  const view = document.querySelector('mx-search-view')!;
+  return { view, dialog: part(view) as HTMLDialogElement, header: part(view, '.header'), host: document.querySelector<HTMLElement>('.bar')!, bar: part(document.querySelector('mx-search-bar')!) };
+}
+type Built = ReturnType<typeof build>;
+async function clean() {
+  const v = document.querySelector('mx-search-view'); if (v && part(v).matches('[open]')) v.close();
+  document.body.innerHTML = ''; document.documentElement.removeAttribute('style'); document.documentElement.removeAttribute('dir');
+  scrollTo({ left: 0, top: 0, behavior: 'instant' }); await nextPaint();
+}
+/** The drawn header against the bar. */
+const drawn = ({ header, bar }: Built, zoom = 1) => {
+  const h = header.getBoundingClientRect(); const b = bar.getBoundingClientRect();
+  return [h.left + h.width / 2 - (b.left + b.width / 2), h.top - Math.max(0, Math.min(b.top, innerHeight - 240 * zoom))] as const;
+};
+const say = (d: readonly number[]) => (d.every((v) => Math.abs(v) < 0.1) ? 'ok' : 'OFF by ' + d.map(n).join(','));
+
+it('P the place, with each style', async () => {
+  for (const dir of ['ltr', 'rtl']) for (const [name, [css, settles]] of Object.entries(STYLES)) {
+    document.documentElement.dir = dir;
+    // A kept transform moves the drawn box, so its layout place is read with the transform taken away.
+    const read = async (b: Built) => { if (settles) return say(drawn(b)); const before = b.header.getBoundingClientRect(); b.dialog.style.setProperty('transform', 'none', 'important'); const r = say(drawn(b)); const after = b.header.getBoundingClientRect(); b.dialog.style.removeProperty('transform'); return r + ' (drawn ' + n(before.left + before.width / 2 - after.left - after.width / 2) + ',' + n(before.top - after.top) + ' from it)'; };
+    const out: string[] = [];
+    const b = build({ css }); await nextPaint();
+    b.view.showModal(); await wait(350); out.push('opened ' + await read(b));
+    b.host.style.top = '300px'; dispatchEvent(new Event('resize')); await wait(350); out.push('resize ' + await read(b));
+    scrollTo(0, 150); await nextPaint(); b.view.removeAttribute('layout'); await nextPaint(); b.view.setAttribute('layout', 'docked'); await wait(350); out.push('docked again ' + await read(b));
+    b.view.close(); await wait(50); scrollTo(0, 90); await nextPaint(); b.view.showModal(); await wait(350); out.push('opened again ' + await read(b));
+    b.view.close(); await wait(50); b.view.showModal(); await wait(90); b.host.style.top = '260px'; dispatchEvent(new Event('resize')); await wait(350); out.push('a resize during it ' + await read(b));
+    b.view.close(); await wait(50); scrollTo(0, 2000); await nextPaint(); b.view.showModal(); await wait(350); out.push('scrolled out ' + await read(b) + (scrollY === 2000 ? '' : ' PAGE SCROLLED'));
+    lines.push('P | ' + dir + ' | ' + name + ' | ' + out.join(' | ')); await clean();
+  }
+}, 600_000);
+
+it('Z with a CSS zoom', async () => {
+  for (const z of [0.67, 1.25]) for (const where of ['html', 'view']) for (const [name, [css, settles]] of Object.entries(STYLES)) {
+    if (!settles) continue;
+    const b = build({ css, bar: 'top: 100px; left: 400px', results: 30 });
+    (where === 'html' ? document.documentElement : b.view).style.setProperty('zoom', String(z)); await nextPaint();
+    b.view.showModal(); await wait(350); const d = b.dialog.getBoundingClientRect(); const want = (innerHeight * 2) / 3;
+    const r = say([...drawn(b, z), d.height - Math.max(240 * z, Math.min(want, innerHeight - d.top))]);
+    lines.push('Z | ' + z + ' on ' + where + ' | ' + name + ' | ' + r); document.documentElement.style.removeProperty('zoom'); await clean();
+  }
+}, 600_000);
+
+it('T at once', async () => {
+  for (const [name, [css]] of Object.entries(STYLES)) {
+    if (/anim|trans/.test(name)) continue;
+    const b = build({ css }); await nextPaint(); b.view.showModal(); await nextPaint(); b.view.close(); await nextPaint(); scrollTo(0, 250); await nextPaint();
+    b.view.showModal(); const opened = say(drawn(b)); await nextPaint(); await nextPaint();
+    b.view.removeAttribute('layout'); scrollTo(0, 100); b.view.setAttribute('layout', 'docked');
+    lines.push('T | ' + name + ' | opened again after a scroll, as showModal() returns ' + opened + ' | docked in the task of a scroll ' + say(drawn(b))); await clean();
+  }
+}, 60_000);
+
+it('S what else a read does', async () => {
+  const b = build({ inside: '<button popovertarget="p">p</button><div id="p" popover>page popover</div>' });
+  const seen: string[] = []; const from = (e: Event) => seen.push(e.type + ' at ' + (e.target as Element).localName);
+  for (const t of ['toggle', 'beforetoggle', 'close', 'cancel', 'focusin', 'focusout', 'blur']) { document.addEventListener(t, from, true); b.view.addEventListener(t, () => seen.push('host ' + t)); }
+  await nextPaint(); b.view.showModal(); await nextPaint(); await nextPaint();
+  lines.push('S | events at an opening: ' + (seen.join(', ') || 'none')); seen.length = 0;
+  const field = part(b.view, '.field') as HTMLInputElement; await userEvent.keyboard('abc'); field.setSelectionRange(1, 2);
+  dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint(); await nextPaint();
+  lines.push('S | events at a resize: ' + (seen.join(', ') || 'none') + ' | focus in the field ' + (b.view.shadowRoot!.activeElement === field) + ' | selection ' + field.selectionStart + '-' + field.selectionEnd);
+  const p = document.querySelector<HTMLElement>('#p')!; p.showPopover(); dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint(); await nextPaint();
+  lines.push('S | a page popover in the view stays open over a resize: ' + p.matches(':popover-open')); p.hidePopover(); seen.length = 0;
+  await userEvent.keyboard('{Escape}'); await wait(100); lines.push('S | one Escape after the reads: open ' + b.dialog.open + ', ' + seen.filter((s) => s.startsWith('host')).join(', '));
+  b.view.showModal(); await nextPaint(); dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint(); await userEvent.click(document.documentElement, { position: { x: 20, y: 700 }, force: true }).catch(() => {}); await wait(100);
+  lines.push('S | a click on the scrim after a read: open ' + b.dialog.open); if (b.dialog.open) b.view.close();
+  errors.length = 0;
+  b.view.showModal(); b.view.remove(); await nextPaint(); await nextPaint(); let threw = 'no'; try { b.view.removeAttribute('layout'); b.view.setAttribute('layout', 'docked'); } catch (e) { threw = String(e); } await nextPaint(); await nextPaint();
+  lines.push('S | removed in the task of the opening, then docked | threw ' + threw + ' | errors ' + (errors.join(', ') || 'none'));
+  await clean();
+  const c = build(); await nextPaint(); c.view.hidden = true; errors.length = 0; c.view.showModal(); await nextPaint(); await nextPaint(); c.view.hidden = false; dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint();
+  lines.push('S | opened while hidden, shown, then a resize ' + say(drawn(c)) + ' | errors ' + (errors.join(', ') || 'none'));
+  const before = say(drawn(c)); c.view.hidden = true; await nextPaint(); dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint(); c.view.hidden = false; await nextPaint();
+  lines.push('S | hidden over a resize and shown ' + before + ', ' + say(drawn(c)));
+  const a = part(c.view, '.anchor'); lines.push('S | the measured element has a box between reads: ' + (a.getClientRects().length > 0));
+  await clean();
+}, 60_000);
+
+it('C currentCSSZoom', async () => {
+  const b = build(); document.documentElement.style.setProperty('zoom', '1.25'); b.view.showModal(); await nextPaint();
+  lines.push('C | Element.prototype has currentCSSZoom: ' + ('currentCSSZoom' in Element.prototype) + ' | the dialog\'s under a zoom of 1.25: ' + String(b.dialog.currentCSSZoom) + ' | the body\'s: ' + String(document.body.currentCSSZoom)); await clean();
+});
+
+it('prints', () => { console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });

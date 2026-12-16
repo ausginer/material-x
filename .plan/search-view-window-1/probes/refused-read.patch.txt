@@ -1,0 +1,19 @@
+diff --git a/packages/material-x/src/search/search-view.ts b/packages/material-x/src/search/search-view.ts
+index 046b8cbd5..3f51a3eb3 100644
+--- a/packages/material-x/src/search/search-view.ts
++++ b/packages/material-x/src/search/search-view.ts
+@@ -164,9 +164,13 @@ export default class SearchView extends SearchViewConstructor {
+         return;
+       }
+ 
+-      anchor.showPopover();
++      anchor.style.display = 'block';
++      try {
++        anchor.showPopover();
++      } catch {}
+       const { top, left, width } = anchor.getBoundingClientRect();
+       anchor.hidePopover();
++      anchor.style.display = '';
+ 
+       // The read is in the window's pixels, and a CSS `zoom` multiplies the
+       // dialog's lengths. The sheet makes the element 100px wide, so its width

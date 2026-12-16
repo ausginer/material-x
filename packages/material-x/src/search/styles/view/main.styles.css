@@ -3,7 +3,8 @@
  * the results, which scroll while the header stays. Full-screen, the view
  * fills the window and the bar sits in the middle of the header. Docked, the
  * header covers the page's anchor, centred on it, and widens on each side by
- * the bar's margin less the view's.
+ * the bar's margin less the view's. Where the window has no room there, the
+ * view moves no further than it needs to be whole in the window.
  */
 :host {
   --_shape-full: calc(var(--_height) / 2);
@@ -147,17 +148,65 @@
       var(--_docked-container-max-width)
     );
 
+    --_docked-max-top: calc(100% - var(--_docked-container-min-height));
+
     inset: auto;
-    inset-block-start: anchor(top);
+    /*
+     * The view reads the anchor's place into `--_anchor-top` and
+     * `--_anchor-center`. `anchor()` places the view until the first read.
+     */
+    inset-block-start: clamp(
+      0px,
+      var(--_anchor-top, anchor(top)),
+      var(--_docked-max-top)
+    );
     /*
      * A physical inset from the anchor's centre places the view in either
      * direction. Firefox places a right-to-left `justify-self: anchor-center`
      * box off the window.
      */
-    left: calc(anchor(center) - var(--_docked-inline-size) / 2);
+    left: clamp(
+      0px,
+      var(--_anchor-center, anchor(center)) - var(--_docked-inline-size) / 2,
+      100% - var(--_docked-inline-size)
+    );
     inline-size: var(--_docked-inline-size);
     min-block-size: var(--_docked-container-min-height);
-    max-block-size: calc(100dvh * 2 / 3);
+    /*
+     * Two thirds of the window, or the room below the view's top where that is
+     * less. The division is outside `min()`, because two thirds of the window
+     * can be rounded down inside it. The percentage is of the window, and a CSS
+     * `zoom` doesn't multiply it, as it does `dvh`.
+     */
+    max-block-size: calc(
+      min(
+          200%,
+          (100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))) *
+            3
+        ) /
+        3
+    );
+  }
+
+  /*
+   * Lies on the centre of the anchor's top, for the view to read. It has a box
+   * only during a read, so it is never painted. Its width in the window, over
+   * the 100px here, is the dialog's CSS `zoom`. It is a popover, so it is in
+   * the top layer, where the page's transform, filter or containment of the
+   * dialog doesn't place it. The browser's insets, margin, padding and border
+   * of a popover would move its box.
+   */
+  .anchor {
+    position: fixed;
+    position-anchor: inherit;
+    inset: auto;
+    top: anchor(top);
+    left: anchor(center);
+    inline-size: 100px;
+    block-size: 1px;
+    margin: 0;
+    padding: 0;
+    border: 0;
   }
 
   .host::backdrop {
@@ -201,7 +250,10 @@
  * declaration of the element stands above the layer (#217). */
 @layer {
   :host {
+    --_anchor-center: initial;
+    --_anchor-top: initial;
     --_docked-inline-size: initial;
+    --_docked-max-top: initial;
     --_height: initial;
     --_shape: initial;
   }

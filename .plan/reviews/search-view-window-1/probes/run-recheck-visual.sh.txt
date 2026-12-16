@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# #770 recheck: the two docked visual rows against the committed images, in Chromium with subpixel text as on GitHub's runner. run-visual.sh, from slot d.
+set -uo pipefail
+S=${1:?a scratch directory}
+W=/workspaces/worktrees/d
+pkg="${W:?}/packages/material-x"
+ts="${pkg:?}/src/search/search-view.ts"
+vis=packages/material-x/tests/search/search.visual.browser.test.ts
+cd "${pkg:?}"
+cp "${W:?}/.plan/search-view-window-1/probes/docked-visual-scroll.fonts.conf.txt" "${S:?}/fonts.conf"
+restore() { git -C "${W:?}" checkout -q HEAD -- packages/material-x/src/search "$vis"; }
+trap restore EXIT
+run() { echo "### $1"; MX_TEST_VISUAL=1 FONTCONFIG_FILE="${S:?}/fonts.conf" MX_TEST_ENGINES=chromium aube exec vitest run -c vitest.config.ts --project visual --reporter=verbose tests/search/search.visual.browser.test.ts 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | grep -E '^ +(✓|×) |pixels|^ +Tests ' | sed -E 's/ [0-9]+ms$//' | sort -u; restore; }
+run "head, its fixture"
+git -C "${W:?}" checkout -q 325b52aae -- packages/material-x/src/search; run "src/search as at origin/main, 325b52aae, with the branch's fixture"
+git -C "${W:?}" checkout -q 325b52aae -- "$vis"; run "head, with main's fixture"
+sed -i 's|\x27--_anchor-top\x27, \x60\x24{top / zoom}px\x60|\x27--_anchor-top\x27, \x60\x24{top / zoom + 1}px\x60|' "$ts"; git -C "${W:?}" diff --stat -- packages/material-x/src/search; run "head, the view 1px too low"
+git -C "${W:?}" status --short

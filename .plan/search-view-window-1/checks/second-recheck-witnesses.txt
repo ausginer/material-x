@@ -1,0 +1,260 @@
+Readings of the view's rows at each mutation of src/search, after the second recheck's findings, for #770 r6.
+Read 2026-12-16 in slot d, with the implementation and the rows of d7b6978d9, over df989747e, the merge of origin/main at a1a4504b2.
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --reporter=verbose tests/search/search-view-window.browser.test.ts tests/search/search-view.spec.browser.test.ts
+Engines: Playwright's Chromium, Firefox and WebKit, headless, on Linux, one at a time.
+"as at 234d0e9b5" is src/search at that commit, the head that the second recheck read. The others change the files as follows.
+
+- a refused read is left to the next frames
+    in search-view.ts: "      anchor.style.display = 'block';\n      try {\n        anchor.showPopover();\n      } catch {}\n"
+      becomes "      try {\n        anchor.showPopover();\n      } catch {\n        return;\n      }\n"
+    in search-view.ts: "      anchor.style.display = '';\n"
+      becomes ""
+- the popover is kept shown, with a box only during a read
+    in search-view.ts: "      anchor.hidePopover();\n      anchor.style.display = '';\n"
+      becomes "      anchor.style.display = '';\n"
+    in search-view.ts: "        // Nothing is painted between the event"
+      becomes "        try {\n          anchor.showPopover();\n        } catch {}\n        // Nothing is painted between the event"
+    in main.styles.css: "  .anchor {\n    position: fixed;"
+      becomes "  .anchor {\n    display: none;\n    position: fixed;"
+- an auto popover
+    in search-view.tpl.html: "popover=\"manual\""
+      becomes "popover"
+- a refused element gets no box
+    in search-view.ts: "      anchor.style.display = 'block';\n"
+      becomes ""
+- the measured element is not a popover
+    in search-view.tpl.html: " popover=\"manual\""
+      becomes " style=\"display: none\""
+    in search-view.ts: "      try {\n        anchor.showPopover();\n      } catch {}\n"
+      becomes ""
+    in search-view.ts: "      anchor.hidePopover();\n      anchor.style.display = '';\n"
+      becomes "      anchor.style.display = 'none';\n"
+- the element keeps its box between reads
+    in search-view.ts: "      anchor.hidePopover();\n      anchor.style.display = '';\n"
+      becomes ""
+- a removed view is read
+    in search-view.ts: "!dialog.checkVisibility()"
+      becomes "!(dialog.checkVisibility() || (dialog.open && !dialog.isConnected))"
+
+### chromium | unmutated
+ Test Files  2 passed (2)
+      Tests  176 passed (176)
+
+### chromium | src/search as at 234d0e9b5
+ × tests/search/search-view-window.browser.test.ts:548 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:559 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns at the focus that Escape returns
+ × tests/search/search-view-window.browser.test.ts:580 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:600 > mx-search-view docked while a popover of the page opens or closes > should cover the place that the page gives its anchor right after showModal() in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:611 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place by the second frame with a filter, when it opens in a beforetoggle listener
+AssertionError: expected [] to deeply equal [ 150, 600 ]
+AssertionError: expected [ 1, [ 400, 600 ] ] to deeply equal [ +0, [ 150, 600 ] ]
+AssertionError: expected [ 400, 600 ] to deeply equal [ 250, 600 ]
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+InvalidStateError: Failed to execute 'showPopover' on 'HTMLElement': Invalid to show a popover during another show operation
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 171 passed (176)
+     Errors  4 errors
+
+### chromium | a refused read is left to the next frames
+ × tests/search/search-view-window.browser.test.ts:548 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:559 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns at the focus that Escape returns
+ × tests/search/search-view-window.browser.test.ts:580 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+AssertionError: expected [ +0, [ 400, 600 ] ] to deeply equal [ +0, [ 150, 600 ] ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 173 passed (176)
+
+### chromium | the popover is kept shown, with a box only during a read
+ × tests/search/search-view-window.browser.test.ts:637 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+AssertionError: expected [ +0, 212 ] to deeply equal [ 150, 500 ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed (176)
+
+### chromium | an auto popover
+ × tests/search/search-view-window.browser.test.ts:625 > mx-search-view docked while a popover of the page opens or closes > should leave an auto popover in it open at a resize
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed (176)
+
+### chromium | a refused element gets no box
+ × tests/search/search-view-window.browser.test.ts:548 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:559 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns at the focus that Escape returns
+ × tests/search/search-view-window.browser.test.ts:580 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener
+AssertionError: expected [ +0, 212 ] to deeply equal [ 150, 600 ]
+AssertionError: expected [ +0, [ +0, 212 ] ] to deeply equal [ +0, [ 150, 600 ] ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 173 passed (176)
+
+### chromium | the measured element is not a popover
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ × tests/search/search-view-window.browser.test.ts:611 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place by the second frame with a filter, when it opens in a beforetoggle listener
+AssertionError: expected [ 1, +0, 212 ] to deeply equal [ 1, 100, 600 ]
+AssertionError: expected [ 1, 309.65625, 363.578125 ] to deeply equal [ 1, 100, 600 ]
+AssertionError: expected [ 100, 212 ] to deeply equal [ 100, 600 ]
+AssertionError: expected [ 100, 212 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 400, 212 ] to deeply equal [ 150, 600 ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 171 passed (176)
+
+### chromium | the element keeps its box between reads
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed (176)
+
+### chromium | a removed view is read
+ × tests/search/search-view-window.browser.test.ts:369 > mx-search-view docked again while it is open > should not read its place in the next frames when the page removes it in the task that opened it
+AssertionError: expected "showPopover" to not be called at all, but actually been called 2 times
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed (176)
+
+### firefox | unmutated
+ Test Files  2 passed (2)
+      Tests  176 passed (176)
+
+### firefox | src/search as at 234d0e9b5
+ × tests/search/search-view-window.browser.test.ts:548 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:559 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns at the focus that Escape returns
+ × tests/search/search-view-window.browser.test.ts:580 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:600 > mx-search-view docked while a popover of the page opens or closes > should cover the place that the page gives its anchor right after showModal() in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:611 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place by the second frame with a filter, when it opens in a beforetoggle listener
+AssertionError: expected [] to deeply equal [ 150, 600 ]
+AssertionError: expected [ 1, [ 400, 600 ] ] to deeply equal [ +0, [ 150, 600 ] ]
+AssertionError: expected [ 400, 600 ] to deeply equal [ 250, 600 ]
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+InvalidStateError: HTMLElement.showPopover: Cannot show a popover during the show or hide of another popover.
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 171 passed (176)
+     Errors  4 errors
+
+### firefox | a refused read is left to the next frames
+ × tests/search/search-view-window.browser.test.ts:548 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:559 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns at the focus that Escape returns
+ × tests/search/search-view-window.browser.test.ts:580 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+AssertionError: expected [ +0, [ 400, 600 ] ] to deeply equal [ +0, [ 150, 600 ] ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 173 passed (176)
+
+### firefox | the popover is kept shown, with a box only during a read
+ × tests/search/search-view-window.browser.test.ts:637 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+AssertionError: expected [ 150, 212 ] to deeply equal [ 150, 500 ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed (176)
+
+### firefox | an auto popover
+ × tests/search/search-view-window.browser.test.ts:625 > mx-search-view docked while a popover of the page opens or closes > should leave an auto popover in it open at a resize
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed (176)
+
+### firefox | a refused element gets no box
+ × tests/search/search-view-window.browser.test.ts:548 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:559 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns at the focus that Escape returns
+ × tests/search/search-view-window.browser.test.ts:580 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener
+AssertionError: expected [ 24, 236 ] to deeply equal [ 150, 600 ]
+AssertionError: expected [ +0, [ 24, 236 ] ] to deeply equal [ +0, [ 150, 600 ] ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 173 passed (176)
+
+### firefox | the measured element is not a popover
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ × tests/search/search-view-window.browser.test.ts:611 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place by the second frame with a filter, when it opens in a beforetoggle listener
+AssertionError: expected [ 1, +0, 212 ] to deeply equal [ 1, 100, 600 ]
+AssertionError: expected [ 1, 309.683349609375, …(1) ] to deeply equal [ 1, 100, 600 ]
+AssertionError: expected [ 100, 212 ] to deeply equal [ 100, 600 ]
+AssertionError: expected [ 100, 212 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 400, 212 ] to deeply equal [ 150, 600 ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 171 passed (176)
+
+### firefox | the element keeps its box between reads
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed (176)
+
+### firefox | a removed view is read
+ × tests/search/search-view-window.browser.test.ts:369 > mx-search-view docked again while it is open > should not read its place in the next frames when the page removes it in the task that opened it
+AssertionError: expected "showPopover" to not be called at all, but actually been called 2 times
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 175 passed (176)
+
+### webkit | unmutated
+ Test Files  2 passed (2)
+      Tests  175 passed | 1 skipped (176)
+
+### webkit | src/search as at 234d0e9b5
+ × tests/search/search-view-window.browser.test.ts:548 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:559 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns at the focus that Escape returns
+ × tests/search/search-view-window.browser.test.ts:580 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:600 > mx-search-view docked while a popover of the page opens or closes > should cover the place that the page gives its anchor right after showModal() in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:611 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place by the second frame with a filter, when it opens in a beforetoggle listener
+AssertionError: expected [] to deeply equal [ 150, 600 ]
+AssertionError: expected [ 1, [ 400, 600 ] ] to deeply equal [ +0, [ 150, 600 ] ]
+AssertionError: expected [ 400, 600 ] to deeply equal [ 250, 600 ]
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+InvalidStateError: Cannot show a popover while a popover is being shown or hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 170 passed | 1 skipped (176)
+     Errors  4 errors
+
+### webkit | a refused read is left to the next frames
+ × tests/search/search-view-window.browser.test.ts:548 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:559 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns at the focus that Escape returns
+ × tests/search/search-view-window.browser.test.ts:580 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener
+AssertionError: expected [ 400, 600 ] to deeply equal [ 150, 600 ]
+AssertionError: expected [ +0, [ 400, 600 ] ] to deeply equal [ +0, [ 150, 600 ] ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 172 passed | 1 skipped (176)
+
+### webkit | the popover is kept shown, with a box only during a read
+ × tests/search/search-view-window.browser.test.ts:637 > mx-search-view docked in a modal dialog that the page opens later > should cover the anchor’s top, centred on it
+AssertionError: expected [ 150, 212 ] to deeply equal [ 150, 500 ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 174 passed | 1 skipped (176)
+
+### webkit | an auto popover
+ × tests/search/search-view-window.browser.test.ts:625 > mx-search-view docked while a popover of the page opens or closes > should leave an auto popover in it open at a resize
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 174 passed | 1 skipped (176)
+
+### webkit | a refused element gets no box
+ × tests/search/search-view-window.browser.test.ts:548 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns in a beforetoggle listener
+ × tests/search/search-view-window.browser.test.ts:559 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place as showModal() returns at the focus that Escape returns
+ × tests/search/search-view-window.browser.test.ts:580 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place at once, with no error, when layout docks it again in a beforetoggle listener
+AssertionError: expected [ 24, 236 ] to deeply equal [ 150, 600 ]
+AssertionError: expected [ +0, [ 24, 236 ] ] to deeply equal [ +0, [ 150, 600 ] ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 172 passed | 1 skipped (176)
+
+### webkit | the measured element is not a popover
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ × tests/search/search-view-window.browser.test.ts:611 > mx-search-view docked while a popover of the page opens or closes > should cover the anchor’s new place by the second frame with a filter, when it opens in a beforetoggle listener
+AssertionError: expected [ 1, 280, 1068 ] to deeply equal [ 1, 100, 600 ]
+AssertionError: expected [ 1, 480, 1068 ] to deeply equal [ 1, 100, 600 ]
+AssertionError: expected [ 400, 1068 ] to deeply equal [ 100, 600 ]
+AssertionError: expected [ 480, 1068 ] to deeply equal [ 200, 300 ]
+AssertionError: expected [ 480, 1068 ] to deeply equal [ 150, 600 ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 170 passed | 1 skipped (176)
+
+### webkit | the element keeps its box between reads
+ Test Files  2 passed (2)
+      Tests  175 passed | 1 skipped (176)
+
+### webkit | a removed view is read
+ × tests/search/search-view-window.browser.test.ts:369 > mx-search-view docked again while it is open > should not read its place in the next frames when the page removes it in the task that opened it
+AssertionError: expected "showPopover" to not be called at all, but actually been called 2 times
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 174 passed | 1 skipped (176)

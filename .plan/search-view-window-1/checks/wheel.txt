@@ -1,0 +1,42 @@
+Readings of a real wheel over an open docked view's results, as shipped, for #770.
+Read 2026-12-15 at d6ff2dd99, which is origin/main, with the package's source unchanged.
+The probe is ../probes/wheel.browser.test.ts.txt. It was copied to packages/material-x/tests/search/ and run once per engine with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. The window is 1280x720 unless a line says otherwise.
+The bar is at 300 in the page. In Chromium and WebKit the first wheel also has the driver scroll the page by 60px, to bring the results into view.
+
+== chromium
+# Chrome/158.0.0.0 Safari/537.36
+open: results at 0 of 250, page at 0, view top 300
+wheel 1 by 100 over the results: results at 100 of 250, page at 60, view top 240
+wheel 2 by 100 over the results: results at 200 of 250, page at 60, view top 240
+wheel 3 by 100 over the results: results at 250 of 250, page at 60, view top 240
+wheel 4 by 100 over the results: results at 250 of 250, page at 160, view top 140
+wheel 5 by 100 over the results: results at 250 of 250, page at 260, view top 40
+wheel 6 by 100 over the results: results at 250 of 250, page at 360, view top -60
+wheel 7 by 100 over the results: results at 250 of 250, page at 458, view top -158
+wheel 8 by 100 over the results: results at 250 of 250, page at 458, view top -158
+
+== firefox
+# Firefox/159.0
+open: results at 0 of 250, page at 0, view top 300
+wheel 1 by 100 over the results: results at 100 of 250, page at 0, view top 300
+wheel 2 by 100 over the results: results at 200 of 250, page at 0, view top 300
+wheel 3 by 100 over the results: results at 250 of 250, page at 0, view top 300
+wheel 4 by 100 over the results: results at 250 of 250, page at 0, view top 300
+wheel 5 by 100 over the results: results at 250 of 250, page at 100, view top 200
+wheel 6 by 100 over the results: results at 250 of 250, page at 200, view top 100
+wheel 7 by 100 over the results: results at 250 of 250, page at 300, view top 0
+wheel 8 by 100 over the results: results at 250 of 250, page at 400, view top -100
+
+== webkit
+# Version/27.2 Safari/605.1.15
+open: results at 0 of 250, page at 0, view top 300
+wheel 1 by 100 over the results: results at 100 of 250, page at 60, view top 240
+wheel 2 by 100 over the results: results at 200 of 250, page at 60, view top 240
+wheel 3 by 100 over the results: results at 250 of 250, page at 60, view top 240
+wheel 4 by 100 over the results: results at 250 of 250, page at 83, view top 217
+wheel 5 by 100 over the results: results at 250 of 250, page at 101, view top 199
+wheel 6 by 100 over the results: results at 250 of 250, page at 120, view top 180
+wheel 7 by 100 over the results: results at 250 of 250, page at 139, view top 161
+wheel 8 by 100 over the results: results at 250 of 250, page at 158, view top 142

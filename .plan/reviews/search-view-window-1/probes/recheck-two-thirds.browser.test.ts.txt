@@ -1,0 +1,17 @@
+// Recheck probe for #770 r4: the docked view's two thirds of the window, with the division in three places.
+import { expect, it } from 'vitest';
+import '../../src/search/search-view.ts';
+import { page } from 'vitest/browser';
+import { nextPaint } from '../browser.ts';
+const lines: string[] = [];
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+it('F two thirds of the window', async () => {
+  for (const h of [720, 700, 800, 901]) { await page.viewport(1280, h); await nextPaint();
+  for (const [name, value] of Object.entries({ 'as shipped, the division outside min()': '', 'min(100% * 2 / 3, room)': 'min(100% * 2 / 3, 100%)', 'min(200% / 3, room)': 'min(200% / 3, 100%)', 'min(100dvh * 2 / 3, room)': 'min(100dvh * 2 / 3, 100%)', 'the sheet, min(100% * 2 / 3, 100% - clamp())': 'calc(min(100% * 2 / 3, 100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top))))', 'the sheet, min(200% / 3, 100% - clamp())': 'min(200% / 3, 100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top)))', 'the sheet, min(100dvh * 2 / 3, 100% - clamp())': 'min(100dvh * 2 / 3, 100% - clamp(0px, var(--_anchor-top, 0px), var(--_docked-max-top)))' })) {
+    document.body.innerHTML = '<style>mx-search-view::part(impl) { top: 0 !important; left: 0 !important; width: 400px !important; ' + (value ? 'max-block-size: ' + value + ' !important;' : '') + ' }</style><mx-search-view layout="docked" placeholder="Search"><div style="height: 2000px"></div></mx-search-view>';
+    const view = document.querySelector('mx-search-view')!; await nextPaint(); view.showModal(); await nextPaint();
+    lines.push('F | window ' + innerHeight + ', two thirds ' + (innerHeight * 2 / 3).toFixed(4) + ' | ' + name + ' | ' + view.shadowRoot!.querySelector('.host')!.getBoundingClientRect().height.toFixed(4)); view.close();
+  } }
+  await page.viewport(1280, 720);
+});
+it('prints', () => { console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });

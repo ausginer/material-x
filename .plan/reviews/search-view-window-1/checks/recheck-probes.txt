@@ -1,0 +1,509 @@
+The probes of #779's recheck. Read 2026-12-15 in slot d at c12cc75a8, one engine at a time.
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. Runner: ../probes/run-recheck.sh.txt.
+
+== ../probes/recheck-probe.browser.test.ts.txt, at the head
+"at" and the places of a bar and a header are the centre and the top, in the window's pixels.
+# Chrome/158.0.0.0 Safari/537.36
+A | 1740 cases, 0 with a fault, furthest off 0.016px
+B | opening | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+C | opened again after a scroll, read as showModal() returns | bar 600,150 | header 600,150 ok
+C | a scroll after the second frame | in place
+C | showModal() on the open view | in place
+D | after 3 removals | ArrowDown focuses a | follows a resize true | reads for one event 2 | close events 1 | reads while closed 0
+D | removed while open | dialog open true | reads 0
+D | appended again and opened | bar 600,250 | header 600,250 ok
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 212,0 OFF | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 336.86,292.34 OFF | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 212,100 OFF | after a resize event 212,100 OFF
+E | filter: drop-shadow | bar 600,100 | header 212,100 OFF | after a resize event 212,100 OFF
+E | backdrop-filter | bar 600,100 | header 212,100 OFF | after a resize event 212,100 OFF
+E | an opening transition, translate | bar 600,100 | header 212,0 OFF | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 212,0 OFF | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 212,100 OFF | after a resize event 212,100 OFF
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+# Firefox/159.0
+A | 1740 cases, 0 with a fault, furthest off 0.017px
+B | opening | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+C | opened again after a scroll, read as showModal() returns | bar 600,150 | header 600,150 ok
+C | a scroll after the second frame | in place
+C | showModal() on the open view | in place
+D | after 3 removals | ArrowDown focuses a | follows a resize true | reads for one event 2 | close events 1 | reads while closed 0
+D | removed while open | dialog open true | reads 0
+D | appended again and opened | bar 600,250 | header 600,250 ok
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 212,0 OFF | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 337.07,292.42 OFF | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 212,100 OFF | after a resize event 212,100 OFF
+E | filter: drop-shadow | bar 600,100 | header 212,100 OFF | after a resize event 212,100 OFF
+E | backdrop-filter | bar 600,100 | header 212,100 OFF | after a resize event 212,100 OFF
+E | an opening transition, translate | bar 600,100 | header 212,0 OFF | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 212,0 OFF | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 212,100 OFF | after a resize event 212,100 OFF
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+# Version/27.2 Safari/605.1.15
+A | 1740 cases, 0 with a fault, furthest off 0.016px
+B | opening | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | opening again | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | docking | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in the same task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a microtask | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a message task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a ResizeObserver | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+B | a resize | moved in a frame callback, then a task | bar 300,200 | header in the second frame 300,200, later 300,200 ok
+C | opened again after a scroll, read as showModal() returns | bar 600,150 | header 600,150 ok
+C | a scroll after the second frame | in place
+C | showModal() on the open view | in place
+D | after 3 removals | ArrowDown focuses a | follows a resize true | reads for one event 2 | close events 1 | reads while closed 0
+D | removed while open | dialog open true | reads 0
+D | appended again and opened | bar 600,250 | header 600,250 ok
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 1068,287.19 OFF | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 1068,480 OFF | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 1068,400 OFF | after a resize event 1068,480 OFF
+E | filter: drop-shadow | bar 600,100 | header 1068,400 OFF | after a resize event 1068,480 OFF
+E | backdrop-filter | bar 600,100 | header 1068,400 OFF | after a resize event 1068,480 OFF
+E | an opening transition, translate | bar 600,100 | header 1068,290.64 OFF | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 1068,286.8 OFF | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 1068,400 OFF | after a resize event 1068,480 OFF
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+
+== Its test E at two other sources of src/search: main (325b52aae), and the merge without the remediation (39a29e7ae, which is f8ff7ca4f's)
+## chromium, main
+# Chrome/158.0.0.0 Safari/537.36
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | filter: drop-shadow | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | backdrop-filter | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening transition, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  2 passed | 4 skipped (6)
+## chromium, 39a29e7ae
+# Chrome/158.0.0.0 Safari/537.36
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 388,60 OFF | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 430.39,124 OFF | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 388,100 OFF | after a resize event 212,100 OFF
+E | filter: drop-shadow | bar 600,100 | header 388,100 OFF | after a resize event 212,100 OFF
+E | backdrop-filter | bar 600,100 | header 388,100 OFF | after a resize event 212,100 OFF
+E | an opening transition, translate | bar 600,100 | header 388,60 OFF | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 388,60 OFF | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 388,100 OFF | after a resize event 212,100 OFF
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  2 passed | 4 skipped (6)
+## firefox, main
+# Firefox/159.0
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | filter: drop-shadow | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | backdrop-filter | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening transition, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  2 passed | 4 skipped (6)
+## firefox, 39a29e7ae
+# Firefox/159.0
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 388,60 OFF | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 430.4,124 OFF | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 388,100 OFF | after a resize event 212,100 OFF
+E | filter: drop-shadow | bar 600,100 | header 388,100 OFF | after a resize event 212,100 OFF
+E | backdrop-filter | bar 600,100 | header 388,100 OFF | after a resize event 212,100 OFF
+E | an opening transition, translate | bar 600,100 | header 388,60 OFF | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 388,60 OFF | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 388,100 OFF | after a resize event 212,100 OFF
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  2 passed | 4 skipped (6)
+## webkit, main
+# Version/27.2 Safari/605.1.15
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | filter: drop-shadow | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | backdrop-filter | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening transition, translate | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  2 passed | 4 skipped (6)
+## webkit, 39a29e7ae
+# Version/27.2 Safari/605.1.15
+E | nothing | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, opacity | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+E | an opening animation, translate | bar 600,100 | header 988,160 OFF | after a resize event 600,100 ok
+E | an opening animation, scale | bar 600,100 | header 910.39,204 OFF | after a resize event 600,100 ok
+E | will-change: transform | bar 600,100 | header 988,200 OFF | after a resize event 1068,300 OFF
+E | filter: drop-shadow | bar 600,100 | header 988,200 OFF | after a resize event 1068,300 OFF
+E | backdrop-filter | bar 600,100 | header 988,200 OFF | after a resize event 1068,300 OFF
+E | an opening transition, translate | bar 600,100 | header 988,160 OFF | after a resize event 600,100 ok
+E | an opening animation, the translate property | bar 600,100 | header 988,160 OFF | after a resize event 600,100 ok
+E | contain: layout | bar 600,100 | header 988,200 OFF | after a resize event 1068,300 OFF
+E | border: 1px | bar 600,100 | header 600,101 OFF | after a resize event 600,101 OFF
+E | a transition of the insets | bar 600,100 | header 600,100 ok | after a resize event 600,100 ok
+ Test Files  1 passed (1)
+      Tests  2 passed | 4 skipped (6)
+
+== ../probes/review-probe.browser.test.ts.txt, the feature proof's, at the head
+In test 1 a kept box gives the new place by now, because the test reads after two frames.
+Firefox's first run ended with a browser that didn't answer, and gave no reading. Its tests then ran in two parts.
+### the feature proof's probe, tests 1 to 9, chromium
+# Chrome/158.0.0.0 Safari/537.36
+1 | layout off and on | as shipped | header top 150 ok
+1 | layout off and on | box kept | header top 150 ok
+1 | the same, with the styles flushed between | as shipped | header top 150 ok
+1 | the same, with the styles flushed between | box kept | header top 150 ok
+1 | a resize event | as shipped | header top 150 ok
+1 | a resize event | box kept | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | as shipped | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | box kept | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | as shipped | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | box kept | header top 150 ok
+1 | closed, scrolled and opened again | as shipped | header top 150 ok
+1 | closed, scrolled and opened again | box kept | header top 150 ok
+1 | a resize event a frame later | as shipped | header top 150 ok
+1 | a resize event a frame later | box kept | header top 150 ok
+2 | 792 cases, 0 with a fault
+3 | over the results | page at 750, results at 310 | view in place
+3 | over the scrim | page at 750, results at 310 | view in place
+4 | zoom 1 on html | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on html | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on body | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on body | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on the view | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the view | bar 100,100,500,156 | header 30,100,570,184 | dialog 30,100,570,460 whole
+4 | zoom 1 on the bar | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the bar | bar 150,150,750,234 | header 138,150,762,206 | dialog 138,150,762,390 whole
+5 | a media query in the sheet | bar centre 400, header centre 400 ok
+5 | a matchMedia listener | bar centre 400, header centre 400 ok
+5 | a later resize listener | bar centre 400, header centre 400 ok
+5 | a ResizeObserver | bar centre 400, header centre 400 ok
+6 | to 900 | layout docked | bar 250,150,650,206 | header 238,150,662,206 whole
+6 | to 500 | layout null | bar 50,150,450,206 | header 12,8,488,64 whole
+6 | to 1100 | layout docked | bar 350,150,750,206 | header 338,150,762,206 whole
+7 | ltr | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1280x720 | dialog 0,100,360,580
+7 | ltr | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1280x720 | dialog 920,100,1280,580
+7 | ltr | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1280x720 | dialog 270,480,630,720
+7 | rtl | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1280x720 | dialog 0,100,360,580
+7 | rtl | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1280x720 | dialog 920,100,1280,580
+7 | rtl | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1280x720 | dialog 270,480,630,720
+8 | fixed app bar | opened: bar 600,4 header 600,4 | scrolled: bar 600,4 header 600,4 | resized: bar 600,4 header 600,4
+8 | sticky app bar | opened: bar 624,124 header 624,124 | scrolled: bar 624,4 header 624,124 | resized: bar 624,4 header 624,4
+8 | a scrolled pane | opened: bar 500,270 header 500,270 | scrolled: bar 500,120 header 500,270 | resized: bar 500,120 header 500,120
+8 | a modal dialog | opened: bar 350,110 header 350,110 | scrolled: bar 350,110 header 350,110 | resized: bar 350,110 header 350,110
+8 | a page scrolled sideways | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+8 | a smooth scroll | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+9 | the rail first | bar centre 448, header centre 448 ok
+9 | the view first | bar centre 448, header centre 448 ok
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+### the feature proof's probe, firefox, all but test 2
+# Firefox/159.0
+1 | layout off and on | as shipped | header top 150 ok
+1 | layout off and on | box kept | header top 150 ok
+1 | the same, with the styles flushed between | as shipped | header top 150 ok
+1 | the same, with the styles flushed between | box kept | header top 150 ok
+1 | a resize event | as shipped | header top 150 ok
+1 | a resize event | box kept | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | as shipped | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | box kept | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | as shipped | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | box kept | header top 150 ok
+1 | closed, scrolled and opened again | as shipped | header top 150 ok
+1 | closed, scrolled and opened again | box kept | header top 150 ok
+1 | a resize event a frame later | as shipped | header top 150 ok
+1 | a resize event a frame later | box kept | header top 150 ok
+3 | over the results | page at 600, results at 310 | view in place
+3 | over the scrim | page at 1200, results at 0 | view in place
+4 | zoom 1 on html | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on html | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on body | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on body | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on the view | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the view | bar 100,100,500,156 | header 30,100,570,184 | dialog 30,100,570,460 whole
+4 | zoom 1 on the bar | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the bar | bar 150,150,750,234 | header 138,150,762,206 | dialog 138,150,762,390 whole
+5 | a media query in the sheet | bar centre 400, header centre 400 ok
+5 | a matchMedia listener | bar centre 400, header centre 400 ok
+5 | a later resize listener | bar centre 400, header centre 400 ok
+5 | a ResizeObserver | bar centre 400, header centre 400 ok
+6 | to 900 | layout docked | bar 250,150,650,206 | header 238,150,662,206 whole
+6 | to 500 | layout null | bar 50,150,450,206 | header 12,8,488,64 whole
+6 | to 1100 | layout docked | bar 350,150,750,206 | header 338,150,762,206 whole
+7 | ltr | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1280x720 | dialog 0,100,360,580
+7 | ltr | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1280x720 | dialog 920,100,1280,580
+7 | ltr | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1280x720 | dialog 270,480,630,720
+7 | rtl | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1280x720 | dialog 0,100,360,580
+7 | rtl | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1280x720 | dialog 920,100,1280,580
+7 | rtl | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1280x720 | dialog 270,480,630,720
+8 | fixed app bar | opened: bar 600,4 header 600,4 | scrolled: bar 600,4 header 600,4 | resized: bar 600,4 header 600,4
+8 | sticky app bar | opened: bar 624,124 header 624,124 | scrolled: bar 624,4 header 624,124 | resized: bar 624,4 header 624,4
+8 | a scrolled pane | opened: bar 500,270 header 500,270 | scrolled: bar 500,120 header 500,270 | resized: bar 500,120 header 500,120
+8 | a modal dialog | opened: bar 350,110 header 350,110 | scrolled: bar 350,110 header 350,110 | resized: bar 350,110 header 350,110
+8 | a page scrolled sideways | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+8 | a smooth scroll | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+9 | the rail first | bar centre 448, header centre 448 ok
+9 | the view first | bar centre 448, header centre 448 ok
+ Test Files  1 passed (1)
+      Tests  9 passed | 1 skipped (10)
+### the feature proof's probe, firefox, test 2
+# Firefox/159.0
+2 | 792 cases, 0 with a fault
+ Test Files  1 passed (1)
+      Tests  2 passed | 8 skipped (10)
+### the feature proof's probe, tests 1 to 9, webkit
+# Version/27.2 Safari/605.1.15
+1 | layout off and on | as shipped | header top 150 ok
+1 | layout off and on | box kept | header top 150 ok
+1 | the same, with the styles flushed between | as shipped | header top 150 ok
+1 | the same, with the styles flushed between | box kept | header top 150 ok
+1 | a resize event | as shipped | header top 150 ok
+1 | a resize event | box kept | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | as shipped | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | box kept | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | as shipped | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | box kept | header top 150 ok
+1 | closed, scrolled and opened again | as shipped | header top 150 ok
+1 | closed, scrolled and opened again | box kept | header top 150 ok
+1 | a resize event a frame later | as shipped | header top 150 ok
+1 | a resize event a frame later | box kept | header top 150 ok
+2 | 792 cases, 0 with a fault
+3 | over the results | page at 750, results at 310 | view in place
+3 | over the scrim | page at 750, results at 310 | view in place
+4 | zoom 1 on html | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on html | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on body | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on body | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on the view | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the view | bar 100,100,500,156 | header 30,100,570,184 | dialog 30,100,570,460 whole
+4 | zoom 1 on the bar | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the bar | bar 150,150,750,234 | header 138,150,762,206 | dialog 138,150,762,390 whole
+5 | a media query in the sheet | bar centre 400, header centre 400 ok
+5 | a matchMedia listener | bar centre 400, header centre 400 ok
+5 | a later resize listener | bar centre 400, header centre 400 ok
+5 | a ResizeObserver | bar centre 400, header centre 400 ok
+6 | to 900 | layout docked | bar 250,150,650,206 | header 238,150,662,206 whole
+6 | to 500 | layout null | bar 50,150,450,206 | header 12,8,488,64 whole
+6 | to 1100 | layout docked | bar 350,150,750,206 | header 338,150,762,206 whole
+7 | ltr | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1260x700 | dialog 0,100,360,566.66
+7 | ltr | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1260x700 | dialog 900,100,1260,566.66
+7 | ltr | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1260x700 | dialog 270,460,630,700
+7 | rtl | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1260x700 | dialog 0,100,360,566.66
+7 | rtl | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1260x700 | dialog 900,100,1260,566.66
+7 | rtl | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1260x700 | dialog 270,460,630,700
+8 | fixed app bar | opened: bar 600,4 header 600,4 | scrolled: bar 600,4 header 600,4 | resized: bar 600,4 header 600,4
+8 | sticky app bar | opened: bar 624,124 header 624,124 | scrolled: bar 624,4 header 624,124 | resized: bar 624,4 header 624,4
+8 | a scrolled pane | opened: bar 500,270 header 500,270 | scrolled: bar 500,120 header 500,270 | resized: bar 500,120 header 500,120
+8 | a modal dialog | opened: bar 350,110 header 350,110 | scrolled: bar 350,110 header 350,110 | resized: bar 350,110 header 350,110
+8 | a page scrolled sideways | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+8 | a smooth scroll | opened: bar 600,400 header 600,400 | scrolled: bar 600,386 header 600,400 | resized: bar 600,386 header 600,386
+9 | the rail first | bar centre 448, header centre 448 ok
+9 | the view first | bar centre 448, header centre 448 ok
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+
+== ../probes/recheck-two-thirds.browser.test.ts.txt, at the head: the height in px of a view at the window's top with 2000px of results
+## chromium
+# Chrome/158.0.0.0 Safari/537.36
+F | window 720, two thirds 480.0000 | as shipped, the division outside min() | 480.0000
+F | window 720, two thirds 480.0000 | min(100% * 2 / 3, room) | 480.0000
+F | window 720, two thirds 480.0000 | min(200% / 3, room) | 480.0000
+F | window 720, two thirds 480.0000 | min(100dvh * 2 / 3, room) | 480.0000
+F | window 720, two thirds 480.0000 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 479.9844
+F | window 720, two thirds 480.0000 | the sheet, min(200% / 3, 100% - clamp()) | 479.9844
+F | window 720, two thirds 480.0000 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 480.0000
+F | window 700, two thirds 466.6667 | as shipped, the division outside min() | 466.6563
+F | window 700, two thirds 466.6667 | min(100% * 2 / 3, room) | 466.6563
+F | window 700, two thirds 466.6667 | min(200% / 3, room) | 466.6563
+F | window 700, two thirds 466.6667 | min(100dvh * 2 / 3, room) | 466.6563
+F | window 700, two thirds 466.6667 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 466.6563
+F | window 700, two thirds 466.6667 | the sheet, min(200% / 3, 100% - clamp()) | 466.6563
+F | window 700, two thirds 466.6667 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 466.6563
+F | window 800, two thirds 533.3333 | as shipped, the division outside min() | 533.3281
+F | window 800, two thirds 533.3333 | min(100% * 2 / 3, room) | 533.3281
+F | window 800, two thirds 533.3333 | min(200% / 3, room) | 533.3281
+F | window 800, two thirds 533.3333 | min(100dvh * 2 / 3, room) | 533.3281
+F | window 800, two thirds 533.3333 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 533.3281
+F | window 800, two thirds 533.3333 | the sheet, min(200% / 3, 100% - clamp()) | 533.3281
+F | window 800, two thirds 533.3333 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 533.3281
+F | window 901, two thirds 600.6667 | as shipped, the division outside min() | 600.6563
+F | window 901, two thirds 600.6667 | min(100% * 2 / 3, room) | 600.6563
+F | window 901, two thirds 600.6667 | min(200% / 3, room) | 600.6563
+F | window 901, two thirds 600.6667 | min(100dvh * 2 / 3, room) | 600.6563
+F | window 901, two thirds 600.6667 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 600.6563
+F | window 901, two thirds 600.6667 | the sheet, min(200% / 3, 100% - clamp()) | 600.6563
+F | window 901, two thirds 600.6667 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 600.6563
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+## firefox
+# Firefox/159.0
+F | window 720, two thirds 480.0000 | as shipped, the division outside min() | 480.0000
+F | window 720, two thirds 480.0000 | min(100% * 2 / 3, room) | 480.0000
+F | window 720, two thirds 480.0000 | min(200% / 3, room) | 480.0000
+F | window 720, two thirds 480.0000 | min(100dvh * 2 / 3, room) | 479.9833
+F | window 720, two thirds 480.0000 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 480.0000
+F | window 720, two thirds 480.0000 | the sheet, min(200% / 3, 100% - clamp()) | 480.0000
+F | window 720, two thirds 480.0000 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 479.9833
+F | window 700, two thirds 466.6667 | as shipped, the division outside min() | 466.6667
+F | window 700, two thirds 466.6667 | min(100% * 2 / 3, room) | 466.6667
+F | window 700, two thirds 466.6667 | min(200% / 3, room) | 466.6667
+F | window 700, two thirds 466.6667 | min(100dvh * 2 / 3, room) | 466.6500
+F | window 700, two thirds 466.6667 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 466.6667
+F | window 700, two thirds 466.6667 | the sheet, min(200% / 3, 100% - clamp()) | 466.6667
+F | window 700, two thirds 466.6667 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 466.6500
+F | window 800, two thirds 533.3333 | as shipped, the division outside min() | 533.3333
+F | window 800, two thirds 533.3333 | min(100% * 2 / 3, room) | 533.3333
+F | window 800, two thirds 533.3333 | min(200% / 3, room) | 533.3333
+F | window 800, two thirds 533.3333 | min(100dvh * 2 / 3, room) | 533.3167
+F | window 800, two thirds 533.3333 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 533.3333
+F | window 800, two thirds 533.3333 | the sheet, min(200% / 3, 100% - clamp()) | 533.3333
+F | window 800, two thirds 533.3333 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 533.3167
+F | window 901, two thirds 600.6667 | as shipped, the division outside min() | 600.6667
+F | window 901, two thirds 600.6667 | min(100% * 2 / 3, room) | 600.6667
+F | window 901, two thirds 600.6667 | min(200% / 3, room) | 600.6667
+F | window 901, two thirds 600.6667 | min(100dvh * 2 / 3, room) | 600.6500
+F | window 901, two thirds 600.6667 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 600.6667
+F | window 901, two thirds 600.6667 | the sheet, min(200% / 3, 100% - clamp()) | 600.6667
+F | window 901, two thirds 600.6667 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 600.6500
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+## webkit
+# Version/27.2 Safari/605.1.15
+F | window 720, two thirds 480.0000 | as shipped, the division outside min() | 480.0000
+F | window 720, two thirds 480.0000 | min(100% * 2 / 3, room) | 480.0000
+F | window 720, two thirds 480.0000 | min(200% / 3, room) | 480.0000
+F | window 720, two thirds 480.0000 | min(100dvh * 2 / 3, room) | 480.0000
+F | window 720, two thirds 480.0000 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 480.0000
+F | window 720, two thirds 480.0000 | the sheet, min(200% / 3, 100% - clamp()) | 480.0000
+F | window 720, two thirds 480.0000 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 480.0000
+F | window 700, two thirds 466.6667 | as shipped, the division outside min() | 466.6563
+F | window 700, two thirds 466.6667 | min(100% * 2 / 3, room) | 466.6563
+F | window 700, two thirds 466.6667 | min(200% / 3, room) | 466.6563
+F | window 700, two thirds 466.6667 | min(100dvh * 2 / 3, room) | 466.6563
+F | window 700, two thirds 466.6667 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 466.6563
+F | window 700, two thirds 466.6667 | the sheet, min(200% / 3, 100% - clamp()) | 466.6563
+F | window 700, two thirds 466.6667 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 466.6563
+F | window 800, two thirds 533.3333 | as shipped, the division outside min() | 533.3281
+F | window 800, two thirds 533.3333 | min(100% * 2 / 3, room) | 533.3281
+F | window 800, two thirds 533.3333 | min(200% / 3, room) | 533.3281
+F | window 800, two thirds 533.3333 | min(100dvh * 2 / 3, room) | 533.3281
+F | window 800, two thirds 533.3333 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 533.3281
+F | window 800, two thirds 533.3333 | the sheet, min(200% / 3, 100% - clamp()) | 533.3281
+F | window 800, two thirds 533.3333 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 533.3281
+F | window 901, two thirds 600.6667 | as shipped, the division outside min() | 600.6563
+F | window 901, two thirds 600.6667 | min(100% * 2 / 3, room) | 600.6563
+F | window 901, two thirds 600.6667 | min(200% / 3, room) | 600.6563
+F | window 901, two thirds 600.6667 | min(100dvh * 2 / 3, room) | 600.6563
+F | window 901, two thirds 600.6667 | the sheet, min(100% * 2 / 3, 100% - clamp()) | 600.6563
+F | window 901, two thirds 600.6667 | the sheet, min(200% / 3, 100% - clamp()) | 600.6563
+F | window 901, two thirds 600.6667 | the sheet, min(100dvh * 2 / 3, 100% - clamp()) | 600.6563
+ Test Files  1 passed (1)
+      Tests  2 passed (2)

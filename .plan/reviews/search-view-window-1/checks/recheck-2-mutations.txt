@@ -1,0 +1,354 @@
+# #770 second recheck: the mutations of src/search at 234d0e9b5, over the 169 rows of the window file and the view's spec file. Runner: probes/run-recheck-2-mutations.sh.txt.
+### chromium M0 unmutated
+ Test Files  2 passed (2)
+      Tests  169 passed (169)
+### chromium B3 (proof-5): src/search as at c12cc75a8
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 165 passed (169)
+### chromium P1 (proof-5): the element is hidden between reads, and not a popover
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 165 passed (169)
+### chromium P2: an auto popover
+ Test Files  2 passed (2)
+      Tests  169 passed (169)
+### chromium P3 (a removed view): an open view is read, removed or not
+ × tests/search/search-view-window.browser.test.ts:369 > mx-search-view docked again while it is open > should not read its place in the next frames when the page removes it in the task that opened it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+     Errors  63 errors
+### chromium P4 (a hidden view): a view without a box is read
+ × tests/search/search-view-window.browser.test.ts:357 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### chromium P5: the browser's insets of a popover are kept
+ × tests/search/search-view-window.browser.test.ts:134 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:146 > mx-search-view docked in the window, rtl > should cover the top of an anchor in the window of a scrolled page, centred on it
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 167 passed (169)
+### chromium P6: the browser's margin of a popover is kept
+ Test Files  2 passed (2)
+      Tests  169 passed (169)
+### chromium P7: the browser's padding and border of a popover are kept
+ × tests/search/search-view-window.browser.test.ts:134 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:146 > mx-search-view docked in the window, ltr > should cover the top of an anchor in the window of a scrolled page, centred on it
+ × tests/search/search-view-window.browser.test.ts:134 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:146 > mx-search-view docked in the window, rtl > should cover the top of an anchor in the window of a scrolled page, centred on it
+ × tests/search/search-view-window.browser.test.ts:185 > mx-search-view docked with changing results > should stay on the anchor’s top with 0 results
+ × tests/search/search-view-window.browser.test.ts:185 > mx-search-view docked with changing results > should stay on the anchor’s top with 30 results
+ × tests/search/search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:290 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ × tests/search/search-view-window.browser.test.ts:325 > mx-search-view docked again while it is open > should cover the anchor’s new place as showModal() returns when it opens again after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:340 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:420 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:434 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:442 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:524 > mx-search-view docked results in forced colors > should draw a CanvasText edge on each side beside every slotted item
+ Test Files  2 failed (2)
+      Tests  29 failed | 140 passed (169)
+### chromium M7 (a fresh read): the element keeps its box between reads
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### chromium R1 (zoom): the lengths not divided by the zoom
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:542 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 166 passed (169)
+### chromium R4 (two frames): one later read, in the next frame alone
+ × tests/search/search-view-window.browser.test.ts:420 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### chromium R6: no read in the next frames at an opening or a docking
+ × tests/search/search-view-window.browser.test.ts:434 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:442 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 167 passed (169)
+### chromium R7 (at once): no read at once at a docking
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### chromium R8 (proof-6): no read at once at an opening
+ × tests/search/search-view-window.browser.test.ts:325 > mx-search-view docked again while it is open > should cover the anchor’s new place as showModal() returns when it opens again after the page scrolled
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### chromium R9: no listener for the resize
+ × tests/search/search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:420 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 164 passed (169)
+### chromium M6 (in place): showModal() on an open view reads
+ × tests/search/search-view-window.browser.test.ts:211 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### chromium M12 (a removed view): the listener stays
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked again while it is open > should start no read at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### chromium M13 (proof-7): the division inside min()
+ × tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 167 passed (169)
+
+### firefox M0 unmutated
+ Test Files  2 passed (2)
+      Tests  169 passed (169)
+### firefox B3 (proof-5): src/search as at c12cc75a8
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 165 passed (169)
+### firefox P1 (proof-5): the element is hidden between reads, and not a popover
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 165 passed (169)
+### firefox P2: an auto popover
+ Test Files  2 passed (2)
+      Tests  169 passed (169)
+### firefox P3 (a removed view): an open view is read, removed or not
+ × tests/search/search-view-window.browser.test.ts:369 > mx-search-view docked again while it is open > should not read its place in the next frames when the page removes it in the task that opened it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+     Errors  66 errors
+### firefox P4 (a hidden view): a view without a box is read
+ × tests/search/search-view-window.browser.test.ts:357 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### firefox P5: the browser's insets of a popover are kept
+ × tests/search/search-view-window.browser.test.ts:134 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:146 > mx-search-view docked in the window, rtl > should cover the top of an anchor in the window of a scrolled page, centred on it
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 167 passed (169)
+### firefox P6: the browser's margin of a popover is kept
+ Test Files  2 passed (2)
+      Tests  169 passed (169)
+### firefox P7: the browser's padding and border of a popover are kept
+ × tests/search/search-view-window.browser.test.ts:134 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:146 > mx-search-view docked in the window, ltr > should cover the top of an anchor in the window of a scrolled page, centred on it
+ × tests/search/search-view-window.browser.test.ts:134 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:146 > mx-search-view docked in the window, rtl > should cover the top of an anchor in the window of a scrolled page, centred on it
+ × tests/search/search-view-window.browser.test.ts:185 > mx-search-view docked with changing results > should stay on the anchor’s top with 0 results
+ × tests/search/search-view-window.browser.test.ts:185 > mx-search-view docked with changing results > should stay on the anchor’s top with 30 results
+ × tests/search/search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:290 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ × tests/search/search-view-window.browser.test.ts:325 > mx-search-view docked again while it is open > should cover the anchor’s new place as showModal() returns when it opens again after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:340 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:420 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:434 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:442 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:542 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an icon, ltr > should centre the trail on its column at the trailing space
+ × tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an icon, rtl > should centre the lead on its column at the leading space
+ × tests/search/search-view.spec.browser.test.ts:408 > mx-search-view header content, docked layout, with an button, ltr > should centre the trail on its column at the trailing space
+ × tests/search/search-view.spec.browser.test.ts:372 > mx-search-view header content, docked layout, with an button, rtl > should centre the lead on its column at the leading space
+ × tests/search/search-view.spec.browser.test.ts:524 > mx-search-view docked results in forced colors > should draw a CanvasText edge on each side beside every slotted item
+ Test Files  2 failed (2)
+      Tests  34 failed | 135 passed (169)
+### firefox M7 (a fresh read): the element keeps its box between reads
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### firefox R1 (zoom): the lengths not divided by the zoom
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:542 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 166 passed (169)
+### firefox R4 (two frames): one later read, in the next frame alone
+ × tests/search/search-view-window.browser.test.ts:420 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### firefox R6: no read in the next frames at an opening or a docking
+ × tests/search/search-view-window.browser.test.ts:434 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:442 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 167 passed (169)
+### firefox R7 (at once): no read at once at a docking
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### firefox R8 (proof-6): no read at once at an opening
+ × tests/search/search-view-window.browser.test.ts:325 > mx-search-view docked again while it is open > should cover the anchor’s new place as showModal() returns when it opens again after the page scrolled
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### firefox R9: no listener for the resize
+ × tests/search/search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:340 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:420 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ Test Files  1 failed | 1 passed (2)
+      Tests  6 failed | 163 passed (169)
+### firefox M6 (in place): showModal() on an open view reads
+ × tests/search/search-view-window.browser.test.ts:211 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### firefox M12 (a removed view): the listener stays
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked again while it is open > should start no read at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 168 passed (169)
+### firefox M13 (proof-7): the division inside min()
+ Test Files  2 passed (2)
+      Tests  169 passed (169)
+
+### webkit M0 unmutated
+ Test Files  2 passed (2)
+      Tests  168 passed | 1 skipped (169)
+### webkit B3 (proof-5): src/search as at c12cc75a8
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 164 passed | 1 skipped (169)
+### webkit P1 (proof-5): the element is hidden between reads, and not a popover
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 164 passed | 1 skipped (169)
+### webkit P2: an auto popover
+ Test Files  2 passed (2)
+      Tests  168 passed | 1 skipped (169)
+### webkit P3 (a removed view): an open view is read, removed or not
+ × tests/search/search-view-window.browser.test.ts:369 > mx-search-view docked again while it is open > should not read its place in the next frames when the page removes it in the task that opened it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 167 passed | 1 skipped (169)
+     Errors  63 errors
+### webkit P4 (a hidden view): a view without a box is read
+ × tests/search/search-view-window.browser.test.ts:357 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 167 passed | 1 skipped (169)
+### webkit P5: the browser's insets of a popover are kept
+ × tests/search/search-view-window.browser.test.ts:134 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:146 > mx-search-view docked in the window, rtl > should cover the top of an anchor in the window of a scrolled page, centred on it
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 166 passed | 1 skipped (169)
+### webkit P6: the browser's margin of a popover is kept
+ Test Files  2 passed (2)
+      Tests  168 passed | 1 skipped (169)
+### webkit P7: the browser's padding and border of a popover are kept
+ × tests/search/search-view-window.browser.test.ts:134 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:146 > mx-search-view docked in the window, ltr > should cover the top of an anchor in the window of a scrolled page, centred on it
+ × tests/search/search-view-window.browser.test.ts:134 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:146 > mx-search-view docked in the window, rtl > should cover the top of an anchor in the window of a scrolled page, centred on it
+ × tests/search/search-view-window.browser.test.ts:185 > mx-search-view docked with changing results > should stay on the anchor’s top with 0 results
+ × tests/search/search-view-window.browser.test.ts:185 > mx-search-view docked with changing results > should stay on the anchor’s top with 30 results
+ × tests/search/search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:290 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ × tests/search/search-view-window.browser.test.ts:325 > mx-search-view docked again while it is open > should cover the anchor’s new place as showModal() returns when it opens again after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:340 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:420 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:434 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:442 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that moves it has ended
+ × tests/search/search-view-window.browser.test.ts:468 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, after an opening animation that scales it has ended
+ × tests/search/search-view-window.browser.test.ts:488 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s top, centred on it, with a filter
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 300px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 500px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, ltr > should cover the top of a 800px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 300px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 500px anchor, centred on it
+ × tests/search/search-view.spec.browser.test.ts:232 > mx-search-view docked, rtl > should cover the top of a 800px anchor, centred on it
+ Test Files  2 failed (2)
+      Tests  28 failed | 140 passed | 1 skipped (169)
+### webkit M7 (a fresh read): the element keeps its box between reads
+ Test Files  2 passed (2)
+      Tests  168 passed | 1 skipped (169)
+### webkit R1 (zoom): the lengths not divided by the zoom
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the root
+ × tests/search/search-view-window.browser.test.ts:531 > mx-search-view docked under a CSS zoom > should cover the anchor’s top, centred on it, with a zoom on the view
+ × tests/search/search-view-window.browser.test.ts:542 > mx-search-view docked under a CSS zoom > should move a view with an anchor at the bottom no further than the window’s bottom
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 165 passed | 1 skipped (169)
+### webkit R4 (two frames): one later read, in the next frame alone
+ × tests/search/search-view-window.browser.test.ts:420 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 167 passed | 1 skipped (169)
+### webkit R6: no read in the next frames at an opening or a docking
+ × tests/search/search-view-window.browser.test.ts:434 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after showModal()
+ × tests/search/search-view-window.browser.test.ts:442 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that the page gives it right after layout docks an open view
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 166 passed | 1 skipped (169)
+### webkit R7 (at once): no read at once at a docking
+ × tests/search/search-view-window.browser.test.ts:311 > mx-search-view docked again while it is open > should cover the anchor’s new place at once when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 167 passed | 1 skipped (169)
+### webkit R8 (proof-6): no read at once at an opening
+ × tests/search/search-view-window.browser.test.ts:325 > mx-search-view docked again while it is open > should cover the anchor’s new place as showModal() returns when it opens again after the page scrolled
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 167 passed | 1 skipped (169)
+### webkit R9: no listener for the resize
+ × tests/search/search-view-window.browser.test.ts:243 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:275 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:412 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a later resize listener of the page gives it
+ × tests/search/search-view-window.browser.test.ts:420 > mx-search-view docked on an anchor that the page moves in the same change > should cover the place that a frame callback of the page’s resize listener gives it
+ × tests/search/search-view-window.browser.test.ts:499 > mx-search-view docked under the page’s effects on its dialog > should cover the anchor’s new place after a resize with a filter
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 163 passed | 1 skipped (169)
+### webkit M6 (in place): showModal() on an open view reads
+ × tests/search/search-view-window.browser.test.ts:211 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 167 passed | 1 skipped (169)
+### webkit M12 (a removed view): the listener stays
+ × tests/search/search-view-window.browser.test.ts:382 > mx-search-view docked again while it is open > should start no read at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 167 passed | 1 skipped (169)
+### webkit M13 (proof-7): the division inside min()
+ Test Files  2 passed (2)
+      Tests  168 passed | 1 skipped (169)

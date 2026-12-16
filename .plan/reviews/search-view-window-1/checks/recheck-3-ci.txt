@@ -1,0 +1,40 @@
+# verify on 5e688278d: run 49791150266 (pull_request), conclusion success.
+# The affected files in each browser job, and the job's totals. Jobs: chromium 153399094103, firefox 153399094052, webkit 153399094005.
+## chromium
+HEAD is now at 392d0048 Merge 5e688278d0870c6884702aad29b2a97de420eab2 into a1a4504b22d1acfb258d4e68245bf4828e0d4597
+✓  browser/material-x (chromium)  tests/axe.browser.test.ts (159 tests) 15875ms
+✓  browser/material-x (chromium)  tests/search/search-view-window.browser.test.ts (58 tests) 10161ms
+✓  browser/material-x (chromium)  tests/search/search-view.browser.test.ts (64 tests) 7510ms
+✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test) 220ms
+✓  browser/material-x (chromium)  tests/private-properties.browser.test.ts (63 tests) 3291ms
+✓  browser/material-x (chromium)  tests/core/hidden.browser.test.ts (343 tests) 23325ms
+✓  browser/material-x (chromium)  tests/search/search-bar.browser.test.ts (16 tests) 1508ms
+✓  spec/material-x (chromium)  tests/search/search-view.spec.browser.test.ts (118 tests) 10069ms
+✓  spec/material-x (chromium)  tests/search/search-bar.spec.browser.test.ts (39 tests) 3175ms
+✓  visual/material-x (chromium)  tests/search/search.visual.browser.test.ts (6 tests) 1620ms
+Test Files  375 passed (375)
+Tests  13193 passed | 30 skipped (13223)
+## firefox
+HEAD is now at 392d004 Merge 5e688278d0870c6884702aad29b2a97de420eab2 into a1a4504b22d1acfb258d4e68245bf4828e0d4597
+✓  browser/material-x/firefox (firefox)  tests/search/search-view-window.browser.test.ts (58 tests) 9567ms
+✓  browser/material-x/firefox (firefox)  tests/search/search-view.browser.test.ts (64 tests | 3 skipped) 6278ms
+✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test) 291ms
+✓  browser/material-x/firefox (firefox)  tests/private-properties.browser.test.ts (63 tests) 3382ms
+✓  browser/material-x/firefox (firefox)  tests/core/hidden.browser.test.ts (343 tests) 23319ms
+✓  browser/material-x/firefox (firefox)  tests/search/search-bar.browser.test.ts (16 tests | 3 skipped) 1199ms
+✓  spec/material-x/firefox (firefox)  tests/search/search-view.spec.browser.test.ts (118 tests) 11611ms
+✓  spec/material-x/firefox (firefox)  tests/search/search-bar.spec.browser.test.ts (39 tests) 3029ms
+Test Files  266 passed | 1 skipped (267)
+Tests  10351 passed | 12 expected fail | 446 skipped (10809)
+## webkit
+HEAD is now at 392d004 Merge 5e688278d0870c6884702aad29b2a97de420eab2 into a1a4504b22d1acfb258d4e68245bf4828e0d4597
+✓  browser/material-x/webkit (webkit)  tests/search/search-view-window.browser.test.ts (58 tests) 10462ms
+✓  browser/material-x/webkit (webkit)  tests/search/search-view.browser.test.ts (64 tests | 3 skipped) 5857ms
+✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test) 172ms
+✓  browser/material-x/webkit (webkit)  tests/private-properties.browser.test.ts (63 tests) 3199ms
+✓  browser/material-x/webkit (webkit)  tests/core/hidden.browser.test.ts (343 tests) 22748ms
+✓  browser/material-x/webkit (webkit)  tests/search/search-bar.browser.test.ts (16 tests | 3 skipped) 1115ms
+✓  spec/material-x/webkit (webkit)  tests/search/search-view.spec.browser.test.ts (118 tests | 1 skipped) 10531ms
+✓  spec/material-x/webkit (webkit)  tests/search/search-bar.spec.browser.test.ts (39 tests) 2953ms
+Test Files  265 passed | 2 skipped (267)
+Tests  10103 passed | 3 expected fail | 703 skipped (10809)

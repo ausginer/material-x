@@ -1,0 +1,44 @@
+# verify on c12cc75a8: run 49541687618 (pull_request), conclusion success. It ran the head merged into main at 98a52abcc.
+# The affected files in each browser job, and the job's totals.
+## chromium, job 152532682252
+HEAD is now at 8f11d0b6 Merge c12cc75a8073c6523c9ecb58371f7674ca318125 into 98a52abcc00af1feee968b78d83888370d8e5fba
+✓  browser/material-x (chromium)  tests/axe.browser.test.ts (159 tests) 15496ms
+✓  browser/material-x (chromium)  tests/search/search-view.browser.test.ts (64 tests) 7476ms
+✓  browser/material-x (chromium)  tests/search/search-view-window.browser.test.ts (45 tests) 7724ms
+✓  browser/material-x (chromium)  tests/traits-baseline.browser.test.ts (1 test) 181ms
+✓  browser/material-x (chromium)  tests/private-properties.browser.test.ts (63 tests) 3283ms
+✓  browser/material-x (chromium)  tests/core/hidden.browser.test.ts (343 tests) 23387ms
+✓  browser/material-x (chromium)  tests/search/search-bar.browser.test.ts (16 tests) 1504ms
+✓  spec/material-x (chromium)  tests/search/search-view.spec.browser.test.ts (118 tests) 10240ms
+✓  spec/material-x (chromium)  tests/search/search-bar.spec.browser.test.ts (39 tests) 3198ms
+✓  visual/material-x (chromium)  tests/search/search.visual.browser.test.ts (6 tests) 1653ms
+Test Files  375 passed (375)
+Tests  13132 passed | 30 skipped (13162)
+## firefox, job 152532681999
+HEAD is now at 8f11d0b Merge c12cc75a8073c6523c9ecb58371f7674ca318125 into 98a52abcc00af1feee968b78d83888370d8e5fba
+✓  browser/material-x/firefox (firefox)  tests/search/search-view.browser.test.ts (64 tests | 3 skipped) 6012ms
+✓  browser/material-x/firefox (firefox)  tests/search/search-view-window.browser.test.ts (45 tests) 7048ms
+✓  browser/material-x/firefox (firefox)  tests/traits-baseline.browser.test.ts (1 test) 156ms
+✓  browser/material-x/firefox (firefox)  tests/private-properties.browser.test.ts (63 tests) 3418ms
+✓  browser/material-x/firefox (firefox)  tests/core/hidden.browser.test.ts (343 tests) 23321ms
+✓  browser/material-x/firefox (firefox)  tests/search/search-bar.browser.test.ts (16 tests | 3 skipped) 1167ms
+✓  spec/material-x/firefox (firefox)  tests/search/search-view.spec.browser.test.ts (118 tests) 11268ms
+✓  spec/material-x/firefox (firefox)  tests/search/search-bar.spec.browser.test.ts (39 tests) 3000ms
+Test Files  266 passed | 1 skipped (267)
+Tests  10290 passed | 12 expected fail | 446 skipped (10748)
+## webkit, job 152532682111
+HEAD is now at 8f11d0b Merge c12cc75a8073c6523c9ecb58371f7674ca318125 into 98a52abcc00af1feee968b78d83888370d8e5fba
+✓  browser/material-x/webkit (webkit)  tests/search/search-view.browser.test.ts (64 tests | 3 skipped) 5773ms
+✓  browser/material-x/webkit (webkit)  tests/search/search-view-window.browser.test.ts (45 tests) 6934ms
+✓  browser/material-x/webkit (webkit)  tests/traits-baseline.browser.test.ts (1 test) 162ms
+✓  browser/material-x/webkit (webkit)  tests/private-properties.browser.test.ts (63 tests) 3215ms
+✓  browser/material-x/webkit (webkit)  tests/core/hidden.browser.test.ts (343 tests) 22875ms
+✓  browser/material-x/webkit (webkit)  tests/search/search-bar.browser.test.ts (16 tests | 3 skipped) 1069ms
+✓  spec/material-x/webkit (webkit)  tests/search/search-view.spec.browser.test.ts (118 tests | 1 skipped) 9751ms
+✓  spec/material-x/webkit (webkit)  tests/search/search-bar.spec.browser.test.ts (39 tests) 2930ms
+Test Files  265 passed | 2 skipped (267)
+Tests  10042 passed | 3 expected fail | 703 skipped (10748)
+
+# Locally at c12cc75a8, unmutated, in Chromium: tests/search without the visual rows, tests/core/hidden, tests/private-properties, tests/axe and tests/traits-baseline
+ Test Files  9 passed (9)
+      Tests  848 passed (848)

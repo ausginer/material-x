@@ -1,0 +1,139 @@
+// Recheck probe for #770 r4, at c12cc75a8. Copied to packages/material-x/tests/search/ and run once per engine by run-recheck.sh.
+import { expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import '../../src/list/list.ts';
+import '../../src/list/list-link-item.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const frame = () => new Promise((r) => requestAnimationFrame(r));
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+
+type Options = { bar?: string; width?: number; results?: number; css?: string; layout?: boolean };
+function build({ bar = 'position: absolute; top: 100px; left: 400px', width = 400, results = 3, css = '', layout = true }: Options = {}) {
+  document.body.innerHTML = '<style>body { margin: 0; } html { overflow-x: clip; } mx-search-bar::part(impl) { anchor-name: --s; inline-size: ' + width + 'px; } mx-search-view::part(impl) { position-anchor: --s; } ' + css + '</style><div class="outer"><div class="bar" style="' + bar + '"><mx-search-bar>Search</mx-search-bar></div><mx-search-view' + (layout ? ' layout="docked"' : '') + ' placeholder="Search">' + '<p style="margin: 0; height: 56px">Result</p>'.repeat(results) + '</mx-search-view></div><div style="height: 4000px"></div>';
+  const view = document.querySelector('mx-search-view')!;
+  return { view, dialog: part(view) as HTMLDialogElement, header: part(view, '.header'), host: document.querySelector<HTMLElement>('.bar')!, bar: part(document.querySelector('mx-search-bar')!) };
+}
+const at = (e: Element) => { const b = e.getBoundingClientRect(); return n(b.left + b.width / 2) + ',' + n(b.top); };
+async function clean() {
+  document.querySelector('mx-search-view')?.close();
+  document.body.innerHTML = ''; for (const e of [document.documentElement, document.body]) e.removeAttribute('style'); document.documentElement.removeAttribute('dir');
+  scrollTo({ left: 0, top: 0, behavior: 'instant' });
+  if (innerWidth !== 1280 || innerHeight !== 720) await page.viewport(1280, 720);
+  await nextPaint();
+}
+
+it('A a CSS zoom: the place, the bounds and the height', async () => {
+  let cases = 0; let bad = 0; let worst = 0;
+  for (const where of ['html', 'body', 'an ancestor of both', 'the view', 'html and the view']) for (const z of [0.5, 0.8, 1.1, 1.25, 1.5, 2]) for (const dir of ['ltr', 'rtl']) for (const top of [-300, 20, 300, 660, 900]) for (const left of [4, 400, 1000]) for (const results of [0, 60]) {
+    const els: HTMLElement[] = [];
+    document.documentElement.dir = dir;
+    const { view, dialog, header, bar, host } = build({ width: 300, results });
+    if (where.startsWith('html')) els.push(document.documentElement); if (where === 'body') els.push(document.body); if (where.startsWith('an')) els.push(document.querySelector<HTMLElement>('.outer')!); if (where.endsWith('the view')) els.push(view);
+    for (const e of els) e.style.setProperty('zoom', String(z));
+    const viewZoom = where === 'html and the view' ? z * z : z; const barZoom = where === 'the view' ? 1 : z;
+    if (360 * viewZoom > innerWidth || 240 * viewZoom > innerHeight) { await clean(); continue; }
+    host.style.left = left / barZoom + 'px'; host.style.top = (top + 1000) / barZoom + 'px';
+    scrollTo(0, 1000); await nextPaint(); const y = scrollY;
+    view.showModal(); await nextPaint();
+    const b = bar.getBoundingClientRect(); const h = header.getBoundingClientRect(); const d = dialog.getBoundingClientRect();
+    const wantTop = Math.max(0, Math.min(b.top, innerHeight - 240 * viewZoom));
+    const wantLeft = Math.max(0, Math.min(b.left + b.width / 2 - d.width / 2, innerWidth - d.width));
+    const wantHeight = results ? Math.max(240 * viewZoom, Math.min((innerHeight * 2) / 3, innerHeight - wantTop)) : 240 * viewZoom;
+    const off = Math.max(Math.abs(h.top - wantTop), Math.abs(h.left - wantLeft), Math.abs(d.height - wantHeight)); worst = Math.max(worst, off);
+    cases += 1;
+    if (off > 0.1 || scrollY !== y) { bad += 1; if (bad < 12) lines.push('A | zoom ' + z + ' on ' + where + ' | ' + dir + ' | bar ' + n(b.left) + ',' + n(b.top) + ' | ' + results + ' results | at ' + n(h.left) + ',' + n(h.top) + ' tall ' + n(d.height) + ' | wanted ' + n(wantLeft) + ',' + n(wantTop) + ' tall ' + n(wantHeight) + (scrollY !== y ? ' | PAGE SCROLLED' : '')); }
+    for (const e of els) e.style.removeProperty('zoom');
+    await clean();
+  }
+  lines.push('A | ' + cases + ' cases, ' + bad + ' with a fault, furthest off ' + worst.toFixed(3) + 'px');
+}, 900_000);
+
+it('B the page moves the bar in the same change', async () => {
+  const HOW: Record<string, (move: () => void) => void> = {
+    'in the same task': (m) => m(), 'in a microtask': (m) => queueMicrotask(m), 'in a task': (m) => { setTimeout(m); }, 'in a message task': (m) => { const c = new MessageChannel(); c.port1.onmessage = m; c.port2.postMessage(0); },
+    'in a frame callback': (m) => { requestAnimationFrame(m); }, 'in a ResizeObserver': (m) => { const o = new ResizeObserver(() => { o.disconnect(); m(); }); o.observe(document.body); },
+    'in a frame callback, then a task': (m) => { requestAnimationFrame(() => { setTimeout(m); }); },
+  };
+  for (const when of ['opening', 'opening again', 'docking', 'a resize']) for (const [how, run] of Object.entries(HOW)) {
+    const { view, header, bar, host } = build({ layout: when !== 'docking' });
+    const move = () => { host.style.top = '200px'; host.style.left = '100px'; };
+    await nextPaint();
+    if (when !== 'opening') { view.showModal(); await nextPaint(); await nextPaint(); }
+    if (when === 'opening again') { view.close(); await nextPaint(); }
+    if (when.startsWith('opening')) view.showModal(); if (when === 'docking') view.setAttribute('layout', 'docked'); if (when === 'a resize') dispatchEvent(new Event('resize'));
+    run(move);
+    await frame(); await frame(); const second = at(header);
+    await nextPaint(); await nextPaint();
+    lines.push('B | ' + when + ' | moved ' + how + ' | bar ' + at(bar) + ' | header in the second frame ' + second + ', later ' + at(header) + (at(bar) === at(header) ? ' ok' : ' OFF'));
+    await clean();
+  }
+}, 120_000);
+
+it('C at once, and nothing later', async () => {
+  {
+    const { view, header, bar } = build({ bar: 'position: absolute; top: 400px; left: 400px' });
+    await nextPaint(); view.showModal(); await nextPaint(); view.close(); await nextPaint();
+    scrollTo(0, 250); await nextPaint(); view.showModal();
+    lines.push('C | opened again after a scroll, read as showModal() returns | bar ' + at(bar) + ' | header ' + at(header) + (at(bar) === at(header) ? ' ok' : ' OFF'));
+    await nextPaint(); await nextPaint(); const b = at(header); scrollTo(0, 100); await nextPaint(); await nextPaint();
+    lines.push('C | a scroll after the second frame | ' + (at(header) === b ? 'in place' : 'MOVED'));
+    view.showModal(); await nextPaint(); await nextPaint();
+    lines.push('C | showModal() on the open view | ' + (at(header) === b ? 'in place' : 'MOVED'));
+    await clean();
+  }
+}, 60_000);
+
+it('D the listeners after the merge: moved, removed and appended again', async () => {
+  const { view, header, bar, dialog, host } = build({ results: 0 });
+  const list = document.createElement('mx-list'); list.innerHTML = '<mx-list-link-item href="#a">a</mx-list-link-item><mx-list-link-item href="#b">b</mx-list-link-item>'; view.append(list);
+  let closes = 0; view.addEventListener('close', () => { closes += 1; });
+  const outer = view.parentElement!;
+  for (let i = 0; i < 3; i += 1) { view.remove(); await nextPaint(); outer.append(view); await nextPaint(); }
+  view.showModal(); await nextPaint(); await nextPaint();
+  await userEvent.keyboard('{ArrowDown}'); const first = document.activeElement?.textContent;
+  host.style.top = '300px'; dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint();
+  const a = part(view, '.anchor'); let reads = 0; const own = a.getBoundingClientRect.bind(a); a.getBoundingClientRect = () => { reads += 1; return own(); };
+  const follows = at(bar) === at(header); dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint(); const perEvent = reads;
+  view.close(); await wait(50); const closed = closes;
+  reads = 0; dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint();
+  lines.push('D | after 3 removals | ArrowDown focuses ' + first + ' | follows a resize ' + follows + ' | reads for one event ' + perEvent + ' | close events ' + closed + ' | reads while closed ' + reads);
+  view.showModal(); await nextPaint(); view.remove(); reads = 0; dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint();
+  lines.push('D | removed while open | dialog open ' + dialog.open + ' | reads ' + reads);
+  outer.append(view); await nextPaint(); if (dialog.open) view.close(); await nextPaint(); host.style.top = '250px'; view.showModal(); await nextPaint(); await nextPaint();
+  lines.push('D | appended again and opened | bar ' + at(bar) + ' | header ' + at(header) + (at(bar) === at(header) ? ' ok' : ' OFF'));
+  await clean();
+}, 60_000);
+
+it('E the page styles the part impl', async () => {
+  const CSS: Record<string, string> = {
+    'nothing': '',
+    'an opening animation, opacity': '@keyframes in { from { opacity: 0; } } mx-search-view::part(impl) { animation: in 300ms linear; }',
+    'an opening animation, translate': '@keyframes in { from { transform: translateY(-40px); } } mx-search-view::part(impl) { animation: in 300ms linear; }',
+    'an opening animation, scale': '@keyframes in { from { transform: scale(0.8); } } mx-search-view::part(impl) { animation: in 300ms linear; }',
+    'will-change: transform': 'mx-search-view::part(impl) { will-change: transform; }',
+    'filter: drop-shadow': 'mx-search-view::part(impl) { filter: drop-shadow(0 2px 4px black); }',
+    'backdrop-filter': 'mx-search-view::part(impl) { backdrop-filter: blur(2px); }',
+    'an opening transition, translate': 'mx-search-view::part(impl) { transition: transform 300ms linear; } @starting-style { mx-search-view::part(impl) { transform: translateY(-40px); } }',
+    'an opening animation, the translate property': '@keyframes in { from { translate: 0 -40px; } } mx-search-view::part(impl) { animation: in 300ms linear; }',
+    'contain: layout': 'mx-search-view::part(impl) { contain: layout; }',
+    'border: 1px': 'mx-search-view::part(impl) { border: 1px solid; }',
+    'a transition of the insets': 'mx-search-view::part(impl) { transition: all 100ms; }',
+  };
+  for (const [name, css] of Object.entries(CSS)) {
+    const { view, header, bar } = build({ css });
+    await nextPaint(); view.showModal(); await wait(600);
+    const opened = at(header); const b1 = at(bar);
+    dispatchEvent(new Event('resize')); await wait(300);
+    lines.push('E | ' + name + ' | bar ' + b1 + ' | header ' + opened + (b1 === opened ? ' ok' : ' OFF') + ' | after a resize event ' + at(header) + (at(bar) === at(header) ? ' ok' : ' OFF'));
+    await clean();
+  }
+}, 60_000);
+
+it('prints', () => { console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });
