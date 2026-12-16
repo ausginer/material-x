@@ -34,8 +34,20 @@ export const menuStyleSnippet = `#remind-me::part(impl) {
 }`;
 export const menuSnippet = `const chip = document.getElementById('remind-me');
 const menu = document.getElementById('remind-me-menu');
+let wasOpen = false;
+
+// A press closes an open menu before its click.
+for (const type of ['pointerdown', 'keydown']) {
+  chip.addEventListener(type, () => {
+    wasOpen = menu.matches(':popover-open');
+  });
+}
+
 chip.addEventListener('click', () => {
-  menu.showPopover({ source: chip });
+  if (!wasOpen) {
+    menu.togglePopover({ source: chip });
+  }
+  wasOpen = false;
 });`;
 
 <Meta of={Stories} />
@@ -89,13 +101,13 @@ Use `elevated` only on an image or a dynamic background, where a flat chip's out
 
 ## Opening a menu
 
-The chip has nothing of its own for a popover. The page anchors one, such as `mx-menu`, to the chip, and opens it from a `click` listener.
+The chip has nothing of its own for a popover. The page anchors one, such as `mx-menu`, to the chip, and opens and closes it from listeners on the chip.
 
-The chip's host has no box, so `source` alone doesn't place the menu at the chip: the menu opens at the window's corner. A rule of the page gives the chip's `impl` part an `anchor-name`, and gives the menu the same name as its `position-anchor`:
+The chip's host has no box, so `source` alone doesn't anchor the menu to the chip. A rule of the page gives the chip's `impl` part an `anchor-name`, and gives the menu the same name as its `position-anchor`:
 
 <Source code={menuStyleSnippet} language="css" />
 
-The listener opens the menu with the chip as its source:
+The listeners open the menu with the chip as its source, and close it on a second press. A press closes an open menu before its `click`, so the listeners note at `pointerdown` and `keydown` whether the menu was open, and the `click` doesn't open it again:
 
 <Source code={menuSnippet} language="js" />
 

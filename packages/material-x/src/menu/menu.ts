@@ -63,11 +63,56 @@ function isCharacter(key: string): boolean {
  * </mx-menu>
  * ```
  *
+ * `mx-button` and `mx-icon-button` take no `popovertarget` or `commandfor`. A
+ * page opens the menu from either with a rule and listeners of its own. The
+ * button's host has no box, so `source` alone doesn't place the menu at the
+ * button: the rule gives the button's `::part(impl)` an `anchor-name`, and the
+ * menu the same name as its `position-anchor`. Each button with a menu has its
+ * own anchor name, or the page puts `anchor-scope` on an element that contains
+ * the button and its menu.
+ *
+ * ```css
+ * #share::part(impl) {
+ *   anchor-name: --share;
+ * }
+ * #share-menu {
+ *   position-anchor: --share;
+ * }
+ * ```
+ *
+ * The listeners on the button open the menu, and close it on a second press. A
+ * press closes an open menu before its `click`, so they note whether the menu
+ * was open.
+ *
+ * ```js
+ * const button = document.getElementById('share');
+ * const menu = document.getElementById('share-menu');
+ * let wasOpen = false;
+ *
+ * for (const type of ['pointerdown', 'keydown']) {
+ *   button.addEventListener(type, () => {
+ *     wasOpen = menu.matches(':popover-open');
+ *   });
+ * }
+ *
+ * button.addEventListener('click', () => {
+ *   if (!wasOpen) {
+ *     menu.togglePopover({ source: button });
+ *   }
+ *   wasOpen = false;
+ * });
+ * ```
+ *
  * **Placement.** The menu opens below the button that opened it, spanning
  * toward the inline end, and on another side where there is no room. It is in
  * the top layer, so no ancestor clips it. A page's or a tree's `position-area`,
  * `position-anchor` and `position-try-fallbacks` on the menu stand over its
- * own, and they place a menu that `showPopover()` opens with no button.
+ * own.
+ *
+ * A menu that `showPopover()` opens with no button has no anchor until the page
+ * names one with `position-anchor`, and the menu is then placed at that anchor.
+ * Without an anchor, a `position-area` doesn't place the menu, and where it
+ * opens isn't the same in every browser.
  *
  * **Keyboard and focus.** Opening focuses the first item. `ArrowDown` and
  * `ArrowUp` focus the next and the previous item, and wrap. `Home` and `End`

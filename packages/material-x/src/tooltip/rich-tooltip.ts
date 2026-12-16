@@ -54,8 +54,9 @@ const RichTooltipConstructor: Composed<
  * The tooltip's box is its anchor's, so the anchor keeps its size and place,
  * and the tooltip is the item of the page's flex or grid container: the page
  * writes an item's properties, such as `flex`, `grid-area`, `align-self`,
- * `order` and its margins, on the tooltip, and sizes the tooltip for a
- * percentage size of the anchor. A page's `anchor-name` goes on the anchor.
+ * `order`, its margins, and `position` and its insets, on the tooltip, and
+ * sizes the tooltip for a percentage size of the anchor. A page's
+ * `anchor-name` goes on the anchor.
  *
  * A transient tooltip shows 250 ms after a mouse or a pen enters the anchor,
  * at once when the anchor takes focus from the keyboard, and when a touch has

@@ -23,6 +23,18 @@ import {
   slotChanged,
 } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
+import {
+  addMenuListeners,
+  ANCHOR_RULE,
+  AWAY,
+  cornerOf,
+  isOpen,
+  lowerCornerOf,
+  MENU,
+  openAfterPresses,
+  press,
+  pressAndLeave,
+} from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
 const BUTTON_CHIPS = [
@@ -876,42 +888,78 @@ describe('mx-input-chip removeonly', () => {
 });
 
 describe('mx-assist-chip menu', () => {
-  // The page's rule and listener of the chip page's section "Opening a menu"
-  // (#733): the chip's host has no box, so the anchor is its part `impl`. The
-  // set is away from the menu's place in the flow, where a menu without an
-  // anchor opens in Firefox and WebKit.
-  it("should open the menu at the lower edge of the chip's part impl, at its inline start", async () => {
-    const fixture = mount(`<style>
-        #remind-me::part(impl) { anchor-name: --remind-me; }
-        #remind-me-menu { position-anchor: --remind-me; }
-      </style>
-      <mx-chip-set aria-label="Event actions" style="position: absolute; top: 100px; left: 200px">
-        <mx-assist-chip id="remind-me">Remind me</mx-assist-chip>
+  // The page's rule and listeners of the chip page's section "Opening a menu"
+  // (#428): the chip's host has no box, so the anchor is its part `impl`.
+  async function createWithMenu() {
+    const fixture = mount(`${ANCHOR_RULE}
+      <mx-chip-set aria-label="Event actions" style="${AWAY}">
+        <mx-assist-chip id="opener">Remind me</mx-assist-chip>
       </mx-chip-set>
-      <mx-menu id="remind-me-menu" aria-label="Remind me">
-        <mx-menu-item>In 1 hour</mx-menu-item>
-        <mx-menu-item>Tomorrow</mx-menu-item>
-      </mx-menu>`);
-    const chip = fixture.querySelector<HTMLElement>('#remind-me')!;
-    const menu = fixture.querySelector<HTMLElement>('#remind-me-menu')!;
-    chip.addEventListener(
-      'click',
-      () => {
-        menu.showPopover({ source: chip });
-      },
-      { signal: listeners.signal },
-    );
+      ${MENU}`);
+    const chip = fixture.querySelector<HTMLElement>('#opener')!;
+    const menu = fixture.querySelector<HTMLElement>('#menu')!;
+    addMenuListeners(chip, menu, 'click');
     await slotChanged();
     await nextFrame();
 
-    await userEvent.click(buttonOf(chip));
+    return { chip, menu };
+  }
+
+  it("should open at a press, at the lower edge of the chip's part impl and its inline start", async () => {
+    const { chip, menu } = await createWithMenu();
+
+    await press(buttonOf(chip));
+
+    expect({ open: isOpen(menu), ...cornerOf(menu) }).toEqual({
+      open: true,
+      ...lowerCornerOf(buttonOf(chip)),
+    });
+  });
+
+  it('should return focus into the chip at Escape', async () => {
+    const { chip, menu } = await createWithMenu();
+
+    await press(buttonOf(chip));
+    const focusedWhileOpen = focused() === buttonOf(chip);
+    await userEvent.keyboard('{Escape}');
     await nextFrame();
 
-    const anchor = buttonOf(chip).getBoundingClientRect();
-    const { top, left } = menu.getBoundingClientRect();
-    expect({ top: Math.round(top), left: Math.round(left) }).toEqual({
-      top: Math.round(anchor.bottom),
-      left: Math.round(anchor.left),
+    expect({
+      focusedWhileOpen,
+      open: isOpen(menu),
+      focused: focused(),
+    }).toEqual({
+      focusedWhileOpen: false,
+      open: false,
+      focused: buttonOf(chip),
+    });
+  });
+
+  it('should close the menu at a second press, and open it at a third', async () => {
+    const { chip, menu } = await createWithMenu();
+
+    expect(await openAfterPresses(buttonOf(chip), menu, 3)).toEqual([
+      true,
+      false,
+      true,
+    ]);
+  });
+
+  it('should open the menu at Enter after a press that begins on the chip with the menu open and ends away from it', async () => {
+    const { chip, menu } = await createWithMenu();
+
+    await press(buttonOf(chip));
+    const before = isOpen(menu);
+    await pressAndLeave(buttonOf(chip));
+    const after = isOpen(menu);
+    chip.focus();
+    await userEvent.keyboard('{Enter}');
+    await nextFrame();
+
+    expect({ before, after, atEnter: isOpen(menu) }).toEqual({
+      before: true,
+      after: false,
+      atEnter: true,
     });
   });
 });
