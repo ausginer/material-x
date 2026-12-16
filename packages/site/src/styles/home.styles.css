@@ -543,19 +543,32 @@
 /* Window size classes */
 
 @media (width < 600px) {
+  /*
+   * The shape row's room is the third row, after the heading. It follows the
+   * bar in the HTML, so a page that arrives in parts draws the hero before it.
+   * The row has the room's size while it is still empty, so the hero, the code
+   * card and the bar are in their places from the first frame that draws them.
+   */
   .home {
+    grid-template-rows: auto auto calc(112px + 24px);
     padding-inline: 16px;
 
-    /* The shape row's room follows the heading. */
-    > .home-eyebrow,
-    > h1 {
-      order: -2;
+    > .home-hero {
+      grid-row: 4;
+    }
+
+    > .code-card {
+      grid-row: 5;
+    }
+
+    > .recolour {
+      grid-row: 6;
     }
   }
 
   .home-shapes {
-    order: -1;
-    block-size: 112px;
+    grid-row: 3;
+    block-size: auto;
     margin-block: 0 24px;
   }
 

@@ -1068,11 +1068,12 @@ describe("PK12: Home's bar", () => {
       await openPicker(page);
       await chooseSeed(page, 'violet');
       await chooseVariant(page, 'expressive');
+      await page.locator('#picker mx-switch').click();
 
       await expect(readControlsOf(page, BAR)).resolves.toEqual({
         seed: 'violet',
         variant: 'expressive',
-        dark: false,
+        dark: true,
         text: '#8A4DFF · Expressive',
       });
     });
@@ -1204,25 +1205,22 @@ describe("PK12: Home's bar", () => {
         const [frames, undisplayed] = await page.evaluate(
           () => [window.__frames!, window.__undisplayed!] as const,
         );
-        const shown = (name: keyof Frame) => [
-          ...new Set(frames.flatMap((frame) => frame[name])),
-        ];
+        const shown = [
+          ...new Set(frames.map((frame) => JSON.stringify(frame))),
+        ].map((frame) => JSON.parse(frame) as Frame);
 
         // The engine drew frames while it had only a part of the controls.
         expect(undisplayed).toBeGreaterThan(0);
-        expect({
-          seeds: shown('seeds'),
-          variants: shown('variants'),
-          schemes: shown('schemes'),
-          texts: shown('texts').filter((text) => text !== ''),
-          animations: shown('animations'),
-        }).toEqual({
-          seeds: ['violet'],
-          variants: ['vibrant'],
-          schemes: ['dark'],
-          texts: ['#8A4DFF · Vibrant'],
-          animations: [],
-        });
+        // Each frame has the whole selection, so none has only a part of it.
+        expect(shown).toEqual([
+          {
+            seeds: ['violet'],
+            variants: ['vibrant'],
+            schemes: ['dark'],
+            texts: ['#8A4DFF · Vibrant'],
+            animations: [],
+          },
+        ]);
       } finally {
         await page.context().close();
       }

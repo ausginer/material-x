@@ -37,7 +37,10 @@ import {
   openPage,
   waitForFonts,
 } from '../support/site.ts';
-import { compareWithUpgraded } from '../support/snapshot.ts';
+import {
+  compareWithUpgraded,
+  refuseOtherOrigins,
+} from '../support/snapshot.ts';
 import {
   attribute,
   copyManifest,
@@ -81,6 +84,13 @@ async function open(
   return page;
 }
 
+declare global {
+  interface Window {
+    /** The top of each section of Home's first screen, in each frame. */
+    __places?: ReadonlyArray<Readonly<Record<string, number>>>;
+  }
+}
+
 describe("HM1: Home's sections", () => {
   const SECTIONS = [
     'home-eyebrow',
@@ -96,6 +106,9 @@ describe("HM1: Home's sections", () => {
     'home-packages',
     'home-closing',
   ];
+
+  /** The sections before the shape row's room in the HTML, by selector. */
+  const FIRST_SCREEN = ['h1', '.home-hero', '.code-card', '.recolour'];
 
   /** Each section's box, by its class, in the order in which they're drawn. */
   function readSections(page: Page): Promise<Record<string, DOMRect>> {
@@ -201,6 +214,84 @@ describe("HM1: Home's sections", () => {
       await page.context().close();
     }
   });
+
+  /**
+   * The top of each section of the first screen in each frame, by its selector,
+   * while the page arrives in parts in a window of `width`.
+   */
+  const readArrival = async (
+    width: number,
+  ): Promise<ReadonlyArray<Readonly<Record<string, number>>>> => {
+    // Each part ends before one of these, so that the engine draws between
+    // them.
+    const starts = [
+      '<section class="recolour"',
+      '<div class="home-shapes"',
+      '<section class="home-band home-why"',
+    ];
+    const arriving = await serveSite(DIST, undefined, {
+      splitPage: (html) => starts.map((start) => html.indexOf(start)),
+      pause: 100,
+    });
+    const page = await openPage(browser, { viewport: { width, height: 900 } });
+
+    try {
+      await refuseOtherOrigins(page.context(), arriving.url);
+      await page.addInitScript(
+        (names) => {
+          const places: Array<Readonly<Record<string, number>>> = [];
+          window.__places = places;
+
+          const read = () => {
+            const place: Record<string, number> = {};
+
+            for (const name of names) {
+              const element = document.querySelector(`.home > ${name}`);
+
+              if (element) {
+                place[name] = Math.round(element.getBoundingClientRect().top);
+              }
+            }
+
+            places.push(place);
+            requestAnimationFrame(read);
+          };
+
+          requestAnimationFrame(read);
+        },
+        [...FIRST_SCREEN, '.home-shapes'],
+      );
+      await page.goto(arriving.url);
+      await page.waitForFunction(
+        () => '.home-shapes' in window.__places!.at(-1)!,
+      );
+
+      return await page.evaluate(() => window.__places!);
+    } finally {
+      await Promise.all([page.context().close(), arriving.close()]);
+    }
+  };
+
+  for (const width of [320, 599]) {
+    it(`should keep each section of the first screen in its place from its first frame at ${width}px, while the page arrives in parts`, async () => {
+      const places = await readArrival(width);
+
+      // The engine drew the first screen before the room arrived.
+      expect(
+        places.filter(
+          (place) => '.recolour' in place && !('.home-shapes' in place),
+        ),
+      ).not.toEqual([]);
+
+      for (const name of FIRST_SCREEN) {
+        const tops = places
+          .filter((place) => name in place)
+          .map((place) => place[name]);
+
+        expect([...new Set(tops)], name).toHaveLength(1);
+      }
+    });
+  }
 });
 
 type AstNode = Readonly<{
