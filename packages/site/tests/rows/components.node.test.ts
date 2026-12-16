@@ -262,18 +262,16 @@ async function openComponents(
   return page;
 }
 
+/** The choices of the filter and of the playground's controls. */
+const CHOICES =
+  '.status-filter mx-switch-button, .control mx-switch-button, .control mx-switch';
+
 /**
  * Presses each choice of the filter or of the playground's controls, the last
- * of a group first, so that each press changes it, and calls `read` after
- * each.
+ * of a group first, so that each press changes it.
  */
-async function pressChoices(
-  page: Page,
-  read: () => Promise<void>,
-): Promise<void> {
-  const choices = page.locator(
-    '.status-filter mx-switch-button, .control mx-switch-button, .control mx-switch',
-  );
+async function pressChoices(page: Page): Promise<void> {
+  const choices = page.locator(CHOICES);
 
   for (let at = (await choices.count()) - 1; at >= 0; at -= 1) {
     const choice = choices.nth(at);
@@ -292,8 +290,6 @@ async function pressChoices(
     );
     // oxlint-disable-next-line no-await-in-loop -- read after the press
     expect(await isChecked()).toBe(isSwitch ? !before : true);
-    // oxlint-disable-next-line no-await-in-loop -- read after the press
-    await read();
   }
 }
 
@@ -1634,7 +1630,7 @@ describe('CC12: columns', () => {
           // oxlint-disable-next-line no-await-in-loop -- read after the load
           expect(await overflow(), path).toBe(0);
           // oxlint-disable-next-line no-await-in-loop -- one page at a time
-          await pressChoices(page, () => Promise.resolve());
+          await pressChoices(page);
           // oxlint-disable-next-line no-await-in-loop -- read after the presses
           expect(await overflow(), `${path} after its choices`).toBe(0);
         }
@@ -2282,9 +2278,12 @@ describe('CG3: no finite animation on load', () => {
 });
 
 describe('CG4: every icon', () => {
-  /** The icons that the page draws and its font request doesn't name. */
-  function readMissing(page: Page) {
-    return page.evaluate(() => {
+  /**
+   * The icons that the page draws and its font request doesn't name, now or,
+   * with `choices`, after each of them too, pressed the last first.
+   */
+  function readMissing(page: Page, choices = '') {
+    return page.evaluate(async (selector) => {
       const requested = new URL(
         document.querySelector<HTMLLinkElement>('link[href*="icon_names="]')!
           .href,
@@ -2317,7 +2316,7 @@ describe('CG4: every icon', () => {
               drawn.add(
                 groups?.['name'] ??
                   element.getAttribute(groups?.['from'] ?? '') ??
-                  '',
+                  (content === 'none' ? '' : content),
               );
             }
           }
@@ -2329,13 +2328,27 @@ describe('CG4: every icon', () => {
       };
 
       read(document);
+
+      if (selector) {
+        for (const choice of [
+          ...document.querySelectorAll<HTMLElement>(selector),
+        ].reverse()) {
+          choice.click();
+          // oxlint-disable-next-line no-await-in-loop -- read after the press
+          await new Promise((resolve) => {
+            requestAnimationFrame(resolve);
+          });
+          read(document);
+        }
+      }
+
       drawn.delete('');
 
       return {
         missing: [...drawn].filter((name) => !requested.includes(name)),
         count: drawn.size,
       };
-    });
+    }, choices);
   }
 
   it("should name every icon in each page's font request, on load, after each choice and after each press on an instance", async () => {
@@ -2346,8 +2359,8 @@ describe('CG4: every icon', () => {
         'components/',
         ...withPage.map(({ address }) => `${address}/`),
       ]) {
-        const check = async () => {
-          const { missing, count } = await readMissing(page);
+        const check = async (choices?: string) => {
+          const { missing, count } = await readMissing(page, choices);
           expect(missing, path).toEqual([]);
           expect(count, path).toBeGreaterThan(5);
         };
@@ -2367,7 +2380,7 @@ describe('CG4: every icon', () => {
         }
 
         // oxlint-disable-next-line no-await-in-loop -- one page at a time
-        await pressChoices(page, check);
+        await check(CHOICES);
       }
     } finally {
       await page.context().close();
