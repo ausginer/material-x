@@ -1,0 +1,91 @@
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/list/list-item.ts';
+import '../src/list/sortable-list.ts';
+
+const wait = () => new Promise((resolve) => setTimeout(resolve, 50));
+const say = (name: string, value: unknown) =>
+  console.log('PROBE ' + server.browser + ' | ' + name + ' | ' + JSON.stringify(value));
+
+// An mx-button whose host has the page's listeners from before its construction
+// (an upgrade) or from after it.
+async function button(early: boolean, attributes: string, cancel: boolean) {
+  const inert = early ? document.implementation.createHTMLDocument() : document;
+  const holder = inert.createElement('div');
+  holder.innerHTML = '<form><mx-button type="submit" ' + attributes + '>x</mx-button></form>';
+  const host = holder.querySelector('mx-button') as HTMLElement;
+  if (!early) customElements.upgrade(holder);
+  const constructed = host.shadowRoot !== null;
+  const form = holder.firstElementChild as HTMLFormElement;
+  const seen: string[] = [];
+  const start = (event: Event) => (event.composedPath()[0] === host ? 'host' : 'button') + (event.defaultPrevented ? ', cancelled' : '');
+  let first = true;
+  host.addEventListener('click', (event) => {
+    seen.push('capture on host, from ' + start(event));
+    if (cancel && first) event.preventDefault();
+    first = false;
+  }, { capture: true });
+  host.addEventListener('click', (event) => seen.push('bubble on host, from ' + start(event)));
+  document.adoptNode(form);
+  form.addEventListener('submit', (event) => { event.preventDefault(); seen.push('submit'); });
+  document.body.append(form);
+  await wait();
+  return { host, form, seen, constructed };
+}
+
+for (const early of [true, false]) {
+  for (const [attributes, cancel] of [['', false], ['', true], ['disabled', false], ['disabled', true]] as const) {
+    it('button ' + early + attributes + cancel, async () => {
+      for (const source of ['click()', 'dispatchEvent()']) {
+        const { host, form, seen, constructed } = await button(early, attributes, cancel);
+        if (source === 'click()') host.click();
+        else host.dispatchEvent(new MouseEvent('click', { bubbles: true, composed: true, cancelable: true }));
+        say('mx-button ' + (attributes || 'enabled') + ', ' + source + ', page listeners from ' + (early ? 'before' : 'after') + ' the construction (constructed then: ' + constructed + ')' + (cancel ? ', its capture listener cancels the first click' : ''), seen);
+        form.remove();
+      }
+    });
+  }
+}
+
+it('sortable list', async () => {
+  for (const when of ['before the first connection', 'after the first connection']) {
+    const list = document.createElement('mx-sortable-list');
+    list.innerHTML = '<mx-list-item>A</mx-list-item><mx-list-item>B</mx-list-item>';
+    const read = { host: [] as boolean[], body: [] as boolean[] };
+    const onHost = (event: Event) => read.host.push(event.defaultPrevented);
+    const onBody = (event: Event) => read.body.push(event.defaultPrevented);
+    if (when.startsWith('before')) list.addEventListener('keydown', onHost);
+    document.body.append(list);
+    await wait();
+    if (when.startsWith('after')) list.addEventListener('keydown', onHost);
+    document.body.addEventListener('keydown', onBody);
+    const go = () => list.querySelector('mx-list-item')!.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true, cancelable: true }));
+    go();
+    await new Promise((resolve) => setTimeout(resolve, 1500));
+    list.remove();
+    document.body.append(list);
+    await wait();
+    go();
+    document.body.removeEventListener('keydown', onBody);
+    say('mx-sortable-list, page keydown listener added ' + when + ': defaultPrevented for ArrowDown, then again after a move of the list', read);
+    list.remove();
+    await wait();
+  }
+  // What a page can do before the list: an item's listener.
+  const list = document.createElement('mx-sortable-list');
+  list.innerHTML = '<mx-list-item>A</mx-list-item><mx-list-item>B</mx-list-item>';
+  let proposed = 0;
+  list.addEventListener('reorder', () => { proposed++; });
+  document.body.append(list);
+  await wait();
+  const item = list.querySelector('mx-list-item')!;
+  const key = () => item.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowDown', bubbles: true, composed: true, cancelable: true }));
+  const prevent = (event: Event) => event.preventDefault();
+  const stop = (event: Event) => event.stopPropagation();
+  const result: Record<string, number> = {};
+  item.addEventListener('keydown', stop); key(); await wait(); result['stopPropagation at the item'] = proposed; item.removeEventListener('keydown', stop);
+  proposed = 0; item.addEventListener('keydown', prevent); key(); await wait(); result['preventDefault at the item'] = proposed; item.removeEventListener('keydown', prevent);
+  say('mx-sortable-list, reorder events for one ArrowDown', result);
+  list.remove();
+}, 30_000);

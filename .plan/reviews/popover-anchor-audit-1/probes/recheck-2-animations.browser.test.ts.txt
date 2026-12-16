@@ -1,0 +1,20 @@
+// Copied to packages/material-x/tests/menu/ and run with
+// MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+const q = (s: string): any => document.querySelector(s)!;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+it('names', { timeout: 60000 }, async () => {
+  await page.viewport(1280, 720); const lines = ['# names ' + navigator.userAgent];
+  document.body.innerHTML = '<button id="b" popovertarget="m" style="position: fixed; left: 200px; block-size: 24px; bottom: 300px">More</button><mx-menu id="m">' + '<mx-menu-item>Item</mx-menu-item>'.repeat(30) + '</mx-menu>';
+  await nextFrame(); await nextFrame(); await userEvent.click(q('#b')); const t = performance.now();
+  for (let i = 0; i < 20; i++) {
+    const host = q('#m').getAnimations({ subtree: true }).filter((a: any) => a.playState === 'running');
+    const inner = [q('#m'), ...document.querySelectorAll('mx-menu-item')].flatMap((e: any) => e.shadowRoot?.getAnimations?.() ?? []).filter((a: any) => a.playState === 'running');
+    const one = (a: any) => { const t = a.effect.target; const host = t.getRootNode().host; return t.localName + '.' + t.className + (a.effect.pseudoElement ?? '') + ' of ' + (host ? host.localName : 'document') + ' ' + (a.transitionProperty ?? a.animationName ?? 'script') + ' ' + a.effect.getTiming().duration + 'ms'; };
+    const d = (l: any[]) => { const names = new Set(l.map(one)); return names.size ? [...names].join(', ') : 'none'; };
+    lines.push(Math.round(performance.now() - t) + ' ms: getAnimations({ subtree: true }) of the menu: ' + d(host) + ' | shadow roots: ' + inner.length + ' ' + d(inner)); lines.push('    scale ' + getComputedStyle(q('#m')).scale + ', box ' + q('#m').getBoundingClientRect().top.toFixed(1) + ' to ' + q('#m').getBoundingClientRect().bottom.toFixed(1)); await wait(60); }
+  document.body.innerHTML = ''; console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+});

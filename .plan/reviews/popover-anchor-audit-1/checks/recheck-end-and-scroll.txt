@@ -1,0 +1,314 @@
+Recheck of #773, read 2026-12-15 at d92553008, whose source is e148763e1's, one engine at a time. Other worktrees ran their own tests at the same time.
+The probe is ../probes/recheck-end-and-scroll.browser.test.ts.txt, whose three parts ran one at a time. "Patched" has the same patch as recheck-places.txt.
+
+== part 1, patched, chromium
+# recheck-end Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu, button bottom: 40px; 15 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 8 of 8
+menu, button bottom: 40px; 15 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 8 of 8
+menu, button bottom: 40px; 15 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 8 of 8
+menu, button bottom: 40px; 16 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 52 of 52
+menu, button bottom: 40px; 16 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 52 of 52
+menu, button bottom: 40px; 16 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 52 of 52
+menu, button bottom: 40px; 30 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 668 of 668
+menu, button bottom: 40px; 30 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 668 of 668
+menu, button bottom: 40px; 30 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 668 of 668
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 9 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 50 of 50
+menu, button bottom: 350px; 9 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 50 of 50
+menu, button bottom: 350px; 9 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 50 of 50
+menu, button bottom: 350px; 30 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 974 of 974
+menu, button bottom: 350px; 30 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 974 of 974
+menu, button bottom: 350px; 30 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 974 of 974
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+select, page scrolled to 620, anchor 580 to 636: menu 0 to 580; scroll 900
+select, page scrolled to 560, anchor 640 to 696: menu 60 to 640; scroll 900
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+menu, page scrolled to 620, anchor 580 to 636: menu 0 to 580; scroll 900
+menu, page scrolled to 560, anchor 640 to 696: menu 60 to 640; scroll 900
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+
+== part 1, patched, firefox
+# recheck-end Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu, button bottom: 40px; 15 items, after End: menu 0 to 656; focus on the last item true; last item 618 to 662; scroll 0 of 8
+menu, button bottom: 40px; 15 items, after End: menu 0 to 656; focus on the last item true; last item 618 to 662; scroll 0 of 8
+menu, button bottom: 40px; 15 items, after End: menu 0 to 656; focus on the last item true; last item 618 to 662; scroll 0 of 8
+menu, button bottom: 40px; 16 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 52 of 52
+menu, button bottom: 40px; 16 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 52 of 52
+menu, button bottom: 40px; 16 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 52 of 52
+menu, button bottom: 40px; 30 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 668 of 668
+menu, button bottom: 40px; 30 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 668 of 668
+menu, button bottom: 40px; 30 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 668 of 668
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 680 to 724; scroll 0 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 680 to 724; scroll 0 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 680 to 724; scroll 0 of 6
+menu, button bottom: 350px; 9 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 50 of 50
+menu, button bottom: 350px; 9 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 50 of 50
+menu, button bottom: 350px; 9 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 50 of 50
+menu, button bottom: 350px; 30 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 974 of 974
+menu, button bottom: 350px; 30 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 974 of 974
+menu, button bottom: 350px; 30 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 974 of 974
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+select, page scrolled to 620, anchor 580 to 636: menu 0 to 580; scroll 900
+select, page scrolled to 560, anchor 640 to 696: menu 60 to 640; scroll 900
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+menu, page scrolled to 620, anchor 580 to 636: menu 0 to 580; scroll 900
+menu, page scrolled to 560, anchor 640 to 696: menu 60 to 640; scroll 900
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+
+== part 1, patched, webkit
+# recheck-end Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu, button bottom: 40px; 15 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 8 of 8
+menu, button bottom: 40px; 15 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 8 of 8
+menu, button bottom: 40px; 15 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 8 of 8
+menu, button bottom: 40px; 16 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 52 of 52
+menu, button bottom: 40px; 16 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 52 of 52
+menu, button bottom: 40px; 16 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 52 of 52
+menu, button bottom: 40px; 30 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 668 of 668
+menu, button bottom: 40px; 30 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 668 of 668
+menu, button bottom: 40px; 30 items, after End: menu 0 to 656; focus on the last item true; last item 610 to 654; scroll 668 of 668
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 9 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 50 of 50
+menu, button bottom: 350px; 9 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 50 of 50
+menu, button bottom: 350px; 9 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 50 of 50
+menu, button bottom: 350px; 30 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 974 of 974
+menu, button bottom: 350px; 30 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 974 of 974
+menu, button bottom: 350px; 30 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 974 of 974
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+select, page scrolled to 620, anchor 580 to 636: menu 0 to 580; scroll 900
+select, page scrolled to 560, anchor 640 to 696: menu 0 to 640; scroll 900
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+menu, page scrolled to 620, anchor 580 to 636: menu 0 to 580; scroll 900
+menu, page scrolled to 560, anchor 640 to 696: menu 0 to 640; scroll 900
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720; scroll 900
+
+== part 2, patched, chromium
+# recheck-follow Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+select, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+select, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+select, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+select, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 600, anchor 600 to 656: menu 40 to 600
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 700, anchor 500 to 556: menu 0 to 500
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+menu, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+menu, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+menu, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+menu, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+menu, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+menu, page scrolled to 600, anchor 600 to 656: menu 40 to 600
+menu, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+menu, page scrolled to 700, anchor 500 to 556: menu 0 to 500
+:host(:has()) minimum, 1 options: 48px; :has() from the document false
+:host(:has()) minimum, 2 options: 48px; :has() from the document false
+:host(:has()) minimum, 3 options: 48px; :has() from the document true
+:host(:has()) minimum, 4 options: 48px; :has() from the document true
+
+== part 2, patched, firefox
+# recheck-follow Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 680 to 724; scroll 0 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 680 to 724; scroll 0 of 6
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+select, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+select, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+select, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+select, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 600, anchor 600 to 656: menu 40 to 600
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 700, anchor 500 to 556: menu 0 to 500
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+menu, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+menu, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+menu, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+menu, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+menu, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+menu, page scrolled to 600, anchor 600 to 656: menu 40 to 600
+menu, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+menu, page scrolled to 700, anchor 500 to 556: menu 0 to 500
+:host(:has()) minimum, 1 options: 48px; :has() from the document false
+:host(:has()) minimum, 2 options: 92px; :has() from the document false
+:host(:has()) minimum, 3 options: 136px; :has() from the document true
+:host(:has()) minimum, 4 options: 136px; :has() from the document true
+
+== part 2, patched, webkit
+# recheck-follow Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+select, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+select, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+select, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+select, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 600, anchor 600 to 656: menu 0 to 600
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 700, anchor 500 to 556: menu 0 to 500
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+menu, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+menu, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+menu, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+menu, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+menu, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+menu, page scrolled to 600, anchor 600 to 656: menu 0 to 600
+menu, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+menu, page scrolled to 700, anchor 500 to 556: menu 0 to 500
+:host(:has()) minimum, 1 options: 48px; :has() from the document false
+:host(:has()) minimum, 2 options: 92px; :has() from the document false
+:host(:has()) minimum, 3 options: 136px; :has() from the document true
+:host(:has()) minimum, 4 options: 136px; :has() from the document true
+
+== part 2, shipped, chromium
+# recheck-follow Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+select, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+select, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+select, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+select, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+select, page scrolled to 640, anchor 560 to 616: menu 616 to 752 OUTSIDE
+select, page scrolled to 600, anchor 600 to 656: menu 656 to 792 OUTSIDE
+select, page scrolled to 640, anchor 560 to 616: menu 616 to 752 OUTSIDE
+select, page scrolled to 700, anchor 500 to 556: menu 556 to 720
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+menu, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+menu, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+menu, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+menu, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+menu, page scrolled to 640, anchor 560 to 616: menu 616 to 720
+menu, page scrolled to 600, anchor 600 to 656: menu 656 to 720
+menu, page scrolled to 640, anchor 560 to 616: menu 616 to 680
+menu, page scrolled to 700, anchor 500 to 556: menu 556 to 620
+:host(:has()) minimum, 1 options: 48px; :has() from the document false
+:host(:has()) minimum, 2 options: 48px; :has() from the document false
+:host(:has()) minimum, 3 options: 48px; :has() from the document true
+:host(:has()) minimum, 4 options: 48px; :has() from the document true
+
+== part 2, shipped, firefox
+# recheck-follow Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 680 to 724; scroll 0 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 680 to 724; scroll 0 of 6
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+select, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+select, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+select, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+select, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 600, anchor 600 to 656: menu 40 to 600
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 700, anchor 500 to 556: menu 0 to 500
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+menu, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+menu, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+menu, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+menu, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+menu, page scrolled to 640, anchor 560 to 616: menu 616 to 720
+menu, page scrolled to 600, anchor 600 to 656: menu 656 to 720
+menu, page scrolled to 640, anchor 560 to 616: menu 616 to 680
+menu, page scrolled to 700, anchor 500 to 556: menu 556 to 620
+:host(:has()) minimum, 1 options: 48px; :has() from the document false
+:host(:has()) minimum, 2 options: 92px; :has() from the document false
+:host(:has()) minimum, 3 options: 136px; :has() from the document true
+:host(:has()) minimum, 4 options: 136px; :has() from the document true
+
+== part 2, shipped, webkit
+# recheck-follow Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button bottom: 350px; 8 items, after End: menu 370 to 720; focus on the last item true; last item 674 to 718; scroll 6 of 6
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 16 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 32 of 32
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+menu, button top: 20px; 17 items, after End: menu 44 to 720; focus on the last item true; last item 674 to 718; scroll 76 of 76
+select, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+select, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+select, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+select, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+select, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 600, anchor 600 to 656: menu 0 to 600
+select, page scrolled to 640, anchor 560 to 616: menu 0 to 560
+select, page scrolled to 700, anchor 500 to 556: menu 0 to 500
+menu, page scrolled to 1100, anchor 100 to 156: menu 156 to 720
+menu, page scrolled to 1080, anchor 120 to 176: menu 176 to 720
+menu, page scrolled to 1050, anchor 150 to 206: menu 206 to 720
+menu, page scrolled to 1000, anchor 200 to 256: menu 256 to 720
+menu, page scrolled to 900, anchor 300 to 356: menu 356 to 720
+menu, page scrolled to 640, anchor 560 to 616: menu 616 to 720
+menu, page scrolled to 600, anchor 600 to 656: menu 656 to 720
+menu, page scrolled to 640, anchor 560 to 616: menu 616 to 720
+menu, page scrolled to 700, anchor 500 to 556: menu 556 to 720
+:host(:has()) minimum, 1 options: 48px; :has() from the document false
+:host(:has()) minimum, 2 options: 92px; :has() from the document false
+:host(:has()) minimum, 3 options: 136px; :has() from the document true
+:host(:has()) minimum, 4 options: 136px; :has() from the document true
+
+== part 3, shipped, chromium
+# recheck-cut Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+menu, button top 40px, 15 items, after {End}: menu 64 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 8 of 8
+menu, button top 40px, 15 items, after {ArrowUp}: menu 64 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 8 of 8
+menu, button top 60px, 15 items, after {End}: menu 84 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 28 of 28
+menu, button top 60px, 15 items, after {ArrowUp}: menu 84 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 28 of 28
+menu, button top 72px, 15 items, after {End}: menu 96 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 40 of 40
+menu, button top 72px, 15 items, after {ArrowUp}: menu 96 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 40 of 40
+menu, button top 76px, 15 items, after {End}: menu 100 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 44 of 44
+menu, button top 76px, 15 items, after {ArrowUp}: menu 100 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 44 of 44
+menu, button top 84px, 15 items, after {End}: menu 108 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 52 of 52
+menu, button top 84px, 15 items, after {ArrowUp}: menu 108 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 52 of 52
+
+== part 3, shipped, firefox
+# recheck-cut Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+menu, button top 40px, 15 items, after {End}: menu 64 to 720; focus on the last item true; last item 682 to 726, 38 of 44 in view; scroll 0 of 8
+menu, button top 40px, 15 items, after {ArrowUp}: menu 64 to 720; focus on the last item true; last item 682 to 726, 38 of 44 in view; scroll 0 of 8
+menu, button top 60px, 15 items, after {End}: menu 84 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 28 of 28
+menu, button top 60px, 15 items, after {ArrowUp}: menu 84 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 28 of 28
+menu, button top 72px, 15 items, after {End}: menu 96 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 40 of 40
+menu, button top 72px, 15 items, after {ArrowUp}: menu 96 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 40 of 40
+menu, button top 76px, 15 items, after {End}: menu 100 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 44 of 44
+menu, button top 76px, 15 items, after {ArrowUp}: menu 100 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 44 of 44
+menu, button top 84px, 15 items, after {End}: menu 108 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 52 of 52
+menu, button top 84px, 15 items, after {ArrowUp}: menu 108 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 52 of 52
+
+== part 3, shipped, webkit
+# recheck-cut Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu, button top 40px, 15 items, after {End}: menu 64 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 8 of 8
+menu, button top 40px, 15 items, after {ArrowUp}: menu 64 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 8 of 8
+menu, button top 60px, 15 items, after {End}: menu 84 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 28 of 28
+menu, button top 60px, 15 items, after {ArrowUp}: menu 84 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 28 of 28
+menu, button top 72px, 15 items, after {End}: menu 96 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 40 of 40
+menu, button top 72px, 15 items, after {ArrowUp}: menu 96 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 40 of 40
+menu, button top 76px, 15 items, after {End}: menu 100 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 44 of 44
+menu, button top 76px, 15 items, after {ArrowUp}: menu 100 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 44 of 44
+menu, button top 84px, 15 items, after {End}: menu 108 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 52 of 52
+menu, button top 84px, 15 items, after {ArrowUp}: menu 108 to 720; focus on the last item true; last item 674 to 718, 44 of 44 in view; scroll 52 of 52

@@ -1,0 +1,183 @@
+Second recheck of #773, read 2026-12-15 at a6ab4930b, whose source is e148763e1's, one engine at a time. Other worktrees ran their own tests at the same time.
+Each witness of #776 r1, #775 r1, #365 r5 (property 5) and #780 r0 as a row. The probe is ../probes/recheck-2-witnesses.browser.test.ts.txt.
+"Order" has answered-order.patch.txt applied, "reveal" focus-reveal.patch.txt, both from .plan/popover-anchor-audit-1/probes/.
+
+== shipped, chromium
+# witnesses Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+FAIL #776, 15 items, 1280x720 [above the button; three whole items; last item whole at the end]: menu 680 to 720, button top 656, whole items 0, last 674 to 718
+FAIL #776, 8 items, 740x360 [above the button; three whole items; last item whole at the end]: menu 320 to 360, button top 296, whole items 0, last 314 to 358
+PASS #776, 2 items, room below: menu 92 high
+FAIL #775, 60 options, field top 580, window 720 high [in the window; off the field; scrolls; last option in view after End]: menu 0 to 2644, field 580 to 636, last 2598 to 2642
+PASS #775 property 1, the row's new reading: whole options 14
+FAIL #775, 60 options, field top 100, window 260 high [in the window; off the field; scrolls; last option in view after End]: menu 0 to 2644, field 100 to 156, last 2598 to 2642
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3
+
+== shipped, firefox
+# witnesses Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+FAIL #776, 15 items, 1280x720 [above the button; three whole items; last item whole at the end]: menu 680 to 720, button top 656, whole items 0, last 674 to 718
+FAIL #776, 8 items, 740x360 [above the button; three whole items; last item whole at the end]: menu 320 to 360, button top 296, whole items 0, last 314 to 358
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+FAIL #780 menu, 15 items, 12px to scroll [End, at once; End, 500 ms later; a typed character, at once; a typed character, 500 ms later]: of 5: End 0, later 0, Home 5, typed 0, later 0; last item cut after End at once>later: 12>12 12>12 12>12 12>12 12>12
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+FAIL #780 search view, ArrowDown from the field, results scrolled by 30 [whole to 1px]: item 0 cut by 30
+FAIL #780 search view, docked, 1280x760, 30 items [whole to 1px]: cut 9 of 58, by up to 35.7
+
+== shipped, webkit
+# witnesses Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+FAIL #776, 15 items, 1280x720 [above the button; three whole items; last item whole at the end]: menu 680 to 720, button top 656, whole items 0, last 674 to 718
+FAIL #776, 8 items, 740x360 [above the button; three whole items; last item whole at the end]: menu 320 to 360, button top 296, whole items 0, last 314 to 358
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+FAIL #365 property 5, 1 {End} [middle in view 500 ms later]: 3 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3
+
+== order, chromium
+# witnesses Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+PASS #776, 15 items, 1280x720: menu 0 to 656, button top 656, whole items 14, last 610 to 654
+PASS #776, 8 items, 740x360: menu 0 to 296, button top 296, whole items 6, last 250 to 294
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3
+
+== order, firefox
+# witnesses Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+PASS #776, 15 items, 1280x720: menu 0 to 656, button top 656, whole items 14, last 610 to 654
+PASS #776, 8 items, 740x360: menu 0 to 296, button top 296, whole items 6, last 250 to 294
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+FAIL #780 menu, 15 items, 12px to scroll [End, at once; End, 500 ms later; a typed character, at once; a typed character, 500 ms later]: of 5: End 0, later 0, Home 5, typed 0, later 0; last item cut after End at once>later: 12>12 12>12 12>12 12>12 12>12
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+FAIL #780 search view, ArrowDown from the field, results scrolled by 30 [whole to 1px]: item 0 cut by 30
+FAIL #780 search view, docked, 1280x760, 30 items [whole to 1px]: cut 9 of 58, by up to 35.7
+
+== order, webkit
+# witnesses Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+PASS #776, 15 items, 1280x720: menu 0 to 656, button top 656, whole items 14, last 610 to 654
+PASS #776, 8 items, 740x360: menu 0 to 296, button top 296, whole items 6, last 250 to 294
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3
+
+== reveal, chromium
+# witnesses Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+FAIL #776, 15 items, 1280x720 [above the button; three whole items; last item whole at the end]: menu 680 to 720, button top 656, whole items 0, last 674 to 718
+FAIL #776, 8 items, 740x360 [above the button; three whole items; last item whole at the end]: menu 320 to 360, button top 296, whole items 0, last 314 to 358
+PASS #776, 2 items, room below: menu 92 high
+FAIL #775, 60 options, field top 580, window 720 high [in the window; off the field; scrolls; last option in view after End]: menu 0 to 2644, field 580 to 636, last 2598 to 2642
+PASS #775 property 1, the row's new reading: whole options 14
+FAIL #775, 60 options, field top 100, window 260 high [in the window; off the field; scrolls; last option in view after End]: menu 0 to 2644, field 100 to 156, last 2598 to 2642
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3
+
+== reveal, firefox
+# witnesses Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+FAIL #776, 15 items, 1280x720 [above the button; three whole items; last item whole at the end]: menu 680 to 720, button top 656, whole items 0, last 674 to 718
+FAIL #776, 8 items, 740x360 [above the button; three whole items; last item whole at the end]: menu 320 to 360, button top 296, whole items 0, last 314 to 358
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+FAIL #780 search view, ArrowDown from the field, results scrolled by 30 [whole to 1px]: item 0 cut by 30
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0
+
+== reveal, webkit
+# witnesses Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+FAIL #776, 15 items, 1280x720 [above the button; three whole items; last item whole at the end]: menu 680 to 720, button top 656, whole items 0, last 674 to 718
+FAIL #776, 8 items, 740x360 [above the button; three whole items; last item whole at the end]: menu 320 to 360, button top 296, whole items 0, last 314 to 358
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+FAIL #365 property 5, 8 {ArrowDown} [middle in view 500 ms later]: 4 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3
+
+== order and reveal, chromium
+# witnesses Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+PASS #776, 15 items, 1280x720: menu 0 to 656, button top 656, whole items 14, last 610 to 654
+PASS #776, 8 items, 740x360: menu 0 to 296, button top 296, whole items 6, last 250 to 294
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3
+
+== order and reveal, firefox
+# witnesses Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+PASS #776, 15 items, 1280x720: menu 0 to 656, button top 656, whole items 14, last 610 to 654
+PASS #776, 8 items, 740x360: menu 0 to 296, button top 296, whole items 6, last 250 to 294
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+FAIL #780 search view, ArrowDown from the field, results scrolled by 30 [whole to 1px]: item 0 cut by 30
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0
+
+== order and reveal, webkit
+# witnesses Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+PASS #776, 15 items, 1280x720: menu 0 to 656, button top 656, whole items 14, last 610 to 654
+PASS #776, 8 items, 740x360: menu 0 to 295.9, button top 296, whole items 6, last 250 to 294
+PASS #776, 2 items, room below: menu 92 high
+PASS #775, 60 options, field top 580, window 720 high: menu 0 to 580, field 580 to 636, last 534 to 578
+PASS #775 property 1, the row's new reading: whole options 13
+PASS #775, 60 options, field top 100, window 260 high: menu 156 to 260, field 100 to 156, last 214 to 258
+PASS #365 property 5, 8 {ArrowDown}: 5 of 5
+PASS #365 property 5, 1 {End}: 5 of 5
+PASS #780 menu, 15 items, 12px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 menu, 30 items, 1024px to scroll: of 5: End 5, later 5, Home 5, typed 5, later 5; last item cut after End at once>later: 0>0 0>0 0>0 0>0 0>0
+PASS #780 search view, ArrowDown from the field, results scrolled by 30: item 0 cut by 0
+PASS #780 search view, docked, 1280x760, 30 items: cut 0 of 58, by up to 0.3

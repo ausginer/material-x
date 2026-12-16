@@ -1,0 +1,12 @@
+Second recheck of #773, read 2026-12-15 at a6ab4930b, whose source is e148763e1's, one engine at a time. Other worktrees ran their own tests at the same time.
+The architect's probes, run again. focus-reveal is compared line by line with the committed readings.
+
+== focus-reveal, shipped, firefox: 38 of 38 lines identical
+== focus-reveal, order and scrollTop, firefox: 38 of 38 lines identical
+
+== focus-hold, shipped, webkit, run again
+# hold Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+menu below, 30 items, 8 {ArrowDown}: the middle of the focused item in view 500 ms later 0 of 10; scroll at once > 500 ms later: 227>0 227>0 226>0 227>0 226>0 227>0 227>0 226>0 226>0 227>0
+menu below, 30 items, 15 {ArrowDown}: the middle of the focused item in view 500 ms later 0 of 10; scroll at once > 500 ms later: 534>0 535>0 534>0 534>0 535>0 534>0 535>0 535>0 535>0 534>0
+menu below, 30 items, 25 {ArrowDown}: the middle of the focused item in view 500 ms later 0 of 10; scroll at once > 500 ms later: 974>0 974>0 974>0 975>0 974>0 974>0 974>0 974>0 975>0 974>0
+menu below, 30 items, 1 {End}: the middle of the focused item in view 500 ms later 0 of 10; scroll at once > 500 ms later: 1024>0 0>0 1024>0 1024>0 1024>0 1024>0 1024>0 0>0 1024>0 0>0

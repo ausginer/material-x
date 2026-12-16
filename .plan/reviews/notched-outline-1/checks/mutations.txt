@@ -1,0 +1,229 @@
+Read on 2026-12-15 at 497901ff6 in a detached worktree, one engine at a time. Other slots' sessions were running.
+Files: text-field.browser.test.ts and select.browser.test.ts; G (second run), K, L, M and O also with the spec rows of the text
+fields, the select and forced colors, O with all of tests/select; "site/" is packages/site tests/rows/snapshot-fixture.node.test.ts.
+
+A_main                  packages/material-x/src of d6ff2dd99
+B_no_anchor_size        notched-outline.ctr.css: anchor-size(--label inline, 0px) => 0px
+C_col_0px               outlined.styles.css: --_label-column-size 0% => 0px
+D_col_auto              outlined.styles.css: --_label-column-size 0% => auto
+E_prefix_min_content    outlined.styles.css: --_prefix-column-size minmax(auto, 0px) => min-content
+F_no_block_size         outlined.styles.css: .label without block-size: 0
+G_no_prefix_min         outlined.styles.css: .prefix without min-inline-size: min-content
+J_no_label_min          outlined.styles.css: .label without min-inline-size: 0
+K_label_no_prefix_span  outlined.styles.css: .label over its own column only, 1 / P-end / auto / span 1
+L_no_inset_block        notched-outline.ctr.css: the notch and the last section without inset-block
+M_last_no_start         notched-outline.ctr.css: the last section starts at the notch's start
+N_no_scale              notched-outline.ctr.css: the notch without the label's scale
+O_no_field_anchor       notched-outline.ctr.css: without anchor-name: --field
+P_filled_prefix_0       field.styles.css: --_prefix-column-size min-content => 0px, which the filled field reads
+
+A_main/chromium: 182 passed, 20 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the value where the filled select does when its notch ends past its edge
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should have room for the label at rest before the arrow when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the suffix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the trailing icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the suffix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the trailing icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+A_main/firefox: 182 passed, 20 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the value where the filled select does when its notch ends past its edge
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should have room for the label at rest before the arrow when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the suffix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the trailing icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the suffix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the trailing icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+A_main/webkit: 180 passed, 20 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the arrow of a select without a value where a label of one letter does, with a label as long as the field
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the value where the filled select does when its notch ends past its edge
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should have room for the label at rest before the arrow when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the suffix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the trailing icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value after a leading icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the suffix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the trailing icon where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+B_no_anchor_size/chromium: 194 passed, 8 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the value where the filled select does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+B_no_anchor_size/firefox: 194 passed, 8 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the value where the filled select does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+B_no_anchor_size/webkit: 192 passed, 8 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should place the value where the filled select does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value where the filled field does when its notch ends past its edge
+C_col_0px/chromium: 197 passed, 5 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should have room for the label at rest before the arrow when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+C_col_0px/firefox: 197 passed, 5 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should have room for the label at rest before the arrow when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+C_col_0px/webkit: 195 passed, 5 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should have room for the label at rest before the arrow when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+D_col_auto/chromium: 200 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should share the second row between the supporting text and the counter as the filled field does
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should share the second row between the supporting text and the counter as the filled field does
+D_col_auto/firefox: 200 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should share the second row between the supporting text and the counter as the filled field does
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should share the second row between the supporting text and the counter as the filled field does
+D_col_auto/webkit: 198 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should share the second row between the supporting text and the counter as the filled field does
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should share the second row between the supporting text and the counter as the filled field does
+E_prefix_min_content/chromium: 200 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+E_prefix_min_content/firefox: 200 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+E_prefix_min_content/webkit: 198 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should place the value after a prefix where a label of one letter does, with a label as long as the field
+F_no_block_size/chromium: 200 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should keep its height without a label when the label's line is taller than the input's
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should keep its height without a label when the label's line is taller than the input's
+F_no_block_size/firefox: 200 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should keep its height without a label when the label's line is taller than the input's
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should keep its height without a label when the label's line is taller than the input's
+F_no_block_size/webkit: 198 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should keep its height without a label when the label's line is taller than the input's
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should keep its height without a label when the label's line is taller than the input's
+G_no_prefix_min/chromium: 1019 passed, 0 failed
+
+G_no_prefix_min/firefox: 202 passed, 0 failed
+
+G_no_prefix_min/webkit: 200 passed, 0 failed
+
+J_no_label_min/chromium: 202 passed, 0 failed
+
+J_no_label_min/firefox: 202 passed, 0 failed
+
+J_no_label_min/webkit: 200 passed, 0 failed
+
+N_no_scale/chromium: 197 passed, 5 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+N_no_scale/firefox: 197 passed, 5 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+N_no_scale/webkit: 195 passed, 5 failed
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+K_label_no_prefix_span/chromium: 1019 passed, 0 failed
+
+L_no_inset_block/chromium: 1019 passed, 0 failed
+
+M_last_no_start/chromium: 1019 passed, 0 failed
+
+O_no_field_anchor/chromium: 1051 passed, 14 failed
+    select.browser.test.ts :: mx-select popup should open below the field
+    select.browser.test.ts :: mx-select popup should open above the field at the viewport’s bottom
+    select.browser.test.ts :: mx-select popup should be at least as wide as the field
+    select.browser.test.ts :: mx-select popup should align its start edge with the field’s
+    select.browser.test.ts :: mx-select popup should flip to the end edges at the inline end
+    select.browser.test.ts :: mx-select popup should mirror in an RTL document
+    select.browser.test.ts :: mx-select popup should align an RTL select’s start edges in an LTR document
+    select.browser.test.ts :: mx-select popup should stay under its field after the page scrolls
+    select.browser.test.ts :: mx-select popup should place each of two selects’ menus under its own field
+    select.browser.test.ts :: mx-select outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the drawn label of a populated field
+    text-field.browser.test.ts :: mx-multiline-text-field outlined label and notch (#748) should fit the notch to the label after the label's text changes
+site/A_main/chromium: 42 passed, 3 failed
+    snapshot-fixture.node.test.ts :: PL-4: the upgrade, on the fixture should keep the layout of /fields/ with the containers defined first
+    snapshot-fixture.node.test.ts :: PL-4: the upgrade, on the fixture should keep the layout of /fields/ with the items defined first
+    snapshot-fixture.node.test.ts :: #748: the notch of an outlined field, on the fixture should serialize the same root for two fields that differ in their label's length
+site/A_main/firefox: 40 passed, 5 failed
+    snapshot-fixture.node.test.ts :: PL-3: no jump and no flash, on the fixture should draw /fields/, off, as upgraded
+    snapshot-fixture.node.test.ts :: PL-3: no jump and no flash, on the fixture should draw /fields/, held, as upgraded
+    snapshot-fixture.node.test.ts :: PL-4: the upgrade, on the fixture should keep the layout of /fields/ with the containers defined first
+    snapshot-fixture.node.test.ts :: PL-4: the upgrade, on the fixture should keep the layout of /fields/ with the items defined first
+    snapshot-fixture.node.test.ts :: #748: the notch of an outlined field, on the fixture should serialize the same root for two fields that differ in their label's length
+site/A_main/webkit: 40 passed, 5 failed
+    snapshot-fixture.node.test.ts :: PL-3: no jump and no flash, on the fixture should draw /fields/, off, as upgraded
+    snapshot-fixture.node.test.ts :: PL-3: no jump and no flash, on the fixture should draw /fields/, held, as upgraded
+    snapshot-fixture.node.test.ts :: PL-4: the upgrade, on the fixture should keep the layout of /fields/ with the containers defined first
+    snapshot-fixture.node.test.ts :: PL-4: the upgrade, on the fixture should keep the layout of /fields/ with the items defined first
+    snapshot-fixture.node.test.ts :: #748: the notch of an outlined field, on the fixture should serialize the same root for two fields that differ in their label's length
+site/B_no_anchor_size/chromium: 45 passed, 0 failed
+
+site/B_no_anchor_size/firefox: 45 passed, 0 failed
+
+P_filled_prefix_0/chromium: 1017 passed, 2 failed
+    text-field.browser.test.ts :: mx-text-field slotted content should open the prefix column with the prefix gap while prefix has content
+    text-field.browser.test.ts :: mx-multiline-text-field slotted content should open the prefix column with the prefix gap while prefix has content
+site/B_no_anchor_size/webkit: 45 passed, 0 failed

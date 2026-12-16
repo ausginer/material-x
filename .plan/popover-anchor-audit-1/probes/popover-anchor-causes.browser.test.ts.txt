@@ -1,0 +1,132 @@
+// Second probe of #731's audit, saved as
+// .plan/popover-anchor-audit-1/probes/popover-anchor-causes.browser.test.ts.txt.
+// It reads the causes of the first probe's failures and candidate repairs.
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/menu/menu.ts';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import '../../src/select/select.ts';
+import '../../src/tooltip/rich-tooltip.ts';
+import { nextFrame } from '../browser.ts';
+
+const $ = <T extends Element = HTMLElement>(s: string): T => document.querySelector<T>(s)!;
+const part = (host: Element, name = 'impl'): HTMLElement => host.shadowRoot!.querySelector<HTMLElement>('[part~="' + name + '"]')!;
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const show = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const at = (html: string, style: string) => '<div style="position: absolute; ' + style + '">' + html + '</div>';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const inWindow = (e: Element) => { const b = e.getBoundingClientRect(); return b.left >= -0.5 && b.top >= -0.5 && b.right <= innerWidth + 0.5 && b.bottom <= innerHeight + 0.5; };
+const cut = (e: Element) => { const b = e.getBoundingClientRect(); return 'past the window left ' + n(Math.max(0, -b.left)) + ', top ' + n(Math.max(0, -b.top)) + ', right ' + n(Math.max(0, b.right - innerWidth)) + ', bottom ' + n(Math.max(0, b.bottom - innerHeight)); };
+async function mount(html: string, css = '', dir = ''): Promise<void> {
+  document.body.innerHTML = '';
+  document.body.style.margin = '0';
+  document.documentElement.dir = dir;
+  scrollTo(0, 0);
+  document.body.innerHTML = '<style>' + css + '</style>' + html;
+  await nextFrame();
+  await nextFrame();
+}
+function adopt(host: Element, css: string): void {
+  const sheet = new CSSStyleSheet();
+  sheet.replaceSync(css);
+  host.shadowRoot!.adoptedStyleSheets.push(sheet);
+}
+const deepActive = (): Element | null => { let a = document.activeElement; while (a?.shadowRoot?.activeElement) a = a.shadowRoot.activeElement; return a; };
+const ITEMS = '<mx-menu-item>Mark as read</mx-menu-item><mx-menu-item>Archive</mx-menu-item><mx-menu-item>Delete</mx-menu-item>';
+const clipped = (item: Element) => { const l = [...item.shadowRoot!.querySelectorAll<HTMLElement>('*')].find((e) => getComputedStyle(e).textOverflow === 'ellipsis'); return l ? (l.scrollWidth > l.clientWidth ? 'cut' : 'whole') : 'no ellipsis element'; };
+
+it('should read the causes', async () => {
+  await page.viewport(1280, 720);
+  const lines = ['# causes ' + navigator.userAgent + ' ' + innerWidth + 'x' + innerHeight];
+
+  // 1. The menu and the select beside the window's inline end.
+  for (const [name, css] of [['as shipped', ''], ['inline-size: max-content', '#m { inline-size: max-content; }']] as const) {
+    for (const [room, label] of [[4, ITEMS], [60, ITEMS], [4, '<mx-menu-item>' + 'A label that is wider than the whole window is. '.repeat(6) + '</mx-menu-item>']] as const) {
+      await mount(at('<button class="a" popovertarget="m">More</button>', 'top: 200px; right: ' + room + 'px') + '<mx-menu id="m">' + label + '</mx-menu>', css);
+      await userEvent.click($('.a'));
+      await wait(700);
+      lines.push('menu, ' + room + 'px beside the button, ' + (label === ITEMS ? 'short labels' : 'a label wider than the window') + ', ' + name + ': button ' + show($('.a')) + '; menu ' + show($('#m')) + '; first label ' + clipped($('mx-menu-item')) + '; ' + cut($('#m')));
+    }
+  }
+  const SELECT = (dir = '') => '<mx-select class="a" ' + dir + ' style="inline-size: 200px"><span slot="label">Fruit</span><mx-option value="a">A label much longer than the field of the select is</mx-option></mx-select>';
+  for (const [name, css] of [['as shipped', ''], ['inline-size: max-content', '.menu { inline-size: max-content; }']] as const) {
+    await mount(at(SELECT(), 'top: 200px; right: 10px'));
+    if (css) adopt($('.a'), css);
+    await userEvent.click($('.a').shadowRoot!.querySelector('.notched-outline')!, { force: true });
+    await wait(700);
+    lines.push('select, 10px beside the field, ' + name + ': field ' + show($('.a').shadowRoot!.querySelector('.notched-outline')!) + '; menu ' + show(part($('.a'), 'menu')) + '; first label ' + clipped($('mx-option')));
+  }
+
+  // 2. A left-to-right part of a right-to-left page, with a physical area.
+  for (const [name, css] of [['as shipped', ''], ['position-area: bottom span-right', '#m { position-area: bottom span-right; }']] as const) {
+    await mount(at('<div dir="ltr"><button class="a" popovertarget="m">More</button><mx-menu id="m">' + ITEMS + '</mx-menu></div>', 'top: 200px; left: 400px'), css, 'rtl');
+    await userEvent.click($('.a'));
+    await wait(700);
+    lines.push('menu, ltr part of an rtl page, ' + name + ': button ' + show($('.a')) + '; menu ' + show($('#m')));
+  }
+  for (const [name, css] of [['as shipped', ''], ['position-area: bottom span-right', '.menu { position-area: bottom span-right; }']] as const) {
+    await mount(at(SELECT('dir="ltr"'), 'top: 200px; left: 400px'), '', 'rtl');
+    if (css) adopt($('.a'), css);
+    await userEvent.click($('.a').shadowRoot!.querySelector('.notched-outline')!, { force: true });
+    await wait(700);
+    lines.push('select, ltr in an rtl page, ' + name + ': field ' + show($('.a').shadowRoot!.querySelector('.notched-outline')!) + '; menu ' + show(part($('.a'), 'menu')));
+  }
+  document.documentElement.removeAttribute('dir');
+
+  // 3. The docked view and the window: a real Ctrl+K, as the page's snippet.
+  const SEARCH = 'mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } mx-search-view::part(impl) { position-anchor: --s; }';
+  const VIEW = (results: number) => '<mx-search-view layout="docked" placeholder="Search">' + '<p style="margin: 0; height: 56px">Result</p>'.repeat(results) + '</mx-search-view>';
+  const KEPT = ":host([layout='docked']) .host { inset-block-start: clamp(0px, anchor(top), 100dvh - 240px); left: clamp(0px, anchor(center) - var(--_docked-inline-size) / 2, 100vw - var(--_docked-inline-size)); max-block-size: min(100dvh * 2 / 3, 100dvh - clamp(0px, anchor(top), 100dvh - 240px)); }";
+  for (const [name, css] of [['as shipped', ''], ['clamped to the window', KEPT]] as const) {
+    for (const [where, style, scroll, results, width] of [
+      ['the bar scrolled out above', 'top: 16px; left: 400px', 1500, 2, 400],
+      ['the bar below the window', 'top: 2500px; left: 400px', 0, 2, 400],
+      ['the bar in the middle, 30 results', 'top: 360px; left: 400px', 0, 30, 400],
+      ['the bar at the bottom', 'top: 656px; left: 400px', 0, 2, 400],
+      ['a 300px bar 8px from the end', 'top: 100px; right: 8px', 0, 2, 300],
+      ['the bar in view', 'top: 100px; left: 400px', 0, 2, 400],
+    ] as const) {
+      await mount(at('<mx-search-bar>Search</mx-search-bar>', style) + '<button class="here" style="position: absolute; top: ' + (scroll + 300) + 'px">Here</button><div style="height: 4000px"></div>' + VIEW(results), SEARCH.replace('400px', width + 'px'));
+      const view = $<any>('mx-search-view');
+      if (css) adopt(view, css);
+      const onKey = (event: KeyboardEvent) => { if (event.key === 'k' && event.ctrlKey) { event.preventDefault(); view.showModal(); } };
+      document.addEventListener('keydown', onKey);
+      scrollTo(0, scroll);
+      await nextFrame();
+      $('.here').focus({ preventScroll: true });
+      await nextFrame();
+      await userEvent.keyboard('{Control>}k{/Control}');
+      await wait(1000);
+      const dialog = part(view);
+      const field = part(view, 'field');
+      lines.push('view, ' + where + ', ' + name + ': bar ' + show(part($('mx-search-bar'))) + '; view ' + show(dialog) + '; ' + cut(dialog) + '; field in window ' + inWindow(field) + '; focused ' + (deepActive() === field) + '; scrollY ' + n(scrollY) + ', was ' + scroll);
+      await userEvent.keyboard('{Escape}');
+      await wait(100);
+      lines.push('    after Escape: open ' + part(view).hasAttribute('open') + ', scrollY ' + n(scrollY));
+      document.removeEventListener('keydown', onKey);
+    }
+  }
+
+  // 4. The split button's parts as the menu's anchor.
+  for (const name of ['impl', 'group', 'leading-impl', 'trailing', 'trailing-impl']) {
+    await mount(at('<mx-split-button class="a" secondarylabel="More">Save</mx-split-button>', 'top: 200px; left: 400px') + '<mx-menu id="m">' + ITEMS + '</mx-menu>', '.a::part(' + name + ') { anchor-name: --a; } #m { position-anchor: --a; }');
+    $('#m').showPopover();
+    await wait(700);
+    const inner = part(part($('.a'), 'trailing'));
+    lines.push('split button, anchor-name on ::part(' + name + '): trailing button ' + show(inner) + '; its anchor-name ' + (getComputedStyle(inner) as any).anchorName + '; menu ' + show($('#m')));
+  }
+
+  // 5. The rich tooltip with a long text and some room at the inline end.
+  for (const room of [4, 60, 120, 200, 400]) {
+    await mount(at('<mx-rich-tooltip><button>Save</button><span slot="subhead">Shared albums</span><span slot="supporting-text">Anyone with the link can add photos to this album, and anyone who has the album can share it again with others.</span></mx-rich-tooltip>', 'top: 200px; right: ' + room + 'px'));
+    $<any>('mx-rich-tooltip').show();
+    await wait(700);
+    lines.push('rich tooltip, ' + room + 'px beside the anchor: anchor ' + show($('mx-rich-tooltip > button')) + '; tooltip ' + show(part($('mx-rich-tooltip'))));
+  }
+  document.body.innerHTML = '';
+  console.log(lines.join('\n'));
+}, 240_000);

@@ -1,0 +1,87 @@
+Read on 2026-12-15 by the implementer in slot e, on the merge of origin/main at 325b52aae into the branch (42cd4d5de), one engine at a
+time, while other slots' sessions ran. Sizes are in px.
+
+1. probes/content-columns.browser.test.ts.txt, split by the texts by probes/content-columns-texts.node.ts.txt: the elements sized by
+   their content in a container 1000 wide, 3648 in each engine, against the filled element with the same content. The source had no
+   rule for the texts. The two variants were sheets that the probe adopts:
+   support only  :host(:state(outlined):state(has-support)) .input { grid-column: span 2 / I-end; }   (zz-a.css)
+   as ruled      the same, and for :state(has-counter) too                                        (zz-c.css, unchanged)
+
+== chromium
+  none no rule cases 224 higher 0 lower 0 narrower 0 mean width 277.2
+  none support only cases 224 higher 0 lower 0 narrower 0 mean width 277.2
+  none as ruled cases 224 higher 0 lower 0 narrower 0 mean width 277.2
+  support no rule cases 1120 higher 294 lower 0 narrower 369 mean width 308.4
+  support support only cases 1120 higher 0 lower 0 narrower 0 mean width 370.2
+  support as ruled cases 1120 higher 0 lower 0 narrower 0 mean width 370.2
+  counter no rule cases 384 higher 0 lower 0 narrower 0 mean width 342.2
+  counter support only cases 384 higher 0 lower 0 narrower 0 mean width 342.2
+  counter as ruled cases 384 higher 0 lower 0 narrower 0 mean width 390.3
+  both no rule cases 1920 higher 186 lower 0 narrower 258 mean width 373.6
+  both support only cases 1920 higher 0 lower 0 narrower 0 mean width 416.5
+  both as ruled cases 1920 higher 0 lower 0 narrower 0 mean width 416.5
+  all of them, by probes/content-columns-read.node.ts.txt:
+  support only, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 385.9 filled 298.5 widest over filled 313.4
+  support only, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.0
+== firefox
+  none no rule cases 224 higher 0 lower 0 narrower 0 mean width 277.2
+  none support only cases 224 higher 0 lower 0 narrower 0 mean width 277.2
+  none as ruled cases 224 higher 0 lower 0 narrower 0 mean width 277.2
+  support no rule cases 1120 higher 226 lower 0 narrower 369 mean width 308.4
+  support support only cases 1120 higher 0 lower 0 narrower 0 mean width 370.1
+  support as ruled cases 1120 higher 0 lower 0 narrower 0 mean width 370.1
+  counter no rule cases 384 higher 0 lower 0 narrower 0 mean width 342.2
+  counter support only cases 384 higher 0 lower 0 narrower 0 mean width 342.2
+  counter as ruled cases 384 higher 0 lower 0 narrower 0 mean width 390.2
+  both no rule cases 1920 higher 176 lower 0 narrower 258 mean width 373.6
+  both support only cases 1920 higher 0 lower 0 narrower 0 mean width 416.4
+  both as ruled cases 1920 higher 0 lower 0 narrower 0 mean width 416.4
+  all of them, by probes/content-columns-read.node.ts.txt:
+  support only, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 385.8 filled 298.5 widest over filled 313.4
+  support only, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.3
+== webkit
+  none no rule cases 224 higher 0 lower 0 narrower 0 mean width 277.2
+  none support only cases 224 higher 0 lower 0 narrower 0 mean width 277.2
+  none as ruled cases 224 higher 0 lower 0 narrower 0 mean width 277.2
+  support no rule cases 1120 higher 294 lower 0 narrower 369 mean width 308.4
+  support support only cases 1120 higher 0 lower 0 narrower 0 mean width 370.2
+  support as ruled cases 1120 higher 0 lower 0 narrower 0 mean width 370.2
+  counter no rule cases 384 higher 0 lower 0 narrower 0 mean width 342.2
+  counter support only cases 384 higher 0 lower 0 narrower 0 mean width 342.2
+  counter as ruled cases 384 higher 0 lower 0 narrower 0 mean width 390.3
+  both no rule cases 1920 higher 186 lower 0 narrower 258 mean width 373.6
+  both support only cases 1920 higher 0 lower 0 narrower 0 mean width 416.5
+  both as ruled cases 1920 higher 0 lower 0 narrower 0 mean width 416.5
+  all of them, by probes/content-columns-read.node.ts.txt:
+  support only, width from the content, room: {"cases":3648,"higher":0,"lower":0,"narrower":0,"pastFilledPlusLabel":0,"restLabelPastEnd":57,"of them without support":0} mean width 385.9 filled 298.5 widest over filled 313.4
+  support only, a width of its own, boxes that differ from the filled: {"cases":10944,"height":24,"input":936,"support":0,"counter":0,"lead":216,"trail":0,"prefix":936,"suffix":0,"input without prefix and support together":0} value starts earlier by at most 75.0
+
+2. The rows and the mutations of outlined.styles.css, in Chromium: tests/text-field/text-field.browser.test.ts and
+   tests/select/select.browser.test.ts. Unmutated, 215 pass and 1 is skipped.
+
+## the rule removed, as at 497901ff6 exit 1
+ FAIL  |browser (chromium)| tests/select/select.browser.test.ts:1580 > mx-select outlined label and notch (#748) > should be as high as the filled select, and wider by at most its label, with a supporting text when its content gives its width
+AssertionError: expected 197 to be greater than or equal to 219.78125
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:1018 > mx-text-field outlined label and notch (#748) > should be as high as the filled field, and wider by at most its label, with a supporting text when its content gives its width
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:1018 > mx-text-field outlined label and notch (#748) > should be as high as the filled field, and wider by at most its label, with a supporting text and a counter when its content gives its width
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:1018 > mx-multiline-text-field outlined label and notch (#748) > should be as high as the filled field, and wider by at most its label, with a supporting text when its content gives its width
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:1018 > mx-multiline-text-field outlined label and notch (#748) > should be as high as the filled field, and wider by at most its label, with a supporting text and a counter when its content gives its width
+AssertionError: expected 92 to be close to 76, received difference is 16, but expected 0.05
+      Tests  5 failed | 210 passed | 1 skipped (216)
+## the rule without its condition, for every outlined field exit 1
+ FAIL  |browser (chromium)| tests/select/select.browser.test.ts:1607 > mx-select outlined label and notch (#748) > should be as wide with a value shorter than its label as without one when its content gives its width
+AssertionError: expected 204.71875 to be close to 175.109375, received difference is 29.609375, but expected 0.05
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:1043 > mx-text-field outlined label and notch (#748) > should be as wide with a value shorter than its label as without one when its content gives its width
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:1043 > mx-multiline-text-field outlined label and notch (#748) > should be as wide with a value shorter than its label as without one when its content gives its width
+AssertionError: expected 168.71875 to be close to 140.109375, received difference is 28.609375, but expected 0.05
+      Tests  3 failed | 212 passed | 1 skipped (216)
+## G, .prefix without min-inline-size exit 1
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:932 > mx-text-field outlined label and notch (#748) > should start the value at the prefix's gap after the prefix or later
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:932 > mx-multiline-text-field outlined label and notch (#748) > should start the value at the prefix's gap after the prefix or later
+AssertionError: expected -22 to be greater than or equal to 1.9
+      Tests  2 failed | 213 passed | 1 skipped (216)
+## K, the label over its own column only exit 1
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:946 > mx-text-field outlined label and notch (#748) > should start the label at rest where it starts without a prefix
+ FAIL  |browser (chromium)| tests/text-field/text-field.browser.test.ts:946 > mx-multiline-text-field outlined label and notch (#748) > should start the label at rest where it starts without a prefix
+AssertionError: expected 42 to be close to 16, received difference is 26, but expected 0.05
+      Tests  2 failed | 213 passed | 1 skipped (216)

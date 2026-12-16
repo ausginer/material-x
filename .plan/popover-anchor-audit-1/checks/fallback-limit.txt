@@ -1,0 +1,130 @@
+How many entries of position-try-fallbacks each engine tries, for the select's menu and for mx-menu.
+Read 2026-12-15 at 01a16cfb4, whose source is e148763e1's. The probe is ../probes/fallback-limit.browser.test.ts.txt, copied to packages/material-x/tests/menu/ and run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Boxes are x y width height. The select's list as shipped has nine fallbacks, with --shrunk flip-block the sixth and --fit the eighth.
+
+== chromium
+# fallback-limit Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+select, field top 580, 60 options, as shipped: menu 20 0 200 2644; min/max-block 0px/none; open true
+select, field top 580, 60 options, --shrunk flip-block in place 1 of the list: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 60 options, --shrunk flip-block in place 2 of the list: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 60 options, --shrunk flip-block in place 3 of the list: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 60 options, --shrunk flip-block in place 4 of the list: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 60 options, --shrunk flip-block in place 5 of the list: menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 60 options, --shrunk flip-block in place 6 of the list: menu 20 0 200 2644; min/max-block 0px/none; open true
+select, field top 580, 60 options, --shrunk flip-block in place 7 of the list: menu 20 0 200 2644; min/max-block 0px/none; open true
+select, field top 580, 60 options, --shrunk flip-block in place 8 of the list: menu 20 0 200 2644; min/max-block 0px/none; open true
+select, field top 580, 60 options, --shrunk flip-block in place 9 of the list: menu 20 0 200 2644; min/max-block 0px/none; open true
+select, field top 580, 60 options, as shipped: menu 20 0 200 2644; min/max-block 0px/none; open true
+select, field top 580, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 14 options, as shipped: menu 20 100 200 620; min/max-block 0px/none; open true
+select, field top 580, 14 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 580; min/max-block 136px/100%; open true
+select, field top 580, 12 options, as shipped: menu 20 48 200 532; min/max-block 0px/none; open true
+select, field top 580, 12 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 48 200 532; min/max-block 0px/none; open true
+select, field top 500, 60 options, as shipped: menu 20 556 200 164; min/max-block 136px/100%; open true
+select, field top 500, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 556 200 164; min/max-block 136px/100%; open true
+select, field top 624, 60 options, as shipped: menu 20 0 200 2644; min/max-block 0px/none; open true
+select, field top 624, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 624; min/max-block 136px/100%; open true
+select, field top 100, 60 options, as shipped: menu 20 156 200 564; min/max-block 136px/100%; open true
+select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 156 200 564; min/max-block 136px/100%; open true
+select, field top 100, 60 options, as shipped, in a window 260px high: menu 20 0 200 2644; min/max-block 0px/none; open true
+select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit", in a window 260px high: menu 20 156 200 104; min/max-block 0px/100%; open true
+menu, button 40px from the bottom, 15 items, as shipped: button 200 656 46.38 24; menu 200 680 80.42 40; min/max-block 0px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 1 of the list: button 200 656 46.38 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 2 of the list: button 200 656 46.38 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 3 of the list: button 200 656 46.38 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 4 of the list: button 200 656 46.38 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 5 of the list: button 200 656 46.38 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 6 of the list: button 200 656 46.38 24; menu 200 56 80.42 664; min/max-block 0px/none
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 7 of the list: button 200 656 46.38 24; menu 200 56 80.42 664; min/max-block 0px/none
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 8 of the list: button 200 656 46.38 24; menu 200 56 80.42 664; min/max-block 0px/none
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 9 of the list: button 200 656 46.38 24; menu 200 56 80.42 664; min/max-block 0px/none
+menu, button 40px from the bottom, 8 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 46.38 24; menu 200 300 72.36 356; min/max-block 0px/none
+menu, button 40px from the bottom, 15 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 46.38 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 350px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 346 46.38 24; menu 200 370 80.42 350; min/max-block 136px/100%
+menu, button 600px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 96 46.38 24; menu 200 120 80.42 600; min/max-block 136px/100%
+menu, button 40px from the bottom, 2 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 46.38 24; menu 200 564 72.36 92; min/max-block 0px/none
+
+== firefox
+# fallback-limit Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+select, field top 580, 60 options, as shipped: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 1 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 2 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 3 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 4 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 5 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 6 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 7 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 8 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 9 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, as shipped: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 14 options, as shipped: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 14 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 12 options, as shipped: menu 20 48 200 532; min/max-block 0px/none; open true
+select, field top 580, 12 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 48 200 532; min/max-block 0px/none; open true
+select, field top 500, 60 options, as shipped: menu 20 556 200 164; min/max-block 136px/min(100%, 100%); open true
+select, field top 500, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 556 200 164; min/max-block 136px/min(100%, 100%); open true
+select, field top 624, 60 options, as shipped: menu 20 0 200 624; min/max-block 136px/min(100%, 100%); open true
+select, field top 624, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 624; min/max-block 136px/min(100%, 100%); open true
+select, field top 100, 60 options, as shipped: menu 20 156 200 564; min/max-block 136px/min(100%, 100%); open true
+select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 156 200 564; min/max-block 136px/min(100%, 100%); open true
+select, field top 100, 60 options, as shipped, in a window 260px high: menu 20 156 200 104; min/max-block 0px/min(100%, 100%); open true
+select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit", in a window 260px high: menu 20 156 200 104; min/max-block 0px/min(100%, 100%); open true
+menu, button 40px from the bottom, 15 items, as shipped: button 200 656 41.53 24; menu 200 680 80.42 40; min/max-block 0px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 1 of the list: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 2 of the list: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 3 of the list: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 4 of the list: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 5 of the list: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 6 of the list: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 7 of the list: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 8 of the list: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 9 of the list: button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 8 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 41.53 24; menu 200 300 72.37 356; min/max-block 0px/none
+menu, button 40px from the bottom, 15 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 41.53 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 350px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 346 41.53 24; menu 200 370 80.42 350; min/max-block 136px/100%
+menu, button 600px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 96 41.53 24; menu 200 120 80.42 600; min/max-block 136px/100%
+menu, button 40px from the bottom, 2 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 41.53 24; menu 200 564 72.37 92; min/max-block 0px/none
+
+== webkit
+# fallback-limit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+select, field top 580, 60 options, as shipped: menu 20 0 200 579.82; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 1 of the list: menu 20 0 200 579.68; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 2 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 3 of the list: menu 20 0 200 579.61; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 4 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 5 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 6 of the list: menu 20 0 200 579.66; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 7 of the list: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 8 of the list: menu 20 0 200 579.84; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, --shrunk flip-block in place 9 of the list: menu 20 0 200 579.96; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, as shipped: menu 20 0 200 579.74; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 579.73; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 14 options, as shipped: menu 20 0 200 580; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 14 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 579.61; min/max-block 136px/min(100%, 100%); open true
+select, field top 580, 12 options, as shipped: menu 20 48 200 531.64; min/max-block auto/none; open true
+select, field top 580, 12 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 48 200 532; min/max-block auto/none; open true
+select, field top 500, 60 options, as shipped: menu 20 556 200 163.9; min/max-block 136px/min(100%, 100%); open true
+select, field top 500, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 556 200 163.94; min/max-block 136px/min(100%, 100%); open true
+select, field top 624, 60 options, as shipped: menu 20 0 200 624; min/max-block 136px/min(100%, 100%); open true
+select, field top 624, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 0 200 624; min/max-block 136px/min(100%, 100%); open true
+select, field top 100, 60 options, as shipped: menu 20 156 200 563.82; min/max-block 136px/min(100%, 100%); open true
+select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit": menu 20 156 200 564; min/max-block 136px/min(100%, 100%); open true
+select, field top 100, 60 options, as shipped, in a window 260px high: menu 20 156 200 103.96; min/max-block auto/min(100%, 100%); open true
+select, field top 100, 60 options, the list "flip-block, --shrunk, --shrunk flip-block, --fit", in a window 260px high: menu 20 156 200 103.94; min/max-block auto/min(100%, 100%); open true
+menu, button 40px from the bottom, 15 items, as shipped: button 200 656 51.47 24; menu 200 680 80.42 40; min/max-block 0px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 1 of the list: button 200 656 51.47 24; menu 200 0 80.42 658.41; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 2 of the list: button 200 656 51.47 24; menu 200 0 80.42 656; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 3 of the list: button 200 656 51.47 24; menu 200 0 80.42 656.96; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 4 of the list: button 200 656 51.47 24; menu 200 0 80.42 657.8; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 5 of the list: button 200 656 51.47 24; menu 200 0 80.42 657.25; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 6 of the list: button 200 656 51.47 24; menu 200 0 80.42 656.75; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 7 of the list: button 200 656 51.47 24; menu 200 0 80.42 659.99; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 8 of the list: button 200 656 51.47 24; menu 200 0 80.42 659.88; min/max-block 136px/100%
+menu, button 40px from the bottom, 15 items, a shrunk place above in place 9 of the list: button 200 656 51.47 24; menu 200 0 80.42 662.24; min/max-block 136px/100%
+menu, button 40px from the bottom, 8 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 51.47 24; menu 200 300 72.36 360.15; min/max-block 0px/none
+menu, button 40px from the bottom, 15 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 51.47 24; menu 200 0 80.42 655.92; min/max-block 136px/100%
+menu, button 350px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 346 51.47 24; menu 200 370 80.42 354.69; min/max-block 136px/100%
+menu, button 600px from the bottom, 30 items, the list "flip-block, --room, --room flip-block, --fit": button 200 96 51.47 24; menu 200 120 80.42 608.18; min/max-block 136px/100%
+menu, button 40px from the bottom, 2 items, the list "flip-block, --room, --room flip-block, --fit": button 200 656 51.47 24; menu 200 564 72.36 92; min/max-block 0px/none

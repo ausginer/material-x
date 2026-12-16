@@ -1,0 +1,44 @@
+// Copied to packages/material-x/tests/menu/ and run with
+// MX_TEST_ENGINES=webkit aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+// #365 r5 property 5's row, with the keys pressed at several times after the opening. In WebKit, the menu's "scale" transition restarts after the entry.
+import { it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+const $ = (s: string): any => document.querySelector(s)!;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+// As finishEntry in tests/menu/menu.browser.test.ts.
+function finishEntry(menu: any) {
+  for (let list = menu.getAnimations(); list.length > 0; list = menu.getAnimations()) for (const animation of list) animation.finish();
+}
+async function ready(menu: any, way: string) {
+  if (way === 'finishEntry') { finishEntry(menu); await nextFrame(); return; }
+  await wait(100);
+  await Promise.all(menu.getAnimations({ subtree: true }).map((a: any) => a.finished.catch(() => null))); await nextFrame();
+  if (way === 'the first animations ended') return;
+  for (let quiet = 0; quiet < 5; quiet = menu.getAnimations().length > 0 ? 0 : quiet + 1) await wait(50);
+}
+it('key time', { timeout: 500000 }, async () => {
+  await page.viewport(1280, 720);
+  const lines = ['# key time ' + navigator.userAgent];
+  document.body.style.margin = '0'; document.body.style.padding = '0';
+  for (const [key, count] of [['{ArrowDown}', 8], ['{End}', 1]] as const) for (const way of ['the first animations ended', 'every animation ended', 'finishEntry']) {
+    const runs: string[] = []; let held = 0; let running = 0;
+    for (let k = 0; k < 10; k++) {
+      document.body.innerHTML = '<button id="b" popovertarget="m" style="position: fixed; left: 200px; block-size: 24px; bottom: 300px">More</button><mx-menu id="m">' + '<mx-menu-item>Item</mx-menu-item>'.repeat(30) + '</mx-menu>';
+      await nextFrame(); await nextFrame();
+      const menu = $('#m'); const toggled = new Promise((r) => menu.addEventListener('toggle', r, { once: true }));
+      await userEvent.click($('#b')); await toggled; await ready(menu, way);
+      if (menu.getAnimations().length > 0) running++;
+      const s = menu.shadowRoot.querySelector('slot');
+      for (let i = 0; i < count; i++) await userEvent.keyboard(key);
+      const before = s.scrollTop; await wait(500);
+      const b = document.activeElement!.getBoundingClientRect(); const v = s.getBoundingClientRect(); const middle = (b.top + b.bottom) / 2;
+      if (middle > v.top && middle < v.bottom) held++;
+      runs.push(Math.round(before) + '>' + Math.round(s.scrollTop));
+    }
+    lines.push(count + ' ' + key + ', pressed after ' + way + ' (one still ran in ' + running + ' of 10): the middle in view 500 ms later ' + held + ' of 10; scroll at once > 500 ms later: ' + runs.join(' '));
+  }
+  document.body.innerHTML = '';
+  console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE');
+});
