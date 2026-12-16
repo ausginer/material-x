@@ -222,3 +222,45 @@ The largest page after the snapshot is `/components/`, at 1,214,391 B and 74,258
 
 - **Firefox and WebKit** are CI's: `verify` on this branch's head. The plan asks for PL-4, PL-7 and CR3 on `/components/` in the three engines after #748's repair, and for a feature proof.
 - **Home's eight tiles, with HM8,** go to whichever of S3 and S4 merges second.
+
+## The feature proof's findings, repaired
+
+_Added 2026-12-16 by the implementer,_ on `repo/site-components-1`, on the plan's [_Rulings on the feature proof_](site-components-plan.md#rulings-on-the-feature-proof). `main` is merged up to `a1a4504b2`, which is #800. The transcripts are in [`checks/suite-2026-12-16.txt`](checks/suite-2026-12-16.txt) and [`checks/witnesses-2026-12-16.txt`](checks/witnesses-2026-12-16.txt).
+
+| Finding | Repair | Row |
+| --- | --- | --- |
+| reviewer-1 | `section-bar.ts` computes the section from the scroll position at each scroll event, in place of the `IntersectionObserver`. A press or the address chooses the section until the page leaves the place where that link put it | CC4 |
+| reviewer-2 | `Page.astro`'s request names the five icons that elements draw in their own roots: the checkbox's two, the radio button's two and the split button's arrow | CG4 |
+| reviewer-3 | Neither the preview nor the tag adds to the tile's width (`contain: inline-size`), and the tag ends in an ellipsis. The preview's area is 136px high, where it was 112px. A navigation rail is drawn at 0.65 of its size, tabs take the area's width, and Button groups' preview has two buttons of its three | CP6 |
+| reviewer-4 | The site's styles give a slider and a linear progress indicator the area's width on a tile, and 240px in a playground and a variant row, or the area's width where that is less | CC16 |
+| reviewer-5 | `findChanges` in `src/snapshot/page.ts` accepts an added empty ARIA attribute while the property that reflects it holds an element. The entry's `aria-describedby=""` is gone | CC15, PL-7 |
+| reviewer-6 | A dialog and a snackbar have no _Variants_ | CC7 |
+| reviewer-7 | Each `mx-button` and `mx-icon-button` of the opened subject closes it. _Show_ is drawn for those two subjects alone: the manifest's methods don't tell them from a tooltip, so `pages.ts` names them | CC13 |
+| reviewer-8 | The filter, each control's choices, the playground's instance and each variant instance scroll in their own area. The Components page's title takes the `display-medium` size under 600px, because its one word is wider than a 360px window at `display-large` | CC12 |
+| reviewer-9 | CC8 computes each token's value, resolved value and role from tproc's store, for every table of every component page | CC8 |
+| The question | `instance-state.ts` answers each element's documented event, in the playground and in each variant instance on its own. The code holds a marked start tag for each element of the markup, so a change on any element shows in it. The Radio button page's instance has two radio buttons | CC14 |
+
+### Verification
+
+- **From the repository's root, the changed rows' file passes in the three engines,** 104 of 104 in Firefox, in WebKit and in Chromium. PL-7's rows run in Chromium alone, where the build runs.
+- **The site's suite in Chromium:** 495 of 498 in one run, on a machine that other sessions loaded. The other three reached a time limit, and pass in a second run of those rows alone. One was CC7's new row, which opens 27 pages under the default 30 s. It now has 180 s.
+- **The component rows send no request to another origin.** A page's load event waits for the fonts' host, and one navigation timed out on it. So these rows read the fallback fonts. The tiles were also read with the fonts loaded, by a script outside the suite, at 360px, 599px, 840px and 1280px, and no preview was cut.
+
+### Witnesses
+
+[`checks/witnesses.ts`](checks/witnesses.ts) has 26 new mutations, and each fails its row: every one that the plan lists for these rows, and five more. The five are CC12's tiles under 200px, a row of choices that clips, a variant instance as wide as its content, and CC14's variants without an answer and PL-7's exemption removed with the entry's attribute back. The last is there because the exemption's removal alone fails the site's build at `/components/tooltips/` before the fixture builds, so the first row of PL-7 needs a mutation of its own. Each of the two fails a build, which names the page and the attribute, before any row runs. The 12 earlier mutations whose code or row changed ran again and fail too. All ran in Chromium.
+
+### What differs from the plan
+
+- **CC4's second page is Divider.** At 1280 × 900, its _Tokens_ stops 39px short of its place and _Accessibility_ 347px short.
+- **CG4 presses the controls by a script in the page,** because it reads names. CC12 and CC14 press with a real pointer.
+
+### Measurements
+
+The largest page after the snapshot is still `/components/`, at 1,176,783 B and 73,850 B after gzip. It was 1,214,391 B and 74,258 B. `components-entry.js` is 171,655 B, 38,080 B after gzip.
+
+### Open
+
+- **The radio page's _Checked_ control can leave two radio buttons checked.** Property 7 says that a control sets or removes the subject's attribute, and no more. After a press on _Large_, turning _Checked_ on for _Small_ leaves _Large_ checked. Whether a control should answer as a press does is the architect's.
+- **The recheck** of what changed, with CC4's, CC13's, CC14's, CP6's and CC12's witnesses in the three engines, as the plan asks.
+- **Home's eight tiles, with HM8,** go to whichever of S3 and S4 merges second.

@@ -515,8 +515,8 @@ const MUTATIONS: readonly Mutation[] = [
     edits: [
       [
         'src/pages/components/[name].astro',
-        '        data-subject={subject.tag}\n        data-pagefind-ignore\n',
-        '        data-subject={subject.tag}\n',
+        'data-subject={subject.tag} data-pagefind-ignore>',
+        'data-subject={subject.tag}>',
       ],
     ],
   },
@@ -691,7 +691,7 @@ for (const { name, rows, revert, edits } of MUTATIONS) {
     const built = !/^\s+Tests\s+no tests/mu.test(output);
     const pattern = built
       ? /^\s*(?:FAIL |(?:AssertionError|Error): |[+-]\s+"\/)/u
-      : /Error: |Timeout|still runs/u;
+      : /Error: |Timeout|still runs|: added /u;
     const failed = [...new Set(lines.filter((line) => pattern.test(line)))];
 
     process.stdout.write(

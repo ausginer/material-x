@@ -1164,7 +1164,7 @@ describe('CC7: variants', () => {
     } finally {
       await page.context().close();
     }
-  });
+  }, 180_000);
 
   it('should give no Variants to a subject that only a script opens, nor a tab for them', () => {
     for (const name of ['dialogs', 'snackbar']) {

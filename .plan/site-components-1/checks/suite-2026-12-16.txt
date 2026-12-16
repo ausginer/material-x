@@ -1,0 +1,18 @@
+# The rows of the feature proof's repairs, 2026-12-16, from the repository's root.
+
+== At aed79b904, one engine at a time
+MX_TEST_ENGINES=<engine> aube exec -- vitest run packages/site/tests/rows/components.node.test.ts
+firefox:  Tests  104 passed (104), 329.44s
+webkit:   Tests  104 passed (104), 442.80s
+chromium: Tests  104 passed (104), 212.21s
+
+== At aed79b904, the site's suite in Chromium, with other sessions loading the machine (a load average of 17 to 23 on 12 cores)
+MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site
+      Tests  3 failed | 495 passed (498), 434.98s
+G9: should find a page by a word of its content: the status was still empty after the poll's limit
+PL-7: should serialize the site to the same bytes a second time: timed out in 120000ms
+CC7: should draw each variant instance's subject on every component page: timed out in 30000ms
+
+== The same three, with CC7's row given a limit of 180 s as the other rows over every page
+MX_TEST_ENGINES=chromium aube exec -- vitest run --project rows/site -t 'same bytes|should find a page by a word|CC7'
+      Tests  6 passed | 492 skipped (498), 194.34s
