@@ -77,7 +77,7 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 | HM6 | **The roadmap teaser.** With S5's fixture, each column has its first three entries in `roadmap.json`'s order and no fourth, each with a link `#N` to its issue, and a column with no entry says so. _Full roadmap_ leads to `/roadmap/` |
 | HM7 | **The spec excerpt.** The card's text is the opening lines of the Markdown token section of `components/navigation-rail`'s `.md`, whole lines, with the page's address and release. With a fixture copy that lacks the page, the build fails and names it |
 | HM8 | **The tiles,** owed by the unit that places them. Home has eight tiles, the copy's eight of `RD-173` property 6 in order, between the map and _Open the map_. With a fixture in which one of them isn't available, the build fails and names it |
-| HM9 | **The recolour bar.** `RD-170`'s PK12 holds. Loaded and not changed, Home requests neither the picker's script nor the schemes. The first change of a seed in the bar loads both and recolours the page |
+| HM9 | **The recolour bar.** `RD-170`'s PK12 holds. Loaded and not changed, Home requests neither the picker's script nor the schemes, with no stored theme and with one. _(The stored theme added 2026-12-16.)_ The first change of a seed in the bar loads both and recolours the page |
 | HM10 | **Nothing overflows.** At 320px, 599px, 840px and 1280px, no element of Home or Get started is wider than the window, and each band's content is inside the band |
 | HM11 | **Contrast.** In the light and the dark scheme, each band's text, and the _Why_ band's figures, have a contrast ratio of at least 4.5:1 with the band, and the _Why_ band's background differs from the page's |
 | CC1 | **Tabs.** In each code card with tabs, the first tab is selected in the HTML, and with scripts disabled only its panel is displayed. Activating another tab, by a click or by the keyboard, selects it, deselects the other and shows its panel only |
@@ -110,6 +110,7 @@ A row runs against the built site served at `/material-x/` (`RD-139` property 11
 - the excerpt written in the page (HM7);
 - the check of the eight tiles' availability removed (HM8);
 - the picker's module imported at the top of Home's entry (HM9);
+- the bar's inline script checking the stored seed in the way that Home's entry takes for a visitor's press (HM9, with a stored theme). _(Added 2026-12-16.)_
 - the _Why_ band's surface set to the page's in the dark scheme (HM11);
 - a teaser's issue link drawn by a script (SR1);
 - Get started's code card left out of the snapshot (SR2);
@@ -163,6 +164,40 @@ By the architect, on `repo/site-home-1` at `d80a93e96`, on the coordinator's tas
 
 **A prototype held all of it.** In a copy of the build, about four statements in Home's entry and one attribute on the bar's radios gave the right state in 12 cases of 12 in each of Chromium, Firefox and WebKit. It is evidence that the rows can be met, and not the required form.
 
+## Rulings on the recheck's findings, 2026-12-16
+
+By the architect, on `repo/site-home-1` at `0f5de8c25`, on the coordinator's task. The [recheck](../reviews/site-home-1/recheck-claude.md) read `3aed48553`. The readings here are in [`other-tab.txt`](checks/other-tab.txt), of a fresh build.
+
+1. **`reviewer-5`, a theme that another tab stores while Home loads: the bar shows the page's theme, and #794 waits for it.** [`repo:RD-186`](../decisions/RD-186.md) decides it and says why. The page and its bar keep the theme that the head's script applied, and the other tab's theme is there after a press or a reload.
+2. **The fault is wider than the recheck read.** The bar's inline script reads the stored theme too. When the other tab picks after the head's script and before the bar arrives, the bar marks the wrong seed from its first frame, in the three engines. A repair of the modules alone leaves that: the bar then changes from the wrong seed to the right one when its elements upgrade.
+3. **The light or dark choice is right today.** The recheck didn't read it. When another tab stores it while Home loads, before the bar or after it, the bar's switch and the page keep the scheme that the page has, and one press changes both, in the three engines. The head's script leaves the choice on the root, and every reader takes it from there. The row below holds it.
+4. **`reviewer-6` is the implementer's, as the review routes it, and the ruling changes what its second half reads.**
+   - **R6** is HM9's, which is amended: Home is loaded with a stored theme too.
+   - **R7** has two forms now. A checked seed that differs from the _page's_ is a visitor's press, so that form is right and owes no row. A checked seed that differs from the _stored_ one isn't: in the copy of the build, with nothing pressed, it undid the other tab's pick in each case and engine, with the bar and the colours right in each frame. Only the stored entry and the requests show it, so PK12's new row reads both.
+
+**The rows that #794 owes.** [PK12](../site-picker-1/site-picker-plan.md#rows) and HM9 state them, and they run in each engine's job:
+
+- **Another tab, while Home loads (PK12).** The system is light. Two cases: Violet _Vibrant_ is stored and the other tab picks Coral _Expressive_, and nothing is stored and the other tab picks Coral. In both, the other tab also chooses dark. Home's HTML is held before the bar until the head's script has run and the other tab has stored both. That one moment covers the modules too, which run later. The row reads:
+  - each frame that draws a control, from the first until 500 ms after the definitions: the page's seed, variant, text and light scheme. It needs a frame from before the definitions and one from after;
+  - the page's colours, which are still Violet _Vibrant_'s or the default's;
+  - the stored theme and choice, which are the other tab's, and no request for the picker's script or the schemes;
+  - then one press on Coral: the page's colours and the entry are Coral's with the page's variant.
+- **A stored theme and no change (HM9).** Home is loaded with a stored theme that isn't the starting selection, and requests neither the picker's script nor the schemes.
+
+**Their witnesses:**
+
+- the bar's inline script reads the stored theme: the first row fails on the frames before the definitions;
+- the modules read the stored theme: it fails on the frames after them;
+- a checked seed is a pick when it differs from the stored one: it fails on the entry and the requests;
+- the bar's inline script reads the stored light or dark choice: it fails on the scheme;
+- R6, or its equivalent in the repaired code: HM9's case fails on the requests.
+
+The first and the third were read in the copy of the build, in the three engines. The second was read together with the first, as `0f5de8c25`'s code. The fourth wasn't read. The recheck read R6.
+
+**The code that tells a press from the stored seed may change.** Once the bar's script and the modules have the page's selection, comparing the checked seed with it is enough. Whether the `checked` attribute stays is the implementer's choice.
+
+**A prototype held the theme's cases.** In a copy of the build, the head's script also wrote the entry's seed and variant to the root's data attributes, and the bar's script and the modules read them there. It is evidence that the rows can be met, and not the required form. The head's script is on every page, so its rows PK7 and PK8 hold unchanged.
+
 ## Measurement
 
 The report gives, gzipped and not: Home's and Get started's HTML, before and after S4, and the client script that each page loads before any interaction. Nothing budgets them (`documentation.md` §7, _report a figure before budgeting it_).
@@ -190,7 +225,7 @@ None for users: Home and Get started are the site's own pages. Their modules car
 
 ## The owner's questions
 
-None that S4 waits for. _(Dated 2026-12-16: #804, on the fonts, asks him one for the whole site, and he answered `repo:RD-182`'s question on the recolour bar's early script. `repo:RD-184`, on a press before the bar's elements upgrade, asks him nothing.)_ The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
+None that S4 waits for. _(Dated 2026-12-16: #804, on the fonts, asks him one for the whole site, and he answered `repo:RD-182`'s question on the recolour bar's early script. `repo:RD-184`, on a press before the bar's elements upgrade, asks him nothing, and neither does `repo:RD-186`, on a theme that another tab stores.)_ The page's wording is his at the review (`RD-173` _Not decided_), and each choice that the boards leave open is decided in `RD-173` with its reason.
 
 ## Issues
 
