@@ -128,18 +128,29 @@ const MENU_STYLE = `
 
 /**
  * A chip that opens a menu from its `click`, with the chip as its source, at
- * the anchor that the page's rule names on the chip's part `impl`.
+ * the anchor that the page's rule names on the chip's part `impl`. A press
+ * closes an open menu before its `click`, so the chip notes whether the menu
+ * was open, and a second press leaves it closed.
  */
 export const WithMenu = (): JSX.Element => {
   const menu = useRef<Menu>(null);
+  const wasOpen = useRef(false);
+  const noteOpen = () => {
+    wasOpen.current = menu.current!.matches(':popover-open');
+  };
 
   return (
     <div className="assist-chip-menu-story">
       <style>{MENU_STYLE}</style>
       <mx-chip-set aria-label="Event actions">
         <mx-assist-chip
+          onPointerDown={noteOpen}
+          onKeyDown={noteOpen}
           onClick={(event) => {
-            menu.current!.showPopover({ source: event.currentTarget });
+            if (!wasOpen.current) {
+              menu.current!.togglePopover({ source: event.currentTarget });
+            }
+            wasOpen.current = false;
           }}
         >
           <mx-icon slot="icon" aria-hidden="true">

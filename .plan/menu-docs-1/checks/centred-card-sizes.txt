@@ -1,0 +1,141 @@
+# ../probes/centred-card-sizes.browser.test.ts.txt, run 2026-12-16 on material-x/menu-docs-1 at 6dd4ecb0e.
+# The probe copied into packages/material-x/tests/ as zz-centred-card-sizes.browser.test.ts, and run from packages/material-x:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/zz-centred-card-sizes.browser.test.ts --silent=false
+# Columns: the card's position | its own size and text | the centring | the card's box | each tooltip's place from its anchor.
+# The tooltips' own places are "above 4, off centre 0" and "below 4, right of its end 0".
+# "above -49" is the plain tooltip below its anchor, where there is no room above.
+# An absolute card's container is 1000px by 600px.
+
+== chromium
+window 1280x720
+fixed | 400x200 | translate(-50%, -50%) | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | 400x200 | inset: 0; margin: auto | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | 400x200 | inset: 0; margin: auto; height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | 400x200 | inset: 0; margin: auto; width and height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | translate(-50%, -50%) | 400x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | inset: 0; margin: auto | 400x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | inset: 0; margin: auto; height: fit-content | 400x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | inset: 0; margin: auto; width and height: fit-content | 400x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | translate(-50%, -50%) | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | inset: 0; margin: auto | 400x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | inset: 0; margin: auto; height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | translate(-50%, -50%) | 158x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | inset: 0; margin: auto | 1280x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | inset: 0; margin: auto; height: fit-content | 1280x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | inset: 0; margin: auto; width and height: fit-content | 158x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | translate(-50%, -50%) | 640x147 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | inset: 0; margin: auto | 1280x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | inset: 0; margin: auto; height: fit-content | 1280x109 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | inset: 0; margin: auto; width and height: fit-content | 1280x109 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | translate(-50%, -50%) | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | inset: 0; margin: auto | 400x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | inset: 0; margin: auto; height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | translate(-50%, -50%) | 158x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | inset: 0; margin: auto | 400x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | inset: 0; margin: auto; height: fit-content | 400x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | inset: 0; margin: auto; width and height: fit-content | 158x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | translate(-50%, -50%) | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | inset: 0; margin: auto | 400x300 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | inset: 0; margin: auto; height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | inset: 0; margin: auto; width and height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | translate(-50%, -50%) | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | inset: 0; margin: auto | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | inset: 0; margin: auto; height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | inset: 0; margin: auto; width and height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | translate(-50%, -50%) | 400x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | inset: 0; margin: auto; height: fit-content | 400x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | inset: 0; margin: auto; width and height: fit-content | 400x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | translate(-50%, -50%) | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | inset: 0; margin: auto; height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | translate(-50%, -50%) | 158x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | inset: 0; margin: auto | 1000x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | inset: 0; margin: auto; height: fit-content | 1000x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | inset: 0; margin: auto; width and height: fit-content | 158x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | translate(-50%, -50%) | 500x185 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | inset: 0; margin: auto | 1000x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | inset: 0; margin: auto; height: fit-content | 1000x109 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | inset: 0; margin: auto; width and height: fit-content | 1000x109 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | translate(-50%, -50%) | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | inset: 0; margin: auto; height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | translate(-50%, -50%) | 158x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | inset: 0; margin: auto; height: fit-content | 400x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | inset: 0; margin: auto; width and height: fit-content | 158x71 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | translate(-50%, -50%) | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | inset: 0; margin: auto | 400x300 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | inset: 0; margin: auto; height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | inset: 0; margin: auto; width and height: fit-content | 400x223 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+
+== firefox
+window 1280x720
+fixed | 400x200 | translate(-50%, -50%) | 400x200 centred | plain: above -96, off centre 200 | rich: below 104, right of its end 200
+fixed | 400x200 | inset: 0; margin: auto | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | 400x200 | inset: 0; margin: auto; height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | 400x200 | inset: 0; margin: auto; width and height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | translate(-50%, -50%) | 400x73 centred | plain: above -32, off centre 200 | rich: below 41, right of its end 200
+fixed | width 400, short text | inset: 0; margin: auto | 400x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | inset: 0; margin: auto; height: fit-content | 400x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, short text | inset: 0; margin: auto; width and height: fit-content | 400x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | translate(-50%, -50%) | 400x225 centred | plain: above -108, off centre 200 | rich: below 117, right of its end 200
+fixed | width 400, long text | inset: 0; margin: auto | 400x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | inset: 0; margin: auto; height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | translate(-50%, -50%) | 151x73 centred | plain: above -32, off centre 76 | rich: below 41, right of its end 76
+fixed | no size, short text | inset: 0; margin: auto | 1280x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | inset: 0; margin: auto; height: fit-content | 1280x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, short text | inset: 0; margin: auto; width and height: fit-content | 151x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | translate(-50%, -50%) | 640x149 centred | plain: above -70, off centre 320 | rich: below 79, right of its end 320
+fixed | no size, long text | inset: 0; margin: auto | 1280x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | inset: 0; margin: auto; height: fit-content | 1280x111 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | no size, long text | inset: 0; margin: auto; width and height: fit-content | 1280x111 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | translate(-50%, -50%) | 400x225 centred | plain: above -108, off centre 200 | rich: below 117, right of its end 200
+fixed | max-width 400, long text | inset: 0; margin: auto | 400x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | inset: 0; margin: auto; height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | translate(-50%, -50%) | 151x73 centred | plain: above -32, off centre 76 | rich: below 41, right of its end 76
+fixed | max-width 400, short text | inset: 0; margin: auto | 400x720 centred | plain: above -49, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | inset: 0; margin: auto; height: fit-content | 400x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | max-width 400, short text | inset: 0; margin: auto; width and height: fit-content | 151x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | translate(-50%, -50%) | 400x225 centred | plain: above -108, off centre 200 | rich: below 117, right of its end 200
+fixed | width 400, max-height 300, long text | inset: 0; margin: auto | 400x300 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | inset: 0; margin: auto; height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+fixed | width 400, max-height 300, long text | inset: 0; margin: auto; width and height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | translate(-50%, -50%) | 400x200 centred | plain: above -96, off centre 200 | rich: below 104, right of its end 200
+absolute | 400x200 | inset: 0; margin: auto | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | inset: 0; margin: auto; height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | 400x200 | inset: 0; margin: auto; width and height: fit-content | 400x200 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | translate(-50%, -50%) | 400x73 centred | plain: above -32, off centre 200 | rich: below 41, right of its end 200
+absolute | width 400, short text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | inset: 0; margin: auto; height: fit-content | 400x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, short text | inset: 0; margin: auto; width and height: fit-content | 400x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | translate(-50%, -50%) | 400x225 centred | plain: above -108, off centre 200 | rich: below 117, right of its end 200
+absolute | width 400, long text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | inset: 0; margin: auto; height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | translate(-50%, -50%) | 151x73 centred | plain: above -32, off centre 76 | rich: below 41, right of its end 76
+absolute | no size, short text | inset: 0; margin: auto | 1000x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | inset: 0; margin: auto; height: fit-content | 1000x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, short text | inset: 0; margin: auto; width and height: fit-content | 151x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | translate(-50%, -50%) | 500x187 centred | plain: above -89, off centre 250 | rich: below 98, right of its end 250
+absolute | no size, long text | inset: 0; margin: auto | 1000x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | inset: 0; margin: auto; height: fit-content | 1000x111 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | no size, long text | inset: 0; margin: auto; width and height: fit-content | 1000x111 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | translate(-50%, -50%) | 400x225 centred | plain: above -108, off centre 200 | rich: below 117, right of its end 200
+absolute | max-width 400, long text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | inset: 0; margin: auto; height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, long text | inset: 0; margin: auto; width and height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | translate(-50%, -50%) | 151x73 centred | plain: above -32, off centre 76 | rich: below 41, right of its end 76
+absolute | max-width 400, short text | inset: 0; margin: auto | 400x600 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | inset: 0; margin: auto; height: fit-content | 400x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | max-width 400, short text | inset: 0; margin: auto; width and height: fit-content | 151x73 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | translate(-50%, -50%) | 400x225 centred | plain: above -108, off centre 200 | rich: below 117, right of its end 200
+absolute | width 400, max-height 300, long text | inset: 0; margin: auto | 400x300 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | inset: 0; margin: auto; height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0
+absolute | width 400, max-height 300, long text | inset: 0; margin: auto; width and height: fit-content | 400x225 centred | plain: above 4, off centre 0 | rich: below 4, right of its end 0

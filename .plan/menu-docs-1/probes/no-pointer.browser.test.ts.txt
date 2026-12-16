@@ -1,0 +1,84 @@
+// Probe for RD-179: an activation with no pointer and no key that follows a press
+// which began with the menu open and fired no activation. Copied into
+// packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/button.ts';
+import '../src/button/icon-button.ts';
+import '../src/button/split-button.ts';
+import '../src/chip/assist-chip.ts';
+import '../src/chip/chip-set.ts';
+import '../src/menu/menu.ts';
+import { addMenuListeners, ANCHOR_RULE, AWAY, frameAndTask, isOpen, MENU, press, pressAndLeave } from './menu/menu-opener.ts';
+
+const impl = (a: Element) => a.shadowRoot!.querySelector<HTMLElement>('[part~="impl"]')!;
+const part = (a: Element, name: string) => impl(a.shadowRoot!.querySelector('[part="' + name + '"]')!);
+const OPENERS: Record<string, { html: string; action: 'click' | 'secondaryaction'; target: (a: Element) => HTMLElement }> = {
+  'mx-button': { html: '<mx-button id="opener">Share</mx-button>', action: 'click', target: impl },
+  'mx-icon-button': { html: '<mx-icon-button id="opener" aria-label="More">M</mx-icon-button>', action: 'click', target: impl },
+  'mx-assist-chip': { html: '<mx-chip-set aria-label="Set"><mx-assist-chip id="opener">Remind me</mx-assist-chip></mx-chip-set>', action: 'click', target: impl },
+  'mx-split-button': { html: '<mx-split-button id="opener" secondarylabel="More">Save</mx-split-button>', action: 'secondaryaction', target: (a) => part(a, 'trailing') },
+};
+const word = (menu: HTMLElement) => (isOpen(menu) ? 'open' : 'closed');
+const settle = async () => { await frameAndTask(); await new Promise((r) => { setTimeout(r, 60); }); };
+
+// Listeners that tell a pointer's click by its detail, with no keydown.
+const addDetailListeners = (opener: HTMLElement, menu: HTMLElement) => {
+  let wasOpen = false;
+  opener.addEventListener('pointerdown', () => { wasOpen = isOpen(menu); });
+  opener.addEventListener('click', (event) => {
+    if (!event.detail || !wasOpen) (menu as any).togglePopover({ source: opener });
+  });
+};
+
+const setUp = async (name: string, way: 'documented' | 'detail') => {
+  const { html, action, target } = OPENERS[name]!;
+  document.body.innerHTML = ANCHOR_RULE + '<div style="' + AWAY + '">' + html + '</div>' + MENU;
+  const opener = document.querySelector<HTMLElement>('#opener')!;
+  const menu = document.querySelector<HTMLElement>('#menu')!;
+  if (way === 'documented') addMenuListeners(opener, menu, action);
+  else addDetailListeners(opener, menu);
+  const details: string[] = [];
+  opener.addEventListener('click', (e) => details.push(String(e.detail)), true);
+  await settle();
+  return { opener, menu, target: target(opener), details };
+};
+
+it('reads a click() after a press with no activation', async () => {
+  const lines: string[] = [];
+  for (const name of Object.keys(OPENERS)) {
+    for (const way of (name === 'mx-split-button' ? ['documented'] : ['documented', 'detail']) as const) {
+      const endings: Record<string, (o: HTMLElement, t: HTMLElement) => Promise<void>> = {
+        'a press that ends elsewhere': async (_, t) => pressAndLeave(t),
+      };
+      if (name === 'mx-split-button') endings['a press on the leading button'] = async (o) => press(part(o, 'leading'));
+      for (const [label, end] of Object.entries(endings)) {
+        const { opener, menu, target, details } = await setUp(name, way);
+        await press(target);
+        const first = word(menu);
+        await end(opener, target); await settle();
+        const ended = word(menu);
+        target.click(); await settle();
+        const one = word(menu);
+        if (one === 'closed') { target.click(); await settle(); }
+        const two = word(menu);
+        lines.push(name + ' | ' + way + ' | press: ' + first + ' | ' + label + ': ' + ended + ' | click(): ' + one + (one === 'closed' ? ' | click() again: ' + two : '') + ' | click details ' + details.join(','));
+        // Other input after the same ending.
+        const again = await setUp(name, way);
+        await press(again.target); await end(again.opener, again.target); await settle();
+        await press(again.target);
+        const byPress = word(again.menu);
+        const keyed = await setUp(name, way);
+        await press(keyed.target); await end(keyed.opener, keyed.target); await settle();
+        keyed.target.focus(); await userEvent.keyboard('{Enter}'); await settle();
+        lines.push(name + ' | ' + way + ' | after ' + label + ': a press: ' + byPress + ' | Enter: ' + word(keyed.menu) + ' | Enter detail ' + keyed.details.at(-1));
+      }
+      const s = await setUp(name, way);
+      const states: string[] = [];
+      for (let i = 0; i < 3; i++) { await press(s.target); states.push(word(s.menu)); }
+      s.target.click(); await settle();
+      lines.push(name + ' | ' + way + ' | presses 1, 2, 3: ' + states.join(', ') + ' | click() with the menu open: ' + word(s.menu));
+    }
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 240_000);

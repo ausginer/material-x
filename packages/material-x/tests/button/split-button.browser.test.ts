@@ -3,8 +3,24 @@ import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/button/split-button.ts';
+import '../../src/menu/menu-item.ts';
+import '../../src/menu/menu.ts';
 import { nextFrame, settleAnimations, srgb } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
+import {
+  addMenuListeners,
+  ANCHOR_RULE,
+  AWAY,
+  cornerOf,
+  frameAndTask,
+  isOpen,
+  lowerCornerOf,
+  MENU,
+  openAfterClicks,
+  openAfterPresses,
+  press,
+  pressAndLeave,
+} from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import { appendSizesFixture } from './split-button-sizes.ts';
 
@@ -606,6 +622,118 @@ describe('mx-split-button disabled', () => {
       expect(await colorsOf(getMember(splitButton, part))).toEqual(
         await expectedColors(part, false),
       );
+    });
+  });
+});
+
+describe('mx-split-button menu', () => {
+  // The page's rule and listeners of the split button page's section "Opening
+  // a menu" (#774): the host has no box, so the anchor is its part `impl`.
+  async function createWithMenu() {
+    document.body.innerHTML = `${ANCHOR_RULE}
+      <div style="${AWAY}">
+        <mx-split-button id="opener" secondarylabel="More">Save</mx-split-button>
+      </div>
+      ${MENU}`;
+    const splitButton =
+      document.querySelector<HTMLElementTagNameMap['mx-split-button']>(
+        '#opener',
+      )!;
+    const menu = document.querySelector<HTMLElement>('#menu')!;
+    addMenuListeners(splitButton, menu, 'secondaryaction');
+    menu.addEventListener('toggle', (event) => {
+      splitButton.open = event.newState === 'open';
+    });
+    await nextFrame();
+
+    return { splitButton, menu, trailing: getTrailingButton(splitButton) };
+  }
+
+  it('should open nothing at a press on the leading button', async () => {
+    const { splitButton, menu } = await createWithMenu();
+
+    await press(getNativeButton(splitButton, 'leading'));
+
+    expect(isOpen(menu)).toBe(false);
+  });
+
+  it("should open at a press on the trailing button, at the lower edge of the split button's part impl and its inline start", async () => {
+    const { splitButton, menu, trailing } = await createWithMenu();
+
+    await press(trailing);
+
+    expect({ open: isOpen(menu), ...cornerOf(menu) }).toEqual({
+      open: true,
+      ...lowerCornerOf(
+        splitButton.shadowRoot!.querySelector('[part~="impl"]')!,
+      ),
+    });
+  });
+
+  it('should close at a second press on the trailing button, and open at a third', async () => {
+    const { menu, trailing } = await createWithMenu();
+
+    expect(await openAfterPresses(trailing, menu, 3)).toEqual([
+      true,
+      false,
+      true,
+    ]);
+  });
+
+  it('should open at Enter after a press that begins on the trailing button with the menu open and ends away from it', async () => {
+    const { menu, trailing } = await createWithMenu();
+
+    await press(trailing);
+    const before = isOpen(menu);
+    await pressAndLeave(trailing);
+    const after = isOpen(menu);
+    trailing.focus();
+    await userEvent.keyboard('{Enter}');
+    await nextFrame();
+
+    expect({ before, after, atEnter: isOpen(menu) }).toEqual({
+      before: true,
+      after: false,
+      atEnter: true,
+    });
+  });
+
+  it('should open at a click() on the trailing button after a second press, and close at the next click()', async () => {
+    const { menu, trailing } = await createWithMenu();
+
+    const presses = await openAfterPresses(trailing, menu, 2);
+    const clicks = await openAfterClicks(trailing, menu, 2);
+
+    expect({ presses, clicks }).toEqual({
+      presses: [true, false],
+      clicks: [true, false],
+    });
+  });
+
+  it('should expand the trailing button while the menu is open, and collapse it after a second press', async () => {
+    const { trailing } = await createWithMenu();
+    const expanded = [trailing.getAttribute('aria-expanded')];
+
+    await press(trailing);
+    expanded.push(trailing.getAttribute('aria-expanded'));
+    await press(trailing);
+    expanded.push(trailing.getAttribute('aria-expanded'));
+
+    expect(expanded).toEqual(['false', 'true', 'false']);
+  });
+
+  it('should collapse the trailing button and focus it at Escape', async () => {
+    const { trailing } = await createWithMenu();
+
+    await press(trailing);
+    const expanded = [trailing.getAttribute('aria-expanded')];
+    await userEvent.keyboard('{Escape}');
+    await frameAndTask();
+    expanded.push(trailing.getAttribute('aria-expanded'));
+
+    expect({ expanded, focused: trailing.matches(':focus') }).toEqual({
+      expanded: ['true', 'false'],
+      focused: true,
     });
   });
 });

@@ -1,0 +1,78 @@
+# ../probes/tooltip-moved-anchor.browser.test.ts.txt, run 2026-12-16 on material-x/menu-docs-1 at 68af9b1d8, whose code is 9868a57db's.
+# The probe copied into packages/material-x/tests/ as zz-anchors.browser.test.ts, and run from packages/material-x, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts --project 'browser*' tests/zz-anchors.browser.test.ts --silent=false
+# Playwright 1.65.0's Chromium, Firefox and WebKit, headless, on Linux. Vitest 5.1.0. Node 26.13.1.
+# mx-tooltip around a <button>. The style is on the <button>, "on the anchor", or on the mx-tooltip, "on the tooltip".
+# "gap above" is from the tooltip's lower edge to the <button>'s upper edge, and "off centre" from centre to centre, in CSS pixels. The tooltip's own place is 4 and 0.
+
+== chromium
+on the anchor | nothing | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | position: relative | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | position: relative; top: 40px; left: 60px | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | position: absolute; top: 200px; left: 500px | anchor moved 176 26 | gap above 15, off centre 205
+on the anchor | position: fixed; top: 200px; left: 500px | anchor moved 176 26 | gap above 15, off centre 205
+on the anchor | transform: translate(60px, 40px) | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | translate: 60px 40px | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | scale: 2 | anchor moved -29 -10 | gap above -6, off centre 0
+on the anchor | margin: 40px 0 0 60px | anchor moved 60 40 | gap above 44, off centre 30
+on the anchor | float: right | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | offset-path: path("M60 40h1"); offset-rotate: 0deg | anchor moved 31 30 | gap above 34, off centre 31
+on the tooltip | nothing | anchor moved 0 0 | gap above 4, off centre 0
+on the tooltip | position: relative | anchor moved 0 0 | gap above 4, off centre 0
+on the tooltip | position: relative; top: 40px; left: 60px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | position: absolute; top: 200px; left: 500px | anchor moved 176 26 | gap above 4, off centre 0
+on the tooltip | position: fixed; top: 200px; left: 500px | anchor moved 176 26 | gap above 4, off centre 0
+on the tooltip | transform: translate(60px, 40px) | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | translate: 60px 40px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | scale: 2 | anchor moved -29 -10 | gap above 4, off centre 0
+on the tooltip | margin: 40px 0 0 60px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | float: right | anchor moved 542 0 | gap above 4, off centre 0
+on the tooltip | offset-path: path("M60 40h1"); offset-rotate: 0deg | anchor moved 31 30 | gap above 4, off centre 0
+
+== firefox
+on the anchor | nothing | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | position: relative | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | position: relative; top: 40px; left: 60px | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | position: absolute; top: 200px; left: 500px | anchor moved 176 26 | gap above 15, off centre 202
+on the anchor | position: fixed; top: 200px; left: 500px | anchor moved 176 26 | gap above 15, off centre 202
+on the anchor | transform: translate(60px, 40px) | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | translate: 60px 40px | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | scale: 2 | anchor moved -26 -11 | gap above -7, off centre 0
+on the anchor | margin: 40px 0 0 60px | anchor moved 60 40 | gap above 44, off centre 30
+on the anchor | float: right | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | offset-path: path("M60 40h1"); offset-rotate: 0deg | anchor moved 34 29 | gap above 33, off centre 34
+on the tooltip | nothing | anchor moved 0 0 | gap above 4, off centre 0
+on the tooltip | position: relative | anchor moved 0 0 | gap above 4, off centre 0
+on the tooltip | position: relative; top: 40px; left: 60px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | position: absolute; top: 200px; left: 500px | anchor moved 176 26 | gap above 4, off centre 0
+on the tooltip | position: fixed; top: 200px; left: 500px | anchor moved 176 26 | gap above 4, off centre 0
+on the tooltip | transform: translate(60px, 40px) | anchor moved 60 40 | gap above 44, off centre 60
+on the tooltip | translate: 60px 40px | anchor moved 60 40 | gap above 44, off centre 60
+on the tooltip | scale: 2 | anchor moved -26 -11 | gap above -7, off centre 0
+on the tooltip | margin: 40px 0 0 60px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | float: right | anchor moved 548 0 | gap above 4, off centre 0
+on the tooltip | offset-path: path("M60 40h1"); offset-rotate: 0deg | anchor moved 34 29 | gap above 33, off centre 34
+
+== webkit
+on the anchor | nothing | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | position: relative | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | position: relative; top: 40px; left: 60px | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | position: absolute; top: 200px; left: 500px | anchor moved 176 26 | gap above 15, off centre 208
+on the anchor | position: fixed; top: 200px; left: 500px | anchor moved 176 26 | gap above 15, off centre 208
+on the anchor | transform: translate(60px, 40px) | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | translate: 60px 40px | anchor moved 60 40 | gap above 44, off centre 60
+on the anchor | scale: 2 | anchor moved -32 -15 | gap above -11, off centre 0
+on the anchor | margin: 40px 0 0 60px | anchor moved 60 40 | gap above 44, off centre 30
+on the anchor | float: right | anchor moved 0 0 | gap above 4, off centre 0
+on the anchor | offset-path: path("M60 40h1"); offset-rotate: 0deg | anchor moved 28 25 | gap above 29, off centre 28
+on the tooltip | nothing | anchor moved 0 0 | gap above 4, off centre 0
+on the tooltip | position: relative | anchor moved 0 0 | gap above 4, off centre 0
+on the tooltip | position: relative; top: 40px; left: 60px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | position: absolute; top: 200px; left: 500px | anchor moved 176 26 | gap above 4, off centre 0
+on the tooltip | position: fixed; top: 200px; left: 500px | anchor moved 176 26 | gap above 4, off centre 0
+on the tooltip | transform: translate(60px, 40px) | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | translate: 60px 40px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | scale: 2 | anchor moved -32 -15 | gap above 4, off centre 0
+on the tooltip | margin: 40px 0 0 60px | anchor moved 60 40 | gap above 4, off centre 0
+on the tooltip | float: right | anchor moved 536 0 | gap above 4, off centre 0
+on the tooltip | offset-path: path("M60 40h1"); offset-rotate: 0deg | anchor moved 28 25 | gap above 4, off centre 0
