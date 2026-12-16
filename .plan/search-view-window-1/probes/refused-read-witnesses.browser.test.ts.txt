@@ -1,0 +1,79 @@
+// Architect's check of the witnesses of #770 r6 for proof-8 of #779: one line for each, HOLDS or FAILS. Copied to packages/material-x/tests/search/ and run once per engine and source by run-refused-read.sh.
+import { expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+const PART = 'mx-search-view::part(impl)';
+const errors: string[] = [];
+addEventListener('error', (e) => { errors.push(e.message.slice(0, 40)); e.preventDefault(); e.stopImmediatePropagation(); }, true);
+const jump = (top: number) => { scrollTo({ top, behavior: 'instant' }); };
+const frame = () => new Promise<void>((r) => { requestAnimationFrame(() => { r(); }); });
+// After the rendering of the frame that is under way: what that frame drew.
+const drawnFrame = () => new Promise<void>((r) => { const c = new MessageChannel(); c.port1.onmessage = () => { r(); }; requestAnimationFrame(() => { c.port2.postMessage(0); }); });
+
+const POP = '<button class="from">From</button><div class="pop" popover><button class="in">In</button></div>';
+function build({ css = '', layout = true, inView = false, top = 400 } = {}) {
+  document.body.innerHTML = '<style>@keyframes move { from { transform: translateY(-200px); } } @keyframes zero { from { transform: scale(0); } } @keyframes grow { from { transform: scale(0.5); } } body { margin: 0; } mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } ' + PART + ' { position-anchor: --s; ' + css + ' }</style><div class="bar" style="position: absolute; top: ' + top + 'px; left: 400px"><mx-search-bar>Search</mx-search-bar></div>' + (inView ? '' : POP) + '<mx-search-view' + (layout ? ' layout="docked"' : '') + ' placeholder="Search"><p style="margin: 0; height: 56px">Result</p>' + (inView ? POP : '') + '</mx-search-view><div style="height: 4000px"></div>';
+  const view = document.querySelector('mx-search-view')!;
+  return { view, dialog: part(view) as HTMLDialogElement, header: part(view, '.header'), bar: part(document.querySelector('mx-search-bar')!), pop: document.querySelector<HTMLElement>('.pop')! };
+}
+type Built = ReturnType<typeof build>;
+const at = (e: Element) => { const b = e.getBoundingClientRect(); return n(b.left + b.width / 2) + ',' + n(b.top); };
+const near = (b: Built) => { const x = b.bar.getBoundingClientRect(); const y = b.header.getBoundingClientRect(); return Math.abs(x.top - y.top) < 0.6 && Math.abs(x.left + x.width / 2 - y.left - y.width / 2) < 0.6; };
+const ok = (b: Built) => (near(b) ? 'ok' : 'OFF (' + at(b.header) + ', bar ' + at(b.bar) + ')');
+const whole = (b: Built) => { const d = b.dialog.getBoundingClientRect(); return d.top >= -0.5 && d.bottom <= innerHeight + 0.5 ? 'whole' : 'OUT (top ' + n(d.top) + ')'; };
+async function clean() {
+  const v = document.querySelector('mx-search-view'); if (v && part(v).matches('[open]')) v.close();
+  document.body.innerHTML = ''; jump(0); errors.length = 0; await nextPaint();
+}
+const MOMENTS: Record<string, (act: () => void, b: Built) => Promise<void>> = {
+  'beforetoggle, opening': async (act, b) => { b.pop.addEventListener('beforetoggle', act, { once: true }); b.pop.showPopover(); },
+  'beforetoggle, closing': async (act, b) => { b.pop.showPopover(); await nextPaint(); b.pop.addEventListener('beforetoggle', act, { once: true }); b.pop.hidePopover(); },
+  'focus returned at Escape': async (act, b) => { const from = document.querySelector<HTMLElement>('.from')!; from.focus({ preventScroll: true }); b.pop.showPopover(); document.querySelector<HTMLElement>('.in')!.focus({ preventScroll: true }); await nextPaint(); from.addEventListener('focus', act, { once: true }); await userEvent.keyboard('{Escape}'); },
+  'focus of autofocus': async (act, b) => { const i = document.querySelector<HTMLElement>('.in')!; i.setAttribute('autofocus', ''); i.addEventListener('focus', act, { once: true }); b.pop.showPopover(); },
+  'no popover': async (act) => { act(); },
+};
+const STYLES: Record<string, string> = { nothing: '', filter: 'filter: blur(0.1px);', contain: 'contain: layout;', 'animated transform': 'animation: move 60s;', 'animated scale': 'animation: grow 60s;', 'animated scale from 0': 'animation: zero 60s;' };
+const finish = (b: Built) => { for (const a of b.dialog.getAnimations()) a.finish(); };
+
+const say = (name: string, held: boolean, why: string) => { lines.push((held ? 'HOLDS' : 'FAILS') + ' | ' + name + (held ? '' : ' | ' + why)); };
+async function reopened(css = '') { const b = build({ css }); await nextPaint(); b.view.showModal(); await nextPaint(); b.view.close(); await nextPaint(); jump(250); await nextPaint(); errors.length = 0; return b; }
+
+it('witnesses', async () => {
+  for (const when of ['beforetoggle, opening', 'focus returned at Escape']) {
+    const b = await reopened(); let threw = 'no'; let atOnce = 'not run';
+    await MOMENTS[when]!(() => { try { b.view.showModal(); } catch (e) { threw = (e as Error).name; } atOnce = ok(b); }, b);
+    say('W1 opened again at the ' + when, threw === 'no' && atOnce === 'ok', 'threw ' + threw + ', ' + atOnce); await clean();
+  }
+  {
+    const b = build({ inView: true }); await nextPaint(); b.view.showModal(); await nextPaint(); await nextPaint(); jump(250); await nextPaint(); b.view.removeAttribute('layout'); await nextPaint(); errors.length = 0; let atOnce = 'not run';
+    await MOMENTS['beforetoggle, opening']!(() => { b.view.setAttribute('layout', 'docked'); atOnce = ok(b); }, b);
+    say('W2 docked again at the beforetoggle, opening', errors.length === 0 && atOnce === 'ok', 'errors ' + errors.length + ', ' + atOnce); await clean();
+  }
+  {
+    const b = await reopened(); let threw = 'no';
+    await MOMENTS['beforetoggle, opening']!(() => { try { b.view.showModal(); } catch (e) { threw = (e as Error).name; } document.querySelector<HTMLElement>('.bar')!.style.top = '500px'; }, b); await nextPaint(); await nextPaint();
+    say('W3 the page moves the bar right after', threw === 'no' && ok(b) === 'ok', 'threw ' + threw + ', ' + ok(b)); await clean();
+  }
+  {
+    const b = await reopened('filter: blur(0.1px);'); let threw = 'no';
+    await MOMENTS['beforetoggle, opening']!(() => { try { b.view.showModal(); } catch (e) { threw = (e as Error).name; } }, b); await nextPaint(); await nextPaint();
+    say('W4 a filter on the part, after the second frame', threw === 'no' && ok(b) === 'ok', 'threw ' + threw + ', ' + ok(b)); await clean();
+  }
+  {
+    const b = build(); await nextPaint(); const s = document.createElement('dialog'); s.style.cssText = 'margin: 0; padding: 0; border: 0; inset: 50px auto auto 100px; inline-size: 900px; block-size: 600px'; document.body.append(s); s.append(document.querySelector('.bar')!, b.view); s.showModal(); await nextPaint(); b.view.showModal(); await nextPaint(); await nextPaint();
+    say('W5 in a modal dialog of the page that opens later', ok(b) === 'ok', ok(b)); await clean();
+  }
+  {
+    const b = build({ inView: true }); await nextPaint(); b.view.showModal(); await nextPaint(); await nextPaint(); b.pop.showPopover(); await nextPaint(); dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint();
+    say('W6 an auto popover in the view stays open over a resize', b.pop.matches(':popover-open'), 'closed'); await clean();
+  }
+}, 120_000);
+
+it('prints', async () => { await page.viewport(1280, 720); console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });

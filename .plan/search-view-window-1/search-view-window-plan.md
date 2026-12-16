@@ -1,6 +1,6 @@
 # The docked search view stays in the window
 
-**Status: decided as the third, fourth and fifth amendments of [`repo:RD-113`](../decisions/RD-113.md), property 6, with no question open. Ready for an implementer.** Written by the architect on 2026-12-15, on `material-x/search-view-window-1` from `origin/main` at `d6ff2dd99`, on the coordinator's task for [#770](https://github.com/ausginer/material-x/issues/770). **Changed the same day by the architect,** on the stop that the [report](search-view-window-report.md) returned at `28dbbc0e1`: an element of the view's own is measured, and not the dialog. What the plan said is at the end. **Changed again the same day by the architect,** on #779's [feature proof](../reviews/search-view-window-1/feature-proof-claude.md): `RD-113`'s fourth amendment, and [_The feature proof's findings_](#the-feature-proofs-findings). **Changed a third time the same day by the architect,** on the report's stop at `cd9ab22aa`: the fixture of the two docked visual rows, in item 2 of those findings. **Changed a fourth time on 2026-12-16 by the architect,** on #779's [recheck](../reviews/search-view-window-1/recheck-claude.md): `RD-113`'s fifth amendment, and [_The recheck's findings_](#the-rechecks-findings), which is the work that is left. The issue's body is the contract and has the witnesses, the decision has the properties, and this plan has the readings, the design and the work. Between `e148763e1`, which the issue was read at, and `d6ff2dd99`, nothing changed in `src/search` or `tests/search`.
+**Status: decided as the third to sixth amendments of [`repo:RD-113`](../decisions/RD-113.md), property 6, with no question open. Ready for an implementer.** Written by the architect on 2026-12-15, on `material-x/search-view-window-1` from `origin/main` at `d6ff2dd99`, on the coordinator's task for [#770](https://github.com/ausginer/material-x/issues/770). **Changed the same day by the architect,** on the stop that the [report](search-view-window-report.md) returned at `28dbbc0e1`: an element of the view's own is measured, and not the dialog. What the plan said is at the end. **Changed again the same day by the architect,** on #779's [feature proof](../reviews/search-view-window-1/feature-proof-claude.md): `RD-113`'s fourth amendment, and [_The feature proof's findings_](#the-feature-proofs-findings). **Changed a third time the same day by the architect,** on the report's stop at `cd9ab22aa`: the fixture of the two docked visual rows, in item 2 of those findings. **Changed a fourth time on 2026-12-16 by the architect,** on #779's [recheck](../reviews/search-view-window-1/recheck-claude.md): `RD-113`'s fifth amendment, and [_The recheck's findings_](#the-rechecks-findings). **Changed a fifth time the same day by the architect,** on #779's [second recheck](../reviews/search-view-window-1/recheck-2-claude.md): `RD-113`'s sixth amendment, and [_The second recheck's findings_](#the-second-rechecks-findings), which is the work that is left. The issue's body is the contract and has the witnesses, the decision has the properties, and this plan has the readings, the design and the work. Between `e148763e1`, which the issue was read at, and `d6ff2dd99`, nothing changed in `src/search` or `tests/search`.
 
 ## Readings
 
@@ -38,11 +38,25 @@
 
 A transform that the page keeps moves the drawn view by that transform alone. The read fires no event that the page sees, moves neither the focus nor the selection, closes no popover of the page's, and leaves Escape and the click on the scrim as they were. The rows of `tests/search` without the visual ones, and the recheck's grid of 1740 cases of a `zoom`, pass with it.
 
+**A read while another popover opens or closes** ([probe](probes/refused-read.browser.test.ts.txt), [runner](probes/run-refused-read.sh.txt), [readings](checks/refused-read.txt)). The page opens the view, opens it again after a scroll, or docks it, in a `beforetoggle` listener of a popover that opens or closes, at the focus that <kbd>Escape</kbd> returns, and at the focus of an `autofocus` element. Each with six styles of the page on the part `impl`, in the three engines, which agree unless the table says otherwise:
+
+| Candidate | Throws | As `showModal()` returns | As drawn | In a page's dialog that opens later |
+| --- | --- | --- | --- | --- |
+| `234d0e9b5` | Yes | At its last place, or in Firefox outside the window | The same, until the window's size changes | On its bar |
+| [A refused read is made in the dialog](probes/refused-read.patch.txt), decided | No | On its bar, but off it with a page's effect on the dialog | On its bar, but for one frame with such an effect when the page acts in a frame callback | On its bar |
+| [A refused read is left to the next frames](probes/refused-read-later.patch.txt) | No | At its last place, or in Firefox outside the window | On its bar, but for one frame when the page acts in a frame callback | On its bar |
+| [The popover is kept shown](probes/refused-read-kept.patch.txt) | No | On its bar, but for a view with such an effect that the page adds in the same moment | On its bar | **Off its bar by hundreds of pixels,** until the view closes |
+
+With the decided one, the probe of the fifth amendment and the second recheck's have no place off in the three engines, and the rows of the window file, the view's two files, `core/hidden` and `private-properties` pass. [Each witness](probes/refused-read-witnesses.browser.test.ts.txt) that #770 r6 adds gives the same result in the three engines for each candidate.
+
 ## Design
 
 What the decision leaves to the implementation, and why this shape:
 
 1. **The place is read from an element of the view's own,** after `showModal()`, in the same task. The template keeps the element in the dialog (`repo:RD-129` property 3). It is a `popover="manual"` that the view shows for the read and hides after it, so it is in the top layer, where no style of the dialog places it or transforms it. The sheet takes away the browser's own insets, margin, padding and border of a popover. It is fixed and 100px wide, takes the anchor that the page names on the dialog, with `position-anchor: inherit`, and lies at the anchor's top and centre. **It has a box only during a read,** which is what makes the read fresh in Chromium, so nothing paints it and it takes no part in the dialog's layout. A closed dialog gives it no box, so the place can't be read before the view opens. The dialog itself isn't measured.
+
+   **A browser refuses to show it while another popover opens or closes.** The read then goes on with the element where it is in the dialog, so for a read the element has a box whether it is shown or not. Being refused ends nothing: the reads of the next two frames always follow, and no other popover is opening or closing in a frame's callbacks unless the page starts one there. The refusal is the only error that the view passes over. A removed view still isn't read (3), and doesn't rely on that. The popover is shown anew for each read and never kept shown, because an element takes an anchor only from a surface below its own in the top layer.
+
 2. **The stylesheet places the dialog by the two lengths read,** the anchor's top and its centre, each inset bounded by the window. **The read is in the window's pixels and the lengths are in the dialog's,** so each is divided by the dialog's zoom, which is the measured element's width over the width that the sheet gives it. That works in each engine, and 100px makes an engine's rounding of the width too small to matter. With plain lengths no engine moves the box with the page's scroll, and the bounds follow the window's size without a script.
 3. **Before a read, the bounded `anchor()` is the fallback.** It places the view where the view can't be read, such as one that the page opens while it is `hidden`. A view without a box isn't read, and keeps the place that it had. One that the page has removed isn't read either, because `showPopover()` throws on an element outside the document. `checkVisibility()` of the dialog is false in both cases, and in a closed view.
 4. **The dialog's own insets are always bounded,** also while it takes focus. Chromium and WebKit scroll the page to a field that is outside the window when `showModal()` focuses it.
@@ -101,9 +115,25 @@ For the implementer, on this branch, from the [recheck](../reviews/search-view-w
 
 The documentation doesn't change. A recheck by the reviewer follows, of what changed.
 
+## The second recheck's findings
+
+For the implementer, on this branch, from the [second recheck](../reviews/search-view-window-1/recheck-2-claude.md) at `234d0e9b5`. #770 r6 has the witnesses.
+
+1. **proof-8: a popover that opens or closes.** It is a property: `RD-113` property 6, its bullet on such a moment, with _Design_ 1 here. The [patch](probes/refused-read.patch.txt) is what the readings were made with, and not a finished change. The comment in `search-view.ts` says when the browser refuses and why the read goes on.
+2. **The gap: an `auto` popover passed every row.** It is a property now: `RD-113` property 6, its bullet on what the page sees. The source is right, and the row is what is missing.
+3. **A row for the bar and the view in a dialog of the page that opens later.** The source is right. The row keeps the popover from being left shown, which holds every other row.
+4. **The report,** with each new row against the source at `234d0e9b5`, against a refused read that is left to the next frames, against the popover kept shown, and against an `auto` popover, and with the two size rows.
+5. **The status sentence** of `RD-113`'s sixth amendment, and the pull request's description, which names the fifth amendment as the last.
+
+The documentation doesn't change. A recheck by the reviewer follows, of what changed.
+
+**Stopping boundary.** If a row can't hold in an engine, the implementer returns with the probe and tries no other design.
+
 ## Costs and limits
 
 - **Size:** `search/search-view` is 233 bytes larger after Brotli than before the unit, 4234 to 4467, and `complete` 140 bytes, 54717 to 54857. The read from the view's own element is 2 bytes of the first ([readings](checks/kept-element.txt)). The first scratch patch read 130 ([reading](checks/size.txt)), and why the implementation is larger wasn't read. The unit has no ceiling. The popover of the fourth change adds 13 bytes to `search/search-view` and 55 to `complete`, at 4418 and 54936 before it ([readings](checks/page-styles.txt)).
+- **The size of the fifth change** is 12 bytes of `search/search-view`, 4432 to 4444 ([readings](checks/refused-read.txt)).
+- **An effect of the page on the part `impl`, and an opening or a docking while a popover of the page opens or closes:** the view is off its bar as `showModal()` returns, and on it in the next frame. It is drawn off its bar, for one frame, only when the page does this in a frame callback.
 - **One more element in the view's shadow tree,** with no box but during a read, when it is in the top layer.
 - **Opening** computes the page's layout up to three times more, and a docking too. Each `resize` event while the view is open does so twice. The size of this wasn't read.
 - **A bar low in the window, or below it, gives a view of 240px,** of which the results have 182px and scroll.
@@ -136,3 +166,8 @@ The documentation doesn't change. A recheck by the reviewer follows, of what cha
 - _Design_ 1 didn't make the element a popover, and 3 said nothing of a removed view.
 - _Design_ 6: _"**Firefox rounds `min(100dvh * 2 / 3, …)` down to 479.98px in a 720px window,** which fails the existing row. With the division outside `min()` it gives 480px: `calc(min(200%, (100% - <the top>) * 3) / 3)` ([readings](checks/two-thirds.txt), which have `200dvh`)."_
 - _Costs and limits_ had no size of the popover and said of the added element only that it has no box but during a read.
+
+**The second change of 2026-12-16 replaced:**
+
+- _Status_ said _"decided as the third, fourth and fifth amendments"_, and that _The recheck's findings_ is the work that is left.
+- _Design_ 1 ended with _"The dialog itself isn't measured."_, and nothing said that a browser can refuse to show the popover.
