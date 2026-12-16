@@ -1,0 +1,124 @@
+// Second recheck probe for #770 r5, at 234d0e9b5: the measured element as a popover. Copied to packages/material-x/tests/search/ and run once per engine by run-recheck.sh.
+import { expect, it } from 'vitest';
+import { page, userEvent } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import '../../src/menu/menu.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const n = (v: number) => String(Math.round(v * 100) / 100);
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+const PART = 'mx-search-view::part(impl)';
+const errors: string[] = [];
+addEventListener('error', (e) => { errors.push(e.message); e.preventDefault(); e.stopImmediatePropagation(); }, true);
+
+function build({ css = '', layout = true, extra = '', inView = '', top = 100 } = {}) {
+  document.body.innerHTML = '<style>body { margin: 0; } mx-search-bar::part(impl) { anchor-name: --s; inline-size: 400px; } ' + PART + ' { position-anchor: --s; } ' + css + '</style><div class="bar" style="position: absolute; top: ' + top + 'px; left: 400px"><mx-search-bar>Search</mx-search-bar></div>' + extra + '<mx-search-view' + (layout ? ' layout="docked"' : '') + ' placeholder="Search"><p style="margin: 0; height: 56px">Result</p>' + inView + '</mx-search-view><div style="height: 4000px"></div>';
+  const view = document.querySelector('mx-search-view')!;
+  return { view, dialog: part(view) as HTMLDialogElement, header: part(view, '.header'), host: document.querySelector<HTMLElement>('.bar')!, bar: part(document.querySelector('mx-search-bar')!) };
+}
+type Built = ReturnType<typeof build>;
+const at = (e: Element) => { const b = e.getBoundingClientRect(); return n(b.left + b.width / 2) + ',' + n(b.top); };
+const ok = (b: Built) => (at(b.bar) === at(b.header) ? 'on its bar' : 'OFF: header ' + at(b.header) + ', bar ' + at(b.bar));
+async function clean() {
+  const v = document.querySelector('mx-search-view'); if (v && part(v).matches('[open]')) v.close();
+  document.body.innerHTML = ''; for (const e of [document.documentElement, document.body]) e.removeAttribute('style');
+  scrollTo({ left: 0, top: 0, behavior: 'instant' }); errors.length = 0; await nextPaint();
+}
+
+// What the page does while a popover of its own opens or closes.
+it('F a page opens or docks the view while another popover opens or closes', async () => {
+  const POP = '<button class="from">From</button><div class="pop" popover><button class="in">In</button></div>';
+  const MOMENTS: Record<string, (act: () => void, pop: HTMLElement) => Promise<void>> = {
+    'beforetoggle of an opening popover': async (act, pop) => { pop.addEventListener('beforetoggle', act, { once: true }); pop.showPopover(); },
+    'beforetoggle of a closing popover': async (act, pop) => { pop.showPopover(); await nextPaint(); pop.addEventListener('beforetoggle', act, { once: true }); pop.hidePopover(); },
+    'toggle of a closing popover': async (act, pop) => { pop.showPopover(); await nextPaint(); pop.addEventListener('toggle', act, { once: true }); pop.hidePopover(); },
+    'focus that a closing popover returns, Escape': async (act, pop) => { const from = document.querySelector<HTMLElement>('.from')!; from.focus(); pop.showPopover(); document.querySelector<HTMLElement>('.in')!.focus(); await nextPaint(); from.addEventListener('focus', act, { once: true }); await userEvent.keyboard('{Escape}'); },
+    'focus of the autofocus element of an opening popover': async (act, pop) => { const i = document.querySelector<HTMLElement>('.in')!; i.setAttribute('autofocus', ''); i.addEventListener('focus', act, { once: true }); pop.showPopover(); },
+    'click in an open popover': async (act, pop) => { pop.showPopover(); await nextPaint(); const i = document.querySelector<HTMLElement>('.in')!; i.addEventListener('click', act, { once: true }); await userEvent.click(i); },
+  };
+  for (const what of ['opens', 'opens again after a scroll', 'docks the open view']) for (const [when, run] of Object.entries(MOMENTS)) {
+    const docks = what.startsWith('docks');
+    const b = build({ extra: docks ? '' : POP, inView: docks ? POP : '', layout: !docks, top: 400 });
+    const pop = document.querySelector<HTMLElement>('.pop')!;
+    await nextPaint();
+    if (what !== 'opens') { b.view.showModal(); await nextPaint(); }
+    if (what.startsWith('opens again')) { b.view.close(); await nextPaint(); scrollTo({ top: 250, behavior: 'instant' }); await nextPaint(); }
+    errors.length = 0; let threw = 'no'; let ran = false; let atOnce = '';
+    await run(() => { ran = true; try { if (docks) b.view.setAttribute('layout', 'docked'); else b.view.showModal(); } catch (e) { threw = (e as Error).name + ': ' + (e as Error).message; } atOnce = ok(b); }, pop);
+    await nextPaint(); await nextPaint();
+    const settled = ok(b); const open = b.dialog.open; const lengths = b.dialog.style.getPropertyValue('--_anchor-top') || 'none';
+    scrollTo({ top: scrollY + 120, behavior: 'instant' }); await nextPaint(); await nextPaint();
+    lines.push('F | the page ' + what + ' at the ' + when + ' | ran ' + ran + ' | threw ' + threw + ' | uncaught ' + (errors.join('; ') || 'none') + ' | open ' + open + ' | at once ' + atOnce + ' | later ' + settled + ' | length ' + lengths + ' | header after a scroll of 120 ' + at(b.header) + ' | popover open ' + pop.matches(':popover-open'));
+    await clean();
+  }
+}, 180_000);
+
+it('G what the page can see of a read', async () => {
+  const b = build({ inView: '<div class="a" popover>a</div><div class="m" popover="manual" style="inset: 300px auto auto 500px; margin: 0">m</div><div class="h" popover="hint">h</div><mx-menu class="menu"><mx-menu-item>One</mx-menu-item></mx-menu>' });
+  await nextPaint();
+  const seen: string[] = [];
+  const TYPES = ['beforetoggle', 'toggle', 'focusin', 'focusout', 'blur', 'focus', 'close', 'cancel', 'scroll', 'selectionchange', 'transitionrun', 'animationstart', 'slotchange', 'fullscreenchange'];
+  const log = (e: Event) => { seen.push(e.type + ' at ' + ((e.target as Element).localName ?? 'document')); };
+  for (const t of TYPES) addEventListener(t, log, true);
+  b.view.showModal(); await nextPaint(); await nextPaint(); await wait(50);
+  lines.push('G | events at an opening: ' + (seen.join(', ') || 'none')); seen.length = 0;
+  for (const c of ['.a', '.m', '.h', '.menu']) {
+    const p = document.querySelector<HTMLElement>(c)!; p.showPopover(); await nextPaint(); await wait(50); const focus = document.activeElement; seen.length = 0;
+    const records: string[] = []; const mo = new MutationObserver((r) => r.forEach((x) => records.push(x.type + ' ' + x.attributeName))); mo.observe(document, { subtree: true, attributes: true, childList: true });
+    dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint(); const afterResize = p.matches(':popover-open');
+    b.view.removeAttribute('layout'); await nextPaint(); b.view.setAttribute('layout', 'docked'); await nextPaint(); await nextPaint(); await wait(50);
+    const box = p.getBoundingClientRect(); const top = document.elementFromPoint(box.left + box.width / 2, box.top + box.height / 2);
+    mo.disconnect();
+    lines.push('G | an open popover ' + c + ' ' + p.popover + ' | open after a resize ' + afterResize + ', after a docking ' + p.matches(':popover-open') + ' | still on top ' + (top !== null && (p === top || p.contains(top))) + ' | focus kept ' + (document.activeElement === focus) + ' | events ' + (seen.join(', ') || 'none') + ' | mutations ' + records.join(', '));
+    if (p.matches(':popover-open')) p.hidePopover(); await nextPaint();
+  }
+  for (const t of TYPES) removeEventListener(t, log, true);
+  await clean();
+}, 60_000);
+
+it('H a view whose closing the page animates', async () => {
+  const css = PART + ' { transition: opacity 400ms linear, display 400ms allow-discrete, overlay 400ms allow-discrete; opacity: 0; } ' + PART + '[open] { } mx-search-view.on::part(impl) { opacity: 1; }';
+  for (const how of ['a resize while it closes', 'closed in the task that opened it, the page scrolled', 'removed while it closes']) {
+    const b = build({ css }); await nextPaint(); b.view.classList.add('on');
+    b.view.showModal(); if (!how.startsWith('closed')) await wait(600); const before = at(b.header);
+    b.view.classList.remove('on'); b.view.close(); await new Promise((r) => { requestAnimationFrame(r); });
+    const drawn = b.dialog.checkVisibility();
+    if (how.startsWith('closed')) scrollTo({ top: 50, behavior: 'instant' }); else { b.host.style.top = '200px'; dispatchEvent(new Event('resize')); }
+    if (how.startsWith('removed')) b.view.remove();
+    await nextPaint(); await nextPaint();
+    lines.push('H | ' + how + ' | drawn while it closes ' + drawn + ' | header ' + before + ' then ' + at(b.header) + ' | uncaught ' + (errors.join('; ') || 'none'));
+    await wait(600); if (b.view.isConnected) { b.view.classList.add('on'); b.view.showModal(); await wait(600); lines.push('H | ... opened again | ' + ok(b)); }
+    await clean();
+  }
+}, 60_000);
+
+it('I a vertical writing mode', async () => {
+  for (const [name, css] of [['the page', 'html { writing-mode: vertical-rl; }'], ['the view', 'mx-search-view { writing-mode: vertical-rl; }']] as const) {
+    const b = build({ css }); await nextPaint(); b.view.showModal(); await nextPaint(); await nextPaint(); const d = b.dialog.getBoundingClientRect(); const a = b.bar.getBoundingClientRect();
+    lines.push('I | vertical-rl on ' + name + ' | dialog ' + [d.left, d.top, d.width, d.height].map(n).join(',') + ' | bar ' + [a.left, a.top, a.width, a.height].map(n).join(','));
+    await clean();
+  }
+}, 60_000);
+
+it('J the view in places of its own', async () => {
+  const b = build(); await nextPaint();
+  const wrap = document.createElement('div'); document.body.append(wrap); wrap.append(b.view);
+  for (const css of ['content-visibility: hidden', 'content-visibility: auto', 'visibility: hidden', 'transform: scale(0.5)', 'contain: strict', 'display: none', 'opacity: 0']) {
+    wrap.style.cssText = css; errors.length = 0; let threw = 'no'; try { b.view.showModal(); } catch (e) { threw = String(e); } await nextPaint(); await nextPaint();
+    lines.push('J | an ancestor with ' + css + ' | threw ' + threw + ' | ' + (b.header.getClientRects().length ? ok(b) : 'no box') + ' | uncaught ' + (errors.join('; ') || 'none'));
+    b.view.close(); await nextPaint();
+  }
+  wrap.style.cssText = ''; wrap.setAttribute('inert', ''); b.view.showModal(); await nextPaint(); await nextPaint(); lines.push('J | an inert ancestor | ' + ok(b)); b.view.close(); wrap.removeAttribute('inert');
+  const outer = document.createElement('div'); outer.popover = 'auto'; document.body.append(outer); outer.append(b.view); outer.showPopover(); await nextPaint(); errors.length = 0; let threw = 'no'; try { b.view.showModal(); } catch (e) { threw = String(e); } await nextPaint(); await nextPaint();
+  lines.push('J | in an open auto popover of the page | threw ' + threw + ' | popover open ' + outer.matches(':popover-open') + ' | ' + (b.header.getClientRects().length ? ok(b) : 'no box') + ' | uncaught ' + (errors.join('; ') || 'none'));
+  if (b.dialog.open) b.view.close(); await clean();
+  const m = document.createElement('dialog'); const c = build(); document.body.append(m); m.append(c.host, c.view); m.showModal(); await nextPaint(); c.view.showModal(); await nextPaint(); await nextPaint();
+  lines.push('J | bar and view in an open modal dialog of the page | ' + ok(c)); c.view.close(); m.close(); await clean();
+}, 60_000);
+
+it('prints', async () => { await page.viewport(1280, 720); console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });

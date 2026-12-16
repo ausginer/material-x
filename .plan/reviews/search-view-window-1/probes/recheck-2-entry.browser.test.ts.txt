@@ -1,0 +1,39 @@
+// Second recheck probe for #770 r5, at 234d0e9b5: entry points made of the package's own components. Run by run-recheck.sh.
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import '../../src/search/search-view.ts';
+import '../../src/menu/menu.ts';
+import '../../src/tooltip/tooltip.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+const errors: string[] = [];
+addEventListener('error', (e) => { errors.push(e.message); e.preventDefault(); e.stopImmediatePropagation(); }, true);
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const top = (e: Element) => Math.round(e.getBoundingClientRect().top);
+
+const ENTRY: Record<string, [string, string, (open: () => void) => Promise<void>]> = {
+  'a tooltip\'s button, Tab and Enter': ['<mx-tooltip><button class="b">S</button><span slot="supporting-text">Search</span></mx-tooltip>', '.b', async (open) => { document.querySelector('.b')!.addEventListener('click', open); await userEvent.tab(); await wait(100); await userEvent.keyboard('{Enter}'); }],
+  'a tooltip\'s button, the pointer': ['<mx-tooltip><button class="b">S</button><span slot="supporting-text">Search</span></mx-tooltip>', '.b', async (open) => { document.querySelector('.b')!.addEventListener('click', open); await userEvent.hover(document.querySelector('.b')!); await wait(800); await userEvent.click(document.querySelector('.b')!); }],
+  'a menu\'s item, its click': ['<button class="b" popovertarget="m">M</button><mx-menu id="m"><mx-menu-item class="i">Search</mx-menu-item></mx-menu>', '.b', async (open) => { document.querySelector('.i')!.addEventListener('click', open); await userEvent.click(document.querySelector('.b')!); await wait(100); await userEvent.keyboard('{Enter}'); }],
+  'a menu, its toggle as it closes': ['<button class="b" popovertarget="m">M</button><mx-menu id="m"><mx-menu-item class="i">Search</mx-menu-item></mx-menu>', '.b', async (open) => { await userEvent.click(document.querySelector('.b')!); await wait(100); document.querySelector('#m')!.addEventListener('toggle', open, { once: true }); await userEvent.keyboard('{Enter}'); }],
+  'a menu, its beforetoggle as it closes': ['<button class="b" popovertarget="m">M</button><mx-menu id="m"><mx-menu-item class="i">Search</mx-menu-item></mx-menu>', '.b', async (open) => { await userEvent.click(document.querySelector('.b')!); await wait(100); document.querySelector('#m')!.addEventListener('beforetoggle', open, { once: true }); await userEvent.keyboard('{Enter}'); }],
+  'a field that opens the view at focus, after a menu it opened closes': ['<input class="b" popovertarget="m"><mx-menu id="m"><mx-menu-item class="i">Search</mx-menu-item></mx-menu>', '.b', async (open) => { document.querySelector<HTMLElement>('.b')!.focus(); document.querySelector<HTMLElement>('#m')!.showPopover(); await wait(100); document.querySelector('.b')!.addEventListener('focus', open, { once: true }); await userEvent.keyboard('{Escape}'); }],
+};
+
+it('K the entry points', async () => {
+  for (const [name, [html, anchor, run]] of Object.entries(ENTRY)) {
+    document.body.innerHTML = '<style>body { margin: 0; } .e { position: absolute; top: 200px; left: 400px; } .b { anchor-name: --s; } mx-search-view::part(impl) { position-anchor: --s; }</style><div class="e">' + html + '</div><mx-search-view layout="docked" placeholder="Search"></mx-search-view><div style="height: 3000px"></div>';
+    const view = document.querySelector('mx-search-view')!; const dialog = part(view) as HTMLDialogElement; await nextPaint(); errors.length = 0;
+    let calls = 0; let threw = 'no';
+    await run(() => { calls += 1; try { view.showModal(); } catch (e) { threw = (e as Error).name; } });
+    await wait(200);
+    lines.push('K | ' + name + ' | calls ' + calls + ' | threw ' + threw + ' | uncaught ' + (errors.join('; ') || 'none') + ' | open ' + dialog.open + ' | anchor ' + top(document.querySelector(anchor)!) + ', header ' + top(part(view, '.header')) + ' | place read ' + (dialog.style.getPropertyValue('--_anchor-top') !== ''));
+    if (dialog.open) { errors.length = 0; await userEvent.keyboard('{Escape}'); await wait(200); lines.push('K | ... then Escape | open ' + dialog.open + ' | uncaught ' + (errors.join('; ') || 'none')); }
+    document.body.innerHTML = ''; await userEvent.unhover(document.documentElement).catch(() => {}); await nextPaint();
+  }
+}, 60_000);
+
+it('prints', () => { console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });
