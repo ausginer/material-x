@@ -94,19 +94,21 @@ The menu is an `mx-menu`, drawn as Material 3 Expressive's menu. Omit `color` fo
 
 ### Placement
 
-The menu opens below the field, at its start edge, and is at least as wide as it. Where there is no room below, it opens above. At the inline end of the page, it aligns with the field's end edge. It is in the top layer, so no container clips it, and it follows its field when the page scrolls.
+The menu opens below the field, at its start edge, and is at least as wide as it. It is in the top layer, so no container clips it, and it follows its field when the page scrolls. Where there isn't room, it opens at another place:
+
+- **Near the window's inline end,** it opens at the field's end edge. A menu wider than the room on both sides opens on the side with more room, where a label that doesn't fit ends with an ellipsis.
+- **Low in the window,** it opens above the field when there is room there for three options and not below. A menu of fewer options needs room for all of them.
+- **With more options than fit on its side,** it shrinks to the room there and scrolls. Where neither side has room for three options, it is below the field.
 
 <Canvas of={Stories.AtTheBottom} />
 
 <Canvas of={Stories.InAClippingContainer} />
 
-**In WebKit, a menu taller than the room on both sides of its field opens at the top of its list,** scrolls back to the top while the pointer rests on it, and can lose a position that the keyboard reveals.
-
 ### Right to left
 
 <Canvas of={Stories.RightToLeft} />
 
-**In Firefox, the menu of an RTL select in an LTR page is placed wrong,** and off the viewport near the page's left edge. A page whose own direction is RTL is placed right in every browser.
+**In Firefox, the menu of a select whose direction isn't the page's is placed wrong,** such as that of an RTL select in an LTR page, or the reverse. A select in a page of its own direction is placed right in every browser.
 
 ## States
 
