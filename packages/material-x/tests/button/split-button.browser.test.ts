@@ -20,6 +20,7 @@ import {
   openAfterPresses,
   press,
   pressAndLeave,
+  pressEnter,
 } from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import { appendSizesFixture } from './split-button-sizes.ts';
@@ -725,7 +726,7 @@ describe('mx-split-button menu', () => {
   it('should collapse the trailing button and focus it at Escape', async () => {
     const { trailing } = await createWithMenu();
 
-    await press(trailing);
+    await pressEnter(trailing);
     const expanded = [trailing.getAttribute('aria-expanded')];
     await userEvent.keyboard('{Escape}');
     await frameAndTask();

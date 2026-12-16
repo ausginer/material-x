@@ -37,6 +37,7 @@ import {
   openAfterPresses,
   press,
   pressAndLeave,
+  pressEnter,
 } from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
@@ -914,7 +915,7 @@ describe('mx-assist-chip menu', () => {
   it('should return focus into the chip at Escape', async () => {
     const { chip, menu } = await createWithMenu();
 
-    await press(buttonOf(chip));
+    await pressEnter(buttonOf(chip));
     const focusedWhileOpen = focused() === buttonOf(chip);
     await userEvent.keyboard('{Escape}');
     await nextFrame();

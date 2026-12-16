@@ -21,6 +21,7 @@ import {
   openAfterPresses,
   press,
   pressAndLeave,
+  pressEnter,
 } from './menu-opener.ts';
 
 afterEach(async () => {
@@ -62,7 +63,7 @@ describe.each([
   it('should return focus into the button at Escape', async () => {
     const { button, menu, impl } = await create();
 
-    await press(impl);
+    await pressEnter(impl);
     const focusedWhileOpen = button.matches(':focus-within');
     await userEvent.keyboard('{Escape}');
     await nextFrame();
