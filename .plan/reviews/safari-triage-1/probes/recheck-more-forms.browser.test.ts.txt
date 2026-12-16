@@ -1,0 +1,33 @@
+import { afterEach, aroundEach, beforeEach, describe, expect, it, onTestFinished } from 'vitest';
+import { commands, server } from 'vitest/browser';
+const T = { tags: ['playwright'] };
+const other = server.browser === ('none' as string);
+const on = async () => { await commands.emulateForcedColors(true); };
+const ran: string[] = [];
+describe('afterEach resets', T, () => {
+  afterEach(async () => { await commands.emulateForcedColors(false); });
+  it.skipIf(other)('it.skipIf', on);
+  it('no condition', on);
+});
+describe('afterEach throws of its own', T, () => {
+  afterEach(() => { throw new Error('own afterEach'); });
+  it.skipIf(other)('it.skipIf in throwing afterEach', () => {});
+});
+describe('beforeEach emulates', T, () => {
+  beforeEach(on);
+  it.skipIf(other)('it.skipIf', () => { ran.push('beforeEach'); });
+});
+describe('aroundEach emulates', T, () => {
+  aroundEach(async (run) => { await commands.emulateForcedColors(true); await run(); });
+  it.skipIf(other)('it.skipIf in aroundEach', () => { ran.push('aroundEach'); });
+});
+const fx = it.extend<{ forced: boolean }>({ forced: [async ({}, use) => { await commands.emulateForcedColors(true); await use(true); }, { auto: true }] });
+describe('auto fixture emulates', T, () => {
+  fx.skipIf(other)('it.skipIf with fixture', () => { ran.push('fixture'); });
+});
+it.skipIf(other).for([1])('it.skipIf.for %s', T, on);
+it.skipIf(other)('retry', { ...T, retry: 2 }, on);
+it.skipIf(other)('repeats', { ...T, repeats: 2 }, on);
+it.runIf(!other).fails('fails', T, async () => { await on(); throw new Error('expected'); });
+describe.runIf(!other)('nested', T, () => { describe('inner', () => { it.runIf(!other)('it.runIf', on); }); });
+it('untagged row runs', () => { console.log('RAN ' + JSON.stringify(ran)); expect(1).toBe(1); });
