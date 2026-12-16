@@ -1,0 +1,31 @@
+// Probe of #809's feature proof: whether a frame can come before the queued
+// toggle that fires a tooltip's close, as the T13 row "should close on close(),
+// with one close" waits a frame only. Copied into packages/material-x/tests/ to
+// run, and removed after.
+import { it } from 'vitest';
+import { server } from 'vitest/browser';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+
+it('reads close after one frame', async () => {
+  for (const BUSY of [0, 5, 20, 40]) {
+  let early = 0, late = 0;
+  const N = 300;
+  for (let i = 0; i < N; i++) {
+    document.body.innerHTML = '<mx-tooltip><button>B</button><span slot="supporting-text">Text</span></mx-tooltip>';
+    const host = document.querySelector('mx-tooltip')!;
+    let closes = 0;
+    host.addEventListener('close', () => { closes++; });
+    await nextFrame();
+    host.show();
+    host.close();
+    // Keeps the page's thread busy past a frame, as a loaded machine does.
+    for (const end = performance.now() + BUSY; performance.now() < end; );
+    await nextFrame();
+    if (closes === 0) early++;
+    await new Promise((r) => { setTimeout(r, i % 17); });
+    if (closes !== 1) late++;
+  }
+  console.log('== ' + server.browser + ': of ' + N + ', ' + BUSY + ' ms busy, no close after a frame: ' + early + '; not one close after a task more: ' + late);
+  }
+}, 200_000);

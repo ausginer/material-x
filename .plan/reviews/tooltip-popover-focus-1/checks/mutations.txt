@@ -1,0 +1,106 @@
+# Run 2026-12-16 at 80af307e2, from packages/material-x, one engine at a time:
+#   MX_TEST_ENGINES=<engine> aube exec just test tests/tooltip/tooltip.browser.test.ts tests/tooltip/rich-tooltip.browser.test.ts
+# The mutations are the implementer's (.plan/tooltip-popover-focus-1/checks/mutations.txt): M0 no repair, M1 the refusal swallowed with no second try, M2 the second try in a microtask, M3 the second try without the check of focus, M4 every show at focus in a task.
+# Vitest's output of M4 was cut in the middle, so its lists name only some of its 9 failing rows.
+
+== as committed, chromium, with tooltip-motion.browser.test.ts and the two spec files of tests/tooltip
+Tests  169 passed | 2 skipped (171)
+
+== chromium M0
+FAIL  rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:288 > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error
+Tests  5 failed | 91 passed (96)
+
+== chromium M1
+FAIL  rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+Tests  4 failed | 92 passed (96)
+
+== chromium M2
+FAIL  rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+Tests  4 failed | 92 passed (96)
+
+== chromium M3
+FAIL  tooltip.browser.test.ts:288 > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error
+Tests  1 failed | 95 passed (96)
+
+== chromium M4
+FAIL  rich-tooltip.browser.test.ts:353 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+FAIL  tooltip.browser.test.ts:193 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto a native <button>
+FAIL  tooltip.browser.test.ts:193 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+FAIL  tooltip.browser.test.ts:217 > mx-tooltip on focus (T9, T20) > should hide 1500 ms after Tab moves focus away
+FAIL  tooltip.browser.test.ts:512 > mx-tooltip listeners (T18, T21) > should show and hide on the input and its methods when the popover is manual, and add no listener
+Tests  9 failed | 87 passed (96)
+
+== firefox M0
+FAIL  rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:288 > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error
+Tests  5 failed | 83 passed | 8 skipped (96)
+
+== firefox M1
+FAIL  rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:407 > mx-tooltip open state (T13) > should close on close(), with one close
+Tests  5 failed | 83 passed | 8 skipped (96)
+
+== firefox M2
+Tests  88 passed | 8 skipped (96)
+
+== firefox M3
+FAIL  tooltip.browser.test.ts:288 > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error
+Tests  1 failed | 87 passed | 8 skipped (96)
+
+== firefox M4
+FAIL  rich-tooltip.browser.test.ts:353 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+FAIL  tooltip.browser.test.ts:193 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto a native <button>
+FAIL  tooltip.browser.test.ts:193 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+FAIL  tooltip.browser.test.ts:217 > mx-tooltip on focus (T9, T20) > should hide 1500 ms after Tab moves focus away
+FAIL  tooltip.browser.test.ts:512 > mx-tooltip listeners (T18, T21) > should show and hide on the input and its methods when the popover is manual, and add no listener
+Tests  9 failed | 79 passed | 8 skipped (96)
+
+== webkit M0
+FAIL  rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:288 > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error
+Tests  5 failed | 83 passed | 8 skipped (96)
+
+== webkit M1
+FAIL  rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+Tests  4 failed | 84 passed | 8 skipped (96)
+
+== webkit M2
+FAIL  rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL  tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL  tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+Tests  4 failed | 84 passed | 8 skipped (96)
+
+== webkit M3
+FAIL  tooltip.browser.test.ts:288 > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error
+Tests  1 failed | 87 passed | 8 skipped (96)
+
+== webkit M4
+FAIL  rich-tooltip.browser.test.ts:353 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+FAIL  tooltip.browser.test.ts:193 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto a native <button>
+FAIL  tooltip.browser.test.ts:193 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+FAIL  tooltip.browser.test.ts:217 > mx-tooltip on focus (T9, T20) > should hide 1500 ms after Tab moves focus away
+FAIL  tooltip.browser.test.ts:512 > mx-tooltip listeners (T18, T21) > should show and hide on the input and its methods when the popover is manual, and add no listener
+Tests  9 failed | 79 passed | 8 skipped (96)
