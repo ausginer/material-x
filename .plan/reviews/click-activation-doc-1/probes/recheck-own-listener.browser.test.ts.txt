@@ -1,0 +1,67 @@
+import { describe, it } from 'vitest';
+import { useClickActivation } from '../src/controllers/useClickActivation.ts';
+import { ControlledElement } from '../src/element.ts';
+
+type Options = { page?: boolean; cancels?: 'page' | 'own'; disabled?: boolean };
+let count = 0;
+
+// Every case has a capture listener that the component's constructor adds to the host before it calls the hook.
+function run(label: string, options: Options, fire: (host: HTMLElement) => void): void {
+  count += 1;
+  const tag = 'zz-785-recheck-' + count;
+  const log: string[] = [];
+  let control!: HTMLButtonElement;
+  const on = (node: EventTarget, name: string, capture: boolean, cancel = false) => {
+    node.addEventListener('click', (event) => {
+      const which = fromControl ? 'replacement' : 'host click';
+      log.push(name + ': ' + which + (event.defaultPrevented ? ' (cancelled)' : ''));
+      if (cancel) event.preventDefault();
+    }, { capture });
+  };
+  let fromControl = false;
+  const wrap = document.createElement('div');
+  const host = document.createElement(tag);
+  wrap.append(host);
+  document.body.append(wrap);
+  if (options.page) on(host, 'page capture on host, before construction', true, options.cancels === 'page');
+  class Host extends ControlledElement {
+    constructor() {
+      super();
+      control = this.attachShadow({ mode: 'open' }).appendChild(document.createElement('button'));
+      control.disabled = !!options.disabled;
+      const click = control.click.bind(control);
+      control.click = () => {
+        log.push('-- control.click()');
+        fromControl = true;
+        click();
+        fromControl = false;
+      };
+      on(this, 'component capture on host, before the hook', true, options.cancels === 'own');
+      useClickActivation(this, control);
+      on(this, 'component capture on host, after the hook', true);
+    }
+  }
+  customElements.define(tag, Host);
+  on(wrap, 'page capture above host', true);
+  on(host, 'page capture on host, after construction', true);
+  on(host, 'page bubble on host', false);
+  on(wrap, 'page bubble above host', false);
+  fire(host);
+  wrap.remove();
+  console.log('PROBE ' + label + ' | ' + JSON.stringify(log, null, 1));
+}
+
+const click = (host: HTMLElement) => host.click();
+const dispatch = (host: HTMLElement) => {
+  host.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
+};
+
+describe('probe', () => {
+  it('reads', () => {
+    run('own listener, click()', {}, click);
+    run('own and page listeners from before the hook, click()', { page: true }, click);
+    run('own listener cancels, click()', { cancels: 'own' }, click);
+    run('disabled control, dispatched', { disabled: true }, dispatch);
+    run('disabled control, dispatched, own listener cancels', { disabled: true, cancels: 'own' }, dispatch);
+  });
+});
