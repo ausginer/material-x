@@ -1,7 +1,4 @@
 {
-  "enabledPlugins": {
-    "typescript-lsp@claude-plugins-official": true
-  },
   "permissions": {
     "allow": [
       "Bash(gh issue create *)",
@@ -13,5 +10,10 @@
       "Bash(gh issue lock *)",
       "Bash(.scripts/clear-session.sh *)"
     ]
-  }
+  },
+  "enabledPlugins": {
+    "typescript-lsp@claude-plugins-official": false
+  },
+  "awaySummaryEnabled": false,
+  "idleCompaction": false
 }
