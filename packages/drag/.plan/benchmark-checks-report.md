@@ -42,3 +42,7 @@ The run used the same patch in the new source's terms. It isn't committed:
 2. **The same patch, expected to flag.** The rule then has no quiet witness.
 3. **No entry.** The same loss, with one run less.
 4. **A step list that allocates nothing per entry.** That changes the package and reopens `DRD-77`.
+
+## Ruling
+
+**Added on 2026-12-17 by the architect.** [`DRD-81`](decisions/DRD-81.md) takes option 1: the entry becomes "one empty pass per frame", expected to stay quiet. It was measured, and it is quiet in 3 of 3 rounds. The likely cause above is confirmed, for code that V8 hasn't optimized ([probe](probes/step-list-storage/README.md)). The macro plugin and the alias stand under `DRD-45` property 9, as its note of this date says.
