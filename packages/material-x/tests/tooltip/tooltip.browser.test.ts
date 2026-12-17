@@ -33,6 +33,7 @@ import {
   ICON_BUTTON,
   NATIVE_BUTTON,
   popoverOf,
+  queuedTogglesFired,
   tab,
   tabOnto,
   type TooltipElement,
@@ -151,7 +152,7 @@ describe('mx-tooltip on hover (T8, T20)', () => {
     const before = host.open;
     vi.advanceTimersByTime(1);
     vi.useRealTimers();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([before, host.open, closes.count]).toEqual([true, false, 1]);
   });
@@ -332,7 +333,7 @@ describe('mx-tooltip, one at a time (T11)', () => {
     await hover(anchorOf(second));
     vi.advanceTimersByTime(HOVER_DELAY);
     vi.useRealTimers();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([first.open, second.open, closes.count]).toEqual([false, true, 1]);
   });
@@ -409,7 +410,7 @@ describe('mx-tooltip open state (T13)', () => {
     const closes = countCloses(host);
     host.show();
     host.close();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([host.open, closes.count]).toEqual([false, 1]);
   });
@@ -418,7 +419,7 @@ describe('mx-tooltip open state (T13)', () => {
     const host = await createTooltip();
     const closes = countCloses(host);
     host.close();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect(closes.count).toBe(0);
   });
@@ -428,7 +429,7 @@ describe('mx-tooltip open state (T13)', () => {
     const closes = countCloses(host);
     host.show();
     host.remove();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([host.open, closes.count]).toEqual([false, 0]);
   });

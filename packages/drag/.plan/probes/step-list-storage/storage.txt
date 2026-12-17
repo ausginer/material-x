@@ -1,0 +1,18 @@
+empty, unshift+pop       n=300 157.9 B per cycle
+empty, push+pop          n=300 149.5 B per cycle
+one kept, unshift+pop    n=300 0.9 B per cycle
+nothing                  n=300 0.4 B per cycle
+empty, unshift+pop       n=300000 0.3 B per cycle
+empty, push+pop          n=300000 0.3 B per cycle
+one kept, unshift+pop    n=300000 0.0 B per cycle
+nothing                  n=300000 0.0 B per cycle
+
+--no-opt --no-maglev --no-sparkplug
+empty, unshift+pop       n=300 152.4 B per cycle
+empty, push+pop          n=300 149.3 B per cycle
+one kept, unshift+pop    n=300 0.9 B per cycle
+nothing                  n=300 0.0 B per cycle
+empty, unshift+pop       n=300000 152.3 B per cycle
+empty, push+pop          n=300000 152.2 B per cycle
+one kept, unshift+pop    n=300000 0.0 B per cycle
+nothing                  n=300000 0.0 B per cycle

@@ -191,6 +191,30 @@ export async function whenToggledClosed(host: AnyTooltip): Promise<void> {
   });
 }
 
+/**
+ * Resolves after every `toggle` that was queued before the call has fired,
+ * and after a timer's task that was due by then. A row that counts `close`
+ * reads the count here, whether it expects a `close` or none.
+ *
+ * A popover of its own marks the place in the queue, because `toggle` events
+ * fire in the order in which they were queued, and an animation frame can come
+ * before them. The popover is `manual`, so showing it closes no tooltip. The
+ * timers must be real.
+ */
+export async function queuedTogglesFired(): Promise<void> {
+  const marker = document.createElement('div');
+  marker.popover = 'manual';
+  document.body.append(marker);
+  await new Promise<void>((resolve) => {
+    marker.addEventListener('toggle', () => resolve(), { once: true });
+    marker.showPopover();
+  });
+  marker.remove();
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve);
+  });
+}
+
 /** Waits a frame and a task. */
 export async function frameAndTask(): Promise<void> {
   await nextFrame();

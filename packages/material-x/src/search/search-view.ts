@@ -70,8 +70,8 @@ const SearchViewConstructor: Composed<
  * The page opens the view with `showModal()`, from a `mx-search-bar`'s `click`
  * or any other entry point. Opening focuses the field and makes the page
  * outside the view inert. Escape and `close()` close the view, and so does a
- * click on the scrim of a docked view. Closing returns focus to the element
- * that had it when the view opened, and fires `close`.
+ * click on the scrim of a docked view (in Safari, from 27.3). Closing returns
+ * focus to the element that had it when the view opened, and fires `close`.
  *
  * The view holds no index and no ranking. The page puts its results, such as
  * `mx-list` elements, in the default slot, and announces a change of results

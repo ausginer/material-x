@@ -1,0 +1,432 @@
+[
+  {
+    "entry": "1 KB allocated per move",
+    "verdicts": [
+      {
+        "against": "rule",
+        "measure": "kernel/session.ts:#move_1",
+        "result": "FLAG 1050 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/session.ts:#move_1",
+        "result": "FLAG 1051 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/session.ts:#move_1",
+        "result": "FLAG 1051 B per move"
+      }
+    ],
+    "kernel": {
+      "production": [
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/session.ts:#move_1": 1050,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 9,
+          "kernel/session.ts:#move_1": 1051,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:advance": 1,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1051,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:advance": 1,
+          "kernel/gesture.ts:requestStep": 1
+        }
+      ],
+      "base": [
+        {
+          "kernel/session.ts:handleEvent": 9,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:stepTarget": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1
+        }
+      ],
+      "control": [
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/session.ts:#move_1": 1050,
+          "kernel/gesture.ts:#applyRequests": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1051,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:advance": 1,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/session.ts:#move_1": 1050,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1
+        }
+      ]
+    }
+  },
+  {
+    "entry": "PROBE one empty pass per frame",
+    "verdicts": [],
+    "kernel": {
+      "production": [
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1
+        }
+      ],
+      "base": [
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 9,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 1
+        }
+      ],
+      "control": [
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:advance": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:advance": 1,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1
+        }
+      ]
+    }
+  },
+  {
+    "entry": "PROBE list kept nonempty capacity",
+    "verdicts": [
+      {
+        "against": "rule",
+        "measure": "kernel/gesture.ts:requestStep",
+        "result": "FLAG 53 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/gesture.ts:requestStep",
+        "result": "FLAG 51 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/gesture.ts:requestStep",
+        "result": "FLAG 53 B per move"
+      }
+    ],
+    "kernel": {
+      "production": [
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 4,
+          "kernel/gesture.ts:requestStep": 53
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 3,
+          "kernel/gesture.ts:requestStep": 51
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 53
+        }
+      ],
+      "base": [
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:stepTarget": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1
+        }
+      ],
+      "control": [
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 52
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/gesture.ts:enter": 2,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:advance": 1,
+          "kernel/gesture.ts:requestStep": 47
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 47,
+          "kernel/session.ts:stepTarget": 1
+        }
+      ]
+    }
+  },
+  {
+    "entry": "an array of four numbers per sample, in Gesture.enter",
+    "verdicts": [
+      {
+        "against": "rule",
+        "measure": "kernel/gesture.ts:enter",
+        "result": "FLAG 99 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/gesture.ts:enter",
+        "result": "FLAG 87 B per move"
+      },
+      {
+        "against": "rule",
+        "measure": "kernel/gesture.ts:enter",
+        "result": "FLAG 91 B per move"
+      }
+    ],
+    "kernel": {
+      "production": [
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/gesture.ts:enter": 99,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/gesture.ts:enter": 87,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 2
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 91,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1
+        }
+      ],
+      "base": [
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:advance": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:stepTarget": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1
+        }
+      ],
+      "control": [
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 90,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 102,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 101,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1,
+          "kernel/session.ts:stepTarget": 1
+        }
+      ]
+    }
+  },
+  {
+    "entry": "A/A: bytes per move by function, 20 items",
+    "verdicts": [],
+    "kernel": {
+      "production": [
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:advance": 1,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1
+        }
+      ],
+      "base": [
+        {
+          "kernel/session.ts:handleEvent": 8,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:advance": 1,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/session.ts:requestStep": 1,
+          "kernel/gesture.ts:requestStep": 1
+        }
+      ],
+      "control": [
+        {
+          "kernel/session.ts:handleEvent": 6,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 2
+        },
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 1,
+          "kernel/gesture.ts:#applyRequests": 2,
+          "kernel/gesture.ts:requestStep": 1
+        },
+        {
+          "kernel/session.ts:handleEvent": 7,
+          "kernel/gesture.ts:enter": 1,
+          "kernel/session.ts:#move_1": 2,
+          "kernel/gesture.ts:#applyRequests": 1,
+          "kernel/session.ts:advance": 1,
+          "kernel/gesture.ts:requestStep": 1
+        }
+      ]
+    }
+  }
+]

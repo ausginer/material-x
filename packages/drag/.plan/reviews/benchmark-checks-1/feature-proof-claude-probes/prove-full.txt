@@ -1,0 +1,49 @@
+$ node bench/compare.ts --prove   (Chromium 1254, at 67f141d1c; "round n/7" lines removed)
+11:37:27 up 8 days, 17:27,  0 users,  load average: 4.74, 10.79, 13.00
+applies: about 1 ms of script per cycle, at the drop
+applies: one object of about 1 KB retained per operation past destruction
+applies: one forced layout per move
+applies: one O(n) walk per move
+applies: 1 KB allocated per move
+applies: one empty pass per frame, expected to stay quiet
+applies: an array of four numbers per sample, in Gesture.enter
+applies: 30 µs of script per move, in the page
+applies: 300 µs of script per cycle, in the page
+flagged: about 1 ms of script per cycle, at the drop ["at or below: 250 against 250","FLAG slower: higher in 7 of 7, median 1174 µs, A/A bound 237 µs","FLAG slower: higher in 6 of 7, median 1827 µs, A/A bound 1324 µs"]
+flagged: one object of about 1 KB retained per operation past destruction ["FLAG retains more: higher in 3 of 3, median 207392 B, A/A bound 0 B"]
+flagged: one forced layout per move ["FLAG more: 367 against 83","no difference shown: higher in 6 of 7, median 23 µs, A/A bound 54 µs","no difference shown: higher in 6 of 7, median 262 µs, A/A bound 539 µs"]
+flagged: one O(n) walk per move ["at or below: 83 against 83","FLAG slower: higher in 7 of 7, median 919 µs, A/A bound 492 µs","no difference shown: higher in 7 of 7, median 852 µs, A/A bound 1407 µs"]
+flagged: 1 KB allocated per move ["FLAG 1050 B per move","FLAG 1050 B per move","FLAG 1051 B per move"]
+quiet as expected: one empty pass per frame []
+flagged: an array of four numbers per sample, in Gesture.enter ["FLAG 108 B per move","FLAG 100 B per move","FLAG 100 B per move"]
+flagged: 30 µs of script per move, in the page ["at or below: 83 against 83","FLAG slower: higher in 7 of 7, median 19 µs, A/A bound 8 µs","no difference shown: higher in 3 of 7, median -4 µs, A/A bound 44 µs"]
+flagged: 300 µs of script per cycle, in the page ["at or below: 250 against 250","FLAG slower: higher in 7 of 7, median 307 µs, A/A bound 219 µs","no difference shown: higher in 6 of 7, median 394 µs, A/A bound 589 µs"]
+quiet: 300 moves, one frame each, 20 items ["at or below: 83 against 83","no difference shown: higher in 4 of 7, median 4 µs, A/A bound 65 µs","no difference shown: higher in 3 of 7, median -41 µs, A/A bound 930 µs"]
+quiet: 300 moves, one frame each, 2000 items ["at or below: 83 against 83","no difference shown: higher in 4 of 7, median 0 µs, A/A bound 42 µs","no difference shown: higher in 4 of 7, median 22 µs, A/A bound 631 µs"]
+quiet: press and release below the threshold, 20 items, [...root.children] ["no difference shown: higher in 0 of 7, median -7 µs, A/A bound 41 µs","no difference shown: higher in 1 of 7, median -28 µs, A/A bound 87 µs"]
+quiet: press and release below the threshold, 20 items, cached array ["no difference shown: higher in 3 of 7, median -3 µs, A/A bound 71 µs","no difference shown: higher in 3 of 7, median -15 µs, A/A bound 268 µs"]
+quiet: press and release below the threshold, 2000 items, [...root.children] ["no difference shown: higher in 3 of 7, median -8 µs, A/A bound 169 µs","no difference shown: higher in 3 of 7, median -24 µs, A/A bound 423 µs"]
+quiet: press and release below the threshold, 2000 items, cached array ["no difference shown: higher in 2 of 7, median -2 µs, A/A bound 30 µs","no difference shown: higher in 3 of 7, median -8 µs, A/A bound 150 µs"]
+quiet: 50 activate-and-drop cycles, 20 items, no landing ["at or below: 250 against 250","no difference shown: higher in 2 of 7, median -110 µs, A/A bound 289 µs","no difference shown: higher in 2 of 7, median -575 µs, A/A bound 3701 µs"]
+quiet: 50 activate-and-drop cycles, 20 items, with landing ["at or below: 350 against 350","no difference shown: higher in 2 of 7, median -225 µs, A/A bound 988 µs","no difference shown: higher in 3 of 7, median -860 µs, A/A bound 2441 µs"]
+quiet: 50 activate-and-drop cycles, 2000 items, no landing ["at or below: 250 against 250","no difference shown: higher in 2 of 7, median -71 µs, A/A bound 350 µs","no difference shown: higher in 3 of 7, median -750 µs, A/A bound 6224 µs"]
+quiet: 50 activate-and-drop cycles, 2000 items, with landing ["at or below: 350 against 350","no difference shown: higher in 6 of 7, median 126 µs, A/A bound 565 µs","no difference shown: higher in 6 of 7, median 1777 µs, A/A bound 7194 µs"]
+quiet: 50 keyboard reorders, 20 items, with focus restoration ["at or below: 150 against 150","no difference shown: higher in 3 of 7, median -81 µs, A/A bound 440 µs","no difference shown: higher in 3 of 7, median -97 µs, A/A bound 2143 µs"]
+quiet: 200 operations, then destroy: retained JavaScript objects ["no difference shown: higher in 0 of 3, median 0 B, A/A bound 0 B"]
+quiet: in the page: 300 moves, one frame each, 20 items ["at or below: 83 against 83","no difference shown: higher in 5 of 7, median 13 µs, A/A bound 51 µs","no difference shown: higher in 4 of 7, median 62 µs, A/A bound 288 µs"]
+quiet: in the page: 300 moves, one frame each, 2000 items ["at or below: 83 against 83","no difference shown: higher in 1 of 7, median -16 µs, A/A bound 37 µs","no difference shown: higher in 1 of 7, median -131 µs, A/A bound 647 µs"]
+quiet: in the page: 50 activate-and-drop cycles, 20 items, no landing ["at or below: 250 against 250","no difference shown: higher in 5 of 7, median 69 µs, A/A bound 255 µs","no difference shown: higher in 6 of 7, median 344 µs, A/A bound 785 µs"]
+quiet: in the page: driver alone, 300 moves, 20 items, no behavior ["no difference shown: higher in 3 of 7, median 0 µs, A/A bound 1 µs","no difference shown: higher in 3 of 7, median -4 µs, A/A bound 45 µs"]
+exit 0
+ 12:32:40 up 8 days, 18:22,  0 users,  load average: 3.85, 4.01, 4.63
+
+Highest three kernel readings per round, B per move: entry | arm | round 1 || round 2 || round 3
+1 KB allocated per move | production | kernel/session.ts:#move_1 1050, kernel/session.ts:handleEvent 8, kernel/gesture.ts:enter 1 || kernel/session.ts:#move_1 1050, kernel/session.ts:handleEvent 6, kernel/gesture.ts:#applyRequests 2 || kernel/session.ts:#move_1 1051, kernel/session.ts:handleEvent 7, kernel/gesture.ts:#applyRequests 1
+1 KB allocated per move | base | kernel/session.ts:handleEvent 8, kernel/session.ts:#move_1 2, kernel/gesture.ts:enter 1 || kernel/session.ts:handleEvent 6, kernel/session.ts:#move_1 2, kernel/gesture.ts:#applyRequests 1 || kernel/session.ts:handleEvent 6, kernel/session.ts:#move_1 2, kernel/gesture.ts:#applyRequests 2
+1 KB allocated per move | control | kernel/session.ts:#move_1 1049, kernel/session.ts:handleEvent 8, kernel/gesture.ts:enter 1 || kernel/session.ts:#move_1 1050, kernel/session.ts:handleEvent 8, kernel/gesture.ts:#applyRequests 1 || kernel/session.ts:#move_1 1050, kernel/session.ts:handleEvent 8, kernel/gesture.ts:enter 1
+one empty pass per frame | production | kernel/session.ts:handleEvent 6, kernel/session.ts:#move_1 2, kernel/gesture.ts:enter 1 || kernel/session.ts:handleEvent 7, kernel/session.ts:#move_1 2, kernel/gesture.ts:enter 1 || kernel/session.ts:handleEvent 8, kernel/gesture.ts:enter 1, kernel/session.ts:#move_1 1
+one empty pass per frame | base | kernel/session.ts:handleEvent 6, kernel/session.ts:#move_1 1, kernel/gesture.ts:#applyRequests 1 || kernel/session.ts:handleEvent 7, kernel/session.ts:#move_1 1, kernel/gesture.ts:#applyRequests 1 || kernel/session.ts:handleEvent 9, kernel/session.ts:#move_1 2, kernel/gesture.ts:enter 1
+one empty pass per frame | control | kernel/session.ts:handleEvent 7, kernel/gesture.ts:#applyRequests 2, kernel/session.ts:#move_1 1 || kernel/session.ts:handleEvent 7, kernel/session.ts:#move_1 2, kernel/gesture.ts:#applyRequests 2 || kernel/session.ts:handleEvent 6, kernel/session.ts:#move_1 2, kernel/gesture.ts:#applyRequests 2
+an array of four numbers per sample, in Gesture.enter | production | kernel/gesture.ts:enter 108, kernel/session.ts:handleEvent 6, kernel/session.ts:#move_1 2 || kernel/gesture.ts:enter 100, kernel/session.ts:handleEvent 8, kernel/session.ts:#move_1 2 || kernel/gesture.ts:enter 100, kernel/session.ts:handleEvent 7, kernel/gesture.ts:#applyRequests 2
+an array of four numbers per sample, in Gesture.enter | base | kernel/session.ts:handleEvent 7, kernel/session.ts:#move_1 2, kernel/gesture.ts:enter 1 || kernel/session.ts:handleEvent 7, kernel/session.ts:#move_1 2, kernel/gesture.ts:#applyRequests 1 || kernel/session.ts:handleEvent 6, kernel/session.ts:#move_1 2, kernel/gesture.ts:#applyRequests 2
+an array of four numbers per sample, in Gesture.enter | control | kernel/gesture.ts:enter 92, kernel/session.ts:handleEvent 6, kernel/session.ts:#move_1 1 || kernel/gesture.ts:enter 103, kernel/session.ts:handleEvent 7, kernel/session.ts:#move_1 2 || kernel/gesture.ts:enter 97, kernel/session.ts:handleEvent 8, kernel/session.ts:#move_1 2

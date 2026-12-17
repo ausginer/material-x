@@ -163,6 +163,7 @@ The dialog states no breakpoint. The page chooses the layout by its window size 
 - Escape and `requestClose(value)` are close requests: the dialog fires `cancel`, which the page may prevent to keep it open, and then closes. `close(value)` closes it at once, without `cancel`.
 - Each time it closes, focus returns to the element that had it when the dialog opened, and the dialog fires `close`. `returnValue` is the value that `close()` or `requestClose()` was given, and `""` after Escape or a close without one.
 - A `<form method="dialog">` in the dialog doesn't close it. Its buttons call `close(value)`.
+- **Safari before 27.3:** Escape in an open menu or an open select in the dialog closes the dialog too.
 
 ### Unsaved changes
 
@@ -174,7 +175,7 @@ The page prevents `cancel` while its form has edits, and asks in a basic dialog 
 
 ### Light dismiss
 
-A click on the scrim doesn't close the dialog. With `closedby="any"`, it is a close request: the dialog fires `cancel`, then closes, and fires `close`. Give it to a dialog whose dismissal loses nothing.
+A click on the scrim doesn't close the dialog. With `closedby="any"`, it is a close request: the dialog fires `cancel`, then closes, and fires `close`. Give it to a dialog whose dismissal loses nothing. In Safari, `closedby="any"` closes the dialog on a click outside from 27.3. Before that, the click does nothing.
 
 <Source code={lightDismissSnippet} language="html" />
 
