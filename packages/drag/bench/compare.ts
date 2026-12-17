@@ -13,13 +13,14 @@
  * `node bench/compare.ts --prove [--out file]` injects a known cost into a scratch
  * copy of production, and exits non-zero unless the comparison flags each one
  * expected to flag and flags none expected to stay quiet, or if the control flags
- * against itself. The one quiet injection, the step-list entry, is the bytes rule's
- * specificity witness: kernel code that runs on every frame and allocates no object
- * stays under the rule. Its quiet result counts only when an injection expected to
- * flag ran on its row in the same run. With `--only a|b`, only the injections whose
- * name contains one of the texts run, and the A/A pass runs in full. Every selected
- * injection is applied before a browser starts, and the first one whose text does
- * not occur exactly once, or whose patch leaves the bundle unchanged, ends the run.
+ * against itself. The one quiet injection, one empty pass per frame, is the bytes
+ * rule's specificity witness: kernel code that runs on every frame and allocates no
+ * object stays under the rule. Its quiet result counts only when an injection
+ * expected to flag ran on its row in the same run. With `--only a|b`, only the
+ * injections whose name contains one of the texts run, and the A/A pass runs in
+ * full. Every selected injection is applied before a browser starts, and the first
+ * one whose text does not occur exactly once, or whose patch leaves the bundle
+ * unchanged, ends the run.
  * `--prove --dry` stops after that check: it launches no browser, and exits 0 when
  * every selected injection applies.
  * `node bench/compare.ts --floors [--only a|b] [--out file]` runs the detection
@@ -60,6 +61,7 @@ import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs, promisify } from 'node:util';
 import { gzip as gzipCallback } from 'node:zlib';
+import { macros } from '@ydinjs/macros/vite';
 import { type Browser, type CDPSession, chromium, type Page } from 'playwright';
 import { rolldown } from 'rolldown';
 import { retainedObjects } from './heap-snapshot.ts';
@@ -68,6 +70,9 @@ const execFile = promisify(execFileCallback);
 const gzip = promisify(gzipCallback);
 const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const BOX_QUAD = join(ROOT, '../box-quad/src/index.ts');
+// Aliased because an injection's copy of `src` is outside the workspace, where the
+// package does not resolve.
+const BIND = fileURLToPath(import.meta.resolve('@ydinjs/macros/bind.js'));
 const MOVES = 300;
 const PRESSES = 100;
 const CYCLES = 50;
@@ -158,12 +163,15 @@ async function bundle(lab: string, sourceRoot: string): Promise<Bundle> {
   const built = await rolldown({
     input: lab,
     platform: 'browser',
-    resolve: { alias: { '@ydinjs/box-quad': BOX_QUAD } },
+    resolve: {
+      alias: { '@ydinjs/box-quad': BOX_QUAD, '@ydinjs/macros/bind.js': BIND },
+    },
     // `--before` builds source from an earlier revision, and that source reads `__DEV__`.
     // The define reproduces that revision's own `tsdown` define. The current source
     // does not read it.
     transform: { define: { __DEV__: 'false' } },
     plugins: [
+      macros(),
       {
         name: 'arm-source',
         resolveId(id) {
@@ -1170,8 +1178,9 @@ type Injection = Readonly<{
 const ITERATIONS_PER_US = 60;
 const FLOOR_WORK_DECLARATION = 'let floorWork = 0;\n';
 const DROP_SITE = 'const request = buildReorderRequest(';
+/** In `move()`: `drop()` makes the same call at a deeper indentation. */
 const MOVE_SITE =
-  'this.#lift.translate(drag.x - drag.originX, drag.y - drag.originY);';
+  'this.#lift.translate(\n      this.#drag.x - this.#drag.originX,';
 
 /** `us` µs of script, nominal, before `site`. */
 const work = (us: number, site: string): string =>
@@ -1206,18 +1215,16 @@ const INJECTIONS: ReadonlyArray<
     // The list's height changes with every move, so the read lays it out again.
     name: 'one forced layout per move',
     file: 'sortable/operation.ts',
-    find: 'this.#lift.translate(drag.x - drag.originX, drag.y - drag.originY);',
-    replace:
-      'drag.item.parentElement!.style.minHeight = `${drag.y}px`;\n    void drag.item.parentElement!.offsetHeight;\n    this.#lift.translate(drag.x - drag.originX, drag.y - drag.originY);',
+    find: MOVE_SITE,
+    replace: `this.#drag.item.parentElement!.style.minHeight = \`\${this.#drag.y}px\`;\n    void this.#drag.item.parentElement!.offsetHeight;\n    ${MOVE_SITE}`,
     scenario: '300 moves, one frame each, 20 items',
     expect: /FLAG more/u,
   },
   {
     name: 'one O(n) walk per move',
     file: 'sortable/operation.ts',
-    find: 'this.#lift.translate(drag.x - drag.originX, drag.y - drag.originY);',
-    replace:
-      'for (let i = 0; i < 3; i += 1) { void [...this.#query.snapshot.items].map((row) => row.id).join(); }\n    this.#lift.translate(drag.x - drag.originX, drag.y - drag.originY);',
+    find: MOVE_SITE,
+    replace: `for (let i = 0; i < 3; i += 1) { void [...this.#query.snapshot.items].map((row) => row.id).join(); }\n    ${MOVE_SITE}`,
     scenario: '300 moves, one frame each, 2000 items',
     expect: /FLAG slower/u,
   },
@@ -1233,12 +1240,13 @@ const INJECTIONS: ReadonlyArray<
     expect: /FLAG/u,
   },
   {
-    // The quiet witness: the list reuses one array, so an entry allocates nothing,
-    // and kernel calls that allocate nothing must not flag the bytes rule.
-    name: 'one entry on the step list per frame',
+    // The quiet witness: a pass with no step and no request allocates nothing, and
+    // kernel calls that allocate nothing must not flag the bytes rule.
+    name: 'one empty pass per frame',
     file: 'kernel/gesture.ts',
-    find: 'this.enter(\n        step,\n        this.#session ? this.#session.stepTarget() : null,\n        receiver,\n      );',
-    replace: 'this.#steps.add(step, receiver);\n      this.enter();',
+    find: 'this.enter(step, this.#session ? this.#session.stepTarget() : null);',
+    replace:
+      'this.enter(step, this.#session ? this.#session.stepTarget() : null);\n      this.enter();',
     scenario: 'bytes per move by function, 20 items',
     expect: 'quiet',
   },
