@@ -245,6 +245,25 @@ By the architect, on 2026-12-16, on the coordinator's task. #743 merged as `9b0f
 
 **Next:** one implementer task on this branch, in this order: the merge of `origin/main`, `RD-187` with its rows and witnesses, and the tiles with HM8 and its witnesses. It ends with the report, the measurement of Home, the status sentences of `RD-187` and of `RD-173`, and #794's description, which still leaves the tiles to S3. Then a recheck reads the repairs since `3aed48553` and the tiles. HM8 reads layout, so the recheck repeats its witnesses in the three engines, with those of PK12 and HM9.
 
+## Rulings on the second recheck, 2026-12-17
+
+By the architect, on `repo/site-home-1` at `597c793ca`, on the coordinator's task. The [recheck](../reviews/site-home-1/recheck-2-claude.md) read `95aaec64e` and accepted the pages. The readings here are in [`webkit-waits.txt`](checks/webkit-waits.txt).
+
+1. **`reviewer-7`, HM9's wait for a network state that WebKit may never reach: it is registered as #831, tier B, and #794 doesn't wait for it.**
+   - **The page is right,** and the fault is the row's. No property of S4 is open.
+   - **The wait isn't S4's alone.** Three rows of PK2 have it on `main`, one since #732 and two since #743, and one repair covers the six rows.
+   - **CI hasn't failed for it.** In the `webkit` jobs of the last three days, the rows with this wait passed 175 times of 175, in at most 2.1 s. Only 12 of the 175 were on Home, and 3 of those with the tiles, so this doesn't show that HM9 can't fail there.
+   - **Waiting would cost more than it saves.** The repair changes the rows' file, so #794 would owe a full `verify`, HM9's witnesses and a recheck once more, while the units that start from it wait.
+   - **Until #831 is repaired,** a failure of one of the six rows in WebKit by its 30 s limit, at the wait for `networkidle`, is #831's, and the job may run again. A failure at an assertion isn't, and neither is a timeout at another step.
+2. **The page that didn't answer a press in 6 early runs: no finding, no issue, and #794 doesn't wait for it.**
+   - **Nothing shows whose fault it is.** It came in 6 of the recheck's first 31 runs on Home, and in none of its more than 70 later ones, nor in 40 more that the architect made of the same steps on a loaded machine. A finding needs a property that something breaks and a witness that can fail, and here nothing makes it happen.
+   - **Two readings point away from the page, and neither proves it.** The feature proof saw WebKit stall in a navigation between two pages without the bar. And the recheck's lines of its two stalled runs list no page process, where a run that is answered lists two. So the page's process may have been gone, and not busy. The probe counts every failed press as a stall, so it doesn't tell a crash from a hang. It isn't known whether the probe already read the processes in those two runs.
+   - **A fault of the page isn't excluded,** and this ruling doesn't say that it is.
+   - **`verify` keeps looking.** PK12's two rows on another tab press _Dark_ on Home after that tab has stored a theme and closed, in WebKit, in each full run.
+   - **What reopens it:** a row of the site, or a later probe, in which a page of the site stops answering in WebKit. The architect then registers it, with this ruling as its first evidence. The report of it says whether Playwright's `crash` event came, whether the page's process is there and uses the processor, and the steps and the machine's load. The tier is A if the page is the cause, and B if the instrument is.
+
+**No row and no code is owed by #794.** HM9's text in _Rows_ stands.
+
 ## Measurement
 
 The report gives, gzipped and not: Home's and Get started's HTML, before and after S4, and the client script that each page loads before any interaction. Nothing budgets them (`documentation.md` §7, _report a figure before budgeting it_). With the tiles, it gives Home's figures once more. _(Added 2026-12-16.)_

@@ -1,0 +1,44 @@
+/*
+ * Saved as text. To run it, copy it beside this file without ".txt".
+ * Whether Playwright reports "networkidle" on a page that has one request
+ * without an answer, sent at DOMContentLoaded, and what the rows need instead: the page's elements
+ * defined, then 500 ms. PK2's and HM9's pages, with every other request as the
+ * rows have it. From packages/site:
+ * SITE_ENGINE=<engine> node ../../.plan/site-home-1/probes/held-request.ts <dist>
+ */
+import { serveSite } from '../../../packages/site/tests/support/serve.ts';
+import { ENGINE, launchBrowser } from '../../../packages/site/tests/support/site.ts';
+
+const server = await serveSite(process.argv[2]!);
+const { origin } = new URL(server.url);
+const browser = await launchBrowser();
+const isPickerFile = (path: string) =>
+  path === 'schemes.json' || /\/picker\.[^/]*\.js$/u.test(path);
+
+for (const path of ['', 'components/', 'roadmap/']) {
+  for (const isHeld of [false, true, true, true]) {
+    const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 }, colorScheme: 'light' });
+    await context.route('**/*', async (route) => {
+      const url = new URL(route.request().url());
+      // The held request never gets an answer. No row reads it.
+      if (url.pathname.endsWith('/held')) return;
+      await (url.origin === origin ? route.continue() : route.abort('blockedbyclient')).catch(() => {});
+    });
+    const page = await context.newPage();
+    if (isHeld) {
+      await page.addInitScript(() => {
+        addEventListener('DOMContentLoaded', () => { void fetch('held').catch(() => {}); });
+      });
+    }
+    const start = server.requests.length;
+    await page.goto(server.url + path);
+    const idle = await page.waitForLoadState('networkidle', { timeout: 5000 }).then(() => 'reported', () => 'not reported in 5 s');
+    const defined = await page.waitForFunction(() => !document.querySelector(':not(:defined)'), undefined, { timeout: 8000 }).then(() => 'defined', () => 'not all defined');
+    await page.waitForTimeout(500);
+    const asked = server.requests.slice(start);
+    console.log(ENGINE, '/' + path, isHeld ? 'one request held' : 'no request held', '| networkidle:', idle, '| elements:', defined, '| requests:', asked.length, '| of the picker:', asked.filter(isPickerFile).length);
+    await context.close();
+  }
+}
+await browser.close();
+process.exit(0);
