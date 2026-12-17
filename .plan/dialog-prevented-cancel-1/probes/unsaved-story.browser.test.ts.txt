@@ -1,0 +1,48 @@
+// Probe: the story UnsavedChanges, with a letter typed in its form and Escape pressed until the form
+// closes. Copy to packages/material-x/tests/dialog/zz-unsaved-story.browser.test.ts, and in
+// packages/material-x run
+// MX_TEST_ENGINES=<engine> aube exec just test --reporter=default tests/dialog/zz-unsaved-story.browser.test.ts
+import { createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import { expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import { UnsavedChanges } from '../../src/dialog/dialog.stories.tsx';
+import { nextFrame } from '../browser.ts';
+
+it('should leave no question open once Escape has closed the form', async () => {
+  const container = document.createElement('div');
+  document.body.append(container);
+  createRoot(container).render(createElement(UnsavedChanges));
+  await expect.poll(() => container.querySelectorAll('mx-dialog').length).toBe(2);
+  const [form, question] = container.querySelectorAll('mx-dialog');
+  const log: string[] = [];
+  form!.addEventListener('cancel', (event) => {
+    log.push(event.cancelable ? 'cancel' : 'cancel NOT cancelable');
+  });
+
+  /** Presses Escape until the form closes, which answers each question with Escape. */
+  const escape = async (): Promise<void> => {
+    for (let press = 1; form!.open && press <= 12; press += 1) {
+      await userEvent.keyboard('{Escape}');
+      await nextFrame();
+      log.push(`${press}: form ${form!.open ? 'open' : 'shut'}, question ${question!.open ? 'open' : 'shut'}`);
+    }
+  };
+
+  await userEvent.click(container.querySelector('mx-button')!);
+  const field = form!.querySelector('mx-text-field')!;
+  await userEvent.click(field);
+  await userEvent.keyboard('a');
+  await escape();
+  const first = [form!.open, question!.open];
+  log.push(`the field reads "${field.value}"`);
+
+  if (!question!.open) {
+    log.push('opened again');
+    await userEvent.click(container.querySelector('mx-button')!);
+    await escape();
+  }
+
+  console.log(`PROBE ${log.join(' | ')}`);
+  expect([first, question!.open]).toEqual([[false, false], false]);
+});

@@ -163,7 +163,9 @@ type EventFormProps = Readonly<{
 /**
  * A dialog with a form: a close button that requests the close, and a Save
  * button that closes it with `save`. Guarded, the page prevents `cancel`
- * while the form has edits, and asks in a basic dialog over it.
+ * while the form has edits, and asks in a basic dialog over it. When `cancel`
+ * isn't cancelable, the dialog closes whatever the page does, so the page
+ * doesn't ask, and the form keeps its edits.
  */
 function EventForm({
   layout = 'full-screen',
@@ -180,7 +182,7 @@ function EventForm({
     element.addEventListener(
       'cancel',
       (event) => {
-        if (guarded && edited.current) {
+        if (guarded && edited.current && event.cancelable) {
           event.preventDefault();
           confirm.current?.showModal();
         }
@@ -190,7 +192,10 @@ function EventForm({
     element.addEventListener(
       'close',
       () => {
-        edited.current = false;
+        // Only an answer, to save or to discard, ends the edits.
+        if (element.returnValue) {
+          edited.current = false;
+        }
       },
       { signal },
     );

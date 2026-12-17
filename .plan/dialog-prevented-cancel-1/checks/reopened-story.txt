@@ -1,0 +1,19 @@
+Read by the architect on 2026-12-17 at ed5d4e506, in Playwright's Chromium, Firefox and WebKit in the Linux devcontainer. Not Safari.
+The probe is ../probes/unsaved-story.browser.test.ts.txt, whose first lines say how to run it. "former listener" is the same story
+with `edited.current = false;` at each `close`, as in 4398cac69. Nothing is typed after "opened again".
+
+== chromium
+story of ed5d4e506
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question shut | the field reads "a" | opened again | cancel | 1: form open, question open | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+former listener
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question shut | the field reads "a" | opened again | cancel | 1: form shut, question shut
+== firefox
+story of ed5d4e506
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question shut | the field reads "a" | opened again | cancel | 1: form open, question open | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+former listener
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question shut | the field reads "a" | opened again | cancel | 1: form shut, question shut
+== webkit
+story of ed5d4e506
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question shut | the field reads "a" | opened again | cancel | 1: form open, question open | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+former listener
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question shut | the field reads "a" | opened again | cancel | 1: form shut, question shut
