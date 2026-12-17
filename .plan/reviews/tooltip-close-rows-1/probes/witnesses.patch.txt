@@ -12,7 +12,7 @@
 +    console.log('== ' + process.env.ENGINE + ', 40 ms busy between the close and the wait');
 +    console.log((await run(process.env.ENGINE!, ONE_CLOSE)).join('\n'));
      await writeCopies(NO_CLOSE, true);
- 
+
      for (const { name, from, to, late } of MUTATIONS) {
 -      if (late) {
 +      if (late && !process.env.ONLY_CLEAN) {
@@ -29,7 +29,7 @@
    } else {
 @@ -252,8 +252,8 @@
        }
- 
+
        await writeFile(SOURCE, from ? source.replace(from, () => to) : source);
 -      console.log('== chromium, mutation: ' + name);
 -      console.log((await run('chromium', titles)).join('\n'));
@@ -60,7 +60,7 @@
 +    console.log('== ' + process.env.ENGINE + ', 40 ms busy between the close and the wait');
 +    console.log((await run(process.env.ENGINE!, ONE_CLOSE)).join('\n'));
      await writeCopies(NO_CLOSE, true);
- 
+
      for (const { name, from, to, late } of MUTATIONS) {
 -      if (late) {
 +      if (late && !process.env.ONLY_CLEAN) {
@@ -78,7 +78,7 @@
 @@ -251,9 +251,10 @@
          throw new Error('not one match: ' + name);
        }
- 
+
 -      await writeFile(SOURCE, from ? source.replace(from, () => to) : source);
 -      console.log('== chromium, mutation: ' + name);
 -      console.log((await run('chromium', titles)).join('\n'));
