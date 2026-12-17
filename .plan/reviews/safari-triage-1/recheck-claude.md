@@ -47,3 +47,17 @@ The claim holds.
 
 - No Safari run was started. The nine rows, and the hook itself in real Safari, have no reading there until the first scheduled run after the merge.
 - The points of the feature proof that the rulings don't touch weren't read again.
+
+## The merge of `main` at `86a880f47`
+
+A second recheck, limited to what came after `3b23eb936`: the merge `4a50d0931`, and the report's [section on it](../../safari-triage-1/safari-tests-report.md#the-merge-of-main-at-86a880f47) in `35a55fd27`. It reads the branch at **`35a55fd274bb513d320c985882ee4b1441c1840e`**. The [readings](checks/merge-recheck.txt) are in Chromium.
+
+**Verdict: accepted at `35a55fd27`. No finding.** The acceptance at `3b23eb936` stands for this head.
+
+- **The resolution keeps both sides.** The import block has #809's two menu modules and this unit's `pressFocuses`. Git's own merge of the two parents differs from `4a50d0931` in that hunk alone.
+- **The unit is unchanged by the merge.** Outside `.plan`, its diff against `main` is the one that was accepted, but for the context lines of that import. The one other file that both sides changed is `tooltip.fixtures.ts`: this unit's Option-Tab is in `tabOnto`, which #809's five rows use.
+- **The report's section is true.** The new rows are 3, 2 and 58. With a press, a click, a drag and a picture made to [throw](probes/merge-no-press.txt), all 63 pass, so none depends on a press (#791), a click (#792) or a picture (#790). None is tagged, so none calls a command that needs Playwright (#650). None is about the menu's colour or the switch (#788, #789). Scroll bars (#793) and the window (#796) are repaired for every file that a Safari project runs. The site has no Safari project.
+- **The count of 476 passed and 2 skipped** in Chromium repeats.
+- **`verify`** [49877022142](https://github.com/ausginer/material-x/actions/runs/49877022142) passes on this head at its second attempt, with as many skipped rows in each engine as on `1a1a2ab70`. The first attempt's one failed row is PK3's of the site's colour picker, with #814's error. This unit changes no file of the site.
+
+**Not covered:** the 63 rows have no reading in Safari, as the report says, and neither has the question whether Safari matches `:focus-visible` on a button that gets its focus back. The first scheduled run after the merge of #806 reads them. #809 and #779 themselves weren't reviewed again, and no mutation was repeated, because the merge changes no mechanism of this unit.
