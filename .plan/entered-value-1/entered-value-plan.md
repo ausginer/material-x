@@ -51,7 +51,7 @@ In this order, with a commit or more for each.
 
 ## Not in this unit
 
-- **A label over the reader's text.** Before the upgrade, a text field's label goes up while the field has the focus, and comes down again when the focus leaves, over the text that the reader typed. It is so in the three engines, filled and outlined ([reading](checks/entered-value-2026-12-17.txt), section 2, the last case). With scripts off it stays there. Nothing of it is a value, and its repair is in the fields' styles. The architect proposes it as a finding of its own.
+- **A label over the reader's text,** which is #819. Before the upgrade, a text field's label goes up while the field has the focus, and comes down again when the focus leaves, over the text that the reader typed. Its repair is in the fields' styles, and it needs #742. Its [probe](probes/prerendered-label.browser.test.ts.txt) and its [readings](checks/prerendered-label-2026-12-17.txt) are here, and this unit owes nothing of it.
 - **`mx-search-view`,** whose field can't take the focus on a page at rest.
 - **The checkable elements and the select,** whose state is the page's.
 
