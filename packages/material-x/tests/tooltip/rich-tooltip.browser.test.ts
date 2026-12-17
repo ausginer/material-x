@@ -32,6 +32,7 @@ import {
   LONG_PRESS,
   NATIVE_BUTTON,
   popoverOf,
+  queuedTogglesFired,
   whenToggledClosed,
   tab,
   tabOnto,
@@ -300,7 +301,7 @@ describe('mx-rich-tooltip, persistent (T12)', () => {
     await click(anchorOf(host));
     await click(outside);
     vi.useRealTimers();
-    await nextFrame();
+    await queuedTogglesFired();
 
     expect([host.open, closes.count, clicks]).toEqual([false, 1, 1]);
   });
