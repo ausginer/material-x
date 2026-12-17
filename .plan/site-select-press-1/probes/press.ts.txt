@@ -1,0 +1,91 @@
+/**
+ * The steps of CC14's row of /components/menus/, with the menu's growth set to
+ * a duration, against the built site. Run it from the worktree's root, with
+ * the site built:
+ *
+ *   node <this file, as press.ts> <engine> <runs> <cpu throttle> <case,...> <growth ms,...>
+ *
+ * A growth of "own" leaves the menu's own. Cases: `row` presses the option as
+ * the row does, `grown` first waits for the menu's animations to finish,
+ * `unscrolled` presses with Playwright's `scroll: 'none'`, and `geometry`
+ * scrolls as Playwright's retry does and reads the option's place.
+ */
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { stripVTControlCharacters } from 'node:util';
+
+const SITE = resolve('packages/site');
+const playwright = createRequire(resolve(SITE, 'package.json'))('playwright');
+const { serveSite } = await import(pathToFileURL(resolve(SITE, 'tests/support/serve.ts')).href);
+const [engine, runs, throttle, cases, growths] = process.argv.slice(2);
+const server = await serveSite(resolve(SITE, 'dist'));
+const browser = await playwright[engine!].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+
+let shown = false;
+
+async function run(kind: string, growth: string) {
+  const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  try {
+    if (Number(throttle) > 1) {
+      await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: Number(throttle) });
+    }
+    await context.route(({ origin }: URL) => origin !== new URL(server.url).origin, (route: any) => route.abort());
+    await page.goto(server.url + 'components/menus/');
+    await page.waitForFunction(() => customElements.get('mx-link-card') && customElements.get('mx-connected-button-group') && customElements.get('mx-link-tabs'));
+    await page.locator('.playground-instance').scrollIntoViewIfNeeded();
+    const select = page.locator('.playground-instance mx-select');
+    if (growth !== 'own') {
+      await select.evaluate((element: Element, ms: string) => {
+        element.shadowRoot!.querySelector<HTMLElement>('.menu')!.style.animationDuration = ms + 'ms';
+      }, growth);
+    }
+    await select.click();
+    const before = await page.evaluate(() => scrollY);
+    if (kind === 'grown' || kind === 'geometry') {
+      await select.evaluate(async (element: Element) => {
+        await Promise.all(element.shadowRoot!.querySelector('.menu')!.getAnimations().map(({ finished }) => finished));
+      });
+    }
+    const option = page.locator('.playground-instance mx-option').nth(1);
+    if (kind === 'geometry') {
+      return JSON.stringify(await option.evaluate(async (element: Element) => {
+        const top = () => Math.round(element.getBoundingClientRect().top);
+        const frame = () => new Promise((done) => { requestAnimationFrame(done); });
+        const read: Record<string, unknown> = { before: top(), scrollY };
+        element.scrollIntoView({ block: 'start', inline: 'start', behavior: 'instant' });
+        read['scrolledTo'] = Math.round(scrollY);
+        read['atOnce'] = top();
+        await frame(); await frame(); await frame();
+        read['threeFramesLater'] = top();
+        return read;
+      }));
+    }
+    const pressed = await option.click({ timeout: 4000, ...(kind === 'unscrolled' && { scroll: 'none' }) }).then(() => true, (error: Error) => {
+      if (!shown) {
+        shown = true;
+        console.log('The first hang:', stripVTControlCharacters(error.message));
+      }
+      return false;
+    });
+    const { value, after, open } = await select.evaluate((element: Element) => ({
+      value: element.getAttribute('value'), after: scrollY, open: element.shadowRoot!.querySelector('.menu')!.matches(':popover-open') }));
+    return (pressed ? 'pressed ' + value : 'hung, menu ' + (open ? 'open' : 'closed')) + (Math.round(after) === Math.round(before) ? ', page in place' : ', page scrolled');
+  } finally {
+    await context.close();
+  }
+}
+
+for (const kind of cases!.split(',')) {
+  for (const growth of growths!.split(',')) {
+    const tally: Record<string, number> = {};
+    for (let at = 0; at < Number(runs); at += 1) {
+      const outcome = await run(kind, growth);
+      tally[outcome] = (tally[outcome] ?? 0) + 1;
+    }
+    console.log(engine, 'throttle', throttle, kind, 'growth', growth, JSON.stringify(tally));
+  }
+}
+await browser.close();
+await server.close();
