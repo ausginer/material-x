@@ -1,0 +1,184 @@
+The list's scroll position after End, where no side has room for three items. Read 2026-12-16 in WebKit by ../probes/fit-position.browser.test.ts.txt, on the sources of 91a9b024e.
+Each line has the window's height, when End is pressed after the opening, and the pointer. Then it has the position and its largest value at once and after 16, 60, 200, 500, 1000 and 1500 ms.
+In the 260px and 200px windows the menu has the height of --fit. In the 720px one it has the base place's height.
+The loss is the base place's height less the room: 136 - 104 = 32 for the select, and 136 - 96 = 40 for the menu.
+
+== as implemented
+select, 260, settled, pointer away: 2540/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, settled, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, settled, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, at once, pointer away: 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, at once, pointer away: 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, at once, pointer away: 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, at once, pointer on an item: 2540/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, at once, pointer on an item: 2539/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, at once, pointer on an item: 2540/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, after 100ms, pointer away: 2539/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, after 100ms, pointer away: 2539/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, after 100ms, pointer away: 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, after 100ms, pointer on an item: 2540/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, after 100ms, pointer on an item: 2539/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 260, after 100ms, pointer on an item: 2540/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540 2508/2540
+select, 720, settled, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer on an item: 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064
+select, 720, at once, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, after 100ms, pointer away: 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064
+select, 720, after 100ms, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, after 100ms, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, after 100ms, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, after 100ms, pointer on an item: 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064
+select, 720, after 100ms, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, at once, pointer away: 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, at once, pointer away: 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, at once, pointer away: 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, after 100ms, pointer on an item: 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, after 100ms, pointer on an item: 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 200, after 100ms, pointer on an item: 1228/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228 1188/1228
+menu, 720, settled, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+
+== with ../probes/equal-heights.patch.txt, whose base place has the same height as --fit
+select, 260, settled, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, settled, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, settled, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, settled, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, at once, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, at once, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, at once, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, at once, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, at once, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540
+select, 260, at once, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540
+select, 260, after 100ms, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, after 100ms, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, after 100ms, pointer away: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, after 100ms, pointer on an item: 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540 2539/2540
+select, 260, after 100ms, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 260, after 100ms, pointer on an item: 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540 2540/2540
+select, 720, settled, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, settled, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, at once, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, after 100ms, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, after 100ms, pointer away: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, after 100ms, pointer away: 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064 2063/2064
+select, 720, after 100ms, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, after 100ms, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+select, 720, after 100ms, pointer on an item: 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064 2064/2064
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, settled, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, settled, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, at once, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, at once, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, at once, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, at once, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, after 100ms, pointer away: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, after 100ms, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, after 100ms, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 200, after 100ms, pointer on an item: 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228 1228/1228
+menu, 720, settled, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, settled, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, at once, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer away: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+menu, 720, after 100ms, pointer on an item: 8/8 8/8 8/8 8/8 8/8 8/8 8/8
+
+== the rows of the menu's and the select's files with ../probes/equal-heights.patch.txt
+== menu, chromium: 0 failed, 62 passed, 2 skipped
+== select, chromium: 0 failed, 131 passed, 2 skipped
+== menu, firefox: 6 failed, 56 passed, 2 skipped
+mx-menu placement in a page that is ltr should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is ltr should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement in a page that is rtl should open above a low button 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-menu placement should open 15 items above a low button in a 1280x720 window, and scroll to the last (#776)
+mx-menu placement should open 8 items above a low button in a 740x360 window, and scroll to the last (#776)
+== select, firefox: 5 failed, 126 passed, 2 skipped
+mx-select popup should show at least three options when shrunk
+mx-select popup in a page that is ltr should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is ltr should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open above a low field 300px from the window’s inline start, at its inline start and as wide as the room, with a label wider than both sides (#768)
+mx-select popup in a page that is rtl should open above a low field 800px from the window’s inline start, at its inline end and as wide as the room, with a label wider than both sides (#768)
+== menu, webkit: 0 failed, 62 passed, 2 skipped
+== select, webkit: 0 failed, 131 passed, 2 skipped
+
+== the same patch in Firefox, with a larger inset in place of 1px, the menu's file
+2px: 6 failed
+20px: 6 failed
+100px: 6 failed
+
+== does a percentage inset follow the place? ../probes/inset-percentage.browser.test.ts.txt
+chromium: the place is 680 to 720, 40px high, in a window of 720px. inset-block-start: 50% puts the box at 700, 20px into the place; block-size: 50% is 20px
+firefox: the place is 680 to 720, 40px high, in a window of 720px. inset-block-start: 50% puts the box at 700, 20px into the place; block-size: 50% is 20px
+webkit: the place is 680 to 720, 40px high, in a window of 720px. inset-block-start: 50% puts the box at 700, 20px into the place; block-size: 50% is 20px
+
+== CI, run 49804543505 on 91a9b024e, WebKit
+mx-select popup should stay off a field in a window without room for three options, and scroll to the last of 60 options (#775): lastWhole false

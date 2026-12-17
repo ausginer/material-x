@@ -1,0 +1,49 @@
+A menu 4px from the inline end with room above and below, and a menu that the page puts beside its button. Read 2026-12-16 by ../probes/inline-end.browser.test.ts.txt. Boxes as in bound-and-room.txt.
+
+== ddce63a75, chromium
+menu ltr, 4px from the inline end, 350px from the top: below R x 925.5-1276.0 y 374.0-554.0 h 180.0 room 346.0/350.0 whole 4
+menu rtl, 4px from the inline end, 350px from the top: below L x 4.0-354.5 y 374.0-554.0 h 180.0 room 346.0/350.0 whole 4
+select ltr, 4px from the inline end, 350px from the top: below R x 925.5-1276.0 y 406.0-586.0 h 180.0 room 314.0/350.0 whole 4
+select rtl, 4px from the inline end, 350px from the top: below L x 4.0-354.5 y 406.0-586.0 h 180.0 room 314.0/350.0 whole 4
+as documented: menu x 648-1280 y 100-324, button x 600-648 y 100-124
+without max-inline-size: menu x 604-1280 y 100-324, button x 600-648 y 100-124
+
+== ddce63a75, firefox
+menu ltr, 4px from the inline end, 350px from the top: below R x 925.4-1276.0 y 374.0-554.0 h 180.0 room 346.0/350.0 whole 4
+menu rtl, 4px from the inline end, 350px from the top: below L x 4.0-354.6 y 374.0-554.0 h 180.0 room 346.0/350.0 whole 4
+select ltr, 4px from the inline end, 350px from the top: below R x 925.4-1276.0 y 406.0-586.0 h 180.0 room 314.0/350.0 whole 4
+select rtl, 4px from the inline end, 350px from the top: below L x 4.0-354.6 y 406.0-586.0 h 180.0 room 314.0/350.0 whole 4
+as documented: menu x 648-1280 y 100-324, button x 600-648 y 100-124
+without max-inline-size: menu x 604-1280 y 100-324, button x 600-648 y 100-124
+
+== ddce63a75, webkit
+menu ltr, 4px from the inline end, 350px from the top: below R x 925.5-1276.0 y 374.0-554.0 h 180.0 room 346.0/350.0 whole 4
+menu rtl, 4px from the inline end, 350px from the top: below L x 4.0-354.5 y 374.0-554.0 h 180.0 room 346.0/350.0 whole 4
+select ltr, 4px from the inline end, 350px from the top: below R x 925.5-1276.0 y 406.0-586.0 h 180.0 room 314.0/350.0 whole 4
+select rtl, 4px from the inline end, 350px from the top: below L x 4.0-354.5 y 406.0-586.0 h 180.0 room 314.0/350.0 whole 4
+as documented: menu x 648-1280 y 100-324, button x 600-648 y 100-124
+without max-inline-size: menu x 604-1280 y 100-324, button x 600-648 y 100-124
+
+== No flip-inline, chromium
+menu ltr, 4px from the inline end, 350px from the top: above R x 925.5-1276.0 y 170.0-350.0 h 180.0 room 346.0/350.0 whole 4
+menu rtl, 4px from the inline end, 350px from the top: above L x 4.0-354.5 y 170.0-350.0 h 180.0 room 346.0/350.0 whole 4
+select ltr, 4px from the inline end, 350px from the top: above R x 925.5-1276.0 y 170.0-350.0 h 180.0 room 314.0/350.0 whole 4
+select rtl, 4px from the inline end, 350px from the top: above L x 4.0-354.5 y 170.0-350.0 h 180.0 room 314.0/350.0 whole 4
+as documented: menu x 648-1280 y 100-324, button x 600-648 y 100-124
+without max-inline-size: menu x 604-1280 y 100-324, button x 600-648 y 100-124
+
+== No flip-inline, firefox
+menu ltr, 4px from the inline end, 350px from the top: above R x 925.4-1276.0 y 170.0-350.0 h 180.0 room 346.0/350.0 whole 4
+menu rtl, 4px from the inline end, 350px from the top: above L x 4.0-354.6 y 170.0-350.0 h 180.0 room 346.0/350.0 whole 4
+select ltr, 4px from the inline end, 350px from the top: above R x 925.4-1276.0 y 170.0-350.0 h 180.0 room 314.0/350.0 whole 4
+select rtl, 4px from the inline end, 350px from the top: above L x 4.0-354.6 y 170.0-350.0 h 180.0 room 314.0/350.0 whole 4
+as documented: menu x 648-1280 y 100-324, button x 600-648 y 100-124
+without max-inline-size: menu x 604-1280 y 100-324, button x 600-648 y 100-124
+
+== No flip-inline, webkit
+menu ltr, 4px from the inline end, 350px from the top: above R x 925.5-1276.0 y 170.0-350.0 h 180.0 room 346.0/350.0 whole 4
+menu rtl, 4px from the inline end, 350px from the top: above L x 4.0-354.5 y 170.0-350.0 h 180.0 room 346.0/350.0 whole 4
+select ltr, 4px from the inline end, 350px from the top: above R x 925.5-1276.0 y 170.0-350.0 h 180.0 room 314.0/350.0 whole 4
+select rtl, 4px from the inline end, 350px from the top: above L x 4.0-354.5 y 170.0-350.0 h 180.0 room 314.0/350.0 whole 4
+as documented: menu x 648-1280 y 100-324, button x 600-648 y 100-124
+without max-inline-size: menu x 604-1280 y 100-324, button x 600-648 y 100-124
