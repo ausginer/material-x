@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type LoadingIndicator from '../../src/loading-indicator/loading-indicator.ts';
 import '../../src/loading-indicator/loading-indicator.ts';
@@ -18,12 +18,6 @@ const TICK = ROTATION / 7;
 
 /** The shapes, which repeat every seven ticks. */
 const SHAPES = 7;
-
-afterEach(async () => {
-  if (server.provider === 'playwright') {
-    await commands.emulateReducedMotion(false);
-  }
-});
 
 function createIndicator(): LoadingIndicator {
   const indicator = document.createElement('mx-loading-indicator');
@@ -231,7 +225,7 @@ describe('mx-loading-indicator', () => {
     });
   });
 
-  describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
+  describe('reduced motion', { tags: ['playwright'] }, () => {
     it.each(TICKS)(
       'should rest as the first shape at scale 1 at %i ticks',
       async (k) => {

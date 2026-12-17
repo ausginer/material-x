@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type CircularProgressIndicator from '../../src/progress-indicator/circular-progress-indicator.ts';
 import { nextFrame, resolveComputed } from '../browser.ts';
@@ -125,12 +125,6 @@ function radii(circle: Circle, angles: readonly number[]): readonly number[] {
     (angle) => (circle.centre('active', angle) ?? Infinity) / WAVY.dp,
   );
 }
-
-afterEach(async () => {
-  if (server.provider === 'playwright') {
-    await commands.emulateReducedMotion(false);
-  }
-});
 
 /** An indicator that has rendered, so a change of its value transitions. */
 async function createRendered(
@@ -511,7 +505,7 @@ document.body.dataset.ready = '';
     );
   });
 
-  describe.skipIf(server.provider !== 'playwright')('reduced motion', () => {
+  describe('reduced motion', { tags: ['playwright'] }, () => {
     it('should change the value at once', async () => {
       const indicator = await createReducedMotionIndicator({ value: '0.2' });
       indicator.setAttribute('value', '0.5');
@@ -685,21 +679,23 @@ document.body.dataset.ready = '';
     });
 
     // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-    it.skipIf(server.browser === 'webkit' || server.provider !== 'playwright')(
-      'should draw no track in GrayText while flat under forced colors',
-      async () => {
-        const indicator = createIndicator();
-        await commands.emulateForcedColors(true);
-        onTestFinished(() => commands.emulateForcedColors(false));
-        pauseAt(indicator, 0);
+    describe.skipIf(server.browser === 'webkit')(
+      'under forced colors',
+      { tags: ['playwright'] },
+      () => {
+        it('should draw no track in GrayText while flat', async () => {
+          const indicator = createIndicator();
+          await commands.emulateForcedColors(true);
+          pauseAt(indicator, 0);
 
-        expect(
-          await countPainted(
-            indicator,
-            FLAT.radius,
-            resolveComputed('color', 'GrayText'),
-          ),
-        ).toBe(0);
+          expect(
+            await countPainted(
+              indicator,
+              FLAT.radius,
+              resolveComputed('color', 'GrayText'),
+            ),
+          ).toBe(0);
+        });
       },
     );
 

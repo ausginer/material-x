@@ -78,6 +78,17 @@ jobs:
           value="$(defaults read com.apple.universalaccess reduceMotion)"
           echo "reduceMotion: $value"
           [ "$value" = 0 ]
+      # Scroll bars take no space in a page then, as in the other engines that
+      # the tests run (`repo:RD-12` property 10). Safari reads the setting when it
+      # starts. It may not be running, and Safari's setup file checks the result.
+      - name: Show scroll bars only when scrolling
+        run: |
+          defaults write -g AppleShowScrollBars -string WhenScrolling
+          value="$(defaults read -g AppleShowScrollBars)"
+          echo "AppleShowScrollBars: $value"
+          [ "$value" = WhenScrolling ]
+          killall cfprefsd || true
+          killall Safari || true
       - name: macOS and Safari versions
         id: versions
         run: |

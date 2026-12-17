@@ -47,7 +47,7 @@ import '../src/tooltip/rich-tooltip.ts';
 import '../src/tooltip/tooltip.ts';
 import '../src/top-app-bar/top-app-bar.ts';
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
-import { commands, server, userEvent } from 'vitest/browser';
+import { commands, userEvent } from 'vitest/browser';
 import type Checkbox from '../src/checkbox/checkbox.ts';
 import { nextFrame, setReducedMotion } from './browser.ts';
 
@@ -82,10 +82,6 @@ function isMotion(key: string): boolean {
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
   document.body.replaceChildren();
-
-  if (server.provider === 'playwright') {
-    await setReducedMotion(false);
-  }
 });
 
 /** `value`, a CSS time, in milliseconds. */
@@ -758,8 +754,9 @@ function eachRow<T>(
 // The document's value passes each host on its way down: the split button's
 // mx-button is in the shadow tree of an mx-connected-button-group, which is
 // in the split button's.
-describe.skipIf(server.provider !== 'playwright')(
+describe(
   'repo:RD-153 property 1: the multiplier in nested shadow trees',
+  { tags: ['playwright'] },
   () => {
     it('should read 0 on each host of an mx-split-button and take no time for its inner mx-button’s resting corner under reduced motion', async () => {
       await setReducedMotion(true);
@@ -785,7 +782,7 @@ describe.skipIf(server.provider !== 'playwright')(
   },
 );
 
-describe.skipIf(server.provider !== 'playwright')('#183 reduced motion', () => {
+describe('#183 reduced motion', { tags: ['playwright'] }, () => {
   describe('property 1: the computed durations', () => {
     const computed = async (c: Case): Promise<void> => {
       await setReducedMotion(true);

@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import type LinearProgressIndicator from '../../src/progress-indicator/linear-progress-indicator.ts';
 import '../../src/progress-indicator/linear-progress-indicator.ts';
@@ -72,12 +72,6 @@ function springDuration(): number {
 
   return Math.ceil(high * 1000);
 }
-
-afterEach(async () => {
-  if (server.provider === 'playwright') {
-    await commands.emulateForcedColors(false);
-  }
-});
 
 async function resolveTokens(contract: string, ...tokens: readonly string[]) {
   const { values } = await commands.resolveTokenContract({
@@ -238,25 +232,27 @@ describe('mx-linear-progress-indicator visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(
-    server.browser === 'webkit' || server.provider !== 'playwright',
-  )('forced colors', () => {
-    // The indicator connects first: WebKit keeps a shared stylesheet's media
-    // result when no connected shadow root uses it at the change.
-    it.each(SHAPES)(
-      'should draw in CanvasText and the track in GrayText when %s',
-      async (_, attributes) => {
-        const indicator = createIndicator({ value: '0.5', ...attributes });
-        await commands.emulateForcedColors(true);
+  describe.skipIf(server.browser === 'webkit')(
+    'forced colors',
+    { tags: ['playwright'] },
+    () => {
+      // The indicator connects first: WebKit keeps a shared stylesheet's media
+      // result when no connected shadow root uses it at the change.
+      it.each(SHAPES)(
+        'should draw in CanvasText and the track in GrayText when %s',
+        async (_, attributes) => {
+          const indicator = createIndicator({ value: '0.5', ...attributes });
+          await commands.emulateForcedColors(true);
 
-        expect(colors(indicator)).toStrictEqual({
-          active: resolveComputed('color', 'CanvasText'),
-          track: resolveComputed('color', 'GrayText'),
-          stop: resolveComputed('color', 'CanvasText'),
-        });
-      },
-    );
-  });
+          expect(colors(indicator)).toStrictEqual({
+            active: resolveComputed('color', 'CanvasText'),
+            track: resolveComputed('color', 'GrayText'),
+            stop: resolveComputed('color', 'CanvasText'),
+          });
+        },
+      );
+    },
+  );
 
   // At progress 0.5 in a 240px box, read along the box's centre row and down
   // a column.

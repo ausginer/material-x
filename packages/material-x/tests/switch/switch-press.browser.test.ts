@@ -7,7 +7,7 @@
  * awaited.
  */
 import { afterEach, describe, expect, it, onTestFinished, vi } from 'vitest';
-import { commands, server, userEvent } from 'vitest/browser';
+import { commands, userEvent } from 'vitest/browser';
 import '../../src/checkbox/checkbox.ts';
 import '../../src/radio/radio.ts';
 import type Switch from '../../src/switch/switch.ts';
@@ -238,15 +238,12 @@ describe('repo:RD-165 property 3: disabled and disconnected', () => {
   });
 });
 
-// The rows emulate a media feature, so they run where #656's rule runs them.
-describe.skipIf(server.provider !== 'playwright')(
+describe(
   'repo:RD-165 property 3: forced colours',
+  { tags: ['playwright'] },
   () => {
     it('should press under forced colours', async () => {
       await commands.emulateForcedColors(true);
-      onTestFinished(async () => {
-        await commands.emulateForcedColors(false);
-      });
       const element = await mountSwitch();
       await pointerPress(element);
 

@@ -1,0 +1,23 @@
+import { describe, expect, it } from 'vitest';
+import { commands, page, server } from 'vitest/browser';
+import { nextFrame } from './browser.ts';
+const T = { tags: ['playwright'] };
+const other = server.browser === ('none' as string);
+it('own tag, no condition', T, async () => { await commands.emulateReducedMotion(true); });
+it.skipIf(other)('own tag, it.skipIf', T, async () => { await commands.emulateReducedMotion(true); });
+it.runIf(!other)('own tag, it.runIf', T, async () => { await commands.emulateReducedMotion(true); });
+describe('describe tag', T, () => {
+  it.skipIf(other)('it.skipIf', async () => { await commands.emulateReducedMotion(true); });
+  it.skipIf(other).each([1])('it.skipIf.each %s', async () => { await commands.emulateReducedMotion(true); });
+});
+describe.skipIf(other)('describe.skipIf with tag', T, () => { it('row', async () => { await commands.emulateReducedMotion(true); }); });
+it('fixed child without containment', async () => {
+  const frame = document.createElement('div');
+  frame.style.cssText = 'position: fixed; left: 100px; top: 100px; width: 60px; height: 40px; background: rgb(1, 2, 3);';
+  frame.innerHTML = '<div style="position: fixed; left: 0; top: 0; width: 1px; height: 1px; background: red"></div>';
+  document.body.append(frame); await nextFrame(); await nextFrame();
+  const i = new Image(); i.src = 'data:image/png;base64,' + await page.screenshot({ element: frame, save: false }); await i.decode();
+  const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const x = c.getContext('2d', { willReadFrequently: true })!; x.drawImage(i, 0, 0);
+  const d = x.getImageData(0, 0, i.width, i.height).data; let red = 0; for (let k = 0; k < d.length; k += 4) if (d[k]! > 200) red += 1;
+  expect([i.width, i.height, red]).toEqual([60, 40, 0]);
+});
