@@ -245,13 +245,14 @@ function readHalf(
 
 /**
  * Holds the gap's two halves in the middle of the time of their change.
- * Playwright's WebKit runs no transition of the halves and opens the gap at
- * once, in either direction of text, so there an animation makes the change.
+ * WebKit runs no transition of the halves and opens the gap at once, in either
+ * direction of text (#823), so in Playwright's WebKit and in Safari an
+ * animation makes the change.
  */
 function holdOutline(field: Field): void {
   const gap = sectionsOf(field)[1]!;
   const halves =
-    server.browser === 'webkit'
+    server.browser === 'webkit' || server.browser === 'safari'
       ? ['::before', '::after'].map((pseudoElement) =>
           gap.animate(
             { transform: ['scaleX(1)', 'scaleX(0)'] },

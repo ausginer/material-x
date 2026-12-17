@@ -1,6 +1,6 @@
 # The fields in right-to-left text — implementation report
 
-**Implemented on 2026-12-17 by the implementer,** on `material-x/field-rtl-1`, for [#766](https://github.com/ausginer/material-x/issues/766) r1, from `main` at `3b6e73927`.
+**Implemented on 2026-12-17 by the implementer,** on `material-x/field-rtl-1`, for [#766](https://github.com/ausginer/material-x/issues/766) r1, from `main` at `3b6e73927`. Property 3's row follows r2.
 
 ## What is implemented
 
@@ -34,8 +34,8 @@ Six mutations of the repair each fail rows in Chromium.
 - **A field with the focus and no value** has the fault of a field with a value, and the repair covers it.
 - **A prefix, a suffix, a supporting text, a counter and a trailing icon** have the same place in both directions, before the repair too. The select has no slot for the prefix, the suffix, the counter and the trailing icon, so its readings of them mean nothing.
 
-## A departure from the finding
+## Property 3's row in WebKit
 
-**Playwright's WebKit runs no transition of the gap's halves,** so property 3's row has no transition to hold there. The gap opens at once when the field gets a value, in left-to-right text too, and before the repair. The label's own transitions run. In WebKit, the row holds an animation of the same change in place of the transition, and reads the same geometry. It fails there without the repair.
+**Playwright's WebKit runs no transition of the gap's halves,** so property 3's row has no transition to hold there. The gap opens at once when the field gets a value, in left-to-right text too, and before the repair. The label's own transitions run. In Playwright's WebKit and in Safari, the row holds an animation of the same change in place of the transition, and reads the same geometry, as r2 of the finding says. It fails in Playwright's WebKit without the repair. Safari isn't read.
 
-The missing transition isn't in #766, and this unit doesn't repair it. [A second probe](probes/webkit-gap-transition.browser.test.ts.txt) has [the readings](checks/webkit-gap-transition.txt): replacing the sections' anchor functions by lengths doesn't bring the transition back. The cause isn't found, and Safari isn't read.
+The missing transition is [#823](https://github.com/ausginer/material-x/issues/823), which has its cause, and this unit doesn't repair it. [A second probe](probes/webkit-gap-transition.browser.test.ts.txt) has [the first readings](checks/webkit-gap-transition.txt) of it. Their case without anchor functions still has the functions in the logical insets that it overrides, so it doesn't clear them as the cause.
