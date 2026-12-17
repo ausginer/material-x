@@ -131,6 +131,15 @@ Done on 2026-12-16, from `91625f5e3`. The plan's [ruling](site-home-plan.md#ruli
 
 **For S3's tile, and not changed here:** a tile is 8px taller than its card, so the rows of tiles look 20px apart and the columns 12px. `.tile` has three grid rows with gaps of 4px, and the card's box fills the first alone. `/components/` draws the same.
 
+## The recolour bar at 320px
+
+Done on 2026-12-17, as the plan's [ruling](site-home-plan.md#ruling-on-the-recolour-bar-at-320px-2026-12-17) says, after a merge of `origin/main` at `634b369b1` with no conflict. Below 360px, `picker/controls.styles.css` gives the variants' buttons 8px of space on each side of their label, in the bar and in the popover. No script, markup or row changed.
+
+- **HM10 passed in the three engines with the rule,** 24 rows of 24. With the rule removed, it failed in each engine at 320px on Home, and the other 21 rows passed.
+- **In Chromium,** `home`, `picker`, `code-card` and `components.node.test.ts` passed whole, 242 rows. At 320px the buttons are 233px together and end 15px inside the bar's padding. At 360px they have their default spaces.
+
+The readings are in [`bar-320-rule.txt`](checks/bar-320-rule.txt).
+
 ## Rows
 
 On 2026-12-16, with the tiles, Chromium's suite passed whole in its first run: 596 rows in 17 files ([output](checks/tiles-and-dark-switch.txt)). `verify` [run 49880963522](https://github.com/ausginer/material-x/actions/runs/49880963522) on `226df8810`, the last commit that changes code, passed in the three engines. On the merge without them, 587 of 588 passed, and the other was PL-7's serialization at its limit.

@@ -15,6 +15,18 @@
 }
 
 /*
+ * The narrowest windows leave Home's bar too little room for the three
+ * variants' buttons with their default spaces of 16px, because a button's label
+ * stays on one line.
+ */
+@media (width < 360px) {
+  .controls mx-switch-button {
+    --md-button-leading-space: 8px;
+    --md-button-trailing-space: 8px;
+  }
+}
+
+/*
  * A swatch is its label, which isn't clipped and draws the focus ring. The
  * radio covers it and is transparent. The shape is clipped, and draws the
  * seed and the state layer (`repo:RD-110` property 5).
