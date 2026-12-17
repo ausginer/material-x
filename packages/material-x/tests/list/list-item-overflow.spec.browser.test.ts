@@ -378,6 +378,23 @@ describe.each(SETTINGS)('$tag texts in $direction', ({ tag, direction }) => {
     },
   );
 
+  it('should keep the width of a control of 200 px in actions, inside the item', async () => {
+    const item = await createItem(
+      tag,
+      direction,
+      'Label<button slot="actions" style="inline-size: 200px">Send</button>',
+    );
+    const control = childrenOf(item, 'actions')[0]!.getBoundingClientRect();
+    const outer = item.element.getBoundingClientRect();
+
+    expect({
+      width: control.width,
+      isInside:
+        control.left >= outer.left - SUBPIXEL &&
+        control.right <= outer.right + SUBPIXEL,
+    }).toEqual({ width: 200, isInside: true });
+  });
+
   it('should keep a fixed child wider than half of the item in it', async () => {
     expect(
       past(await createItem(tag, direction, `Label${FIXED_200}`)),

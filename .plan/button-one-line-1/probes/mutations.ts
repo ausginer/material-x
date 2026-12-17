@@ -70,6 +70,7 @@ function run(): Promise<string> {
         '--project',
         'spec',
         'tests/button/button-label-breaks.browser.test.ts',
+        'tests/button/icon-button-width.browser.test.ts',
         'tests/list/list-item-overflow.spec.browser.test.ts',
       ],
       {
