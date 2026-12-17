@@ -1,0 +1,9 @@
+import {execFileSync} from 'node:child_process';
+import {createRequire} from 'node:module';
+const ts=createRequire('/workspaces/worktrees/f/package.json')('typescript');
+const show=(c,f)=>execFileSync('git',['show',c+':'+f],{cwd:'/workspaces/worktrees/f',encoding:'utf8'});
+const calls=(src)=>{const sf=ts.createSourceFile('a.ts',src,99,true);const out=[];const norm=(n)=>{const s=[];const w=(x)=>{const c=x.getChildren(sf);if(!c.length){const t=x.getText(sf);if(t)s.push(t)}else c.forEach(w)};w(n);return s.join(' ').replace(/ , (?=[)\]}])/g,' ')};
+const v=(n)=>{if(ts.isCallExpression(n)&&n.expression.getText(sf)==='it'){const a=n.arguments;out.push([norm(a[0]),a.length===3?norm(a[1]):'-',norm(a[a.length-1])])}ts.forEachChild(n,v)};v(sf);return out};
+for(const f of ['packages/site/tests/snapshot.node.test.ts','packages/site/tests/rows/spec-page.node.test.ts']){const a=calls(show('c71a1d9f7',f)),b=calls(show('3b2ef0e34',f));
+console.log(f,a.length,b.length,'titles and bodies equal:',a.every((x,i)=>x[0]===b[i]?.[0]&&x[2]===b[i]?.[2])&&a.length===b.length);
+b.forEach((x,i)=>{if(x[1]!==a[i][1])console.log('  options',a[i][1],'->',x[1],x[0].slice(0,90))})}
