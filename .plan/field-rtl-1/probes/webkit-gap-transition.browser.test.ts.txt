@@ -1,0 +1,39 @@
+// Probe for #766's property 3: which transitions an outlined field runs when it gets a value, with the outline's styles as shipped and with
+// the anchor functions of its sections replaced by lengths. Readings: ../checks/webkit-gap-transition.txt.
+// Run: copy to packages/material-x/tests/text-field/webkit-gap-transition.browser.test.ts, then, in packages/material-x:
+// MX_TEST_ENGINES=webkit aube exec just test tests/text-field/webkit-gap-transition.browser.test.ts
+// It writes webkit-gap-transition.<engine>.txt in packages/material-x.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/text-field/text-field.ts';
+import { nextFrame } from '../browser.ts';
+
+const SHEETS = {
+  'as shipped': '',
+  'no anchor functions': '.notched-outline > :nth-child(2) { inset: 0 auto 0 16px !important; inline-size: 40px !important; } .notched-outline > :last-child { inset: 0 0 0 56px !important; }',
+};
+
+it('should read', async () => {
+  const lines = ['== ' + server.browser + ' ' + navigator.userAgent];
+  for (const [name, css] of Object.entries(SHEETS)) {
+    for (const dir of ['ltr', 'rtl']) {
+      const field = document.createElement('mx-text-field') as any;
+      field.setAttribute('outlined', '');
+      field.dir = dir;
+      field.innerHTML = '<span slot="label">Label</span>';
+      const sheet = new CSSStyleSheet();
+      sheet.replaceSync(css);
+      field.shadowRoot.adoptedStyleSheets.push(sheet);
+      document.body.append(field);
+      await nextFrame();
+      await nextFrame();
+      const gap = field.shadowRoot.querySelector('.notched-outline').children[1];
+      const read = (): string => getComputedStyle(gap, '::before').transform;
+      const rest = read();
+      field.value = 'Apple';
+      const transitions = field.shadowRoot.getAnimations().map((animation: any) => animation.transitionProperty + (animation.effect.pseudoElement ?? ''));
+      lines.push(name + ', ' + dir + ': duration ' + getComputedStyle(gap, '::before').transitionDuration + ', transform at rest ' + rest + ', at once after the value ' + read() + ', transitions ' + transitions.join(' '));
+    }
+  }
+  await commands.writeFile('webkit-gap-transition.' + server.browser + '.txt', lines.join('\n') + '\n');
+});

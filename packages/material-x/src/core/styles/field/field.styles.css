@@ -317,6 +317,12 @@ slot:has-slotted {
   }
 }
 
+/* The label scales toward its inline start, and `transform-origin` has no
+ * logical keyword. */
+:host(:dir(rtl)) .label :has-slotted {
+  transform-origin: bottom right;
+}
+
 :host(:state(populated)),
 :host(:focus-within) {
   .prefix,
