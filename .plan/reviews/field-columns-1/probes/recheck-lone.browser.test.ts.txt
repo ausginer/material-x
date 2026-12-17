@@ -1,0 +1,29 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import { nextPaint } from './browser.ts';
+
+// The recheck's probe of one text alone in its row. Ran as packages/material-x/tests/zz-lone.browser.test.ts, with
+// __SRC__ as 'head' (46ed0e4fc) or 'before' (69d081abc).
+const BOX = 'style="display:inline-block;width:24px;height:24px"';
+const EXTRA: Record<string, string> = { plain: '', 'leading icon': '<span slot="lead" ' + BOX + '></span>', prefix: '<span slot="prefix">USD</span>', suffix: '<span slot="suffix">kg</span>', 'trailing icon': '<span slot="trail" ' + BOX + '></span>' };
+const LONG = 'Use the address that you gave us in your first letter';
+const round = (x: number) => Math.round(x * 100) / 100;
+it('one text alone', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const lines: string[] = [];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field']) for (const variant of ['', 'outlined']) for (const slot of ['support', 'counter']) for (const [extra, html] of Object.entries(EXTRA)) {
+    document.body.innerHTML = Array.from({ length: 201 }, (_, i) => '<' + tag + ' ' + variant + ' style="width:' + (200 + i) + 'px"><span slot="label">Name</span><span slot="' + slot + '">' + LONG + '</span>' + html + '</' + tag + '>').join('');
+    await nextPaint(); await nextPaint();
+    const out: string[] = [];
+    let fewest = '';
+    [...document.querySelectorAll<HTMLElement>(tag)].forEach((e, i) => {
+      const h = e.getBoundingClientRect(); const b = e.querySelector('[slot=' + slot + ']')!.getBoundingClientRect();
+      fewest += Math.round((h.height - 60) / 16);
+      if (i === 100) out.push(round(b.left - h.left) + ' to ' + round(b.right - h.left) + ', element ' + round(h.height) + ' high');
+    });
+    lines.push([tag, variant || 'filled', slot + ' alone', extra].join(' ') + ': at 300px ' + out[0] + '; lines at 200 to 400px: ' + fewest.replace(/(.)\1*/g, (m, d) => d + 'x' + m.length + ' '));
+  }
+  await commands.writeFile('zz-out/lone-__SRC__-' + server.browser + '.txt', lines.join('\n') + '\n');
+}, 600000);

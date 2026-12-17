@@ -1,0 +1,97 @@
+probes/content-width.browser.test.ts.txt, read by probes/content-width-read.node.ts.txt, on 2026-12-17, for the ruling on an element sized by its content.
+"before" is packages/material-x/src at 69d081abc, and "after" is at 6b1084fb8. Playwright's Chromium, Firefox and WebKit. Widths are in px.
+Modes: fit takes its width from its content in 1000px and fit100 in 100px, flexp stands beside a paragraph in a flex row of 600px, min is as narrow as the content allows, and w300 and w200 have that width.
+
+== chromium
+  before, in 1000px, with a text and a value, 2112: the width isn't the wider of the width without the value and the width without the texts: 1318; a value that needs less room than the texts widens the element: 943
+  before, fit100: a text without the long word ends past the element: 0 of 2208, by at most 0px; narrower than with neither text: 0 of 2816
+  before, flexp: a text without the long word ends past the element: 0 of 2208, by at most 0px; narrower than with neither text: 0 of 2816
+  before, min: a text without the long word ends past the element: 0 of 2208, by at most 0px; narrower than with neither text: 0 of 2816
+  after, in 1000px, with a text and a value, 2112: the width isn't the wider of the width without the value and the width without the texts: 0; a value that needs less room than the texts widens the element: 0
+  after, fit100: a text without the long word ends past the element: 960 of 2208, by at most 38px; narrower than with neither text: 0 of 2816
+  after, flexp: a text without the long word ends past the element: 1340 of 2208, by at most 91px; narrower than with neither text: 0 of 2816
+  after, min: a text without the long word ends past the element: 1600 of 2208, by at most 106px; narrower than with neither text: 0 of 2816
+  fit100, with a text, 2816: after is higher 484, of which mx-multiline-text-field 468; lower 316
+  flexp, with a text, 2816: after is higher 878, of which mx-multiline-text-field 838; lower 191
+  w200, with a text, 2816: after is higher 108, of which mx-multiline-text-field 92; lower 528
+  w300, with a text, 2816: after is higher 0, of which mx-multiline-text-field 0; lower 160
+  mx-text-field filled, "At least 8 characters"
+    before: no value 150.77, "Ann" 165.08, long value 375.05, long value without the text 375.05; beside a paragraph 92.61, without the text 32
+    after: no value 150.27, "Ann" 150.27, long value 375.05, long value without the text 375.05; beside a paragraph 33.48, without the text 32
+  mx-text-field outlined, "At least 8 characters"
+    before: no value 150.77, "Ann" 165.08, long value 419.69, long value without the text 375.05; beside a paragraph 92.61, without the text 32
+    after: no value 150.27, "Ann" 150.27, long value 375.05, long value without the text 375.05; beside a paragraph 33.48, without the text 32
+  mx-multiline-text-field filled, "At least 8 characters"
+    before: no value 150.77, "Ann" 165.08, long value 375.05, long value without the text 375.05; beside a paragraph 92.61, without the text 32
+    after: no value 150.27, "Ann" 150.27, long value 375.05, long value without the text 375.05; beside a paragraph 33.48, without the text 32
+  mx-multiline-text-field outlined, "At least 8 characters"
+    before: no value 150.77, "Ann" 165.08, long value 419.69, long value without the text 375.05; beside a paragraph 92.61, without the text 32
+    after: no value 150.27, "Ann" 150.27, long value 375.05, long value without the text 375.05; beside a paragraph 33.48, without the text 32
+  mx-select filled, "At least 8 characters"
+    before: no value 186.27, "Ann" 201.08, long value 411.05, long value without the text 411.05; beside a paragraph 128.61, without the text 68
+    after: no value 150.27, "Ann" 150.27, long value 411.05, long value without the text 411.05; beside a paragraph 68, without the text 68
+  mx-select outlined, "At least 8 characters"
+    before: no value 186.27, "Ann" 201.08, long value 455.69, long value without the text 411.05; beside a paragraph 128.61, without the text 68
+    after: no value 150.27, "Ann" 150.27, long value 411.05, long value without the text 411.05; beside a paragraph 68, without the text 68
+== firefox
+  before, in 1000px, with a text and a value, 2112: the width isn't the wider of the width without the value and the width without the texts: 1318; a value that needs less room than the texts widens the element: 943
+  before, fit100: a text without the long word ends past the element: 0 of 2208, by at most 0px; narrower than with neither text: 0 of 2816
+  before, flexp: a text without the long word ends past the element: 0 of 2208, by at most 0px; narrower than with neither text: 0 of 2816
+  before, min: a text without the long word ends past the element: 0 of 2208, by at most 0px; narrower than with neither text: 0 of 2816
+  after, in 1000px, with a text and a value, 2112: the width isn't the wider of the width without the value and the width without the texts: 0; a value that needs less room than the texts widens the element: 0
+  after, fit100: a text without the long word ends past the element: 704 of 2208, by at most 38px; narrower than with neither text: 64 of 2816
+  after, flexp: a text without the long word ends past the element: 932 of 2208, by at most 91px; narrower than with neither text: 72 of 2816
+  after, min: a text without the long word ends past the element: 1040 of 2208, by at most 106px; narrower than with neither text: 72 of 2816
+  fit100, with a text, 2816: after is higher 503, of which mx-multiline-text-field 421; lower 245
+  flexp, with a text, 2816: after is higher 726, of which mx-multiline-text-field 633; lower 178
+  w200, with a text, 2816: after is higher 108, of which mx-multiline-text-field 92; lower 528
+  w300, with a text, 2816: after is higher 0, of which mx-multiline-text-field 0; lower 160
+  mx-text-field filled, "At least 8 characters"
+    before: no value 150.37, "Ann" 165.17, long value 375.03, long value without the text 375.03; beside a paragraph 92.65, without the text 32
+    after: no value 150.37, "Ann" 150.37, long value 375.03, long value without the text 375.03; beside a paragraph 33.78, without the text 32
+  mx-text-field outlined, "At least 8 characters"
+    before: no value 150.37, "Ann" 165.17, long value 419.67, long value without the text 375.03; beside a paragraph 92.65, without the text 76.63
+    after: no value 150.37, "Ann" 150.37, long value 375.03, long value without the text 375.03; beside a paragraph 76.63, without the text 76.63
+  mx-multiline-text-field filled, "At least 8 characters"
+    before: no value 150.37, "Ann" 165.17, long value 375.03, long value without the text 375.03; beside a paragraph 92.65, without the text 32
+    after: no value 150.37, "Ann" 150.37, long value 375.03, long value without the text 375.03; beside a paragraph 33.78, without the text 32
+  mx-multiline-text-field outlined, "At least 8 characters"
+    before: no value 150.37, "Ann" 165.17, long value 419.67, long value without the text 375.03; beside a paragraph 92.65, without the text 76.63
+    after: no value 150.37, "Ann" 150.37, long value 375.03, long value without the text 375.03; beside a paragraph 76.63, without the text 76.63
+  mx-select filled, "At least 8 characters"
+    before: no value 186.37, "Ann" 201.17, long value 411.03, long value without the text 411.03; beside a paragraph 128.65, without the text 68
+    after: no value 150.37, "Ann" 150.37, long value 411.03, long value without the text 411.03; beside a paragraph 68, without the text 68
+  mx-select outlined, "At least 8 characters"
+    before: no value 186.37, "Ann" 201.17, long value 455.67, long value without the text 411.03; beside a paragraph 128.65, without the text 112.63
+    after: no value 150.37, "Ann" 150.37, long value 411.03, long value without the text 411.03; beside a paragraph 112.63, without the text 112.63
+== webkit
+  before, in 1000px, with a text and a value, 2112: the width isn't the wider of the width without the value and the width without the texts: 1318; a value that needs less room than the texts widens the element: 943
+  before, fit100: a text without the long word ends past the element: 0 of 2208, by at most 0px; narrower than with neither text: 0 of 2816
+  before, flexp: a text without the long word ends past the element: 0 of 2208, by at most 0px; narrower than with neither text: 0 of 2816
+  before, min: a text without the long word ends past the element: 0 of 2208, by at most 0px; narrower than with neither text: 0 of 2816
+  after, in 1000px, with a text and a value, 2112: the width isn't the wider of the width without the value and the width without the texts: 0; a value that needs less room than the texts widens the element: 0
+  after, fit100: a text without the long word ends past the element: 960 of 2208, by at most 38px; narrower than with neither text: 0 of 2816
+  after, flexp: a text without the long word ends past the element: 1326 of 2208, by at most 91px; narrower than with neither text: 0 of 2816
+  after, min: a text without the long word ends past the element: 1600 of 2208, by at most 106px; narrower than with neither text: 0 of 2816
+  fit100, with a text, 2816: after is higher 484, of which mx-multiline-text-field 468; lower 316
+  flexp, with a text, 2816: after is higher 883, of which mx-multiline-text-field 841; lower 189
+  w200, with a text, 2816: after is higher 108, of which mx-multiline-text-field 92; lower 528
+  w300, with a text, 2816: after is higher 0, of which mx-multiline-text-field 0; lower 160
+  mx-text-field filled, "At least 8 characters"
+    before: no value 150.77, "Ann" 165.08, long value 375.05, long value without the text 375.05; beside a paragraph 92.61, without the text 32
+    after: no value 150.27, "Ann" 150.27, long value 375.05, long value without the text 375.05; beside a paragraph 33.78, without the text 32
+  mx-text-field outlined, "At least 8 characters"
+    before: no value 150.77, "Ann" 165.08, long value 419.69, long value without the text 375.05; beside a paragraph 92.61, without the text 32
+    after: no value 150.27, "Ann" 150.27, long value 375.05, long value without the text 375.05; beside a paragraph 33.78, without the text 32
+  mx-multiline-text-field filled, "At least 8 characters"
+    before: no value 150.77, "Ann" 165.08, long value 375.05, long value without the text 375.05; beside a paragraph 92.61, without the text 32
+    after: no value 150.27, "Ann" 150.27, long value 375.05, long value without the text 375.05; beside a paragraph 33.78, without the text 32
+  mx-multiline-text-field outlined, "At least 8 characters"
+    before: no value 150.77, "Ann" 165.08, long value 419.69, long value without the text 375.05; beside a paragraph 92.61, without the text 32
+    after: no value 150.27, "Ann" 150.27, long value 375.05, long value without the text 375.05; beside a paragraph 33.78, without the text 32
+  mx-select filled, "At least 8 characters"
+    before: no value 186.27, "Ann" 201.08, long value 411.05, long value without the text 411.05; beside a paragraph 128.61, without the text 68
+    after: no value 150.27, "Ann" 150.27, long value 411.05, long value without the text 411.05; beside a paragraph 68, without the text 68
+  mx-select outlined, "At least 8 characters"
+    before: no value 186.27, "Ann" 201.08, long value 455.69, long value without the text 411.05; beside a paragraph 128.61, without the text 68
+    after: no value 150.27, "Ann" 150.27, long value 411.05, long value without the text 411.05; beside a paragraph 68, without the text 68

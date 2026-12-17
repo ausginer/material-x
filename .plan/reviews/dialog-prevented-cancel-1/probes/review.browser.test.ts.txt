@@ -1,0 +1,116 @@
+// Probe of the feature proof of #842. Copy to packages/material-x/tests/dialog/zz-review.browser.test.ts, and in
+// packages/material-x run MX_TEST_ENGINES=<engine> aube exec just test --reporter=verbose tests/dialog/zz-review.browser.test.ts
+import { createElement } from 'react';
+import { createRoot } from 'react-dom/client';
+import { afterEach, expect, it } from 'vitest';
+import { userEvent } from 'vitest/browser';
+import page from '../../src/dialog/dialog.mdx?raw';
+import { UnsavedChanges } from '../../src/dialog/dialog.stories.tsx';
+import type Dialog from '../../src/dialog/dialog.ts';
+import { nextFrame } from '../browser.ts';
+import { createDialog } from './dialog.fixtures.ts';
+
+let unmount = () => {};
+afterEach(() => {
+  unmount();
+  document.body.replaceChildren();
+});
+
+async function mountStory() {
+  const container = document.createElement('div');
+  document.body.append(container);
+  const root = createRoot(container);
+  root.render(createElement(UnsavedChanges));
+  unmount = () => root.unmount();
+  await expect.poll(() => container.querySelectorAll('mx-dialog').length).toBe(2);
+  const [form, question] = container.querySelectorAll<Dialog>('mx-dialog');
+  const open = async () => {
+    await userEvent.click(container.querySelector('mx-button')!);
+    await nextFrame();
+  };
+  const type = async () => {
+    await userEvent.click(form!.querySelector('mx-text-field')!);
+    await userEvent.keyboard('a');
+  };
+  return { form: form!, question: question!, open, type };
+}
+
+const press = async () => {
+  await userEvent.keyboard('{Escape}');
+  await nextFrame();
+};
+
+async function pressUntilShut(form: Dialog): Promise<number> {
+  let presses = 0;
+  while (form.open && presses < 60) {
+    await press();
+    presses += 1;
+  }
+  return presses;
+}
+
+const action = (dialog: Dialog, text: string) =>
+  [...dialog.querySelectorAll<HTMLElement>('mx-button')].find((b) => b.textContent!.trim() === text)!;
+
+it('story, property 2: no question is left open once Escape has closed the form', async () => {
+  const { form, question, open, type } = await mountStory();
+  await open();
+  await type();
+  const presses = await pressUntilShut(form);
+  console.log('PROBE story closed at press', presses);
+  expect([form.open, question.open]).toEqual([false, false]);
+});
+
+it('story, property 3: opened again after Escape closed it, the first Escape opens the question', async () => {
+  const { form, question, open, type } = await mountStory();
+  await open();
+  await type();
+  await pressUntilShut(form);
+  if (question.open) question.close();
+  await open();
+  await press();
+  expect([form.open, question.open]).toEqual([true, true]);
+});
+
+it.each(['Save', 'Discard'])('story, property 3: %s ends the edits', async (answer) => {
+  const { form, question, open, type } = await mountStory();
+  await open();
+  await type();
+  if (answer === 'Discard') {
+    await press();
+    expect(question.open).toBe(true);
+    await userEvent.click(action(question, answer));
+  } else {
+    await userEvent.click(action(form, answer));
+  }
+  await nextFrame();
+  expect([form.open, question.open]).toEqual([false, false]);
+  await open();
+  await press();
+  expect([form.open, question.open]).toEqual([false, false]);
+});
+
+it('the page: the code of unsavedSnippet leaves no question open and keeps the edits', async () => {
+  const code = /export const unsavedSnippet = `([^`]*)`/u.exec(page)![1]!;
+  const form = document.createElement('form');
+  const field = document.createElement('input');
+  form.append(field);
+  const dialog = await createDialog({ layout: 'full-screen', content: form });
+  const confirm = await createDialog();
+  const kept: string[] = [];
+  const marked = code.replace(/(\/\/ Closed without an answer.*)/u, '$1\n kept.push(form.elements[0].value);');
+  expect(marked).not.toBe(code);
+  new Function('form', 'dialog', 'confirm', 'kept', marked)(form, dialog.host, confirm.host, kept);
+  dialog.opener.addEventListener('click', () => dialog.host.showModal());
+  await userEvent.click(dialog.opener);
+  await nextFrame();
+  await userEvent.click(field);
+  await userEvent.keyboard('a');
+  let asked = 0;
+  for (let i = 0; i < 60 && dialog.host.open; i += 1) {
+    await press();
+    asked += confirm.host.open ? 1 : 0;
+  }
+  console.log('PROBE snippet asked', asked, 'times');
+  expect([dialog.host.open, confirm.host.open, asked > 0, kept]).toEqual([false, false, true, ['a']]);
+});

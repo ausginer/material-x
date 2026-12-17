@@ -1815,6 +1815,214 @@ describe('mx-select outlined label and notch (#748)', () => {
   });
 });
 
+describe.each(['filled', 'outlined'])(
+  'mx-select %s supporting row (#784)',
+  (variant) => {
+    /** One word that has no break opportunity, so no column narrows it. */
+    const LONG_WORD = 'Zugangsberechtigungsnachweis';
+
+    type SupportedInit = SelectInit &
+      Readonly<{ support?: string; hasIcon?: boolean; inlineSize?: string }>;
+
+    function createSupported({
+      support,
+      hasIcon = false,
+      inlineSize = '300px',
+      ...init
+    }: SupportedInit): Select {
+      const select = createSelect(init);
+      select.toggleAttribute('outlined', variant === 'outlined');
+      select.style.inlineSize = inlineSize;
+
+      if (support) {
+        const element = document.createElement('span');
+        element.slot = 'support';
+        element.textContent = support;
+        select.append(element);
+      }
+
+      if (hasIcon) {
+        const icon = document.createElement('span');
+        icon.slot = 'lead';
+        icon.style.cssText =
+          'display: inline-block; inline-size: 24px; block-size: 24px;';
+        select.append(icon);
+      }
+
+      return select;
+    }
+
+    /** A container that has room for a select that takes its width from its content. */
+    function createRoomyParent(): HTMLElement {
+      const parent = document.createElement('div');
+      parent.style.cssText =
+        'display: flex; align-items: start; inline-size: 1000px;';
+      document.body.append(parent);
+      return parent;
+    }
+
+    function getSlotted(select: Select, slot: string): DOMRect {
+      return select.querySelector(`[slot=${slot}]`)!.getBoundingClientRect();
+    }
+
+    it('should lay out the supporting text alike without a value and with one longer than the select', async () => {
+      const value = 'Ann Smith-Jones of the Northern Department';
+      const texts = [undefined, value].map((selected) =>
+        createSupported({
+          options: [value],
+          value: selected,
+          support: 'At least 8 characters',
+          inlineSize: '200px',
+        }),
+      );
+      await nextPaint();
+
+      const [empty, populated] = texts.map((select) => {
+        const { left } = select.getBoundingClientRect();
+        const text = getSlotted(select, 'support');
+
+        return [text.left - left, text.right - left, text.height];
+      });
+
+      for (const [index, place] of populated!.entries()) {
+        expect(place).toBeCloseTo(empty![index]!, 1);
+      }
+    });
+
+    it.each([
+      ['without a value', undefined],
+      ['with a value', 'Apple'],
+    ])(
+      'should keep the label, the icon and the value in place beside a supporting text, %s',
+      async (_, value) => {
+        const [plain, supported] = [undefined, LONG_WORD].map((support) =>
+          createSupported({ value, support, hasIcon: true }),
+        );
+        await nextPaint();
+
+        // The value's cell ends where the gap before the arrow starts.
+        const [expected, actual] = [plain!, supported!].map((select) => {
+          const { left } = select.getBoundingClientRect();
+
+          return [
+            getSlotted(select, 'label'),
+            getSlotted(select, 'lead'),
+            fieldOf(select).getBoundingClientRect(),
+          ].flatMap((box) => [box.left - left, box.right - left]);
+        });
+
+        for (const [index, place] of actual!.entries()) {
+          expect(place).toBeCloseTo(expected![index]!, 1);
+        }
+      },
+    );
+
+    it('should keep the supporting text on one line when its content gives its width', async () => {
+      const support = 'A supporting text of some words';
+      const wide = createSupported({ support, inlineSize: '1000px' });
+      const sized = createSupported({
+        support,
+        inlineSize: 'auto',
+        parent: createRoomyParent(),
+      });
+      await nextPaint();
+
+      expect(sized.getBoundingClientRect().width).toBeLessThan(500);
+      expect(sized.getBoundingClientRect().height).toBeCloseTo(
+        wide.getBoundingClientRect().height,
+        1,
+      );
+    });
+
+    it('should be as wide with a value shorter than its supporting text as without one when its content gives its width', async () => {
+      const [empty, populated] = [undefined, 'Ann'].map((value) =>
+        createSupported({
+          options: ['Ann'],
+          value,
+          label: 'Name',
+          support: 'At least 8 characters',
+          inlineSize: 'auto',
+          parent: createRoomyParent(),
+        }),
+      );
+      await nextPaint();
+
+      expect(populated!.getBoundingClientRect().width).toBeCloseTo(
+        empty!.getBoundingClientRect().width,
+        1,
+      );
+    });
+
+    it('should be as wide with a supporting text shorter than its value as without one when its content gives its width', async () => {
+      const value = 'Ann Smith-Jones of the Northern Department';
+      const [plain, supported] = [undefined, 'At least 8 characters'].map(
+        (support) =>
+          createSupported({
+            options: [value],
+            value,
+            label: 'Name',
+            support,
+            inlineSize: 'auto',
+            parent: createRoomyParent(),
+          }),
+      );
+      await nextPaint();
+
+      expect(supported!.getBoundingClientRect().width).toBeCloseTo(
+        plain!.getBoundingClientRect().width,
+        1,
+      );
+    });
+
+    it('should have the box of the supporting text reach both edges of the select', async () => {
+      const select = createSupported({ support: 'Supporting text' });
+      await nextPaint();
+
+      const box = select.getBoundingClientRect();
+      const part = select
+        .shadowRoot!.querySelector('[part=support]')!
+        .getBoundingClientRect();
+
+      expect(part.left - box.left).toBeCloseTo(0, 1);
+      expect(box.right - part.right).toBeCloseTo(0, 1);
+    });
+
+    it.each([0, 40])(
+      "should start the supporting text at a page's inline-start padding of %ipx on its part",
+      async (padding) => {
+        const style = document.createElement('style');
+        style.textContent = `mx-select::part(support) { padding-inline-start: ${padding}px }`;
+        document.body.append(style);
+        const select = createSupported({ support: 'Supporting text' });
+        await nextPaint();
+
+        expect(
+          getSlotted(select, 'support').left -
+            select.getBoundingClientRect().left,
+        ).toBeCloseTo(padding, 1);
+      },
+    );
+
+    it.runIf(variant === 'outlined')(
+      'should have room for the label at rest beside a leading icon and a supporting text when its content gives its width',
+      async () => {
+        const select = createSupported({
+          label: 'A label that is as long as the whole field and then some',
+          support: LONG_WORD,
+          hasIcon: true,
+          inlineSize: 'auto',
+          parent: createRoomyParent(),
+        });
+        await nextPaint();
+
+        expect(getSlotted(select, 'label').right).toBeLessThanOrEqual(
+          fieldOf(select).getBoundingClientRect().right + 0.5,
+        );
+      },
+    );
+  },
+);
+
 /** Records the errors that listeners report while `run` runs. */
 function recordErrors(run: () => void): unknown[] {
   const errors: unknown[] = [];

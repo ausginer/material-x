@@ -1,0 +1,46 @@
+// Reads the six files of content-width.browser.test.ts.txt, rows-<before|after>-<engine>.json, from the directory given.
+import { readFile } from 'node:fs/promises';
+
+const dir = process.argv[2];
+type Box = [left: number, right: number, top: number, height: number] | null;
+type Key = [label: string, support: string, counter: string, value: string];
+type Row = { tag: string; variant: string; mode: string; extra: string; k: Key; w: number; h: number; support: Box; counter: Box };
+const LONG_VALUE = 'Ann Smith-Jones of the Northern Department';
+const LONG_WORD = 'Zugangsberechtigungsnachweis';
+const TEXT = 'At least 8 characters';
+const id = (r: Pick<Row, 'tag' | 'variant' | 'mode' | 'extra'>, k: Key) => [r.tag, r.variant, r.mode, r.extra, ...k].join('|');
+
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  console.log(`== ${engine}`);
+  const read: Record<string, Map<string, Row>> = {};
+  for (const when of ['before', 'after']) {
+    const rows: Row[] = JSON.parse(await readFile(`${dir}/rows-${when}-${engine}.json`, 'utf8'));
+    read[when] = new Map(rows.map((r) => [id(r, r.k), r]));
+  }
+  for (const [when, by] of Object.entries(read)) {
+    const texted = [...by.values()].filter((r) => r.k[1] || r.k[2]);
+    const bare = (r: Row) => by.get(id(r, [r.k[0], '', '', r.k[3]]))!;
+    const empty = (r: Row) => by.get(id(r, [r.k[0], r.k[1], r.k[2], '']))!;
+    const typed = texted.filter((r) => r.mode === 'fit' && r.k[3]);
+    const off = typed.filter((r) => Math.abs(r.w - Math.max(bare(r).w, empty(r).w)) > 0.6);
+    const grown = typed.filter((r) => bare(r).w <= empty(r).w && r.w > empty(r).w + 0.6);
+    console.log(`  ${when}, in 1000px, with a text and a value, ${typed.length}: the width isn't the wider of the width without the value and the width without the texts: ${off.length}; a value that needs less room than the texts widens the element: ${grown.length}`);
+    for (const mode of ['fit100', 'flexp', 'min']) {
+      const words = texted.filter((r) => r.mode === mode && r.k[1] !== LONG_WORD);
+      const past = words.map((r) => Math.max(...[r.support, r.counter].map((t) => (t ? t[1] - r.w : 0)))).filter((x) => x > 1);
+      const all = texted.filter((r) => r.mode === mode);
+      console.log(`  ${when}, ${mode}: a text without the long word ends past the element: ${past.length} of ${words.length}, by at most ${Math.round(Math.max(0, ...past))}px; narrower than with neither text: ${all.filter((r) => r.w < bare(r).w - 1).length} of ${all.length}`);
+    }
+  }
+  for (const mode of ['fit100', 'flexp', 'w200', 'w300']) {
+    const pairs = [...read['before']!.entries()].filter(([, r]) => r.mode === mode && (r.k[1] || r.k[2])).map(([key, b]) => [b, read['after']!.get(key)!] as const);
+    const higher = pairs.filter(([b, a]) => a.h > b.h + 1);
+    const multiline = higher.filter(([b]) => b.tag === 'mx-multiline-text-field').length;
+    console.log(`  ${mode}, with a text, ${pairs.length}: after is higher ${higher.length}, of which mx-multiline-text-field ${multiline}; lower ${pairs.filter(([b, a]) => a.h < b.h - 1).length}`);
+  }
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) for (const variant of ['filled', 'outlined']) {
+    const width = (when: string, mode: string, text: string, value: string) => read[when]!.get(id({ tag, variant, mode, extra: '' }, ['Name', text, '', value]))!.w;
+    const line = (when: string) => `${when}: no value ${width(when, 'fit', TEXT, '')}, "Ann" ${width(when, 'fit', TEXT, 'Ann')}, long value ${width(when, 'fit', TEXT, LONG_VALUE)}, long value without the text ${width(when, 'fit', '', LONG_VALUE)}; beside a paragraph ${width(when, 'flexp', TEXT, '')}, without the text ${width(when, 'flexp', '', '')}`;
+    console.log(`  ${tag} ${variant}, "${TEXT}"\n    ${line('before')}\n    ${line('after')}`);
+  }
+}
