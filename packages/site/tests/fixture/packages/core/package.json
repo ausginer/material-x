@@ -1,0 +1,9 @@
+{
+  "name": "@ydinjs/core",
+  "version": "1.2.3",
+  "exports": {
+    "./element.js": {
+      "default": "./element.mjs"
+    }
+  }
+}

@@ -1,0 +1,58 @@
+/*
+ * Saved as text. To run it, copy it beside this file without ".txt".
+ * The popover's pixels with the rule and without it, each on a fresh page at
+ * the width, with a second load of the same build as the control. From
+ * packages/site: SITE_ENGINE=<engine> node
+ * ../../.plan/reviews/site-home-1/probes/recheck-3-popover-pixels.ts <dist with the rule> <dist without it>
+ */
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+import { ENGINE, launchBrowser, openPage, waitForChrome } from '../../../../packages/site/tests/support/site.ts';
+
+const [rule, noRule] = process.argv.slice(2);
+const browser = await launchBrowser();
+const shoot = async (dist: string, width: number, from: number) => {
+  const server = await serveSite(dist);
+  const { origin } = new URL(server.url);
+  const page = await openPage(browser, { viewport: { width: from, height: 900 }, colorScheme: 'light', reducedMotion: 'reduce' });
+  await page.route('**/*', async (route) => { await (new URL(route.request().url()).origin === origin ? route.continue() : route.abort()).catch(() => {}); });
+  await page.goto(server.url);
+  await waitForChrome(page);
+  await page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() => document.querySelector('#picker:popover-open .controls mx-switch:defined'));
+  await page.mouse.move(0, 890);
+  await page.waitForTimeout(600);
+  if (from !== width) { await page.setViewportSize({ width, height: 900 }); await page.waitForTimeout(600); }
+  const image = (await page.locator('#picker').screenshot({ animations: 'disabled' })).toString('base64');
+  await page.context().close();
+  await server.close();
+  return image;
+};
+const blank = await openPage(browser);
+const compare = (a: string, b: string) => blank.evaluate(async ([one, two]) => {
+  const pixels = async (data: string) => {
+    const image = new Image();
+    image.src = 'data:image/png;base64,' + data;
+    await image.decode();
+    const canvas = new OffscreenCanvas(image.width, image.height);
+    const context = canvas.getContext('2d')!;
+    context.drawImage(image, 0, 0);
+    return context.getImageData(0, 0, image.width, image.height);
+  };
+  const [p, q] = [await pixels(one!), await pixels(two!)];
+  if (p.width !== q.width || p.height !== q.height) return 'sizes differ';
+  let count = 0; let most = 0; let box = [1e9, 1e9, -1, -1];
+  for (let i = 0; i < p.data.length; i += 4) {
+    const d = Math.max(...[0, 1, 2, 3].map((c) => Math.abs(p.data[i + c]! - q.data[i + c]!)));
+    if (d) { count += 1; most = Math.max(most, d); const x = (i / 4) % p.width; const y = Math.floor(i / 4 / p.width); box = [Math.min(box[0]!, x), Math.min(box[1]!, y), Math.max(box[2]!, x), Math.max(box[3]!, y)]; }
+  }
+  return count ? count + ' pixels, at most ' + most + ' of 255, inside ' + box.join() : 'no pixel';
+}, [a, b]);
+for (const [width, from] of [[360, 360], [375, 375], [1280, 1280], [360, 359], [360, 1280]] as const) {
+  const a = await shoot(rule!, width, from);
+  const again = await shoot(rule!, width, from);
+  const b = await shoot(noRule!, width, from);
+  const bAgain = await shoot(noRule!, width, from);
+  console.log(ENGINE, width + 'px, opened at ' + from + 'px: with the rule and without it:', await compare(a, b), '| with it, twice:', await compare(a, again), '| without it, twice:', await compare(b, bAgain));
+}
+await browser.close();

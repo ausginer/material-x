@@ -1,0 +1,113 @@
+/*
+ * The code card (`repo:RD-173` property 4): the tabs or the label and the copy
+ * button in its top row, the shown snippet, and the _Renders_ well. A long
+ * line wraps inside the card.
+ */
+
+.code-card {
+  container-type: inline-size;
+  position: relative;
+  border-radius: 28px;
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+
+  /* Its box leaves the card's round corners out, because a browser draws the
+   * edge of a corner in one of two ways by the layers above it, which the
+   * upgrade of the tabs changes. The bar and the snippets reach out of it. */
+  mx-tabs {
+    --md-tabs-container-color: transparent;
+
+    margin-inline: 28px;
+
+    /* The card's two colours divide the bar from the snippet. The bar ends
+     * before the copy button. */
+    &::part(bar) {
+      margin-inline: -16px 28px;
+      background-image: none;
+    }
+  }
+
+  pre {
+    margin: 0;
+    padding: 16px 24px;
+    background-color: var(--md-sys-color-surface-container-lowest);
+    font-size: var(--md-sys-typescale-body-medium-size);
+    line-height: 22px;
+    letter-spacing: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+
+    &:focus-visible {
+      outline: 3px solid var(--md-sys-color-secondary);
+      outline-offset: -3px;
+    }
+  }
+
+  mx-tab-panel pre {
+    margin-inline: -28px;
+  }
+
+  /* The snippet is the card's last part, so it has the card's corners. */
+  &:not(:has(.code-renders)) pre {
+    border-end-start-radius: 28px;
+    border-end-end-radius: 28px;
+  }
+}
+
+.code-label {
+  margin: 0;
+  padding-inline: 24px 56px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+  line-height: 48px;
+}
+
+/* The button has no box of its own to place. */
+.code-actions {
+  position: absolute;
+  inset-block-start: 4px;
+  inset-inline-end: 8px;
+}
+
+.code-status {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: 56px;
+  margin: 0;
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-body-small-size);
+  line-height: 48px;
+}
+
+/* A narrow card's top row has no room beside the tabs, so there the status is
+ * text for assistive technology. */
+@container (inline-size < 480px) {
+  .code-status {
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.code-renders {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  padding: 20px 24px;
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-large-size);
+  font-weight: var(--md-sys-typescale-label-large-weight);
+}
+
+.code-well {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}

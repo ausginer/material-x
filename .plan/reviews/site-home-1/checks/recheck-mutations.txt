@@ -1,0 +1,179 @@
+# The recheck's mutations in Chromium, Firefox and WebKit, 2026-12-16, at 3aed48553.
+# "|rows|" is Chromium. The witnesses are the implementer's (site-home-1/checks/witnesses.ts), and
+# R6 to R9 are the review's (probes/recheck-mutations.ts.txt). R9 reached no row, because the
+# site's build failed: the snapshot refuses a page whose script changes its HTML.
+## witnesses.ts PK12: the module that binds the bar's controls not
+== PK12: the module that binds the bar's controls not reading the pressed seed
+exit 1; Tests  3 failed | 33 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+## witnesses.ts PK12: the pressed
+== PK12: the pressed seed shown, but the picker not loaded for it
+exit 1; Tests  3 failed | 33 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+## witnesses.ts PK12: the state
+== PK12: the state that the browser restores to the bar's radios let through
+exit 1; Tests  8 failed | 28 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+## witnesses.ts CC5:
+== CC5: white-space: pre on the code
+exit 1; Tests  6 failed | 1310 skipped (1316)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+== CC5: white-space: pre on each snippet but a card's first
+exit 1; Tests  6 failed | 1310 skipped (1316)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on / at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap the longest line of each card's snippets inside the card on /get-started/ at 320px
+## recheck-mutations.ts
+== R6 (recheck): the bar's inline script marks the stored seed by the radio's property, as at a12a53dbc
+exit 0; Tests  39 passed | 1277 skipped (1316)
+== R7 (recheck): a pick is a checked seed that differs from the stored one, as in the prototype
+exit 0; Tests  39 passed | 1277 skipped (1316)
+== R8 (recheck): the pressed seed taken with the starting variant
+exit 1; Tests  3 failed | 36 passed | 1277 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== R9 (recheck): each checked seed taken for a pick
+exit 1; Tests  no tests
+FAIL  |rows/firefox| tests/rows/chrome.node.test.ts [ tests/rows/chrome.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts [ tests/rows/code-card.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/home.node.test.ts [ tests/rows/home.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/output.node.test.ts [ tests/rows/output.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts [ tests/rows/picker.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/roadmap.node.test.ts [ tests/rows/roadmap.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/scheme.node.test.ts [ tests/rows/scheme.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/search.node.test.ts [ tests/rows/search.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/snapshot-fixture.node.test.ts [ tests/rows/snapshot-fixture.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/snapshot.node.test.ts [ tests/rows/snapshot.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/spec-files.node.test.ts [ tests/rows/spec-files.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/spec-page.node.test.ts [ tests/rows/spec-page.node.test.ts ]
+FAIL  |rows/firefox| tests/rows/spec-rendering.node.test.ts [ tests/rows/spec-rendering.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/chrome.node.test.ts [ tests/rows/chrome.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts [ tests/rows/code-card.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/home.node.test.ts [ tests/rows/home.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/output.node.test.ts [ tests/rows/output.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts [ tests/rows/picker.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/roadmap.node.test.ts [ tests/rows/roadmap.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/scheme.node.test.ts [ tests/rows/scheme.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/search.node.test.ts [ tests/rows/search.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/snapshot-fixture.node.test.ts [ tests/rows/snapshot-fixture.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/snapshot.node.test.ts [ tests/rows/snapshot.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/spec-files.node.test.ts [ tests/rows/spec-files.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/spec-page.node.test.ts [ tests/rows/spec-page.node.test.ts ]
+FAIL  |rows/webkit| tests/rows/spec-rendering.node.test.ts [ tests/rows/spec-rendering.node.test.ts ]
+FAIL  |rows| tests/gates.node.test.ts [ tests/gates.node.test.ts ]
+FAIL  |rows| tests/snapshot.node.test.ts [ tests/snapshot.node.test.ts ]
+FAIL  |rows| tests/rows/chrome.node.test.ts [ tests/rows/chrome.node.test.ts ]
+FAIL  |rows| tests/rows/code-card.node.test.ts [ tests/rows/code-card.node.test.ts ]
+FAIL  |rows| tests/rows/home.node.test.ts [ tests/rows/home.node.test.ts ]
+FAIL  |rows| tests/rows/output.node.test.ts [ tests/rows/output.node.test.ts ]
+FAIL  |rows| tests/rows/picker.node.test.ts [ tests/rows/picker.node.test.ts ]
+FAIL  |rows| tests/rows/roadmap.node.test.ts [ tests/rows/roadmap.node.test.ts ]
+FAIL  |rows| tests/rows/scheme.node.test.ts [ tests/rows/scheme.node.test.ts ]
+FAIL  |rows| tests/rows/search.node.test.ts [ tests/rows/search.node.test.ts ]
+FAIL  |rows| tests/rows/snapshot-fixture.node.test.ts [ tests/rows/snapshot-fixture.node.test.ts ]
+FAIL  |rows| tests/rows/snapshot.node.test.ts [ tests/rows/snapshot.node.test.ts ]
+FAIL  |rows| tests/rows/spec-files.node.test.ts [ tests/rows/spec-files.node.test.ts ]
+FAIL  |rows| tests/rows/spec-page.node.test.ts [ tests/rows/spec-page.node.test.ts ]
+FAIL  |rows| tests/rows/spec-rendering.node.test.ts [ tests/rows/spec-rendering.node.test.ts ]
+## witnesses.ts PK12: the stored
+== PK12: the stored selection shown by the entry, not at the first frame
+exit 1; Tests  30 failed | 6 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1415 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1415 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1415 > PK12: Home's bar > should draw the check on the selected swatch alone
+## witnesses.ts PK12: the bar
+== PK12: the bar's controls displayed before the script after them has run
+exit 1; Tests  9 failed | 27 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1219 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+== PK12: the bar's script without its write of the marker attribute
+exit 1; Tests  3 failed | 33 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+== PK12: the bar's switch not bound to the scheme choice
+exit 1; Tests  6 failed | 30 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+## witnesses.ts PK12: the module that binds the bar's controls showing
+== PK12: the module that binds the bar's controls showing the starting selection for two frames
+exit 1; Tests  15 failed | 21 passed | 1280 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1194 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1261 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1287 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1409 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+## witnesses.ts HM9:
+== HM9: the picker's module imported at the top of Home's entry
+exit 1; Tests  3 failed | 1313 skipped (1316)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1441 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1441 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+FAIL  |rows| tests/rows/picker.node.test.ts:1441 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both

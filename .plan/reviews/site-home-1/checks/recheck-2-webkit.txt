@@ -1,0 +1,77 @@
+# WebKit's two stalls, on a copy of the clean build of 95aaec64e.
+
+# 1. Playwright's "networkidle" on Home: recheck-2-hm9-loop.ts, HM9's steps in a loop.
+# 1a. One loop in each engine beside each other, 80 runs in WebKit:
+== webkit / {"right":79,"idle":1}
+# 1b. Four loops in WebKit beside each other, 250 runs each, with a limit of 10 s. "idle" is a run that
+# stopped there. "others" has Playwright route only the requests to other origins:
+== webkit /components/ every request routed {"right":237,"idle":13}
+== webkit / others {"right":133,"idle":117}
+== webkit / every request routed {"right":133,"idle":116,"load":1}
+== webkit /roadmap/ every request routed {"right":250}
+# 1c. Three loops beside HM9's rows. The loop goes on without "networkidle". One run as an example, and the
+# runs without "networkidle" of those made. Each later press was right:
+webkit / run 1 has no networkidle; the page {"ready":"complete","undefined":0,"unfinished":0} ; open for Playwright: none {"begun":22,"finished":20,"failed":2} ; the server was asked for 20 files, 20 of them different
+loop 1: 57 without it, the last in run 60
+loop 2: 57 without it, the last in run 58
+loop 3: 57 without it, the last in run 58
+# Four loops of 20 before them, with the presses: 77 right with no "networkidle", 3 right with it.
+
+# 2. HM9's rows, unmutated, beside the three loops of 1c:
+# MX_TEST_ENGINES=webkit aube exec -- vitest run -c vitest.config.ts -t 'HM9:' tests/rows/picker.node.test.ts
+RUN  v5.1.0 /workspaces/worktrees/b/packages/site
+ ❯ |rows/webkit| tests/rows/picker.node.test.ts (58 tests | 3 failed | 55 skipped) 90428ms
+   ❯ HM9: the recolour bar loads nothing before its first pick (3)
+     × should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed 30011ms
+     × should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant 30003ms
+     × should request neither with a stored theme 30001ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+ FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/rows/picker.node.test.ts:1630:5
+    1628|     ['variant', 'mx-switch-button[value="vibrant"]', STARTING_SEED, 'v…
+    1629|   ] as const) {
+    1630|     it(`should request neither the picker's script nor the schemes on …
+       |     ^
+    1631|       await expectFirstPick(control, seed, variant);
+    1632|     });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+ FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1635 > HM9: the recolour bar loads nothing before its first pick > should request neither with a stored theme
+Error: Test timed out in 30000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/rows/picker.node.test.ts:1635:3
+    1633|   }
+    1634|
+    1635|   it('should request neither with a stored theme', async () => {
+       |   ^
+    1636|     const start = server.requests.length;
+    1637|
+
+# 3. The same with nothing of this review's beside them, three runs:
+Test Files  1 passed (1)
+      Tests  3 passed | 55 skipped (58)
+   Duration  130.62s (tests 93%, import 6%)
+ Test Files  1 passed (1)
+      Tests  3 passed | 55 skipped (58)
+   Duration  121.99s (tests 93%, import 6%)
+ Test Files  1 passed (1)
+      Tests  3 passed | 55 skipped (58)
+   Duration  120.53s (tests 94%, import 6%)
+
+# 4. A page that stops answering: recheck-2-webkit-stall.ts, a press on Dark after another tab's pick.
+# In probe D, the press had no answer in 1 run of 1, and then in 3 of 10. The page in (a) doesn't answer
+# a third tab either. It didn't happen again after that.
+# (a) 08:36 to 08:40, 20 runs on each page:
+/ run 1 stalled ; answers of 3: 0 undefined
+/ run 2 stalled ; answers of 3: 0 undefined
+== / {"right":18,"stalled, page running":0,"stalled, page silent":2,"wrong":0}
+== /roadmap/ {"right":20,"stalled, page running":0,"stalled, page silent":0,"wrong":0}
+# (b) 08:40 to 08:49, 40 runs on each page:
+== / {"right":40,"stalled, page running":0,"stalled, page silent":0,"wrong":0}
+== /roadmap/ {"right":40,"stalled, page running":0,"stalled, page silent":0,"wrong":0}
+== /components/ {"right":40,"stalled, page running":0,"stalled, page silent":0,"wrong":0}
+# (c) 08:49 to 08:59, beside 24 busy loops:
+== / {"right":24,"stalled, page running":0,"stalled, page silent":0,"wrong":0}
+# (d) probe D, 14 runs of 14 right at 08:59, and once more in recheck-2-probes.txt.

@@ -1,0 +1,141 @@
+import { commands, server } from 'vitest/browser';
+import { afterEach, describe, expect, it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+import {
+  anchorOf,
+  centreOf,
+  click,
+  countCloses,
+  createRichTooltip,
+  createTooltip,
+  queuedTogglesFired,
+} from './tooltip.fixtures.ts';
+
+const RUNS = 100;
+const busy = (ms: number) => {
+  for (const end = performance.now() + ms; performance.now() < end; ) {}
+};
+const log = (name: string, value: unknown) => {
+  console.log('READ ' + server.browser + ' ' + name + ' ' + JSON.stringify(value));
+};
+
+afterEach(() => {
+  document.body.replaceChildren();
+});
+
+describe('queuedTogglesFired', () => {
+  it.each([0, 40])('should resolve after what was queued before it, busy %i ms', async (ms) => {
+    const late = { close: 0, popovers: 0, details: 0, timer: 0, timerOfToggle: 0 };
+    let markerBeforeLast = 0;
+
+    for (let run = 0; run < RUNS; run++) {
+      const host = await createTooltip();
+      const closes = countCloses(host);
+      const popovers = Array.from({ length: 5 }, () => {
+        const element = document.createElement('div');
+        element.popover = 'manual';
+        document.body.append(element);
+        return element;
+      });
+      const details = document.createElement('details');
+      document.body.append(details);
+      await nextFrame();
+      let fired = 0;
+      let detailsFired = 0;
+      let timer = 0;
+      let timerOfToggle = 0;
+      let last = false;
+      let markerSawLast = true;
+      for (const element of popovers) {
+        element.addEventListener('toggle', () => {
+          fired += 1;
+          last = fired === popovers.length;
+          if (last) {
+            setTimeout(() => { timerOfToggle += 1; });
+          }
+        });
+        element.showPopover();
+      }
+      document.addEventListener('toggle', ({ target }) => {
+        if (target instanceof HTMLElement && target.popover === 'manual' && !popovers.includes(target as HTMLDivElement)) {
+          markerSawLast = last;
+        }
+      }, { capture: true, once: false, signal: AbortSignal.timeout(5000) });
+      details.addEventListener('toggle', () => { detailsFired += 1; });
+      details.open = true;
+      setTimeout(() => { timer += 1; });
+      host.show();
+      host.close();
+      busy(ms);
+      await queuedTogglesFired();
+      late.close += Number(closes.count !== 1);
+      late.popovers += Number(fired !== popovers.length);
+      late.details += Number(detailsFired !== 1);
+      late.timer += Number(timer !== 1);
+      late.timerOfToggle += Number(timerOfToggle !== 1);
+      markerBeforeLast += Number(!markerSawLast);
+      document.body.replaceChildren();
+    }
+
+    log('order busy ' + ms + ', late in ' + RUNS, { ...late, markerBeforeLast });
+    expect({ ...late, markerBeforeLast }).toEqual({ close: 0, popovers: 0, details: 0, timer: 0, timerOfToggle: 0, markerBeforeLast: 0 });
+  }, 120_000);
+
+  it('should close no open tooltip and leave no marker', async () => {
+    const plain = await createTooltip();
+    plain.show();
+    await queuedTogglesFired();
+    const plainOpen = plain.open;
+    plain.close();
+    const rich = await createRichTooltip({ persistent: true });
+    rich.show();
+    await queuedTogglesFired();
+    log('open after the fixture', { plain: plainOpen, rich: rich.open, popovers: document.querySelectorAll('body > div[popover]').length });
+    expect([plainOpen, rich.open, document.querySelectorAll('body > div[popover]').length]).toEqual([true, true, 0]);
+  });
+});
+
+it('the click row: where close comes, with 40 ms busy in the click', async () => {
+  const at: Record<string, number> = { click: 0, press: 0, release: 0, frame: 0, frame2: 0 };
+  for (let run = 0; run < 30; run++) {
+    const host = await createRichTooltip({ persistent: true });
+    const outside = document.createElement('button');
+    outside.textContent = 'Outside';
+    outside.style.cssText = 'position: fixed; inset-block-end: 0';
+    document.body.append(outside);
+    const closes = countCloses(host);
+    outside.addEventListener('click', () => { at.click! += closes.count; busy(40); });
+    await click(anchorOf(host));
+    const [x, y] = centreOf(outside);
+    await commands.pointerPress(x, y);
+    at.press! += closes.count;
+    await commands.pointerRelease();
+    at.release! += closes.count;
+    await nextFrame();
+    at.frame! += closes.count;
+    await nextFrame();
+    at.frame2! += closes.count;
+    document.body.replaceChildren();
+  }
+  log('click row, runs of 30 in which close had come by', at);
+  expect(at.frame2).toBe(30);
+}, 120_000);
+
+it('what the toggle listener sees of a removal', async () => {
+  const read: Record<string, unknown> = {};
+  for (const [name, act] of [
+    ['show, then remove in one task', async (h) => { h.show(); h.remove(); }],
+    ['show, toggle fired, then remove', async (h) => { h.show(); await queuedTogglesFired(); h.remove(); }],
+    ['show, toggle fired, close, remove in one task', async (h) => { h.show(); await queuedTogglesFired(); h.close(); h.remove(); }],
+    ['show, close, remove in one task', async (h) => { h.show(); h.close(); h.remove(); }],
+  ] as ReadonlyArray<[string, (h: Awaited<ReturnType<typeof createTooltip>>) => Promise<void>]>) {
+    const host = await createTooltip();
+    const closes = countCloses(host);
+    const toggles: string[] = [];
+    host.shadowRoot!.querySelector('[popover]')!.addEventListener('toggle', (e) => { toggles.push((e as ToggleEvent).newState); });
+    await act(host);
+    await queuedTogglesFired();
+    read[name] = { toggles, closes: closes.count };
+  }
+  log('removal', read);
+});

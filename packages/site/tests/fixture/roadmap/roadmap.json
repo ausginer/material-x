@@ -34,6 +34,16 @@
     "summary": "A fixture entry with the Status Waiting on owner."
   },
   {
+    "issue": 7,
+    "title": "A second queued task",
+    "summary": "A fixture entry, the third of Next."
+  },
+  {
+    "issue": 8,
+    "title": "A third queued task",
+    "summary": "A fixture entry, the fourth of Next."
+  },
+  {
     "issue": 11,
     "title": "Shipped first",
     "summary": "A fixture entry closed on the first day."

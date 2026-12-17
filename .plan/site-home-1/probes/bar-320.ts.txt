@@ -1,0 +1,89 @@
+import { readdir } from 'node:fs/promises';
+import { launchBrowser, waitForChrome, DIST, ENGINE, openPage } from './support/site.ts';
+import { serveSite } from './support/serve.ts';
+const all = process.argv[2] === 'all';
+const server = await serveSite(DIST);
+const browser = await launchBrowser();
+const paths: string[] = [];
+const walk = async (d: string) => { for (const e of await readdir(d, { withFileTypes: true })) { if (e.isDirectory()) await walk(d + '/' + e.name); else if (e.name === 'index.html') paths.push((d + '/').slice(DIST.length + 1)); } };
+await walk(DIST);
+const some = paths.filter((p) => ['', 'components/', 'components/buttons/', 'components/sliders/', 'get-started/', 'roadmap/', 'spec/', 'spec/components/buttons/'].includes(p));
+const list = all ? paths : some;
+console.log(ENGINE, 'pages', list.length);
+const BEFORE = ':is(mx-button, mx-link-button, mx-switch-button, mx-icon-button, mx-link-icon-button, mx-switch-icon-button)::part(impl), mx-split-button::part(leading-impl) { white-space: normal; min-inline-size: auto; }';
+const widths = [320, 340, 360, 364, 375, 390, 412, 480, 599, 600, 700, 839, 840, 1024, 1199, 1280];
+const read = () => {
+  const W = document.documentElement.clientWidth;
+  const out: Record<string, { w: number; h: number; lines: number; esc: string }> = {};
+  const seen = new Map<string, number>();
+  const all: Element[] = [];
+  const walk = (r: Document | ShadowRoot) => { for (const e of r.querySelectorAll('*')) { all.push(e); if (e.shadowRoot) walk(e.shadowRoot); } };
+  walk(document);
+  for (const e of all) {
+    if (!/^mx-(.*-)?button$/.test(e.localName) ) continue;
+    const b = e.shadowRoot?.querySelector('.host'); if (!b) continue;
+    const box = b.getBoundingClientRect(); if (!box.width) continue;
+    const key0 = e.localName + ':' + (e.textContent ?? '').trim().replace(/\s+/g, ' ').slice(0, 30) + '@' + (e.parentElement?.className || e.parentElement?.localName || 'shadow');
+    const n = (seen.get(key0) ?? 0) + 1; seen.set(key0, n);
+    let esc = '';
+    let a: Element | null = e.parentElement;
+    let scroller = false;
+    while (a) {
+      const s = getComputedStyle(a);
+      const r = a.getBoundingClientRect();
+      if (/auto|scroll/.test(s.overflowX)) { scroller = true; if (box.right > r.right + 0.5 || box.left < r.left - 0.5) esc += 'scrolls in ' + (a.id || a.className || a.localName) + ';'; break; }
+      if (r.width && s.display !== 'contents' && !/^mx-.*group$/.test(a.localName) && (box.right > r.right + 0.5 || box.left < r.left - 0.5)) esc += 'outside ' + (a.className || a.localName) + ' by ' + (Math.max(box.right - r.right, r.left - box.left)).toFixed(1) + ';';
+      if (s.position === 'fixed') break;
+      a = a.parentElement;
+    }
+    if (!scroller && (box.right > W + 0.5 || box.left < -0.5)) esc += 'WINDOW';
+    out[key0 + '#' + n] = { w: Math.round(box.width * 10) / 10, h: Math.round(box.height * 10) / 10, lines: 0, esc };
+  }
+  return { out, doc: document.documentElement.scrollWidth - W };
+};
+const agg = new Map<string, string[]>();
+const add = (k: string, v: string) => agg.set(k, [...(agg.get(k) ?? []), v]);
+for (const path of list) {
+  const page = await openPage(browser, { viewport: { width: 1280, height: 900 } });
+  await page.goto(server.url + path);
+  await waitForChrome(page);
+  await page.waitForTimeout(150);
+  for (const w of widths) {
+    await page.setViewportSize({ width: w, height: 900 });
+    await page.waitForTimeout(40);
+    const after = await page.evaluate(read);
+    const style = await page.addStyleTag({ content: BEFORE });
+    await page.waitForTimeout(20);
+    const before = await page.evaluate(read);
+    await style.evaluate((e) => (e as Element).remove());
+    if (after.doc) add('DOC overflow ' + after.doc + ' (before ' + before.doc + ')', path + '@' + w);
+    for (const [k, v] of Object.entries(after.out)) {
+      const b = before.out[k];
+      const changed = !b || Math.abs(b.w - v.w) > 0.5 || b.esc !== v.esc;
+      if (changed || (v.esc && !v.esc.startsWith('scrolls'))) add((changed ? 'CHANGED ' : 'same ') + k, path + '@' + w + ' ' + (b ? b.w : '?') + '->' + v.w + ' [' + (b?.esc ?? '') + ' -> ' + v.esc + ']');
+    }
+  }
+  await page.context().close();
+}
+for (const [k, v] of agg) console.log(k + '\n    ' + v.slice(0, 8).join('\n    ') + (v.length > 8 ? '\n    +' + (v.length - 8) : ''));
+// the bar and the popover
+const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+await page.goto(server.url); await waitForChrome(page);
+console.log('fonts', await page.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family + f.weight).join()));
+await page.locator('mx-icon-button[aria-haspopup="dialog"]').click();
+await page.waitForFunction(() => document.querySelector('#picker:popover-open .controls mx-connected-button-group'));
+await page.waitForTimeout(400);
+for (const w of [320, 330, 340, 344, 350, 360, 362, 364, 366, 370, 375, 390, 412, 599, 600, 700, 840, 1280]) {
+  await page.setViewportSize({ width: w, height: 900 }); await page.waitForTimeout(60);
+  console.log(w, await page.evaluate(() => {
+    const g = (root: Element) => { const gr = root.querySelector('mx-connected-button-group')!; const bs = [...gr.children].map((c) => c.shadowRoot!.querySelector('.host')!.getBoundingClientRect()); const r = root.getBoundingClientRect(); const s = getComputedStyle(root); return { group: +(bs.at(-1)!.right - bs[0]!.left).toFixed(2), widths: bs.map((b) => +b.width.toFixed(2)).join('/'), room: +(root.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight)).toFixed(2), pastEdge: +(bs.at(-1)!.right - r.right).toFixed(2), pastWindow: +(bs.at(-1)!.right - innerWidth).toFixed(2), boxH: r.height, scroll: root.scrollWidth - root.clientWidth }; };
+    return JSON.stringify({ bar: g(document.querySelector('.recolour')!), popover: g(document.querySelector('#picker')!), doc: document.documentElement.scrollWidth - innerWidth });
+  }));
+}
+await page.setViewportSize({ width: 320, height: 900 });
+await page.screenshot({ path: '<scratch>/popover-' + ENGINE + '.png' });
+await page.keyboard.press('Escape');
+await page.locator('.recolour').scrollIntoViewIfNeeded();
+await page.locator('.recolour').evaluate((e) => e.scrollIntoView({ block: 'center' }));
+await page.screenshot({ path: '<scratch>/bar-' + ENGINE + '.png' });
+await browser.close(); await server.close();

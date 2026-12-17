@@ -1,0 +1,70 @@
+# The architect's readings for #831 and for the page that stopped answering, 2026-12-17.
+# The build is slot b's of 11:16, whose sources are 226df8810's. Other sessions used the machine: its load
+# average was 8 to 21.
+
+# 1. probes/held-request.ts.txt. "one request held": the page sends one more request at DOMContentLoaded, and
+# nobody answers it. "requests" are those that the server got until 500 ms after the definitions.
+chromium / no request held | networkidle: reported | elements: defined | requests: 20 | of the picker: 0
+chromium / one request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+chromium / one request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+chromium / one request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+chromium /components/ no request held | networkidle: reported | elements: defined | requests: 21 | of the picker: 0
+chromium /components/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 21 | of the picker: 0
+chromium /components/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 21 | of the picker: 0
+chromium /components/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 21 | of the picker: 0
+chromium /roadmap/ no request held | networkidle: reported | elements: defined | requests: 9 | of the picker: 0
+chromium /roadmap/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 9 | of the picker: 0
+chromium /roadmap/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 9 | of the picker: 0
+chromium /roadmap/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 9 | of the picker: 0
+firefox / no request held | networkidle: reported | elements: defined | requests: 20 | of the picker: 0
+firefox / one request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+firefox / one request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+firefox / one request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+firefox /components/ no request held | networkidle: reported | elements: defined | requests: 21 | of the picker: 0
+firefox /components/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 21 | of the picker: 0
+firefox /components/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 21 | of the picker: 0
+firefox /components/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 21 | of the picker: 0
+firefox /roadmap/ no request held | networkidle: reported | elements: defined | requests: 9 | of the picker: 0
+firefox /roadmap/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 9 | of the picker: 0
+firefox /roadmap/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 9 | of the picker: 0
+firefox /roadmap/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 9 | of the picker: 0
+webkit / no request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+webkit / one request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+webkit / one request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+webkit / one request held | networkidle: not reported in 5 s | elements: defined | requests: 20 | of the picker: 0
+webkit /components/ no request held | networkidle: reported | elements: defined | requests: 21 | of the picker: 0
+webkit /components/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 21 | of the picker: 0
+webkit /components/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 21 | of the picker: 0
+webkit /components/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 21 | of the picker: 0
+webkit /roadmap/ no request held | networkidle: reported | elements: defined | requests: 9 | of the picker: 0
+webkit /roadmap/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 9 | of the picker: 0
+webkit /roadmap/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 9 | of the picker: 0
+webkit /roadmap/ one request held | networkidle: not reported in 5 s | elements: defined | requests: 9 | of the picker: 0
+# An earlier run sent the request from the init script, before DOMContentLoaded. Firefox then reported the
+# state on /components/ in its one load there, so the witness of #831 names DOMContentLoaded.
+
+# 2. The rows with this wait in the webkit jobs of verify: every job that ended in success or failure among
+# the last 200 runs, 2026-12-15 05:18 to 2026-12-17 10:51 UTC, 119 jobs. A job without the row isn't counted.
+# "before a press" with no page is PK2's row before #743. Of HM9's, the rows "of a seed" and "of a variant"
+# and one "with a stored theme" are 226df8810's (run 49880963522), the first head with the eight tiles.
+55 passed, 0 failed | 882 to 1221 ms | should request neither the picker's script nor the schemes before a press
+36 passed, 0 failed | 1009 to 1549 ms | should request neither the picker's script nor the schemes on /components/ before a press
+36 passed, 0 failed | 828 to 1578 ms | should request neither the picker's script nor the schemes on /roadmap/ before a press
+36 passed, 0 failed | 834 to 1189 ms | should leave the picker's elements undefined before a press on a page that draws none
+8 passed, 0 failed | 1335 to 2062 ms | should request neither the picker's script nor the schemes, and then both
+2 passed, 0 failed | 1281 to 1362 ms | should request neither with a stored theme
+1 passed, 0 failed | 1923 to 1923 ms | should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+1 passed, 0 failed | 2071 to 2071 ms | should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+
+# 3. PK12's rows on another tab, in the same jobs. The press on Dark is in 226df8810's two. The name is cut at 170 characters.
+1 passed, 0 failed | 1655 to 1655 ms | 5f8ac3820 | should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, and pick that tab's seed with one press
+1 passed, 0 failed | 1676 to 1676 ms | 5f8ac3820 | should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, and pick that tab's seed with one press
+1 passed, 0 failed | 2349 to 2349 ms | 226df8810 | should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's s
+1 passed, 0 failed | 2383 to 2383 ms | 226df8810 | should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's 
+
+# 4. The page that stopped answering: the reviewer's recheck-2-webkit-stall.ts, 40 runs on Home in WebKit from
+# 11:21, with the page's processes also read in the first two runs. These are runs in which the press was
+# answered: two WebKit page processes are there. The lines of the recheck's two stalled runs list none.
+/ run 1 pressed ; answers of 3: 3 beat-364-dark-none-visible PROC[1169279 S 1190 ms poll_schedule_timeout.constprop.0, 1169487 S 0 ms poll_schedule_timeout.constprop.0]
+/ run 2 pressed ; answers of 3: 3 beat-360-dark-none-visible PROC[1169960 S 1130 ms poll_schedule_timeout.constprop.0, 1170090 S 0 ms poll_schedule_timeout.constprop.0]
+== / {"right":40,"stalled, page running":0,"stalled, page silent":0,"wrong":0}

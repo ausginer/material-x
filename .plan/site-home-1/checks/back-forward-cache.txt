@@ -1,0 +1,14 @@
+# The architect's reading of Chromium's back/forward cache, 2026-12-16
+# (probes/back-forward-cache.ts.txt), on the build of e581c86db, whose packages/site/src is main's at
+# a1a4504b2. The system is light. The page is opened with the default theme, then Coral and the dark
+# scheme are picked in the palette's popover on /components/, and the visitor goes back.
+# "persisted" is the pageshow event's: the page came from the cache. "scheme" is the root's
+# data-scheme, "topSwitch" whether the top bar's switch shows dark, and "surface" the body's colour.
+main cache on  back to /roadmap/ {"persisted":true,"primary":"light-dark(#4c662b, #b1d18a)","scheme":"system","surface":"rgb(249, 250, 239)","topSwitch":false,"storedSeed":"coral","storedScheme":"dark"}
+   then the top bar switch pressed {"persisted":true,"primary":"light-dark(#4c662b, #b1d18a)","scheme":"dark","surface":"rgb(18, 20, 14)","topSwitch":true,"storedSeed":"coral","storedScheme":"dark"}
+   then a reload {"persisted":false,"primary":"light-dark(#904b3e, #ffb4a6)","scheme":"dark","surface":"rgb(26, 17, 16)","topSwitch":true,"storedSeed":"coral","storedScheme":"dark"}
+main cache on  back to /spec/ {"persisted":true,"primary":"light-dark(#4c662b, #b1d18a)","scheme":"system","surface":"rgb(249, 250, 239)","topSwitch":false,"storedSeed":"coral","storedScheme":"dark"}
+main cache on  back to / {"persisted":true,"primary":"light-dark(#4c662b, #b1d18a)","scheme":"system","surface":"rgb(249, 250, 239)","topSwitch":false,"storedSeed":"coral","storedScheme":"dark"}
+main cache off back to /roadmap/ {"persisted":false,"primary":"light-dark(#904b3e, #ffb4a6)","scheme":"dark","surface":"rgb(26, 17, 16)","topSwitch":true,"storedSeed":"coral","storedScheme":"dark"}
+main cache off back to /spec/ {"persisted":false,"primary":"light-dark(#904b3e, #ffb4a6)","scheme":"dark","surface":"rgb(26, 17, 16)","topSwitch":true,"storedSeed":"coral","storedScheme":"dark"}
+main cache off back to / {"persisted":false,"primary":"light-dark(#904b3e, #ffb4a6)","scheme":"dark","surface":"rgb(26, 17, 16)","topSwitch":true,"storedSeed":"coral","storedScheme":"dark"}

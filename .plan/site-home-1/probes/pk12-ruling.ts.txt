@@ -1,0 +1,38 @@
+
+import { cp, readFile, writeFile } from 'node:fs/promises';
+const W='/workspaces/worktrees/b/packages/site';
+const { serveSite } = await import(W+'/tests/support/serve.ts');
+const { DIST, launchBrowser, openPage, readBuiltFile, waitForChrome, waitForFonts } = await import(W+'/tests/support/site.ts');
+const { THEME_KEY, schemeKey } = await import(W+'/src/theme/seeds.ts');
+const data = JSON.parse(await readBuiltFile('schemes.json'));
+const pairs = data.schemes[schemeKey('violet','vibrant')];
+const entry = JSON.stringify({version:data.version,seed:'violet',variant:'vibrant',colors:Object.fromEntries(data.roles.map((r,i)=>[r,pairs[i]]))});
+const MUT='/tmp/claude-1000/s/889622012287/scratchpad/dist-mut';
+await cp(DIST, MUT, {recursive:true});
+const h = await readFile(MUT+'/index.html','utf8');
+const m = h.replace(/control\.setAttribute\(marker,[^;]*;/, ';');
+if (m===h) throw new Error('not mutated');
+await writeFile(MUT+'/index.html', m);
+const browser = await launchBrowser();
+async function open(server, held, opts={}) {
+  const page = await openPage(browser, {viewport:{width:1280,height:900}, colorScheme:'dark', ...opts});
+  await page.route('**/*', async (route)=>{const {origin,pathname}=new URL(route.request().url()); await (origin!==new URL(server.url).origin||(held&&pathname.endsWith('.js'))?route.abort():route.continue());});
+  await page.addInitScript(([k,v])=>{localStorage.setItem(k,v)},[THEME_KEY,entry]);
+  return page;
+}
+async function shot(server, held){ const page=await open(server,held); await page.goto(server.url); await (held?waitForFonts(page):waitForChrome(page)); const b=await page.locator('.recolour').screenshot(); await page.context().close(); return b; }
+for (const [name,root] of [['base',DIST],['marker not written',MUT]]) {
+  const server=await serveSite(root); const out=[];
+  for (let i=0;i<3;i++) out.push((await shot(server,true)).equals(await shot(server,false)));
+  console.log(name,'held equals defined',out.join()); await server.close();
+}
+{ const server=await serveSite(DIST); const page=await openPage(browser,{viewport:{width:1280,height:900},javaScriptEnabled:false}); await page.goto(server.url);
+  console.log('scripts off: controls visible', await page.locator('.recolour .controls').isVisible(), JSON.stringify(await page.locator('.recolour .controls').boundingBox())); await page.context().close(); await server.close(); }
+{ const server=await serveSite(DIST, undefined, {splitPage:(t)=>{const s=t.indexOf('<section class="recolour"'); const e=t.indexOf('</section>',s); const out=[]; for(let i=s+4000;i<e;i+=8000) out.push(i); out.push(e+10); const x=t.indexOf('</script>',e); out.push(x+9); return out;}, pause:80});
+  for (const width of [1280, 599]) {
+  const page=await open(server,true,{viewport:{width,height:900}});
+  await page.addInitScript(()=>{const seen=[];window.__b=seen;const box=(s)=>{const e=document.querySelector(s);if(!e)return null;const r=e.getBoundingClientRect();return [r.top,r.height].map(Math.round).join('+')};const read=()=>{const v=document.querySelector('.recolour .controls')?.checkVisibility();const t=JSON.stringify({hero:box('.home-hero'),card:box('.home > .code-card'),bar:box('.recolour'),shown:v??null,next:box('.home-shapes'),foot:box('footer')});if(seen.at(-1)!==t)seen.push(t);requestAnimationFrame(read)};requestAnimationFrame(read)});
+  await page.goto(server.url); await page.waitForTimeout(300);
+  console.log('parts',width); for (const l of await page.evaluate(()=>window.__b)) console.log('  ',l); await page.context().close(); }
+  await server.close(); }
+await browser.close();

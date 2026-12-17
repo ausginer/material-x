@@ -1,0 +1,22 @@
+# Home's bar with a stored Violet Vibrant while the page arrives in parts and its modules
+# run, 2026-12-16 (probes/pk12-upgrade.ts.txt, with SITE_ENGINE set). Five loads a line, read
+# in each frame that displays the controls, until 600 ms after the chrome is defined.
+# Selections: seed|variant|dark|text.
+chromium 599 light frames 231 selections violet|vibrant|false|#8A4DFF · Vibrant animations of the bar []
+chromium 599 dark frames 228 selections violet|vibrant|true|#8A4DFF · Vibrant animations of the bar []
+chromium 700 light frames 230 selections violet|vibrant|false|#8A4DFF · Vibrant animations of the bar []
+chromium 700 dark frames 231 selections violet|vibrant|true|#8A4DFF · Vibrant animations of the bar []
+chromium 1280 light frames 232 selections violet|vibrant|false|#8A4DFF · Vibrant animations of the bar []
+chromium 1280 dark frames 229 selections violet|vibrant|true|#8A4DFF · Vibrant animations of the bar []
+firefox 599 light frames 225 selections violet|vibrant|false|#8A4DFF · Vibrant animations of the bar []
+firefox 599 dark frames 226 selections violet|vibrant|true|#8A4DFF · Vibrant animations of the bar []
+firefox 700 light frames 222 selections violet|vibrant|false|#8A4DFF · Vibrant animations of the bar []
+firefox 700 dark frames 225 selections violet|vibrant|true|#8A4DFF · Vibrant animations of the bar []
+firefox 1280 light frames 224 selections violet|vibrant|false|#8A4DFF · Vibrant animations of the bar []
+firefox 1280 dark frames 228 selections violet|vibrant|true|#8A4DFF · Vibrant animations of the bar []
+webkit 599 light frames 235 selections violet|vibrant|false|#8A4DFF · Vibrant animations of the bar []
+webkit 599 dark frames 236 selections violet|vibrant|true|#8A4DFF · Vibrant animations of the bar []
+webkit 700 light frames 233 selections violet|vibrant|false|#8A4DFF · Vibrant animations of the bar []
+webkit 700 dark frames 234 selections violet|vibrant|true|#8A4DFF · Vibrant animations of the bar []
+webkit 1280 light frames 229 selections violet|vibrant|false|#8A4DFF · Vibrant animations of the bar []
+webkit 1280 dark frames 235 selections violet|vibrant|true|#8A4DFF · Vibrant animations of the bar []

@@ -1,0 +1,48 @@
+# verify run 49778352182 on a12a53dbc, success. From its log: the site's files in each engine's job.
+chromium   ✓  rows/site  tests/rows/picker.node.test.ts (47 tests) 29972ms
+chromium   ✓  rows/site  tests/rows/home.node.test.ts (53 tests) 41088ms
+chromium   ✓  rows/site  tests/rows/spec-page.node.test.ts (39 tests) 57851ms
+chromium   ✓  rows/site  tests/rows/roadmap.node.test.ts (34 tests) 13750ms
+chromium   ✓  rows/site  tests/rows/snapshot-fixture.node.test.ts (45 tests) 30360ms
+chromium   ✓  rows/site  tests/rows/spec-rendering.node.test.ts (16 tests) 2423ms
+chromium   ✓  rows/site  tests/rows/snapshot.node.test.ts (63 tests) 51645ms
+chromium   ✓  rows/site  tests/snapshot.node.test.ts (30 tests) 180622ms
+chromium   ✓  rows/site  tests/rows/chrome.node.test.ts (76 tests) 20635ms
+chromium   ✓  rows/site  tests/rows/code-card.node.test.ts (14 tests) 6506ms
+chromium   ✓  rows/site  tests/rows/spec-files.node.test.ts (12 tests) 107ms
+chromium   ✓  rows/site  tests/rows/search.node.test.ts (14 tests) 11566ms
+chromium   ✓  rows/site  tests/rows/scheme.node.test.ts (7 tests) 4027ms
+chromium   ✓  rows/site  tests/rows/output.node.test.ts (2 tests) 114ms
+chromium   ✓  rows/site  tests/gates.node.test.ts (5 tests) 11175ms
+chromium   Test Files  376 passed (376)
+chromium        Tests  13212 passed | 30 skipped (13242)
+firefox   ✓  rows/site/firefox  tests/rows/home.node.test.ts (53 tests) 32878ms
+firefox   ✓  rows/site/firefox  tests/rows/picker.node.test.ts (47 tests) 37780ms
+firefox   ✓  rows/site/firefox  tests/rows/roadmap.node.test.ts (34 tests) 16152ms
+firefox   ✓  rows/site/firefox  tests/rows/spec-page.node.test.ts (39 tests) 39018ms
+firefox   ✓  rows/site/firefox  tests/rows/spec-rendering.node.test.ts (16 tests) 3653ms
+firefox   ✓  rows/site/firefox  tests/rows/snapshot-fixture.node.test.ts (45 tests) 37360ms
+firefox   ✓  rows/site/firefox  tests/rows/chrome.node.test.ts (76 tests) 29149ms
+firefox   ✓  rows/site/firefox  tests/rows/snapshot.node.test.ts (63 tests) 51094ms
+firefox   ✓  rows/site/firefox  tests/rows/search.node.test.ts (14 tests) 13870ms
+firefox   ✓  rows/site/firefox  tests/rows/spec-files.node.test.ts (12 tests) 140ms
+firefox   ✓  rows/site/firefox  tests/rows/code-card.node.test.ts (14 tests) 7409ms
+firefox   ✓  rows/site/firefox  tests/rows/output.node.test.ts (2 tests) 150ms
+firefox   ✓  rows/site/firefox  tests/rows/scheme.node.test.ts (7 tests) 4880ms
+firefox   Test Files  267 passed | 1 skipped (268)
+firefox        Tests  10370 passed | 12 expected fail | 446 skipped (10828)
+webkit   ✓  rows/site/webkit  tests/rows/home.node.test.ts (53 tests) 30789ms
+webkit   ✓  rows/site/webkit  tests/rows/picker.node.test.ts (47 tests) 34361ms
+webkit   ✓  rows/site/webkit  tests/rows/roadmap.node.test.ts (34 tests) 10052ms
+webkit   ✓  rows/site/webkit  tests/rows/spec-page.node.test.ts (39 tests) 33348ms
+webkit   ✓  rows/site/webkit  tests/rows/spec-rendering.node.test.ts (16 tests) 1979ms
+webkit   ✓  rows/site/webkit  tests/rows/snapshot-fixture.node.test.ts (45 tests) 27537ms
+webkit   ✓  rows/site/webkit  tests/rows/chrome.node.test.ts (76 tests) 28788ms
+webkit   ✓  rows/site/webkit  tests/rows/snapshot.node.test.ts (63 tests) 39823ms
+webkit   ✓  rows/site/webkit  tests/rows/search.node.test.ts (14 tests) 10663ms
+webkit   ✓  rows/site/webkit  tests/rows/spec-files.node.test.ts (12 tests) 126ms
+webkit   ✓  rows/site/webkit  tests/rows/scheme.node.test.ts (7 tests) 3769ms
+webkit   ✓  rows/site/webkit  tests/rows/code-card.node.test.ts (14 tests) 8123ms
+webkit   ✓  rows/site/webkit  tests/rows/output.node.test.ts (2 tests) 86ms
+webkit   Test Files  266 passed | 2 skipped (268)
+webkit        Tests  10122 passed | 3 expected fail | 703 skipped (10828)

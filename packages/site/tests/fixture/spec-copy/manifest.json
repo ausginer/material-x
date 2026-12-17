@@ -1,13 +1,20 @@
 {
   "copyVersion": 1,
-  "store": { "release": "2000-01-01_00-00-00" },
+  "store": {
+    "release": "2000-01-01_00-00-00"
+  },
   "pages": [
     {
       "address": "components",
       "slug": "components",
       "title": "Components",
       "release": "2000-01-01_00-00-00",
-      "tabs": [{ "name": "Tab 1", "url": "https://m3.material.io/components" }],
+      "tabs": [
+        {
+          "name": "Tab 1",
+          "url": "https://m3.material.io/components"
+        }
+      ],
       "sha256": "fixture"
     },
     {
@@ -23,6 +30,23 @@
         {
           "name": "Specs",
           "url": "https://m3.material.io/components/fixture/specs"
+        }
+      ],
+      "sha256": "fixture"
+    },
+    {
+      "address": "components/navigation-rail",
+      "slug": "navigation-rail",
+      "title": "Navigation rail",
+      "release": "2000-01-01_00-00-00",
+      "tabs": [
+        {
+          "name": "Overview",
+          "url": "https://m3.material.io/components/navigation-rail/overview"
+        },
+        {
+          "name": "Specs",
+          "url": "https://m3.material.io/components/navigation-rail/specs"
         }
       ],
       "sha256": "fixture"

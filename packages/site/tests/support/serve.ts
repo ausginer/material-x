@@ -16,10 +16,14 @@ const TYPES: Readonly<Record<string, string>> = {
 export type ServeOptions = Readonly<{
   /**
    * Sends each HTML page in parts, cut at the offsets that this returns for
-   * the page's text, with a pause of `pause` ms after each part.
+   * the page's text, with a pause after each part.
    */
   splitPage?: (html: string) => readonly number[];
-  pause?: number;
+  /**
+   * The pause's length in ms, or a function that gets the part's index and
+   * resolves when the next part may follow.
+   */
+  pause?: number | ((part: number) => Promise<void>);
 }>;
 
 export type SiteServer = Readonly<{
@@ -77,11 +81,11 @@ export async function serveSite(
         // draws it before the next one arrives.
         response.socket?.setNoDelay(true);
 
-        for (const end of [...splitPage(html), html.length]) {
+        for (const [part, end] of [...splitPage(html), html.length].entries()) {
           response.write(html.slice(start, end));
           start = end;
           // oxlint-disable-next-line no-await-in-loop -- a pause after each part
-          await setTimeout(pause);
+          await (typeof pause === 'number' ? setTimeout(pause) : pause(part));
         }
 
         response.end();

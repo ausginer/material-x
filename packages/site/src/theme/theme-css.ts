@@ -7,6 +7,7 @@ const TYPESCALE_STYLES = [
   'display-large',
   'display-medium',
   'headline-large',
+  'headline-medium',
   'title-large',
   'title-medium',
   'body-large',

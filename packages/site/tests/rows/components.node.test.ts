@@ -48,6 +48,7 @@ import {
   hasClass,
   textOf,
 } from '../support/spec.ts';
+import { findCutPreviews, readTiles } from '../support/tiles.ts';
 
 const SITE = resolve(import.meta.dirname, '../..');
 const MATERIAL_X = resolve(SITE, '../material-x');
@@ -116,26 +117,6 @@ const pages = new Map(
 const text = (node: Element5) => textOf(node).replaceAll(/\s+/gu, ' ').trim();
 const byClass = (node: DefaultTreeAdapterMap['parentNode'], name: string) =>
   findAll(node, (element) => hasClass(element, name));
-
-/** Each tile under `node`, as the page draws it. */
-function readTiles(node: DefaultTreeAdapterMap['parentNode']) {
-  return byClass(node, 'tile').map((tile) => {
-    const status = byClass(tile, 'tile-status')[0]!;
-    const code = find(status, ({ tagName }) => tagName === 'code');
-    const tag = code ? text(code) : null;
-
-    return {
-      name: text(byClass(tile, 'tile-name')[0]!),
-      status: text(status)
-        .slice(0, tag ? -tag.length : undefined)
-        .trim(),
-      tag,
-      glyph: attribute(byClass(tile, 'glyph')[0]!, 'data-status'),
-      href: attribute(tile, 'href'),
-      preview: byClass(tile, 'tile-preview')[0]!,
-    };
-  });
-}
 
 /** The names of the sections of `address`'s page, in order. */
 const ids = (address: string) =>
@@ -564,85 +545,7 @@ describe('CP6: whole previews', () => {
       const page = await openComponents(width);
 
       try {
-        const cut = await page.evaluate(() => {
-          const found: string[] = [];
-
-          /** The boxes of the preview in `area` that aren't whole. */
-          const check = (
-            name: string,
-            area: DOMRect,
-            parent: Element | ShadowRoot,
-          ) => {
-            for (const element of parent.children) {
-              const box = element.getBoundingClientRect();
-              const { clipPath, display, overflowX, overflowY } =
-                getComputedStyle(element);
-
-              // A `display: contents` host has no box, and what it holds has.
-              if (
-                display !== 'contents' &&
-                !element.checkVisibility({ visibilityProperty: true })
-              ) {
-                continue;
-              }
-
-              if (
-                box.width > 0 &&
-                box.height > 0 &&
-                (box.left < area.left - 0.5 ||
-                  box.right > area.right + 0.5 ||
-                  box.top < area.top - 0.5 ||
-                  box.bottom > area.bottom + 0.5)
-              ) {
-                found.push(`${name}: ${element.localName} is outside`);
-              }
-
-              // An icon counts by its element's box: the rows load no icon
-              // font, and its name in letters is wider. An SVG's shapes are
-              // in its own viewport. A text clipped to nothing is read and not
-              // painted, as a badge's label.
-              if (element.matches('mx-icon, svg') || clipPath !== 'none') {
-                continue;
-              }
-
-              if (
-                (overflowX !== 'visible' &&
-                  element.scrollWidth > element.clientWidth + 1) ||
-                (overflowY !== 'visible' &&
-                  element.scrollHeight > element.clientHeight + 1)
-              ) {
-                found.push(`${name}: ${element.localName} cuts its content`);
-              }
-
-              if (element.shadowRoot) {
-                check(name, area, element.shadowRoot);
-              }
-
-              check(name, area, element);
-            }
-          };
-
-          for (const list of document.querySelectorAll('.tiles')) {
-            const column = Number.parseFloat(
-              getComputedStyle(list).gridTemplateColumns,
-            );
-
-            for (const tile of list.querySelectorAll('.tile')) {
-              const name = tile.querySelector('.tile-name')!.textContent.trim();
-              const preview = tile.querySelector('.tile-preview')!;
-
-              for (const each of [tile, ...tile.children]) {
-                if (each.getBoundingClientRect().width > column + 0.5) {
-                  found.push(`${name}: wider than its column`);
-                }
-              }
-
-              check(name, preview.getBoundingClientRect(), preview);
-            }
-          }
-
-          return found;
-        });
+        const cut = await findCutPreviews(page, '.tiles');
 
         expect(cut).toEqual([]);
       } finally {

@@ -1,0 +1,232 @@
+== CC1: the code card's first tab not selected in the HTML
+exit 1; Tests  6 failed | 6 passed | 1289 skipped (1301)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:93 > CC1: tabs > should have the first tab selected and only its panel displayed on / with scripts disabled
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:93 > CC1: tabs > should have the first tab selected and only its panel displayed on /get-started/ with scripts disabled
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:93 > CC1: tabs > should have the first tab selected and only its panel displayed on / with scripts disabled
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:93 > CC1: tabs > should have the first tab selected and only its panel displayed on /get-started/ with scripts disabled
+FAIL  |rows| tests/rows/code-card.node.test.ts:93 > CC1: tabs > should have the first tab selected and only its panel displayed on / with scripts disabled
+FAIL  |rows| tests/rows/code-card.node.test.ts:93 > CC1: tabs > should have the first tab selected and only its panel displayed on /get-started/ with scripts disabled
+== CC1: a press selects its tab without deselecting the other
+exit 1; Tests  6 failed | 6 passed | 1289 skipped (1301)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:106 > CC1: tabs > should select a clicked tab, deselect the other and show its panel only
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:120 > CC1: tabs > should select a tab activated by the keyboard
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:106 > CC1: tabs > should select a clicked tab, deselect the other and show its panel only
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:120 > CC1: tabs > should select a tab activated by the keyboard
+FAIL  |rows| tests/rows/code-card.node.test.ts:106 > CC1: tabs > should select a clicked tab, deselect the other and show its panel only
+FAIL  |rows| tests/rows/code-card.node.test.ts:120 > CC1: tabs > should select a tab activated by the keyboard
+== CC2: the copy button copies the first panel's text whatever is shown
+exit 1; Tests  3 failed | 3 passed | 1295 skipped (1301)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:138 > CC2: copy > should copy the shown snippet as written, and after a tab change the one then shown, and say so
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:138 > CC2: copy > should copy the shown snippet as written, and after a tab change the one then shown, and say so
+FAIL  |rows| tests/rows/code-card.node.test.ts:138 > CC2: copy > should copy the shown snippet as written, and after a tab change the one then shown, and say so
+== CC3: the well's markup with one attribute that the snippet lacks
+exit 1; Tests  6 failed | 1295 skipped (1301)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:196 > CC3: what renders > should render the markup of the card's HTML snippet on /
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:196 > CC3: what renders > should render the markup of the card's HTML snippet on /get-started/
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:196 > CC3: what renders > should render the markup of the card's HTML snippet on /
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:196 > CC3: what renders > should render the markup of the card's HTML snippet on /get-started/
+FAIL  |rows| tests/rows/code-card.node.test.ts:196 > CC3: what renders > should render the markup of the card's HTML snippet on /
+FAIL  |rows| tests/rows/code-card.node.test.ts:196 > CC3: what renders > should render the markup of the card's HTML snippet on /get-started/
+== CC4: a snippet's import changed to @ydinjs/material-x/button/buttons.js
+exit 1; Tests  3 failed | 6 passed | 1292 skipped (1301)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:234 > CC4: the code is the library's > should import only what material-x's exports resolve to a built file
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:234 > CC4: the code is the library's > should import only what material-x's exports resolve to a built file
+FAIL  |rows| tests/rows/code-card.node.test.ts:234 > CC4: the code is the library's > should import only what material-x's exports resolve to a built file
+== CC4: a token renamed to --md-sys-color-primaryy
+exit 1; Tests  3 failed | 6 passed | 1292 skipped (1301)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:277 > CC4: the code is the library's > should set only custom properties that material-x's built CSS reads
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:277 > CC4: the code is the library's > should set only custom properties that material-x's built CSS reads
+FAIL  |rows| tests/rows/code-card.node.test.ts:277 > CC4: the code is the library's > should set only custom properties that material-x's built CSS reads
+== CC5: white-space: pre on the code
+exit 1; Tests  6 failed | 1295 skipped (1301)
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap each card's longest line inside the card on / at 320px
+FAIL  |rows/firefox| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap each card's longest line inside the card on /get-started/ at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap each card's longest line inside the card on / at 320px
+FAIL  |rows/webkit| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap each card's longest line inside the card on /get-started/ at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap each card's longest line inside the card on / at 320px
+FAIL  |rows| tests/rows/code-card.node.test.ts:300 > CC5: long lines > should wrap each card's longest line inside the card on /get-started/ at 320px
+== HM1: the shape row's room placed by its order, with no row kept for it
+exit 1; Tests  6 failed | 18 passed | 1277 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+FAIL  |rows| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts
+FAIL  |rows| tests/rows/home.node.test.ts:286 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts
+== HM2: the size numeral read from button/button
+exit 1; Tests  6 failed | 9 passed | 1286 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:416 > HM2: the dependencies and the size > should give the size of every element together, in kB
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:422 > HM2: the dependencies and the size > should give each figure once
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:416 > HM2: the dependencies and the size > should give the size of every element together, in kB
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:422 > HM2: the dependencies and the size > should give each figure once
+FAIL  |rows| tests/rows/home.node.test.ts:416 > HM2: the dependencies and the size > should give the size of every element together, in kB
+FAIL  |rows| tests/rows/home.node.test.ts:422 > HM2: the dependencies and the size > should give each figure once
+== HM2: a third-party import added to the fixture of material-x's build
+exit 1; Tests  3 failed | 12 passed | 1286 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:406 > HM2: the dependencies and the size > should count each package that a build imports, directly or through core, once
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:406 > HM2: the dependencies and the size > should count each package that a build imports, directly or through core, once
+FAIL  |rows| tests/rows/home.node.test.ts:406 > HM2: the dependencies and the size > should count each package that a build imports, directly or through core, once
+== HM2: the imports of core's built files not read
+exit 1; Tests  3 failed | 12 passed | 1286 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:406 > HM2: the dependencies and the size > should count each package that a build imports, directly or through core, once
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:406 > HM2: the dependencies and the size > should count each package that a build imports, directly or through core, once
+FAIL  |rows| tests/rows/home.node.test.ts:406 > HM2: the dependencies and the size > should count each package that a build imports, directly or through core, once
+== HM4: the release check removed
+exit 1; Tests  3 failed | 3 passed | 1295 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:490 > HM4: pre-release copy > should fail the build of a released material-x, naming each text
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:490 > HM4: pre-release copy > should fail the build of a released material-x, naming each text
+FAIL  |rows| tests/rows/home.node.test.ts:490 > HM4: pre-release copy > should fail the build of a released material-x, naming each text
+== HM5: the changelog rule reads only the file's presence
+exit 1; Tests  3 failed | 3 passed | 1295 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:537 > HM5: the packages > should read each status from the files, and no release from a changelog without the version
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:537 > HM5: the packages > should read each status from the files, and no release from a changelog without the version
+FAIL  |rows| tests/rows/home.node.test.ts:537 > HM5: the packages > should read each status from the files, and no release from a changelog without the version
+== HM6: the teaser's cut at three removed
+exit 1; Tests  3 failed | 6 passed | 1292 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:554 > HM6: the roadmap teaser > should show the first three entries of each column, in `roadmap.json`'s order
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:554 > HM6: the roadmap teaser > should show the first three entries of each column, in `roadmap.json`'s order
+FAIL  |rows| tests/rows/home.node.test.ts:554 > HM6: the roadmap teaser > should show the first three entries of each column, in `roadmap.json`'s order
+== HM7: the excerpt written in the page
+exit 1; Tests  3 failed | 6 passed | 1292 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:608 > HM7: the spec excerpt > should show the opening lines of the page's token section as its file writes them
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:608 > HM7: the spec excerpt > should show the opening lines of the page's token section as its file writes them
+FAIL  |rows| tests/rows/home.node.test.ts:608 > HM7: the spec excerpt > should show the opening lines of the page's token section as its file writes them
+== HM9: the picker's module imported at the top of Home's entry
+exit 1; Tests  3 failed | 1298 skipped (1301)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1298 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1298 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+FAIL  |rows| tests/rows/picker.node.test.ts:1298 > HM9: the recolour bar loads nothing before its first change > should request neither the picker's script nor the schemes, and then both
+== PK12: the stored selection shown by the entry, not at the first frame
+exit 1; Tests  15 failed | 6 passed | 1280 skipped (1301)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1272 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1272 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1272 > PK12: Home's bar > should draw the check on the selected swatch alone
+== PK12: the bar's controls displayed before the script after them has run
+exit 1; Tests  5 failed | 16 passed | 1280 skipped (1301)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+== PK12: the bar's script without its write of the marker attribute
+exit 1; Tests  3 failed | 18 passed | 1280 skipped (1301)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+== PK12: the bar's switch not bound to the scheme choice
+exit 1; Tests  6 failed | 15 passed | 1280 skipped (1301)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1068 > PK12: Home's bar > should show a change in the popover in the bar
+== PK12: the module that binds the bar's controls showing the starting selection for two frames
+exit 1; Tests  7 failed | 14 passed | 1280 skipped (1301)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1045 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+== HM10: the hero's paragraph on one line
+exit 1; Tests  12 failed | 12 passed | 1277 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px
+FAIL  |rows| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 320px
+FAIL  |rows| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 599px
+FAIL  |rows| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 840px
+FAIL  |rows| tests/rows/home.node.test.ts:639 > HM10: nothing overflows > should keep / in the window, and each band's content in the band, at 1280px
+== HM11: the Why band's surface set to the page's in the dark scheme
+exit 1; Tests  3 failed | 15 passed | 1283 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:807 > HM11: contrast > should draw the Why band on another surface than the page's in the dark scheme
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:807 > HM11: contrast > should draw the Why band on another surface than the page's in the dark scheme
+FAIL  |rows| tests/rows/home.node.test.ts:807 > HM11: contrast > should draw the Why band on another surface than the page's in the dark scheme
+== SR1: the teaser's issue links drawn by a script
+exit 1; Tests  3 failed | 3 passed | 1295 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:926 > SR1: links before the script > should have Home's links with scripts disabled
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:926 > SR1: links before the script > should have Home's links with scripts disabled
+FAIL  |rows| tests/rows/home.node.test.ts:926 > SR1: links before the script > should have Home's links with scripts disabled
+== SR2: Get started's code card left out of the snapshot
+exit 1; Tests  12 failed | 12 passed | 1277 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+== SR3: data-pagefind-body on Home's hero only
+exit 1; Tests  3 failed | 3 passed | 1295 skipped (1301)
+FAIL  |rows/firefox| tests/rows/search.node.test.ts:251 > SR3: the words of Home and Get started > should find a word that is only in Home's Why band
+FAIL  |rows/webkit| tests/rows/search.node.test.ts:251 > SR3: the words of Home and Get started > should find a word that is only in Home's Why band
+FAIL  |rows| tests/rows/search.node.test.ts:251 > SR3: the words of Home and Get started > should find a word that is only in Home's Why band
+== G7: the scheme switch's module runs before the switch is defined
+exit 1; Tests  3 failed | 9 passed | 1289 skipped (1301)
+FAIL  |rows/firefox| tests/rows/scheme.node.test.ts:158 > G7: the switch > should show the scheme in effect
+FAIL  |rows/webkit| tests/rows/scheme.node.test.ts:158 > G7: the switch > should show the scheme in effect
+FAIL  |rows| tests/rows/scheme.node.test.ts:158 > G7: the switch > should show the scheme in effect
+== R1 (review): the size bars' heights not in the ratio of the sizes
+exit 1; Tests  3 failed | 12 passed | 1286 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:437 > HM2: the dependencies and the size > should chart the eight rows in order, with each bar's height in the ratio of its size
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:437 > HM2: the dependencies and the size > should chart the eight rows in order, with each bar's height in the ratio of its size
+FAIL  |rows| tests/rows/home.node.test.ts:437 > HM2: the dependencies and the size > should chart the eight rows in order, with each bar's height in the ratio of its size
+== R2 (review): the spec band's text under 4.5:1
+exit 1; Tests  6 failed | 12 passed | 1283 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:793 > HM11: contrast > should give each text of a band on / 4.5:1 with its surface in the light scheme
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:793 > HM11: contrast > should give each text of a band on / 4.5:1 with its surface in the dark scheme
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:793 > HM11: contrast > should give each text of a band on / 4.5:1 with its surface in the light scheme
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:793 > HM11: contrast > should give each text of a band on / 4.5:1 with its surface in the dark scheme
+FAIL  |rows| tests/rows/home.node.test.ts:793 > HM11: contrast > should give each text of a band on / 4.5:1 with its surface in the light scheme
+FAIL  |rows| tests/rows/home.node.test.ts:793 > HM11: contrast > should give each text of a band on / 4.5:1 with its surface in the dark scheme
+== R3 (review): Home's code card left out of the snapshot
+exit 1; Tests  12 failed | 12 passed | 1277 skipped (1301)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:990 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded
+== R4 (review): the bar's script doesn't write the dark scheme
+exit 1; Tests  9 failed | 12 passed | 1280 skipped (1301)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1179 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1204 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1246 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+== R5 (review): white-space: pre on each snippet but a card's first
+exit 0; Tests  30 passed | 1271 skipped (1301)
