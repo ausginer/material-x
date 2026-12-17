@@ -23,7 +23,7 @@
 | `--prove --only`, the three owed entries | Each flags as it expects |
 | The A/A pass of that run | Quiet on all 16 rows |
 
-The run also held the step-list entry, translated as below, and the array in `Gesture.enter`, which flags. It exited 1 because of the step-list entry alone. Its verdicts are in [the log](measurements/2026-12-17-benchmark-checks-prove.log) and its readings in [the JSON](measurements/2026-12-17-benchmark-checks-prove.json). It ran in Playwright's Chromium, named by `CHROME_EXECUTABLE`, with other work on the machine: the load averages read 8 to 14 during it.
+The run also held the step-list entry, translated as below, and the array in `Gesture.enter`, which flags. It exited 1 because of the step-list entry alone. Its verdicts are in [the log](measurements/2026-12-17-benchmark-checks-prove.log) and its readings in [the JSON](measurements/2026-12-17-benchmark-checks-prove.json). It ran in Playwright's Chromium, named by `CHROME_EXECUTABLE`, with other work on the machine: nine minutes in, the one-, five- and fifteen-minute load averages read 8, 11 and 14.
 
 ## Question: the step-list entry
 
