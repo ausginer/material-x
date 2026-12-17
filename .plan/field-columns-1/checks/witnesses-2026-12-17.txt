@@ -1,0 +1,108 @@
+tests/text-field/text-field.browser.test.ts and tests/select/select.browser.test.ts, on 2026-12-17, one engine at a time. Skipped rows aren't counted.
+The rows that fail without the repair in Firefox and WebKit are the ones listed for Chromium.
+
+== the six source files as at 69d081abc, chromium: 227 pass, 39 fail
+  mx-select filled supporting row (#784) should lay out the supporting text alike without a value and with one longer than the select
+  mx-select filled supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, without a value
+  mx-select filled supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, with a value
+  mx-select outlined supporting row (#784) should lay out the supporting text alike without a value and with one longer than the select
+  mx-select outlined supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, without a value
+  mx-select outlined supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, with a value
+  mx-select outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-text-field filled supporting row (#784) should lay out the supporting text alike without a value and with one longer than the field
+  mx-text-field filled supporting row (#784) should lay out the supporting text beside a counter alike without a value and with one longer than the field
+  mx-text-field filled supporting row (#784) should lay out the counter beside a supporting text alike without a value and with one longer than the field
+  mx-text-field filled supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a prefix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should lay out the supporting text alike without a value and with one longer than the field
+  mx-text-field outlined supporting row (#784) should lay out the supporting text beside a counter alike without a value and with one longer than the field
+  mx-text-field outlined supporting row (#784) should lay out the counter beside a supporting text alike without a value and with one longer than the field
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-multiline-text-field filled supporting row (#784) should lay out the supporting text alike without a value and with one longer than the field
+  mx-multiline-text-field filled supporting row (#784) should lay out the supporting text beside a counter alike without a value and with one longer than the field
+  mx-multiline-text-field filled supporting row (#784) should lay out the counter beside a supporting text alike without a value and with one longer than the field
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should lay out the supporting text alike without a value and with one longer than the field
+  mx-multiline-text-field outlined supporting row (#784) should lay out the supporting text beside a counter alike without a value and with one longer than the field
+  mx-multiline-text-field outlined supporting row (#784) should lay out the counter beside a supporting text alike without a value and with one longer than the field
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+== with the repair, chromium: 266 pass, 0 fail
+== the six source files as at 69d081abc, firefox: 227 pass, 39 fail
+== with the repair, firefox: 266 pass, 0 fail
+== the six source files as at 69d081abc, webkit: 225 pass, 39 fail
+== with the repair, webkit: 264 pass, 0 fail
+== mutation, chromium: the columns stay auto beside a text: 241 pass, 25 fail
+  mx-select filled supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, without a value
+  mx-select filled supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, with a value
+  mx-select outlined supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, without a value
+  mx-select outlined supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, with a value
+  mx-select outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-text-field filled supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a prefix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+== mutation, chromium: the texts share their row in halves: 262 pass, 4 fail
+  mx-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+== mutation, chromium: the texts give the field no width: 255 pass, 11 fail
+  mx-select outlined label and notch (#748) should be as high as the filled select, and wider by at most its label, with a supporting text when its content gives its width
+  mx-select filled supporting row (#784) should keep the supporting text on one line when its content gives its width
+  mx-select outlined supporting row (#784) should keep the supporting text on one line when its content gives its width
+  mx-text-field filled supporting row (#784) should keep the supporting text and the counter on one line when its content gives its width
+  mx-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field outlined supporting row (#784) should keep the supporting text and the counter on one line when its content gives its width
+  mx-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field filled supporting row (#784) should keep the supporting text and the counter on one line when its content gives its width
+  mx-multiline-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field outlined supporting row (#784) should keep the supporting text and the counter on one line when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+== mutation, chromium: the texts have no inline padding: 262 pass, 4 fail
+  mx-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+== mutation, chromium: the label has no column: 255 pass, 11 fail
+  mx-select outlined label and notch (#748) should have room for the label at rest before the arrow when its content gives its width
+  mx-select outlined label and notch (#748) should be as wide with a value shorter than its label as without one when its content gives its width
+  mx-select outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+  mx-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+  mx-text-field outlined label and notch (#748) should be as wide with a value shorter than its label as without one when its content gives its width
+  mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest when its content gives its width
+  mx-multiline-text-field outlined label and notch (#748) should have room for the label at rest before a trailing icon when its content gives its width
+  mx-multiline-text-field outlined label and notch (#748) should be as wide with a value shorter than its label as without one when its content gives its width
+  mx-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
