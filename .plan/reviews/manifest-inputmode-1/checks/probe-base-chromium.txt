@@ -1,0 +1,9 @@
+# The probe on the site built with the two files of main 3b6e73927, in Chromium. It prints the subject's width first.
+subject box: 33
+sections: ["Playground","Tokens","Accessibility"]
+controls: [["Outlined",[]],["Disabled",[]],["Error",[]],["Readonly",[]]]
+variants: []
+width 360: {"pageScrolls":false}
+width 600: {"pageScrolls":false}
+width 840: {"pageScrolls":false}
+width 1280: {"pageScrolls":false}

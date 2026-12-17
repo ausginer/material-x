@@ -1260,6 +1260,20 @@ describe('CC7: variants', () => {
       ).toEqual(['Playground', 'Tokens', 'Accessibility']);
     }
   });
+
+  it('should give no Variants to the text field, whose inputmode changes nothing that it draws, nor a tab for them (#747)', () => {
+    expect(ids('components/text-fields')).toEqual([
+      'playground',
+      'tokens',
+      'accessibility',
+    ]);
+    expect(
+      findAll(
+        pages.get('components/text-fields')!,
+        ({ tagName }) => tagName === 'mx-link-tab',
+      ).map(text),
+    ).toEqual(['Playground', 'Tokens', 'Accessibility']);
+  });
 });
 
 describe('CC8: tokens', () => {

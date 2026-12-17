@@ -29,8 +29,8 @@ export type {
  * @attr {"text"|"password"|"tel"|"search"|"url"|"number"|"email"} type -
  * Native input type. It sets the keyboard, autofill and the native
  * sanitization of the text, and doesn't validate.
- * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"}
- * inputmode - Virtual keyboard hint.
+ * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
+ * Virtual keyboard hint.
  * @attr {boolean} outlined - Enables outlined style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data.
