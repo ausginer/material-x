@@ -1,0 +1,91 @@
+# Two changed copies of the unit's .plan/tooltip-close-rows-1/probes/witnesses.ts.
+# ENGINE names the engine, and ONLY_CLEAN leaves out the mutations of "busy".
+
+--- witnesses.ts
++++ witnesses-engines.ts
+@@ -228,18 +228,18 @@
+ try {
+   if (process.argv[2] === 'busy') {
+     await writeCopies(ONE_CLOSE, true);
+-    console.log('== firefox, 40 ms busy between the close and the wait');
+-    console.log((await run('firefox', ONE_CLOSE)).join('\n'));
++    console.log('== ' + process.env.ENGINE + ', 40 ms busy between the close and the wait');
++    console.log((await run(process.env.ENGINE!, ONE_CLOSE)).join('\n'));
+     await writeCopies(NO_CLOSE, true);
+ 
+     for (const { name, from, to, late } of MUTATIONS) {
+-      if (late) {
++      if (late && !process.env.ONLY_CLEAN) {
+         await writeFile(
+           SOURCE,
+           source.replace(from, () => to),
+         );
+-        console.log('== firefox, 40 ms busy, mutation: ' + name);
+-        console.log((await run('firefox', NO_CLOSE)).join('\n'));
++        console.log('== ' + process.env.ENGINE + ', 40 ms busy, mutation: ' + name);
++        console.log((await run(process.env.ENGINE!, NO_CLOSE)).join('\n'));
+       }
+     }
+   } else {
+@@ -252,8 +252,8 @@
+       }
+ 
+       await writeFile(SOURCE, from ? source.replace(from, () => to) : source);
+-      console.log('== chromium, mutation: ' + name);
+-      console.log((await run('chromium', titles)).join('\n'));
++      console.log('== ' + process.env.ENGINE + ', mutation: ' + name);
++      console.log((await run(process.env.ENGINE!, titles)).join('\n'));
+     }
+   }
+ } finally {
+# The second close comes from a timer that no row fakes, not from scheduler.postTask.
+
+--- witnesses.ts
++++ witnesses-late-second.ts
+@@ -56,7 +56,7 @@
+     name: 'two closes, the second in a task after the toggle',
+     from: FIRE,
+     // Not a timer, which two of the rows fake when the tooltip closes.
+-    to: FIRE + 'void scheduler.postTask(() => { ' + FIRE + ' });',
++    to: FIRE + 'lateTimer(() => { ' + FIRE + ' });',
+   },
+   {
+     name: 'close() of a closed tooltip fires close in a timer task',
+@@ -228,18 +228,18 @@
+ try {
+   if (process.argv[2] === 'busy') {
+     await writeCopies(ONE_CLOSE, true);
+-    console.log('== firefox, 40 ms busy between the close and the wait');
+-    console.log((await run('firefox', ONE_CLOSE)).join('\n'));
++    console.log('== ' + process.env.ENGINE + ', 40 ms busy between the close and the wait');
++    console.log((await run(process.env.ENGINE!, ONE_CLOSE)).join('\n'));
+     await writeCopies(NO_CLOSE, true);
+ 
+     for (const { name, from, to, late } of MUTATIONS) {
+-      if (late) {
++      if (late && !process.env.ONLY_CLEAN) {
+         await writeFile(
+           SOURCE,
+           source.replace(from, () => to),
+         );
+-        console.log('== firefox, 40 ms busy, mutation: ' + name);
+-        console.log((await run('firefox', NO_CLOSE)).join('\n'));
++        console.log('== ' + process.env.ENGINE + ', 40 ms busy, mutation: ' + name);
++        console.log((await run(process.env.ENGINE!, NO_CLOSE)).join('\n'));
+       }
+     }
+   } else {
+@@ -251,9 +251,10 @@
+         throw new Error('not one match: ' + name);
+       }
+ 
+-      await writeFile(SOURCE, from ? source.replace(from, () => to) : source);
+-      console.log('== chromium, mutation: ' + name);
+-      console.log((await run('chromium', titles)).join('\n'));
++      if (!name.includes('second in a task')) continue;
++      await writeFile(SOURCE, source.replace(from, () => to) + '\n// The real timer, which no row fakes.\nconst lateTimer = globalThis.setTimeout.bind(globalThis);\n');
++      console.log('== ' + process.env.ENGINE + ', mutation: ' + name);
++      console.log((await run(process.env.ENGINE!, titles)).join('\n'));
+     }
+   }
+ } finally {
