@@ -1,0 +1,227 @@
+probes/aligned-text.browser.test.ts.txt, on 2026-12-17, for the ruling on recheck-2, in Playwright's Chromium, Firefox and WebKit.
+"before" is packages/material-x/src at 69d081abc, and "head" is at 2f484767e, whose source is 46ed0e4fc's. Places are px from the element's inline start edge, with the label Name and the text "Supporting text" in a filled element 300px wide. The row's padding is from 0 to 16 and from 284 to 300.
+"one column" is the select with the page's rule mx-select::part(support) { grid-template-columns: auto }. "one column against two" compares it with the source, without another rule: 96 selects, filled and outlined, in both directions of text, with four widths, two texts and three values. At "before", the part is no grid, so the rule does nothing.
+
+== before, chromium
+mx-text-field ltr alone start: text 16 to 103.8, part 0 to 193.6, element 300 x 76
+mx-text-field ltr alone center: text 60.9 to 148.7, part 0 to 193.6, element 300 x 76
+mx-text-field ltr alone end: text 105.9 to 193.6, part 0 to 193.6, element 300 x 76
+mx-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-text-field rtl alone start: text 16 to 103.8, part 0 to 193.6, element 300 x 76
+mx-text-field rtl alone center: text 60.9 to 148.7, part 0 to 193.6, element 300 x 76
+mx-text-field rtl alone end: text 105.9 to 193.6, part 0 to 193.6, element 300 x 76
+mx-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr alone start: text 16 to 103.8, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field ltr alone center: text 60.9 to 148.7, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field ltr alone end: text 105.9 to 193.6, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl alone start: text 16 to 103.8, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field rtl alone center: text 60.9 to 148.7, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field rtl alone end: text 105.9 to 193.6, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-select ltr alone start: text 16 to 103.8, part 0 to 175.9, element 300 x 76
+mx-select ltr alone center: text 52 to 139.8, part 0 to 175.9, element 300 x 76
+mx-select ltr alone end: text 88.1 to 175.9, part 0 to 175.9, element 300 x 76
+mx-select rtl alone start: text 16 to 103.8, part 0 to 175.9, element 300 x 76
+mx-select rtl alone center: text 52.1 to 139.8, part 0 to 175.9, element 300 x 76
+mx-select rtl alone end: text 88.1 to 175.9, part 0 to 175.9, element 300 x 76
+select, one column against two: 0 of 96 differ
+mx-select, one column, center: text 52 to 139.8, part 0 to 175.9, element 300 x 76
+mx-select, one column, end: text 88.1 to 175.9, part 0 to 175.9, element 300 x 76
+
+== before, firefox
+mx-text-field ltr alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-text-field ltr alone center: text 61.1 to 148.9, part 0 to 193.9, element 300 x 76
+mx-text-field ltr alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-text-field rtl alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-text-field rtl alone center: text 61.1 to 148.9, part 0 to 193.9, element 300 x 76
+mx-text-field rtl alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr alone center: text 61.1 to 148.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl alone center: text 61.1 to 148.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-select ltr alone start: text 16 to 103.8, part 0 to 175.9, element 300 x 76
+mx-select ltr alone center: text 52.1 to 139.9, part 0 to 175.9, element 300 x 76
+mx-select ltr alone end: text 88.1 to 175.9, part 0 to 175.9, element 300 x 76
+mx-select rtl alone start: text 16 to 103.8, part 0 to 175.9, element 300 x 76
+mx-select rtl alone center: text 52.1 to 139.9, part 0 to 175.9, element 300 x 76
+mx-select rtl alone end: text 88.1 to 175.9, part 0 to 175.9, element 300 x 76
+select, one column against two: 0 of 96 differ
+mx-select, one column, center: text 52.1 to 139.9, part 0 to 175.9, element 300 x 76
+mx-select, one column, end: text 88.1 to 175.9, part 0 to 175.9, element 300 x 76
+
+== before, webkit
+mx-text-field ltr alone start: text 16 to 103.8, part 0 to 193.6, element 300 x 76
+mx-text-field ltr alone center: text 60.9 to 148.7, part 0 to 193.6, element 300 x 76
+mx-text-field ltr alone end: text 105.9 to 193.6, part 0 to 193.6, element 300 x 76
+mx-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-text-field rtl alone start: text 16 to 103.8, part 0 to 193.6, element 300 x 76
+mx-text-field rtl alone center: text 60.9 to 148.7, part 0 to 193.6, element 300 x 76
+mx-text-field rtl alone end: text 105.9 to 193.6, part 0 to 193.6, element 300 x 76
+mx-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr alone start: text 16 to 103.8, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field ltr alone center: text 60.9 to 148.7, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field ltr alone end: text 105.9 to 193.6, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl alone start: text 16 to 103.8, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field rtl alone center: text 60.9 to 148.7, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field rtl alone end: text 105.9 to 193.6, part 0 to 193.6, element 300 x 76
+mx-multiline-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-select ltr alone start: text 16 to 103.8, part 0 to 175.9, element 300 x 76
+mx-select ltr alone center: text 52.1 to 139.8, part 0 to 175.9, element 300 x 76
+mx-select ltr alone end: text 88.1 to 175.9, part 0 to 175.9, element 300 x 76
+mx-select rtl alone start: text 16 to 103.8, part 0 to 175.9, element 300 x 76
+mx-select rtl alone center: text 52.1 to 139.8, part 0 to 175.9, element 300 x 76
+mx-select rtl alone end: text 88.1 to 175.9, part 0 to 175.9, element 300 x 76
+select, one column against two: 0 of 96 differ
+mx-select, one column, center: text 52.1 to 139.8, part 0 to 175.9, element 300 x 76
+mx-select, one column, end: text 88.1 to 175.9, part 0 to 175.9, element 300 x 76
+
+== head, chromium
+mx-text-field ltr alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-text-field ltr alone center: text 61 to 148.8, part 0 to 193.9, element 300 x 76
+mx-text-field ltr alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-text-field rtl alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-text-field rtl alone center: text 61.1 to 148.8, part 0 to 193.9, element 300 x 76
+mx-text-field rtl alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr alone center: text 61 to 148.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl alone center: text 61.1 to 148.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-select ltr alone start: text 16 to 103.8, part 0 to 300, element 300 x 76
+mx-select ltr alone center: text 61 to 148.8, part 0 to 300, element 300 x 76
+mx-select ltr alone end: text 106.1 to 193.9, part 0 to 300, element 300 x 76
+mx-select rtl alone start: text 16 to 103.8, part 0 to 300, element 300 x 76
+mx-select rtl alone center: text 61.1 to 148.8, part 0 to 300, element 300 x 76
+mx-select rtl alone end: text 106.1 to 193.9, part 0 to 300, element 300 x 76
+select, one column against two: 0 of 96 differ
+mx-select, one column, center: text 106.1 to 193.9, part 0 to 300, element 300 x 76
+mx-select, one column, end: text 196.2 to 284, part 0 to 300, element 300 x 76
+
+== head, firefox
+mx-text-field ltr alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-text-field ltr alone center: text 61.1 to 148.9, part 0 to 193.9, element 300 x 76
+mx-text-field ltr alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-text-field rtl alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-text-field rtl alone center: text 61.1 to 148.9, part 0 to 193.9, element 300 x 76
+mx-text-field rtl alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr alone center: text 61.1 to 148.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl alone center: text 61.1 to 148.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter center: text 48.6 to 136.4, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-select ltr alone start: text 16 to 103.8, part 0 to 300, element 300 x 76
+mx-select ltr alone center: text 61.1 to 148.9, part 0 to 300, element 300 x 76
+mx-select ltr alone end: text 106.1 to 193.9, part 0 to 300, element 300 x 76
+mx-select rtl alone start: text 16 to 103.8, part 0 to 300, element 300 x 76
+mx-select rtl alone center: text 61.1 to 148.9, part 0 to 300, element 300 x 76
+mx-select rtl alone end: text 106.1 to 193.9, part 0 to 300, element 300 x 76
+select, one column against two: 0 of 96 differ
+mx-select, one column, center: text 106.1 to 193.9, part 0 to 300, element 300 x 76
+mx-select, one column, end: text 196.2 to 284, part 0 to 300, element 300 x 76
+
+== head, webkit
+mx-text-field ltr alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-text-field ltr alone center: text 61.1 to 148.8, part 0 to 193.9, element 300 x 76
+mx-text-field ltr alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-text-field rtl alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-text-field rtl alone center: text 61.1 to 148.8, part 0 to 193.9, element 300 x 76
+mx-text-field rtl alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr alone center: text 61.1 to 148.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field ltr with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field ltr with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl alone start: text 16 to 103.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl alone center: text 61.1 to 148.8, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl alone end: text 106.1 to 193.9, part 0 to 193.9, element 300 x 76
+mx-multiline-text-field rtl with a counter start: text 16 to 103.8, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter center: text 48.6 to 136.3, part 0 to 168.9, element 300 x 76
+mx-multiline-text-field rtl with a counter end: text 81.1 to 168.9, part 0 to 168.9, element 300 x 76
+mx-select ltr alone start: text 16 to 103.8, part 0 to 300, element 300 x 76
+mx-select ltr alone center: text 61.1 to 148.8, part 0 to 300, element 300 x 76
+mx-select ltr alone end: text 106.1 to 193.9, part 0 to 300, element 300 x 76
+mx-select rtl alone start: text 16 to 103.8, part 0 to 300, element 300 x 76
+mx-select rtl alone center: text 61.1 to 148.8, part 0 to 300, element 300 x 76
+mx-select rtl alone end: text 106.1 to 193.9, part 0 to 300, element 300 x 76
+select, one column against two: 0 of 96 differ
+mx-select, one column, center: text 106.1 to 193.9, part 0 to 300, element 300 x 76
+mx-select, one column, end: text 196.2 to 284, part 0 to 300, element 300 x 76
+
+# The elements that are narrower with a text than with neither, in Firefox
+# content-width.browser.test.ts.txt, run again at 2f484767e with the modes fit100 and flexp, in Firefox and WebKit.
+All 136 are mx-select with a value: 64 in 100px and 72 beside a paragraph; 88 filled and 48 outlined.
+Width x height of some, without an icon, with the label Name:
+  fit100 filled "Ann Smith", firefox: with neither text 146.03 x 56, with "At least 8 characters" 100 x 92
+  fit100 filled "Ann Smith", webkit: with neither text 100 x 56, with "At least 8 characters" 100 x 92
+  fit100 filled "Ann Smith-Jones of the Northern Department", firefox: with neither text 411.03 x 56, with "At least 8 characters" 100 x 92
+  fit100 filled "Ann Smith-Jones of the Northern Department", webkit: with neither text 100 x 56, with "At least 8 characters" 100 x 92
+  flexp filled "Ann", firefox: with neither text 97.6 x 56, with "At least 8 characters" 68 x 92
+  flexp filled "Ann", webkit: with neither text 68 x 56, with "At least 8 characters" 68 x 92
+  fit100 outlined "Ann Smith", firefox: with neither text 146.03 x 56, with "At least 8 characters" 112.63 x 92
+  fit100 outlined "Ann Smith", webkit: with neither text 100 x 56, with "At least 8 characters" 100 x 92
+With a text, the filled ones that differ from WebKit's width by more than 1px: 0 of 88. In WebKit, narrower with a text than with neither: 0.

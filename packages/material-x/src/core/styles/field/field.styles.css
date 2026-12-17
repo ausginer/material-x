@@ -66,18 +66,21 @@
   * Grid setup of the field.
   * ┌───┬───┬───┬───┬─────────┬─────────┬───┬───┬───┐
   * │ a │ L │ P │ I │    I    │    I    │ S │ T │ z │
-  * ├───┼───┼───┼───┼─────────┼─────────┼───┼───┼───┤
-  * │ s │ s │ s │ s │    s    │    c    │ c │ c │ c │
-  * └───┴───┴───┴───┴─────────┴─────────┴───┴───┴───┘
+  * ├───┴───┴───┴───┴─────────┴─────────┴───┴───┴───┤
+  * │                       s                       │
+  * └───────────────────────────────────────────────┘
   * where:
   * - a — the inline-start padding
   * - L — leading icon (optional)
   * - P — prefix (optional)
   * - I — Input field. Its first column has no width once the field is laid out,
-  *   and an outlined field's label sizes the field by it
+  *   and an outlined field's label sizes the field by it. The other two are
+  *   flexible while the field has a supporting text or a counter
   * - S — suffix (optional)
   * - T — trailing icon (optional)
   * - z — the inline-end padding
+  * - s — the supporting text and the counter, which share the row in a grid of
+  *   their own
   *
   * Additionally, there is background element that covers first
   * row of the grid and displays container/active indicator for the field.
@@ -118,13 +121,13 @@
   display: grid;
   grid-template:
     'a L P I I I S T z'
-    's s s s s c c c c' 0 /
+    's s s s s s s s s' 0 /
     var(--_padding-inline-start) /* a */
     var(--_lead-column-size, 0) /* L */
     var(--_prefix-column-size, 0) /* P */
     var(--_label-column-size, 0) /* I */
-    auto /* I */
-    auto /* I */
+    var(--_input-column-size, auto) /* I */
+    var(--_input-column-size, auto) /* I */
     var(--_suffix-column-size, 0) /* S */
     var(--_trail-column-size, 0) /* T */
     var(--_padding-inline-end); /* z */
@@ -176,11 +179,22 @@ slot:has-slotted {
 
 :host:has(.support :has-slotted),
 :host:has(.counter :has-slotted) {
+  /*
+   * The second row spans every column. A grid gives the room of such an item to
+   * its flexible columns alone, so the row's texts size a field that takes its
+   * width from its content, and don't widen the column of an icon or an affix.
+   */
+  --_input-column-size: 1fr;
+
   grid-template-rows: auto min-content;
   row-gap: var(
     --md-text-field-supporting-text-row-gap,
     var(--_supporting-text-row-gap)
   );
+
+  .texts {
+    display: grid;
+  }
 }
 
 .layout,
@@ -424,20 +438,36 @@ slot:has-slotted {
   letter-spacing: var(--_supporting-text-tracking);
 }
 
-.support {
+/*
+ * The outer columns are the row's inline padding. The part at each edge spans
+ * its column and has that padding itself, so a page's padding on the part is
+ * the whole distance from the edge. A part that a page hides leaves the column,
+ * and the other part's text stays in place.
+ */
+.texts {
   grid-area: s;
-  padding-inline-start: var(--_supporting-text-padding-inline);
+  display: none;
+  grid-template-columns:
+    var(--_supporting-text-padding-inline)
+    auto
+    auto
+    var(--_supporting-text-padding-inline);
+
+  .support {
+    grid-column: 1 / span 2;
+    padding-inline-start: var(--_supporting-text-padding-inline);
+  }
+
+  .counter {
+    grid-column: 3 / span 2;
+    padding-inline-end: var(--_supporting-text-padding-inline);
+  }
 }
 
-.counter {
-  grid-area: c;
-
-  :has-slotted {
-    display: flex;
-    justify-content: end;
-    padding-inline: var(--_supporting-text-column-gap)
-      var(--_supporting-text-padding-inline);
-  }
+.counter :has-slotted {
+  display: flex;
+  justify-content: end;
+  padding-inline-start: var(--_supporting-text-column-gap);
 }
 
 /*

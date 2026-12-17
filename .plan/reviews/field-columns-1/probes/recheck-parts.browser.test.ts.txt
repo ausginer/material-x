@@ -1,0 +1,35 @@
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../src/text-field/multiline-text-field.ts';
+import '../src/text-field/text-field.ts';
+import '../src/select/select.ts';
+import { nextPaint } from './browser.ts';
+
+// The recheck's probe of #784 r3's property 6. Ran as packages/material-x/tests/zz-parts6.browser.test.ts, with
+// __SRC__ as the name of the source: 'head' (46ed0e4fc), 'proof' (c26921334) or 'before' (69d081abc).
+const LONG = 'Use the address that you gave us in your first letter';
+const LONG_COUNTER = 'A counter of so many words that they need more room than the field has';
+const TEXTS = [['Supporting text', '0/100'], [LONG, '0/100'], ['Supporting text', LONG_COUNTER], [LONG, LONG_COUNTER], ['Supporting text', ''], [LONG, ''], ['', '0/100'], ['', LONG_COUNTER]];
+const RULES: Record<string, string[]> = {
+  none: [], 'support 0': ['support', 'padding-inline-start:0'], 'support 40': ['support', 'padding-inline-start:40px'],
+  'counter 0': ['counter', 'padding-inline-end:0'], 'counter 40': ['counter', 'padding-inline-end:40px'],
+  'support hidden': ['support', 'display:none'], 'counter hidden': ['counter', 'display:none'],
+};
+const round = (x: number) => Math.round(x * 100) / 100;
+
+it('the parts and the rules of a page', async () => {
+  document.body.style.cssText = 'margin:0;font-family:sans-serif';
+  const rows: unknown[] = [];
+  for (const [rule, [part, css]] of Object.entries(RULES)) for (const dir of ['ltr', 'rtl']) for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) for (const variant of ['filled', 'outlined']) for (const width of ['300px', '200px', 'content']) {
+    const isSelect = tag === 'mx-select';
+    const texts = TEXTS.filter(([s, c]) => !isSelect || (s && !c));
+    document.body.innerHTML = (part ? '<style>' + tag + '::part(' + part + '){' + css + '}</style>' : '') + texts.map(([s, c]) => '<div dir="' + dir + '" style="width:1000px;display:flex;align-items:start"><' + tag + ' ' + (variant === 'outlined' ? 'outlined' : '') + ' style="flex:none;' + (width === 'content' ? '' : 'width:' + width) + '"><span slot="label">Name</span>' + (s ? '<span slot="support">' + s + '</span>' : '') + (c ? '<span slot="counter">' + c + '</span>' : '') + (isSelect ? '<mx-option value="x">x</mx-option>' : '') + '</' + tag + '></div>').join('');
+    await nextPaint(); await nextPaint();
+    [...document.body.querySelectorAll<HTMLElement>(tag)].forEach((e, i) => {
+      const h = e.getBoundingClientRect();
+      const rel = (n?: Element | null) => { const b = n?.getBoundingClientRect(); return !b || !b.width ? null : [...(dir === 'rtl' ? [h.right - b.right, h.right - b.left] : [b.left - h.left, b.right - h.left]), b.top - h.top, b.height].map(round); };
+      rows.push({ rule, dir, tag, variant, width, texts: texts[i], w: round(h.width), h: round(h.height), supportBox: rel(e.shadowRoot!.querySelector('[part=support]')), counterBox: rel(e.shadowRoot!.querySelector('[part=counter]')), support: rel(e.querySelector('[slot=support]')), counter: rel(e.querySelector('[slot=counter]')) });
+    });
+  }
+  await commands.writeFile('zz-out/parts6-__SRC__-' + server.browser + '.json', JSON.stringify(rows));
+}, 600000);

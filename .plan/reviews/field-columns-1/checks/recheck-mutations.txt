@@ -1,0 +1,230 @@
+# Mutations of the recheck at 46ed0e4fc, 2026-12-17, in Playwright's engines, one at a time.
+# Files: tests/text-field/text-field.browser.test.ts, tests/select/select.browser.test.ts, tests/text-field/field-rtl.spec.browser.test.ts.
+# "parts" in a row's title is property 6.
+
+== M0, packages/material-x/src as on main at 634b369b1, so without the unit: chromium 379 pass, 62 fail; firefox 383 pass, 58 fail; webkit 379 pass, 62 fail. The rows in Chromium and WebKit; those marked * pass in Firefox:
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter *
+  mx-multiline-text-field filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should lay out the counter beside a supporting text alike without a value and with one longer than the field
+  mx-multiline-text-field filled supporting row (#784) should lay out the supporting text alike without a value and with one longer than the field
+  mx-multiline-text-field filled supporting row (#784) should lay out the supporting text beside a counter alike without a value and with one longer than the field
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter *
+  mx-multiline-text-field outlined supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should lay out the counter beside a supporting text alike without a value and with one longer than the field
+  mx-multiline-text-field outlined supporting row (#784) should lay out the supporting text alike without a value and with one longer than the field
+  mx-multiline-text-field outlined supporting row (#784) should lay out the supporting text beside a counter alike without a value and with one longer than the field
+  mx-select filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-select filled supporting row (#784) should have the box of the supporting text reach both edges of the select
+  mx-select filled supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, with a value
+  mx-select filled supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, without a value
+  mx-select filled supporting row (#784) should lay out the supporting text alike without a value and with one longer than the select
+  mx-select outlined supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-select outlined supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-select outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-select outlined supporting row (#784) should have the box of the supporting text reach both edges of the select
+  mx-select outlined supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, with a value
+  mx-select outlined supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, without a value
+  mx-select outlined supporting row (#784) should lay out the supporting text alike without a value and with one longer than the select
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field filled supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter *
+  mx-text-field filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-text-field filled supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a prefix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should lay out the counter beside a supporting text alike without a value and with one longer than the field
+  mx-text-field filled supporting row (#784) should lay out the supporting text alike without a value and with one longer than the field
+  mx-text-field filled supporting row (#784) should lay out the supporting text beside a counter alike without a value and with one longer than the field
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field outlined supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter *
+  mx-text-field outlined supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-text-field outlined supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should lay out the counter beside a supporting text alike without a value and with one longer than the field
+  mx-text-field outlined supporting row (#784) should lay out the supporting text alike without a value and with one longer than the field
+  mx-text-field outlined supporting row (#784) should lay out the supporting text beside a counter alike without a value and with one longer than the field
+
+== M1, --_input-column-size: auto beside a text: chromium 416 pass, 25 fail; firefox 416 pass, 25 fail; webkit 416 pass, 25 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-multiline-text-field filled supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-multiline-text-field outlined supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-select filled supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, with a value
+  mx-select filled supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, without a value
+  mx-select outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-select outlined supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, with a value
+  mx-select outlined supporting row (#784) should keep the label, the icon and the value in place beside a supporting text, without a value
+  mx-text-field filled supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a prefix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-text-field filled supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a leading icon and a prefix in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a leading icon in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a suffix in place beside a supporting text or a counter
+  mx-text-field outlined supporting row (#784) should keep the label, the value and a trailing icon in place beside a supporting text or a counter
+
+== M2, the two middle columns of .texts are 1fr: chromium 433 pass, 8 fail; firefox 433 pass, 8 fail; webkit 433 pass, 8 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-multiline-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field outlined supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-multiline-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field filled supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field outlined supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+
+== M3, contain: inline-size on .texts: chromium 427 pass, 14 fail; firefox 427 pass, 14 fail; webkit 427 pass, 14 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-multiline-text-field filled supporting row (#784) should keep the supporting text and the counter on one line when its content gives its width
+  mx-multiline-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field outlined supporting row (#784) should keep the supporting text and the counter on one line when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-select filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-select filled supporting row (#784) should keep the supporting text on one line when its content gives its width
+  mx-select outlined label and notch (#748) should be as high as the filled select, and wider by at most its label, with a supporting text when its content gives its width
+  mx-select outlined supporting row (#784) should keep the supporting text on one line when its content gives its width
+  mx-text-field filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-text-field filled supporting row (#784) should keep the supporting text and the counter on one line when its content gives its width
+  mx-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field outlined supporting row (#784) should keep the supporting text and the counter on one line when its content gives its width
+  mx-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+
+== M4, no padding on the three parts: chromium 437 pass, 4 fail; firefox 437 pass, 4 fail; webkit 437 pass, 4 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+
+== M7, the counter without its gap: chromium 437 pass, 4 fail; firefox 437 pass, 4 fail; webkit 437 pass, 4 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-multiline-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field filled supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+  mx-text-field outlined supporting row (#784) should place the supporting text and the counter at the inline padding of the row, and the gap between them
+
+== P0, the two sheets without property 6: field.styles.css as at 6934dfeb5, and the select's rule for .support removed: chromium 417 pass, 24 fail; firefox 417 pass, 24 fail; webkit 417 pass, 24 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-multiline-text-field filled supporting row (#784) parts should keep the counter in place when a page hides the supporting text
+  mx-multiline-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-multiline-text-field outlined supporting row (#784) parts should keep the counter in place when a page hides the supporting text
+  mx-multiline-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field filled supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-text-field filled supporting row (#784) parts should keep the counter in place when a page hides the supporting text
+  mx-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field outlined supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-text-field outlined supporting row (#784) parts should keep the counter in place when a page hides the supporting text
+  mx-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+
+== P1, the select's padding on its slot, inside the part: chromium 437 pass, 4 fail; firefox 437 pass, 4 fail; webkit 437 pass, 4 fail. The same rows:
+  mx-select filled supporting row (#784) should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-select filled supporting row (#784) should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-select outlined supporting row (#784) should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-select outlined supporting row (#784) should start the supporting text at a page's inline-start padding of 40px on its part
+
+== P2, the select's padding as a margin, outside the part: chromium 435 pass, 6 fail; firefox 435 pass, 6 fail; webkit 435 pass, 6 fail. The same rows:
+  mx-select filled supporting row (#784) should have the box of the supporting text reach both edges of the select
+  mx-select filled supporting row (#784) should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-select filled supporting row (#784) should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-select outlined supporting row (#784) should have the box of the supporting text reach both edges of the select
+  mx-select outlined supporting row (#784) should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-select outlined supporting row (#784) should start the supporting text at a page's inline-start padding of 40px on its part
+
+== P3, the ruling's probe as the source: two auto columns and no column for the padding: chromium 437 pass, 4 fail; firefox 437 pass, 4 fail; webkit 437 pass, 4 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-multiline-text-field outlined supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-text-field filled supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+  mx-text-field outlined supporting row (#784) parts should keep the padding after a long supporting text when a page hides the counter
+
+== P4, the supporting text's padding on its slot: chromium 433 pass, 8 fail; firefox 433 pass, 8 fail; webkit 433 pass, 8 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+
+== P5, the counter's padding on its slot: chromium 433 pass, 8 fail; firefox 433 pass, 8 fail; webkit 433 pass, 8 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+
+== P6, the two parts in the middle columns, without padding: chromium 421 pass, 20 fail; firefox 421 pass, 20 fail; webkit 421 pass, 20 fail. The same rows:
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-multiline-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-multiline-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-multiline-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-multiline-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field filled supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field filled supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-text-field filled supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 0px on its part
+  mx-text-field outlined supporting row (#784) parts should end the counter at a page's inline-end padding of 40px on its part
+  mx-text-field outlined supporting row (#784) parts should have the box of the supporting text start, and the box of the counter end, at the edges of the field
+  mx-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 0px on its part
+  mx-text-field outlined supporting row (#784) parts should start the supporting text at a page's inline-start padding of 40px on its part
+
+== P7, the padding of the two parts as padding-left and padding-right: chromium 441 pass, 0 fail; firefox 441 pass, 0 fail; webkit 441 pass, 0 fail
+
+== P8, the select's part keeps the four columns of .texts: chromium 440 pass, 1 fail; firefox 440 pass, 1 fail; webkit 440 pass, 1 fail. The same rows:
+  mx-select filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+
+== P9, the first column of .texts has no width: chromium 441 pass, 0 fail; firefox 441 pass, 0 fail; webkit 441 pass, 0 fail
+
+== P10, the select's part without its padding, in Chromium only: 832 pass, 0 fail
+  Files: the six of tests/select, field-rtl.spec, forced-colors.spec, private-properties and slotted-content, without visual rows.

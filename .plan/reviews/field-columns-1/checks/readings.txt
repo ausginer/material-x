@@ -1,0 +1,153 @@
+# Readings of ../probes/field-columns.browser.test.ts.txt, 2026-12-17, in Playwright's engines, one at a time.
+# "before" is packages/material-x/src of 69d081abc, "after" that of c26921334. Places are px from the host's inline start: [start, end, top, height].
+# A case is direction|element|variant|mode|extra|label|supporting text|counter|value. Modes: fit, sized by its content in 1000px; flexp, beside a paragraph in a flex row 600px wide; w300 and w233.3, a width of its own.
+
+== chromium
+before: property 1, a text differs with a value: 1296 of 9120; property 2, the first row differs with a text: 3008 of 8448; property 3, the label at rest ends past the value's cell: 42; property 5, not as wide as the wider row: 2648 of 4224
+after: property 1, a text differs with a value: 0 of 9120; property 2, the first row differs with a text: 0 of 8448; property 3, the label at rest ends past the value's cell: 0; property 5, not as wide as the wider row: 0 of 4224
+property 4, neither text, before and after differ: 0 of 1344
+right-to-left against mirrored left-to-right, largest difference in px: before 0.00, after 0.00 (none)
+pixels of the first row, with both texts and without, cases that differ: before 44 of 80, after 0 of 80
+typing 24 characters, fields whose supporting text or height changed: before 16/16, after 0/16
+a message that appears in a field of 300px, largest move of the first row after: 0.00px; when it goes: 0.00px, of 80 cases
+size with a text, after against before: {"fit":{"n":4224,"hi":0,"lo":0,"wide":0,"nar":2648},"flexp":{"n":4224,"hi":1154,"lo":290,"wide":0,"nar":3872},"w300":{"n":4224,"hi":0,"lo":288,"wide":0,"nar":0},"w233.3":{"n":4224,"hi":128,"lo":576,"wide":0,"nar":0}}
+flex row, no value [element, variant, width before, after, height before, after]
+  neither text: [["mx-text-field","filled",32,32,56,56],["mx-text-field","outlined",32,32,56,56],["mx-multiline-text-field","filled",32,32,56,56],["mx-multiline-text-field","outlined",32,32,56,56],["mx-select","filled",68,68,56,56],["mx-select","outlined",68,68,56,56]]
+  "At least 8 characters": [["mx-text-field","filled",92.61,33.48,92,92],["mx-text-field","outlined",92.61,33.48,92,92],["mx-multiline-text-field","filled",92.61,33.48,92,92],["mx-multiline-text-field","outlined",92.61,33.48,92,92],["mx-select","filled",128.61,68,92,92],["mx-select","outlined",128.61,68,92,92]]
+  the same with the value "Ann": [["mx-text-field","filled",92.61,33.48,92,92],["mx-text-field","outlined",92.61,33.48,92,92],["mx-multiline-text-field","filled",92.61,33.48,92,140],["mx-multiline-text-field","outlined",92.61,33.48,92,140],["mx-select","filled",128.61,68,92,92],["mx-select","outlined",128.61,68,92,92]]
+one supporting text and no counter, a width of its own, no value, by extra: {"field/":{"n":128,"placeDiff":0,"lower":0,"higher":0,"ex":null},"field/lead":{"n":128,"placeDiff":0,"lower":0,"higher":0,"ex":null},"field/prefix":{"n":128,"placeDiff":0,"lower":0,"higher":0,"ex":null},"field/suffix":{"n":128,"placeDiff":32,"lower":0,"higher":0,"ex":null},"field/trail":{"n":128,"placeDiff":32,"lower":0,"higher":0,"ex":null},"field/all":{"n":128,"placeDiff":32,"lower":16,"higher":0,"ex":["ltr|mx-text-field|filled|w233.3|all|Name|Use the address that you gave us in your first letter||",108,92,[16,157.56,61,46],[16,204.8,61,30]]},"select/":{"n":64,"placeDiff":16,"lower":0,"higher":0,"ex":null},"select/lead":{"n":64,"placeDiff":16,"lower":0,"higher":0,"ex":null}}
+one counter and no supporting text: {"":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"lead":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"prefix":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"suffix":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"trail":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"all":{"n":64,"placeDiff":16,"lower":16,"higher":0,"ex":["ltr|mx-text-field|filled|w233.3|all|Name||A counter of some words|",[102.38,217.3,60,32],[73.92,217.3,60,16]]}}
+both texts: {"":{"n":256,"placeDiff":0,"lower":0,"higher":0},"lead":{"n":256,"placeDiff":0,"lower":0,"higher":0},"prefix":{"n":256,"placeDiff":0,"lower":0,"higher":0},"suffix":{"n":256,"placeDiff":0,"lower":0,"higher":0},"trail":{"n":256,"placeDiff":0,"lower":0,"higher":0},"all":{"n":256,"placeDiff":80,"lower":16,"higher":16}}
+parts, in a filled element of 300px with "Supporting text" and, but for the select, the counter "0/100": rule, element, part, box before and after, the texts' places before and after, height
+   mx-text-field support box [0,168.92,60,16] [16,168.92,60,16] sup 16,103.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+   mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+   mx-select support box [0,175.89,60,16] [0,300,60,16] sup 16,103.78 16,103.78 cnt undefined undefined 76 76
+  padding-inline:0 mx-text-field support box [0,160.92,60,16] [16,168.92,60,16] sup 0,87.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+  padding-inline:0 mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+  padding-inline:0 mx-select support box [0,167.89,60,16] [0,300,60,16] sup 0,87.78 0,87.78 cnt undefined undefined 76 76
+  padding-inline-start:0 mx-text-field support box [0,160.92,60,16] [16,168.92,60,16] sup 0,87.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+  padding-inline-start:0 mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+  padding-inline-start:0 mx-select support box [0,167.89,60,16] [0,300,60,16] sup 0,87.78 0,87.78 cnt undefined undefined 76 76
+  padding-inline-start:40px mx-text-field support box [0,180.92,60,16] [16,188.92,60,16] sup 40,127.78 56,143.78 cnt 250.06,284 250.06,284 76 76
+  padding-inline-start:40px mx-text-field counter box [148.92,300,60,16] [148.92,284,60,16] sup 16,103.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+  padding-inline-start:40px mx-select support box [0,187.89,60,16] [0,300,60,16] sup 40,127.78 40,127.78 cnt undefined undefined 76 76
+  background:yellow mx-text-field support box [0,168.92,60,16] [16,168.92,60,16] sup 16,103.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+  background:yellow mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+  background:yellow mx-select support box [0,175.89,60,16] [0,300,60,16] sup 16,103.78 16,103.78 cnt undefined undefined 76 76
+  text-align:end mx-text-field support box [0,168.92,60,16] [16,168.92,60,16] sup 81.14,168.92 81.14,168.92 cnt 250.06,284 250.06,284 76 76
+  text-align:end mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+  text-align:end mx-select support box [0,175.89,60,16] [0,300,60,16] sup 88.11,175.89 106.11,193.89 cnt undefined undefined 76 76
+  display:none mx-text-field support box [-24,-24,-24,0] [-24,-24,-24,0] sup -24,-24 -24,-24 cnt 250.06,284 141.03,174.97 76 76
+  display:none mx-text-field counter box [-24,-24,-24,0] [-24,-24,-24,0] sup 16,103.78 16,103.78 cnt -24,-24 -24,-24 76 76
+  display:none mx-select support box [-24,-24,-24,0] [-24,-24,-24,0] sup -24,-24 -24,-24 cnt undefined undefined 60 60
+  text-align:center mx-text-field support box [0,168.92,60,16] [16,168.92,60,16] sup 48.56,136.34 48.56,136.34 cnt 250.06,284 250.06,284 76 76
+  text-align:center mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.78 16,103.78 cnt 250.06,284 250.06,284 76 76
+  text-align:center mx-select support box [0,175.89,60,16] [0,300,60,16] sup 52.05,139.83 61.05,148.83 cnt undefined undefined 76 76
+
+== firefox
+before: property 1, a text differs with a value: 1296 of 9120; property 2, the first row differs with a text: 3008 of 8448; property 3, the label at rest ends past the value's cell: 42; property 5, not as wide as the wider row: 2344 of 4224
+after: property 1, a text differs with a value: 0 of 9120; property 2, the first row differs with a text: 0 of 8448; property 3, the label at rest ends past the value's cell: 0; property 5, not as wide as the wider row: 0 of 4224
+property 4, neither text, before and after differ: 0 of 1344
+right-to-left against mirrored left-to-right, largest difference in px: before 0.02, after 0.02 (rtl|mx-text-field|filled|fit|lead|Name|||Ann,label)
+pixels of the first row, with both texts and without, cases that differ: before 44 of 80, after 0 of 80
+typing 24 characters, fields whose supporting text or height changed: before 16/16, after 0/16
+a message that appears in a field of 300px, largest move of the first row after: 0.02px; when it goes: 0.00px, of 80 cases
+size with a text, after against before: {"fit":{"n":4224,"hi":0,"lo":0,"wide":0,"nar":2344},"flexp":{"n":4224,"hi":994,"lo":264,"wide":0,"nar":3558},"w300":{"n":4224,"hi":0,"lo":288,"wide":0,"nar":0},"w233.3":{"n":4224,"hi":128,"lo":576,"wide":0,"nar":0}}
+flex row, no value [element, variant, width before, after, height before, after]
+  neither text: [["mx-text-field","filled",32,32,56,56],["mx-text-field","outlined",76.63,76.63,56,56],["mx-multiline-text-field","filled",32,32,56,56],["mx-multiline-text-field","outlined",76.63,76.63,56,56],["mx-select","filled",68,68,56,56],["mx-select","outlined",112.63,112.63,56,56]]
+  "At least 8 characters": [["mx-text-field","filled",92.65,33.78,92,92],["mx-text-field","outlined",92.65,76.63,92,92],["mx-multiline-text-field","filled",92.65,33.78,92,92],["mx-multiline-text-field","outlined",92.65,76.63,92,92],["mx-select","filled",128.65,68,92,92],["mx-select","outlined",128.65,112.63,92,92]]
+  the same with the value "Ann": [["mx-text-field","filled",92.65,33.78,92,92],["mx-text-field","outlined",92.65,76.63,92,92],["mx-multiline-text-field","filled",92.65,33.78,92,140],["mx-multiline-text-field","outlined",92.65,76.63,92,92],["mx-select","filled",143.45,68,92,92],["mx-select","outlined",143.45,112.63,92,92]]
+one supporting text and no counter, a width of its own, no value, by extra: {"field/":{"n":128,"placeDiff":0,"lower":0,"higher":0,"ex":null},"field/lead":{"n":128,"placeDiff":0,"lower":0,"higher":0,"ex":null},"field/prefix":{"n":128,"placeDiff":0,"lower":0,"higher":0,"ex":null},"field/suffix":{"n":128,"placeDiff":32,"lower":0,"higher":0,"ex":null},"field/trail":{"n":128,"placeDiff":32,"lower":0,"higher":0,"ex":null},"field/all":{"n":128,"placeDiff":32,"lower":16,"higher":0,"ex":["ltr|mx-text-field|filled|w233.3|all|Name|Use the address that you gave us in your first letter||",108,92,[16,157.65,60.5,47],[16,204.9,60.5,31]]},"select/":{"n":64,"placeDiff":16,"lower":0,"higher":0,"ex":null},"select/lead":{"n":64,"placeDiff":16,"lower":0,"higher":0,"ex":null}}
+one counter and no supporting text: {"":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"lead":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"prefix":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"suffix":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"trail":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"all":{"n":64,"placeDiff":16,"lower":16,"higher":0,"ex":["ltr|mx-text-field|filled|w233.3|all|Name||A counter of some words|",[101.88,217.3,60,32],[73.87,217.32,60,16]]}}
+both texts: {"":{"n":256,"placeDiff":0,"lower":0,"higher":0},"lead":{"n":256,"placeDiff":0,"lower":0,"higher":0},"prefix":{"n":256,"placeDiff":0,"lower":0,"higher":0},"suffix":{"n":256,"placeDiff":0,"lower":0,"higher":0},"trail":{"n":256,"placeDiff":0,"lower":0,"higher":0},"all":{"n":256,"placeDiff":80,"lower":16,"higher":16}}
+parts, in a filled element of 300px with "Supporting text" and, but for the select, the counter "0/100": rule, element, part, box before and after, the texts' places before and after, height
+   mx-text-field support box [0,168.93,60,16] [16,168.93,60,16] sup 16,103.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+   mx-text-field counter box [168.93,300,60,16] [168.93,284,60,16] sup 16,103.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+   mx-select support box [0,175.92,60,16] [0,300,60,16] sup 16,103.82 16,103.82 cnt undefined undefined 76 76
+  padding-inline:0 mx-text-field support box [0,160.93,60,16] [16,168.93,60,16] sup 0,87.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+  padding-inline:0 mx-text-field counter box [168.93,300,60,16] [168.93,284,60,16] sup 16,103.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+  padding-inline:0 mx-select support box [0,167.92,60,16] [0,300,60,16] sup 0,87.82 0,87.82 cnt undefined undefined 76 76
+  padding-inline-start:0 mx-text-field support box [0,160.93,60,16] [16,168.93,60,16] sup 0,87.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+  padding-inline-start:0 mx-text-field counter box [168.93,300,60,16] [168.93,284,60,16] sup 16,103.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+  padding-inline-start:0 mx-select support box [0,167.92,60,16] [0,300,60,16] sup 0,87.82 0,87.82 cnt undefined undefined 76 76
+  padding-inline-start:40px mx-text-field support box [0,180.93,60,16] [16,188.93,60,16] sup 40,127.82 56,143.82 cnt 250.05,284 250.05,284 76 76
+  padding-inline-start:40px mx-text-field counter box [148.93,300,60,16] [148.93,284,60,16] sup 16,103.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+  padding-inline-start:40px mx-select support box [0,187.92,60,16] [0,300,60,16] sup 40,127.82 40,127.82 cnt undefined undefined 76 76
+  background:yellow mx-text-field support box [0,168.93,60,16] [16,168.93,60,16] sup 16,103.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+  background:yellow mx-text-field counter box [168.93,300,60,16] [168.93,284,60,16] sup 16,103.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+  background:yellow mx-select support box [0,175.92,60,16] [0,300,60,16] sup 16,103.82 16,103.82 cnt undefined undefined 76 76
+  text-align:end mx-text-field support box [0,168.93,60,16] [16,168.93,60,16] sup 81.12,168.93 81.12,168.93 cnt 250.05,284 250.05,284 76 76
+  text-align:end mx-text-field counter box [168.93,300,60,16] [168.93,284,60,16] sup 16,103.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+  text-align:end mx-select support box [0,175.92,60,16] [0,300,60,16] sup 88.1,175.92 106.1,193.92 cnt undefined undefined 76 76
+  display:none mx-text-field support box [-24,-24,-24,0] [-24,-24,-24,0] sup -24,-24 -24,-24 cnt 250.05,284 141.03,174.98 76 76
+  display:none mx-text-field counter box [-24,-24,-24,0] [-24,-24,-24,0] sup 16,103.82 16,103.82 cnt -24,-24 -24,-24 76 76
+  display:none mx-select support box [-24,-24,-24,0] [-24,-24,-24,0] sup -24,-24 -24,-24 cnt undefined undefined 60 60
+  text-align:center mx-text-field support box [0,168.93,60,16] [16,168.93,60,16] sup 48.55,136.37 48.55,136.37 cnt 250.05,284 250.05,284 76 76
+  text-align:center mx-text-field counter box [168.93,300,60,16] [168.93,284,60,16] sup 16,103.82 16,103.82 cnt 250.05,284 250.05,284 76 76
+  text-align:center mx-select support box [0,175.92,60,16] [0,300,60,16] sup 52.05,139.87 61.05,148.87 cnt undefined undefined 76 76
+
+== webkit
+before: property 1, a text differs with a value: 1296 of 9120; property 2, the first row differs with a text: 3008 of 8448; property 3, the label at rest ends past the value's cell: 42; property 5, not as wide as the wider row: 2648 of 4224
+after: property 1, a text differs with a value: 0 of 9120; property 2, the first row differs with a text: 0 of 8448; property 3, the label at rest ends past the value's cell: 0; property 5, not as wide as the wider row: 0 of 4224
+property 4, neither text, before and after differ: 0 of 1344
+right-to-left against mirrored left-to-right, largest difference in px: before 0.11, after 0.11 (rtl|mx-text-field|filled|fit||A rather long label that needs much room|||Ann,label)
+pixels of the first row, with both texts and without, cases that differ: before 44 of 80, after 0 of 80
+typing 24 characters, fields whose supporting text or height changed: before 16/16, after 0/16
+a message that appears in a field of 300px, largest move of the first row after: 0.02px; when it goes: 0.00px, of 80 cases
+size with a text, after against before: {"fit":{"n":4224,"hi":0,"lo":0,"wide":0,"nar":2648},"flexp":{"n":4224,"hi":1158,"lo":286,"wide":0,"nar":3872},"w300":{"n":4224,"hi":0,"lo":288,"wide":0,"nar":0},"w233.3":{"n":4224,"hi":128,"lo":576,"wide":0,"nar":0}}
+flex row, no value [element, variant, width before, after, height before, after]
+  neither text: [["mx-text-field","filled",32,32,56,56],["mx-text-field","outlined",32,32,56,56],["mx-multiline-text-field","filled",32,32,56,56],["mx-multiline-text-field","outlined",32,32,56,56],["mx-select","filled",68,68,56,56],["mx-select","outlined",68,68,56,56]]
+  "At least 8 characters": [["mx-text-field","filled",92.61,33.78,92,92],["mx-text-field","outlined",92.61,33.78,92,92],["mx-multiline-text-field","filled",92.61,33.78,92,92],["mx-multiline-text-field","outlined",92.61,33.78,92,92],["mx-select","filled",128.61,68,92,92],["mx-select","outlined",128.61,68,92,92]]
+  the same with the value "Ann": [["mx-text-field","filled",92.61,33.78,92,92],["mx-text-field","outlined",92.61,33.78,92,92],["mx-multiline-text-field","filled",92.61,33.78,92,140],["mx-multiline-text-field","outlined",92.61,33.78,92,140],["mx-select","filled",128.61,68,92,92],["mx-select","outlined",128.61,68,92,92]]
+one supporting text and no counter, a width of its own, no value, by extra: {"field/":{"n":128,"placeDiff":0,"lower":0,"higher":0,"ex":null},"field/lead":{"n":128,"placeDiff":0,"lower":0,"higher":0,"ex":null},"field/prefix":{"n":128,"placeDiff":0,"lower":0,"higher":0,"ex":null},"field/suffix":{"n":128,"placeDiff":32,"lower":0,"higher":0,"ex":null},"field/trail":{"n":128,"placeDiff":32,"lower":0,"higher":0,"ex":null},"field/all":{"n":128,"placeDiff":32,"lower":16,"higher":0,"ex":["ltr|mx-text-field|filled|w233.3|all|Name|Use the address that you gave us in your first letter||",108,92,[16,157.55,61,46],[16,204.79,61,30]]},"select/":{"n":64,"placeDiff":16,"lower":0,"higher":0,"ex":null},"select/lead":{"n":64,"placeDiff":16,"lower":0,"higher":0,"ex":null}}
+one counter and no supporting text: {"":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"lead":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"prefix":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"suffix":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"trail":{"n":64,"placeDiff":0,"lower":0,"higher":0,"ex":null},"all":{"n":64,"placeDiff":16,"lower":16,"higher":0,"ex":["ltr|mx-text-field|filled|w233.3|all|Name||A counter of some words|",[102.38,217.3,60,32],[73.91,217.28,60,16]]}}
+both texts: {"":{"n":256,"placeDiff":0,"lower":0,"higher":0},"lead":{"n":256,"placeDiff":0,"lower":0,"higher":0},"prefix":{"n":256,"placeDiff":0,"lower":0,"higher":0},"suffix":{"n":256,"placeDiff":0,"lower":0,"higher":0},"trail":{"n":256,"placeDiff":0,"lower":0,"higher":0},"all":{"n":256,"placeDiff":80,"lower":16,"higher":16}}
+parts, in a filled element of 300px with "Supporting text" and, but for the select, the counter "0/100": rule, element, part, box before and after, the texts' places before and after, height
+   mx-text-field support box [0,168.92,60,16] [16,168.92,60,16] sup 16,103.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+   mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+   mx-select support box [0,175.89,60,16] [0,300,60,16] sup 16,103.77 16,103.77 cnt undefined undefined 76 76
+  padding-inline:0 mx-text-field support box [0,160.92,60,16] [16,168.92,60,16] sup 0,87.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+  padding-inline:0 mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+  padding-inline:0 mx-select support box [0,167.89,60,16] [0,300,60,16] sup 0,87.77 0,87.77 cnt undefined undefined 76 76
+  padding-inline-start:0 mx-text-field support box [0,160.92,60,16] [16,168.92,60,16] sup 0,87.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+  padding-inline-start:0 mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+  padding-inline-start:0 mx-select support box [0,167.89,60,16] [0,300,60,16] sup 0,87.77 0,87.77 cnt undefined undefined 76 76
+  padding-inline-start:40px mx-text-field support box [0,180.92,60,16] [16,188.92,60,16] sup 40,127.77 56,143.77 cnt 250.06,284 250.06,284 76 76
+  padding-inline-start:40px mx-text-field counter box [148.92,300,60,16] [148.92,284,60,16] sup 16,103.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+  padding-inline-start:40px mx-select support box [0,187.89,60,16] [0,300,60,16] sup 40,127.77 40,127.77 cnt undefined undefined 76 76
+  background:yellow mx-text-field support box [0,168.92,60,16] [16,168.92,60,16] sup 16,103.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+  background:yellow mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+  background:yellow mx-select support box [0,175.89,60,16] [0,300,60,16] sup 16,103.77 16,103.77 cnt undefined undefined 76 76
+  text-align:end mx-text-field support box [0,168.92,60,16] [16,168.92,60,16] sup 81.15,168.92 81.15,168.92 cnt 250.06,284 250.06,284 76 76
+  text-align:end mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+  text-align:end mx-select support box [0,175.89,60,16] [0,300,60,16] sup 88.12,175.89 106.12,193.89 cnt undefined undefined 76 76
+  display:none mx-text-field support box [-24,-24,-24,0] [-24,-24,-24,0] sup -24,-24 -24,-24 cnt 250.06,284 141.03,174.97 76 76
+  display:none mx-text-field counter box [-24,-24,-24,0] [-24,-24,-24,0] sup 16,103.77 16,103.77 cnt -24,-24 -24,-24 76 76
+  display:none mx-select support box [-24,-24,-24,0] [-24,-24,-24,0] sup -24,-24 -24,-24 cnt undefined undefined 60 60
+  text-align:center mx-text-field support box [0,168.92,60,16] [16,168.92,60,16] sup 48.57,136.35 48.57,136.35 cnt 250.06,284 250.06,284 76 76
+  text-align:center mx-text-field counter box [168.92,300,60,16] [168.92,284,60,16] sup 16,103.77 16,103.77 cnt 250.06,284 250.06,284 76 76
+  text-align:center mx-select support box [0,175.89,60,16] [0,300,60,16] sup 52.06,139.83 61.06,148.83 cnt undefined undefined 76 76
+
+== chromium, accessibility tree
+90/90 trees are the same before and after: the three elements with neither text, either and both, plain, error and disabled, with no description of the host's own, aria-description and aria-describedby.
+
+== right-to-left, two probes of others
+#820's probe, .plan/reviews/field-rtl-1/probes/field-mirror.browser.test.ts.txt of 9067d79eb, run at c26921334, 126 cases, against that commit's checks/mirror.txt, which is of 69d081abc:
+  chromium: 0 cases changed
+  firefox: 2 cases changed
+    mx-text-field filled, value, every slot; base: 32 px differ, x 81 to 93, largest 226; now: 0 px differ, largest 1
+    mx-multiline-text-field filled, value, every slot; base: 32 px differ, x 81 to 93, largest 226; now: 0 px differ, largest 1
+  webkit: 0 cases changed
+../probes/prefix-px.browser.test.ts.txt, the architect's, 56 cases and 3 controls; lines whose painted prefix isn't at its mirrored place:
+  firefox, before:
+    mx-text-field filled, value, lead+prefix+support: ltr laid out 81.267 to 93.267, painted 81 to 93 | rtl laid out 81.267 to 93.267, painted 82 to 94 | DIFFERS
+    mx-text-field filled, value, lead+prefix+suffix+support+counter+trail: ltr laid out 81.267 to 93.267, painted 81 to 93 | rtl laid out 81.267 to 93.267, painted 82 to 94 | DIFFERS
+    mx-multiline-text-field filled, value, lead+prefix+support: ltr laid out 81.267 to 93.267, painted 81 to 93 | rtl laid out 81.267 to 93.267, painted 82 to 94 | DIFFERS
+    mx-multiline-text-field filled, value, lead+prefix+suffix+support+counter+trail: ltr laid out 81.267 to 93.267, painted 81 to 93 | rtl laid out 81.267 to 93.267, painted 82 to 94 | DIFFERS
+    control, no text, the field's padding 16.5px: ltr laid out 36.500 to 48.500, painted 37 to 49 | rtl laid out 36.500 to 48.500, painted 36 to 48 | DIFFERS
+  chromium, after:
+    control, no text, the field's padding 16.5px: ltr laid out 36.500 to 48.500, painted 37 to 49 | rtl laid out 36.500 to 48.500, painted 36 to 48 | DIFFERS
+  firefox, after:
+    control, no text, the field's padding 16.5px: ltr laid out 36.500 to 48.500, painted 37 to 49 | rtl laid out 36.500 to 48.500, painted 36 to 48 | DIFFERS
+  webkit, after:
+    control, no text, the field's padding 16.5px: ltr laid out 36.500 to 48.500, painted 37 to 49 | rtl laid out 36.500 to 48.500, painted 36 to 48 | DIFFERS

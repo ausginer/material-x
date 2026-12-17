@@ -1,0 +1,228 @@
+The places of the two texts and the boxes of the two parts, on 2026-12-17, by probes/repair-parts.browser.test.ts.txt.
+"now" is the source with the repair of property 6. "with SHEET" has the styles of 38c27be7c back in each field.
+Boxes are [start, end, top, height] and texts [start, end], in px from the field's box. -24 is a part that isn't drawn.
+
+== chromium
+sweep: fields 7200, fields whose size, first row or texts differ by more than 0.1px with SHEET: 0, largest difference 0px
+::part(support) {} in all four fields
+    now {"box":[0,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(support) {padding-inline:0} in all four fields
+    now {"box":[0,160.92,60,16],"support":[0,87.78],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(support) {padding-inline-start:0} in all four fields
+    now {"box":[0,160.92,60,16],"support":[0,87.78],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(support) {padding-inline-start:40px} in all four fields
+    now {"box":[0,180.92,60,16],"support":[40,127.78],"counter":[250.06,284]}
+    with SHEET {"box":[16,188.92,60,16],"support":[56,143.78],"counter":[250.06,284]}
+::part(support) {padding-inline-end:0} in all four fields
+    now {"box":[0,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(support) {padding-inline-end:40px} in all four fields
+    now {"box":[0,188.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[16,188.92,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(support) {text-align:end} in all four fields
+    now {"box":[0,168.92,60,16],"support":[81.14,168.92],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[81.14,168.92],"counter":[250.06,284]}
+::part(support) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[250.06,284]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[141.03,174.97]}
+::part(counter) {} in all four fields
+    now {"box":[168.92,300,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {padding-inline:0} in all four fields
+    now {"box":[176.92,300,60,16],"support":[16,103.78],"counter":[266.06,300]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {padding-inline-start:0} in all four fields
+    now {"box":[168.92,300,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {padding-inline-start:40px} in all four fields
+    now {"box":[148.92,300,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[148.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {padding-inline-end:0} in all four fields
+    now {"box":[176.92,300,60,16],"support":[16,103.78],"counter":[266.06,300]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {padding-inline-end:40px} in all four fields
+    now {"box":[156.92,300,60,16],"support":[16,103.78],"counter":[226.06,260]}
+    with SHEET {"box":[148.92,284,60,16],"support":[16,103.78],"counter":[210.06,244]}
+::part(counter) {text-align:end} in all four fields
+    now {"box":[168.92,300,60,16],"support":[16,103.78],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.78],"counter":[250.06,284]}
+::part(counter) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[16,103.78],"counter":[-24,-24]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[16,103.78],"counter":[-24,-24]}
+long texts, support hidden, the other part box and text in mx-text-field filled
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, support hidden, the other part box and text in mx-text-field outlined
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, support hidden, the other part box and text in mx-multiline-text-field filled
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, support hidden, the other part box and text in mx-multiline-text-field outlined
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, counter hidden, the other part box and text in mx-text-field filled
+    now [[0,284,60,32],[16,273.27,61,30]]
+    with SHEET [[16,284,60,32],[16,273.27,61,30]]
+long texts, counter hidden, the other part box and text in mx-text-field outlined
+    now [[0,284,60,32],[16,273.27,61,30]]
+    with SHEET [[16,284,60,32],[16,273.27,61,30]]
+long texts, counter hidden, the other part box and text in mx-multiline-text-field filled
+    now [[0,284,60,32],[16,273.27,61,30]]
+    with SHEET [[16,284,60,32],[16,273.27,61,30]]
+long texts, counter hidden, the other part box and text in mx-multiline-text-field outlined
+    now [[0,284,60,32],[16,273.27,61,30]]
+    with SHEET [[16,284,60,32],[16,273.27,61,30]]
+
+== firefox
+sweep: fields 7200, fields whose size, first row or texts differ by more than 0.1px with SHEET: 0, largest difference 0px
+::part(support) {} in all four fields
+    now {"box":[0,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[16,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(support) {padding-inline:0} in all four fields
+    now {"box":[0,160.93,60,16],"support":[0,87.82],"counter":[250.05,284]}
+    with SHEET {"box":[16,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(support) {padding-inline-start:0} in all four fields
+    now {"box":[0,160.93,60,16],"support":[0,87.82],"counter":[250.05,284]}
+    with SHEET {"box":[16,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(support) {padding-inline-start:40px} in all four fields
+    now {"box":[0,180.93,60,16],"support":[40,127.82],"counter":[250.05,284]}
+    with SHEET {"box":[16,188.93,60,16],"support":[56,143.82],"counter":[250.05,284]}
+::part(support) {padding-inline-end:0} in all four fields
+    now {"box":[0,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[16,168.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(support) {padding-inline-end:40px} in all four fields
+    now {"box":[0,188.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[16,188.93,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(support) {text-align:end} in all four fields
+    now {"box":[0,168.93,60,16],"support":[81.12,168.93],"counter":[250.05,284]}
+    with SHEET {"box":[16,168.93,60,16],"support":[81.12,168.93],"counter":[250.05,284]}
+::part(support) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[250.05,284]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[141.03,174.98]}
+::part(counter) {} in all four fields
+    now {"box":[168.93,300,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {padding-inline:0} in all four fields
+    now {"box":[176.93,300,60,16],"support":[16,103.82],"counter":[266.05,300]}
+    with SHEET {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {padding-inline-start:0} in all four fields
+    now {"box":[168.93,300,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {padding-inline-start:40px} in all four fields
+    now {"box":[148.93,300,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[148.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {padding-inline-end:0} in all four fields
+    now {"box":[176.93,300,60,16],"support":[16,103.82],"counter":[266.05,300]}
+    with SHEET {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {padding-inline-end:40px} in all four fields
+    now {"box":[156.93,300,60,16],"support":[16,103.82],"counter":[226.05,260]}
+    with SHEET {"box":[148.93,284,60,16],"support":[16,103.82],"counter":[210.05,244]}
+::part(counter) {text-align:end} in all four fields
+    now {"box":[168.93,300,60,16],"support":[16,103.82],"counter":[250.05,284]}
+    with SHEET {"box":[168.93,284,60,16],"support":[16,103.82],"counter":[250.05,284]}
+::part(counter) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[16,103.82],"counter":[-24,-24]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[16,103.82],"counter":[-24,-24]}
+long texts, support hidden, the other part box and text in mx-text-field filled
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, support hidden, the other part box and text in mx-text-field outlined
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, support hidden, the other part box and text in mx-multiline-text-field filled
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, support hidden, the other part box and text in mx-multiline-text-field outlined
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, counter hidden, the other part box and text in mx-text-field filled
+    now [[0,284,60,32],[16,273.4,60.5,31]]
+    with SHEET [[16,284,60,32],[16,273.4,60.5,31]]
+long texts, counter hidden, the other part box and text in mx-text-field outlined
+    now [[0,284,60,32],[16,273.4,60.5,31]]
+    with SHEET [[16,284,60,32],[16,273.4,60.5,31]]
+long texts, counter hidden, the other part box and text in mx-multiline-text-field filled
+    now [[0,284,60,32],[16,273.4,60.5,31]]
+    with SHEET [[16,284,60,32],[16,273.4,60.5,31]]
+long texts, counter hidden, the other part box and text in mx-multiline-text-field outlined
+    now [[0,284,60,32],[16,273.4,60.5,31]]
+    with SHEET [[16,284,60,32],[16,273.4,60.5,31]]
+
+== webkit
+sweep: fields 7200, fields whose size, first row or texts differ by more than 0.1px with SHEET: 0, largest difference 0px
+::part(support) {} in all four fields
+    now {"box":[0,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(support) {padding-inline:0} in all four fields
+    now {"box":[0,160.92,60,16],"support":[0,87.77],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(support) {padding-inline-start:0} in all four fields
+    now {"box":[0,160.92,60,16],"support":[0,87.77],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(support) {padding-inline-start:40px} in all four fields
+    now {"box":[0,180.92,60,16],"support":[40,127.77],"counter":[250.06,284]}
+    with SHEET {"box":[16,188.92,60,16],"support":[56,143.77],"counter":[250.06,284]}
+::part(support) {padding-inline-end:0} in all four fields
+    now {"box":[0,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(support) {padding-inline-end:40px} in all four fields
+    now {"box":[0,188.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[16,188.92,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(support) {text-align:end} in all four fields
+    now {"box":[0,168.92,60,16],"support":[81.15,168.92],"counter":[250.06,284]}
+    with SHEET {"box":[16,168.92,60,16],"support":[81.15,168.92],"counter":[250.06,284]}
+::part(support) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[250.06,284]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[-24,-24],"counter":[141.03,174.97]}
+::part(counter) {} in all four fields
+    now {"box":[168.92,300,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {padding-inline:0} in all four fields
+    now {"box":[176.92,300,60,16],"support":[16,103.77],"counter":[266.06,300]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {padding-inline-start:0} in all four fields
+    now {"box":[168.92,300,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {padding-inline-start:40px} in all four fields
+    now {"box":[148.92,300,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[148.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {padding-inline-end:0} in all four fields
+    now {"box":[176.92,300,60,16],"support":[16,103.77],"counter":[266.06,300]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {padding-inline-end:40px} in all four fields
+    now {"box":[156.92,300,60,16],"support":[16,103.77],"counter":[226.06,260]}
+    with SHEET {"box":[148.92,284,60,16],"support":[16,103.77],"counter":[210.06,244]}
+::part(counter) {text-align:end} in all four fields
+    now {"box":[168.92,300,60,16],"support":[16,103.77],"counter":[250.06,284]}
+    with SHEET {"box":[168.92,284,60,16],"support":[16,103.77],"counter":[250.06,284]}
+::part(counter) {display:none} in all four fields
+    now {"box":[-24,-24,-24,0],"support":[16,103.77],"counter":[-24,-24]}
+    with SHEET {"box":[-24,-24,-24,0],"support":[16,103.77],"counter":[-24,-24]}
+long texts, support hidden, the other part box and text in mx-text-field filled
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, support hidden, the other part box and text in mx-text-field outlined
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, support hidden, the other part box and text in mx-multiline-text-field filled
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, support hidden, the other part box and text in mx-multiline-text-field outlined
+    now [[16,300,60,32],[32,284,60,32]]
+    with SHEET [[16,284,60,32],[32,284,60,32]]
+long texts, counter hidden, the other part box and text in mx-text-field filled
+    now [[0,284,60,32],[16,273.25,61,30]]
+    with SHEET [[16,284,60,32],[16,273.25,61,30]]
+long texts, counter hidden, the other part box and text in mx-text-field outlined
+    now [[0,284,60,32],[16,273.25,61,30]]
+    with SHEET [[16,284,60,32],[16,273.25,61,30]]
+long texts, counter hidden, the other part box and text in mx-multiline-text-field filled
+    now [[0,284,60,32],[16,273.25,61,30]]
+    with SHEET [[16,284,60,32],[16,273.25,61,30]]
+long texts, counter hidden, the other part box and text in mx-multiline-text-field outlined
+    now [[0,284,60,32],[16,273.25,61,30]]
+    with SHEET [[16,284,60,32],[16,273.25,61,30]]
