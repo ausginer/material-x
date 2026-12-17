@@ -1,0 +1,20 @@
+// Probe for #770: how each engine rounds two thirds of the window inside min().
+import { it } from 'vitest';
+import { page } from 'vitest/browser';
+it('should read', async () => {
+  const lines = ['# ' + navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1')];
+  const ROOM = '100dvh - clamp(0px, 40px, 100dvh - 240px)';
+  const FORMS = ['calc(100dvh * 2 / 3)', 'min(100dvh * 2 / 3, 600px)', 'min(100dvh * 2 / 3, ' + ROOM + ')', 'min(200dvh / 3, ' + ROOM + ')', 'min(100dvh / 3 * 2, ' + ROOM + ')', 'calc(min(100dvh, (' + ROOM + ') * 1.5) * 2 / 3)', 'calc(min(200dvh, (' + ROOM + ') * 3) / 3)', 'calc(min(200dvh, (100% - clamp(0px, 40px, 100% - 240px)) * 3) / 3)'];
+  for (const [w, h] of [[1280, 720], [1024, 768], [900, 700], [1280, 1000]] as const) {
+    await page.viewport(w, h);
+    lines.push('window ' + h + ' tall, two thirds ' + (h * 2) / 3);
+    for (const form of FORMS) {
+      document.body.innerHTML = '<div style="position: fixed; inset: 0 auto auto 0; max-block-size: ' + form + '"><div style="height: 3000px"></div></div>';
+      const e = document.body.firstElementChild!;
+      lines.push('  ' + form + ': ' + e.getBoundingClientRect().height + ', computed ' + getComputedStyle(e).maxBlockSize);
+    }
+  }
+  document.body.innerHTML = '';
+  await page.viewport(1280, 720);
+  console.log(lines.join('\n'));
+});

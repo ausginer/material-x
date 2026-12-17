@@ -1,0 +1,52 @@
+The readings of #815's feature proof, on 2026-12-17, in slot g at
+7f193c86a788b818c08cf9606875e511a634cc1f. Node.js 26.13.1, npm 11.20.0, aube 2.10.0.
+
+"Pack" is `npm pack --ignore-scripts --dry-run --json` in packages/core. "Check" is
+`node .scripts/release-check.ts package --directory packages/core --tarball <file>` on a
+tarball of `npm pack --ignore-scripts`. The expected files are computed from the manifest's
+`exports`: the .js, .js.map and .d.ts of its 32 modules, package.json, README.md and
+LICENSE, 99 files. The manifest was changed for a reading and restored after it.
+
+The tree. Every built file of packages/core was removed: attribute, element and parts at the
+top level, and controllers/, traits/ and utils/. The files that were left, node_modules/ apart,
+were compared with `git ls-files`: the same, so no built file of any module was there.
+
+1. aube exec just release-check core, which builds core without Nx's cache: exit 1
+
+- `pack-required`: the pack holds no CHANGELOG.md
+- `repository-url`: repository.url is undefined, not git+https://github.com/ausginer/material-x.git
+- `repository-directory`: repository.directory is undefined, not packages/core
+
+2. Pack, after that build
+
+99 files, none missing, none besides the expected ones. A real tarball has 99 regular files
+too, and its package.json is the tree's. The list in
+.plan/core-pack-files-1/checks/witnesses.txt is the same 99.
+
+3. Pack, with a scratch CHANGELOG.md
+
+100 files: the 99 and CHANGELOG.md.
+
+4. The manifest
+
+Without `files`, the head's package.json is main's at 3b6e73927, key for key in order.
+
+5. Controls
+
+| The change                          | Reading                                                  |
+| ----------------------------------- | -------------------------------------------------------- |
+| no `files`                          | Pack: 180 files, the 99 and 81 more: 69 under src/ and   |
+|                                     | tests/, docs/check-exports.ts and 11 configuration files |
+|                                     | Check: 108 pack-files and 69 pack-excluded problems      |
+| without the top-level entry         | Pack: 9 of the 99 missing                                |
+| without the controllers/ entry      | Pack: 39 missing                                         |
+| without the traits/ entry           | Pack: 30 missing                                         |
+| without the utils/ entry            | Pack: 18 missing                                         |
+|                                     | Check: 1 consumer and 25 side-effects problems more      |
+| without CHANGELOG.md's entry, with  | Pack: the 99, without CHANGELOG.md                       |
+| a scratch CHANGELOG.md              |                                                          |
+| a scratch emitter.js at the top     | Pack: the 99 and emitter.js                              |
+| a scratch CHANGELOG.md that names   | Check: exit 0                                            |
+| 0.1.0, and `repository`             |                                                          |
+
+After the readings, `git status` is clean, and Pack lists the 99.

@@ -16,7 +16,7 @@
  * where its title says, and reads it there.
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { commands, server } from 'vitest/browser';
+import { commands } from 'vitest/browser';
 import { nextFrame, setReducedMotion } from './browser.ts';
 
 // The page adopts a sheet of its own by assignment before any material-x
@@ -37,10 +37,6 @@ beforeAll(async () => {
   await import('../src/loading-indicator/loading-indicator.ts');
   await import('../src/progress-indicator/circular-progress-indicator.ts');
   await import('../src/progress-indicator/linear-progress-indicator.ts');
-});
-
-afterAll(async () => {
-  await setReducedMotion(false);
 });
 
 type Kind = Readonly<{
@@ -220,8 +216,9 @@ describe('#671 the document sheet beside the page’s adopted sheets', () => {
   });
 });
 
-describe.skipIf(server.provider !== 'playwright')(
+describe(
   '#671 an element connected at a change of reduced motion',
+  { tags: ['playwright'] },
   () => {
     describe.each(KINDS)('$name', (kind) => {
       it.for(MOMENTS)('should follow reduce for $name', async (moment) => {

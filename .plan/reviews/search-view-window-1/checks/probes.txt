@@ -1,0 +1,251 @@
+The review's probes for #770.
+Read 2026-12-15 in slot d at f8ff7ca4f, one engine at a time with nothing else of the slot running.
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux.
+"head" is f8ff7ca4f and "base" has src/search as at d6ff2dd99, the merge base. Runner: ../probes/run-probe.sh.txt. Boxes are left,top,right,bottom.
+Test 9 was added after the first runs, so its runs are at the end.
+Test 7's scrollbars took room in WebKit only. In WebKit, the smooth scroll of test 8 hadn't moved the page when it was read.
+
+== chromium head
+# Chrome/158.0.0.0 Safari/537.36
+1 | layout off and on | as shipped | header top 150 ok
+1 | layout off and on | box kept | header top 400 STALE, the bar is at 150
+1 | the same, with the styles flushed between | as shipped | header top 150 ok
+1 | the same, with the styles flushed between | box kept | header top 400 STALE, the bar is at 150
+1 | a resize event | as shipped | header top 150 ok
+1 | a resize event | box kept | header top 400 STALE, the bar is at 150
+1 | a resize event after an unrelated style of .anchor | as shipped | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | box kept | header top 400 STALE, the bar is at 150
+1 | a resize event after an unrelated attribute of the host | as shipped | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | box kept | header top 400 STALE, the bar is at 150
+1 | closed, scrolled and opened again | as shipped | header top 150 ok
+1 | closed, scrolled and opened again | box kept | header top 400 STALE, the bar is at 150
+1 | a resize event a frame later | as shipped | header top 150 ok
+1 | a resize event a frame later | box kept | header top 150 ok
+2 | 792 cases, 0 with a fault
+3 | over the results | page at 750, results at 310 | view in place
+3 | over the scrim | page at 750, results at 310 | view in place
+4 | zoom 1 on html | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on html | bar 150,150,750,234 | header 357,225,993,309 | dialog 357,225,993,585 whole
+4 | zoom 1 on body | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on body | bar 150,150,750,234 | header 357,225,993,309 | dialog 357,225,993,585 whole
+4 | zoom 1 on the view | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the view | bar 100,100,500,156 | header 180,150,720,234 | dialog 180,150,720,510 whole
+4 | zoom 1 on the bar | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the bar | bar 150,150,750,234 | header 138,150,762,206 | dialog 138,150,762,390 whole
+5 | a media query in the sheet | bar centre 400, header centre 400 ok
+5 | a matchMedia listener | bar centre 400, header centre 600 OFF
+5 | a later resize listener | bar centre 400, header centre 600 OFF
+5 | a ResizeObserver | bar centre 400, header centre 600 OFF
+6 | to 900 | layout docked | bar 250,150,650,206 | header 238,150,662,206 whole
+6 | to 500 | layout null | bar 50,150,450,206 | header 12,8,488,64 whole
+6 | to 1100 | layout docked | bar 350,150,750,206 | header 338,150,762,206 whole
+7 | ltr | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1280x720 | dialog 0,100,360,580
+7 | ltr | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1280x720 | dialog 920,100,1280,580
+7 | ltr | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1280x720 | dialog 270,480,630,720
+7 | rtl | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1280x720 | dialog 0,100,360,580
+7 | rtl | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1280x720 | dialog 920,100,1280,580
+7 | rtl | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1280x720 | dialog 270,480,630,720
+8 | fixed app bar | opened: bar 600,4 header 600,4 | scrolled: bar 600,4 header 600,4 | resized: bar 600,4 header 600,4
+8 | sticky app bar | opened: bar 624,124 header 624,124 | scrolled: bar 624,4 header 624,124 | resized: bar 624,4 header 624,4
+8 | a scrolled pane | opened: bar 500,270 header 500,270 | scrolled: bar 500,120 header 500,270 | resized: bar 500,120 header 500,120
+8 | a modal dialog | opened: bar 350,110 header 350,110 | scrolled: bar 350,110 header 350,110 | resized: bar 350,110 header 350,110
+8 | a page scrolled sideways | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+8 | a smooth scroll | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+
+== chromium base
+# Chrome/158.0.0.0 Safari/537.36
+4 | zoom 1 on html | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on html | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on body | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on body | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on the view | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the view | bar 100,100,500,156 | header 30,100,570,184 | dialog 30,100,570,460 whole
+4 | zoom 1 on the bar | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the bar | bar 150,150,750,234 | header 138,150,762,206 | dialog 138,150,762,390 whole
+5 | a media query in the sheet | bar centre 400, header centre 400 ok
+5 | a matchMedia listener | bar centre 400, header centre 400 ok
+5 | a later resize listener | bar centre 400, header centre 400 ok
+5 | a ResizeObserver | bar centre 400, header centre 400 ok
+ Test Files  1 passed (1)
+      Tests  3 passed | 6 skipped (9)
+
+== firefox head
+# Firefox/159.0
+1 | layout off and on | as shipped | header top 150 ok
+1 | layout off and on | box kept | header top 400 STALE, the bar is at 150
+1 | the same, with the styles flushed between | as shipped | header top 150 ok
+1 | the same, with the styles flushed between | box kept | header top 150 ok
+1 | a resize event | as shipped | header top 150 ok
+1 | a resize event | box kept | header top 400 STALE, the bar is at 150
+1 | a resize event after an unrelated style of .anchor | as shipped | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | box kept | header top 400 STALE, the bar is at 150
+1 | a resize event after an unrelated attribute of the host | as shipped | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | box kept | header top 400 STALE, the bar is at 150
+1 | closed, scrolled and opened again | as shipped | header top 150 ok
+1 | closed, scrolled and opened again | box kept | header top 150 ok
+1 | a resize event a frame later | as shipped | header top 150 ok
+1 | a resize event a frame later | box kept | header top 150 ok
+2 | 792 cases, 0 with a fault
+3 | over the results | page at 600, results at 310 | view in place
+3 | over the scrim | page at 1200, results at 0 | view in place
+4 | zoom 1 on html | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on html | bar 150,150,750,234 | header 357,225,993,309 | dialog 357,225,993,585 whole
+4 | zoom 1 on body | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on body | bar 150,150,750,234 | header 357,225,993,309 | dialog 357,225,993,585 whole
+4 | zoom 1 on the view | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the view | bar 100,100,500,156 | header 180,150,720,234 | dialog 180,150,720,510 whole
+4 | zoom 1 on the bar | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the bar | bar 150,150,750,234 | header 138,150,762,206 | dialog 138,150,762,390 whole
+5 | a media query in the sheet | bar centre 400, header centre 400 ok
+5 | a matchMedia listener | bar centre 400, header centre 600 OFF
+5 | a later resize listener | bar centre 400, header centre 600 OFF
+5 | a ResizeObserver | bar centre 400, header centre 400 ok
+6 | to 900 | layout docked | bar 250,150,650,206 | header 238,150,662,206 whole
+6 | to 500 | layout null | bar 50,150,450,206 | header 12,8,488,64 whole
+6 | to 1100 | layout docked | bar 350,150,750,206 | header 338,150,762,206 whole
+7 | ltr | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1280x720 | dialog 0,100,360,580
+7 | ltr | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1280x720 | dialog 920,100,1280,580
+7 | ltr | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1280x720 | dialog 270,480,630,720
+7 | rtl | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1280x720 | dialog 0,100,360,580
+7 | rtl | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1280x720 | dialog 920,100,1280,580
+7 | rtl | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1280x720 | dialog 270,480,630,720
+8 | fixed app bar | opened: bar 600,4 header 600,4 | scrolled: bar 600,4 header 600,4 | resized: bar 600,4 header 600,4
+8 | sticky app bar | opened: bar 624,124 header 624,124 | scrolled: bar 624,4 header 624,124 | resized: bar 624,4 header 624,4
+8 | a scrolled pane | opened: bar 500,270 header 500,270 | scrolled: bar 500,120 header 500,270 | resized: bar 500,120 header 500,120
+8 | a modal dialog | opened: bar 350,110 header 350,110 | scrolled: bar 350,110 header 350,110 | resized: bar 350,110 header 350,110
+8 | a page scrolled sideways | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+8 | a smooth scroll | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+
+== firefox base
+# Firefox/159.0
+4 | zoom 1 on html | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on html | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on body | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on body | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on the view | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the view | bar 100,100,500,156 | header 30,100,570,184 | dialog 30,100,570,460 whole
+4 | zoom 1 on the bar | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the bar | bar 150,150,750,234 | header 138,150,762,206 | dialog 138,150,762,390 whole
+5 | a media query in the sheet | bar centre 400, header centre 400 ok
+5 | a matchMedia listener | bar centre 400, header centre 400 ok
+5 | a later resize listener | bar centre 400, header centre 400 ok
+5 | a ResizeObserver | bar centre 400, header centre 400 ok
+ Test Files  1 passed (1)
+      Tests  3 passed | 6 skipped (9)
+
+== webkit head
+# Version/27.2 Safari/605.1.15
+1 | layout off and on | as shipped | header top 150 ok
+1 | layout off and on | box kept | header top 150 ok
+1 | the same, with the styles flushed between | as shipped | header top 150 ok
+1 | the same, with the styles flushed between | box kept | header top 150 ok
+1 | a resize event | as shipped | header top 150 ok
+1 | a resize event | box kept | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | as shipped | header top 150 ok
+1 | a resize event after an unrelated style of .anchor | box kept | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | as shipped | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | box kept | header top 150 ok
+1 | closed, scrolled and opened again | as shipped | header top 150 ok
+1 | closed, scrolled and opened again | box kept | header top 150 ok
+1 | a resize event a frame later | as shipped | header top 150 ok
+1 | a resize event a frame later | box kept | header top 150 ok
+2 | 792 cases, 0 with a fault
+3 | over the results | page at 750, results at 310 | view in place
+3 | over the scrim | page at 750, results at 310 | view in place
+4 | zoom 1 on html | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on html | bar 150,150,750,234 | header 357,225,993,309 | dialog 357,225,993,585 whole
+4 | zoom 1 on body | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on body | bar 150,150,750,234 | header 357,225,993,309 | dialog 357,225,993,585 whole
+4 | zoom 1 on the view | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the view | bar 100,100,500,156 | header 180,150,720,234 | dialog 180,150,720,510 whole
+4 | zoom 1 on the bar | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the bar | bar 150,150,750,234 | header 138,150,762,206 | dialog 138,150,762,390 whole
+5 | a media query in the sheet | bar centre 400, header centre 400 ok
+5 | a matchMedia listener | bar centre 400, header centre 600 OFF
+5 | a later resize listener | bar centre 400, header centre 600 OFF
+5 | a ResizeObserver | bar centre 400, header centre 600 OFF
+6 | to 900 | layout docked | bar 250,150,650,206 | header 238,150,662,206 whole
+6 | to 500 | layout null | bar 50,150,450,206 | header 12,8,488,64 whole
+6 | to 1100 | layout docked | bar 350,150,750,206 | header 338,150,762,206 whole
+7 | ltr | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1260x700 | dialog 0,100,360,580
+7 | ltr | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1260x700 | dialog 900,100,1260,580
+7 | ltr | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1260x700 | dialog 270,460,630,700
+7 | rtl | position: absolute; top: 100px; left: 8px | window 1280x720, without scrollbars 1260x700 | dialog 0,100,360,580
+7 | rtl | position: absolute; top: 100px; left: calc(100% - 308px) | window 1280x720, without scrollbars 1260x700 | dialog 900,100,1260,580
+7 | rtl | position: fixed; bottom: 8px; left: 300px | window 1280x720, without scrollbars 1260x700 | dialog 270,460,630,700
+8 | fixed app bar | opened: bar 600,4 header 600,4 | scrolled: bar 600,4 header 600,4 | resized: bar 600,4 header 600,4
+8 | sticky app bar | opened: bar 624,124 header 624,124 | scrolled: bar 624,4 header 624,124 | resized: bar 624,4 header 624,4
+8 | a scrolled pane | opened: bar 500,270 header 500,270 | scrolled: bar 500,120 header 500,270 | resized: bar 500,120 header 500,120
+8 | a modal dialog | opened: bar 350,110 header 350,110 | scrolled: bar 350,110 header 350,110 | resized: bar 350,110 header 350,110
+8 | a page scrolled sideways | opened: bar 600,400 header 600,400 | scrolled: bar 600,250 header 600,400 | resized: bar 600,250 header 600,250
+8 | a smooth scroll | opened: bar 600,400 header 600,400 | scrolled: bar 600,400 header 600,400 | resized: bar 600,400 header 600,400
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+
+== webkit base
+# Version/27.2 Safari/605.1.15
+4 | zoom 1 on html | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on html | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on body | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on body | bar 150,150,750,234 | header 132,150,768,234 | dialog 132,150,768,510 whole
+4 | zoom 1 on the view | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the view | bar 100,100,500,156 | header 30,100,570,184 | dialog 30,100,570,460 whole
+4 | zoom 1 on the bar | bar 100,100,500,156 | header 88,100,512,156 | dialog 88,100,512,340 whole
+4 | zoom 1.5 on the bar | bar 150,150,750,234 | header 138,150,762,206 | dialog 138,150,762,390 whole
+5 | a media query in the sheet | bar centre 400, header centre 400 ok
+5 | a matchMedia listener | bar centre 400, header centre 400 ok
+5 | a later resize listener | bar centre 400, header centre 400 ok
+5 | a ResizeObserver | bar centre 400, header centre 400 ok
+ Test Files  1 passed (1)
+      Tests  3 passed | 6 skipped (9)
+
+== chromium head, test 9
+# Chrome/158.0.0.0 Safari/537.36
+9 | the rail first | bar centre 448, header centre 448 ok
+9 | the view first | bar centre 448, header centre 384 OFF
+ Test Files  1 passed (1)
+      Tests  2 passed | 8 skipped (10)
+
+== chromium base, test 9
+# Chrome/158.0.0.0 Safari/537.36
+9 | the rail first | bar centre 448, header centre 448 ok
+9 | the view first | bar centre 448, header centre 448 ok
+ Test Files  1 passed (1)
+      Tests  2 passed | 8 skipped (10)
+
+== firefox head, test 9
+# Firefox/159.0
+9 | the rail first | bar centre 448, header centre 448 ok
+9 | the view first | bar centre 448, header centre 384 OFF
+ Test Files  1 passed (1)
+      Tests  2 passed | 8 skipped (10)
+
+== firefox base, test 9
+# Firefox/159.0
+9 | the rail first | bar centre 448, header centre 448 ok
+9 | the view first | bar centre 448, header centre 448 ok
+ Test Files  1 passed (1)
+      Tests  2 passed | 8 skipped (10)
+
+== webkit head, test 9
+# Version/27.2 Safari/605.1.15
+9 | the rail first | bar centre 448, header centre 448 ok
+9 | the view first | bar centre 448, header centre 384 OFF
+ Test Files  1 passed (1)
+      Tests  2 passed | 8 skipped (10)
+
+== webkit base, test 9
+# Version/27.2 Safari/605.1.15
+9 | the rail first | bar centre 448, header centre 448 ok
+9 | the view first | bar centre 448, header centre 448 ok
+ Test Files  1 passed (1)
+      Tests  2 passed | 8 skipped (10)
+
+== chromium head, ../probes/review-probe-visual.browser.test.ts.txt: the page's scroll position around a screenshot
+frame 100vh | before the screenshot: page at 0, bar top 28, view top 28 | after it: page at 24, bar top 4, view top 28
+frame 50vh | before the screenshot: page at 0, bar top 28, view top 28 | after it: page at 0, bar top 28, view top 28
+      Tests  1 passed (1)

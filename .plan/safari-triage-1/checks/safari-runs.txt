@@ -1,0 +1,1042 @@
+Real Safari on GitHub's macos-26 runner, 2026-12-15, through the Safari workflow with a temporary recipe. Read by the architect from each run's log.
+The probes are ../probes/safari-triage*.browser.test.ts.txt, and the trial repairs are ../probes/trial-repairs.patch.txt in their last form.
+A probe's line that a run printed again unchanged stands once. Every list of failed rows is of its whole run, so a row that failed on both versions stands once.
+Runs 49564802503, 49582436360, 49585971733 and 49592027785 got no macOS runner from GitHub and read nothing.
+
+== run 49547875556, at dd1b61d5c
+Safari 27.2 throughout. Canvas contexts with willReadFrequently, and resets that do nothing without Playwright. Safari’s update hung, so nothing was read on 27.3.
+
+TRIAGE stage 1: the probe, Safari 27.2, scroll bars: The domain/default pair of (kCFPreferencesAnyApplication, AppleShowScrollBars) does not exist
+TRIAGE 13:17:23 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage.browser.test.ts
+PROBE canvas frame 1 default: ["threw","InvalidStateError: The object is in an invalid state.",789]
+PROBE canvas frame 1 willReadFrequently: ["ok",[10,200,30,255],255]
+PROBE canvas frame 300 default: ["threw","InvalidStateError: The object is in an invalid state.",3]
+PROBE canvas frame 300 willReadFrequently: ["ok",[10,200,30,255],6]
+PROBE canvas top 1 default: ["threw","InvalidStateError: The object is in an invalid state.",10]
+PROBE canvas top 1 willReadFrequently: ["ok",[10,200,30,255],4]
+PROBE canvas top 300 default: ["threw","InvalidStateError: The object is in an invalid state.",2]
+PROBE canvas top 300 willReadFrequently: ["ok",[10,200,30,255],3]
+PROBE canvas toDataURL: ["ok",6,2]
+PROBE canvas offscreen: ["threw","InvalidStateError: The object is in an invalid state.",14]
+PROBE canvas of a screenshot, willReadFrequently false: ["threw","InvalidStateError: The object is in an invalid state.",2]
+PROBE canvas of a screenshot, willReadFrequently true: ["ok",[20,10,200,30,255],16]
+PROBE webgl: ["ok","WebKit WebGL",81]
+PROBE environment: {"agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15","scrollbar":17,"hint":"manual","closedBy":false,"CloseWatcher":false,"inner":[1280,720],"top":[1280,720],"page":[768,720]}
+PROBE focus after a press on #button: "body"
+PROBE focus after a press on #link: "body"
+PROBE focus after a press on #checkbox: "body"
+PROBE focus after a press on #stop: "input#stop"
+PROBE focus after a press on #range: "body"
+PROBE focus after a press on #label: "body"
+PROBE focus after a press on #switch: "mx-switch#switch"
+PROBE focus after a press on #slider-label: "body"
+PROBE focus after a press on #slider: "body"
+PROBE focus after a press on mx-button: "body"
+PROBE driver click mx-button host: ["threw","webdriverio(middleware): element did not become interactable: Element <mx-button>A</mx-button> did not become interactable",5191]
+PROBE driver click a light display: contents: ["threw","webdriverio(middleware): element did not become interactable: Element <div id=\"contents\" style=\"display: contents\"> <button>B</button> </div",5077]
+PROBE driver click a covered button: ["ok",null,328]
+PROBE driver click the second of two light buttons: ["ok",null,237]
+PROBE driver click the second of two shadow buttons: ["threw","StrictSelectorError: strict mode violation: `$(\">>>html > body > div > #host > button\")` resolved to 2 elements, expected 1. Use `$$(\">>>htm",23]
+PROBE display of mx-button: "contents"
+PROBE native drag of #link: {"before":["pointerdown","mousedown"],"events":["pointerdown","mousedown","pointerup","click"],"moves":6}
+PROBE native drag of #draggable: {"before":["pointerdown","mousedown"],"events":["pointerdown","mousedown","pointerup","click"],"moves":6}
+PROBE selection in #p over 6px: ""
+PROBE selection in #p over 12px: ""
+PROBE selection in #p over 60px: ""
+PROBE selection in #item over 6px: ""
+PROBE selection in #item over 12px: ""
+PROBE selection in #item over 60px: ""
+PROBE keys {Alt>}{ArrowDown}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","\u001f","ArrowDown",true],["keyup","\u001f","ArrowDown",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Alt>}{ArrowUp}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","\u001e","ArrowUp",true],["keyup","\u001e","ArrowUp",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Shift>}{ArrowDown}{/Shift}: [["keydown","Shift","ShiftLeft",false],["keydown","\u001f","ArrowDown",false],["keyup","\u001f","ArrowDown",false],["keyup","Shift","ShiftLeft",false]]
+PROBE keys {ArrowDown}: [["keydown","ArrowDown","ArrowDown",false],["keyup","ArrowDown","ArrowDown",false]]
+PROBE keys {Escape}: [["keydown","Escape","Escape",false],["keyup","Escape","Escape",false]]
+PROBE keys {Alt>}{Tab}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","Tab","Tab",true],["keyup","Tab","Tab",true],["keyup","Alt","AltLeft",false]]
+PROBE select after Alt+ArrowDown: false
+PROBE select after a synthetic Alt+ArrowDown: true
+PROBE escape: {"native popover in a dialog, focus outside it":[false,false],"native popover in a dialog, focus in it":[false,false],"mx-select in mx-dialog":[true,false,false,["cancel","close"]],"mx-menu in mx-dialog":[true,false,false,["cancel","close"]]}
+PROBE menu opened by press, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"body","later":"body","end":"body"}
+PROBE menu opened by press, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"body","later":"body","end":"body"}
+PROBE menu opened by keyboard, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by keyboard, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE native popover opened by press, closed by Escape: {"open":false,"inside":"button#inner","after":"body"}
+PROBE vibrant, menu open false: {"before":"rgb(26, 28, 22)","at0":"rgb(26, 28, 22)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(26, 28, 22)","end":"rgb(26, 28, 22)"}
+PROBE vibrant, menu open true: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE scroll container ltr slider: [[17,166,164,181,17],[0,166,183,183,0],[0,166,183,183,0],[0,166,183,183,0]]
+PROBE scroll container ltr plain: [[17,166,147,164,17],[0,166,183,183,0],[0,166,183,183,0],[0,166,183,183,0]]
+PROBE scroll container rtl slider: [[17,166,147,164,17],[0,166,183,183,0],[0,166,183,183,0],[0,166,183,183,0]]
+PROBE scroll container rtl plain: [[17,166,147,164,17],[0,166,183,183,0],[0,166,183,183,0],[0,166,183,183,0]]
+PROBE page overflow: {"before":[1263,1263,768,720,1280,720],"open":[1263,1263,768,720,1280,720],"full":[1263,1263,768,720,1280,720],"later":[1263,1263,768,720,1280,720],"width":1263,"engine":"safari"}
+Test Files  1 passed (1)
+Tests  13 passed (13)
+TRIAGE 13:18:21 status 0
+TRIAGE stage 2: scroll bars WhenScrolling, Safari 27.2
+TRIAGE 13:18:21 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage.browser.test.ts -t environment|scroll container|page overflow
+Test Files  1 passed (1)
+Tests  3 passed | 10 skipped (13)
+TRIAGE 13:18:31 status 0
+TRIAGE 13:18:31 run --project browser/material-x/safari --project spec/material-x/safari packages/material-x/tests/slider/slider.browser.test.ts packages/material-x/tests/dialog/dialog.browser.test.ts packages/material-x/tests/snackbar/snackbar.browser.test.ts packages/material-x/tests/search/search-view.spec.browser.test.ts
+Test Files  3 failed (4)
+Tests  18 failed | 298 passed | 70 skipped (386)
+TRIAGE 13:19:35 status 0
+TRIAGE stage 3: Safari's update
+TRIAGE label: Safari27.3TahoeAuto-27.3
+TRIAGE stage 3: the probe, Safari 27.2
+TRIAGE 13:34:51 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage.browser.test.ts
+PROBE canvas frame 1 default: ["threw","InvalidStateError: The object is in an invalid state.",25]
+PROBE canvas frame 1 willReadFrequently: ["ok",[10,200,30,255],22]
+PROBE canvas frame 300 default: ["threw","InvalidStateError: The object is in an invalid state.",1]
+PROBE canvas frame 300 willReadFrequently: ["ok",[10,200,30,255],3]
+PROBE canvas top 1 default: ["threw","InvalidStateError: The object is in an invalid state.",1]
+PROBE canvas top 1 willReadFrequently: ["ok",[10,200,30,255],3]
+PROBE canvas top 300 default: ["threw","InvalidStateError: The object is in an invalid state.",1]
+PROBE canvas top 300 willReadFrequently: ["ok",[10,200,30,255],2]
+PROBE canvas toDataURL: ["ok",6,0]
+PROBE canvas offscreen: ["threw","InvalidStateError: The object is in an invalid state.",6]
+PROBE canvas of a screenshot, willReadFrequently false: ["threw","InvalidStateError: The object is in an invalid state.",1]
+PROBE canvas of a screenshot, willReadFrequently true: ["ok",[20,10,200,30,255],3]
+PROBE webgl: ["ok","WebKit WebGL",35]
+PROBE driver click mx-button host: ["threw","webdriverio(middleware): element did not become interactable: Element <mx-button>A</mx-button> did not become interactable",5089]
+PROBE driver click a light display: contents: ["threw","webdriverio(middleware): element did not become interactable: Element <div id=\"contents\" style=\"display: contents\"> <button>B</button> </div",5071]
+PROBE driver click a covered button: ["ok",null,281]
+PROBE driver click the second of two light buttons: ["ok",null,232]
+PROBE driver click the second of two shadow buttons: ["threw","StrictSelectorError: strict mode violation: `$(\">>>html > body > div > #host > button\")` resolved to 2 elements, expected 1. Use `$$(\">>>htm",10]
+Test Files  1 passed (1)
+Tests  13 passed (13)
+TRIAGE 13:35:30 status 0
+TRIAGE stage 4: both projects, Safari 27.2
+TRIAGE 13:35:30 run --project spec/material-x/safari --tags-filter !measurement
+Test Files  10 failed | 39 passed | 1 skipped (50)
+Tests  58 failed | 3665 passed | 245 skipped (3968)
+TRIAGE 13:47:05 status 0
+TRIAGE 13:47:05 run --project browser/material-x/safari --tags-filter !measurement
+PROBE canvas frame 1 default: ["threw","InvalidStateError: The object is in an invalid state.",2]
+PROBE canvas frame 1 willReadFrequently: ["ok",[10,200,30,255],8]
+PROBE canvas frame 300 default: ["threw","InvalidStateError: The object is in an invalid state.",0]
+PROBE canvas frame 300 willReadFrequently: ["ok",[10,200,30,255],2]
+PROBE canvas top 1 willReadFrequently: ["ok",[10,200,30,255],1]
+PROBE canvas top 300 willReadFrequently: ["ok",[10,200,30,255],1]
+PROBE canvas offscreen: ["threw","InvalidStateError: The object is in an invalid state.",1]
+PROBE canvas of a screenshot, willReadFrequently true: ["ok",[20,10,200,30,255],1]
+PROBE webgl: ["ok","WebKit WebGL",9]
+PROBE driver click mx-button host: ["threw","webdriverio(middleware): element did not become interactable: Element <mx-button>A</mx-button> did not become interactable",5059]
+PROBE driver click a light display: contents: ["threw","webdriverio(middleware): element did not become interactable: Element <div id=\"contents\" style=\"display: contents\"> <button>B</button> </div",5061]
+PROBE driver click a covered button: ["ok",null,269]
+PROBE driver click the second of two light buttons: ["ok",null,261]
+PROBE driver click the second of two shadow buttons: ["threw","StrictSelectorError: strict mode violation: `$(\">>>html > body > div > #host > button\")` resolved to 2 elements, expected 1. Use `$$(\">>>htm",11]
+PROBE native popover opened by press, closed by Escape: {"open":false,"inside":"button#inner","after":"button#inner"}
+Test Files  21 failed | 78 passed | 6 skipped (105)
+Tests  66 failed | 3670 passed | 627 skipped (4363)
+TRIAGE 13:59:34 status 0
+TRIAGE end
+
+Failed rows:
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should fire cancel, then close, on a click on the scrim
+    AssertionError: expected [ [], true ] to deeply equal [ [ 'cancel', 'close' ], false ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should return focus to the opener after a click on the scrim
+    AssertionError: expected <mx-dialog closedby="any">…(3)</mx-dialog> to be <button></button> // Object.is equality
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+    AssertionError: expected [ [], true ] to deeply equal [ [ 'cancel' ], true ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should take closedby="any" set on an open dialog for the next click
+    AssertionError: expected true to be false // Object.is equality
+browser tests/dialog/dialog.browser.test.ts > mx-dialog layouts (D10) > should draw the full-screen layout when layout changes on an open dialog, and stay open and modal
+    AssertionError: expected [ true, true, 1263, 720 ] to deeply equal [ true, true, 1280, 720 ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog Tab (D15) > should move Shift+Tab back through them
+    AssertionError: expected [ <mx-button …(2)></mx-button>, …(2) ] to deeply equal [ <mx-button …(2)></mx-button>, …(2) ]
+browser tests/slider/slider.browser.test.ts > mx-slider name > should focus its input on a click on the slot content
+    AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-slider …(1)>…(1)</mx-slider> // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider name > should focus its input on a click on a wrapping label
+    AssertionError: expected <body class="mx-test-body">…(1)</body> to be <mx-slider …(1)></mx-slider> // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider name > should focus its input on a click on a label with for
+    AssertionError: expected <body class="mx-test-body">…(2)</body> to be <mx-slider …(2)></mx-slider> // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider layout in ltr > should have no scrollable overflow at 0
+    AssertionError: expected 166 to be 183 // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider layout in ltr > should have no scrollable overflow at 1
+    AssertionError: expected 166 to be 183 // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider layout in ltr > should have no scrollable overflow at 99
+    AssertionError: expected 166 to be 183 // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider layout in ltr > should have no scrollable overflow at 100
+    AssertionError: expected 166 to be 183 // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider layout in rtl > should have no scrollable overflow at 0
+    AssertionError: expected 166 to be 183 // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider layout in rtl > should have no scrollable overflow at 1
+    AssertionError: expected 166 to be 183 // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider layout in rtl > should have no scrollable overflow at 99
+    AssertionError: expected 166 to be 183 // Object.is equality
+browser tests/slider/slider.browser.test.ts > mx-slider layout in rtl > should have no scrollable overflow at 100
+    AssertionError: expected 166 to be 183 // Object.is equality
+browser tests/snackbar/snackbar.browser.test.ts > mx-snackbar layout (S17) > should draw the other layout when layout changes on an open snackbar, and stay open
+    AssertionError: expected [ true, 201.8125, 1231 ] to deeply equal [ true, Any<Number>, 1248 ]
+spec tests/card/interactive-card.spec.browser.test.ts > mx-link-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+    AssertionError: expected { focused: false, outline: 'none' } to deeply equal { focused: true, outline: 'none' }
+spec tests/card/interactive-card.spec.browser.test.ts > mx-link-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+    AssertionError: expected { focused: false, outline: 'none' } to deeply equal { focused: true, outline: 'none' }
+spec tests/card/interactive-card.spec.browser.test.ts > mx-link-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+    AssertionError: expected { focused: false, outline: 'none' } to deeply equal { focused: true, outline: 'none' }
+spec tests/card/interactive-card.spec.browser.test.ts > mx-button-card filled states (IC-3) > should draw no focus indicator on a focus from a pointer press
+    AssertionError: expected { focused: false, outline: 'none' } to deeply equal { focused: true, outline: 'none' }
+spec tests/card/interactive-card.spec.browser.test.ts > mx-button-card elevated states (IC-3) > should draw no focus indicator on a focus from a pointer press
+    AssertionError: expected { focused: false, outline: 'none' } to deeply equal { focused: true, outline: 'none' }
+spec tests/card/interactive-card.spec.browser.test.ts > mx-button-card outlined states (IC-3) > should draw no focus indicator on a focus from a pointer press
+    AssertionError: expected { focused: false, outline: 'none' } to deeply equal { focused: true, outline: 'none' }
+spec tests/chip/chip.spec.browser.test.ts > mx-input-chip flat container (C1) > should draw the container shape on each corner when hovered
+    StrictSelectorError: strict mode violation: `$(">>>html > body > div > mx-input-chip > button")` resolved to 2 elements, expected 1.
+spec tests/chip/chip.spec.browser.test.ts > mx-input-chip flat states (C4) > unselected > should draw the hovered state's layer colour and opacity
+    StrictSelectorError: strict mode violation: `$(">>>html > body > div > mx-input-chip > button")` resolved to 2 elements, expected 1.
+spec tests/button-group/button-group-focus.spec.browser.test.ts > page around a connected group without keyboard focus > of mx-connected-button-group > should keep the tooltip over later content on top with a pointer's focus
+    AssertionError: expected false to be true // Object.is equality
+spec tests/button-group/button-group-focus.spec.browser.test.ts > page around a connected group without keyboard focus > of mx-connected-button-group > should keep the button over the empty end on top with a pointer's focus
+    AssertionError: expected false to be true // Object.is equality
+spec tests/button-group/button-group-focus.spec.browser.test.ts > page around a connected group without keyboard focus > of mx-split-button > should keep the tooltip over later content on top with a pointer's focus
+    AssertionError: expected false to be true // Object.is equality
+spec tests/button-group/button-group-focus.spec.browser.test.ts > page around a connected group without keyboard focus > of mx-split-button > should keep the button over the empty end on top with a pointer's focus
+    AssertionError: expected false to be true // Object.is equality
+spec tests/button-group/button-group-focus.spec.browser.test.ts > connected group stacking context > should not exist after Tab and then a click on another button
+    AssertionError: expected false to be true // Object.is equality
+spec tests/button-group/button-group-focus.spec.browser.test.ts > connected group stacking context > should not exist after a click
+    AssertionError: expected false to be true // Object.is equality
+spec tests/button-group/button-group-focus.spec.browser.test.ts > connected group stacking context > should follow the focused control after a click and a letter
+    AssertionError: expected false to be true // Object.is equality
+spec tests/dialog/dialog.spec.browser.test.ts > mx-dialog basic container (D1) > should be as wide as its content allows with a long paragraph in a 412px window
+    AssertionError: expected 283 to be 300 // Object.is equality
+spec tests/dialog/dialog.spec.browser.test.ts > mx-dialog basic container (D1) > should be centred in the window
+    AssertionError: expected [ 631.5, 360 ] to deeply equal [ 640, 360 ]
+spec tests/dialog/dialog.spec.browser.test.ts > mx-dialog full-screen container, 412x915 (D6) > should cover the window in its colour, with square corners, no shadow and no visible backdrop
+    AssertionError: expected [ …(8) ] to deeply equal [ ObjectContaining{…}, …(7) ]
+spec tests/dialog/dialog.spec.browser.test.ts > mx-dialog full-screen container, 800x600 (D6) > should cover the window in its colour, with square corners, no shadow and no visible backdrop
+    AssertionError: expected [ …(8) ] to deeply equal [ ObjectContaining{…}, …(7) ]
+spec tests/dialog/dialog.spec.browser.test.ts > mx-dialog full-screen content (D9) > should start below the header, with its inline padding, and scroll while the header stays
+    AssertionError: expected [ 56, 24, 41, { x: 24, y: 14, …(6) } ] to deeply equal [ 56, 24, 24, { x: 24, y: 14, …(6) } ]
+spec tests/dialog/dialog.spec.browser.test.ts > mx-dialog forced colors (D19) > should draw a 1px CanvasText edge along the basic container
+    Error: emulateForcedColors needs Playwright
+spec tests/dialog/dialog.spec.browser.test.ts > mx-dialog forced colors (D19) > should draw a 1px CanvasText edge at the full-screen header’s block end while the content is scrolled
+    Error: emulateForcedColors needs Playwright
+spec tests/list/list-item.spec.browser.test.ts > whole focus indicator of mx-icon handle in mx-list-item of a sor… > should paint its left edge in the trail slot as in the lead slot
+    AssertionError: expected 0 to be greater than 20
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-item > should not be covered by the next item, mx-list-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-item > should not be covered by the next item, mx-list-button-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-item > should not be covered by the next item, mx-list-link-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-button-item > should not be covered by the next item, mx-list-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-button-item > should not be covered by the next item, mx-list-button-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-button-item > should not be covered by the next item, mx-list-link-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-link-item > should not be covered by the next item, mx-list-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-link-item > should not be covered by the next item, mx-list-button-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-link-item > should not be covered by the next item, mx-list-link-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/search/search-bar.spec.browser.test.ts > mx-search-bar states > should draw no focus indicator on focus by a click
+    webdriverio(middleware): element did not become interactable: Element <mx-search-bar>
+spec tests/search/search-view.spec.browser.test.ts > mx-search-view full-screen, ltr > should cover the window
+    AssertionError: expected { x: +0, y: +0, width: 395, …(5) } to match object { x: +0, y: +0, width: 412, …(1) }
+spec tests/search/search-view.spec.browser.test.ts > mx-search-view full-screen, ltr > should place the bar at the margins from the window’s sides
+    AssertionError: expected [ 12, 29 ] to deeply equal [ 12, 12 ]
+spec tests/search/search-view.spec.browser.test.ts > mx-search-view full-screen, rtl > should place the bar at the margins from the window’s sides
+    AssertionError: expected [ 12, 29 ] to deeply equal [ 12, 12 ]
+spec tests/search/search-view.spec.browser.test.ts > mx-search-view full-screen, ltr > should scroll the results while the header stays
+    AssertionError: expected [ 200, …(2) ] to deeply equal [ 200, …(2) ]
+spec tests/search/search-view.spec.browser.test.ts > mx-search-view full-screen, rtl > should cover the window
+    AssertionError: expected { x: +0, y: +0, width: 395, …(5) } to match object { x: +0, y: +0, width: 412, …(1) }
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar action, ltr (S3) > should draw the action’s hover state layer
+    AssertionError: expected [ 177, 209, 138, +0 ] to deeply equal [ 177, 209, 138, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar action, rtl (S3) > should draw the action’s hover state layer
+    AssertionError: expected [ 177, 209, 138, +0 ] to deeply equal [ 177, 209, 138, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar close button, ltr (S4) > should draw the close button’s hover state layer
+    AssertionError: expected [ 241, 242, 230, +0 ] to deeply equal [ 241, 242, 230, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar close button, rtl (S4) > should draw the close button’s hover state layer
+    AssertionError: expected [ 241, 242, 230, +0 ] to deeply equal [ 241, 242, 230, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar long action, ltr (S6) > should put an action narrower than half the container beside the text
+    AssertionError: expected [ 395, true, 875 ] to deeply equal [ 412, true, …(1) ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar long action, rtl (S6) > should put an action narrower than half the container beside the text
+    AssertionError: expected [ 395, true, 875 ] to deeply equal [ 412, true, …(1) ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar long action, ltr (S6) > should put an action and a close button narrower together than half the container beside the text
+    AssertionError: expected [ 395, true, 875, 875 ] to deeply equal [ 412, true, …(2) ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar long action, rtl (S6) > should put an action and a close button narrower together than half the container beside the text
+    AssertionError: expected [ 395, true, 875, 875 ] to deeply equal [ 412, true, …(2) ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar forced colors (S7) > should draw a 1px CanvasText edge along the container
+    Error: emulateForcedColors needs Playwright
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar default layout, ltr (S16) > should be at most as wide as a 330px window less its margins
+    AssertionError: expected 265 to be 282 // Object.is equality
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar default layout, rtl (S16) > should be at most as wide as a 330px window less its margins
+    AssertionError: expected 265 to be 282 // Object.is equality
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar default layout, ltr (S16) > should be centred by a page’s margin-inline: auto on the part impl
+    AssertionError: expected 591.5 to deeply equal NumberCloseTo 600 (1 digit)
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar default layout, rtl (S16) > should be centred by a page’s margin-inline: auto on the part impl
+    AssertionError: expected 591.5 to deeply equal NumberCloseTo 600 (1 digit)
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar default layout, rtl (S16) > should be 24px from the start and bottom edges, and as wide as its one short line
+    AssertionError: expected [ 41, 24, 128.625 ] to deeply equal [ NumberCloseTo 24 (1 digit), …(2) ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar stretch layout, ltr (S17) > should be 380px wide in a 412px window, 16px from each edge, with one short line
+    AssertionError: expected [ 363, 16, 33, 16 ] to deeply equal [ 380, 16, 16, 16 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar stretch layout, ltr (S17) > should be 380px wide in a 412px window, 16px from each edge, with two lines
+    AssertionError: expected [ 363, 16, 33, 16 ] to deeply equal [ 380, 16, 16, 16 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar stretch layout, rtl (S17) > should be 380px wide in a 412px window, 16px from each edge, with one short line
+    AssertionError: expected [ 363, 16, 33, 16 ] to deeply equal [ 380, 16, 16, 16 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar stretch layout, rtl (S17) > should be 380px wide in a 412px window, 16px from each edge, with two lines
+    AssertionError: expected [ 363, 16, 33, 16 ] to deeply equal [ 380, 16, 16, 16 ]
+spec tests/tooltip/rich-tooltip.spec.browser.test.ts > mx-rich-tooltip forced colors (T4) > should draw a 1px CanvasText edge along the container
+    Error: emulateForcedColors needs Playwright
+spec tests/tooltip/tooltip.spec.browser.test.ts > mx-tooltip forced colors (T4) > should draw a 1px CanvasText edge along the container
+    Error: emulateForcedColors needs Playwright
+browser tests/parent-child.browser.test.ts > a member’s keyboard focus > should follow its control’s :focus-visible
+    webdriverio(middleware): element did not become interactable: Element <mx-button>A</mx-button> did not become interactable
+browser tests/button/link-icon-button.browser.test.ts > mx-link-icon-button as a link > should fire one click at the host on a click of its icon
+    webdriverio(middleware): element did not become interactable: Element <mx-icon aria-hidden="true">download</mx-icon> did not become interactable
+browser tests/button/press.browser.test.ts > repo:RD-166 property 2: the start of a drag > should end the press of <mx-link-button href="#press">Label</mx-link-button> when the browser starts the drag of its link
+    AssertionError: expected [ 1, +0 ] to deeply equal [ +0, +0 ]
+browser tests/button/press.browser.test.ts > repo:RD-166 property 2: the start of a drag > should end the press of <mx-link-icon-button href="#press" aria-label="Label">+</mx-link-icon-button> when the browser starts the drag of its link
+    AssertionError: expected [ 1, +0 ] to deeply equal [ +0, +0 ]
+browser tests/chip/chip-set.browser.test.ts > mx-chip-set focus after a removal > should leave focus on the page element after the removal of a chip that a press fired remove from without focus
+    StrictSelectorError: strict mode violation: `$(">>>html > body > #fixture > mx-chip-set > mx-input-chip:nth-child(2) > button")` resolved to 2 elements, expected 1.
+browser tests/chip/chip.browser.test.ts > mx-input-chip activation > should fire click at a real click
+    StrictSelectorError: strict mode violation: `$(">>>html > body > #fixture > mx-input-chip > button")` resolved to 2 elements, expected 1.
+browser tests/chip/chip.browser.test.ts > mx-input-chip activation > should fire click at the host itself
+    StrictSelectorError: strict mode violation: `$(">>>html > body > #fixture > mx-input-chip > button")` resolved to 2 elements, expected 1.
+browser tests/chip/chip.browser.test.ts > mx-input-chip removal > should fire one remove at the host, which bubbles and is not cancelable, at a real click on the remove button
+    StrictSelectorError: strict mode violation: `$(">>>html > body > #fixture > mx-input-chip > button")` resolved to 2 elements, expected 1.
+browser tests/chip/chip.browser.test.ts > mx-input-chip removal > should fire no click at the host at a real click on the remove button
+    StrictSelectorError: strict mode violation: `$(">>>html > body > #fixture > mx-input-chip > button")` resolved to 2 elements, expected 1.
+browser tests/chip/chip.browser.test.ts > mx-input-chip removal > should leave the chip in the document after remove
+    StrictSelectorError: strict mode violation: `$(">>>html > body > #fixture > mx-input-chip > button")` resolved to 2 elements, expected 1.
+browser tests/dialog/dialog-motion.browser.test.ts > mx-dialog fade (D18) > should keep the durations under reduced motion
+    Error: emulateReducedMotion needs Playwright
+browser tests/list/list-item-press.browser.test.ts > repo:RD-166 property 2: the start of a drag > should end the press of mx-list-link-item when the browser starts the drag of its link
+    AssertionError: expected [ 1, +0 ] to deeply equal [ +0, +0 ]
+browser tests/list/list-item-press.browser.test.ts > repo:RD-166 property 2: the start of a drag > should remove the document’s listeners of mx-list-link-item’s press when the drag of its link starts
+    AssertionError: expected [ [ …(2) ], [ false, false ] ] to deeply equal [ [ …(2) ], [ true, true ] ]
+browser tests/list/sortable-list.browser.test.ts > mx-list-link-item native drag outside mx-sortable-list > should start the browser's own drag of a link item in mx-list
+    AssertionError: expected [] to deeply equal [ …(1) ]
+browser tests/list/sortable-list.browser.test.ts > mx-list-link-item native drag outside mx-sortable-list > should start the browser's own drag of a link item moved from mx-sortable-list into mx-list
+    AssertionError: expected [] to deeply equal [ …(1) ]
+browser tests/list/sortable-list.browser.test.ts > mx-list-item focus > should leave by Tab after one stop
+    AssertionError: expected <mx-list-item …(2)></mx-list-item> to be <button></button> // Object.is equality
+browser tests/list/sortable-list.browser.test.ts > mx-list-item focus > should not take focus by Tab in mx-list
+    AssertionError: expected <body class="mx-test-body">…(3)</body> to be <button></button> // Object.is equality
+browser tests/list/sortable-list.browser.test.ts > mx-sortable-list text selection > should still select text by a mouse press that moves less than the threshold
+    AssertionError: expected '' not to be '' // Object.is equality
+browser tests/menu/menu.browser.test.ts > mx-menu activation and closing > should close and return focus to the button on {Enter}
+    AssertionError: expected [ false, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+browser tests/menu/menu.browser.test.ts > mx-menu activation and closing > should close and return focus to the button on
+    AssertionError: expected [ false, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+browser tests/menu/menu.browser.test.ts > mx-menu activation and closing > should close and return focus to the button on Escape
+    AssertionError: expected [ false, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+browser tests/menu/menu.browser.test.ts > mx-menu composed by another element > should pass the vibrant colour style to foreign content
+    AssertionError: expected 'rgb(26, 28, 22)' not to be 'rgb(26, 28, 22)' // Object.is equality
+browser tests/navigation/navigation-item.browser.test.ts > mx-navigation-item keyboard > should not change its own selected when activated
+    webdriverio(middleware): element did not become interactable: Element <mx-navigation-item href="#more">
+browser tests/navigation/navigation-rail.browser.test.ts > mx-navigation-rail state > should leave expanded false when the menu button and the FAB are activated
+    webdriverio(middleware): element did not become interactable: Element <mx-icon-button slot="menu" color="standard" aria-label="Menu">
+browser tests/navigation/navigation-rail.browser.test.ts > mx-navigation-rail state > should leave expanded true when the menu button and the FAB are activated
+    webdriverio(middleware): element did not become interactable: Element <mx-icon-button slot="menu" color="standard" aria-label="Menu">
+browser tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should close the view
+    AssertionError: expected true to be false // Object.is equality
+browser tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+    AssertionError: expected <mx-search-view …(2)></mx-search-view> to be <button id="search-opener"></button> // Object.is equality
+browser tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+    AssertionError: expected "vi.fn()" to be called once, but got 0 times
+browser tests/select/select.browser.test.ts > mx-select keyboard while closed > should open with the selected option active on {Alt>}{ArrowDown}{/Alt}
+    AssertionError: expected [ false, undefined ] to deeply equal [ true, <mx-option></mx-option> ]
+browser tests/select/select.browser.test.ts > mx-select keyboard while open > should choose the active option and close on {Alt>}{ArrowUp}{/Alt}
+    AssertionError: expected [ true, +0 ] to deeply equal [ false, 2 ]
+browser tests/select/select.browser.test.ts > mx-select keyboard while open > should choose the active option and move focus back on Shift+Tab
+    AssertionError: expected [ false, 2, …(1) ] to deeply equal [ false, 2, <button></button> ]
+browser tests/select/select.browser.test.ts > mx-select keyboard while open > should close only the menu on the first Escape in a modal dialog
+    AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+browser tests/select/select.browser.test.ts > mx-select active option in view > should scroll the active option into the menu’s view after End (#365)
+    AssertionError: expected 1155.2342529296875 to be less than or equal to 600.5369873046875
+browser tests/select/select.browser.test.ts > mx-select popup > should keep the selected option in view after a shrunk menu’s opening animations (#365)
+    AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+browser tests/select/select.browser.test.ts > mx-select popup > should keep the position that ArrowDown reveals while the pointer rests on an option (#365)
+    AssertionError: expected [ true, +0 ] to deeply equal [ true, 1080 ]
+browser tests/select/select.browser.test.ts > mx-select popup > should keep a set position while the pointer rests on an option (#365)
+    AssertionError: expected +0 to be 500 // Object.is equality
+browser tests/snackbar/snackbar-motion.browser.test.ts > mx-snackbar fade (S15) > should keep the durations under reduced motion
+    Error: emulateReducedMotion needs Playwright
+browser tests/switch/switch.browser.test.ts > mx-switch click > should take focus on a press where a native checkbox does, with no ring
+    AssertionError: expected [ true, null, false ] to strictly equal [ false, null, false ]
+browser tests/switch/switch.browser.test.ts > mx-switch click > should fire focus and focusin on a press, at itself and the document, as a native checkbox does
+    AssertionError: expected [ 'document:focus', …(3) ] to strictly equal []
+browser tests/switch/switch.browser.test.ts > mx-switch focus > should pass focus on with Tab
+    AssertionError: expected <mx-switch …(2)></mx-switch> to be <button></button> // Object.is equality
+browser tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+    AssertionError: expected [ true, <mx-button …(2)></mx-button> ] to deeply equal [ false, <mx-button …(1)></mx-button> ]
+browser tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+    AssertionError: expected [ true, true, …(1) ] to deeply equal [ false, true, …(1) ]
+browser tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should leave focus on a page button whose click closes a persistent tooltip with focus on an action
+    AssertionError: expected [ false, …(1) ] to deeply equal [ false, <button …(1)></button> ]
+browser tests/tooltip/tooltip-motion.browser.test.ts > mx-tooltip motion (T17) > should take no time to scale under reduced motion, and keep the fade’s
+    Error: emulateReducedMotion needs Playwright
+browser tests/tooltip/tooltip-motion.browser.test.ts > mx-rich-tooltip motion (T17) > should take no time to scale under reduced motion, and keep the fade’s
+    Error: emulateReducedMotion needs Playwright
+browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+    AssertionError: expected [ true, true, +0 ] to deeply equal [ false, true, 1 ]
+browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on Escape with focus on a page element
+    AssertionError: expected true to be false // Object.is equality
+browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on a press outside
+    AssertionError: expected true to be false // Object.is equality
+
+
+== run 49558900137, at 287c66087
+Trial repairs. The repaired files on Safari 27.2, then the update and the same files on 27.3.
+
+TRIAGE 14:08:36 Safari 27.2
+TRIAGE 14:08:50 label: Safari27.3TahoeAuto-27.3
+TRIAGE 14:08:50 bars 0: as it is
+TRIAGE 14:08:50 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-2.browser.test.ts -t bars
+PROBE bars, plain and with scrollbar-width none: [[17,17],[0,0]]
+Test Files  1 passed (1)
+Tests  1 passed | 3 skipped (4)
+TRIAGE 14:09:30 status 0
+TRIAGE 14:09:34 bars 1: the global domain, with Safari and cfprefsd ended
+TRIAGE 14:09:34 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-2.browser.test.ts -t bars
+PROBE bars, plain and with scrollbar-width none: [[0,0],[0,0]]
+Test Files  1 passed (1)
+Tests  1 passed | 3 skipped (4)
+TRIAGE 14:09:56 status 0
+TRIAGE 14:10:00 bars 2: Safari's domain: WhenScrolling
+TRIAGE 14:10:00 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-2.browser.test.ts -t bars
+Test Files  1 passed (1)
+Tests  1 passed | 3 skipped (4)
+TRIAGE 14:10:24 status 0
+TRIAGE 14:10:24 the second probe
+TRIAGE 14:10:24 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-2.browser.test.ts
+PROBE vibrant set while closed, colour read before: false: {"before":"not read","closed":"not read","opened":"rgb(31, 78, 75)","later":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE vibrant set while closed, colour read before: true: {"before":"rgb(26, 28, 22)","closed":"rgb(26, 28, 22)","opened":"rgb(31, 78, 75)","later":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE inherited colour of a child in a plain display: none box: ["rgb(1, 1, 1)","rgb(2, 2, 2)"]
+PROBE inherited colour of a slotted in a plain display: none box: ["rgb(1, 1, 1)","rgb(1, 1, 1)"]
+PROBE outline in mx-list: {"engine":"safari","focused":true,"item":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"inner":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"list":{"outline":"3px none rgb(0, 0, 0)","offset":"0px","clip":["visible","none","none","static","auto","auto","auto"],"rect":[36,36,300,114]}}
+PROBE outline in mx-sortable-list: {"engine":"safari","focused":true,"item":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"inner":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"list":{"outline":"3px none rgb(0, 0, 0)","offset":"0px","clip":["visible","none","none","static","auto","auto","auto"],"rect":[36,36,300,114]}}
+Test Files  1 passed (1)
+Tests  4 passed (4)
+TRIAGE 14:10:43 status 0
+TRIAGE 14:10:43 the repaired files, Safari 27.2
+TRIAGE 14:10:43 run --project browser/material-x/safari packages/material-x/tests/button/link-icon-button.browser.test.ts packages/material-x/tests/parent-child.browser.test.ts packages/material-x/tests/chip/chip.browser.test.ts packages/material-x/tests/chip/chip-set.browser.test.ts packages/material-x/tests/chip/chip.spec.browser.test.ts packages/material-x/tests/navigation/navigation-item.browser.test.ts packages/material-x/tests/navigation/navigation-rail.browser.test.ts packages/material-x/tests/search/search-bar.spec.browser.test.ts packages/material-x/tests/search/search-view.spec.browser.test.ts packages/material-x/tests/search/search-view.browser.test.ts packages/material-x/tests/card/interactive-card.spec.browser.test.ts packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts packages/material-x/tests/slider/slider.browser.test.ts packages/material-x/tests/menu/menu.browser.test.ts packages/material-x/tests/tooltip/rich-tooltip.browser.test.ts packages/material-x/tests/tooltip/tooltip.browser.test.ts packages/material-x/tests/list/sortable-list.browser.test.ts packages/material-x/tests/list/list-item.spec.browser.test.ts packages/material-x/tests/switch/switch.browser.test.ts packages/material-x/tests/select/select.browser.test.ts packages/material-x/tests/dialog/dialog.browser.test.ts packages/material-x/tests/dialog/dialog.spec.browser.test.ts packages/material-x/tests/snackbar/snackbar.browser.test.ts packages/material-x/tests/snackbar/snackbar.spec.browser.test.ts
+Test Files  8 failed | 8 passed (16)
+Tests  24 failed | 1101 passed | 118 skipped (1243)
+TRIAGE 14:14:57 status 1
+TRIAGE 14:14:57 run --project spec/material-x/safari packages/material-x/tests/button/link-icon-button.browser.test.ts packages/material-x/tests/parent-child.browser.test.ts packages/material-x/tests/chip/chip.browser.test.ts packages/material-x/tests/chip/chip-set.browser.test.ts packages/material-x/tests/chip/chip.spec.browser.test.ts packages/material-x/tests/navigation/navigation-item.browser.test.ts packages/material-x/tests/navigation/navigation-rail.browser.test.ts packages/material-x/tests/search/search-bar.spec.browser.test.ts packages/material-x/tests/search/search-view.spec.browser.test.ts packages/material-x/tests/search/search-view.browser.test.ts packages/material-x/tests/card/interactive-card.spec.browser.test.ts packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts packages/material-x/tests/slider/slider.browser.test.ts packages/material-x/tests/menu/menu.browser.test.ts packages/material-x/tests/tooltip/rich-tooltip.browser.test.ts packages/material-x/tests/tooltip/tooltip.browser.test.ts packages/material-x/tests/list/sortable-list.browser.test.ts packages/material-x/tests/list/list-item.spec.browser.test.ts packages/material-x/tests/switch/switch.browser.test.ts packages/material-x/tests/select/select.browser.test.ts packages/material-x/tests/dialog/dialog.browser.test.ts packages/material-x/tests/dialog/dialog.spec.browser.test.ts packages/material-x/tests/snackbar/snackbar.browser.test.ts packages/material-x/tests/snackbar/snackbar.spec.browser.test.ts
+Test Files  4 failed | 4 passed (8)
+Tests  18 failed | 775 passed | 21 skipped (814)
+TRIAGE 14:17:57 status 1
+TRIAGE 14:17:57 the download after 561 s
+TRIAGE 14:18:15 the install after 579 s, Safari 27.3
+TRIAGE 14:18:15 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage.browser.test.ts packages/material-x/tests/zz-safari-triage-2.browser.test.ts
+PROBE canvas frame 1 default: ["ok",[10,200,30,255],40]
+PROBE canvas frame 1 willReadFrequently: ["ok",[10,200,30,255],1]
+PROBE canvas frame 300 default: ["ok",[10,200,30,255],7]
+PROBE canvas frame 300 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas top 1 default: ["ok",[10,200,30,255],5]
+PROBE canvas top 1 willReadFrequently: ["ok",[10,200,30,255],1]
+PROBE canvas top 300 default: ["ok",[10,200,30,255],6]
+PROBE canvas top 300 willReadFrequently: ["ok",[10,200,30,255],1]
+PROBE canvas toDataURL: ["ok",262,59]
+PROBE canvas offscreen: ["ok",[10,200,30,255],12]
+PROBE canvas of a screenshot, willReadFrequently false: ["ok",[20,10,200,30,255],116]
+PROBE canvas of a screenshot, willReadFrequently true: ["ok",[20,10,200,30,255],0]
+PROBE webgl: ["ok","WebKit WebGL",89]
+PROBE environment: {"agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Safari/605.1.15","scrollbar":0,"hint":"hint","closedBy":true,"CloseWatcher":true,"inner":[1280,720],"top":[1280,720],"page":[768,720]}
+PROBE focus after a press on #button: "body"
+PROBE focus after a press on #link: "body"
+PROBE focus after a press on #checkbox: "body"
+PROBE focus after a press on #stop: "input#stop"
+PROBE focus after a press on #range: "body"
+PROBE focus after a press on #label: "body"
+PROBE focus after a press on #switch: "mx-switch#switch"
+PROBE focus after a press on #slider-label: "body"
+PROBE focus after a press on #slider: "body"
+PROBE focus after a press on mx-button: "body"
+PROBE driver click mx-button host: ["threw","webdriverio(middleware): element did not become interactable: Element <mx-button>A</mx-button> did not become interactable",5130]
+PROBE driver click a light display: contents: ["threw","webdriverio(middleware): element did not become interactable: Element <div id=\"contents\" style=\"display: contents\"> <button>B</button> </div",5144]
+PROBE driver click a covered button: ["ok",null,289]
+PROBE driver click the second of two light buttons: ["ok",null,246]
+PROBE driver click the second of two shadow buttons: ["threw","StrictSelectorError: strict mode violation: `$(\">>>html > body > div > #host > button\")` resolved to 2 elements, expected 1. Use `$$(\">>>htm",13]
+PROBE display of mx-button: "contents"
+PROBE native drag of #link: {"before":["pointerdown","mousedown"],"events":["pointerdown","mousedown","pointerup","click"],"moves":6}
+PROBE native drag of #draggable: {"before":["pointerdown","mousedown"],"events":["pointerdown","mousedown","pointerup","click"],"moves":6}
+PROBE selection in #p over 6px: ""
+PROBE selection in #p over 12px: ""
+PROBE selection in #p over 60px: ""
+PROBE selection in #item over 6px: ""
+PROBE selection in #item over 12px: ""
+PROBE selection in #item over 60px: ""
+PROBE keys {Alt>}{ArrowDown}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","\u001f","ArrowDown",true],["keyup","\u001f","ArrowDown",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Alt>}{ArrowUp}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","\u001e","ArrowUp",true],["keyup","\u001e","ArrowUp",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Shift>}{ArrowDown}{/Shift}: [["keydown","Shift","ShiftLeft",false],["keydown","\u001f","ArrowDown",false],["keyup","\u001f","ArrowDown",false],["keyup","Shift","ShiftLeft",false]]
+PROBE keys {ArrowDown}: [["keydown","ArrowDown","ArrowDown",false],["keyup","ArrowDown","ArrowDown",false]]
+PROBE keys {Escape}: [["keydown","Escape","Escape",false],["keyup","Escape","Escape",false]]
+PROBE keys {Alt>}{Tab}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","Tab","Tab",true],["keyup","Tab","Tab",true],["keyup","Alt","AltLeft",false]]
+PROBE select after Alt+ArrowDown: false
+PROBE select after a synthetic Alt+ArrowDown: true
+PROBE escape: {"native popover in a dialog, focus outside it":[false,false],"native popover in a dialog, focus in it":[false,false],"mx-select in mx-dialog":[true,false,true,[]],"mx-menu in mx-dialog":[true,false,true,["close"]]}
+PROBE menu opened by press, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"body","later":"body","end":"body"}
+PROBE menu opened by press, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"body","later":"body","end":"body"}
+PROBE menu opened by keyboard, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by keyboard, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE native popover opened by press, closed by Escape: {"open":false,"inside":"button#inner","after":"body"}
+PROBE vibrant, menu open false: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE vibrant, menu open true: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE scroll container ltr slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container ltr plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE page overflow: {"before":[1280,1280,768,720,1280,720],"open":[1280,1280,768,720,1280,720],"full":[1280,1280,768,720,1280,720],"later":[1280,1280,768,720,1280,720],"width":1280,"engine":"safari"}
+PROBE inherited colour of a slotted in a plain display: none box: ["rgb(1, 1, 1)","rgb(2, 2, 2)"]
+Test Files  2 passed (2)
+Tests  17 passed (17)
+TRIAGE 14:19:16 status 0
+TRIAGE 14:19:16 run --project browser/material-x/safari packages/material-x/tests/button/link-icon-button.browser.test.ts packages/material-x/tests/parent-child.browser.test.ts packages/material-x/tests/chip/chip.browser.test.ts packages/material-x/tests/chip/chip-set.browser.test.ts packages/material-x/tests/chip/chip.spec.browser.test.ts packages/material-x/tests/navigation/navigation-item.browser.test.ts packages/material-x/tests/navigation/navigation-rail.browser.test.ts packages/material-x/tests/search/search-bar.spec.browser.test.ts packages/material-x/tests/search/search-view.spec.browser.test.ts packages/material-x/tests/search/search-view.browser.test.ts packages/material-x/tests/card/interactive-card.spec.browser.test.ts packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts packages/material-x/tests/slider/slider.browser.test.ts packages/material-x/tests/menu/menu.browser.test.ts packages/material-x/tests/tooltip/rich-tooltip.browser.test.ts packages/material-x/tests/tooltip/tooltip.browser.test.ts packages/material-x/tests/list/sortable-list.browser.test.ts packages/material-x/tests/list/list-item.spec.browser.test.ts packages/material-x/tests/switch/switch.browser.test.ts packages/material-x/tests/select/select.browser.test.ts packages/material-x/tests/dialog/dialog.browser.test.ts packages/material-x/tests/dialog/dialog.spec.browser.test.ts packages/material-x/tests/snackbar/snackbar.browser.test.ts packages/material-x/tests/snackbar/snackbar.spec.browser.test.ts
+Test Files  4 failed | 12 passed (16)
+Tests  11 failed | 1114 passed | 118 skipped (1243)
+TRIAGE 14:23:28 status 1
+TRIAGE 14:23:28 run --project spec/material-x/safari packages/material-x/tests/button/link-icon-button.browser.test.ts packages/material-x/tests/parent-child.browser.test.ts packages/material-x/tests/chip/chip.browser.test.ts packages/material-x/tests/chip/chip-set.browser.test.ts packages/material-x/tests/chip/chip.spec.browser.test.ts packages/material-x/tests/navigation/navigation-item.browser.test.ts packages/material-x/tests/navigation/navigation-rail.browser.test.ts packages/material-x/tests/search/search-bar.spec.browser.test.ts packages/material-x/tests/search/search-view.spec.browser.test.ts packages/material-x/tests/search/search-view.browser.test.ts packages/material-x/tests/card/interactive-card.spec.browser.test.ts packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts packages/material-x/tests/slider/slider.browser.test.ts packages/material-x/tests/menu/menu.browser.test.ts packages/material-x/tests/tooltip/rich-tooltip.browser.test.ts packages/material-x/tests/tooltip/tooltip.browser.test.ts packages/material-x/tests/list/sortable-list.browser.test.ts packages/material-x/tests/list/list-item.spec.browser.test.ts packages/material-x/tests/switch/switch.browser.test.ts packages/material-x/tests/select/select.browser.test.ts packages/material-x/tests/dialog/dialog.browser.test.ts packages/material-x/tests/dialog/dialog.spec.browser.test.ts packages/material-x/tests/snackbar/snackbar.browser.test.ts packages/material-x/tests/snackbar/snackbar.spec.browser.test.ts
+Test Files  4 failed | 4 passed (8)
+Tests  18 failed | 775 passed | 21 skipped (814)
+TRIAGE 14:26:37 status 1
+TRIAGE 14:26:37 end
+
+Failed rows:
+browser tests/parent-child.browser.test.ts > a member’s keyboard focus > should follow its control’s :focus-visible
+    AssertionError: expected [ false, false, false ] to deeply equal [ true, false, false ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should fire cancel, then close, on a click on the scrim
+    AssertionError: expected [ [], true ] to deeply equal [ [ 'cancel', 'close' ], false ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should return focus to the opener after a click on the scrim
+    AssertionError: expected <mx-dialog closedby="any">…(3)</mx-dialog> to be <button></button> // Object.is equality
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+    AssertionError: expected [ [], true ] to deeply equal [ [ 'cancel' ], true ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should take closedby="any" set on an open dialog for the next click
+    AssertionError: expected true to be false // Object.is equality
+browser tests/menu/menu.browser.test.ts > mx-menu composed by another element > should pass the vibrant colour style to foreign content
+    AssertionError: expected 'rgb(26, 28, 22)' not to be 'rgb(26, 28, 22)' // Object.is equality
+browser tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should close the view
+    AssertionError: expected true to be false // Object.is equality
+browser tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+    AssertionError: expected <mx-search-view …(2)></mx-search-view> to be <button id="search-opener"></button> // Object.is equality
+browser tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+    AssertionError: expected "vi.fn()" to be called once, but got 0 times
+browser tests/select/select.browser.test.ts > mx-select keyboard while closed > should open with the selected option active on {Alt>}{ArrowDown}{/Alt}
+    AssertionError: expected [ false, undefined ] to deeply equal [ true, <mx-option></mx-option> ]
+browser tests/select/select.browser.test.ts > mx-select keyboard while open > should choose the active option and close on {Alt>}{ArrowUp}{/Alt}
+    AssertionError: expected [ true, +0 ] to deeply equal [ false, 2 ]
+browser tests/select/select.browser.test.ts > mx-select keyboard while open > should close only the menu on the first Escape in a modal dialog
+    AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+browser tests/select/select.browser.test.ts > mx-select active option in view > should scroll the active option into the menu’s view after End (#365)
+    AssertionError: expected 1210.6737060546875 to be less than or equal to 627.3760375976562
+    AssertionError: expected 1217.9627685546875 to be less than or equal to 630.90478515625
+browser tests/select/select.browser.test.ts > mx-select popup > should keep the selected option in view after a shrunk menu’s opening animations (#365)
+    AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+browser tests/select/select.browser.test.ts > mx-select popup > should keep the position that ArrowDown reveals while the pointer rests on an option (#365)
+    AssertionError: expected [ true, +0 ] to deeply equal [ true, 1080 ]
+browser tests/select/select.browser.test.ts > mx-select popup > should keep a set position while the pointer rests on an option (#365)
+    AssertionError: expected +0 to be 500 // Object.is equality
+browser tests/list/sortable-list.browser.test.ts > mx-list-link-item native drag outside mx-sortable-list > should start the browser's own drag of a link item in mx-list
+    AssertionError: expected [] to deeply equal [ …(1) ]
+browser tests/list/sortable-list.browser.test.ts > mx-list-link-item native drag outside mx-sortable-list > should start the browser's own drag of a link item moved from mx-sortable-list into mx-list
+    AssertionError: expected [] to deeply equal [ …(1) ]
+browser tests/list/sortable-list.browser.test.ts > mx-sortable-list text selection > should still select text by a mouse press that moves less than the threshold
+    AssertionError: expected '' not to be '' // Object.is equality
+browser tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+    AssertionError: expected [ true, <mx-button …(2)></mx-button> ] to deeply equal [ false, <mx-button …(1)></mx-button> ]
+browser tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+    AssertionError: expected [ true, true, …(1) ] to deeply equal [ false, true, …(1) ]
+browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+    AssertionError: expected [ true, true, +0 ] to deeply equal [ false, true, 1 ]
+browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on Escape with focus on a page element
+    AssertionError: expected true to be false // Object.is equality
+browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on a press outside
+    AssertionError: expected true to be false // Object.is equality
+spec tests/button-group/button-group-focus.spec.browser.test.ts > connected group stacking context > should exist after a click on a switch button and an arrow
+    AssertionError: expected true to be false // Object.is equality
+spec tests/dialog/dialog.spec.browser.test.ts > mx-dialog forced colors (D19) > should draw a 1px CanvasText edge along the basic container
+    Error: emulateForcedColors needs Playwright
+spec tests/dialog/dialog.spec.browser.test.ts > mx-dialog forced colors (D19) > should draw a 1px CanvasText edge at the full-screen header’s block end while the content is scrolled
+    Error: emulateForcedColors needs Playwright
+spec tests/list/list-item.spec.browser.test.ts > whole focus indicator of mx-icon handle in mx-list-item of a sor… > should paint its left edge in the trail slot as in the lead slot
+    AssertionError: expected 0 to be greater than 20
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-item > should not be covered by the next item, mx-list-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-item > should not be covered by the next item, mx-list-button-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-item > should not be covered by the next item, mx-list-link-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-button-item > should not be covered by the next item, mx-list-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-button-item > should not be covered by the next item, mx-list-button-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-button-item > should not be covered by the next item, mx-list-link-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-link-item > should not be covered by the next item, mx-list-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-link-item > should not be covered by the next item, mx-list-button-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/list/list-item.spec.browser.test.ts > mx-sortable-list focus indicator stacking > of mx-list-link-item > should not be covered by the next item, mx-list-link-item
+    AssertionError: expected 74 to be greater than 300
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar action, ltr (S3) > should draw the action’s hover state layer
+    AssertionError: expected [ 177, 209, 138, +0 ] to deeply equal [ 177, 209, 138, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar action, rtl (S3) > should draw the action’s hover state layer
+    AssertionError: expected [ 177, 209, 138, +0 ] to deeply equal [ 177, 209, 138, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar close button, ltr (S4) > should draw the close button’s hover state layer
+    AssertionError: expected [ 241, 242, 230, +0 ] to deeply equal [ 241, 242, 230, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar close button, rtl (S4) > should draw the close button’s hover state layer
+    AssertionError: expected [ 241, 242, 230, +0 ] to deeply equal [ 241, 242, 230, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar forced colors (S7) > should draw a 1px CanvasText edge along the container
+    Error: emulateForcedColors needs Playwright
+browser tests/dialog/dialog.browser.test.ts > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented
+    AssertionError: expected [ [ 'cancel', 'close' ], false ] to deeply equal [ [ 'cancel' ], true ]
+
+
+== run 49564829746, at 9553cf85f
+Safari 27.3. The third probe, and both projects whole.
+
+TRIAGE 14:42:08 the install of Safari27.3TahoeAuto-27.3 after 24 s
+TRIAGE 14:42:08 Safari 27.3
+TRIAGE 14:42:08 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-3.browser.test.ts
+PROBE cancel prevented, dialog opened by script, three Escapes: {"open":[true,false,false,false],"events":[["cancel",false,false,false],["close",false,false,false]]}
+PROBE cancel prevented, dialog opened by click, three Escapes: {"open":[true,true,false,false],"events":[["cancel",true,true,true],["cancel",false,true,true],["close",false,true,true]]}
+PROBE cancel prevented, mx-dialog opened by script, three Escapes: {"open":[true,false,false,false],"events":[["cancel",false,true,true],["close",false,true,true]]}
+PROBE cancel prevented, mx-dialog opened by click, three Escapes: {"open":[true,true,false,false],"events":[["cancel",true,true,true],["cancel",false,true,true],["close",false,true,true]]}
+PROBE window: [720,772,768,674,31,720,772]
+PROBE hover by top, plain: [[100,true,1],[400,true,1],[550,true,1],[600,true,1],[630,true,1],[660,true,1],[685,true,1]]
+PROBE hover by top, popover: [[100,true,1],[400,true,1],[550,true,1],[600,true,1],[630,true,1],[660,true,1],[685,true,1]]
+PROBE picture of a sortable list: {"rect":[24,24,324,80],"plain":[348,104],"contained":[324,80],"parts":[["slot","","static",0,0,0,0],["div","aria-notify","fixed",0,0,1,1],["mx-sortable-list","","static",36,36,300,56],["mx-list-item","","relative",36,36,300,56],["div","","static",24,24,324,80]]}
+Test Files  1 passed (1)
+Tests  3 passed (3)
+TRIAGE 14:42:43 status 0
+TRIAGE 14:42:43 run --project spec/material-x/safari --tags-filter !measurement
+Test Files  2 failed | 47 passed | 1 skipped (50)
+Tests  5 failed | 3713 passed | 250 skipped (3968)
+TRIAGE 14:55:00 status 1
+TRIAGE 14:55:00 run --project browser/material-x/safari --tags-filter !measurement
+PROBE canvas frame 1 default: ["ok",[10,200,30,255],5]
+PROBE canvas frame 1 willReadFrequently: ["ok",[10,200,30,255],1]
+PROBE canvas frame 300 default: ["ok",[10,200,30,255],5]
+PROBE canvas frame 300 willReadFrequently: ["ok",[10,200,30,255],1]
+PROBE canvas top 1 default: ["ok",[10,200,30,255],3]
+PROBE canvas top 1 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas top 300 default: ["ok",[10,200,30,255],6]
+PROBE canvas top 300 willReadFrequently: ["ok",[10,200,30,255],0]
+PROBE canvas toDataURL: ["ok",262,39]
+PROBE canvas offscreen: ["ok",[10,200,30,255],9]
+PROBE canvas of a screenshot, willReadFrequently false: ["ok",[20,10,200,30,255],47]
+PROBE canvas of a screenshot, willReadFrequently true: ["ok",[20,10,200,30,255],0]
+PROBE webgl: ["ok","WebKit WebGL",84]
+PROBE environment: {"agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.3 Safari/605.1.15","scrollbar":0,"hint":"hint","closedBy":true,"CloseWatcher":true,"inner":[1280,720],"top":[1280,720],"page":[768,720]}
+PROBE focus after a press on #button: "body"
+PROBE focus after a press on #link: "body"
+PROBE focus after a press on #checkbox: "body"
+PROBE focus after a press on #stop: "input#stop"
+PROBE focus after a press on #range: "body"
+PROBE focus after a press on #label: "body"
+PROBE focus after a press on #switch: "mx-switch#switch"
+PROBE focus after a press on #slider-label: "body"
+PROBE focus after a press on #slider: "body"
+PROBE focus after a press on mx-button: "body"
+PROBE driver click mx-button host: ["threw","webdriverio(middleware): element did not become interactable: Element <mx-button>A</mx-button> did not become interactable",5076]
+PROBE driver click a light display: contents: ["threw","webdriverio(middleware): element did not become interactable: Element <div id=\"contents\" style=\"display: contents\"> <button>B</button> </div",5053]
+PROBE driver click a covered button: ["ok",null,264]
+PROBE driver click the second of two light buttons: ["ok",null,235]
+PROBE driver click the second of two shadow buttons: ["threw","StrictSelectorError: strict mode violation: `$(\">>>html > body > div > #host > button\")` resolved to 2 elements, expected 1. Use `$$(\">>>htm",15]
+PROBE display of mx-button: "contents"
+PROBE native drag of #link: {"before":["pointerdown","mousedown"],"events":["pointerdown","mousedown","pointerup","click"],"moves":6}
+PROBE native drag of #draggable: {"before":["pointerdown","mousedown"],"events":["pointerdown","mousedown","pointerup","click"],"moves":6}
+PROBE selection in #p over 6px: ""
+PROBE selection in #p over 12px: ""
+PROBE selection in #p over 60px: ""
+PROBE selection in #item over 6px: ""
+PROBE selection in #item over 12px: ""
+PROBE selection in #item over 60px: ""
+PROBE keys {Alt>}{ArrowDown}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","\u001f","ArrowDown",true],["keyup","\u001f","ArrowDown",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Alt>}{ArrowUp}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","\u001e","ArrowUp",true],["keyup","\u001e","ArrowUp",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Shift>}{ArrowDown}{/Shift}: [["keydown","Shift","ShiftLeft",false],["keydown","\u001f","ArrowDown",false],["keyup","\u001f","ArrowDown",false],["keyup","Shift","ShiftLeft",false]]
+PROBE keys {ArrowDown}: [["keydown","ArrowDown","ArrowDown",false],["keyup","ArrowDown","ArrowDown",false]]
+PROBE keys {Escape}: [["keydown","Escape","Escape",false],["keyup","Escape","Escape",false]]
+PROBE keys {Alt>}{Tab}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","Tab","Tab",true],["keyup","Tab","Tab",true],["keyup","Alt","AltLeft",false]]
+PROBE select after Alt+ArrowDown: false
+PROBE select after a synthetic Alt+ArrowDown: true
+PROBE escape: {"native popover in a dialog, focus outside it":[false,false],"native popover in a dialog, focus in it":[false,false],"mx-select in mx-dialog":[true,false,true,[]],"mx-menu in mx-dialog":[true,false,true,["close"]]}
+PROBE menu opened by press, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"body","later":"body","end":"body"}
+PROBE menu opened by press, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"body","later":"body","end":"body"}
+PROBE menu opened by keyboard, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by keyboard, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE native popover opened by press, closed by Escape: {"open":false,"inside":"button#inner","after":"body"}
+PROBE vibrant, menu open false: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE vibrant, menu open true: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE scroll container ltr slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container ltr plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE page overflow: {"before":[1280,1280,768,720,1280,720],"open":[1280,1280,768,720,1280,720],"full":[1280,1280,768,720,1280,720],"later":[1280,1280,768,720,1280,720],"width":1280,"engine":"safari"}
+PROBE bars, plain and with scrollbar-width none: [[0,0],[0,0]]
+PROBE vibrant set while closed, colour read before: false: {"before":"not read","closed":"not read","opened":"rgb(31, 78, 75)","later":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE vibrant set while closed, colour read before: true: {"before":"rgb(26, 28, 22)","closed":"rgb(26, 28, 22)","opened":"rgb(31, 78, 75)","later":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE inherited colour of a child in a plain display: none box: ["rgb(1, 1, 1)","rgb(2, 2, 2)"]
+PROBE inherited colour of a slotted in a plain display: none box: ["rgb(1, 1, 1)","rgb(2, 2, 2)"]
+PROBE outline in mx-list: {"engine":"safari","focused":true,"item":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"inner":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"list":{"outline":"3px none rgb(0, 0, 0)","offset":"0px","clip":["visible","none","none","static","auto","auto","auto"],"rect":[36,36,300,114]}}
+PROBE outline in mx-sortable-list: {"engine":"safari","focused":true,"item":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"inner":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"list":{"outline":"3px none rgb(0, 0, 0)","offset":"0px","clip":["visible","none","none","static","auto","auto","auto"],"rect":[36,36,300,114]}}
+Test Files  2 failed | 99 passed | 6 skipped (107)
+Tests  5 failed | 3725 passed | 638 skipped (4368)
+TRIAGE 15:08:20 status 1
+TRIAGE 15:08:20 end
+
+Failed rows:
+spec tests/button-group/button-group-focus.spec.browser.test.ts > connected group stacking context > should exist after a click on a switch button and an arrow
+    AssertionError: expected true to be false // Object.is equality
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar action, ltr (S3) > should draw the action’s hover state layer
+    AssertionError: expected [ 177, 209, 138, +0 ] to deeply equal [ 177, 209, 138, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar action, rtl (S3) > should draw the action’s hover state layer
+    AssertionError: expected [ 177, 209, 138, +0 ] to deeply equal [ 177, 209, 138, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar close button, ltr (S4) > should draw the close button’s hover state layer
+    AssertionError: expected [ 241, 242, 230, +0 ] to deeply equal [ 241, 242, 230, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar close button, rtl (S4) > should draw the close button’s hover state layer
+    AssertionError: expected [ 241, 242, 230, +0 ] to deeply equal [ 241, 242, 230, 0.08 ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented
+    AssertionError: expected [ [ 'cancel', 'close' ], false ] to deeply equal [ [ 'cancel' ], true ]
+browser tests/select/select.browser.test.ts > mx-select active option in view > should scroll the active option into the menu’s view after End (#365)
+    AssertionError: expected 1232.7642822265625 to be less than or equal to 638.0704345703125
+browser tests/select/select.browser.test.ts > mx-select popup > should keep the selected option in view after a shrunk menu’s opening animations (#365)
+    AssertionError: expected [ true, false ] to deeply equal [ true, true ]
+browser tests/select/select.browser.test.ts > mx-select popup > should keep the position that ArrowDown reveals while the pointer rests on an option (#365)
+    AssertionError: expected [ true, +0 ] to deeply equal [ true, 1080 ]
+browser tests/select/select.browser.test.ts > mx-select popup > should keep a set position while the pointer rests on an option (#365)
+    AssertionError: expected +0 to be 500 // Object.is equality
+
+
+== run 49572733883, at 24419a14a
+Both projects whole on Safari 27.2, then on 27.3 the fourth probe, the two files with corrected repairs, and the select five times with the CSS of repo:RD-178 property 2.
+
+TRIAGE 15:23:59 Safari 27.2, and Safari27.3TahoeAuto-27.3 on offer
+TRIAGE 15:23:59 run --project spec/material-x/safari --tags-filter !measurement
+Test Files  1 failed | 48 passed | 1 skipped (50)
+Tests  4 failed | 3714 passed | 250 skipped (3968)
+TRIAGE 15:36:01 status 1
+TRIAGE 15:36:01 run --project browser/material-x/safari --tags-filter !measurement
+PROBE canvas frame 1 default: ["threw","InvalidStateError: The object is in an invalid state.",21]
+PROBE canvas frame 1 willReadFrequently: ["ok",[10,200,30,255],144]
+PROBE canvas frame 300 default: ["threw","InvalidStateError: The object is in an invalid state.",1]
+PROBE canvas frame 300 willReadFrequently: ["ok",[10,200,30,255],2]
+PROBE canvas top 1 default: ["threw","InvalidStateError: The object is in an invalid state.",1]
+PROBE canvas top 1 willReadFrequently: ["ok",[10,200,30,255],3]
+PROBE canvas top 300 default: ["threw","InvalidStateError: The object is in an invalid state.",1]
+PROBE canvas top 300 willReadFrequently: ["ok",[10,200,30,255],2]
+PROBE canvas toDataURL: ["ok",6,3]
+PROBE canvas offscreen: ["threw","InvalidStateError: The object is in an invalid state.",7]
+PROBE canvas of a screenshot, willReadFrequently false: ["threw","InvalidStateError: The object is in an invalid state.",1]
+PROBE canvas of a screenshot, willReadFrequently true: ["ok",[20,10,200,30,255],10]
+PROBE webgl: ["ok","WebKit WebGL",139]
+PROBE environment: {"agent":"Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15","scrollbar":0,"hint":"manual","closedBy":false,"CloseWatcher":false,"inner":[1280,720],"top":[1280,720],"page":[768,720]}
+PROBE focus after a press on #button: "body"
+PROBE focus after a press on #link: "body"
+PROBE focus after a press on #checkbox: "body"
+PROBE focus after a press on #stop: "input#stop"
+PROBE focus after a press on #range: "body"
+PROBE focus after a press on #label: "body"
+PROBE focus after a press on #switch: "mx-switch#switch"
+PROBE focus after a press on #slider-label: "body"
+PROBE focus after a press on #slider: "body"
+PROBE focus after a press on mx-button: "body"
+PROBE driver click mx-button host: ["threw","webdriverio(middleware): element did not become interactable: Element <mx-button>A</mx-button> did not become interactable",5076]
+PROBE driver click a light display: contents: ["threw","webdriverio(middleware): element did not become interactable: Element <div id=\"contents\" style=\"display: contents\"> <button>B</button> </div",5084]
+PROBE driver click a covered button: ["ok",null,268]
+PROBE driver click the second of two light buttons: ["ok",null,239]
+PROBE driver click the second of two shadow buttons: ["threw","StrictSelectorError: strict mode violation: `$(\">>>html > body > div > #host > button\")` resolved to 2 elements, expected 1. Use `$$(\">>>htm",13]
+PROBE display of mx-button: "contents"
+PROBE native drag of #link: {"before":["pointerdown","mousedown"],"events":["pointerdown","mousedown","pointerup","click"],"moves":6}
+PROBE native drag of #draggable: {"before":["pointerdown","mousedown"],"events":["pointerdown","mousedown","pointerup","click"],"moves":6}
+PROBE selection in #p over 6px: ""
+PROBE selection in #p over 12px: ""
+PROBE selection in #p over 60px: ""
+PROBE selection in #item over 6px: ""
+PROBE selection in #item over 12px: ""
+PROBE selection in #item over 60px: ""
+PROBE keys {Alt>}{ArrowDown}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","\u001f","ArrowDown",true],["keyup","\u001f","ArrowDown",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Alt>}{ArrowUp}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","\u001e","ArrowUp",true],["keyup","\u001e","ArrowUp",true],["keyup","Alt","AltLeft",false]]
+PROBE keys {Shift>}{ArrowDown}{/Shift}: [["keydown","Shift","ShiftLeft",false],["keydown","\u001f","ArrowDown",false],["keyup","\u001f","ArrowDown",false],["keyup","Shift","ShiftLeft",false]]
+PROBE keys {ArrowDown}: [["keydown","ArrowDown","ArrowDown",false],["keyup","ArrowDown","ArrowDown",false]]
+PROBE keys {Escape}: [["keydown","Escape","Escape",false],["keyup","Escape","Escape",false]]
+PROBE keys {Alt>}{Tab}{/Alt}: [["keydown","Alt","AltLeft",true],["keydown","Tab","Tab",true],["keyup","Tab","Tab",true],["keyup","Alt","AltLeft",false]]
+PROBE select after Alt+ArrowDown: false
+PROBE select after a synthetic Alt+ArrowDown: true
+PROBE escape: {"native popover in a dialog, focus outside it":[false,false],"native popover in a dialog, focus in it":[false,false],"mx-select in mx-dialog":[true,false,false,["cancel","close"]],"mx-menu in mx-dialog":[true,false,false,["cancel","close"]]}
+PROBE menu opened by press, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"body","later":"body","end":"body"}
+PROBE menu opened by press, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"body","later":"body","end":"body"}
+PROBE menu opened by keyboard, closed by {Enter}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE menu opened by keyboard, closed by {Escape}: {"open":false,"inside":"mx-menu-item","at0":"button#b","later":"button#b","end":"button#b"}
+PROBE native popover opened by press, closed by Escape: {"open":false,"inside":"button#inner","after":"body"}
+PROBE vibrant, menu open false: {"before":"rgb(26, 28, 22)","at0":"rgb(26, 28, 22)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(26, 28, 22)","end":"rgb(26, 28, 22)"}
+PROBE vibrant, menu open true: {"before":"rgb(26, 28, 22)","at0":"rgb(31, 78, 75)","own":"rgb(31, 78, 75)","state":true,"at1":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE scroll container ltr slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container ltr plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl slider: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE scroll container rtl plain: [[0,166,164,164,0],[0,166,166,166,0],[0,166,166,166,0],[0,166,166,166,0]]
+PROBE page overflow: {"before":[1280,1280,768,720,1280,720],"open":[1280,1280,768,720,1280,720],"full":[1280,1280,768,720,1280,720],"later":[1280,1280,768,720,1280,720],"width":1280,"engine":"safari"}
+PROBE viewport: [1280,720,1280,720,true]
+PROBE hover, snackbar, as the row does it: {"at":[185.21875,672],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, snackbar, from a point outside: {"at":[185.21875,672],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, snackbar, a move of 10 steps: {"at":[185.21875,672],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, snackbar, no focus: {"at":[185.21875,672],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, snackbar, a second after it opened: {"at":[185.21875,672],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, snackbar, no transition: {"at":[185.21875,672],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, snackbar, higher: {"at":[185.21875,396],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, snackbar, static host: {"at":[185.21875,672],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, mx-button, fixed in a box: {"at":[182.59375,672],"reads":[[true,4],[true,4],[true,4],[true,4],[true,4],[true,4]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, mx-button, in a popover of the page: {"at":[189.59375,679],"reads":[[true,2],[true,2],[true,2],[true,2],[true,2],[true,2]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, plain button, slotted in a popover of a shadow tree: {"at":[57.0234375,676],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover button.","pointermove button.","mousemove button.","pointermove button.","mousemove button.","pointermove button.","mousemove button.","pointerdown button.","pointermove button.","mousemove button."]}
+PROBE hover, mx-button, slotted in a popover of a shadow tree: {"at":[67.59375,665],"reads":[[true,1],[true,1],[true,1],[true,1],[true,1],[true,1]],"events":["pointerover span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointermove span.press-target","mousemove span.press-target","pointerdown span.press-target","pointermove span.press-target","mousemove span.press-target"]}
+PROBE hover, 412 × 915, snackbar, as the row does it: {"at":[185.21875,867],"reads":[[false,2],[false,2],[false,2],[false,2],[false,2],[false,2]],"events":[]}
+PROBE hover, 412 × 915, snackbar, from a point outside: {"at":[185.21875,867],"reads":[[false,2],[false,2],[false,2],[false,2],[false,2],[false,2]],"events":[]}
+PROBE bars, plain and with scrollbar-width none: [[0,0],[0,0]]
+PROBE vibrant set while closed, colour read before: false: {"before":"not read","closed":"not read","opened":"rgb(31, 78, 75)","later":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE vibrant set while closed, colour read before: true: {"before":"rgb(26, 28, 22)","closed":"rgb(26, 28, 22)","opened":"rgb(31, 78, 75)","later":"rgb(31, 78, 75)","end":"rgb(31, 78, 75)"}
+PROBE inherited colour of a child in a plain display: none box: ["rgb(1, 1, 1)","rgb(2, 2, 2)"]
+PROBE inherited colour of a slotted in a plain display: none box: ["rgb(1, 1, 1)","rgb(1, 1, 1)"]
+PROBE outline in mx-list: {"engine":"safari","focused":true,"item":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"inner":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"list":{"outline":"3px none rgb(0, 0, 0)","offset":"0px","clip":["visible","none","none","static","auto","auto","auto"],"rect":[36,36,300,114]}}
+PROBE outline in mx-sortable-list: {"engine":"safari","focused":true,"item":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"inner":{"outline":"3px solid rgb(88, 98, 73)","offset":"-3px","clip":["visible","none","none","relative","auto","auto","auto"],"rect":[36,36,300,56]},"list":{"outline":"3px none rgb(0, 0, 0)","offset":"0px","clip":["visible","none","none","static","auto","auto","auto"],"rect":[36,36,300,114]}}
+PROBE cancel prevented, dialog opened by script, three Escapes: {"open":[true,true,true,true],"events":[["cancel",true,false,false],["cancel",true,false,false],["cancel",true,false,false]]}
+PROBE cancel prevented, dialog opened by click, three Escapes: {"open":[true,true,true,true],"events":[["cancel",true,true,true],["cancel",true,true,true],["cancel",true,true,true]]}
+PROBE cancel prevented, mx-dialog opened by script, three Escapes: {"open":[true,true,true,true],"events":[["cancel",true,true,true],["cancel",true,true,true],["cancel",true,true,true]]}
+PROBE cancel prevented, mx-dialog opened by click, three Escapes: {"open":[true,true,true,true],"events":[["cancel",true,true,true],["cancel",true,true,true],["cancel",true,true,true]]}
+PROBE window: [720,772,768,674,31,720,772]
+PROBE hover by top, plain: [[100,true,1],[400,true,1],[550,true,1],[600,true,1],[630,true,1],[660,true,1],[685,true,1]]
+PROBE hover by top, popover: [[100,true,1],[400,true,1],[550,true,1],[600,true,1],[630,true,1],[660,true,1],[685,true,1]]
+PROBE picture of a sortable list: {"rect":[24,24,324,80],"plain":[348,104],"contained":[324,80],"parts":[["slot","","static",0,0,0,0],["div","aria-notify","fixed",0,0,1,1],["mx-sortable-list","","static",36,36,300,56],["mx-list-item","","relative",36,36,300,56],["div","","static",24,24,324,80]]}
+Test Files  5 failed | 97 passed | 6 skipped (108)
+Tests  13 failed | 3718 passed | 638 skipped (4369)
+TRIAGE 15:48:55 status 1
+TRIAGE 15:49:21 Safari 27.3
+TRIAGE 15:49:21 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-4.browser.test.ts
+Test Files  1 passed (1)
+Tests  1 passed (1)
+TRIAGE 15:50:01 status 0
+TRIAGE 15:50:01 run --project spec/material-x/safari packages/material-x/tests/button-group/button-group-focus.spec.browser.test.ts packages/material-x/tests/snackbar/snackbar.spec.browser.test.ts
+Test Files  1 failed | 1 passed (2)
+Tests  4 failed | 104 passed | 1 skipped (109)
+TRIAGE 15:50:48 status 1
+TRIAGE 15:50:48 run --project browser/material-x/safari packages/material-x/tests/dialog/dialog.browser.test.ts packages/material-x/tests/menu/menu.browser.test.ts
+Test Files  2 passed (2)
+Tests  92 passed | 3 skipped (95)
+TRIAGE 15:51:21 status 0
+TRIAGE 15:51:21 run --project browser/material-x/safari packages/material-x/tests/select/select.browser.test.ts
+Test Files  1 passed (1)
+Tests  110 passed | 1 skipped (111)
+TRIAGE 15:51:51 status 0
+TRIAGE 15:51:51 run --project browser/material-x/safari packages/material-x/tests/select/select.browser.test.ts
+Test Files  1 passed (1)
+Tests  110 passed | 1 skipped (111)
+TRIAGE 15:52:21 status 0
+TRIAGE 15:52:21 run --project browser/material-x/safari packages/material-x/tests/select/select.browser.test.ts
+Test Files  1 passed (1)
+Tests  110 passed | 1 skipped (111)
+TRIAGE 15:52:50 status 0
+TRIAGE 15:52:50 run --project browser/material-x/safari packages/material-x/tests/select/select.browser.test.ts
+Test Files  1 passed (1)
+Tests  110 passed | 1 skipped (111)
+TRIAGE 15:53:18 status 0
+TRIAGE 15:53:18 run --project browser/material-x/safari packages/material-x/tests/select/select.browser.test.ts
+Test Files  1 passed (1)
+Tests  110 passed | 1 skipped (111)
+TRIAGE 15:53:44 status 0
+TRIAGE 15:53:44 end
+
+Failed rows:
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar action, ltr (S3) > should draw the action’s hover state layer
+    AssertionError: expected [ 177, 209, 138, +0 ] to deeply equal [ 177, 209, 138, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar action, rtl (S3) > should draw the action’s hover state layer
+    AssertionError: expected [ 177, 209, 138, +0 ] to deeply equal [ 177, 209, 138, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar close button, ltr (S4) > should draw the close button’s hover state layer
+    AssertionError: expected [ 241, 242, 230, +0 ] to deeply equal [ 241, 242, 230, 0.08 ]
+spec tests/snackbar/snackbar.spec.browser.test.ts > mx-snackbar close button, rtl (S4) > should draw the close button’s hover state layer
+    AssertionError: expected [ 241, 242, 230, +0 ] to deeply equal [ 241, 242, 230, 0.08 ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should fire cancel, then close, on a click on the scrim
+    AssertionError: expected [ [], true ] to deeply equal [ [ 'cancel', 'close' ], false ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should return focus to the opener after a click on the scrim
+    AssertionError: expected <mx-dialog closedby="any">…(3)</mx-dialog> to be <button></button> // Object.is equality
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should stay open when the host’s cancel is prevented
+    AssertionError: expected [ [], true ] to deeply equal [ [ 'cancel' ], true ]
+browser tests/dialog/dialog.browser.test.ts > mx-dialog light dismiss (D20) > should take closedby="any" set on an open dialog for the next click
+    AssertionError: expected true to be false // Object.is equality
+browser tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should close the view
+    AssertionError: expected true to be false // Object.is equality
+browser tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should return focus to the element that had it
+    AssertionError: expected <mx-search-view …(2)></mx-search-view> to be <button id="search-opener"></button> // Object.is equality
+browser tests/search/search-view.browser.test.ts > mx-search-view closing, docked layout, by scrim > should fire close once at the host
+    AssertionError: expected "vi.fn()" to be called once, but got 0 times
+browser tests/select/select.browser.test.ts > mx-select keyboard while open > should close only the menu on the first Escape in a modal dialog
+    AssertionError: expected [ false, false ] to deeply equal [ false, true ]
+browser tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should close on Escape on an action and focus the anchor
+    AssertionError: expected [ true, <mx-button …(2)></mx-button> ] to deeply equal [ false, <mx-button …(1)></mx-button> ]
+browser tests/tooltip/rich-tooltip.browser.test.ts > mx-rich-tooltip focus order (T14) > should focus the anchor when a plain tooltip that opens on hover closes it with focus on an action
+    AssertionError: expected [ true, true, …(1) ] to deeply equal [ false, true, …(1) ]
+browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close the first tooltip, with one close, when a second shows
+    AssertionError: expected [ true, true, +0 ] to deeply equal [ false, true, 1 ]
+browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on Escape with focus on a page element
+    AssertionError: expected true to be false // Object.is equality
+browser tests/tooltip/tooltip.browser.test.ts > mx-tooltip, one at a time (T11) > should close on a press outside
+    AssertionError: expected true to be false // Object.is equality
+
+
+== run 49599144274, at cc438cd53
+Safari 27.3 with every trial repair and the CSS of repo:RD-178 property 2. The fifth probe, before the window’s repair is applied, then both projects whole with it.
+
+TRIAGE 17:13:33 Safari 27.3
+TRIAGE 17:13:33 run --project browser/material-x/safari packages/material-x/tests/zz-safari-triage-5.browser.test.ts
+PROBE window at the start: {"frame":720,"top":720,"outer":772,"reads":[[410,true,1],[640,true,1],[672,true,1],[700,true,1]]}
+PROBE window after page.viewport(1280, 720): {"frame":720,"top":668,"outer":720,"reads":[[410,true,1],[640,true,1],[672,false,0],[700,false,0]]}
+PROBE window after fitSafariWindow: {"frame":720,"top":720,"outer":772,"reads":[[410,true,1],[640,true,1],[672,true,1],[700,true,1]]}
+Test Files  1 passed (1)
+Tests  1 passed (1)
+TRIAGE 17:14:06 status 0
+TRIAGE 17:14:06 run --project spec/material-x/safari --tags-filter !measurement
+Test Files  1 failed | 48 passed | 1 skipped (50)
+Tests  1 failed | 3717 passed | 250 skipped (3968)
+TRIAGE 17:26:57 status 1
+TRIAGE 17:26:57 run --project browser/material-x/safari --tags-filter !measurement
+PROBE window after page.viewport(1280, 720): {"frame":720,"top":720,"outer":772,"reads":[[410,true,1],[640,true,1],[672,true,1],[700,true,1]]}
+Test Files  99 passed | 6 skipped (105)
+Tests  3711 passed | 638 skipped (4349)
+TRIAGE 17:39:42 status 0
+TRIAGE 17:39:42 end
+
+Failed rows:
+spec tests/tooltip/rich-tooltip.spec.browser.test.ts > mx-rich-tooltip actions, rtl (T3) > should draw the hovered state layer and label in the action’s colours
+    AssertionError: expected { label: 'rgb(76, 102, 43)', …(1) } to deeply equal { label: 'rgb(76, 102, 43)', …(1) }
+
+
+== run 49605566105, at 45fe0cd3d
+Safari 27.3, the rich tooltip’s spec file 30 times. Variants: without the window’s repair, with it, and with it and two frames after the pointer’s move.
+
+TRIAGE 17:43:19 Safari 27.3
+TRIAGE 17:43:19 variant without the window's repair
+TRIAGE 17:43:19 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+PROBE rich hover: {"at0":[true,0.08],"at":[320.7734375,372],"top":668,"connected":true}
+PROBE rich hover: {"at0":[true,0.08],"at":[959.2265625,372],"top":668,"connected":true}
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:44:06 status 0
+TRIAGE 17:44:06 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:44:25 status 0
+TRIAGE 17:44:25 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:44:40 status 0
+TRIAGE 17:44:40 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:44:56 status 0
+TRIAGE 17:44:56 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:45:10 status 0
+TRIAGE 17:45:10 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:45:24 status 0
+TRIAGE 17:45:24 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:45:40 status 0
+TRIAGE 17:45:40 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:45:57 status 0
+TRIAGE 17:45:57 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:46:14 status 0
+TRIAGE 17:46:14 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:46:30 status 0
+TRIAGE 17:46:30 variant with the window's repair
+TRIAGE 17:46:30 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+PROBE rich hover: {"at0":[true,0.08],"at":[320.7734375,372],"top":720,"connected":true}
+PROBE rich hover: {"at0":[true,0.08],"at":[959.2265625,372],"top":720,"connected":true}
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:46:48 status 0
+TRIAGE 17:46:48 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:47:07 status 0
+TRIAGE 17:47:07 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:47:25 status 0
+TRIAGE 17:47:25 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:47:43 status 0
+TRIAGE 17:47:43 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:48:01 status 0
+TRIAGE 17:48:01 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:48:19 status 0
+TRIAGE 17:48:19 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:48:36 status 0
+TRIAGE 17:48:36 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:48:51 status 0
+TRIAGE 17:48:51 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:49:08 status 0
+TRIAGE 17:49:08 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:49:25 status 0
+TRIAGE 17:49:25 variant with the window's repair and two frames
+TRIAGE 17:49:25 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:49:41 status 0
+TRIAGE 17:49:41 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:49:58 status 0
+TRIAGE 17:49:58 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:50:16 status 0
+TRIAGE 17:50:16 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:50:33 status 0
+TRIAGE 17:50:33 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:50:50 status 0
+TRIAGE 17:50:50 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:51:09 status 0
+TRIAGE 17:51:09 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:51:21 status 0
+TRIAGE 17:51:21 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:51:39 status 0
+TRIAGE 17:51:39 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:51:58 status 0
+TRIAGE 17:51:58 run --project spec/material-x/safari packages/material-x/tests/tooltip/rich-tooltip.spec.browser.test.ts
+Test Files  1 passed (1)
+Tests  37 passed | 1 skipped (38)
+TRIAGE 17:52:16 status 0
+TRIAGE 17:52:16 end
+
+Failed rows:
+none

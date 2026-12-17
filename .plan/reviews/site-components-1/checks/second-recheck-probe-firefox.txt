@@ -1,0 +1,40 @@
+# probes/second-recheck-choices.ts.txt at cc2391a0c, on a fresh build of it, 2026-12-16
+engine firefox 159.0 pages 28
+rows 360 fonts scripts {"labels":98,"rows":28,"scrolls":12,"least":8,"bad":{}}
+rows 412 fonts scripts {"labels":98,"rows":28,"scrolls":10,"least":8,"bad":{}}
+rows 480 fonts scripts {"labels":98,"rows":28,"scrolls":3,"least":8,"bad":{}}
+rows 599 fonts scripts {"labels":98,"rows":28,"scrolls":1,"least":8,"bad":{}}
+rows 600 fonts scripts {"labels":98,"rows":28,"scrolls":1,"least":8,"bad":{}}
+rows 700 fonts scripts {"labels":98,"rows":28,"scrolls":1,"least":8,"bad":{}}
+rows 839 fonts scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 840 fonts scripts {"labels":98,"rows":28,"scrolls":2,"least":8,"bad":{}}
+rows 1024 fonts scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 1280 fonts scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 360 no fonts scripts {"labels":98,"rows":28,"scrolls":10,"least":8,"bad":{}}
+rows 412 no fonts scripts {"labels":98,"rows":28,"scrolls":10,"least":8,"bad":{}}
+rows 480 no fonts scripts {"labels":98,"rows":28,"scrolls":3,"least":8,"bad":{}}
+rows 599 no fonts scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 600 no fonts scripts {"labels":98,"rows":28,"scrolls":1,"least":8,"bad":{}}
+rows 700 no fonts scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 839 no fonts scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 840 no fonts scripts {"labels":98,"rows":28,"scrolls":2,"least":8,"bad":{}}
+rows 1024 no fonts scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 1280 no fonts scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 360 no fonts no scripts {"labels":98,"rows":28,"scrolls":10,"least":8,"bad":{}}
+rows 412 no fonts no scripts {"labels":98,"rows":28,"scrolls":10,"least":8,"bad":{}}
+rows 480 no fonts no scripts {"labels":98,"rows":28,"scrolls":3,"least":8,"bad":{}}
+rows 599 no fonts no scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 600 no fonts no scripts {"labels":98,"rows":28,"scrolls":1,"least":8,"bad":{}}
+rows 700 no fonts no scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 839 no fonts no scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 840 no fonts no scripts {"labels":98,"rows":28,"scrolls":2,"least":8,"bad":{}}
+rows 1024 no fonts no scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+rows 1280 no fonts no scripts {"labels":98,"rows":28,"scrolls":0,"least":8,"bad":{}}
+wheel and press index [["245/245",true,"pressed true","true solid 3px 2px"]]
+wheel and press sliders [["139/139",true,"pressed true","true solid 3px 2px"]]
+wheel and press buttons [["108/108",true,"pressed true","true solid 3px 2px"],["112/112",true,"pressed true","true solid 3px 2px"],["0/0",true,"pressed true","true solid 3px 2px"]]
+wheel and press button-groups [["108/108",true,"pressed true","true solid 3px 2px"],["112/112",true,"pressed true","true solid 3px 2px"],["0/0",true,"pressed true","true solid 3px 2px"]]
+wheel and press icon-buttons [["138/138",true,"pressed true","true solid 3px 2px"],["112/112",true,"pressed true","true solid 3px 2px"],["0/0",true,"pressed true","true solid 3px 2px"],["0/0",true,"pressed true","true solid 3px 2px"]]
+wheel and press split-button [["108/108",true,"pressed true","true solid 3px 2px"],["112/112",true,"pressed true","true solid 3px 2px"],["0/0",true,"pressed true","true solid 3px 2px"]]
+CP6 360 {"rest":[],"hosts":30,"silent":["Floating action buttons (FABs) mx-fab button 4/4"],"after":[]}
+CP6 1280 {"rest":[],"hosts":30,"silent":["Floating action buttons (FABs) mx-fab button 4/4"],"after":[]}

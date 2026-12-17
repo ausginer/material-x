@@ -1,0 +1,7 @@
+/* The boxes of the Tabs tile's first tab, with and without the fonts' host. */
+const [W]=process.argv.slice(2) as [string];
+const { serveSite } = await import(W + '/packages/site/tests/support/serve.ts');const { launchBrowser, DIST, ENGINE } = await import(W + '/packages/site/tests/support/site.ts');
+const b=await launchBrowser();const s=await serveSite(DIST);
+for(const net of [true,false])for(const w of [360,1280]){const c=await b.newContext({viewport:{width:w,height:900},deviceScaleFactor:1});const p=await c.newPage();if(!net)await c.route(({origin}:URL)=>origin!==new URL(s.url).origin,(r:any)=>r.abort());await p.goto(s.url+'components/');await p.waitForFunction(()=>customElements.get('mx-tabs'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(200);
+console.log(ENGINE,w,net?'fonts':'no fonts',JSON.stringify(await p.evaluate(()=>{const t=document.querySelector('.tile-preview mx-tab')!;const g=document.createRange();g.selectNodeContents(t);const q=g.getBoundingClientRect();const r:any[]=[['text',+q.left.toFixed(1),+q.right.toFixed(1),+q.width.toFixed(2)]];const walk=(e:Element)=>{const k=e.getBoundingClientRect();const o=getComputedStyle(e);r.push([e.localName+'.'+e.className,+k.left.toFixed(1),+k.right.toFixed(1),'scroll '+e.scrollWidth,'client '+e.clientWidth,o.overflowX,o.display]);for(const x of e.shadowRoot?.children??e.children)walk(x)};walk(t);return r.filter(x=>!/style|link|template/.test(x[0]))})));await c.close()}
+await b.close();await s.close();

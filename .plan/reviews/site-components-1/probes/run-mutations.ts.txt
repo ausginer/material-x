@@ -1,0 +1,21 @@
+
+import { execFile, execFileSync } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import { MUTATIONS } from '<scratch>/wmut.ts';
+const W='<worktree>';
+const spec=JSON.parse(await readFile(process.argv[2]!,'utf8')) as {name:string;from:string[];edits:[string,string,string][];reverts:string[];files:string[];filter?:string;core?:boolean};
+const picked=MUTATIONS.filter(m=>spec.from.includes(m.name));
+if(picked.length!==spec.from.length)throw new Error('missing '+spec.from.filter(n=>!picked.some(m=>m.name===n)));
+const edits=[...picked.flatMap(m=>m.edits.map(([f,a,b])=>['packages/site/'+f,a,b] as const)),...spec.edits];
+const reverts=[...picked.flatMap(m=>m.revert?[m.revert]:[]),...spec.reverts];
+const originals=new Map<string,string>();
+const git=(c:string,r:boolean)=>execFileSync('bash',['-euo','pipefail','-c','git diff "$1^" "$1" -- packages/material-x/src | git apply $2 -','bash',c,r?'-R':''],{cwd:W});
+const sh=(c:string,cwd=W)=>new Promise<string>(r=>execFile('bash',['-c',c],{cwd,maxBuffer:1e9,env:{...process.env,NO_COLOR:'1',MX_TEST_ENGINES:'chromium,firefox,webkit',MX_STAR_COUNT:''}},(e,o,s)=>r((e?'exit '+(e as any).code:'exit 0')+'\n'+o+'\n'+s)));
+const done:string[]=[];let out='';
+try{for(const c of reverts){git(c,true);done.push(c)}
+ for(const [f,a,b] of edits){const p=W+'/'+f;const t=await readFile(p,'utf8');if(!originals.has(p))originals.set(p,t);if(t.split(a).length!==2)throw new Error('not once in '+f+': '+a.slice(0,80));await writeFile(p,t.replace(a,()=>b))}
+ if(spec.core)out+=await sh('aube exec just build',W+'/packages/core');
+ out+=await sh("aube exec -- vitest run --project rows/site --project rows/site/firefox --project rows/site/webkit "+spec.files.join(' ')+(spec.filter?" -t '"+spec.filter+"'":''));
+}finally{for(const [p,t] of originals)await writeFile(p,t);for(const c of done.reverse())git(c,false);if(spec.core)await sh('aube exec just build',W+'/packages/core')}
+await writeFile('<scratch>/mut-'+spec.name+'.txt',out);
+console.log(execFileSync('git',['status','--short'],{cwd:W,encoding:'utf8'})||'tree clean');

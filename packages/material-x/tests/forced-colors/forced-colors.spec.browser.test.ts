@@ -271,97 +271,109 @@ function fill(container: string, content: string): readonly string[] {
   ];
 }
 
-describe.skipIf(
-  server.browser === 'webkit' || server.provider !== 'playwright',
-)('forced colors', () => {
-  afterEach(async () => {
-    await commands.emulateForcedColors(false);
-  });
+describe.skipIf(server.browser === 'webkit')(
+  'forced colors',
+  { tags: ['playwright'] },
+  () => {
+    describe('a container (RD-123 property 3)', () => {
+      describe.each(CONTAINERS)('$name', (testCase) => {
+        it('should have a 1px CanvasText edge', async () => {
+          const { part } = await mountCase(testCase);
+          await force(part);
 
-  describe('a container (RD-123 property 3)', () => {
-    describe.each(CONTAINERS)('$name', (testCase) => {
-      it('should have a 1px CanvasText edge', async () => {
+          expect(readEdge(part)).toEqual(edge('CanvasText'));
+        });
+
+        it('should keep its box', async () => {
+          const { part, box } = await mountCase(testCase);
+          await force(part);
+
+          expect(part.getBoundingClientRect().toJSON()).toEqual(box.toJSON());
+        });
+      });
+
+      it.each(DISABLED_CONTAINERS)(
+        'should give the disabled $name a 1px GrayText edge',
+        async (testCase) => {
+          const { part } = await mountCase(testCase);
+          await force(part);
+
+          expect(readEdge(part)).toEqual(edge('GrayText'));
+        },
+      );
+
+      it.each(NO_CONTAINER)('should give $name no edge', async (testCase) => {
         const { part } = await mountCase(testCase);
         await force(part);
 
-        expect(readEdge(part)).toEqual(edge('CanvasText'));
-      });
-
-      it('should keep its box', async () => {
-        const { part, box } = await mountCase(testCase);
-        await force(part);
-
-        expect(part.getBoundingClientRect().toJSON()).toEqual(box.toJSON());
+        expect(getComputedStyle(part).outlineStyle).toBe('none');
       });
     });
 
-    it.each(DISABLED_CONTAINERS)(
-      'should give the disabled $name a 1px GrayText edge',
-      async (testCase) => {
-        const { part } = await mountCase(testCase);
-        await force(part);
+    describe('a selected state (RD-123 property 4)', () => {
+      it.each(SELECTED)(
+        'should fill $name with Highlight and draw its content in HighlightText',
+        async (testCase) => {
+          const { part } = await mountCase(testCase);
+          await force(part);
 
-        expect(readEdge(part)).toEqual(edge('GrayText'));
-      },
-    );
+          expect(readFill(part)).toEqual(fill('Highlight', 'HighlightText'));
+        },
+      );
 
-    it.each(NO_CONTAINER)('should give $name no edge', async (testCase) => {
-      const { part } = await mountCase(testCase);
-      await force(part);
+      it.each([
+        ['checked', 'HighlightText'],
+        ['checked disabled', 'Canvas'],
+      ])(
+        'should draw the icon of a %s mx-switch-icon-button in %s',
+        async (attributes, color) => {
+          const element = await mount(
+            `<mx-switch-icon-button ${attributes} aria-label="Check">${ICON}</mx-switch-icon-button>`,
+          );
+          const icon = element.firstElementChild as HTMLElement;
+          await force(icon);
 
-      expect(getComputedStyle(part).outlineStyle).toBe('none');
+          expect(getComputedStyle(icon).color).toBe(
+            resolveComputed('color', color),
+          );
+        },
+      );
+
+      it.each(DISABLED_SELECTED)(
+        'should fill the disabled $name with GrayText and draw its content in Canvas',
+        async (testCase) => {
+          const { part } = await mountCase(testCase);
+          await force(part);
+
+          expect(readFill(part)).toEqual(fill('GrayText', 'Canvas'));
+        },
+      );
     });
-  });
 
-  describe('a selected state (RD-123 property 4)', () => {
-    it.each(SELECTED)(
-      'should fill $name with Highlight and draw its content in HighlightText',
-      async (testCase) => {
-        const { part } = await mountCase(testCase);
-        await force(part);
+    describe('a selected state of a list item, a navigation item and a checkbox (RD-123 property 4)', () => {
+      it.each([
+        ['mx-list-button-item', ''],
+        ['mx-list-link-item', 'href="#x"'],
+      ])(
+        'should fill a selected %s with Highlight under a HighlightText label',
+        async (tag, attributes) => {
+          const list = await mount(
+            `<mx-list><${tag} ${attributes} selected>Item</${tag}></mx-list>`,
+          );
+          const item = list.firstElementChild!;
+          const part = host(item);
+          await force(part);
 
-        expect(readFill(part)).toEqual(fill('Highlight', 'HighlightText'));
-      },
-    );
+          expect([
+            getComputedStyle(part).backgroundColor,
+            getComputedStyle(item.shadowRoot!.querySelector('.label')!).color,
+          ]).toEqual(fill('Highlight', 'HighlightText'));
+        },
+      );
 
-    it.each([
-      ['checked', 'HighlightText'],
-      ['checked disabled', 'Canvas'],
-    ])(
-      'should draw the icon of a %s mx-switch-icon-button in %s',
-      async (attributes, color) => {
-        const element = await mount(
-          `<mx-switch-icon-button ${attributes} aria-label="Check">${ICON}</mx-switch-icon-button>`,
-        );
-        const icon = element.firstElementChild as HTMLElement;
-        await force(icon);
-
-        expect(getComputedStyle(icon).color).toBe(
-          resolveComputed('color', color),
-        );
-      },
-    );
-
-    it.each(DISABLED_SELECTED)(
-      'should fill the disabled $name with GrayText and draw its content in Canvas',
-      async (testCase) => {
-        const { part } = await mountCase(testCase);
-        await force(part);
-
-        expect(readFill(part)).toEqual(fill('GrayText', 'Canvas'));
-      },
-    );
-  });
-
-  describe('a selected state of a list item, a navigation item and a checkbox (RD-123 property 4)', () => {
-    it.each([
-      ['mx-list-button-item', ''],
-      ['mx-list-link-item', 'href="#x"'],
-    ])(
-      'should fill a selected %s with Highlight under a HighlightText label',
-      async (tag, attributes) => {
+      it('should fill a disabled selected mx-list-button-item with GrayText under a Canvas label', async () => {
         const list = await mount(
-          `<mx-list><${tag} ${attributes} selected>Item</${tag}></mx-list>`,
+          '<mx-list><mx-list-button-item selected disabled>Item</mx-list-button-item></mx-list>',
         );
         const item = list.firstElementChild!;
         const part = host(item);
@@ -370,804 +382,798 @@ describe.skipIf(
         expect([
           getComputedStyle(part).backgroundColor,
           getComputedStyle(item.shadowRoot!.querySelector('.label')!).color,
-        ]).toEqual(fill('Highlight', 'HighlightText'));
-      },
-    );
+        ]).toEqual(fill('GrayText', 'Canvas'));
+      });
 
-    it('should fill a disabled selected mx-list-button-item with GrayText under a Canvas label', async () => {
-      const list = await mount(
-        '<mx-list><mx-list-button-item selected disabled>Item</mx-list-button-item></mx-list>',
-      );
-      const item = list.firstElementChild!;
-      const part = host(item);
-      await force(part);
+      function readOptionFill(option: HTMLElement): readonly string[] {
+        return [
+          getComputedStyle(option).backgroundColor,
+          getComputedStyle(option.shadowRoot!.querySelector('.label')!).color,
+        ];
+      }
 
-      expect([
-        getComputedStyle(part).backgroundColor,
-        getComputedStyle(item.shadowRoot!.querySelector('.label')!).color,
-      ]).toEqual(fill('GrayText', 'Canvas'));
-    });
-
-    function readOptionFill(option: HTMLElement): readonly string[] {
-      return [
-        getComputedStyle(option).backgroundColor,
-        getComputedStyle(option.shadowRoot!.querySelector('.label')!).color,
-      ];
-    }
-
-    it('should fill a selected mx-option with Highlight under a HighlightText label', async () => {
-      const select = await mount(
-        '<mx-select value="b"><mx-option value="a">Apple</mx-option><mx-option value="b">Banana</mx-option></mx-select>',
-      );
-      const option = select.lastElementChild as HTMLElement;
-      await force(option);
-
-      expect(readOptionFill(option)).toEqual(
-        fill('Highlight', 'HighlightText'),
-      );
-    });
-
-    it('should fill a disabled selected mx-option with GrayText under a Canvas label', async () => {
-      const select = await mount(
-        '<mx-select value="b"><mx-option value="a">Apple</mx-option><mx-option value="b" disabled>Banana</mx-option></mx-select>',
-      );
-      const option = select.lastElementChild as HTMLElement;
-      await force(option);
-
-      expect(readOptionFill(option)).toEqual(fill('GrayText', 'Canvas'));
-    });
-
-    it.each(['', 'layout="horizontal"'])(
-      "should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar %s",
-      async (layout) => {
-        const bar = await mount(
-          `<mx-navigation-bar ${layout} aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon>Home</mx-navigation-item></mx-navigation-bar>`,
+      it('should fill a selected mx-option with Highlight under a HighlightText label', async () => {
+        const select = await mount(
+          '<mx-select value="b"><mx-option value="a">Apple</mx-option><mx-option value="b">Banana</mx-option></mx-select>',
         );
-        const item = bar.firstElementChild!;
-        const indicator =
-          item.shadowRoot!.querySelector<HTMLElement>('.indicator')!;
-        await force(indicator);
+        const option = select.lastElementChild as HTMLElement;
+        await force(option);
 
-        expect([
-          getComputedStyle(indicator, '::before').backgroundColor,
-          getComputedStyle(item.querySelector('mx-icon')!).color,
-        ]).toEqual(fill('Highlight', 'HighlightText'));
-      },
-    );
+        expect(readOptionFill(option)).toEqual(
+          fill('Highlight', 'HighlightText'),
+        );
+      });
 
-    // `RD-123` property 11: the rail's items are navigation items, vertical in
-    // a collapsed rail and horizontal in an expanded one.
-    it.each([
-      ['', 'vertical'],
-      ['expanded', 'horizontal'],
-    ])(
-      "should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail %s",
-      async (expanded, layout) => {
+      it('should fill a disabled selected mx-option with GrayText under a Canvas label', async () => {
+        const select = await mount(
+          '<mx-select value="b"><mx-option value="a">Apple</mx-option><mx-option value="b" disabled>Banana</mx-option></mx-select>',
+        );
+        const option = select.lastElementChild as HTMLElement;
+        await force(option);
+
+        expect(readOptionFill(option)).toEqual(fill('GrayText', 'Canvas'));
+      });
+
+      it.each(['', 'layout="horizontal"'])(
+        "should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a bar %s",
+        async (layout) => {
+          const bar = await mount(
+            `<mx-navigation-bar ${layout} aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon>Home</mx-navigation-item></mx-navigation-bar>`,
+          );
+          const item = bar.firstElementChild!;
+          const indicator =
+            item.shadowRoot!.querySelector<HTMLElement>('.indicator')!;
+          await force(indicator);
+
+          expect([
+            getComputedStyle(indicator, '::before').backgroundColor,
+            getComputedStyle(item.querySelector('mx-icon')!).color,
+          ]).toEqual(fill('Highlight', 'HighlightText'));
+        },
+      );
+
+      // `RD-123` property 11: the rail's items are navigation items, vertical in
+      // a collapsed rail and horizontal in an expanded one.
+      it.each([
+        ['', 'vertical'],
+        ['expanded', 'horizontal'],
+      ])(
+        "should fill a selected mx-navigation-item's indicator with Highlight under a HighlightText icon, in a rail %s",
+        async (expanded, layout) => {
+          const rail = await mount(
+            `<mx-navigation-rail ${expanded} aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon>Home</mx-navigation-item></mx-navigation-rail>`,
+          );
+          const item = rail.querySelector('mx-navigation-item')!;
+          const indicator =
+            item.shadowRoot!.querySelector<HTMLElement>('.indicator')!;
+          await force(indicator);
+
+          expect([
+            item.matches(':state(layout-horizontal)')
+              ? 'horizontal'
+              : 'vertical',
+            getComputedStyle(indicator, '::before').backgroundColor,
+            getComputedStyle(item.querySelector('mx-icon')!).color,
+          ]).toEqual([layout, ...fill('Highlight', 'HighlightText')]);
+        },
+      );
+
+      it('should draw the label of a selected mx-navigation-item in HighlightText, in an expanded rail', async () => {
         const rail = await mount(
-          `<mx-navigation-rail ${expanded} aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon>Home</mx-navigation-item></mx-navigation-rail>`,
+          '<mx-navigation-rail expanded aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon>Home</mx-navigation-item></mx-navigation-rail>',
         );
         const item = rail.querySelector('mx-navigation-item')!;
-        const indicator =
-          item.shadowRoot!.querySelector<HTMLElement>('.indicator')!;
-        await force(indicator);
+        const label = item.shadowRoot!.querySelector<HTMLElement>('.label')!;
+        await force(label);
 
-        expect([
-          item.matches(':state(layout-horizontal)') ? 'horizontal' : 'vertical',
-          getComputedStyle(indicator, '::before').backgroundColor,
-          getComputedStyle(item.querySelector('mx-icon')!).color,
-        ]).toEqual([layout, ...fill('Highlight', 'HighlightText')]);
-      },
-    );
-
-    it('should draw the label of a selected mx-navigation-item in HighlightText, in an expanded rail', async () => {
-      const rail = await mount(
-        '<mx-navigation-rail expanded aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon>Home</mx-navigation-item></mx-navigation-rail>',
-      );
-      const item = rail.querySelector('mx-navigation-item')!;
-      const label = item.shadowRoot!.querySelector<HTMLElement>('.label')!;
-      await force(label);
-
-      expect(getComputedStyle(label).color).toBe(
-        resolveComputed('color', 'HighlightText'),
-      );
-    });
-
-    function readBox(checkbox: Element): readonly string[] {
-      return [
-        getComputedStyle(checkbox, '::after').backgroundColor,
-        getComputedStyle(checkbox.shadowRoot!.querySelector('.icon')!).color,
-      ];
-    }
-
-    it.each(['checked', 'indeterminate'])(
-      'should fill a %s mx-checkbox with Highlight under a HighlightText mark',
-      async (state) => {
-        const checkbox = await mount(
-          `<mx-checkbox ${state} aria-label="Agree"></mx-checkbox>`,
-        );
-        await force(checkbox);
-
-        expect(readBox(checkbox)).toEqual(fill('Highlight', 'HighlightText'));
-      },
-    );
-
-    // The mark is an `mx-icon`, a block whose ligature is forced text. Without
-    // its `forced-color-adjust: none`, Chromium paints a Canvas backplate over
-    // the whole box, and Firefox draws it over two thirds of the box (72 and
-    // 108 of about 310 pixels). The computed colors show neither.
-    it.each(['checked', 'indeterminate'])(
-      'should paint the %s box',
-      async (state) => {
-        const checkbox = await mount(
-          `<mx-checkbox ${state} aria-label="Agree"></mx-checkbox>`,
-        );
-        await force(checkbox);
-        const { data } = await capture(checkbox.parentElement!);
-        let painted = 0;
-
-        for (let i = 0; i < data.length; i += 4) {
-          if (data[i] !== 255 || data[i + 1] !== 255 || data[i + 2] !== 255) {
-            painted += 1;
-          }
-        }
-
-        // Half of the 18px box, which the white page doesn't paint.
-        expect(painted).toBeGreaterThan(162);
-      },
-    );
-
-    // Chromium paints a Canvas backplate behind the text of a block whose
-    // `forced-color-adjust` is `auto`, and HighlightText vanishes on it.
-    // Firefox paints none. The computed colors don't show it.
-    it('should draw a block assigned to a selected list item on the fill, with no backplate', async () => {
-      const list = await mount(
-        '<mx-list><mx-list-button-item selected><div>Item</div></mx-list-button-item></mx-list>',
-      );
-      const label = list.querySelector('div')!;
-      await force(host(list.firstElementChild!));
-      const { data, width, height } = await capture(label);
-      const box = label.getBoundingClientRect();
-      const range = document.createRange();
-      range.selectNodeContents(label);
-      const text = range.getBoundingClientRect();
-      const scaleX = width / box.width;
-      const scaleY = height / box.height;
-      let white = 0;
-      let area = 0;
-
-      // The pixels of the text's own box: its glyphs alone are HighlightText,
-      // where a backplate covers it all.
-      for (
-        let y = Math.ceil((text.top - box.top) * scaleY);
-        y < Math.floor((text.bottom - box.top) * scaleY);
-        y += 1
-      ) {
-        for (
-          let x = Math.ceil((text.left - box.left) * scaleX);
-          x < Math.floor((text.right - box.left) * scaleX);
-          x += 1
-        ) {
-          const i = (y * width + x) * 4;
-          area += 1;
-
-          if (data[i]! > 240 && data[i + 1]! > 240 && data[i + 2]! > 240) {
-            white += 1;
-          }
-        }
-      }
-
-      expect([white > 0, white / area < 0.5]).toEqual([true, true]);
-    });
-
-    it('should fill a disabled checked mx-checkbox with GrayText under a Canvas mark', async () => {
-      const checkbox = await mount(
-        '<mx-checkbox checked disabled aria-label="Agree"></mx-checkbox>',
-      );
-      await force(checkbox);
-
-      expect([
-        ...readBox(checkbox),
-        getComputedStyle(checkbox).opacity,
-      ]).toEqual([...fill('GrayText', 'Canvas'), '1']);
-    });
-
-    it('should give an unchecked mx-checkbox a CanvasText edge', async () => {
-      const checkbox = await mount(
-        '<mx-checkbox aria-label="Agree"></mx-checkbox>',
-      );
-      await force(checkbox);
-
-      expect(getComputedStyle(checkbox, '::after').borderTopColor).toBe(
-        resolveComputed('color', 'CanvasText'),
-      );
-    });
-  });
-
-  describe('an element assigned to a selected part (RD-127)', () => {
-    const AUTHOR = 'style="color: rgb(200, 0, 0)"';
-
-    /**
-     * A theme whose every color role is green. In the emulated palettes,
-     * `HighlightText` and `Canvas` are both white, as the package's `on-primary`
-     * is by default, so the theme keeps a row from passing because the
-     * package's own color for an assigned element equals the system color.
-     */
-    const THEME = [
-      '--md-sys-color-error',
-      '--md-sys-color-inverse-on-surface',
-      '--md-sys-color-inverse-surface',
-      '--md-sys-color-on-error-container',
-      '--md-sys-color-on-primary',
-      '--md-sys-color-on-primary-container',
-      '--md-sys-color-on-secondary',
-      '--md-sys-color-on-secondary-container',
-      '--md-sys-color-on-surface',
-      '--md-sys-color-on-surface-variant',
-      '--md-sys-color-on-tertiary',
-      '--md-sys-color-on-tertiary-container',
-      '--md-sys-color-outline',
-      '--md-sys-color-outline-variant',
-      '--md-sys-color-primary',
-      '--md-sys-color-primary-container',
-      '--md-sys-color-secondary',
-      '--md-sys-color-secondary-container',
-      '--md-sys-color-surface',
-      '--md-sys-color-surface-container',
-      '--md-sys-color-surface-container-highest',
-      '--md-sys-color-surface-container-low',
-      '--md-sys-color-tertiary',
-      '--md-sys-color-tertiary-container',
-    ]
-      .map((role) => `${role}: rgb(0, 128, 0)`)
-      .join('; ');
-
-    const themed = (html: string) => `<div style="${THEME}">${html}</div>`;
-
-    type Assigned = Readonly<{
-      name: string;
-      html: string;
-      /** The assigned element, from the fixture's first element. */
-      get(element: HTMLElement): HTMLElement;
-    }>;
-
-    const first = (element: HTMLElement) =>
-      element.querySelector<HTMLElement>('[data-assigned]')!;
-
-    /**
-     * Each part of property 1, holding an element assigned to one of its slots.
-     * `author` is the attribute that colors the element, or `''` for an element
-     * that only inherits, or that the package colors, such as an `mx-icon`.
-     */
-    function assigned(state: string, author: string): readonly Assigned[] {
-      const checked = state.replace('selected', 'checked');
-      const disabled = state.includes('disabled') ? ' disabled' : '';
-      const span = `<span data-assigned ${author}>Go</span>`;
-      const icon = (slot: string) =>
-        `<mx-icon data-assigned ${slot} aria-hidden="true" ${author}>check</mx-icon>`;
-
-      return [
-        {
-          name: "mx-switch-button's label",
-          html: `<mx-switch-button ${checked}>${span}</mx-switch-button>`,
-          get: first,
-        },
-        {
-          name: "mx-switch-button's icon",
-          html: `<mx-switch-button ${checked}>${icon('slot="icon"')}Go</mx-switch-button>`,
-          get: first,
-        },
-        {
-          name: "mx-switch-icon-button's icon",
-          html: `<mx-switch-icon-button ${checked} aria-label="Check">${icon('')}</mx-switch-icon-button>`,
-          get: first,
-        },
-        {
-          name: "mx-connected-button-group's button's label",
-          html: `<mx-connected-button-group aria-label="View"><mx-switch-button value="a" ${checked}>${span}</mx-switch-button><mx-switch-button value="b">B</mx-switch-button></mx-connected-button-group>`,
-          get: first,
-        },
-        {
-          name: "mx-list-button-item's label",
-          html: `<mx-list><mx-list-button-item ${state}>${span}</mx-list-button-item></mx-list>`,
-          get: first,
-        },
-        {
-          name: "mx-list-button-item's lead icon",
-          html: `<mx-list><mx-list-button-item ${state}>${icon('slot="lead"')}Go</mx-list-button-item></mx-list>`,
-          get: first,
-        },
-        {
-          name: "mx-list-button-item's trail icon",
-          html: `<mx-list><mx-list-button-item ${state}>Go${icon('slot="trail"')}</mx-list-button-item></mx-list>`,
-          get: first,
-        },
-        {
-          name: "mx-list-link-item's label",
-          html: `<mx-list><mx-list-link-item href="#x" ${state}>${span}</mx-list-link-item></mx-list>`,
-          get: first,
-        },
-        {
-          name: "mx-list-link-item's lead icon",
-          html: `<mx-list><mx-list-link-item href="#x" ${state}>${icon('slot="lead"')}Go</mx-list-link-item></mx-list>`,
-          get: first,
-        },
-        ...[
-          ['label', span],
-          ['lead icon', `${icon('slot="lead"')}Go`],
-        ].map(([part, content]) => ({
-          name: `mx-option's ${part}`,
-          html: `<mx-select${state.includes('selected') ? ' value="b"' : ''}><mx-option value="a">A</mx-option><mx-option value="b"${disabled}>${content}</mx-option></mx-select>`,
-          get: first,
-        })),
-      ];
-    }
-
-    function navigation(author: string): readonly Assigned[] {
-      const icon = `<mx-icon data-assigned slot="icon" aria-hidden="true" ${author}>check</mx-icon>`;
-
-      return [
-        {
-          name: "mx-navigation-item's icon in a rail",
-          html: `<mx-navigation-rail aria-label="Main"><mx-navigation-item href="#a" selected>${icon}Home</mx-navigation-item></mx-navigation-rail>`,
-          get: first,
-        },
-        {
-          name: "mx-navigation-item's icon",
-          html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected>${icon}Home</mx-navigation-item></mx-navigation-bar>`,
-          get: first,
-        },
-        {
-          name: "horizontal mx-navigation-item's label",
-          html: `<mx-navigation-bar layout="horizontal" aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon><span data-assigned ${author}>Home</span></mx-navigation-item></mx-navigation-bar>`,
-          get: first,
-        },
-      ];
-    }
-
-    async function readAssigned({ html, get }: Assigned): Promise<string> {
-      const element = get(await mount(themed(html)));
-      await force(element);
-      // The element inherits from its slot, whose part may transition color.
-      await force(element.assignedSlot!);
-
-      return getComputedStyle(element).color;
-    }
-
-    it.each([...assigned('selected', ''), ...navigation('')])(
-      'should draw an element assigned to a selected $name, which the author does not color, in HighlightText',
-      async (testCase) => {
-        expect(await readAssigned(testCase)).toBe(
+        expect(getComputedStyle(label).color).toBe(
           resolveComputed('color', 'HighlightText'),
         );
-      },
-    );
+      });
 
-    it.each(assigned('selected disabled', ''))(
-      'should draw an element assigned to a disabled selected $name, which the author does not color, in Canvas',
-      async (testCase) => {
-        expect(await readAssigned(testCase)).toBe(
-          resolveComputed('color', 'Canvas'),
-        );
-      },
-    );
-
-    // A row that passes at `9a0357551` too: the engines force the author's
-    // color where the part keeps `auto`.
-    it.each(assigned('', AUTHOR))(
-      'should force the color of an element that the author colors, assigned to an unselected $name',
-      async (testCase) => {
-        expect(await readAssigned(testCase)).not.toBe('rgb(200, 0, 0)');
-      },
-    );
-
-    it('should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText', async () => {
-      const list = await mount(
-        themed(
-          '<mx-list><mx-list-button-item selected><span slot="lead" data-avatar>A</span>Item</mx-list-button-item></mx-list>',
-        ),
-      );
-      const avatar = list.querySelector<HTMLElement>('[data-avatar]')!;
-      await force(avatar);
-
-      expect([
-        getComputedStyle(avatar).backgroundColor,
-        getComputedStyle(avatar).color,
-      ]).toEqual(fill('Canvas', 'CanvasText'));
-    });
-
-    it.each([
-      {
-        name: 'a checked mx-switch-button',
-        html: '<mx-switch-button checked><img alt="" width="18" height="18">Go</mx-switch-button>',
-      },
-      {
-        name: 'a selected list item',
-        html: '<mx-list><mx-list-button-item selected><img slot="lead" data-image alt="" width="40" height="40">Item</mx-list-button-item></mx-list>',
-      },
-      {
-        name: "a selected mx-navigation-item's icon",
-        html: '<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected><img slot="icon" alt="" width="24" height="24">Home</mx-navigation-item></mx-navigation-bar>',
-      },
-      {
-        name: 'a selected mx-option',
-        html: '<mx-select value="a"><mx-option value="a"><img slot="lead" alt="" width="24" height="24">Apple</mx-option></mx-select>',
-      },
-    ])(
-      'should keep the forcing on an image assigned to $name',
-      async ({ html }) => {
-        const element = await mount(html);
-        const image = element.querySelector('img')!;
-        await force(image);
-
-        expect(getComputedStyle(image).forcedColorAdjust).toBe('auto');
-      },
-    );
-  });
-
-  describe('a disabled item of a menu or a select (RD-123 property 5)', () => {
-    it('should draw a disabled mx-menu-item in GrayText', async () => {
-      const menu = await mount(
-        '<mx-menu><mx-menu-item disabled>Cut</mx-menu-item></mx-menu>',
-      );
-      const item = menu.firstElementChild as HTMLElement;
-      await force(item);
-
-      expect(getComputedStyle(item).color).toBe(
-        resolveComputed('color', 'GrayText'),
-      );
-    });
-
-    it('should draw a disabled mx-option in GrayText', async () => {
-      const select = await mount(
-        '<mx-select><mx-option>Apple</mx-option><mx-option disabled>Banana</mx-option></mx-select>',
-      );
-      const option = select.lastElementChild as HTMLElement;
-      await force(option);
-
-      expect(getComputedStyle(option).color).toBe(
-        resolveComputed('color', 'GrayText'),
-      );
-    });
-  });
-
-  describe('a disabled field (RD-123 properties 2 and 5)', () => {
-    /** The shadow parts that draw a field's content. */
-    const CONTENT = [
-      'input',
-      'label',
-      'prefix',
-      'suffix',
-      'lead',
-      'trail',
-      'support',
-      'counter',
-    ];
-
-    it.each([
-      ['mx-text-field', ''],
-      ['mx-text-field', 'outlined'],
-      ['mx-multiline-text-field', ''],
-      ['mx-multiline-text-field', 'outlined'],
-      ['mx-select', ''],
-      ['mx-select', 'outlined'],
-    ])(
-      'should draw the content of a disabled %s %s in opaque GrayText',
-      async (tag, variant) => {
-        const slots =
-          tag === 'mx-select'
-            ? '<mx-option>Apple</mx-option>'
-            : '<span slot="prefix">$</span><span slot="suffix">kg</span><span slot="counter">0/9</span>';
-        const field = await mount(
-          `<${tag} ${variant} disabled><mx-icon slot="lead" aria-hidden="true">check</mx-icon><span slot="label">Name</span><mx-icon slot="trail" aria-hidden="true">check</mx-icon><span slot="support">Support</span>${slots}</${tag}>`,
-        );
-        const parts = CONTENT.flatMap((name) => {
-          const part = field.shadowRoot!.querySelector<HTMLElement>(`.${name}`);
-
-          return part ? [{ name, part }] : [];
-        });
-        await force(parts[0]!.part);
-        const grayText = resolveComputed('color', 'GrayText');
-
-        expect(
-          parts.map(({ name, part }) => {
-            const style = getComputedStyle(part);
-
-            return [name, style.opacity, style.color];
-          }),
-        ).toEqual(parts.map(({ name }) => [name, '1', grayText]));
-      },
-    );
-
-    it.each([
-      ['mx-text-field', ''],
-      ['mx-text-field', 'outlined'],
-      ['mx-multiline-text-field', ''],
-      ['mx-multiline-text-field', 'outlined'],
-      ['mx-select', ''],
-      ['mx-select', 'outlined'],
-    ])(
-      'should draw the edge of a disabled %s %s in GrayText',
-      async (tag, variant) => {
-        const field = await mount(
-          `<${tag} ${variant} disabled><span slot="label">Name</span>${tag === 'mx-select' ? '<mx-option>Apple</mx-option>' : ''}</${tag}>`,
-        );
-        const container =
-          field.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!;
-        // The filled field's indicator is the container's bottom border. The
-        // outline is drawn by the container's three children, the notch's
-        // sides and the notch, each with a bottom border.
-        const edges = variant ? [...container.children] : [container];
-        await force(container);
-        const grayText = resolveComputed('color', 'GrayText');
-
-        expect(
-          edges.map((edge) => getComputedStyle(edge).borderBottomColor),
-        ).toEqual(edges.map(() => grayText));
-      },
-    );
-  });
-
-  describe('an error field (RD-123 property 6)', () => {
-    type FieldState =
-      | 'rest'
-      | 'focused'
-      | 'disabled'
-      | 'error'
-      | 'error, focused';
-
-    /** The edge's style and width: the outline's start, or the filled field's indicator. */
-    function readFieldEdge(field: HTMLElement): readonly string[] {
-      const container =
-        field.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!;
-
-      if (field.hasAttribute('outlined')) {
-        const style = getComputedStyle(container.firstElementChild!);
-
-        return [style.borderTopStyle, style.borderTopWidth];
+      function readBox(checkbox: Element): readonly string[] {
+        return [
+          getComputedStyle(checkbox, '::after').backgroundColor,
+          getComputedStyle(checkbox.shadowRoot!.querySelector('.icon')!).color,
+        ];
       }
 
-      const style = getComputedStyle(container);
-
-      return [style.borderBottomStyle, style.borderBottomWidth];
-    }
-
-    const FIELDS = [
-      ['mx-text-field', ''],
-      ['mx-text-field', 'outlined'],
-      ['mx-multiline-text-field', ''],
-      ['mx-multiline-text-field', 'outlined'],
-      ['mx-select', ''],
-      ['mx-select', 'outlined'],
-    ] as const;
-
-    async function readState(
-      tag: string,
-      variant: string,
-      state: FieldState,
-    ): Promise<Readonly<{ edge: readonly string[]; box: unknown }>> {
-      const attributes = [
-        variant,
-        state.startsWith('error') ? 'error' : '',
-        state === 'disabled' ? 'disabled' : '',
-      ].join(' ');
-      const field = await mount(
-        `<${tag} ${attributes}><span slot="label">Name</span>${tag === 'mx-select' ? '<mx-option>Apple</mx-option>' : ''}</${tag}>`,
-      );
-
-      if (state.endsWith('focused')) {
-        field.focus();
-      }
-
-      const container =
-        field.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!;
-      await force(container);
-      const edge = readFieldEdge(field);
-      const box = field.getBoundingClientRect().toJSON() as unknown;
-      field.parentElement!.remove();
-      await commands.emulateForcedColors(false);
-
-      return { edge, box };
-    }
-
-    describe.each(FIELDS)('%s %s', (tag, variant) => {
-      it('should draw the error edge unlike the edge at rest, focused and disabled', async () => {
-        const others = [];
-
-        for (const state of ['rest', 'focused', 'disabled'] as const) {
-          // oxlint-disable-next-line no-await-in-loop -- one emulation at a time
-          others.push((await readState(tag, variant, state)).edge);
-        }
-
-        const { edge } = await readState(tag, variant, 'error');
-
-        expect(others).not.toContainEqual(edge);
-      });
-
-      it('should draw the focused error edge unlike the error edge and the focused one', async () => {
-        const error = (await readState(tag, variant, 'error')).edge;
-        const focused = (await readState(tag, variant, 'focused')).edge;
-        const { edge } = await readState(tag, variant, 'error, focused');
-
-        expect([error, focused]).not.toContainEqual(edge);
-      });
-
-      it("should keep the error field's box", async () => {
-        const rest = (await readState(tag, variant, 'rest')).box;
-        const { box } = await readState(tag, variant, 'error');
-
-        expect(box).toEqual(rest);
-      });
-    });
-
-    it.each(['rest', 'focused'] as const)(
-      'should draw the error edge of mx-checkbox unlike its edge %s',
-      async (state) => {
-        const read = async (attributes: string): Promise<readonly string[]> => {
+      it.each(['checked', 'indeterminate'])(
+        'should fill a %s mx-checkbox with Highlight under a HighlightText mark',
+        async (state) => {
           const checkbox = await mount(
-            `<mx-checkbox ${attributes} aria-label="Agree"></mx-checkbox>`,
+            `<mx-checkbox ${state} aria-label="Agree"></mx-checkbox>`,
           );
+          await force(checkbox);
 
-          if (state === 'focused') {
-            await userEvent.tab();
+          expect(readBox(checkbox)).toEqual(fill('Highlight', 'HighlightText'));
+        },
+      );
+
+      // The mark is an `mx-icon`, a block whose ligature is forced text. Without
+      // its `forced-color-adjust: none`, Chromium paints a Canvas backplate over
+      // the whole box, and Firefox draws it over two thirds of the box (72 and
+      // 108 of about 310 pixels). The computed colors show neither.
+      it.each(['checked', 'indeterminate'])(
+        'should paint the %s box',
+        async (state) => {
+          const checkbox = await mount(
+            `<mx-checkbox ${state} aria-label="Agree"></mx-checkbox>`,
+          );
+          await force(checkbox);
+          const { data } = await capture(checkbox.parentElement!);
+          let painted = 0;
+
+          for (let i = 0; i < data.length; i += 4) {
+            if (data[i] !== 255 || data[i + 1] !== 255 || data[i + 2] !== 255) {
+              painted += 1;
+            }
           }
 
-          await force(checkbox);
-          const style = getComputedStyle(checkbox, '::after');
-          const indicator = getComputedStyle(
-            checkbox.shadowRoot!.querySelector('.indicator')!,
-          );
-          const edge = [
-            style.borderTopStyle,
-            style.borderTopWidth,
-            indicator.outlineStyle,
-          ];
-          checkbox.parentElement!.remove();
-          await commands.emulateForcedColors(false);
-
-          return edge;
-        };
-
-        expect(await read('error')).not.toEqual(await read(''));
-      },
-    );
-  });
-
-  describe('an open select (RD-123 property 7)', () => {
-    async function open(): Promise<readonly HTMLElement[]> {
-      const select = await mount(
-        '<mx-select value="b"><span slot="label">Fruit</span><mx-option value="a">Apple</mx-option><mx-option value="b">Banana</mx-option><mx-option value="c">Cherry</mx-option></mx-select>',
+          // Half of the 18px box, which the white page doesn't paint.
+          expect(painted).toBeGreaterThan(162);
+        },
       );
-      select.focus();
-      await userEvent.keyboard('{Enter}');
-      await nextFrame();
 
-      return [...select.querySelectorAll<HTMLElement>('mx-option')];
-    }
-
-    function readOption(option: HTMLElement): readonly string[] {
-      const style = getComputedStyle(option);
-
-      return [
-        style.backgroundColor,
-        style.outlineStyle,
-        style.outlineWidth,
-        style.outlineColor,
-      ];
-    }
-
-    function focusOutline(): readonly string[] {
-      return ['solid', '3px', resolveComputed('color', 'CanvasText')];
-    }
-
-    it('should fill the selected option that is active and outline it', async () => {
-      const [, banana] = await open();
-      await force(banana!);
-
-      expect(readOption(banana!)).toEqual([
-        resolveComputed('color', 'Highlight'),
-        ...focusOutline(),
-      ]);
-    });
-
-    it('should fill the selected option and outline the active one when they are two', async () => {
-      const [, banana, cherry] = await open();
-      await userEvent.keyboard('{ArrowDown}');
-      await force(banana!);
-
-      expect([readOption(banana!), readOption(cherry!).slice(1)]).toEqual([
-        [
-          resolveComputed('color', 'Highlight'),
-          'none',
-          ...readOption(banana!).slice(2),
-        ],
-        focusOutline(),
-      ]);
-    });
-
-    it("should give the open select's surface a CanvasText edge", async () => {
-      const [banana] = await open();
-      const menu =
-        banana!.parentElement!.shadowRoot!.querySelector<HTMLElement>(
-          '[part=menu]',
-        )!;
-      await force(menu);
-
-      expect(readEdge(menu)).toEqual(edge('CanvasText'));
-    });
-
-    it("should give an open mx-menu's surface a CanvasText edge", async () => {
-      const menu = await mount(
-        '<mx-menu><mx-menu-item>Cut</mx-menu-item></mx-menu>',
-      );
-      menu.showPopover();
-      await force(menu);
-
-      expect(readEdge(menu)).toEqual(edge('CanvasText'));
-    });
-  });
-
-  describe("the select's dropdown arrow (RD-123 property 8)", () => {
-    it.each([
-      ['', 'CanvasText'],
-      ['disabled', 'GrayText'],
-    ])(
-      'should draw the arrow of a select %s in %s',
-      async (attributes, color) => {
-        const select = await mount(
-          `<mx-select ${attributes}><mx-option>Apple</mx-option></mx-select>`,
+      // Chromium paints a Canvas backplate behind the text of a block whose
+      // `forced-color-adjust` is `auto`, and HighlightText vanishes on it.
+      // Firefox paints none. The computed colors don't show it.
+      it('should draw a block assigned to a selected list item on the fill, with no backplate', async () => {
+        const list = await mount(
+          '<mx-list><mx-list-button-item selected><div>Item</div></mx-list-button-item></mx-list>',
         );
-        await force(select);
-        const style = getComputedStyle(select, '::after');
+        const label = list.querySelector('div')!;
+        await force(host(list.firstElementChild!));
+        const { data, width, height } = await capture(label);
+        const box = label.getBoundingClientRect();
+        const range = document.createRange();
+        range.selectNodeContents(label);
+        const text = range.getBoundingClientRect();
+        const scaleX = width / box.width;
+        const scaleY = height / box.height;
+        let white = 0;
+        let area = 0;
 
-        expect([style.backgroundColor, style.opacity]).toEqual([
-          resolveComputed('color', color),
-          '1',
-        ]);
-      },
-    );
-  });
+        // The pixels of the text's own box: its glyphs alone are HighlightText,
+        // where a backplate covers it all.
+        for (
+          let y = Math.ceil((text.top - box.top) * scaleY);
+          y < Math.floor((text.bottom - box.top) * scaleY);
+          y += 1
+        ) {
+          for (
+            let x = Math.ceil((text.left - box.left) * scaleX);
+            x < Math.floor((text.right - box.left) * scaleX);
+            x += 1
+          ) {
+            const i = (y * width + x) * 4;
+            area += 1;
 
-  describe('a sortable list in flight (RD-123 property 9)', () => {
-    async function lift(): Promise<HTMLElement> {
-      const list = await mount(
-        '<mx-sortable-list><mx-list-item>Item 0</mx-list-item><mx-list-item>Item 1</mx-list-item><mx-list-item>Item 2</mx-list-item></mx-sortable-list>',
+            if (data[i]! > 240 && data[i + 1]! > 240 && data[i + 2]! > 240) {
+              white += 1;
+            }
+          }
+        }
+
+        expect([white > 0, white / area < 0.5]).toEqual([true, true]);
+      });
+
+      it('should fill a disabled checked mx-checkbox with GrayText under a Canvas mark', async () => {
+        const checkbox = await mount(
+          '<mx-checkbox checked disabled aria-label="Agree"></mx-checkbox>',
+        );
+        await force(checkbox);
+
+        expect([
+          ...readBox(checkbox),
+          getComputedStyle(checkbox).opacity,
+        ]).toEqual([...fill('GrayText', 'Canvas'), '1']);
+      });
+
+      it('should give an unchecked mx-checkbox a CanvasText edge', async () => {
+        const checkbox = await mount(
+          '<mx-checkbox aria-label="Agree"></mx-checkbox>',
+        );
+        await force(checkbox);
+
+        expect(getComputedStyle(checkbox, '::after').borderTopColor).toBe(
+          resolveComputed('color', 'CanvasText'),
+        );
+      });
+    });
+
+    describe('an element assigned to a selected part (RD-127)', () => {
+      const AUTHOR = 'style="color: rgb(200, 0, 0)"';
+
+      /**
+       * A theme whose every color role is green. In the emulated palettes,
+       * `HighlightText` and `Canvas` are both white, as the package's `on-primary`
+       * is by default, so the theme keeps a row from passing because the
+       * package's own color for an assigned element equals the system color.
+       */
+      const THEME = [
+        '--md-sys-color-error',
+        '--md-sys-color-inverse-on-surface',
+        '--md-sys-color-inverse-surface',
+        '--md-sys-color-on-error-container',
+        '--md-sys-color-on-primary',
+        '--md-sys-color-on-primary-container',
+        '--md-sys-color-on-secondary',
+        '--md-sys-color-on-secondary-container',
+        '--md-sys-color-on-surface',
+        '--md-sys-color-on-surface-variant',
+        '--md-sys-color-on-tertiary',
+        '--md-sys-color-on-tertiary-container',
+        '--md-sys-color-outline',
+        '--md-sys-color-outline-variant',
+        '--md-sys-color-primary',
+        '--md-sys-color-primary-container',
+        '--md-sys-color-secondary',
+        '--md-sys-color-secondary-container',
+        '--md-sys-color-surface',
+        '--md-sys-color-surface-container',
+        '--md-sys-color-surface-container-highest',
+        '--md-sys-color-surface-container-low',
+        '--md-sys-color-tertiary',
+        '--md-sys-color-tertiary-container',
+      ]
+        .map((role) => `${role}: rgb(0, 128, 0)`)
+        .join('; ');
+
+      const themed = (html: string) => `<div style="${THEME}">${html}</div>`;
+
+      type Assigned = Readonly<{
+        name: string;
+        html: string;
+        /** The assigned element, from the fixture's first element. */
+        get(element: HTMLElement): HTMLElement;
+      }>;
+
+      const first = (element: HTMLElement) =>
+        element.querySelector<HTMLElement>('[data-assigned]')!;
+
+      /**
+       * Each part of property 1, holding an element assigned to one of its slots.
+       * `author` is the attribute that colors the element, or `''` for an element
+       * that only inherits, or that the package colors, such as an `mx-icon`.
+       */
+      function assigned(state: string, author: string): readonly Assigned[] {
+        const checked = state.replace('selected', 'checked');
+        const disabled = state.includes('disabled') ? ' disabled' : '';
+        const span = `<span data-assigned ${author}>Go</span>`;
+        const icon = (slot: string) =>
+          `<mx-icon data-assigned ${slot} aria-hidden="true" ${author}>check</mx-icon>`;
+
+        return [
+          {
+            name: "mx-switch-button's label",
+            html: `<mx-switch-button ${checked}>${span}</mx-switch-button>`,
+            get: first,
+          },
+          {
+            name: "mx-switch-button's icon",
+            html: `<mx-switch-button ${checked}>${icon('slot="icon"')}Go</mx-switch-button>`,
+            get: first,
+          },
+          {
+            name: "mx-switch-icon-button's icon",
+            html: `<mx-switch-icon-button ${checked} aria-label="Check">${icon('')}</mx-switch-icon-button>`,
+            get: first,
+          },
+          {
+            name: "mx-connected-button-group's button's label",
+            html: `<mx-connected-button-group aria-label="View"><mx-switch-button value="a" ${checked}>${span}</mx-switch-button><mx-switch-button value="b">B</mx-switch-button></mx-connected-button-group>`,
+            get: first,
+          },
+          {
+            name: "mx-list-button-item's label",
+            html: `<mx-list><mx-list-button-item ${state}>${span}</mx-list-button-item></mx-list>`,
+            get: first,
+          },
+          {
+            name: "mx-list-button-item's lead icon",
+            html: `<mx-list><mx-list-button-item ${state}>${icon('slot="lead"')}Go</mx-list-button-item></mx-list>`,
+            get: first,
+          },
+          {
+            name: "mx-list-button-item's trail icon",
+            html: `<mx-list><mx-list-button-item ${state}>Go${icon('slot="trail"')}</mx-list-button-item></mx-list>`,
+            get: first,
+          },
+          {
+            name: "mx-list-link-item's label",
+            html: `<mx-list><mx-list-link-item href="#x" ${state}>${span}</mx-list-link-item></mx-list>`,
+            get: first,
+          },
+          {
+            name: "mx-list-link-item's lead icon",
+            html: `<mx-list><mx-list-link-item href="#x" ${state}>${icon('slot="lead"')}Go</mx-list-link-item></mx-list>`,
+            get: first,
+          },
+          ...[
+            ['label', span],
+            ['lead icon', `${icon('slot="lead"')}Go`],
+          ].map(([part, content]) => ({
+            name: `mx-option's ${part}`,
+            html: `<mx-select${state.includes('selected') ? ' value="b"' : ''}><mx-option value="a">A</mx-option><mx-option value="b"${disabled}>${content}</mx-option></mx-select>`,
+            get: first,
+          })),
+        ];
+      }
+
+      function navigation(author: string): readonly Assigned[] {
+        const icon = `<mx-icon data-assigned slot="icon" aria-hidden="true" ${author}>check</mx-icon>`;
+
+        return [
+          {
+            name: "mx-navigation-item's icon in a rail",
+            html: `<mx-navigation-rail aria-label="Main"><mx-navigation-item href="#a" selected>${icon}Home</mx-navigation-item></mx-navigation-rail>`,
+            get: first,
+          },
+          {
+            name: "mx-navigation-item's icon",
+            html: `<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected>${icon}Home</mx-navigation-item></mx-navigation-bar>`,
+            get: first,
+          },
+          {
+            name: "horizontal mx-navigation-item's label",
+            html: `<mx-navigation-bar layout="horizontal" aria-label="Main"><mx-navigation-item href="#a" selected><mx-icon slot="icon">check</mx-icon><span data-assigned ${author}>Home</span></mx-navigation-item></mx-navigation-bar>`,
+            get: first,
+          },
+        ];
+      }
+
+      async function readAssigned({ html, get }: Assigned): Promise<string> {
+        const element = get(await mount(themed(html)));
+        await force(element);
+        // The element inherits from its slot, whose part may transition color.
+        await force(element.assignedSlot!);
+
+        return getComputedStyle(element).color;
+      }
+
+      it.each([...assigned('selected', ''), ...navigation('')])(
+        'should draw an element assigned to a selected $name, which the author does not color, in HighlightText',
+        async (testCase) => {
+          expect(await readAssigned(testCase)).toBe(
+            resolveComputed('color', 'HighlightText'),
+          );
+        },
       );
-      list.style.setProperty('--_drag-duration', '0s');
-      const item = list.children[1] as HTMLElement;
-      // A press on the label, which a press reaches through the item's box.
-      const label = item.shadowRoot!.querySelector('.label')!;
-      const { left, top, width, height } = label.getBoundingClientRect();
-      const [x, y] = [left + width / 2, top + height / 2];
 
-      await commands.pointerMove(x, y, 1);
-      await commands.pointerPress(x, y);
-      await commands.pointerMove(x, y + 12, 3);
-      await expect.poll(() => item.matches(':state(drag)')).toBe(true);
+      it.each(assigned('selected disabled', ''))(
+        'should draw an element assigned to a disabled selected $name, which the author does not color, in Canvas',
+        async (testCase) => {
+          expect(await readAssigned(testCase)).toBe(
+            resolveComputed('color', 'Canvas'),
+          );
+        },
+      );
 
-      return list;
-    }
+      // A row that passes at `9a0357551` too: the engines force the author's
+      // color where the part keeps `auto`.
+      it.each(assigned('', AUTHOR))(
+        'should force the color of an element that the author colors, assigned to an unselected $name',
+        async (testCase) => {
+          expect(await readAssigned(testCase)).not.toBe('rgb(200, 0, 0)');
+        },
+      );
 
-    afterEach(async () => {
-      await commands.pointerRelease().catch(() => {});
+      it('should draw an avatar assigned to a selected list item as a Canvas surface under CanvasText', async () => {
+        const list = await mount(
+          themed(
+            '<mx-list><mx-list-button-item selected><span slot="lead" data-avatar>A</span>Item</mx-list-button-item></mx-list>',
+          ),
+        );
+        const avatar = list.querySelector<HTMLElement>('[data-avatar]')!;
+        await force(avatar);
+
+        expect([
+          getComputedStyle(avatar).backgroundColor,
+          getComputedStyle(avatar).color,
+        ]).toEqual(fill('Canvas', 'CanvasText'));
+      });
+
+      it.each([
+        {
+          name: 'a checked mx-switch-button',
+          html: '<mx-switch-button checked><img alt="" width="18" height="18">Go</mx-switch-button>',
+        },
+        {
+          name: 'a selected list item',
+          html: '<mx-list><mx-list-button-item selected><img slot="lead" data-image alt="" width="40" height="40">Item</mx-list-button-item></mx-list>',
+        },
+        {
+          name: "a selected mx-navigation-item's icon",
+          html: '<mx-navigation-bar aria-label="Main"><mx-navigation-item href="#a" selected><img slot="icon" alt="" width="24" height="24">Home</mx-navigation-item></mx-navigation-bar>',
+        },
+        {
+          name: 'a selected mx-option',
+          html: '<mx-select value="a"><mx-option value="a"><img slot="lead" alt="" width="24" height="24">Apple</mx-option></mx-select>',
+        },
+      ])(
+        'should keep the forcing on an image assigned to $name',
+        async ({ html }) => {
+          const element = await mount(html);
+          const image = element.querySelector('img')!;
+          await force(image);
+
+          expect(getComputedStyle(image).forcedColorAdjust).toBe('auto');
+        },
+      );
     });
 
-    it('should draw the lifted item as a Canvas surface with a CanvasText edge', async () => {
-      const list = await lift();
-      const item = list.querySelector<HTMLElement>(':state(drag)')!;
-      await force(item);
+    describe('a disabled item of a menu or a select (RD-123 property 5)', () => {
+      it('should draw a disabled mx-menu-item in GrayText', async () => {
+        const menu = await mount(
+          '<mx-menu><mx-menu-item disabled>Cut</mx-menu-item></mx-menu>',
+        );
+        const item = menu.firstElementChild as HTMLElement;
+        await force(item);
 
-      expect([
-        getComputedStyle(item).backgroundColor,
-        ...readEdge(item),
-      ]).toEqual([resolveComputed('color', 'Canvas'), ...edge('CanvasText')]);
+        expect(getComputedStyle(item).color).toBe(
+          resolveComputed('color', 'GrayText'),
+        );
+      });
+
+      it('should draw a disabled mx-option in GrayText', async () => {
+        const select = await mount(
+          '<mx-select><mx-option>Apple</mx-option><mx-option disabled>Banana</mx-option></mx-select>',
+        );
+        const option = select.lastElementChild as HTMLElement;
+        await force(option);
+
+        expect(getComputedStyle(option).color).toBe(
+          resolveComputed('color', 'GrayText'),
+        );
+      });
     });
 
-    it('should give the drop zone a CanvasText edge', async () => {
-      const list = await lift();
-      const zone = list.querySelector<HTMLElement>('[data-drag-placeholder]')!;
-      await force(zone);
+    describe('a disabled field (RD-123 properties 2 and 5)', () => {
+      /** The shadow parts that draw a field's content. */
+      const CONTENT = [
+        'input',
+        'label',
+        'prefix',
+        'suffix',
+        'lead',
+        'trail',
+        'support',
+        'counter',
+      ];
 
-      expect(readEdge(zone)).toEqual(edge('CanvasText'));
+      it.each([
+        ['mx-text-field', ''],
+        ['mx-text-field', 'outlined'],
+        ['mx-multiline-text-field', ''],
+        ['mx-multiline-text-field', 'outlined'],
+        ['mx-select', ''],
+        ['mx-select', 'outlined'],
+      ])(
+        'should draw the content of a disabled %s %s in opaque GrayText',
+        async (tag, variant) => {
+          const slots =
+            tag === 'mx-select'
+              ? '<mx-option>Apple</mx-option>'
+              : '<span slot="prefix">$</span><span slot="suffix">kg</span><span slot="counter">0/9</span>';
+          const field = await mount(
+            `<${tag} ${variant} disabled><mx-icon slot="lead" aria-hidden="true">check</mx-icon><span slot="label">Name</span><mx-icon slot="trail" aria-hidden="true">check</mx-icon><span slot="support">Support</span>${slots}</${tag}>`,
+          );
+          const parts = CONTENT.flatMap((name) => {
+            const part = field.shadowRoot!.querySelector<HTMLElement>(
+              `.${name}`,
+            );
+
+            return part ? [{ name, part }] : [];
+          });
+          await force(parts[0]!.part);
+          const grayText = resolveComputed('color', 'GrayText');
+
+          expect(
+            parts.map(({ name, part }) => {
+              const style = getComputedStyle(part);
+
+              return [name, style.opacity, style.color];
+            }),
+          ).toEqual(parts.map(({ name }) => [name, '1', grayText]));
+        },
+      );
+
+      it.each([
+        ['mx-text-field', ''],
+        ['mx-text-field', 'outlined'],
+        ['mx-multiline-text-field', ''],
+        ['mx-multiline-text-field', 'outlined'],
+        ['mx-select', ''],
+        ['mx-select', 'outlined'],
+      ])(
+        'should draw the edge of a disabled %s %s in GrayText',
+        async (tag, variant) => {
+          const field = await mount(
+            `<${tag} ${variant} disabled><span slot="label">Name</span>${tag === 'mx-select' ? '<mx-option>Apple</mx-option>' : ''}</${tag}>`,
+          );
+          const container =
+            field.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!;
+          // The filled field's indicator is the container's bottom border. The
+          // outline is drawn by the container's three children, the notch's
+          // sides and the notch, each with a bottom border.
+          const edges = variant ? [...container.children] : [container];
+          await force(container);
+          const grayText = resolveComputed('color', 'GrayText');
+
+          expect(
+            edges.map((edge) => getComputedStyle(edge).borderBottomColor),
+          ).toEqual(edges.map(() => grayText));
+        },
+      );
     });
-  });
-});
+
+    describe('an error field (RD-123 property 6)', () => {
+      type FieldState =
+        | 'rest'
+        | 'focused'
+        | 'disabled'
+        | 'error'
+        | 'error, focused';
+
+      /** The edge's style and width: the outline's start, or the filled field's indicator. */
+      function readFieldEdge(field: HTMLElement): readonly string[] {
+        const container =
+          field.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!;
+
+        if (field.hasAttribute('outlined')) {
+          const style = getComputedStyle(container.firstElementChild!);
+
+          return [style.borderTopStyle, style.borderTopWidth];
+        }
+
+        const style = getComputedStyle(container);
+
+        return [style.borderBottomStyle, style.borderBottomWidth];
+      }
+
+      const FIELDS = [
+        ['mx-text-field', ''],
+        ['mx-text-field', 'outlined'],
+        ['mx-multiline-text-field', ''],
+        ['mx-multiline-text-field', 'outlined'],
+        ['mx-select', ''],
+        ['mx-select', 'outlined'],
+      ] as const;
+
+      async function readState(
+        tag: string,
+        variant: string,
+        state: FieldState,
+      ): Promise<Readonly<{ edge: readonly string[]; box: unknown }>> {
+        const attributes = [
+          variant,
+          state.startsWith('error') ? 'error' : '',
+          state === 'disabled' ? 'disabled' : '',
+        ].join(' ');
+        const field = await mount(
+          `<${tag} ${attributes}><span slot="label">Name</span>${tag === 'mx-select' ? '<mx-option>Apple</mx-option>' : ''}</${tag}>`,
+        );
+
+        if (state.endsWith('focused')) {
+          field.focus();
+        }
+
+        const container =
+          field.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!;
+        await force(container);
+        const edge = readFieldEdge(field);
+        const box = field.getBoundingClientRect().toJSON() as unknown;
+        field.parentElement!.remove();
+        await commands.emulateForcedColors(false);
+
+        return { edge, box };
+      }
+
+      describe.each(FIELDS)('%s %s', (tag, variant) => {
+        it('should draw the error edge unlike the edge at rest, focused and disabled', async () => {
+          const others = [];
+
+          for (const state of ['rest', 'focused', 'disabled'] as const) {
+            // oxlint-disable-next-line no-await-in-loop -- one emulation at a time
+            others.push((await readState(tag, variant, state)).edge);
+          }
+
+          const { edge } = await readState(tag, variant, 'error');
+
+          expect(others).not.toContainEqual(edge);
+        });
+
+        it('should draw the focused error edge unlike the error edge and the focused one', async () => {
+          const error = (await readState(tag, variant, 'error')).edge;
+          const focused = (await readState(tag, variant, 'focused')).edge;
+          const { edge } = await readState(tag, variant, 'error, focused');
+
+          expect([error, focused]).not.toContainEqual(edge);
+        });
+
+        it("should keep the error field's box", async () => {
+          const rest = (await readState(tag, variant, 'rest')).box;
+          const { box } = await readState(tag, variant, 'error');
+
+          expect(box).toEqual(rest);
+        });
+      });
+
+      it.each(['rest', 'focused'] as const)(
+        'should draw the error edge of mx-checkbox unlike its edge %s',
+        async (state) => {
+          const read = async (
+            attributes: string,
+          ): Promise<readonly string[]> => {
+            const checkbox = await mount(
+              `<mx-checkbox ${attributes} aria-label="Agree"></mx-checkbox>`,
+            );
+
+            if (state === 'focused') {
+              await userEvent.tab();
+            }
+
+            await force(checkbox);
+            const style = getComputedStyle(checkbox, '::after');
+            const indicator = getComputedStyle(
+              checkbox.shadowRoot!.querySelector('.indicator')!,
+            );
+            const edge = [
+              style.borderTopStyle,
+              style.borderTopWidth,
+              indicator.outlineStyle,
+            ];
+            checkbox.parentElement!.remove();
+            await commands.emulateForcedColors(false);
+
+            return edge;
+          };
+
+          expect(await read('error')).not.toEqual(await read(''));
+        },
+      );
+    });
+
+    describe('an open select (RD-123 property 7)', () => {
+      async function open(): Promise<readonly HTMLElement[]> {
+        const select = await mount(
+          '<mx-select value="b"><span slot="label">Fruit</span><mx-option value="a">Apple</mx-option><mx-option value="b">Banana</mx-option><mx-option value="c">Cherry</mx-option></mx-select>',
+        );
+        select.focus();
+        await userEvent.keyboard('{Enter}');
+        await nextFrame();
+
+        return [...select.querySelectorAll<HTMLElement>('mx-option')];
+      }
+
+      function readOption(option: HTMLElement): readonly string[] {
+        const style = getComputedStyle(option);
+
+        return [
+          style.backgroundColor,
+          style.outlineStyle,
+          style.outlineWidth,
+          style.outlineColor,
+        ];
+      }
+
+      function focusOutline(): readonly string[] {
+        return ['solid', '3px', resolveComputed('color', 'CanvasText')];
+      }
+
+      it('should fill the selected option that is active and outline it', async () => {
+        const [, banana] = await open();
+        await force(banana!);
+
+        expect(readOption(banana!)).toEqual([
+          resolveComputed('color', 'Highlight'),
+          ...focusOutline(),
+        ]);
+      });
+
+      it('should fill the selected option and outline the active one when they are two', async () => {
+        const [, banana, cherry] = await open();
+        await userEvent.keyboard('{ArrowDown}');
+        await force(banana!);
+
+        expect([readOption(banana!), readOption(cherry!).slice(1)]).toEqual([
+          [
+            resolveComputed('color', 'Highlight'),
+            'none',
+            ...readOption(banana!).slice(2),
+          ],
+          focusOutline(),
+        ]);
+      });
+
+      it("should give the open select's surface a CanvasText edge", async () => {
+        const [banana] = await open();
+        const menu =
+          banana!.parentElement!.shadowRoot!.querySelector<HTMLElement>(
+            '[part=menu]',
+          )!;
+        await force(menu);
+
+        expect(readEdge(menu)).toEqual(edge('CanvasText'));
+      });
+
+      it("should give an open mx-menu's surface a CanvasText edge", async () => {
+        const menu = await mount(
+          '<mx-menu><mx-menu-item>Cut</mx-menu-item></mx-menu>',
+        );
+        menu.showPopover();
+        await force(menu);
+
+        expect(readEdge(menu)).toEqual(edge('CanvasText'));
+      });
+    });
+
+    describe("the select's dropdown arrow (RD-123 property 8)", () => {
+      it.each([
+        ['', 'CanvasText'],
+        ['disabled', 'GrayText'],
+      ])(
+        'should draw the arrow of a select %s in %s',
+        async (attributes, color) => {
+          const select = await mount(
+            `<mx-select ${attributes}><mx-option>Apple</mx-option></mx-select>`,
+          );
+          await force(select);
+          const style = getComputedStyle(select, '::after');
+
+          expect([style.backgroundColor, style.opacity]).toEqual([
+            resolveComputed('color', color),
+            '1',
+          ]);
+        },
+      );
+    });
+
+    describe('a sortable list in flight (RD-123 property 9)', () => {
+      async function lift(): Promise<HTMLElement> {
+        const list = await mount(
+          '<mx-sortable-list><mx-list-item>Item 0</mx-list-item><mx-list-item>Item 1</mx-list-item><mx-list-item>Item 2</mx-list-item></mx-sortable-list>',
+        );
+        list.style.setProperty('--_drag-duration', '0s');
+        const item = list.children[1] as HTMLElement;
+        // A press on the label, which a press reaches through the item's box.
+        const label = item.shadowRoot!.querySelector('.label')!;
+        const { left, top, width, height } = label.getBoundingClientRect();
+        const [x, y] = [left + width / 2, top + height / 2];
+
+        await commands.pointerMove(x, y, 1);
+        await commands.pointerPress(x, y);
+        await commands.pointerMove(x, y + 12, 3);
+        await expect.poll(() => item.matches(':state(drag)')).toBe(true);
+
+        return list;
+      }
+
+      afterEach(async () => {
+        await commands.pointerRelease().catch(() => {});
+      });
+
+      it('should draw the lifted item as a Canvas surface with a CanvasText edge', async () => {
+        const list = await lift();
+        const item = list.querySelector<HTMLElement>(':state(drag)')!;
+        await force(item);
+
+        expect([
+          getComputedStyle(item).backgroundColor,
+          ...readEdge(item),
+        ]).toEqual([resolveComputed('color', 'Canvas'), ...edge('CanvasText')]);
+      });
+
+      it('should give the drop zone a CanvasText edge', async () => {
+        const list = await lift();
+        const zone = list.querySelector<HTMLElement>(
+          '[data-drag-placeholder]',
+        )!;
+        await force(zone);
+
+        expect(readEdge(zone)).toEqual(edge('CanvasText'));
+      });
+    });
+  },
+);

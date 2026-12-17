@@ -1,0 +1,132 @@
+/* The recheck's probes of #743, in SITE_ENGINE's browser, on the unmutated build. node probe.ts <worktree> <shots dir> [names] */
+const [W, SHOTS, only] = process.argv.slice(2) as [string, string, string | undefined];
+const { serveSite } = await import(W + '/packages/site/tests/support/serve.ts');
+const { launchBrowser, DIST, ENGINE } = await import(W + '/packages/site/tests/support/site.ts');
+const { readdir } = await import('node:fs/promises');
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+const names = (await readdir(DIST + '/components', { withFileTypes: true })).filter((d: any) => d.isDirectory()).map((d: any) => d.name).sort();
+const out = (k: string, v: unknown) => console.log(k + ': ' + JSON.stringify(v));
+const open = async (path: string, width = 1280, o: any = {}) => {
+  const c = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, ...o });
+  const p = await c.newPage();
+  p.on('pageerror', (e: Error) => out('PAGE ERROR ' + path, e.message));
+  if (!o.network) await c.route(({ origin }: URL) => origin !== new URL(server.url).origin, (r: any) => r.abort());
+  await go(p, path);
+  return p;
+};
+const go = async (p: any, path: string) => {
+  await p.goto('about:blank');
+  await p.goto(server.url + path);
+  await p.waitForFunction(() => customElements.get('mx-link-tabs') && customElements.get('mx-tooltip') && customElements.get('mx-connected-button-group'));
+  await frames(p);
+};
+const frames = (p: any) => p.evaluate(async () => { for (let i = 0; i < 4; i++) await new Promise((r) => requestAnimationFrame(r)); });
+const tab = async (p: any) => { await frames(p); return p.evaluate(() => { const t = [...document.querySelectorAll('.section-bar mx-link-tab')] as any[]; const s = t.filter((x) => x.selected).map((x) => x.getAttribute('href')); const c = t.filter((x) => x.hasAttribute('aria-current')).map((x) => x.getAttribute('href')); return s.join() === c.join() ? s.join() : 'selected ' + s + ' current ' + c; }); };
+const probe = async (name: string, f: () => Promise<void>) => { if (only && !only.split(',').includes(name)) return; try { await f(); } catch (e) { out('ERROR ' + name, String((e as Error).message).slice(0, 400)); } };
+out('engine', ENGINE);
+
+await probe('bar', async () => {
+  for (const [width, pages] of [[1280, names], [360, names], [840, ['buttons', 'divider', 'dialogs', 'tabs']], [599, ['buttons', 'divider', 'dialogs', 'tabs']]] as const) {
+    const bad: string[] = []; let reads = 0;
+    const p = await open('components/buttons/', width);
+    for (const n of pages) {
+      await go(p, 'components/' + n + '/');
+      const ids = (await p.evaluate(() => [...document.querySelectorAll('.component-section')].map((s) => s.id))) as string[];
+      const eq = async (what: string, want: string) => { reads++; const got = await tab(p); if (got !== '#' + want) bad.push(n + ' ' + what + ': ' + got + ' not #' + want); };
+      await eq('load', ids[0]!);
+      const place: Record<string, number> = {};
+      for (const id of ids) { await p.evaluate((i: string) => { const t = document.querySelector('.section-bar mx-link-tab[href="#' + i + '"]') as HTMLElement; (t.shadowRoot!.querySelector('a') ?? t).click(); }, id); await eq('press ' + id, id); place[id] = await p.evaluate(() => scrollY); }
+      const end = await p.evaluate(() => document.documentElement.scrollHeight - document.documentElement.clientHeight);
+      const want = (y: number) => y >= end - 0.5 ? ids.at(-1)! : (ids.filter((i) => place[i]! < end - 1 && place[i]! <= y + 0.9).at(-1) ?? ids[0]!);
+      for (const y of [0, end, Math.round(end * 0.8), Math.round(end * 0.5), Math.round(end * 0.3), 0, end]) { await p.evaluate((t: number) => scrollTo(0, t), y); await frames(p); const real = await p.evaluate(() => scrollY); if (Object.values(place).some((v) => Math.abs(v - real) < 2 && v !== real)) continue; await eq('scroll ' + y + '/' + end, want(real)); }
+      for (const id of ids) { await go(p, 'components/' + n + '/#' + id); await eq('address ' + id, id); }
+    }
+    out('bar at ' + width, { pages: pages.length, reads, bad });
+    await p.context().close();
+  }
+  const p = await open('components/buttons/');
+  await p.locator('.section-bar mx-link-tab[href="#tokens"]').click(); const a = await tab(p);
+  await p.keyboard.press('ArrowDown'); await p.waitForTimeout(400); const b = await tab(p);
+  await p.keyboard.press('PageUp'); await p.waitForTimeout(400); const c = await tab(p);
+  await p.locator('.section-bar mx-link-tab[href="#accessibility"]').click(); const d = await tab(p);
+  await p.mouse.move(600, 500); await p.mouse.wheel(0, 300); await p.waitForTimeout(300); const e = await tab(p);
+  await p.mouse.wheel(0, -40); await p.waitForTimeout(300); const f = await tab(p);
+  await p.reload(); await p.waitForTimeout(700); const g = [await tab(p), await p.evaluate(() => Math.round(scrollY)), p.url().split('#')[1]];
+  await p.goBack(); await p.waitForTimeout(500); const h = [await tab(p), p.url().split('#')[1]];
+  out('bar, input', { pressTokens: a, arrowDown: b, pageUp: c, pressAccessibility: d, wheelDownAtEnd: e, wheelUp: f, reload: g, back: h });
+  await p.context().close();
+});
+
+await probe('state', async () => {
+  const read = (p: any) => p.evaluate(() => { const i = document.querySelector('.playground-instance')!; return { code: document.querySelector('.code-block')!.textContent!.match(/<[a-z-]+[^>]*>/g)!.filter((t) => /checkbox|switch|radio|select|mx-tab\b|navigation-item/.test(t)).map((t) => t.replace(/<mx-| tabindex="0"| name="size"| href="#playground"|>/g, '')).join(' | '), on: [...i.querySelectorAll('*')].filter((e) => e.hasAttribute('checked') || e.hasAttribute('selected') || e.hasAttribute('indeterminate')).map((e) => e.localName + [...i.querySelectorAll(e.localName)].indexOf(e)).join(), controls: [...document.querySelectorAll('.control [data-attribute]')].map((c: any) => c.dataset.attribute + '=' + (c.localName === 'mx-switch' ? c.checked : c.value)).join() }; });
+  const steps: Record<string, [string, (p: any) => Promise<void>][]> = {
+    checkbox: [['label text', (p) => p.locator('.playground-instance label').click({ position: { x: 90, y: 20 } })], ['Space', async (p) => { await p.locator('.playground-instance mx-checkbox').focus(); await p.keyboard.press('Space'); }], ['disabled on, then press', async (p) => { await p.locator('[data-attribute=disabled]').click(); await p.locator('.playground-instance mx-checkbox').click({ force: true }); }]],
+    switch: [['label text', (p) => p.locator('.playground-instance label').click({ position: { x: 90, y: 20 } })], ['Enter', async (p) => { await p.locator('.playground-instance mx-switch').focus(); await p.keyboard.press('Enter'); }], ['Checked control', (p) => p.locator('[data-attribute=checked]').click()]],
+    'radio-button': [['label of the second', (p) => p.locator('.playground-instance label').nth(1).click({ position: { x: 70, y: 20 } })], ['Space on the first', async (p) => { await p.locator('.playground-instance mx-radio').first().focus(); await p.keyboard.press('Space'); }], ['Space on the second', async (p) => { await p.locator('.playground-instance mx-radio').nth(1).focus(); await p.keyboard.press('Space'); }], ['Checked on', (p) => p.locator('[data-attribute=checked]').click()], ['Checked off', (p) => p.locator('[data-attribute=checked]').click()], ['press the second from none', (p) => p.locator('.playground-instance mx-radio').nth(1).click()], ['Checked on by Space', async (p) => { await p.locator('[data-attribute=checked]').focus(); await p.keyboard.press('Space'); }], ['Disabled on, then press it', async (p) => { await p.locator('[data-attribute=disabled]').click(); await p.locator('.playground-instance mx-radio').first().click({ force: true }); }], ['the second, with the first disabled', (p) => p.locator('.playground-instance mx-radio').nth(1).click()]],
+    menus: [['by keyboard', async (p) => { await p.locator('.playground-instance mx-select').focus(); await p.keyboard.press('Enter'); await p.waitForTimeout(300); await p.keyboard.press('ArrowDown'); await p.keyboard.press('Enter'); await p.waitForTimeout(300); }]],
+    tabs: [['arrow and Enter', async (p) => { await p.locator('.playground-instance mx-tab').first().click(); await p.keyboard.press('ArrowRight'); await p.keyboard.press('Enter'); }], ['secondary, then the first', async (p) => { await p.locator('[data-attribute=variant] mx-switch-button').last().click(); await p.locator('.playground-instance mx-tab').first().click(); }]],
+    'navigation-bar': [['Enter on the second', async (p) => { await p.locator('.playground-instance mx-navigation-item').nth(1).focus(); await p.keyboard.press('Enter'); }], ['its icon', (p) => p.locator('.playground-instance mx-navigation-item mx-icon').first().click()]],
+    'navigation-rail': [['press the second', (p) => p.locator('.playground-instance mx-navigation-item').nth(1).click()], ['expanded, then the first', async (p) => { const c = p.locator('[data-attribute=expanded]'); if (await c.count()) await c.click(); await p.locator('.playground-instance mx-navigation-item').first().click(); }]],
+  };
+  for (const [n, list] of Object.entries(steps)) { const p = await open('components/' + n + '/'); const y = async () => [await p.evaluate(() => Math.round(scrollY)), p.url().split('/').at(-1)]; out(n + ' | at load', await read(p)); for (const [what, step] of list) { try { await step(p); } catch (e) { out(n + ' | ' + what + ' | not possible', String((e as Error).message).slice(0, 160)); continue; } await frames(p); out(n + ' | ' + what, { ...(await read(p)), at: await y() }); } await p.context().close(); }
+  const p = await open('components/buttons/'); const r: any = {};
+  for (const n of names) { await go(p, 'components/' + n + '/'); r[n] = await p.evaluate(async () => { const v = [...document.querySelectorAll('.variant-instance')]; const bad: string[] = []; for (const i of v) { const before = v.map((x) => x.innerHTML); const t = [...i.querySelectorAll('mx-checkbox,mx-switch,mx-radio,mx-tab,mx-navigation-item')].at(-1) as HTMLElement | undefined; if (!t) continue; ((t.shadowRoot?.querySelector('button,a') as HTMLElement | null) ?? t).click(); await new Promise((r) => requestAnimationFrame(r)); const changed = v.filter((x, k) => x.innerHTML !== before[k]); if (changed.length !== 1 || changed[0] !== i) bad.push(i.parentElement!.textContent!.trim().slice(-30) + ' changed ' + changed.length); } return { variants: v.length, bad }; }); }
+  out('variants that keep their own state', Object.fromEntries(Object.entries(r).filter(([, v]: any) => v.bad.length))); await p.context().close();
+});
+
+await probe('open', async () => {
+  for (const [n, t] of [['dialogs', 'mx-dialog'], ['snackbar', 'mx-snackbar']] as const) for (const width of [360, 1280]) {
+    const p = await open('components/' + n + '/', width, { hasTouch: true }); const log: string[] = [];
+    const is = () => p.evaluate((s: string) => (document.querySelector('.playground-instance ' + s) as any).open, t);
+    const choices = await p.locator('[data-attribute=layout] mx-switch-button').count();
+    for (let c = 0; c < choices; c++) {
+      await p.locator('[data-attribute=layout] mx-switch-button').nth(c).tap();
+      const buttons = p.locator('.playground-instance ' + t + ' :is(mx-button, mx-icon-button)'); const k = await buttons.count();
+      for (let b = 0; b < k; b++) { await p.locator('.playground-show').tap(); await p.waitForTimeout(500); const a = await is(); if (b === 0) await p.screenshot({ path: SHOTS + '/open-' + n + '-' + c + '-' + width + '-' + ENGINE + '.png' }); await buttons.nth(b).tap(); await p.waitForTimeout(500); log.push('choice ' + c + ' button ' + b + ': ' + a + ' > ' + (await is())); }
+      await p.locator('.playground-show').tap(); await p.waitForTimeout(400); const box = await p.evaluate((s: string) => { const d = document.querySelector('.playground-instance ' + s)!.shadowRoot!.querySelector('dialog,.host')!.getBoundingClientRect(); return [d.left, d.top, d.right, d.bottom].map(Math.round) + ' in ' + innerWidth + 'x' + innerHeight; }, t); await p.keyboard.press('Escape'); await p.waitForTimeout(400); log.push('box ' + box + ', after Escape ' + (await is())); if (await is()) await buttons.first().tap();
+    }
+    out(n + ' at ' + width, log); await p.context().close();
+  }
+});
+
+await probe('tooltip', async () => {
+  const p = await open('components/tooltips/');
+  out('tooltip', await p.evaluate(() => { const a = document.querySelector('.playground-instance mx-icon-button') as any; return { attribute: a.getAttribute('aria-describedby'), elements: a.ariaDescribedByElements?.map((e: Element) => e.localName + '.' + e.className), code: document.querySelector('.code-block')!.textContent, show: !!document.querySelector('.playground-show') }; }));
+  if (ENGINE === 'chromium') { const s = await p.context().newCDPSession(p); const { root } = await s.send('DOM.getDocument', { depth: -1, pierce: true }); const { nodeId } = await s.send('DOM.querySelector', { nodeId: root.nodeId, selector: '.playground-instance mx-icon-button' }); const { nodes } = await s.send('Accessibility.queryAXTree', { nodeId }); out('tooltip, the tree', nodes.filter((x: any) => !x.ignored).map((x: any) => [x.role?.value, x.name?.value, x.description?.value])); }
+  await p.locator('.playground-instance mx-icon-button').hover(); await p.waitForTimeout(1200); await p.screenshot({ path: SHOTS + '/tooltip-' + ENGINE + '.png' }); await p.context().close();
+});
+
+await probe('widths', async () => {
+  for (const w of [360, 412, 480, 599, 600, 700, 839, 840, 1024, 1280]) {
+    const p = await open('components/', w); const bad: any = {};
+    for (const n of ['', ...names]) { await go(p, 'components/' + (n && n + '/')); const r = await p.evaluate(() => { const over = document.documentElement.scrollWidth - document.documentElement.clientWidth; const tiles = [...document.querySelectorAll('.tile')].filter((t) => t.getBoundingClientRect().width > t.parentElement!.getBoundingClientRect().width + 0.6).map((t) => t.querySelector('.tile-name')!.textContent!.trim()); const unreachable: string[] = []; for (const c of document.querySelectorAll<HTMLElement>('.status-filter mx-switch-button, .control mx-switch-button, .control mx-switch')) { let sx: Element | null = c.parentElement; const b = (c.getBoundingClientRect().width ? c : c.shadowRoot!.querySelector('button')!).getBoundingClientRect(); let l = b.left, rt = b.right; while (sx) { const o = getComputedStyle(sx).overflowX; const q = sx.getBoundingClientRect(); if (o !== 'visible' && sx !== document.documentElement && sx !== document.body) { if (o === 'auto' || o === 'scroll') { if (rt > q.right) { const d = Math.min(rt - q.right + 8, sx.scrollWidth - sx.clientWidth - sx.scrollLeft); l -= d; rt -= d; } } if (rt > q.right + 1 || l < q.left - 1) { unreachable.push(c.closest('[data-attribute],.status-filter')!.getAttribute('aria-label') + '=' + c.textContent!.trim()); break; } } sx = sx.parentElement; } } const small = [...document.querySelectorAll(':is(.tile-preview,.playground-instance,.variant-instance) :is(mx-slider,mx-linear-progress-indicator)')].map((e) => Math.round(e.getBoundingClientRect().width)).filter((x) => x < 120); return { over, tiles, unreachable, small }; }); if (r.over > 0 || r.tiles.length || r.unreachable.length || r.small.length) bad[n || 'index'] = r; }
+    out('widths at ' + w, bad); await p.context().close();
+  }
+});
+
+await probe('follow', async () => {
+  const sel = (p: any, t: string) => p.evaluate((s: string) => [...document.querySelectorAll('.playground-instance ' + s)].map((e) => +(e.hasAttribute('selected') || e.hasAttribute('checked'))).join(''), t);
+  for (const n of ['navigation-bar', 'navigation-rail']) for (const how of ['focus()', 'Tab']) {
+    const p = await open('components/' + n + '/'); const items = p.locator('.playground-instance mx-navigation-item');
+    if (how === 'Tab') { await items.first().click(); await p.keyboard.press(ENGINE === 'webkit' ? 'Alt+Tab' : 'Tab'); } else { await items.nth(1).focus(); }
+    const active = await p.evaluate(() => { const a = document.activeElement!; return a.localName + [...document.querySelectorAll('.playground-instance mx-navigation-item')].indexOf(a) + ' > ' + a.shadowRoot?.activeElement?.localName; });
+    const r = [active]; for (let i = 0; i < 2; i++) { await p.keyboard.press('Enter'); await p.waitForTimeout(300); r.push(await sel(p, 'mx-navigation-item')); }
+    out(n + ', ' + how + ' and Enter twice', r); await p.context().close();
+  }
+  { const p = await open('components/navigation-bar/'); await p.locator('.playground-instance').scrollIntoViewIfNeeded(); const b = await p.locator('.playground-instance mx-navigation-item mx-icon').nth(1).boundingBox(); await p.mouse.click(b!.x + b!.width / 2, b!.y + b!.height / 2); await frames(p); out('navigation item, a press on its icon', await sel(p, 'mx-navigation-item')); await p.context().close(); }
+  for (const n of ['radio-button', 'checkbox', 'switch']) { const p = await open('components/' + n + '/'); await p.locator('.playground-instance').scrollIntoViewIfNeeded(); const tag = n === 'radio-button' ? 'mx-radio' : 'mx-' + n; const box = await p.evaluate(() => { const l = [...document.querySelectorAll('.playground-instance label')].at(-1)!; const r = document.createRange(); r.selectNodeContents(l.lastChild!); const b = r.getBoundingClientRect(); const i = document.querySelector('.playground-instance')!.getBoundingClientRect(); return { x: b.x, y: b.y, width: b.width, height: b.height, label: [l.getBoundingClientRect().x, l.getBoundingClientRect().width], area: [i.x, i.width] }; }); const r = [await sel(p, tag)]; for (let i = 0; i < 2; i++) { await p.mouse.click(box.x + box.width / 2, box.y + box.height / 2); await frames(p); r.push(await sel(p, tag)); } out(n + ', two presses on the label text', { r, box }); await p.context().close(); }
+  for (const reload of [false, true]) { const p = await open('components/buttons/'); const at = async () => [await tab(p), p.url().split('#')[1], await p.evaluate(() => [Math.round(scrollY), document.documentElement.scrollHeight - innerHeight, ...[...document.querySelectorAll('.component-section')].map((s) => s.id + ' ' + Math.round(s.getBoundingClientRect().top))].join())]; const r: any = {}; await p.locator('.section-bar mx-link-tab[href="#variants"]').click(); r.variants = await at(); await p.locator('.section-bar mx-link-tab[href="#tokens"]').click(); r.tokens = await at(); await p.locator('.section-bar mx-link-tab[href="#accessibility"]').click(); r.accessibility = await at(); if (reload) { await p.reload(); await p.waitForTimeout(700); r.reload = await at(); } await p.goBack(); await p.waitForTimeout(600); r.back = await at(); await p.goBack(); await p.waitForTimeout(600); r.back2 = await at(); await p.goForward(); await p.waitForTimeout(600); r.forward = await at(); out('history' + (reload ? ' with a reload' : ''), r); await p.context().close(); }
+  { const p = await open('components/divider/'); const r: any = []; for (const id of ['tokens', 'accessibility']) { await p.locator('.section-bar mx-link-tab[href="#' + id + '"]').click(); r.push(await tab(p)); } await p.goBack(); await p.waitForTimeout(500); r.push(await tab(p), p.url().split('#')[1]); out('divider, history at the end of the page', r); await p.context().close(); }
+});
+await probe('load', async () => {
+  const p = await open('components/buttons/', 1280); const slow: any[] = [];
+  for (let k = 0; k < 3; k++) for (const n of names) { const t = Date.now(); try { await p.goto(server.url + 'components/' + n + '/'); } catch { slow.push(n + ' timed out'); continue; } if (Date.now() - t > 3000) slow.push(n + ' ' + (Date.now() - t)); }
+  out('loads slower than 3 s, of ' + names.length * 3, slow); await p.context().close();
+});
+await probe('shots', async () => {
+  for (const w of [360, 1280]) { const p = await open('components/', w, { network: true }); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(800); out('fonts', await p.evaluate(() => [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family).filter((f, i, a) => a.indexOf(f) === i))); await p.screenshot({ path: SHOTS + '/index-' + w + '-' + ENGINE + '.png', fullPage: true });
+    for (const n of names) { await go(p, 'components/' + n + '/'); await p.evaluate(() => document.fonts.ready); await p.waitForTimeout(300); const b = await p.evaluate(() => { const t = document.querySelector('#playground')!.getBoundingClientRect(); const e = (document.querySelector('#variants') ?? document.querySelector('#playground'))!.getBoundingClientRect(); return { x: 0, y: Math.max(0, t.top + scrollY), width: innerWidth, height: Math.min(2600, e.bottom - t.top) }; }); await p.screenshot({ path: SHOTS + '/page-' + n + '-' + w + '-' + ENGINE + '.png', fullPage: true, clip: b }); } await p.context().close(); }
+});
+await browser.close();
+await server.close();

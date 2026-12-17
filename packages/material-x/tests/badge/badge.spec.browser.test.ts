@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import type Badge from '../../src/badge/badge.ts';
 import '../../src/badge/badge.ts';
@@ -38,12 +38,6 @@ const LABEL_TEXT_TOKENS = [
   ['lineHeight', 'line-height', 'large.label-text.line-height'],
   ['letterSpacing', 'letter-spacing', 'large.label-text.tracking'],
 ] as const;
-
-afterEach(async () => {
-  if (server.provider === 'playwright') {
-    await commands.emulateForcedColors(false);
-  }
-});
 
 async function createBadge(
   text = '',
@@ -260,22 +254,24 @@ describe('mx-badge visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(
-    server.browser === 'webkit' || server.provider !== 'playwright',
-  )('forced colors', () => {
-    it.each([
-      ['small', ''],
-      ['large', '3'],
-    ])('should keep an edge on a %s badge', async (_, text) => {
-      await commands.emulateForcedColors(true);
-      const badge = await createBadge(text);
-      const style = getComputedStyle(badge);
+  describe.skipIf(server.browser === 'webkit')(
+    'forced colors',
+    { tags: ['playwright'] },
+    () => {
+      it.each([
+        ['small', ''],
+        ['large', '3'],
+      ])('should keep an edge on a %s badge', async (_, text) => {
+        await commands.emulateForcedColors(true);
+        const badge = await createBadge(text);
+        const style = getComputedStyle(badge);
 
-      expect({
-        width: pixels(style.outlineWidth) > 0,
-        style: style.outlineStyle,
-        transparent: style.outlineColor === 'rgba(0, 0, 0, 0)',
-      }).toStrictEqual({ width: true, style: 'solid', transparent: false });
-    });
-  });
+        expect({
+          width: pixels(style.outlineWidth) > 0,
+          style: style.outlineStyle,
+          transparent: style.outlineColor === 'rgba(0, 0, 0, 0)',
+        }).toStrictEqual({ width: true, style: 'solid', transparent: false });
+      });
+    },
+  );
 });

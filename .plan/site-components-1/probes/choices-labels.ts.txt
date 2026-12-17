@@ -1,0 +1,25 @@
+const W=process.cwd(); // the worktree whose packages/site/dist is read
+const { serveSite } = await import(W+'/packages/site/tests/support/serve.ts');
+const { launchBrowser, DIST, ENGINE } = await import(W+'/packages/site/tests/support/site.ts');
+const { readdir } = await import('node:fs/promises');
+const b=await launchBrowser();const s=await serveSite(DIST);
+const names=(await readdir(DIST+'/components',{withFileTypes:true})).filter((d:any)=>d.isDirectory()).map((d:any)=>d.name).sort();
+console.log('engine',ENGINE,'pages',names.length+1);
+for(const fix of ['','.choices{white-space:nowrap}']) for(const w of [360,412,599,700,840,1280]){
+ const c=await b.newContext({viewport:{width:w,height:900}});const p=await c.newPage();const out:any={};let fonts=false;
+ for(const n of ['',...names]){await p.goto(s.url+'components/'+(n&&n+'/'));await p.waitForFunction(()=>customElements.get('mx-connected-button-group')&&customElements.get('mx-link-tabs'));
+  if(fix)await p.addStyleTag({content:fix});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(50);
+  const r=await p.evaluate(()=>{const bad:string[]=[];
+   for(const e of document.querySelectorAll<HTMLElement>('mx-switch-button,mx-button,mx-link-button,mx-split-button')){const box=e.shadowRoot?.querySelector('.host')?.getBoundingClientRect();if(!box?.width)continue;
+    const tops:number[]=[];let out=0;const tw=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);while(tw.nextNode()){const t=tw.currentNode as Text;if(!t.data.trim()||t.parentElement!.closest('mx-icon,[popover],mx-menu'))continue;const g=document.createRange();g.selectNodeContents(t);for(const q of g.getClientRects())if(q.width>1){tops.push((q.top+q.bottom)/2);out=Math.max(out,box.top-q.top,q.bottom-box.bottom)}}
+    const lines=tops.length?Math.round((Math.max(...tops)-Math.min(...tops))/10):0;
+    if(lines>0)bad.push((e.closest('.choices')?'choice':e.closest('.variant-instance')?'variant':e.closest('.playground-instance')?'instance':e.closest('.tile')?'tile':'other')+':'+e.localName+':'+e.textContent!.trim().replace(/\s+/g,' ')+' h'+Math.round(box.height)+' past'+Math.round(out))}
+   let unreachable=0;for(const e of document.querySelectorAll<HTMLElement>('.choices')){const last=e.querySelector('mx-switch-button:last-of-type')!.shadowRoot!.querySelector('.host')!;e.scrollLeft=1e6;if(last.getBoundingClientRect().right>e.getBoundingClientRect().right+1||e.getBoundingClientRect().right>innerWidth+1)unreachable++;e.scrollLeft=0}
+   const f=document.querySelector('.status-filter');
+   return{bad,unreachable,over:document.documentElement.scrollWidth-innerWidth,fonts:document.fonts.check('500 14px Roboto'),scrolls:f?[f.parentElement!.clientWidth,f.parentElement!.scrollWidth]:null}});
+  fonts=r.fonts;if(r.bad.length||r.unreachable||r.over>0||r.scrolls)out[n||'index']={...(r.bad.length&&{bad:[...new Set(r.bad)]}),...(r.unreachable&&{unreachable:r.unreachable}),...(r.over>0&&{over:r.over}),...(r.scrolls&&{scrolls:r.scrolls})}}
+ console.log(fix?'FIX':'HEAD',w,'fonts',fonts,JSON.stringify(out));
+ if(w===360){await p.goto(s.url+'components/');if(fix)await p.addStyleTag({content:fix});await p.waitForTimeout(800);await p.locator('.components-bar').screenshot({path:'<scratch>/'+ENGINE+(fix?'-fix':'-head')+'.png'});
+  if(!fix){const z=await p.evaluate(()=>{const o:any={};const d=document.createElement('div');d.style.cssText='width:120px';document.body.append(d);for(const size of ['xsmall','','medium','large','xlarge']){d.innerHTML='<mx-switch-button'+(size?' size='+size:'')+'>Extra small</mx-switch-button>';const e=d.firstElementChild!;const h=e.shadowRoot!.querySelector('.host')!.getBoundingClientRect();const g=document.createRange();g.selectNodeContents(e.firstChild!);const q=[...g.getClientRects()];o[size||'small']={box:[h.width,h.height].map(Math.round),lines:q.length,past:Math.round(Math.max(...q.map(r=>Math.max(h.top-r.top,r.bottom-h.bottom))))}}d.remove();return o});console.log('sizes in 120px',JSON.stringify(z))}}
+ await c.close()}
+await b.close();await s.close();

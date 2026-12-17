@@ -1,0 +1,71 @@
+// Probe for #770: candidate placements in the stylesheet alone. Readings: ../checks/css-candidates.txt.
+import { it } from 'vitest';
+import { page } from 'vitest/browser';
+import '../../src/search/search-bar.ts';
+import '../../src/search/search-view.ts';
+import { nextFrame } from '../browser.ts';
+const part = (host: Element, name = 'impl'): HTMLElement => host.shadowRoot!.querySelector<HTMLElement>('[part~="' + name + '"]')!;
+const n = (v: number) => String(Math.round(v * 10) / 10);
+const box = (e: Element) => { const b = e.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(n).join(' '); };
+const out = (e: Element) => { const b = e.getBoundingClientRect(); const o = [b.left, b.top, document.documentElement.clientWidth - b.right, innerHeight - b.bottom]; const names = ['L', 'T', 'R', 'B']; const r = o.map((v, i) => v < -0.5 ? names[i] + n(-v) : '').join(''); return r ? 'OUT ' + r : 'in'; };
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const CANDIDATES: Record<string, string> = {
+  "shipped": "",
+  "clamp": ":host([layout='docked']) .host { inset-block-start: clamp(0px, anchor(top), 100% - 240px); left: clamp(0px, anchor(center) - var(--_docked-inline-size) / 2, 100% - var(--_docked-inline-size)); }",
+  "fallbacks": ":host([layout='docked']) .host { left: clamp(0px, anchor(center) - var(--_docked-inline-size) / 2, 100% - var(--_docked-inline-size)); position-try-fallbacks: --a, --b; } @position-try --a { inset-block: 0 auto; } @position-try --b { inset-block: auto 0; }",
+  "clampstretch": ":host([layout='docked']) .host { inset-block: clamp(0px, anchor(top), 100% - 240px) 0; align-self: start; left: clamp(0px, anchor(center) - var(--_docked-inline-size) / 2, 100% - var(--_docked-inline-size)); max-block-size: min(100dvh * 2 / 3, stretch); }",
+  "area": ":host([layout='docked']) .host { position-area: span-bottom; inset-block: 0; align-self: start; max-block-size: min(100dvh * 2 / 3, 100%); left: clamp(0px, anchor(center) - var(--_docked-inline-size) / 2, 100% - var(--_docked-inline-size)); }"
+};
+const CASES = [
+  ['in view', 'top: 100px; left: 400px', 0, 2, 400],
+  ['above', 'top: 16px; left: 400px', 1500, 2, 400],
+  ['partly above', 'top: 16px; left: 400px', 40, 2, 400],
+  ['below', 'top: 2500px; left: 400px', 0, 2, 400],
+  ['middle 30', 'top: 360px; left: 400px', 0, 30, 400],
+  ['scrolled middle 30', 'top: 1860px; left: 400px', 1500, 30, 400],
+  ['bottom', 'top: 656px; left: 400px', 0, 2, 400],
+  ['scrolled bottom 30', 'top: 2156px; left: 400px', 1500, 30, 400],
+  ['300 right', 'top: 100px; right: 8px', 0, 2, 300],
+  ['300 left', 'top: 100px; left: 8px', 0, 2, 300],
+] as const;
+it('should read', async () => {
+  const lines = ['# ' + navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1')];
+  lines.push('supports ' + ['max-block-size: stretch', 'max-block-size: -webkit-fill-available', 'max-block-size: -moz-available', 'position-try-fallbacks: --a', 'position-area: span-bottom', 'position-anchor: --a', 'inset-block-start: anchor(top)'].map((d) => d + '=' + CSS.supports(d)).join(', '));
+  for (const [name, css] of Object.entries(CANDIDATES)) {
+    lines.push('== ' + name);
+    for (const dir of ['', 'rtl']) for (const [where, style, scroll, results, width] of CASES) {
+      await page.viewport(1280, 720);
+      document.documentElement.dir = dir;
+      document.body.style.margin = '0';
+      document.body.innerHTML = '<style>mx-search-bar::part(impl) { anchor-name: --s; inline-size: ' + width + 'px; } mx-search-view::part(impl) { position-anchor: --s; }</style><div style="position: absolute; ' + style + '"><mx-search-bar>Search</mx-search-bar></div><button class="here" style="position: absolute; top: ' + (scroll + 300) + 'px">Here</button><div style="height: 4000px"></div><mx-search-view layout="docked" placeholder="Search"></mx-search-view>';
+      const view = document.querySelector('mx-search-view')! as any;
+      const fill = (count: number) => { view.innerHTML = '<p style="margin: 0; height: 56px">Result</p>'.repeat(count); };
+      fill(results);
+      if (css) { const sheet = new CSSStyleSheet(); sheet.replaceSync(css); view.shadowRoot.adoptedStyleSheets.push(sheet); }
+      scrollTo(0, scroll);
+      await nextFrame(); await nextFrame();
+      document.querySelector<HTMLElement>('.here')!.focus({ preventScroll: true });
+      view.showModal();
+      await wait(80);
+      const d = part(view);
+      const read = () => box(d) + ' ' + out(d);
+      let line = (dir || 'ltr') + ' ' + where + ': bar ' + box(part(document.querySelector('mx-search-bar')!)) + '; view ' + read() + (scrollY === scroll ? '' : '; PAGE MOVED to ' + n(scrollY));
+      if (!dir) {
+        fill(0); await wait(50); line += ' | 0 results ' + read();
+        fill(30); await wait(50); line += ' | 30 results ' + read();
+        fill(results); await wait(50);
+        const y = scrollY;
+        scrollTo(0, y + 200); await wait(80); line += ' | page +200 ' + read();
+        scrollTo(0, y + 900); await wait(80); line += ' | page +900 ' + read();
+        scrollTo(0, y); await wait(80); line += ' | page back ' + read();
+        await page.viewport(700, 400); await wait(120); line += ' | window 700x400 ' + read();
+        await page.viewport(1280, 720); await wait(120); line += ' | window back ' + read();
+      }
+      view.close();
+      lines.push(line);
+    }
+  }
+  document.documentElement.dir = '';
+  document.body.innerHTML = '';
+  console.log(lines.join('\n'));
+}, 400_000);

@@ -8,7 +8,7 @@ import '../../src/button/button.ts';
 import '../../src/button/icon-button.ts';
 import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, pressFocuses } from '../browser.ts';
 import {
   addMenuListeners,
   ANCHOR_RULE,
@@ -21,6 +21,7 @@ import {
   openAfterPresses,
   press,
   pressAndLeave,
+  pressEnter,
 } from './menu-opener.ts';
 
 afterEach(async () => {
@@ -62,7 +63,7 @@ describe.each([
   it('should return focus into the button at Escape', async () => {
     const { button, menu, impl } = await create();
 
-    await press(impl);
+    await pressEnter(impl);
     const focusedWhileOpen = button.matches(':focus-within');
     await userEvent.keyboard('{Escape}');
     await nextFrame();
@@ -72,6 +73,29 @@ describe.each([
       open: isOpen(menu),
       focused: button.shadowRoot!.activeElement,
     }).toEqual({ focusedWhileOpen: false, open: false, focused: impl });
+  });
+
+  it('should return focus into the button at Escape after a press, where a press focuses a native button', async () => {
+    const isFocused = await pressFocuses('<button>Native</button>');
+    const { button, menu, impl } = await create();
+
+    await press(impl);
+    const whileOpen = {
+      open: isOpen(menu),
+      focused: button.matches(':focus-within'),
+    };
+    await userEvent.keyboard('{Escape}');
+    await nextFrame();
+
+    expect({
+      whileOpen,
+      open: isOpen(menu),
+      focused: button.shadowRoot!.activeElement === impl,
+    }).toEqual({
+      whileOpen: { open: true, focused: false },
+      open: false,
+      focused: isFocused,
+    });
   });
 
   it('should close at a second press, and open at a third', async () => {

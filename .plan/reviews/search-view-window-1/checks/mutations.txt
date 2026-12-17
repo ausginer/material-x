@@ -1,0 +1,366 @@
+The window rows and the spec rows of mx-search-view at each mutation of src/search, for #770's feature proof.
+Read 2026-12-15 in slot d at f8ff7ca4f, one engine at a time with nothing else of the slot running.
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux.
+Runner: ../probes/run-mutations.sh.txt. P7 is the review probe's test 1 with M7's mutation applied.
+
+### chromium unmutated
+ Test Files  2 passed (2)
+      Tests  155 passed (155)
+### chromium M1 (whole in the window): the insets without bounds
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, ltr > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, rtl > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:223 > mx-search-view docked while the page scrolls > should leave the page’s scroll position when it opens
+ × tests/search/search-view-window.browser.test.ts:229 > mx-search-view docked while the page scrolls > should leave the page’s scroll position when it closes
+ × tests/search/search-view-window.browser.test.ts:252 > mx-search-view docked again while it is open > should be whole in the window when layout docks a full-screen view
+ × tests/search/search-view-window.browser.test.ts:319 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  18 failed | 137 passed (155)
+### chromium M2 (the room limits the height): two thirds of the window alone
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:193 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 152 passed (155)
+### chromium M3 (placed when it opens): no read at the opening
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:193 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × tests/search/search-view-window.browser.test.ts:201 > mx-search-view docked while the page scrolls > should stay in place when the page scrolls its anchor out of the window
+ × tests/search/search-view-window.browser.test.ts:210 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 150 passed (155)
+### chromium M4 (placed when layout docks it): no read at the attribute
+ × tests/search/search-view-window.browser.test.ts:263 > mx-search-view docked again while it is open > should stay in place while the page scrolls after layout docks it
+ × tests/search/search-view-window.browser.test.ts:304 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 153 passed (155)
+### chromium M5 (placed when the window changes): no read at a resize
+ × tests/search/search-view-window.browser.test.ts:242 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:274 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 153 passed (155)
+### chromium M6 (in place at any other time): showModal() on an open view reads
+ × tests/search/search-view-window.browser.test.ts:210 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### chromium M7 (a fresh read): the element keeps its box between reads
+ × tests/search/search-view-window.browser.test.ts:304 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### chromium M8 (a fresh read): the dialog is measured, src/search at 28dbbc0e1
+ × tests/search/search-view-window.browser.test.ts:274 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:289 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:304 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it again in the task that scrolled the page
+ × tests/search/search-view-window.browser.test.ts:348 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 151 passed (155)
+### chromium M9 (opening doesn't scroll the page): the bounds apply only after the read
+ × tests/search/search-view-window.browser.test.ts:223 > mx-search-view docked while the page scrolls > should leave the page’s scroll position when it opens
+ × tests/search/search-view-window.browser.test.ts:229 > mx-search-view docked while the page scrolls > should leave the page’s scroll position when it closes
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 153 passed (155)
+### chromium M10 (the results don't move the view): the view moves up to fit two thirds of the window
+ × tests/search/search-view-window.browser.test.ts:184 > mx-search-view docked with changing results > should stay on the anchor’s top with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### chromium M11 (a hidden view): a view without a box is read
+ × tests/search/search-view-window.browser.test.ts:336 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### chromium M12 (a removed view): the listener stays
+ × tests/search/search-view-window.browser.test.ts:348 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### chromium M13 (two thirds of the window): the division inside min()
+ Test Files  2 passed (2)
+      Tests  155 passed (155)
+### chromium the review probe's test 1 under M7: each line says what the mutated source reads
+# Chrome/158.0.0.0 Safari/537.36
+1 | layout off and on | M7 | header top 400 STALE, the bar is at 150
+1 | the same, with the styles flushed between | M7 | header top 400 STALE, the bar is at 150
+1 | a resize event | M7 | header top 400 STALE, the bar is at 150
+1 | a resize event after an unrelated style of .anchor | M7 | header top 400 STALE, the bar is at 150
+1 | a resize event after an unrelated attribute of the host | M7 | header top 400 STALE, the bar is at 150
+1 | closed, scrolled and opened again | M7 | header top 400 STALE, the bar is at 150
+1 | a resize event a frame later | M7 | header top 150 ok
+### chromium B (every property): src/search as at d6ff2dd99, the merge base
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, ltr > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, rtl > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:193 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × tests/search/search-view-window.browser.test.ts:201 > mx-search-view docked while the page scrolls > should stay in place when the page scrolls its anchor out of the window
+ × tests/search/search-view-window.browser.test.ts:210 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ × tests/search/search-view-window.browser.test.ts:223 > mx-search-view docked while the page scrolls > should leave the page’s scroll position when it opens
+ × tests/search/search-view-window.browser.test.ts:229 > mx-search-view docked while the page scrolls > should leave the page’s scroll position when it closes
+ × tests/search/search-view-window.browser.test.ts:252 > mx-search-view docked again while it is open > should be whole in the window when layout docks a full-screen view
+ × tests/search/search-view-window.browser.test.ts:263 > mx-search-view docked again while it is open > should stay in place while the page scrolls after layout docks it
+ × tests/search/search-view-window.browser.test.ts:319 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ × tests/search/search-view-window.browser.test.ts:348 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  25 failed | 130 passed (155)
+
+### firefox unmutated
+ Test Files  2 passed (2)
+      Tests  155 passed (155)
+### firefox M1 (whole in the window): the insets without bounds
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, ltr > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, rtl > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:252 > mx-search-view docked again while it is open > should be whole in the window when layout docks a full-screen view
+ × tests/search/search-view-window.browser.test.ts:319 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  18 failed | 137 passed (155)
+### firefox M2 (the room limits the height): two thirds of the window alone
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:193 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 152 passed (155)
+### firefox M3 (placed when it opens): no read at the opening
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:145 > mx-search-view docked in the window, ltr > should cover the top of an anchor in the window of a scrolled page, centred on it
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:145 > mx-search-view docked in the window, rtl > should cover the top of an anchor in the window of a scrolled page, centred on it
+ × tests/search/search-view-window.browser.test.ts:193 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × tests/search/search-view-window.browser.test.ts:201 > mx-search-view docked while the page scrolls > should stay in place when the page scrolls its anchor out of the window
+ × tests/search/search-view-window.browser.test.ts:210 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  9 failed | 146 passed (155)
+### firefox M4 (placed when layout docks it): no read at the attribute
+ × tests/search/search-view-window.browser.test.ts:252 > mx-search-view docked again while it is open > should be whole in the window when layout docks a full-screen view
+ × tests/search/search-view-window.browser.test.ts:263 > mx-search-view docked again while it is open > should stay in place while the page scrolls after layout docks it
+ × tests/search/search-view-window.browser.test.ts:304 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 152 passed (155)
+### firefox M5 (placed when the window changes): no read at a resize
+ × tests/search/search-view-window.browser.test.ts:242 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:274 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ × tests/search/search-view-window.browser.test.ts:319 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 152 passed (155)
+### firefox M6 (in place at any other time): showModal() on an open view reads
+ × tests/search/search-view-window.browser.test.ts:210 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### firefox M7 (a fresh read): the element keeps its box between reads
+ × tests/search/search-view-window.browser.test.ts:304 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### firefox M8 (a fresh read): the dialog is measured, src/search at 28dbbc0e1
+ × tests/search/search-view-window.browser.test.ts:348 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### firefox M9 (opening doesn't scroll the page): the bounds apply only after the read
+ Test Files  2 passed (2)
+      Tests  155 passed (155)
+### firefox M10 (the results don't move the view): the view moves up to fit two thirds of the window
+ × tests/search/search-view-window.browser.test.ts:184 > mx-search-view docked with changing results > should stay on the anchor’s top with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### firefox M11 (a hidden view): a view without a box is read
+ × tests/search/search-view-window.browser.test.ts:336 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### firefox M12 (a removed view): the listener stays
+ × tests/search/search-view-window.browser.test.ts:348 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 154 passed (155)
+### firefox M13 (two thirds of the window): the division inside min()
+ × tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, ltr > should be two thirds of the window with many results, which scroll
+ × tests/search/search-view.spec.browser.test.ts:315 > mx-search-view docked, rtl > should be two thirds of the window with many results, which scroll
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 153 passed (155)
+### firefox the review probe's test 1 under M7: each line says what the mutated source reads
+# Firefox/159.0
+1 | layout off and on | M7 | header top 400 STALE, the bar is at 150
+1 | the same, with the styles flushed between | M7 | header top 150 ok
+1 | a resize event | M7 | header top 400 STALE, the bar is at 150
+1 | a resize event after an unrelated style of .anchor | M7 | header top 400 STALE, the bar is at 150
+1 | a resize event after an unrelated attribute of the host | M7 | header top 400 STALE, the bar is at 150
+1 | closed, scrolled and opened again | M7 | header top 150 ok
+1 | a resize event a frame later | M7 | header top 150 ok
+### firefox B (every property): src/search as at d6ff2dd99, the merge base
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, ltr > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, rtl > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:193 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × tests/search/search-view-window.browser.test.ts:201 > mx-search-view docked while the page scrolls > should stay in place when the page scrolls its anchor out of the window
+ × tests/search/search-view-window.browser.test.ts:210 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ × tests/search/search-view-window.browser.test.ts:252 > mx-search-view docked again while it is open > should be whole in the window when layout docks a full-screen view
+ × tests/search/search-view-window.browser.test.ts:263 > mx-search-view docked again while it is open > should stay in place while the page scrolls after layout docks it
+ × tests/search/search-view-window.browser.test.ts:319 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ × tests/search/search-view-window.browser.test.ts:348 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  25 failed | 130 passed (155)
+
+### webkit unmutated
+ Test Files  2 passed (2)
+      Tests  154 passed | 1 skipped (155)
+### webkit M1 (whole in the window): the insets without bounds
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, ltr > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, rtl > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:252 > mx-search-view docked again while it is open > should be whole in the window when layout docks a full-screen view
+ × tests/search/search-view-window.browser.test.ts:319 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  18 failed | 136 passed | 1 skipped (155)
+### webkit M2 (the room limits the height): two thirds of the window alone
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:193 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 151 passed | 1 skipped (155)
+### webkit M3 (placed when it opens): no read at the opening
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:193 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × tests/search/search-view-window.browser.test.ts:201 > mx-search-view docked while the page scrolls > should stay in place when the page scrolls its anchor out of the window
+ × tests/search/search-view-window.browser.test.ts:210 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 149 passed | 1 skipped (155)
+### webkit M4 (placed when layout docks it): no read at the attribute
+ × tests/search/search-view-window.browser.test.ts:263 > mx-search-view docked again while it is open > should stay in place while the page scrolls after layout docks it
+ × tests/search/search-view-window.browser.test.ts:304 > mx-search-view docked again while it is open > should cover the anchor’s new place when layout docks it again in the task that scrolled the page
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 152 passed | 1 skipped (155)
+### webkit M5 (placed when the window changes): no read at a resize
+ × tests/search/search-view-window.browser.test.ts:242 > mx-search-view docked again while it is open > should centre the header on its anchor after the window narrows
+ × tests/search/search-view-window.browser.test.ts:274 > mx-search-view docked again while it is open > should cover the anchor’s new place when the window narrows after the page scrolled
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 152 passed | 1 skipped (155)
+### webkit M6 (in place at any other time): showModal() on an open view reads
+ × tests/search/search-view-window.browser.test.ts:210 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 153 passed | 1 skipped (155)
+### webkit M7 (a fresh read): the element keeps its box between reads
+ Test Files  2 passed (2)
+      Tests  154 passed | 1 skipped (155)
+### webkit M8 (a fresh read): the dialog is measured, src/search at 28dbbc0e1
+ × tests/search/search-view-window.browser.test.ts:348 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 153 passed | 1 skipped (155)
+### webkit M9 (opening doesn't scroll the page): the bounds apply only after the read
+ Test Files  2 passed (2)
+      Tests  154 passed | 1 skipped (155)
+### webkit M10 (the results don't move the view): the view moves up to fit two thirds of the window
+ × tests/search/search-view-window.browser.test.ts:184 > mx-search-view docked with changing results > should stay on the anchor’s top with 30 results
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 153 passed | 1 skipped (155)
+### webkit M11 (a hidden view): a view without a box is read
+ × tests/search/search-view-window.browser.test.ts:336 > mx-search-view docked again while it is open > should keep the place that it had when it opens again hidden
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 153 passed | 1 skipped (155)
+### webkit M12 (a removed view): the listener stays
+ × tests/search/search-view-window.browser.test.ts:348 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 153 passed | 1 skipped (155)
+### webkit M13 (two thirds of the window): the division inside min()
+ Test Files  2 passed (2)
+      Tests  154 passed | 1 skipped (155)
+### webkit the review probe's test 1 under M7: each line says what the mutated source reads
+# Version/27.2 Safari/605.1.15
+1 | layout off and on | M7 | header top 150 ok
+1 | the same, with the styles flushed between | M7 | header top 150 ok
+1 | a resize event | M7 | header top 400 STALE, the bar is at 150
+1 | a resize event after an unrelated style of .anchor | M7 | header top 150 ok
+1 | a resize event after an unrelated attribute of the host | M7 | header top 150 ok
+1 | closed, scrolled and opened again | M7 | header top 150 ok
+1 | a resize event a frame later | M7 | header top 150 ok
+### webkit B (every property): src/search as at d6ff2dd99, the merge base
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, ltr > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, ltr > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, ltr > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor scrolled out above
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor below the window
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the left
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor 8px from the right
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor in the middle, under 30 results
+ × tests/search/search-view-window.browser.test.ts:126 > mx-search-view docked in the window, rtl > should be whole with the anchor at the bottom
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s left edge
+ × tests/search/search-view-window.browser.test.ts:133 > mx-search-view docked in the window, rtl > should move a view wider than its anchor no further than the window’s right edge
+ × tests/search/search-view-window.browser.test.ts:158 > mx-search-view docked in the window, rtl > should move a view with an anchor at the bottom no further than the window’s bottom
+ × tests/search/search-view-window.browser.test.ts:193 > mx-search-view docked with changing results > should be whole in the window with 30 results
+ × tests/search/search-view-window.browser.test.ts:201 > mx-search-view docked while the page scrolls > should stay in place when the page scrolls its anchor out of the window
+ × tests/search/search-view-window.browser.test.ts:210 > mx-search-view docked while the page scrolls > should stay in place when the page opens it again while it is open
+ × tests/search/search-view-window.browser.test.ts:223 > mx-search-view docked while the page scrolls > should leave the page’s scroll position when it opens
+ × tests/search/search-view-window.browser.test.ts:229 > mx-search-view docked while the page scrolls > should leave the page’s scroll position when it closes
+ × tests/search/search-view-window.browser.test.ts:252 > mx-search-view docked again while it is open > should be whole in the window when layout docks a full-screen view
+ × tests/search/search-view-window.browser.test.ts:263 > mx-search-view docked again while it is open > should stay in place while the page scrolls after layout docks it
+ × tests/search/search-view-window.browser.test.ts:319 > mx-search-view docked again while it is open > should take its place at a resize after it shows, when it opened hidden
+ × tests/search/search-view-window.browser.test.ts:348 > mx-search-view docked again while it is open > should not read its place at a resize after the page removes it
+ Test Files  1 failed | 1 passed (2)
+      Tests  27 failed | 127 passed | 1 skipped (155)

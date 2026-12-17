@@ -1,0 +1,202 @@
+// Probe of #809's feature proof (#799 r0): the cases that the rows don't have.
+// Copied into packages/material-x/tests/ to run, and removed after.
+import { it } from 'vitest';
+import { commands, server, userEvent } from 'vitest/browser';
+import '../src/button/icon-button.ts';
+import menuMdx from '../src/menu/menu.mdx?raw';
+import '../src/menu/menu-item.ts';
+import '../src/menu/menu.ts';
+import '../src/tooltip/rich-tooltip.ts';
+import '../src/tooltip/tooltip.ts';
+import { nextFrame } from './browser.ts';
+import { TAB } from './focus-indicator.ts';
+
+const TICK = String.fromCharCode(96);
+const snippet = (name: string): string => {
+  const from = menuMdx.indexOf(TICK, menuMdx.indexOf('export const ' + name + ' = ' + TICK)) + 1;
+  return menuMdx.slice(from, menuMdx.indexOf(TICK, from));
+};
+const pause = async (ms: number) => { await new Promise((r) => { setTimeout(r, ms); }); };
+const settle = async () => { await nextFrame(); await pause(0); };
+const TAGS = ['mx-tooltip', 'mx-rich-tooltip'];
+const MENU = '<mx-menu id="menu" aria-label="More"><mx-menu-item>One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>';
+const wrap = (tag: string, anchor: string, attributes = '') => '<' + tag + ' ' + attributes + '>' + anchor + '<span slot="supporting-text">Text</span></' + tag + '>';
+const NATIVE = '<button id="b" popovertarget="menu">More</button>';
+const PLAIN = '<div id="p" popover><button autofocus>Inside</button></div>';
+
+type Tip = HTMLElement & { open: boolean; show: () => void; persistent?: boolean };
+let errors: string[] = [];
+const q = <T extends HTMLElement>(s: string) => document.querySelector<T>(s)!;
+const tip = (tag: string) => q<Tip>(tag);
+const read = (tag: string) => {
+  const line = 'tooltip ' + (tip(tag)?.open ? 'open' : 'closed') + ', focus ' + (document.activeElement?.id || document.activeElement?.localName) + ', errors ' + errors.length;
+  errors = [];
+  return line;
+};
+const start = async (html: string) => {
+  document.body.innerHTML = '<div style="padding: 150px"><button id="first">F</button>' + html + '</div>';
+  await commands.pointerMove(window.innerWidth - 2, window.innerHeight - 2, 1);
+  await nextFrame();
+  errors = [];
+  q('#first').focus();
+};
+const key = async (keys: string) => { await userEvent.keyboard(keys); await settle(); };
+
+const CASES: Record<string, (tag: string) => Promise<string>> = {
+  'mx-icon-button, the documented listeners, Escape': async (tag) => {
+    await start(wrap(tag, '<mx-icon-button id="share" aria-label="Share">S</mx-icon-button>') + '<mx-menu id="share-menu" aria-label="Share"><mx-menu-item>One</mx-menu-item></mx-menu>');
+    new Function(snippet('listenersSnippet'))();
+    await key(TAB); await key('{Enter}');
+    const opened = q('#share-menu').matches(':popover-open');
+    await key('{Escape}');
+    return 'menu opened ' + opened + ' | ' + read(tag);
+  },
+  'Enter on an item': async (tag) => {
+    await start(wrap(tag, NATIVE) + MENU);
+    await key(TAB); await key('{Enter}'); await key('{Enter}');
+    return 'menu open ' + q('#menu').matches(':popover-open') + ' | ' + read(tag);
+  },
+  'Escape in the menu, then Tab away': async (tag) => {
+    await start(wrap(tag, NATIVE) + MENU + '<button id="last">L</button>');
+    await key(TAB); await key('{Enter}'); await key('{Escape}');
+    const first = read(tag);
+    await pause(1700);
+    const kept = read(tag);
+    await key(TAB);
+    const left = read(tag);
+    await pause(1700);
+    return first + ' | 1700 ms later ' + kept + ' | Tab ' + left + ' | 1700 ms later ' + read(tag);
+  },
+  'Escape in the menu, then Escape again': async (tag) => {
+    await start(wrap(tag, NATIVE) + MENU);
+    await key(TAB); await key('{Enter}'); await key('{Escape}');
+    const first = read(tag);
+    await key('{Escape}'); await pause(100);
+    return first + ' | ' + read(tag);
+  },
+  'an item that opens a modal dialog': async (tag) => {
+    await start(wrap(tag, NATIVE) + MENU + '<dialog id="d"><button id="in">In</button></dialog>');
+    q('#menu').addEventListener('click', () => { q<HTMLDialogElement>('#d').showModal(); });
+    await key(TAB); await key('{Enter}'); await key('{Enter}'); await pause(100);
+    return read(tag);
+  },
+  'an item that opens another popover': async (tag) => {
+    await start(wrap(tag, NATIVE) + MENU + '<div id="o" popover><button id="in" autofocus>In</button></div>');
+    q('#menu').addEventListener('click', () => { q('#o').showPopover(); });
+    await key(TAB); await key('{Enter}'); await key('{Enter}'); await pause(100);
+    return read(tag);
+  },
+  'blur() in a focus listener, a popover closes': async (tag) => {
+    await start(wrap(tag, '<button id="b">B</button>') + PLAIN);
+    await key(TAB);
+    q('#p').showPopover(); await settle();
+    q('#b').addEventListener('focus', () => { q('#b').blur(); });
+    q('#p').hidePopover(); await settle(); await pause(50);
+    return read(tag);
+  },
+  'blur() in a focusin listener on the document, a popover closes': async (tag) => {
+    await start(wrap(tag, '<button id="b">B</button>') + PLAIN);
+    await key(TAB);
+    q('#p').showPopover(); await settle();
+    const c = new AbortController(); let seen = 0;
+    document.addEventListener('focusin', () => { seen++; q('#b').blur(); }, { signal: c.signal });
+    q('#p').hidePopover(); c.abort(); await settle(); await pause(50);
+    return 'seen ' + seen + ' | ' + read(tag);
+  },
+  'blur() in a focusin listener on the document, a popover opens': async (tag) => {
+    await start('<button popovertarget="p">O</button><div id="p" popover>' + wrap(tag, '<button id="b" autofocus>B</button>') + '</div>');
+    const c = new AbortController(); let seen = 0;
+    await key(TAB);
+    document.addEventListener('focusin', () => { seen++; q('#b').blur(); }, { signal: c.signal });
+    await key('{Enter}'); c.abort(); await pause(50);
+    return 'seen ' + seen + ' | ' + read(tag);
+  },
+  'the tooltip leaves the document in the same task': async (tag) => {
+    await start(wrap(tag, '<button id="b">B</button>') + PLAIN);
+    await key(TAB);
+    q('#p').showPopover(); await settle();
+    const host = tip(tag);
+    q('#p').hidePopover(); host.remove(); await settle(); await pause(50);
+    const out = 'open out of the document ' + host.open;
+    document.body.append(host); await pause(50);
+    return out + ' | back ' + read(tag);
+  },
+  'a popover opens and moves focus from one tooltip to another': async (tag) => {
+    await start(wrap(tag, '<button id="b" popovertarget="p">B</button>') + '<div id="p" popover>' + wrap(tag, '<button id="c" autofocus>C</button>') + '</div>');
+    await key(TAB);
+    const all = () => [...document.querySelectorAll<Tip>(tag)].map((t) => (t.open ? 'open' : 'closed')).join(' ');
+    const a = all(); await key('{Enter}'); const b = all(); await key('{Escape}'); const c = all(); await key('{Escape}');
+    return a + ' | Enter ' + b + ' | Escape ' + c + ' | Escape ' + all() + ' | ' + read(tag);
+  },
+  'opened by a press, Escape': async (tag) => {
+    await start(wrap(tag, NATIVE) + MENU);
+    const r = q('#b').getBoundingClientRect();
+    await commands.pointerPress(r.x + r.width / 2, r.y + r.height / 2); await commands.pointerRelease();
+    await commands.pointerMove(window.innerWidth - 2, window.innerHeight - 2, 1); await settle();
+    const opened = q('#menu').matches(':popover-open');
+    await key('{Escape}');
+    return 'menu opened ' + opened + ', :focus-visible ' + q('#b').matches(':focus-visible') + ' | ' + read(tag);
+  },
+  'a pointer that has just reached the anchor, then hidePopover() and blur() in one task': async (tag) => {
+    const run = async (withFocus: boolean) => {
+      await start(wrap(tag, '<button id="b">B</button>') + PLAIN);
+      if (withFocus) await key(TAB); else q('#first').focus();
+      q('#p').showPopover(); await settle(); await pause(1800);
+      const r = q('#b').getBoundingClientRect();
+      await commands.pointerMove(r.x + r.width / 2, r.y + r.height / 2, 1);
+      const before = tip(tag).open;
+      q('#p').hidePopover(); if (withFocus) q('#b').blur();
+      await pause(600);
+      return 'before ' + before + ', ' + read(tag);
+    };
+    return 'focus returned and left: ' + (await run(true)) + ' | focus returned elsewhere: ' + (await run(false));
+  },
+  'show() by the page while another popover opens or closes': async (tag) => {
+    const out: string[] = [];
+    for (const event of ['beforetoggle', 'focusin']) {
+      for (const state of ['open', 'closed']) {
+        // The tooltip's anchor never gets focus here, so only the page's call is read.
+        await start(wrap(tag, '<button id="b">B</button>') + PLAIN);
+        if (state === 'closed') { q('#p').showPopover(); await settle(); }
+        let result = 'no event';
+        const c = new AbortController();
+        (event === 'focusin' ? document : q('#p')).addEventListener(event, () => { try { tip(tag).show(); result = 'shown'; } catch (e) { result = 'throws ' + (e as Error).name; } }, { once: true, signal: c.signal });
+        if (state === 'open') q('#p').showPopover(); else q('#p').hidePopover();
+        c.abort();
+        await settle();
+        out.push(event + ' as it goes ' + state + ': ' + result + ', ' + read(tag));
+      }
+    }
+    return out.join(' | ');
+  },
+  'persistent set in the same task': async (tag) => {
+    if (tag === 'mx-tooltip') return 'not a rich tooltip';
+    await start(wrap(tag, '<button id="b">B</button>') + PLAIN);
+    await key(TAB); q('#p').showPopover(); await settle();
+    q('#p').hidePopover(); tip(tag).persistent = true; await settle();
+    return read(tag);
+  },
+  'persistent, Escape in the menu': async (tag) => {
+    if (tag === 'mx-tooltip') return 'not a rich tooltip';
+    await start(wrap(tag, '<button id="b">B</button>', 'persistent') + PLAIN);
+    await key(TAB); q('#p').showPopover(); await settle(); await key('{Escape}');
+    return read(tag);
+  },
+};
+
+it('reads the cases', async () => {
+  window.addEventListener('error', (event) => { event.preventDefault(); event.stopImmediatePropagation(); errors.push(event.message); }, { capture: true });
+  const lines: string[] = [];
+  for (const [name, run] of Object.entries(CASES)) {
+    for (const tag of TAGS) {
+      const seen = new Map<string, number>();
+      for (let i = 0; i < 3; i++) {
+        let line: string;
+        try { line = await run(tag); } catch (e) { line = 'PROBE FAILED ' + String(e); }
+        seen.set(line, (seen.get(line) ?? 0) + 1);
+      }
+      lines.push(name + ' | ' + tag + '\n    ' + [...seen].map(([l, n]) => n + ' of 3: ' + l).join('\n    '));
+    }
+  }
+  console.log('\n== ' + server.browser + '\n' + lines.join('\n'));
+}, 280_000);

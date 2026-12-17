@@ -5,7 +5,7 @@ import '../../src/tooltip/rich-tooltip.ts';
 import '../../src/tooltip/tooltip.ts';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 
 export type TooltipElement = HTMLElementTagNameMap['mx-tooltip'];
 export type RichTooltipElement = HTMLElementTagNameMap['mx-rich-tooltip'];
@@ -152,9 +152,7 @@ export async function tabOnto(element: Element): Promise<HTMLButtonElement> {
 
 /** A real Tab, or Shift+Tab. */
 export async function tab(backward = false): Promise<void> {
-  await userEvent.keyboard(
-    backward ? TAB.replace('{Tab}', '{Shift>}{Tab}{/Shift}') : TAB,
-  );
+  await userEvent.keyboard(backward ? SHIFT_TAB : TAB);
 }
 
 /** The element that has focus, through the shadow roots that hold it. */
@@ -191,6 +189,76 @@ export async function whenToggledClosed(host: AnyTooltip): Promise<void> {
     };
     popover.addEventListener('toggle', onToggle);
   });
+}
+
+/** Waits a frame and a task. */
+export async function frameAndTask(): Promise<void> {
+  await nextFrame();
+  await new Promise<void>((resolve) => {
+    setTimeout(resolve);
+  });
+}
+
+/**
+ * Counts the window's `error` events until `signal` aborts, and keeps them
+ * from the test runner, so a row reports them itself.
+ */
+export function countErrors(signal: AbortSignal): { count: number } {
+  const counter = { count: 0 };
+  window.addEventListener(
+    'error',
+    (event) => {
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      counter.count += 1;
+    },
+    { capture: true, signal },
+  );
+
+  return counter;
+}
+
+/** A tooltip of `tag` with a text, around the native `<button>` `anchor`. */
+function tooltipAround(tag: string, anchor: string): string {
+  return `<${tag}>${anchor}<span slot="supporting-text">Text</span></${tag}>`;
+}
+
+/**
+ * A tooltip of `tag` around a `<button>` that opens an `mx-menu`. The row
+ * imports the menu's modules.
+ */
+export async function createMenuAnchor(
+  tag: 'mx-tooltip' | 'mx-rich-tooltip',
+): Promise<Readonly<{ host: AnyTooltip; menu: HTMLElement }>> {
+  document.body.innerHTML = `${tooltipAround(
+    tag,
+    '<button popovertarget="menu">More</button>',
+  )}<mx-menu id="menu" aria-label="More"><mx-menu-item>One</mx-menu-item></mx-menu>`;
+  await nextFrame();
+
+  return {
+    host: document.querySelector(tag)!,
+    menu: document.querySelector<HTMLElement>('#menu')!,
+  };
+}
+
+/**
+ * A popover whose `autofocus` element is the anchor of a tooltip of `tag`,
+ * and the `<button>` that opens it.
+ */
+export async function createAutofocusAnchor(
+  tag: 'mx-tooltip' | 'mx-rich-tooltip',
+): Promise<Readonly<{ host: AnyTooltip; opener: HTMLElement }>> {
+  document.body.innerHTML = `<button popovertarget="outer">Open</button><div id="outer" popover>${tooltipAround(
+    tag,
+    '<button autofocus>Save</button>',
+  )}</div>`;
+  await nextFrame();
+
+  return {
+    host: document.querySelector(tag)!,
+    opener: document.querySelector<HTMLElement>('button')!,
+  };
 }
 
 /** Counts the host's `close` events. */

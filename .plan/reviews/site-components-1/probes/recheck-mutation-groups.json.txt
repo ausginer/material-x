@@ -1,0 +1,205 @@
+{
+ "g1": {
+  "from": [
+   "CC4: the scroll's selection removed",
+   "CC12: the 840px query removed",
+   "CC13: the closing left out",
+   "CC14: the checkbox's answer left out",
+   "CC14: the switch's answer left out",
+   "CC14: the radio button's answer left out",
+   "CC14: the select's answer left out",
+   "CP6: the navigation rail's preview as it was"
+  ],
+  "edits": [],
+  "rows": "CC4:|CC12:|CC13:|CC14:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "g2": {
+  "from": [
+   "CC4: a selection that only a section entering the window's top changes",
+   "CC12: a row of choices that clips and does not scroll",
+   "CC14: the tab's answer left out",
+   "CC14: the Checked control sets the subject's attribute alone",
+   "CC16: the width's rule removed"
+  ],
+  "edits": [],
+  "rows": "CC4:|CC12:|CC14:|CC16:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "g3": {
+  "from": [
+   "CC4: the press left out of the selection",
+   "CC12: a variant instance as wide as its content",
+   "CC14: the code left unchanged"
+  ],
+  "edits": [],
+  "rows": "CC4:|CC12:|CC14:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "g4": {
+  "from": [
+   "CC12: tiles narrower than 200px",
+   "CC14: the control left unchanged",
+   "CC14: the navigation item's answer left out",
+   "CC14: the variants without an answer"
+  ],
+  "edits": [],
+  "rows": "CC12:|CC14:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "g5": {
+  "from": [
+   "CP6: a tag that widens its tile"
+  ],
+  "edits": [],
+  "rows": "CP6:|CC12:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "r1": {
+  "from": [],
+  "edits": [
+   [
+    "src/styles/components.styles.css",
+    "  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n}\n\n.filter-count",
+    "  padding: 8px;\n  overflow-x: hidden;\n  box-sizing: border-box;\n}\n\n.filter-count"
+   ]
+  ],
+  "rows": "CC12:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "r2": {
+  "from": [],
+  "edits": [
+   [
+    "src/components/section-bar.ts",
+    "page.scrollHeight - page.clientHeight - scrollY < 1",
+    "false"
+   ],
+   [
+    "src/components/instance-state.ts",
+    "      event.preventDefault();\n",
+    ""
+   ],
+   [
+    "src/components/instance-state.ts",
+    "          write(target, 'indeterminate', null);\n",
+    "          void 0;\n"
+   ],
+   [
+    "src/styles/components.styles.css",
+    "  block-size: 136px;",
+    "  block-size: 112px;"
+   ]
+  ],
+  "rows": "CC4:|CC14:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "r3": {
+  "from": [],
+  "edits": [
+   [
+    "src/components/section-bar.ts",
+    "      chosen = undefined;\n",
+    ""
+   ],
+   [
+    "src/styles/components.styles.css",
+    ":is(mx-linear-progress-indicator, mx-slider, mx-tabs)",
+    ":is(mx-linear-progress-indicator, mx-slider)"
+   ]
+  ],
+  "rows": "CC4:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "r4": {
+  "from": [],
+  "edits": [
+   [
+    "src/components/tokens.ts",
+    "      text: formatValue(toCSSValue(entry.resolvedValue as StoredValue)),",
+    "      text: entry && 'wrong',"
+   ]
+  ],
+  "rows": "CC8:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ],
+  "engines": "chromium"
+ },
+ "r5": {
+  "from": [],
+  "edits": [
+   [
+    "src/styles/components.styles.css",
+    "/* An instance that is wider than the area scrolls inside it. */\n.playground-instance {",
+    "/* The controls as they were at 94b52b6ef. */\n.playground-controls .choices {\n  max-inline-size: none;\n  overflow-x: visible;\n}\n\n.playground-instance {"
+   ],
+   [
+    "src/styles/components.styles.css",
+    "  grid-template-columns: minmax(0, 1fr);\n  max-inline-size: 100%;\n  justify-items: start;",
+    "  justify-items: start;"
+   ]
+  ],
+  "rows": "CC12:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "g1a": {
+  "from": [
+   "CC4: the scroll's selection removed",
+   "CC12: the 840px query removed",
+   "CC13: the closing left out",
+   "CC14: the checkbox's answer left out",
+   "CC14: the radio button's answer left out",
+   "CC14: the select's answer left out",
+   "CP6: the navigation rail's preview as it was"
+  ],
+  "edits": [],
+  "rows": "CC4:|CC12:|CC13:|CC14:|CP6:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "g1b": {
+  "from": [
+   "CC14: the switch's answer left out"
+  ],
+  "edits": [],
+  "rows": "CC14:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ]
+ },
+ "r1b": {
+  "from": [],
+  "edits": [
+   [
+    "src/styles/components.styles.css",
+    "  padding: 8px;\n  overflow-x: auto;\n  box-sizing: border-box;\n}\n\n.filter-count",
+    "  padding: 8px;\n  overflow-x: hidden;\n  box-sizing: border-box;\n}\n\n.filter-count"
+   ]
+  ],
+  "rows": "CC12:",
+  "files": [
+   "packages/site/tests/rows/components.node.test.ts"
+  ],
+  "engines": "webkit"
+ }
+}

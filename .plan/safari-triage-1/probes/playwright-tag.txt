@@ -1,0 +1,71 @@
+The probe of repo:RD-12 property 5's item on the gate. It ran in packages/material-x as three files beside a temporary Vitest config, and isn't the implementation.
+
+== zz-probe.config.ts: the package's config, with the tag and the guard added to its browser and spec projects. PROBE_SKIP=1 gives the tag the `skip` that a Safari project would give it.
+
+import { defineConfig, mergeConfig } from 'vitest/config';
+import { createMaterialXTestConfig } from '../../.scripts/vitest-config.ts';
+import { materialXBrowserCommands } from './tests/support/commands.node.ts';
+export default defineConfig((env) => {
+  const config: any = createMaterialXTestConfig(env, new URL('./', import.meta.url), materialXBrowserCommands);
+  config.test.projects = config.test.projects.filter((p: any) => p.test.name.startsWith('browser') || p.test.name.startsWith('spec')).map((p: any) => mergeConfig(p, { test: {
+    tags: [{ name: 'playwright', description: 'x', ...(process.env.PROBE_SKIP ? { skip: true } : {}) }],
+    setupFiles: ['tests/zz-guard.ts'],
+  }}));
+  return config;
+});
+
+== tests/zz-guard.ts
+
+import { TestRunner } from 'vitest';
+import { commands } from 'vitest/browser';
+for (const name of ['emulateReducedMotion', 'emulateForcedColors'] as const) {
+  const original = commands[name].bind(commands);
+  (commands as any)[name] = async (on: boolean) => {
+    const test = TestRunner.getCurrentTest();
+    if (!test?.tags?.includes('playwright')) {
+      throw new Error(name + ' needs Playwright: tag the row playwright. Row: ' + String(test?.name));
+    }
+    await original(on);
+  };
+}
+
+== tests/zz-probe.browser.test.ts
+
+import { afterEach, beforeAll, describe, expect, it, onTestFinished } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import { setReducedMotion } from './browser.ts';
+const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+describe('tagged', { tags: ['playwright'] }, () => {
+  it('direct, reset by onTestFinished', async () => {
+    await setReducedMotion(true);
+    onTestFinished(async () => { await setReducedMotion(false); });
+    expect(reduced()).toBe(true);
+  });
+  it('was reset', () => { expect(reduced()).toBe(false); });
+});
+describe.skipIf(server.browser === 'webkit')('tagged with condition', { tags: ['playwright'] }, () => {
+  it.each([1, 2])('each %s', async () => { await commands.emulateForcedColors(false); });
+});
+it('row tag', { tags: ['playwright'] }, async () => { await commands.emulateForcedColors(false); });
+it('X untagged direct fails', async () => { await commands.emulateForcedColors(false); });
+it('X untagged through the helper fails', async () => { await setReducedMotion(true); });
+it('plain passes', () => {});
+describe('X afterEach fails in an untagged row', () => {
+  afterEach(async () => { await commands.emulateForcedColors(false); });
+  it('untagged', () => {});
+  it('tagged passes', { tags: ['playwright'] }, () => {});
+});
+describe('X onTestFinished fails in an untagged row', () => {
+  it('untagged', () => { onTestFinished(async () => { await commands.emulateForcedColors(false); }); });
+});
+describe('X beforeAll fails', () => {
+  beforeAll(async () => { await commands.emulateForcedColors(false); });
+  it('row', () => {});
+});
+
+== tests/zz-probe2.browser.test.ts
+
+import { afterAll, it } from 'vitest';
+import { commands } from 'vitest/browser';
+afterAll(async () => { await commands.emulateForcedColors(false); });
+it('a file whose afterAll resets', () => {});

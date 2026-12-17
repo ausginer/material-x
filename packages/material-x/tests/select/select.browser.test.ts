@@ -1,9 +1,17 @@
-import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  type TestContext,
+} from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type Option from '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import type Select from '../../src/select/select.ts';
 import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import {
   countWhole,
   cutLabels,
@@ -15,10 +23,19 @@ import {
   WIDE_LABEL,
 } from '../menu/menu-place.ts';
 
-const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
-
 /** A label about 340px wide, wider than the 200px field of a placed select. */
 const OPTION_LABEL = 'An option whose label is much wider than its field';
+
+/**
+ * Skips a row whose key is an arrow pressed with Alt in Safari: safaridriver
+ * gives such an arrow a control character as its `key`.
+ */
+function skipAltArrowInSafari({ skip }: TestContext, key: string): void {
+  skip(
+    server.browser === 'safari' && key.startsWith('{Alt>}'),
+    'safaridriver sends no arrow with Alt',
+  );
+}
 
 const FRUITS = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry'] as const;
 
@@ -489,22 +506,26 @@ describe('mx-select controlled choice', () => {
 });
 
 describe('mx-select keyboard while closed', () => {
-  it.each([
+  it.for([
     '{ArrowDown}',
     '{ArrowUp}',
     '{Enter}',
     ' ',
     '{Alt>}{ArrowDown}{/Alt}',
-  ])('should open with the selected option active on %s', async (key) => {
-    const select = createSelect({ value: 'Cherry' });
+  ])(
+    'should open with the selected option active on %s',
+    async (key, context) => {
+      skipAltArrowInSafari(context, key);
+      const select = createSelect({ value: 'Cherry' });
 
-    await focusAndOpen(select, key);
+      await focusAndOpen(select, key);
 
-    expect([isOpen(select), activeOf(select)]).toEqual([
-      true,
-      optionNamed(select, 'Cherry'),
-    ]);
-  });
+      expect([isOpen(select), activeOf(select)]).toEqual([
+        true,
+        optionNamed(select, 'Cherry'),
+      ]);
+    },
+  );
 
   it('should open with the first enabled option active when none is selected', async () => {
     const select = createSelect({
@@ -657,9 +678,10 @@ describe('mx-select keyboard while open', () => {
     expect(activeOf(select)).toBe(optionNamed(select, 'Item 0'));
   });
 
-  it.each(['{Enter}', ' ', '{Alt>}{ArrowUp}{/Alt}'])(
+  it.for(['{Enter}', ' ', '{Alt>}{ArrowUp}{/Alt}'])(
     'should choose the active option and close on %s',
-    async (key) => {
+    async (key, context) => {
+      skipAltArrowInSafari(context, key);
       const select = createSelect({ value: 'Apple' });
       const events = recordChoices();
 
@@ -693,7 +715,7 @@ describe('mx-select keyboard while open', () => {
     const events = recordChoices();
 
     await focusAndOpen(select);
-    await userEvent.keyboard('{ArrowDown}{Shift>}{Tab}{/Shift}');
+    await userEvent.keyboard(`{ArrowDown}${SHIFT_TAB}`);
 
     expect([isOpen(select), events.length, document.activeElement]).toEqual([
       false,

@@ -1,0 +1,25 @@
+// Second recheck probe for #770 r5, at 234d0e9b5: the window's bounds after a read that throws. Run by run-recheck.sh.
+import { expect, it } from 'vitest';
+import '../../src/search/search-view.ts';
+import { nextPaint } from '../browser.ts';
+
+const lines: string[] = [];
+const engine = navigator.userAgent.replace(/.*(Chrome|Firefox|Version)/, '$1');
+const part = (h: Element, s = '.host') => h.shadowRoot!.querySelector<HTMLElement>(s)!;
+const box = (e: Element) => { const b = e.getBoundingClientRect(); return 'top ' + Math.round(b.top) + ', bottom ' + Math.round(b.bottom); };
+
+it('L the bar scrolled out above', async () => {
+  for (const when of ['in a task of its own', 'beforetoggle of a closing popover']) {
+    document.body.innerHTML = '<style>body { margin: 0; } .b { position: absolute; top: 16px; left: 400px; width: 400px; height: 56px; anchor-name: --s; } mx-search-view::part(impl) { position-anchor: --s; }</style><div class="b"></div><div class="p" popover>p</div><mx-search-view layout="docked" placeholder="Search"></mx-search-view><div style="height: 4000px"></div>';
+    const view = document.querySelector('mx-search-view')!; const dialog = part(view) as HTMLDialogElement; const pop = document.querySelector<HTMLElement>('.p')!;
+    scrollTo({ top: 1500, behavior: 'instant' }); await nextPaint(); pop.showPopover(); await nextPaint();
+    let threw = 'no'; const open = () => { try { view.showModal(); } catch (e) { threw = (e as Error).name; } };
+    if (when.startsWith('before')) pop.addEventListener('beforetoggle', open, { once: true }); pop.hidePopover(); if (!when.startsWith('before')) { await nextPaint(); open(); }
+    await nextPaint(); await nextPaint(); const opened = box(dialog); const y = scrollY;
+    dispatchEvent(new Event('resize')); await nextPaint(); await nextPaint();
+    lines.push('L | opened in ' + when + ' | threw ' + threw + ' | open ' + dialog.open + ' | the view ' + opened + ' in a window of ' + innerHeight + ' | the page at ' + y + ' | after a resize event ' + box(dialog));
+    view.close(); document.body.innerHTML = ''; scrollTo(0, 0); await nextPaint();
+  }
+});
+
+it('prints', () => { console.log('@@# ' + engine + '\n' + lines.join('\n') + '@@'); expect(true).toBe(true); });

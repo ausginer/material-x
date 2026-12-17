@@ -1,0 +1,17 @@
+
+import { createRequire } from 'node:module'; import { readFileSync } from 'node:fs';
+const require = createRequire('/workspaces/worktrees/g/packages/site/package.json'); const pw=require('playwright'); const {PNG}=require('pngjs');
+// base.js and proto.js: esbuild bundles of the text fields' and the select's built modules, without and with the prototype.
+const SP='/path/to/scratch';
+const html='<!doctype html><style>:root{--md-sys-color-outline:#777;--md-sys-color-primary:#63a;--md-sys-color-on-surface:#111}body{margin:20px;font-family:sans-serif}mx-text-field,mx-multiline-text-field,mx-select{width:300px;margin:20px}</style>'+['mx-text-field','mx-multiline-text-field','mx-select'].map(t=>'<div><'+t+' outlined '+(t==='mx-select'?'value="a"':'value="Some"')+'><span slot="label">Label</span>'+(t==='mx-select'?'<mx-option value="a">Alpha</mx-option><mx-option value="b">Beta</mx-option>':'')+'</'+t+'></div>').join('');
+for (const engine of ['chromium','firefox','webkit']) { const b=await pw[engine].launch(); const shots:any={};
+  for (const v of ['base','proto']) { const p=await b.newPage({viewport:{width:400,height:400}}); await p.setContent(html);
+    await p.addScriptTag({type:'module',content:readFileSync(SP+'/'+v+'.js','utf8')}); await p.waitForTimeout(800);
+    const read=()=>p.evaluate(()=>[...document.querySelectorAll('mx-text-field,mx-multiline-text-field,mx-select')].map((e:any)=>{const g=e.shadowRoot.querySelector('.notched-outline').children[1].getBoundingClientRect(),l=e.querySelector('[slot=label]').getBoundingClientRect();return e.localName+' notch '+g.width.toFixed(2)+' label drawn '+l.width.toFixed(2)+' populated '+e.matches(':state(populated)')}));
+    const before=await read();
+    await p.evaluate(()=>document.querySelectorAll('[slot=label]').forEach(l=>{l.textContent='A much longer label'})); await p.waitForTimeout(500);
+    const after=await read(); console.log(engine,v,JSON.stringify({before,after}));
+    for (const t of ['mx-text-field','mx-multiline-text-field','mx-select']) { await p.evaluate((t:string)=>(document.querySelector(t) as any).focus(),t); await p.waitForTimeout(700); (shots[t]??={})[v]=await p.locator(t).screenshot({animations:'disabled',caret:'hide'}); }
+    await p.close(); }
+  for (const t of Object.keys(shots)) { const x=PNG.sync.read(shots[t].base),y=PNG.sync.read(shots[t].proto); let n=0; const xs:number[]=[]; for(let i=0;i<x.data.length;i+=4) if(x.data[i]!==y.data[i]||x.data[i+1]!==y.data[i+1]||x.data[i+2]!==y.data[i+2]){n++;xs.push((i/4)%x.width)} console.log(engine,'focused',t,'pixels that differ',n,xs.length?'x '+Math.min(...xs)+' to '+Math.max(...xs):''); }
+  await b.close(); }

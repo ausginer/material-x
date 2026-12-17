@@ -5,6 +5,7 @@ import theme from '../../material-theme.json' with { type: 'json' };
 /** The type scale styles that the site's own styles use (`repo:RD-48` property 5). */
 const TYPESCALE_STYLES = [
   'display-large',
+  'display-medium',
   'title-large',
   'title-medium',
   'body-large',

@@ -294,7 +294,7 @@ async function listClientFiles(dir: string): Promise<string[]> {
   return entries.filter((entry) => /\.(?:js|html|css)$/u.test(entry));
 }
 
-/** The elements that only the picker's module defines. */
+/** The elements that the picker's module defines and the chrome doesn't. */
 const PICKER_ELEMENTS = [
   'mx-connected-button-group',
   'mx-switch',
@@ -320,24 +320,35 @@ describe('PK2: nothing before use', () => {
     expect(found).toEqual([]);
   });
 
-  it("should request neither the picker's script nor the schemes before a press", async () => {
-    const start = server.requests.length;
+  // `/components/` shares the picker's elements, and `/roadmap/` doesn't.
+  it.each(['components/', 'roadmap/'])(
+    "should request neither the picker's script nor the schemes on /%s before a press",
+    async (path) => {
+      const start = server.requests.length;
 
-    await withPage(await open(), async (page) => {
+      await withPage(await open({ path }), async (page) => {
+        await page.waitForLoadState('networkidle');
+
+        const requests = server.requests.slice(start);
+
+        expect(
+          requests.filter((request) => request.startsWith('_astro/')),
+        ).not.toEqual([]);
+        expect(
+          requests.filter(
+            (request) =>
+              request === 'schemes.json' ||
+              /\/picker\.[^/]*\.js$/u.test(request),
+          ),
+        ).toEqual([]);
+      });
+    },
+  );
+
+  // `/components/` defines these elements for its own controls.
+  it("should leave the picker's elements undefined before a press on a page that draws none", async () => {
+    await withPage(await open({ path: 'roadmap/' }), async (page) => {
       await page.waitForLoadState('networkidle');
-
-      const requests = server.requests.slice(start);
-
-      expect(requests.filter((path) => path.startsWith('_astro/'))).not.toEqual(
-        [],
-      );
-      expect(
-        requests.filter(
-          (path) =>
-            path === 'schemes.json' || /\/picker\.[^/]*\.js$/u.test(path),
-        ),
-      ).toEqual([]);
-      // The elements that only the picker uses are undefined.
       await expect(
         page.evaluate(
           (names) => names.filter((name) => customElements.get(name)),
@@ -441,10 +452,12 @@ describe('PK3: the popover', () => {
     });
   });
 
+  // The introduction is plain text, so the press does nothing but close the
+  // popover. A press on a link also opens another page.
   it('should close on a press outside it', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
-      await page.mouse.click(400, 600);
+      await page.locator('.components-intro').click();
 
       await expect(isOpen(page)).resolves.toBe(false);
     });
@@ -885,7 +898,7 @@ describe('PK10: swatches', () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
       await page.keyboard.press('ArrowRight');
-      await page.mouse.click(400, 600);
+      await page.locator('.components-intro').click();
       await expect(isOpen(page)).resolves.toBe(false);
       await openPicker(page);
 

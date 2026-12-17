@@ -1,0 +1,41 @@
+# Run 2026-12-16 on material-x/tooltip-popover-focus-1, from df988287b, in Chromium alone, from packages/material-x:
+#   MX_TEST_ENGINES=chromium aube exec just test-behavior tests/tooltip/tooltip.browser.test.ts tests/tooltip/rich-tooltip.browser.test.ts
+# Each mutation replaces the try and catch in the `focusin` listener of src/tooltip/useTooltipBehavior.ts. The failing rows are listed as Vitest prints them, with the project and the directory cut.
+# Vitest's shortened output of M4 was cut in the middle, so its list names only some of its 9 failing rows.
+
+== as committed
+Tests  96 passed (96)
+
+== M0 no repair
+FAIL rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL tooltip.browser.test.ts:288 > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error
+Tests  5 failed | 91 passed (96)
+
+== M1 refusal swallowed, no second try
+FAIL rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+Tests  4 failed | 92 passed (96)
+
+== M2 second try in a microtask
+FAIL rich-tooltip.browser.test.ts:225 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL rich-tooltip.browser.test.ts:248 > mx-rich-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+FAIL tooltip.browser.test.ts:251 > mx-tooltip on focus that another popover moves (#799) > should show when a menu closes on Escape and returns focus to the anchor, with no error
+FAIL tooltip.browser.test.ts:274 > mx-tooltip on focus that another popover moves (#799) > should show when a popover opens with its autofocus on the anchor, with no error
+Tests  4 failed | 92 passed (96)
+
+== M3 second try without the focused check
+FAIL tooltip.browser.test.ts:288 > mx-tooltip on focus that another popover moves (#799) > should stay closed when the anchor loses the returned focus in the same task, with no error
+Tests  1 failed | 95 passed (96)
+
+== M4 always in a task
+FAIL rich-tooltip.browser.test.ts:353 > mx-rich-tooltip focus order (T14) > should reach the anchor, the two actions and the page button by Tab, and stay open until 1500 ms after focus leaves
+FAIL tooltip.browser.test.ts:193 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto a native <button>
+FAIL tooltip.browser.test.ts:193 > mx-tooltip on focus (T9, T20) > should show at once on a real Tab onto an mx-icon-button
+FAIL tooltip.browser.test.ts:217 > mx-tooltip on focus (T9, T20) > should hide 1500 ms after Tab moves focus away
+FAIL tooltip.browser.test.ts:512 > mx-tooltip listeners (T18, T21) > should show and hide on the input and its methods when the popover is manual, and add no listener
+Tests  9 failed | 87 passed (96)

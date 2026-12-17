@@ -1,0 +1,50 @@
+The rows of search.visual.browser.test.ts against the committed images, for #779's recheck.
+Read 2026-12-15 in slot d at c12cc75a8, in Playwright's Chromium 158, with the font configuration ../../../search-view-window-1/probes/docked-visual-scroll.fonts.conf.txt.
+Runner: ../probes/run-recheck-visual.sh.txt. The three rows of the bar fail on this machine with main's source too, by the pixels of its text. They pass in CI.
+
+### head, its fixture
+      Tests  3 failed | 3 passed (6)
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:158 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:167 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar right to left
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:199 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar in forced colors
+ ✓ |visual (chromium)| tests/search/search.visual.browser.test.ts:176 > mx-search-bar and mx-search-view visual regression > should match a docked view open on the bar
+ ✓ |visual (chromium)| tests/search/search.visual.browser.test.ts:184 > mx-search-bar and mx-search-view visual regression > should match a full-screen view
+ ✓ |visual (chromium)| tests/search/search.visual.browser.test.ts:209 > mx-search-bar and mx-search-view visual regression > should match a docked view in forced colors
+115 pixels (ratio 0.01) differ.
+117 pixels (ratio 0.01) differ.
+### src/search as at origin/main, 325b52aae, with the branch's fixture
+      Tests  3 failed | 3 passed (6)
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:158 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:167 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar right to left
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:199 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar in forced colors
+ ✓ |visual (chromium)| tests/search/search.visual.browser.test.ts:176 > mx-search-bar and mx-search-view visual regression > should match a docked view open on the bar
+ ✓ |visual (chromium)| tests/search/search.visual.browser.test.ts:184 > mx-search-bar and mx-search-view visual regression > should match a full-screen view
+ ✓ |visual (chromium)| tests/search/search.visual.browser.test.ts:209 > mx-search-bar and mx-search-view visual regression > should match a docked view in forced colors
+115 pixels (ratio 0.01) differ.
+117 pixels (ratio 0.01) differ.
+### head, with main's fixture
+      Tests  5 failed | 1 passed (6)
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:143 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:152 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar right to left
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:161 > mx-search-bar and mx-search-view visual regression > should match a docked view open on the bar
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:184 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar in forced colors
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:194 > mx-search-bar and mx-search-view visual regression > should match a docked view in forced colors
+ ✓ |visual (chromium)| tests/search/search.visual.browser.test.ts:169 > mx-search-bar and mx-search-view visual regression > should match a full-screen view
+115 pixels (ratio 0.01) differ.
+117 pixels (ratio 0.01) differ.
+22948 pixels (ratio 0.03) differ.
+7289 pixels (ratio 0.01) differ.
+ packages/material-x/src/search/search-view.ts | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+### head, the view 1px too low
+      Tests  5 failed | 1 passed (6)
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:158 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:167 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar right to left
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:176 > mx-search-bar and mx-search-view visual regression > should match a docked view open on the bar
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:199 > mx-search-bar and mx-search-view visual regression > should match the bar in a top app bar in forced colors
+ × |visual (chromium)| tests/search/search.visual.browser.test.ts:209 > mx-search-bar and mx-search-view visual regression > should match a docked view in forced colors
+ ✓ |visual (chromium)| tests/search/search.visual.browser.test.ts:184 > mx-search-bar and mx-search-view visual regression > should match a full-screen view
+115 pixels (ratio 0.01) differ.
+117 pixels (ratio 0.01) differ.
+3368 pixels (ratio 0.01) differ.
+4909 pixels (ratio 0.01) differ.

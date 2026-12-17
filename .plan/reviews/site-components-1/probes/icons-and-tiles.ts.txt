@@ -1,0 +1,18 @@
+
+import { readdir } from 'node:fs/promises';
+import { serveSite } from '<worktree>/packages/site/tests/support/serve.ts';
+import { launchBrowser, DIST, ENGINE } from '<worktree>/packages/site/tests/support/site.ts';
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+const out=(k:string,v:unknown)=>console.log(k, JSON.stringify(v));
+const names=(await readdir(DIST+'/components',{withFileTypes:true})).filter(d=>d.isDirectory()).map(d=>'components/'+d.name+'/');
+out('engine',ENGINE);
+for(const path of ['components/',...names]){const c=await browser.newContext({viewport:{width:1280,height:900},deviceScaleFactor:1});const p=await c.newPage();await p.goto(server.url+path);await p.waitForFunction(()=>customElements.get('mx-link-tabs')&&customElements.get('mx-tooltip'));await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(500);
+ const r=await p.evaluate(()=>{const link=[...document.querySelectorAll('link[href*="Material+Symbols"],link[href*="icon_names"]')].map(l=>l.getAttribute('href')!).join(' ');const requested=new Set((/icon_names=([^&]+)/.exec(decodeURIComponent(link))?.[1]??'').split(','));const roots:any[]=[document];const missing=new Set<string>();for(const root of roots)for(const e of root.querySelectorAll('*')){if(e.shadowRoot)roots.push(e.shadowRoot);if(e.localName==='mx-icon'){const t=e.textContent!.trim();if(t&&!requested.has(t)){const h=(e.getRootNode() as any).host;missing.add((h?.localName??'light')+': '+t)}}
+  for(const ps of ['::before','::after']){const s=getComputedStyle(e,ps);if(/Material Symbols/.test(s.fontFamily)&&s.content!=='none'&&s.content!=='normal'){const t=s.content.replaceAll('"','');if(t&&!requested.has(t))missing.add(((e.getRootNode() as any).host?.localName??e.localName)+ps+': '+t)}}}
+  const thin=[...document.querySelectorAll('.tile-preview > *, .playground-instance > *, .variant-instance > *')].filter(e=>{const b=e.getBoundingClientRect();return b.width<24||b.height<1}).map(e=>(e.closest('.tile')?'tile ':e.closest('.variant')?'variant ':'playground ')+e.localName+' '+Math.round(e.getBoundingClientRect().width)+'x'+Math.round(e.getBoundingClientRect().height));
+  const tiles=[...document.querySelectorAll('.tiles > li')].map(li=>{const a=li.getBoundingClientRect(),b=li.querySelector('.tile')!.getBoundingClientRect();return {n:li.querySelector('.tile-name')!.textContent!.trim(),col:Math.round(a.width),tile:Math.round(b.width),over:Math.round(b.right-a.right)}}).filter(t=>t.over>0);
+  return {n:requested.size,missing:[...missing],thin,tiles}});
+ if(r.missing.length||r.thin.length||r.tiles.length)out(path,r);await c.close();}
+if(ENGINE==='chromium'){const c=await browser.newContext({viewport:{width:1280,height:900},deviceScaleFactor:3});const p=await c.newPage();await p.goto(server.url+'components/');await p.waitForTimeout(1500);
+ for(const n of ['Radio button','Checkbox','Split buttons','Sliders','Progress indicators'])await p.locator('.tiles > li',{has:p.locator('.tile-name',{hasText:n})}).first().screenshot({path:'<scratch>/zoom-'+n.replace(' ','')+'.png'});await c.close();}
+await browser.close(); await server.close();

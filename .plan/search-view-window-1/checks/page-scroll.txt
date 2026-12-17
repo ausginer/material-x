@@ -1,0 +1,77 @@
+Readings of the page's scroll position around an open search view, for #770.
+Read 2026-12-15 by the architect on material-x/search-view-window-1. Each probe was copied to packages/material-x/tests/search/ and run with
+MX_TEST_ENGINES=<engine> aube exec vitest run -c vitest.config.ts <the copy> --silent=false
+Engines: Playwright's Chromium 158, Firefox 159 and WebKit 27.2, headless, on Linux. The window is 1280x720.
+
+1. Opening, docking and closing a view don't move the page. ../probes/page-stays.browser.test.ts.txt, at 28dbbc0e1.
+
+== webkit
+60x dock, close in a task, page replaced: opened 0 > scrolled 200 > closed 200 > replaced 200 > frame 200 > later 200
+60x dock, close in a task: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+60x dock, frames, close: opened 0 > scrolled 200 > frame 200 > later 200 > closed 200 > frame 200 > later 200
+60x docked from the start, close: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+60x full-screen throughout, close: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+
+== webkit, a second run
+60x dock, close in a task, page replaced: opened 0 > scrolled 200 > closed 200 > replaced 200 > frame 200 > later 200
+60x dock, close in a task: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+60x dock, frames, close: opened 0 > scrolled 200 > frame 200 > later 200 > closed 200 > frame 200 > later 200
+60x docked from the start, close: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+60x full-screen throughout, close: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+
+== chromium
+60x dock, close in a task, page replaced: opened 0 > scrolled 200 > closed 200 > replaced 200 > frame 200 > later 200
+60x dock, close in a task: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+60x dock, frames, close: opened 0 > scrolled 200 > frame 200 > later 200 > closed 200 > frame 200 > later 200
+60x docked from the start, close: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+60x full-screen throughout, close: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+
+== firefox
+60x dock, close in a task, page replaced: opened 0 > scrolled 200 > closed 200 > replaced 200 > frame 200 > later 200
+60x dock, close in a task: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+60x dock, frames, close: opened 0 > scrolled 200 > frame 200 > later 200 > closed 200 > frame 200 > later 200
+60x docked from the start, close: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+60x full-screen throughout, close: opened 0 > scrolled 200 > closed 200 > frame 200 > later 200
+
+2. WebKit moves the page when a view is placed again after both the page and a pane that holds the bar scrolled.
+../probes/pane-scroll.browser.test.ts.txt, with the scratch patch of kept-element.txt. Each step: the page's scroll position, the pane's, the bar's top.
+At 28dbbc0e1, whose read is of the dialog, the page moves too: the lines of the bar "in a pane" in repeated-read.txt and kept-element.txt.
+
+== webkit, the window's `resize` event dispatched
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+10x view resize: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 100/100/bar 150 > 100/100/bar 150
+10x no view, nothing: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 200/100/bar 50 > 200/100/bar 50
+10x no view, a fixed box moves: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 200/100/bar 50 > 200/100/bar 50
+10x no view, a hidden box shows: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 200/100/bar 50 > 200/100/bar 50
+10x no view, a text changes: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 200/100/bar 50 > 200/100/bar 50
+10x view resize, overflow-anchor none: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 200/100/bar 50 > 200/100/bar 50
+10x no view, a fixed box moves, overflow-anchor none: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 200/100/bar 50 > 200/100/bar 50
+
+== webkit, the window narrowed to 1000px in place of the event, with the pane 800px wide at 100px
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+8x view, a real resize: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 200/100/bar 50 > 200/100/bar 50
+2x view, a real resize: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 100/100/bar 150 > 100/100/bar 150
+10x no view, a real resize: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 200/100/bar 50 > 200/100/bar 50
+10x view, a real resize, overflow-anchor none: 0/0/bar 350 > 200/100/bar 50 > 200/100/bar 50 > act 200/100/bar 50 > 200/100/bar 50
+
+3. In the probes that replace the page's content between the cases, WebKit sometimes has the page at 34 and not at 200 one frame after the new
+content was scrolled. It comes before any opening. An earlier form of page-stays, which wasn't saved, at 28dbbc0e1, in two runs. "stays closed":
+the view isn't opened. "after docked": the content before it had a view that was docked while open and then closed, in the task that replaced it.
+
+== webkit
+40x after none, opens: scrolled 200 > frame 200 > opened 200 > frame 200 > later 200
+38x after docked, stays closed: scrolled 200 > frame 200 > frame 200 > later 200
+40x after open, opens: scrolled 200 > frame 200 > opened 200 > frame 200 > later 200
+40x after none, stays closed: scrolled 200 > frame 200 > frame 200 > later 200
+40x after docked, opens: scrolled 200 > frame 200 > opened 200 > frame 200 > later 200
+40x after open, stays closed: scrolled 200 > frame 200 > frame 200 > later 200
+2x after docked, stays closed: scrolled 200 > frame 34 > frame 34 > later 34
+
+== webkit, a second run
+40x after none, opens: scrolled 200 > frame 200 > opened 200 > frame 200 > later 200
+5x after docked, stays closed: scrolled 200 > frame 34 > frame 34 > later 34
+40x after open, opens: scrolled 200 > frame 200 > opened 200 > frame 200 > later 200
+40x after none, stays closed: scrolled 200 > frame 200 > frame 200 > later 200
+40x after docked, opens: scrolled 200 > frame 200 > opened 200 > frame 200 > later 200
+40x after open, stays closed: scrolled 200 > frame 200 > frame 200 > later 200
+35x after docked, stays closed: scrolled 200 > frame 200 > frame 200 > later 200

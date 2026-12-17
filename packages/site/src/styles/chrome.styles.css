@@ -42,7 +42,7 @@ code {
 
 /* The top app bar */
 
-mx-top-app-bar {
+body > mx-top-app-bar {
   block-size: var(--site-top-bar-height);
 }
 
@@ -78,14 +78,14 @@ kbd {
   align-items: flex-start;
 }
 
-mx-navigation-rail {
+.frame > mx-navigation-rail {
   position: sticky;
   inset-block-start: var(--site-top-bar-height);
   flex: none;
   block-size: calc(100dvh - var(--site-top-bar-height));
 }
 
-mx-navigation-bar {
+body > mx-navigation-bar {
   position: fixed;
   inset: auto 0 0;
   z-index: 1;
@@ -166,9 +166,9 @@ mx-search-view [role='status'] {
 /* Window size classes */
 
 @media (width < 600px) {
-  mx-navigation-rail,
+  .frame > mx-navigation-rail,
   .wide,
-  mx-search-bar {
+  mx-search-bar.search {
     display: none;
   }
 
@@ -178,13 +178,13 @@ mx-search-view [role='status'] {
 }
 
 @media (width >= 600px) {
-  mx-navigation-bar,
+  body > mx-navigation-bar,
   mx-icon-button.search {
     display: none;
   }
 
   #search-anchor,
-  mx-search-bar::part(impl) {
+  mx-search-bar.search::part(impl) {
     anchor-name: --site-search;
   }
 

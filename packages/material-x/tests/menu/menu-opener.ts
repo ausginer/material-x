@@ -3,7 +3,7 @@
  * of `mx-menu`, `mx-assist-chip` and `mx-split-button` shows it, and the real
  * presses that the rows of each element share.
  */
-import { commands } from 'vitest/browser';
+import { commands, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
 
 /**
@@ -74,6 +74,16 @@ async function pressCentre(element: Element): Promise<void> {
 export async function press(element: Element): Promise<void> {
   await pressCentre(element);
   await commands.pointerRelease();
+  await frameAndTask();
+}
+
+/**
+ * Presses Enter on `element` with focus. A press gives a button no focus in
+ * Safari, and then the menu has no focus to return.
+ */
+export async function pressEnter(element: HTMLElement): Promise<void> {
+  element.focus();
+  await userEvent.keyboard('{Enter}');
   await frameAndTask();
 }
 

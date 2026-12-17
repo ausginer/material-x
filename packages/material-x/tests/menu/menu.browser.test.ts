@@ -86,13 +86,13 @@ function isOpen(menu: HTMLElement): boolean {
   return menu.matches(':popover-open');
 }
 
-/** Opens the menu by a press on its button, and waits for its `toggle`. */
-async function open(button: HTMLButtonElement, menu: Menu): Promise<void> {
+/** Opens the menu by `act`, and waits for its `toggle`. */
+async function openBy(act: () => Promise<void>, menu: Menu): Promise<void> {
   const toggled = new Promise((resolve) => {
     menu.addEventListener('toggle', resolve, { once: true });
   });
 
-  await userEvent.click(button);
+  await act();
   await toggled;
   finishEntry(menu);
   await nextFrame();
@@ -106,6 +106,20 @@ async function wait(ms: number): Promise<void> {
   await new Promise((resolve) => {
     setTimeout(resolve, ms);
   });
+}
+
+/** Opens the menu by a press on its button. */
+async function open(button: HTMLButtonElement, menu: Menu): Promise<void> {
+  await openBy(async () => await userEvent.click(button), menu);
+}
+
+/**
+ * Opens the menu by a key on its focused button. A press gives the button no
+ * focus in Safari, and then the menu has no focus to return.
+ */
+async function openByKey(button: HTMLButtonElement, menu: Menu): Promise<void> {
+  button.focus();
+  await openBy(async () => await userEvent.keyboard('{Enter}'), menu);
 }
 
 /** Counts the `click` events that reach `item`. */
@@ -309,7 +323,7 @@ describe('mx-menu activation and closing', () => {
     'should close and return focus to the button on %s',
     async (key) => {
       const { button, menu } = createMenu();
-      await open(button, menu);
+      await openByKey(button, menu);
 
       await userEvent.keyboard(key);
       await afterDispatch();
@@ -403,7 +417,7 @@ describe('mx-menu activation and closing', () => {
 
   it('should close and return focus to the button on Escape', async () => {
     const { button, menu } = createMenu();
-    await open(button, menu);
+    await openByKey(button, menu);
 
     await userEvent.keyboard('{Escape}');
 
@@ -648,9 +662,10 @@ describe('mx-menu composed by another element', () => {
     }).toEqual({ composing: true, own: false });
   });
 
-  it('should pass the vibrant colour style to foreign content', () => {
+  it('should pass the vibrant colour style to foreign content', async () => {
     const composing = createComposing(1);
     const content = composing.querySelector('div')!;
+    await showMenu(composing.menu);
     const standard = getComputedStyle(content).color;
 
     composing.menu.setAttribute('color', 'vibrant');

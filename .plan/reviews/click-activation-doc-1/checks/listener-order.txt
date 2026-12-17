@@ -1,0 +1,52 @@
+Which capture listeners run before useClickActivation's, read in Chromium on 2026-12-16 for the feature proof of PR #810.
+
+Source: ../probes/listener-order.browser.test.ts.txt, placed as packages/core/tests/zz-reviewer-785.browser.test.ts
+in a worktree whose packages/core differs from 7660570e7 in the doc comment of useClickActivation.ts only, run with
+aube exec just test tests/zz-reviewer-785.browser.test.ts --silent=false
+in packages/core, then removed. The row asserts nothing. Each list is in the order of the calls. "host click" is the
+click aimed at the host, and "replacement" the click of the native control.
+
+PROBE constructed, click() | [
+ "page capture above host, after construction: host click",
+ "page capture above host, after construction: replacement",
+ "page capture on host, after construction: replacement",
+ "page bubble on host, after construction: replacement",
+ "page bubble above host, after construction: replacement"
+]
+PROBE listener from before construction, click() | [
+ "page capture above host, after construction: host click",
+ "page capture on host, before construction: host click",
+ "page capture above host, after construction: replacement",
+ "page capture on host, before construction: replacement",
+ "page capture on host, after construction: replacement",
+ "page bubble on host, after construction: replacement",
+ "page bubble above host, after construction: replacement"
+]
+PROBE listener from before construction cancels | [
+ "page capture above host, after construction: host click",
+ "page capture on host, before construction: host click",
+ "page capture on host, after construction: host click (cancelled)",
+ "page bubble on host, after construction: host click (cancelled)",
+ "page bubble above host, after construction: host click (cancelled)"
+]
+PROBE component own listeners, click() | [
+ "page capture above host, after construction: host click",
+ "component capture on host, added before the hook: host click",
+ "page capture above host, after construction: replacement",
+ "component capture on host, added before the hook: replacement",
+ "component capture on host, added after the hook: replacement",
+ "page capture on host, after construction: replacement",
+ "page bubble on host, after construction: replacement",
+ "page bubble above host, after construction: replacement"
+]
+PROBE disabled control, dispatched | [
+ "page capture above host, after construction: host click",
+ "page capture on host, before construction: host click"
+]
+PROBE disabled control, dispatched, pre cancels | [
+ "page capture above host, after construction: host click",
+ "page capture on host, before construction: host click",
+ "page capture on host, after construction: host click (cancelled)",
+ "page bubble on host, after construction: host click (cancelled)",
+ "page bubble above host, after construction: host click (cancelled)"
+]

@@ -1,0 +1,10 @@
+const W=process.cwd(); // the worktree whose packages/site/dist is read
+const { serveSite } = await import(W+'/packages/site/tests/support/serve.ts');
+const { launchBrowser, DIST, ENGINE } = await import(W+'/packages/site/tests/support/site.ts');
+const b=await launchBrowser();const s=await serveSite(DIST);console.log('engine',ENGINE);
+for(const [k,fix] of Object.entries({head:'',nowrap:'.choices{white-space:nowrap}',wide:'.choices{white-space:nowrap}.choices>*{inline-size:max-content;min-inline-size:100%}'}))for(const [w,path] of [[360,'components/'],[599,'components/'],[360,'components/buttons/']] as const){
+ const c=await b.newContext({viewport:{width:w,height:900}});const p=await c.newPage();await p.goto(s.url+path);await p.waitForFunction(()=>customElements.get('mx-connected-button-group'));if(fix)await p.addStyleTag({content:fix});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+ const first=p.locator('.choices').first();await first.locator('mx-switch-button').first().press('End').catch(()=>{});await p.waitForTimeout(700);
+ const r=await first.evaluate((e:HTMLElement)=>{const l=[...e.querySelectorAll('mx-switch-button')].at(-1)!;const h=l.shadowRoot!.querySelector('.host') as HTMLElement;const a=e.getBoundingClientRect(),q=h.getBoundingClientRect(),st=getComputedStyle(h);const atFocus=a.right-q.right;e.scrollLeft=1e6;return{focused:document.activeElement===l,ring:parseFloat(st.outlineWidth)+parseFloat(st.outlineOffset),style:st.outlineStyle,roomAtFocus:Math.round(atFocus*10)/10,roomAtEnd:Math.round((a.right-h.getBoundingClientRect().right)*10)/10,over:document.documentElement.scrollWidth-innerWidth}});
+ console.log(k,w,path,JSON.stringify(r));if(ENGINE==='chromium'&&w===360&&path==='components/')await first.screenshot({path:'<scratch>/ring-'+k+'.png'});await c.close()}
+await b.close();await s.close();

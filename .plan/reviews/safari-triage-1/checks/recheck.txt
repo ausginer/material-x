@@ -1,0 +1,65 @@
+The reviewer's recheck of #806 on 2026-12-16, slot h, at 673cf41c2, whose tests are 1a1a2ab70's. One engine at a time; other worktrees' tests ran on the machine meanwhile. The edits are mutations.txt's in ../probes, each applied alone and taken out again.
+
+== Unmutated: split-button, menu-anchor and chip.browser
+chromium: 192 passed. firefox: 182 passed, 10 skipped. webkit: 182 passed, 10 skipped.
+
+== Safari simulated in Chromium
+The tag skips in every engine, each command throws, and the hook's condition on Safari is taken as true. The hook also logs each row that it skips.
+conditional-tag.browser.test.ts.txt: its 6 tagged rows are skipped, and its untagged row passes. Without the hook, the 4 rows with a condition of their own fail.
+The 34 files with a tagged row, in two runs of 17: 1700 passed, 0 failed, 461 skipped. The hook logs no row, so the tag's own skip takes each of them first. The feature proof read 1699 passed and 461 skipped; the new row is chip's.
+
+== recheck-more-forms.browser.test.ts.txt, with the same simulation
+ ↓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:9 > afterEach resets > it.skipIf
+ ↓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:10 > afterEach resets > no condition
+ ↓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:14 > afterEach throws of its own > it.skipIf in throwing afterEach
+ ↓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:18 > beforeEach emulates > it.skipIf
+ × |browser (chromium)| tests/zz-more-forms.browser.test.ts:22 > aroundEach emulates > it.skipIf in aroundEach
+ × |browser (chromium)| tests/zz-more-forms.browser.test.ts:26 > auto fixture emulates > it.skipIf with fixture
+ ↓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:28 > it.skipIf.for 1
+ ↓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:29 > retry
+ ↓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:30 > repeats
+ ↓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:31 > fails
+ ↓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:32 > nested > inner > it.runIf
+RAN []
+ ✓ |browser (chromium)| tests/zz-more-forms.browser.test.ts:33 > untagged row runs
+The two rows that fail name the command: "emulateForcedColors needs Playwright". Without an edit, both pass in Chromium, as verify would run them.
+
+== A press gives the package's elements no focus: split-button, menu-anchor and chip.browser. The rows that fail
+chromium:
+  tests/button/split-button.browser.test.ts:741 > mx-split-button menu > should focus the trailing button at Escape after a press, where a press focuses a native button
+  tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-button > should return focus into the button at Escape after a press, where a press focuses a native button
+  tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-icon-button > should return focus into the button at Escape after a press, where a press focuses a native button
+  tests/chip/chip.browser.test.ts:943 > mx-assist-chip menu > should return focus into the chip at Escape after a press, where a press focuses a native button
+firefox:
+  tests/chip/chip.browser.test.ts:943 > mx-assist-chip menu > should return focus into the chip at Escape after a press, where a press focuses a native button
+  tests/button/split-button.browser.test.ts:741 > mx-split-button menu > should focus the trailing button at Escape after a press, where a press focuses a native button
+  tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-button > should return focus into the button at Escape after a press, where a press focuses a native button
+  tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-icon-button > should return focus into the button at Escape after a press, where a press focuses a native button
+webkit:
+  tests/button/split-button.browser.test.ts:741 > mx-split-button menu > should focus the trailing button at Escape after a press, where a press focuses a native button
+  tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-button > should return focus into the button at Escape after a press, where a press focuses a native button
+  tests/menu/menu-anchor.browser.test.ts:78 > a menu opened from mx-icon-button > should return focus into the button at Escape after a press, where a press focuses a native button
+  tests/chip/chip.browser.test.ts:943 > mx-assist-chip menu > should return focus into the chip at Escape after a press, where a press focuses a native button
+The four rows that open the menu with a key pass in each engine.
+
+== clickCentre presses nothing: chip.browser. The rows that fail, the same 15 in Chromium, Firefox and WebKit
+  tests/chip/chip.browser.test.ts:271 > mx-assist-chip activation > should fire click at a real click
+  tests/chip/chip.browser.test.ts:300 > mx-assist-chip activation > should fire click at the host itself
+  tests/chip/chip.browser.test.ts:271 > mx-suggestion-chip activation > should fire click at a real click
+  tests/chip/chip.browser.test.ts:300 > mx-suggestion-chip activation > should fire click at the host itself
+  tests/chip/chip.browser.test.ts:271 > mx-filter-chip activation > should fire click, input, change at a real click
+  tests/chip/chip.browser.test.ts:300 > mx-filter-chip activation > should fire click at the host itself
+  tests/chip/chip.browser.test.ts:271 > mx-input-chip activation > should fire click at a real click
+  tests/chip/chip.browser.test.ts:300 > mx-input-chip activation > should fire click at the host itself
+  tests/chip/chip.browser.test.ts:397 > mx-filter-chip activation > should keep selected at a real click with selected false
+  tests/chip/chip.browser.test.ts:397 > mx-filter-chip activation > should keep selected at a real click with selected true
+  tests/chip/chip.browser.test.ts:419 > mx-filter-chip activation > should fire neither input nor change when a listener prevents the click
+  tests/chip/chip.browser.test.ts:455 > mx-input-chip removal > should fire one remove at the host, which bubbles and is not cancelable, at a real click on the remove button
+  tests/chip/chip.browser.test.ts:466 > mx-input-chip removal > should fire no click at the host at a real click on the remove button
+  tests/chip/chip.browser.test.ts:529 > mx-input-chip removal > should leave the chip in the document after remove
+  tests/chip/chip.browser.test.ts:943 > mx-assist-chip menu > should return focus into the chip at Escape after a press, where a press focuses a native button
+
+== verify: run 49830697320 on 5d3da9cca, and run 49853413816 on 1a1a2ab70, read from the jobs' logs
+Skipped rows: chromium 30 and 30, firefox 446 and 446, webkit 703 and 703, which is 1179 in each run. No row failed.
+By each file's summary line, three files differ, in each engine alike, and none in its skipped rows:
+  chip.browser 108 -> 109 rows, split-button 70 -> 71, menu-anchor 10 -> 12.

@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+# #770, proof-8: a probe in one engine. run-refused-read.sh <engine> <the probe's file> [a patch of src/search, or none] [auto], from slot d at e9fe209c9.
+# auto makes the measured element an auto popover. src/search is restored after the run.
+set -uo pipefail
+e=${1:?engine}
+file=${2:?probe}
+patch=${3:-none}
+auto=${4:-}
+W=/workspaces/worktrees/d
+pkg="${W:?}/packages/material-x"
+probe="${pkg:?}/tests/search/review-probe.browser.test.ts"
+cd "${pkg:?}"
+restore() { git -C "${W:?}" checkout -q HEAD -- packages/material-x/src/search; rm -f "${probe:?}"; }
+trap restore EXIT
+if [ "$patch" != none ]; then git -C "${W:?}" apply "$patch" || exit 1; fi
+if [ -n "$auto" ]; then sed -i 's/popover="manual"/popover/' src/search/search-view.tpl.html; fi
+cp "$file" "$probe"
+MX_TEST_ENGINES=$e aube exec vitest run -c vitest.config.ts tests/search/review-probe.browser.test.ts --silent=false 2>&1 | sed -E 's/\x1b\[[0-9;]*m//g' | awk '/@@#/{f=1} f{l=$0; e=sub(/@@$/,"",l); sub(/^.*@@#/,"#",l); print l; if(e) f=0} /^ +(Test Files|Tests|Errors) /{print} /^ +(×|✗)/{print}'
