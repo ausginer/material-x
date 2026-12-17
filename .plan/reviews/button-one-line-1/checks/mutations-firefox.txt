@@ -1,0 +1,347 @@
+Engine: firefox
+
+## unmutated
+Tests  589 passed (589)
+
+## before the repair
+Tests  55 failed | 534 passed (589)
+   ❯ mx-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a block container
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+     × should keep a word on one line with overflow-wrap: anywhere on the impl part
+   ❯ mx-link-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a block container
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+     × should keep a word on one line with overflow-wrap: anywhere on the impl part
+   ❯ mx-switch-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a block container
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+     × should keep a word on one line with overflow-wrap: anywhere on the impl part
+   ❯ mx-split-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a block container
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+     × should keep a word on one line with overflow-wrap: anywhere on the impl part
+   ❯ mx-connected-button-group labels in a narrow container (1)
+     × should each be on one line inside its button
+   ❯ mx-icon-button in a narrower container (2)
+     × should keep its width in a column flex container
+     × should keep its width in a grid track with a minimum of 0
+   ❯ mx-link-icon-button in a narrower container (2)
+     × should keep its width in a column flex container
+     × should keep its width in a grid track with a minimum of 0
+   ❯ mx-switch-icon-button in a narrower container (2)
+     × should keep its width in a column flex container
+     × should keep its width in a grid track with a minimum of 0
+   ❯ mx-list-item texts in ltr (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-item texts in rtl (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-button-item texts in ltr (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-button-item texts in rtl (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-link-item texts in ltr (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-link-item texts in rtl (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-item control beside a video in ltr, 240 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in ltr, 280 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in ltr, 300 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in rtl, 240 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in rtl, 280 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in rtl, 300 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-button-item control beside a video in ltr, 240 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-button-item control beside a video in ltr, 280 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-button-item control beside a video in rtl, 240 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-button-item control beside a video in rtl, 280 px (2)
+     × should keep one line of a button of two words
+
+## m1: no nowrap on the button
+Tests  43 failed | 546 passed (589)
+   ❯ mx-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a block container
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+     × should keep a word on one line with overflow-wrap: anywhere on the impl part
+   ❯ mx-link-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a block container
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+     × should keep a word on one line with overflow-wrap: anywhere on the impl part
+   ❯ mx-switch-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a block container
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+     × should keep a word on one line with overflow-wrap: anywhere on the impl part
+   ❯ mx-split-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a block container
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+     × should keep a word on one line with overflow-wrap: anywhere on the impl part
+   ❯ mx-connected-button-group labels in a narrow container (1)
+     × should each be on one line inside its button
+   ❯ mx-list-item texts in ltr (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+   ❯ mx-list-item texts in rtl (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+   ❯ mx-list-button-item texts in ltr (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+   ❯ mx-list-button-item texts in rtl (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+   ❯ mx-list-link-item texts in ltr (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+   ❯ mx-list-link-item texts in rtl (82)
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep the width and one line of a button of several words in actions, inside the item
+   ❯ mx-list-item control beside a video in ltr, 240 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in ltr, 280 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in ltr, 300 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in rtl, 240 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in rtl, 280 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-item control beside a video in rtl, 300 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-button-item control beside a video in ltr, 240 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-button-item control beside a video in ltr, 280 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-button-item control beside a video in rtl, 240 px (2)
+     × should keep one line of a button of two words
+   ❯ mx-list-button-item control beside a video in rtl, 280 px (2)
+     × should keep one line of a button of two words
+
+## m2: no minimum width on the button, the first run
+Tests  516 passed (516)
+The two files of the button, and the list item's actions file, didn't run. It is no reading.
+
+## m2: no minimum width on the button, run again
+Tests  15 failed | 574 passed (589)
+   ❯ mx-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+   ❯ mx-link-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+   ❯ mx-switch-button label in a narrow container (7)
+     × should be on one line inside a button of its full width in a column flex container
+     × should be on one line inside a button of its full width in a grid track with a minimum of 0
+     × should be inside a button that holds its icon too, in a column flex container
+   ❯ mx-icon-button in a narrower container (2)
+     × should keep its width in a column flex container
+     × should keep its width in a grid track with a minimum of 0
+   ❯ mx-link-icon-button in a narrower container (2)
+     × should keep its width in a column flex container
+     × should keep its width in a grid track with a minimum of 0
+   ❯ mx-switch-icon-button in a narrower container (2)
+     × should keep its width in a column flex container
+     × should keep its width in a grid track with a minimum of 0
+
+## m3: no minimum width on the actions slot
+Tests  12 failed | 577 passed (589)
+   ❯ mx-list-item texts in ltr (82)
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-item texts in rtl (82)
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-button-item texts in ltr (82)
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-button-item texts in rtl (82)
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-link-item texts in ltr (82)
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+   ❯ mx-list-link-item texts in rtl (82)
+     × should keep the width and one line of a button of several words in actions, inside the item
+     × should keep the width of a control of 200 px in actions, inside the item
+
+## m4: overflow-wrap inherited by the button
+Tests  4 failed | 585 passed (589)
+   ❯ mx-button label with white-space: normal on its impl part (4)
+     × should break between its words, down to its longest word, in a container with overflow-wrap: anywhere
+   ❯ mx-link-button label with white-space: normal on its impl part (4)
+     × should break between its words, down to its longest word, in a container with overflow-wrap: anywhere
+   ❯ mx-switch-button label with white-space: normal on its impl part (4)
+     × should break between its words, down to its longest word, in a container with overflow-wrap: anywhere
+   ❯ mx-split-button label with white-space: normal on its impl part (4)
+     × should break between its words, down to its longest word, in a container with overflow-wrap: anywhere
+
+## m5: a page can't let the label break
+Tests  16 failed | 573 passed (589)
+   ❯ mx-button label with white-space: normal on its impl part (4)
+     × should break between its words, down to its longest word, in a container with overflow-wrap: anywhere
+     × should break inside a word with overflow-wrap: anywhere there too
+     × should leave the button at its size's container height
+     × should leave the button at the height that --md-button-container-height sets
+   ❯ mx-link-button label with white-space: normal on its impl part (4)
+     × should break between its words, down to its longest word, in a container with overflow-wrap: anywhere
+     × should break inside a word with overflow-wrap: anywhere there too
+     × should leave the button at its size's container height
+     × should leave the button at the height that --md-button-container-height sets
+   ❯ mx-switch-button label with white-space: normal on its impl part (4)
+     × should break between its words, down to its longest word, in a container with overflow-wrap: anywhere
+     × should break inside a word with overflow-wrap: anywhere there too
+     × should leave the button at its size's container height
+     × should leave the button at the height that --md-button-container-height sets
+   ❯ mx-split-button label with white-space: normal on its impl part (4)
+     × should break between its words, down to its longest word, in a container with overflow-wrap: anywhere
+     × should break inside a word with overflow-wrap: anywhere there too
+     × should leave the button at its size's container height
+     × should leave the button at the height that --md-button-container-height sets
+
+## m6: no height cap on the button
+Tests  8 failed | 581 passed (589)
+   ❯ mx-button label with white-space: normal on its impl part (4)
+     × should leave the button at its size's container height
+     × should leave the button at the height that --md-button-container-height sets
+   ❯ mx-link-button label with white-space: normal on its impl part (4)
+     × should leave the button at its size's container height
+     × should leave the button at the height that --md-button-container-height sets
+   ❯ mx-switch-button label with white-space: normal on its impl part (4)
+     × should leave the button at its size's container height
+     × should leave the button at the height that --md-button-container-height sets
+   ❯ mx-split-button label with white-space: normal on its impl part (4)
+     × should leave the button at its size's container height
+     × should leave the button at the height that --md-button-container-height sets
+
+## m7: no maximum on the actions slot
+Tests  3 failed | 586 passed (589)
+   ❯ mx-list-item actions layout (2)
+     × should keep actions within half of the item
+   ❯ mx-list-button-item actions layout (2)
+     × should keep actions within half of the item
+   ❯ mx-list-link-item actions layout (2)
+     × should keep actions within half of the item
+
+## m8: the trail slot narrower than its content
+Tests  56 failed | 533 passed (589)
+   ❯ mx-list-item texts in ltr (82)
+     ❯ with a wide button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a video and a wider button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a video and a fixed child (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a wider button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a fixed child (2)
+       × should be inside the item
+       × should add no scroll
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep a fixed child wider than half of the item in it
+   ❯ mx-list-item texts in rtl (82)
+     ❯ with a wide button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a video and a wider button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a video and a fixed child (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a wider button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a fixed child (2)
+       × should be inside the item
+       × should add no scroll
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep a fixed child wider than half of the item in it
+   ❯ mx-list-button-item texts in ltr (82)
+     ❯ with a wide button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a wider button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a fixed child (2)
+       × should be inside the item
+       × should add no scroll
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep a fixed child wider than half of the item in it
+   ❯ mx-list-button-item texts in rtl (82)
+     ❯ with a wide button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a wider button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a fixed child (2)
+       × should be inside the item
+       × should add no scroll
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep a fixed child wider than half of the item in it
+   ❯ mx-list-link-item texts in ltr (82)
+     ❯ with a wide button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a wider button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a fixed child (2)
+       × should be inside the item
+       × should add no scroll
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep a fixed child wider than half of the item in it
+   ❯ mx-list-link-item texts in rtl (82)
+     ❯ with a wide button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a wider button (2)
+       × should be inside the item
+       × should add no scroll
+     ❯ with a large video and a fixed child (2)
+       × should be inside the item
+       × should add no scroll
+     × should keep the width and one line of a button of several words in trail, inside the item
+     × should keep a fixed child wider than half of the item in it
