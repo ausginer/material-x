@@ -1,0 +1,163 @@
+# recheck-2-probes.ts on a copy of the clean build of 95aaec64e, one engine at a time. A line of the bar is:
+# before or after the definitions | the marked seed | the marked variant | the text | the bar's switch |
+# the page's color-scheme ("light dark" follows the system) | the primary role.
+# The three engines' readings are the same. An earlier run in WebKit stalled once, in D (recheck-2-webkit.txt).
+chromium A. nothing stored, Coral Expressive stored by another tab after the load -> stored coral/expressive null | the top bar’s switch light | the picker’s files asked for 0
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium A. then Dark -> stored coral/expressive dark | the top bar’s switch dark | the picker’s files asked for 0
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+chromium A. then Dark again -> stored coral/expressive null | the top bar’s switch light | the picker’s files asked for 0
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium A. then Dark and the palette icon -> stored coral/expressive dark | the top bar’s switch dark | the picker’s files asked for 2
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+chromium       after | coral | expressive | #F0553C · Expressive | switch dark | page dark | light-dark(#435d99, #b0c6ff)
+chromium       the popover marks coral
+chromium B. Coral stored by another tab while Home loads, then Dark with Space -> stored coral/tonal-spot dark | the top bar’s switch dark | the picker’s files asked for 0
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+chromium B. then Vibrant -> stored green/vibrant dark | the top bar’s switch dark | the picker’s files asked for 2
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#3f6900, #8adc00)
+chromium C. Coral Vibrant stored, reset by another tab after the load, then Dark -> stored none dark | the top bar’s switch dark | the picker’s files asked for 0
+chromium       before | coral | vibrant | #F0553C · Vibrant | switch light | page light dark | light-dark(#bc1500, #ffb4a6)
+chromium       after | coral | vibrant | #F0553C · Vibrant | switch light | page light dark | light-dark(#bc1500, #ffb4a6)
+chromium       after | coral | vibrant | #F0553C · Vibrant | switch dark | page dark | light-dark(#bc1500, #ffb4a6)
+chromium C. then Green -> stored green/vibrant dark | the top bar’s switch dark | the picker’s files asked for 2
+chromium       after | coral | vibrant | #F0553C · Vibrant | switch dark | page dark | light-dark(#bc1500, #ffb4a6)
+chromium       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#bc1500, #ffb4a6)
+chromium       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#3f6900, #8adc00)
+chromium D. Coral stored by another tab after the load, Dark, then a reload -> stored coral/tonal-spot dark | the top bar’s switch dark | the picker’s files asked for 0
+chromium       before | coral | tonal-spot | #F0553C · Tonal spot | switch dark | page dark | light-dark(#904b3e, #ffb4a6)
+chromium       after | coral | tonal-spot | #F0553C · Tonal spot | switch dark | page dark | light-dark(#904b3e, #ffb4a6)
+chromium E. Blue, then Dark before the schemes arrive -> stored blue/tonal-spot dark | the top bar’s switch dark | the picker’s files asked for 2
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+chromium       after | blue | tonal-spot | #2F6BFF · Tonal spot | switch dark | page dark | light-dark(#4c5c92, #b5c4ff)
+chromium F. Coral stored by another tab, then a press on the selected variant -> stored none null | the top bar’s switch light | the picker’s files asked for 2
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+chromium G. a dark system, Violet stored by another tab, then Dark -> stored violet/tonal-spot light | the top bar’s switch light | the picker’s files asked for 0
+chromium       before | green | tonal-spot | #63A002 · Tonal spot | switch dark | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page light dark | light-dark(#4c662b, #b1d18a)
+chromium       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light | light-dark(#4c662b, #b1d18a)
+chromium H. tiles at 201 widths from 320px to 1920px; the columns change at 320px: 1+1+1+1+1+1+1+1 (list 288.0, tile 288.0); 448px: 2+2+2+2 (list 416.0, tile 202.0); 984px: 4+4 (list 840.0, tile 201.0)
+chromium H. the narrowest tile 201.0 ; widths with a cut preview, a tile outside, an overflow, unequal tiles or one under 200px: 0
+chromium I. links named by the component and its status: 1,1,1,1,1,1,1,1 ; all links in the list: 8 ; other controls exposed: 0
+chromium I. Tab from the first tile: Buttons > Switch > Sliders > Split buttons > Loading indicator > Text fields > Navigation bar > Badges > mx-link-button Open the map
+
+chromium I. a press on the fourth opens /material-x/components/split-button/
+chromium J. a preview’s surface and primary, at rest: rgb(255, 255, 255) light-dark(#4c662b, #b1d18a) | Blue: rgb(255, 255, 255) light-dark(#4c5c92, #b5c4ff) | Blue and dark: rgb(13, 14, 19) light-dark(#4c5c92, #b5c4ff)
+firefox A. nothing stored, Coral Expressive stored by another tab after the load -> stored coral/expressive null | the top bar’s switch light | the picker’s files asked for 0
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox A. then Dark -> stored coral/expressive dark | the top bar’s switch dark | the picker’s files asked for 0
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+firefox A. then Dark again -> stored coral/expressive null | the top bar’s switch light | the picker’s files asked for 0
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox A. then Dark and the palette icon -> stored coral/expressive dark | the top bar’s switch dark | the picker’s files asked for 2
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+firefox       after | coral | expressive | #F0553C · Expressive | switch dark | page dark | light-dark(#435d99, #b0c6ff)
+firefox       the popover marks coral
+firefox B. Coral stored by another tab while Home loads, then Dark with Space -> stored coral/tonal-spot dark | the top bar’s switch dark | the picker’s files asked for 0
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+firefox B. then Vibrant -> stored green/vibrant dark | the top bar’s switch dark | the picker’s files asked for 2
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#3f6900, #8adc00)
+firefox C. Coral Vibrant stored, reset by another tab after the load, then Dark -> stored none dark | the top bar’s switch dark | the picker’s files asked for 0
+firefox       before | coral | vibrant | #F0553C · Vibrant | switch light | page light dark | light-dark(#bc1500, #ffb4a6)
+firefox       after | coral | vibrant | #F0553C · Vibrant | switch light | page light dark | light-dark(#bc1500, #ffb4a6)
+firefox       after | coral | vibrant | #F0553C · Vibrant | switch dark | page dark | light-dark(#bc1500, #ffb4a6)
+firefox C. then Green -> stored green/vibrant dark | the top bar’s switch dark | the picker’s files asked for 2
+firefox       after | coral | vibrant | #F0553C · Vibrant | switch dark | page dark | light-dark(#bc1500, #ffb4a6)
+firefox       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#bc1500, #ffb4a6)
+firefox       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#3f6900, #8adc00)
+firefox D. Coral stored by another tab after the load, Dark, then a reload -> stored coral/tonal-spot dark | the top bar’s switch dark | the picker’s files asked for 0
+firefox       before | coral | tonal-spot | #F0553C · Tonal spot | switch dark | page dark | light-dark(#904b3e, #ffb4a6)
+firefox       after | coral | tonal-spot | #F0553C · Tonal spot | switch dark | page dark | light-dark(#904b3e, #ffb4a6)
+firefox E. Blue, then Dark before the schemes arrive -> stored blue/tonal-spot dark | the top bar’s switch dark | the picker’s files asked for 2
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+firefox       after | blue | tonal-spot | #2F6BFF · Tonal spot | switch dark | page dark | light-dark(#4c5c92, #b5c4ff)
+firefox F. Coral stored by another tab, then a press on the selected variant -> stored none null | the top bar’s switch light | the picker’s files asked for 2
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+firefox G. a dark system, Violet stored by another tab, then Dark -> stored violet/tonal-spot light | the top bar’s switch light | the picker’s files asked for 0
+firefox       before | green | tonal-spot | #63A002 · Tonal spot | switch dark | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page light dark | light-dark(#4c662b, #b1d18a)
+firefox       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light | light-dark(#4c662b, #b1d18a)
+firefox H. tiles at 201 widths from 320px to 1920px; the columns change at 320px: 1+1+1+1+1+1+1+1 (list 288.0, tile 288.0); 448px: 2+2+2+2 (list 416.0, tile 202.0); 984px: 4+4 (list 840.0, tile 201.0)
+firefox H. the narrowest tile 201.0 ; widths with a cut preview, a tile outside, an overflow, unequal tiles or one under 200px: 0
+firefox I. links named by the component and its status: 1,1,1,1,1,1,1,1 ; all links in the list: 8 ; other controls exposed: 0
+firefox I. Tab from the first tile: Buttons > Switch > Sliders > Split buttons > Loading indicator > Text fields > Navigation bar > Badges > mx-link-button Open the map
+
+firefox I. a press on the fourth opens /material-x/components/split-button/
+firefox J. a preview’s surface and primary, at rest: rgb(255, 255, 255) light-dark(#4c662b, #b1d18a) | Blue: rgb(255, 255, 255) light-dark(#4c5c92, #b5c4ff) | Blue and dark: rgb(13, 14, 19) light-dark(#4c5c92, #b5c4ff)
+webkit A. nothing stored, Coral Expressive stored by another tab after the load -> stored coral/expressive null | the top bar’s switch light | the picker’s files asked for 0
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit A. then Dark -> stored coral/expressive dark | the top bar’s switch dark | the picker’s files asked for 0
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+webkit A. then Dark again -> stored coral/expressive null | the top bar’s switch light | the picker’s files asked for 0
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit A. then Dark and the palette icon -> stored coral/expressive dark | the top bar’s switch dark | the picker’s files asked for 2
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+webkit       after | coral | expressive | #F0553C · Expressive | switch dark | page dark | light-dark(#435d99, #b0c6ff)
+webkit       the popover marks coral
+webkit B. Coral stored by another tab while Home loads, then Dark with Space -> stored coral/tonal-spot dark | the top bar’s switch dark | the picker’s files asked for 0
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+webkit B. then Vibrant -> stored green/vibrant dark | the top bar’s switch dark | the picker’s files asked for 2
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#3f6900, #8adc00)
+webkit C. Coral Vibrant stored, reset by another tab after the load, then Dark -> stored none dark | the top bar’s switch dark | the picker’s files asked for 0
+webkit       before | coral | vibrant | #F0553C · Vibrant | switch light | page light dark | light-dark(#bc1500, #ffb4a6)
+webkit       after | coral | vibrant | #F0553C · Vibrant | switch light | page light dark | light-dark(#bc1500, #ffb4a6)
+webkit       after | coral | vibrant | #F0553C · Vibrant | switch dark | page dark | light-dark(#bc1500, #ffb4a6)
+webkit C. then Green -> stored green/vibrant dark | the top bar’s switch dark | the picker’s files asked for 2
+webkit       after | coral | vibrant | #F0553C · Vibrant | switch dark | page dark | light-dark(#bc1500, #ffb4a6)
+webkit       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#bc1500, #ffb4a6)
+webkit       after | green | vibrant | #63A002 · Vibrant | switch dark | page dark | light-dark(#3f6900, #8adc00)
+webkit D. Coral stored by another tab after the load, Dark, then a reload -> stored coral/tonal-spot dark | the top bar’s switch dark | the picker’s files asked for 0
+webkit       before | coral | tonal-spot | #F0553C · Tonal spot | switch dark | page dark | light-dark(#904b3e, #ffb4a6)
+webkit       after | coral | tonal-spot | #F0553C · Tonal spot | switch dark | page dark | light-dark(#904b3e, #ffb4a6)
+webkit E. Blue, then Dark before the schemes arrive -> stored blue/tonal-spot dark | the top bar’s switch dark | the picker’s files asked for 2
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | switch dark | page dark | light-dark(#4c662b, #b1d18a)
+webkit       after | blue | tonal-spot | #2F6BFF · Tonal spot | switch dark | page dark | light-dark(#4c5c92, #b5c4ff)
+webkit F. Coral stored by another tab, then a press on the selected variant -> stored none null | the top bar’s switch light | the picker’s files asked for 2
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light dark | light-dark(#4c662b, #b1d18a)
+webkit G. a dark system, Violet stored by another tab, then Dark -> stored violet/tonal-spot light | the top bar’s switch light | the picker’s files asked for 0
+webkit       before | green | tonal-spot | #63A002 · Tonal spot | switch dark | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch dark | page light dark | light-dark(#4c662b, #b1d18a)
+webkit       after | green | tonal-spot | #63A002 · Tonal spot | switch light | page light | light-dark(#4c662b, #b1d18a)
+webkit H. tiles at 201 widths from 320px to 1920px; the columns change at 320px: 1+1+1+1+1+1+1+1 (list 288.0, tile 288.0); 448px: 2+2+2+2 (list 416.0, tile 202.0); 984px: 4+4 (list 840.0, tile 201.0)
+webkit H. the narrowest tile 201.0 ; widths with a cut preview, a tile outside, an overflow, unequal tiles or one under 200px: 0
+webkit I. links named by the component and its status: 1,1,1,1,1,1,1,1 ; all links in the list: 8 ; other controls exposed: 0
+webkit I. Tab from the first tile: Buttons > Switch > Sliders > Split buttons > Loading indicator > Text fields > Navigation bar > Badges > mx-link-button Open the map
+
+webkit I. a press on the fourth opens /material-x/components/split-button/
+webkit J. a preview’s surface and primary, at rest: rgb(255, 255, 255) light-dark(#4c662b, #b1d18a) | Blue: rgb(255, 255, 255) light-dark(#4c5c92, #b5c4ff) | Blue and dark: rgb(13, 14, 19) light-dark(#4c5c92, #b5c4ff)
