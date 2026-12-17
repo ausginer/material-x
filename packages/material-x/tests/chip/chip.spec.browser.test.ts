@@ -6,6 +6,7 @@ import '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
 import '../../src/chip/suggestion-chip.ts';
 import {
+  centreOf,
   expectedColor,
   paintedColor,
   pixels,
@@ -144,10 +145,6 @@ const PADDING_TOKENS = {
 
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
-
-  if (server.provider === 'playwright') {
-    await commands.emulateForcedColors(false);
-  }
 });
 
 type ChipOptions = Readonly<{
@@ -365,7 +362,7 @@ const STATES: readonly StateCase[] = [
   {
     state: 'hovered',
     enter: async (chip) => {
-      await userEvent.hover(actionOf(chip));
+      await commands.pointerMove(...centreOf(actionOf(chip)), 1);
     },
   },
   { state: 'focused', enter: focusByKeyboard },
@@ -1201,99 +1198,103 @@ describe('mx-input-chip disabled avatar and remove icon (C7)', () => {
 });
 
 // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-describe.skipIf(
-  server.browser === 'webkit' || server.provider !== 'playwright',
-)('chips in forced colors (C8)', () => {
-  const system = (color: string) => resolveComputed('color', color);
+describe.skipIf(server.browser === 'webkit')(
+  'chips in forced colors (C8)',
+  { tags: ['playwright'] },
+  () => {
+    const system = (color: string) => resolveComputed('color', color);
 
-  describe.each(ELEVATED_CHIPS)('$tag $name', (testCase) => {
-    it("should draw a 1px CanvasText edge along the chip's shape", async () => {
-      const { 'container.shape': shape } = await tokens(
-        testCase.flat,
-        'default',
-        'container.shape',
-      );
-      await commands.emulateForcedColors(true);
-      const box = boxOf(await createChip(testCase));
-      const style = getComputedStyle(box);
+    describe.each(ELEVATED_CHIPS)('$tag $name', (testCase) => {
+      it("should draw a 1px CanvasText edge along the chip's shape", async () => {
+        const { 'container.shape': shape } = await tokens(
+          testCase.flat,
+          'default',
+          'container.shape',
+        );
+        await commands.emulateForcedColors(true);
+        const box = boxOf(await createChip(testCase));
+        const style = getComputedStyle(box);
 
-      expect({
-        color: style.outlineColor,
-        style: style.outlineStyle,
-        width: style.outlineWidth,
-        offset: style.outlineOffset,
-        corners: corners(box),
-      }).toEqual({
-        color: system('CanvasText'),
-        style: 'solid',
-        width: '1px',
-        offset: '-1px',
-        corners: Array.from({ length: 4 }, () => shape),
-      });
-    });
-  });
-
-  describe.each(FLAT_CHIPS)('$tag $name', (testCase) => {
-    it('should keep the outline', async () => {
-      const values = await tokens(testCase.flat, 'default', 'outline.width');
-      await commands.emulateForcedColors(true);
-      const style = getComputedStyle(boxOf(await createChip(testCase)));
-
-      expect([style.borderTopStyle, style.borderTopWidth]).toEqual([
-        'solid',
-        values['outline.width'],
-      ]);
-    });
-  });
-
-  describe.each(CHIPS)('$tag $name', (testCase) => {
-    it('should draw a disabled chip in GrayText', async () => {
-      await commands.emulateForcedColors(true);
-      const chip = await createChip(testCase, { disabled: true, icon: true });
-      const style = getComputedStyle(boxOf(chip));
-
-      expect({
-        label: getComputedStyle(part(chip, '.label')).color,
-        icon: getComputedStyle(slotted(chip, 'icon')).color,
-        outline:
-          testCase.name === 'flat' ? style.borderTopColor : style.outlineColor,
-      }).toEqual({
-        label: system('GrayText'),
-        icon: system('GrayText'),
-        outline: system('GrayText'),
-      });
-    });
-  });
-
-  describe.each(FILTER_CHIPS)('$tag $name', (testCase) => {
-    it('should fill a selected chip with Highlight, its label and checkmark HighlightText', async () => {
-      await commands.emulateForcedColors(true);
-      const chip = await createChip(testCase, { selected: true });
-
-      expect({
-        fill: getComputedStyle(boxOf(chip)).backgroundColor,
-        label: getComputedStyle(part(chip, '.label')).color,
-        check: getComputedStyle(part(chip, '.check')).fill,
-      }).toEqual({
-        fill: system('Highlight'),
-        label: system('HighlightText'),
-        check: system('HighlightText'),
+        expect({
+          color: style.outlineColor,
+          style: style.outlineStyle,
+          width: style.outlineWidth,
+          offset: style.outlineOffset,
+          corners: corners(box),
+        }).toEqual({
+          color: system('CanvasText'),
+          style: 'solid',
+          width: '1px',
+          offset: '-1px',
+          corners: Array.from({ length: 4 }, () => shape),
+        });
       });
     });
 
-    it('should fill a selected disabled chip with GrayText', async () => {
-      await commands.emulateForcedColors(true);
-      const chip = await createChip(testCase, {
-        selected: true,
-        disabled: true,
+    describe.each(FLAT_CHIPS)('$tag $name', (testCase) => {
+      it('should keep the outline', async () => {
+        const values = await tokens(testCase.flat, 'default', 'outline.width');
+        await commands.emulateForcedColors(true);
+        const style = getComputedStyle(boxOf(await createChip(testCase)));
+
+        expect([style.borderTopStyle, style.borderTopWidth]).toEqual([
+          'solid',
+          values['outline.width'],
+        ]);
+      });
+    });
+
+    describe.each(CHIPS)('$tag $name', (testCase) => {
+      it('should draw a disabled chip in GrayText', async () => {
+        await commands.emulateForcedColors(true);
+        const chip = await createChip(testCase, { disabled: true, icon: true });
+        const style = getComputedStyle(boxOf(chip));
+
+        expect({
+          label: getComputedStyle(part(chip, '.label')).color,
+          icon: getComputedStyle(slotted(chip, 'icon')).color,
+          outline:
+            testCase.name === 'flat'
+              ? style.borderTopColor
+              : style.outlineColor,
+        }).toEqual({
+          label: system('GrayText'),
+          icon: system('GrayText'),
+          outline: system('GrayText'),
+        });
+      });
+    });
+
+    describe.each(FILTER_CHIPS)('$tag $name', (testCase) => {
+      it('should fill a selected chip with Highlight, its label and checkmark HighlightText', async () => {
+        await commands.emulateForcedColors(true);
+        const chip = await createChip(testCase, { selected: true });
+
+        expect({
+          fill: getComputedStyle(boxOf(chip)).backgroundColor,
+          label: getComputedStyle(part(chip, '.label')).color,
+          check: getComputedStyle(part(chip, '.check')).fill,
+        }).toEqual({
+          fill: system('Highlight'),
+          label: system('HighlightText'),
+          check: system('HighlightText'),
+        });
       });
 
-      expect(getComputedStyle(boxOf(chip)).backgroundColor).toBe(
-        system('GrayText'),
-      );
+      it('should fill a selected disabled chip with GrayText', async () => {
+        await commands.emulateForcedColors(true);
+        const chip = await createChip(testCase, {
+          selected: true,
+          disabled: true,
+        });
+
+        expect(getComputedStyle(boxOf(chip)).backgroundColor).toBe(
+          system('GrayText'),
+        );
+      });
     });
-  });
-});
+  },
+);
 
 describe.each(DIRECTIONS)('mx-chip-set gaps, %s (C12)', (dir) => {
   it('should place chips 8px apart inline and rows 16px apart', async () => {

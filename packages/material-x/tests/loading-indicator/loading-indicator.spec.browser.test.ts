@@ -1,5 +1,5 @@
 import motionEffects from '@ydinjs/tproc/default/motion-effects.js';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { commands, server } from 'vitest/browser';
 import type LoadingIndicator from '../../src/loading-indicator/loading-indicator.ts';
 import '../../src/loading-indicator/loading-indicator.ts';
@@ -46,12 +46,6 @@ const TOLERANCE = Math.SQRT1_2;
 
 /** A color that no token of the set resolves to. */
 const OVERRIDE = 'rgb(1, 2, 3)';
-
-afterEach(async () => {
-  if (server.provider === 'playwright') {
-    await commands.emulateForcedColors(false);
-  }
-});
 
 async function resolveTokens(...tokens: readonly string[]) {
   const { values } = await commands.resolveTokenContract({
@@ -236,24 +230,26 @@ describe('mx-loading-indicator visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(
-    server.browser === 'webkit' || server.provider !== 'playwright',
-  )('forced colors', () => {
-    // The indicator connects first: WebKit keeps a shared stylesheet's media
-    // result when no connected shadow root uses it at the change, and the
-    // other rows connect first for the same reason.
-    it.each([false, true])(
-      'should draw the shape in CanvasText when contained is %s',
-      async (contained) => {
-        const indicator = createIndicator(contained);
-        await commands.emulateForcedColors(true);
+  describe.skipIf(server.browser === 'webkit')(
+    'forced colors',
+    { tags: ['playwright'] },
+    () => {
+      // The indicator connects first: WebKit keeps a shared stylesheet's media
+      // result when no connected shadow root uses it at the change, and the
+      // other rows connect first for the same reason.
+      it.each([false, true])(
+        'should draw the shape in CanvasText when contained is %s',
+        async (contained) => {
+          const indicator = createIndicator(contained);
+          await commands.emulateForcedColors(true);
 
-        expect(getComputedStyle(indicator, '::before').backgroundColor).toBe(
-          resolveComputed('color', 'CanvasText'),
-        );
-      },
-    );
-  });
+          expect(getComputedStyle(indicator, '::before').backgroundColor).toBe(
+            resolveComputed('color', 'CanvasText'),
+          );
+        },
+      );
+    },
+  );
 
   describe('active size', () => {
     const SHAPES = [0, 1, 2, 3, 4, 5, 6] as const;

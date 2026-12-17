@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import { describe, expect, it, onTestFinished } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import '../../src/button/button.ts';
 import '../../src/card/button-card.ts';
@@ -13,6 +13,7 @@ import {
   expectedColor,
   paintedColor,
   pixels,
+  pressFocuses,
   resolveComputed,
   settleAnimations,
   srgb,
@@ -67,12 +68,6 @@ const CASES = ELEMENTS.flatMap((element) =>
  * the interactive card shares. No card token gives it (`card.spec`).
  */
 const PADDING = 16;
-
-afterEach(async () => {
-  if (server.provider === 'playwright') {
-    await commands.emulateForcedColors(false);
-  }
-});
 
 function createCard(
   { tag, variant }: ElementCase & Pick<VariantCase, 'variant'>,
@@ -469,22 +464,24 @@ describe.each(ELEMENTS)('$tag outline (IC-2, IC-4)', (element) => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(
-    server.browser === 'webkit' || server.provider !== 'playwright',
-  )('forced colors', () => {
-    it('should draw the outline and the focus indicator', async () => {
-      await commands.emulateForcedColors(true);
-      const card = createCard({ ...element, variant: 'outlined' });
+  describe.skipIf(server.browser === 'webkit')(
+    'forced colors',
+    { tags: ['playwright'] },
+    () => {
+      it('should draw the outline and the focus indicator', async () => {
+        await commands.emulateForcedColors(true);
+        const card = createCard({ ...element, variant: 'outlined' });
 
-      await focusByKeyboard(card);
+        await focusByKeyboard(card);
 
-      expect([
-        outlineBorderOf(card).style,
-        getComputedStyle(getNative(card)).outlineStyle,
-        getComputedStyle(getRipple(card)).display,
-      ]).toEqual(['solid', 'solid', 'none']);
-    });
-  });
+        expect([
+          outlineBorderOf(card).style,
+          getComputedStyle(getNative(card)).outlineStyle,
+          getComputedStyle(getRipple(card)).display,
+        ]).toEqual(['solid', 'solid', 'none']);
+      });
+    },
+  );
 });
 
 describe.each(CASES)('$tag $name states (IC-3)', (testCase) => {
@@ -552,6 +549,11 @@ describe.each(CASES)('$tag $name states (IC-3)', (testCase) => {
   });
 
   it('should draw no focus indicator on a focus from a pointer press', async () => {
+    const isFocused = await pressFocuses(
+      testCase.tag === 'mx-link-card'
+        ? '<a href="#native">Native</a>'
+        : '<button>Native</button>',
+    );
     const card = createCard(testCase);
     card.addEventListener('click', (event) => event.preventDefault());
 
@@ -561,7 +563,7 @@ describe.each(CASES)('$tag $name states (IC-3)', (testCase) => {
       focused: card.shadowRoot!.activeElement === getNative(card),
       outline: getComputedStyle(getNative(card)).outlineStyle,
     }).toEqual({
-      focused: true,
+      focused: isFocused,
       outline: 'none',
     });
   });

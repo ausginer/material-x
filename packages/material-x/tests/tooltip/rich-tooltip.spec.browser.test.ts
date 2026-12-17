@@ -216,7 +216,6 @@ function rippleOf(action: HTMLElement): HTMLElement {
 afterEach(async () => {
   await commands.pointerRelease().catch(() => {});
   await page.viewport(1280, 720);
-  await commands.emulateForcedColors(false);
 });
 
 describe('mx-rich-tooltip container (T2)', () => {
@@ -509,6 +508,7 @@ describe('mx-rich-tooltip placement in a right-to-left page (T7)', () => {
 // Playwright doesn't emulate forced colors in WebKit.
 describe.skipIf(server.browser === 'webkit')(
   'mx-rich-tooltip forced colors (T4)',
+  { tags: ['playwright'] },
   () => {
     it('should draw a 1px CanvasText edge along the container', async () => {
       await commands.emulateForcedColors(true);

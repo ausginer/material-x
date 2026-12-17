@@ -40,7 +40,8 @@ const ListItemConstructor: Composed<
  * @slot support - Supporting text below the label.
  * @slot trail - Trailing icon, control, or text.
  * @slot actions - Secondary actions and controls, after `trail`, as in the
- *   interactive items. They take at most half of the item.
+ *   interactive items. They take at most half of the item, or more for a
+ *   control that can't get narrower, such as an `mx-button` with a label.
  */
 export default class ListItem extends ListItemConstructor {
   constructor() {

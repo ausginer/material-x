@@ -7,6 +7,7 @@ import type { ConfigEnv, Plugin, UserConfig } from 'vite';
 import {
   mergeConfig,
   type TestProjectInlineConfiguration,
+  type TestTagDefinition,
 } from 'vitest/config';
 import type { BrowserCommand } from 'vitest/node';
 // The rule lives with the package it resolves, and the package does not publish
@@ -140,6 +141,8 @@ type BrowserTestProjectOptions = Readonly<{
   commands?: Record<string, BrowserCommand<any[]>>;
   /** Extra Chrome flags. Used by the drag measurement suites (M-1/M-2). */
   launchArgs?: readonly string[];
+  /** The tags of the project in an engine, beside those of every project. */
+  tags?: (engine: Engine) => readonly TestTagDefinition[];
 }>;
 
 type NodeTestProjectOptions = Readonly<{
@@ -421,6 +424,7 @@ function createBrowserTestProject(
         include: [...options.include],
         exclude: options.exclude ? [...options.exclude] : [],
         setupFiles: options.setupFiles ? [...options.setupFiles] : [],
+        tags: options.tags ? [...options.tags(engine)] : [],
       },
     },
   );
@@ -543,6 +547,28 @@ function createDeclarationTestProject(
   });
 }
 
+/**
+ * The setup files of material-x's `browser` and `spec` projects. The second one
+ * refuses a command that only Playwright performs in a row without
+ * {@link createPlaywrightTag}'s tag, and skips each row with the tag in Safari.
+ */
+const MATERIAL_X_SETUP_FILES: readonly string[] = [
+  'tests/support/browser-setup.ts',
+  'tests/support/playwright-commands.ts',
+];
+
+/** The tag of a row that calls a command that only Playwright performs. */
+function createPlaywrightTag(engine: Engine): readonly TestTagDefinition[] {
+  return [
+    {
+      name: 'playwright',
+      description:
+        'Emulates a media feature or requests a garbage collection, which only Playwright performs. Skipped in Safari.',
+      ...(engine === 'safari' ? { skip: true } : {}),
+    },
+  ];
+}
+
 function createMaterialXTestProjects(
   env: ConfigEnv,
   root: URL,
@@ -558,8 +584,9 @@ function createMaterialXTestProjects(
         'tests/**/*.spec.browser.test.ts',
         'tests/**/*.visual.browser.test.ts',
       ],
-      setupFiles: ['tests/support/browser-setup.ts'],
+      setupFiles: MATERIAL_X_SETUP_FILES,
       commands,
+      tags: createPlaywrightTag,
       viteConfig: mergeConfig(createMaterialXViteConfig(env, root), {
         // Without it, the first run on a cold cache optimizes axe-core when a
         // test imports it, and the reload that follows fails the test file in
@@ -571,8 +598,9 @@ function createMaterialXTestProjects(
       name: scopedName('spec', scope),
       root,
       include: ['tests/**/*.spec.browser.test.ts'],
-      setupFiles: ['tests/support/browser-setup.ts'],
+      setupFiles: MATERIAL_X_SETUP_FILES,
       commands,
+      tags: createPlaywrightTag,
       viteConfig: createMaterialXViteConfig(env, root),
     }),
     ...createVisualTestProjects({

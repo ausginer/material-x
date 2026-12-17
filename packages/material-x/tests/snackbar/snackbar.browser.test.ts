@@ -6,7 +6,7 @@ import { internals } from '@ydinjs/core/element.js';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import { nextFrame } from '../browser.ts';
-import { TAB } from '../focus-indicator.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
 import { findRole } from '../search/search.a11y.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import {
@@ -315,11 +315,7 @@ describe('mx-snackbar focus order (S12)', () => {
 
     for (let step = 0; step < 3; step += 1) {
       // oxlint-disable-next-line no-await-in-loop -- one key press at a time
-      await userEvent.keyboard(
-        server.browser === 'safari'
-          ? '{Alt>}{Shift>}{Tab}{/Shift}{/Alt}'
-          : '{Shift>}{Tab}{/Shift}',
-      );
+      await userEvent.keyboard(SHIFT_TAB);
       order.push(focusedHost());
     }
 

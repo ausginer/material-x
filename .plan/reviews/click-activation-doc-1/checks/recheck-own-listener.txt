@@ -1,0 +1,60 @@
+A capture listener that the component's constructor adds before it calls useClickActivation, read in Chromium on
+2026-12-16 for the recheck of PR #810.
+
+Source: ../probes/recheck-own-listener.browser.test.ts.txt, placed as packages/core/tests/zz-reviewer-785.browser.test.ts
+in a worktree at b87c6506d, run with
+aube exec just test tests/zz-reviewer-785.browser.test.ts tests/controllers/useClickActivation.browser.test.ts --silent=false
+in packages/core, then removed. The probe's row asserts nothing. Each list is in the order of the calls. "host click" is
+the click aimed at the host, and "replacement" the click of the native control. "-- control.click()" is the hook's call.
+
+PROBE own listener, click() | [
+ "page capture above host: host click",
+ "component capture on host, before the hook: host click",
+ "-- control.click()",
+ "page capture above host: replacement",
+ "component capture on host, before the hook: replacement",
+ "component capture on host, after the hook: replacement",
+ "page capture on host, after construction: replacement",
+ "page bubble on host: replacement",
+ "page bubble above host: replacement"
+]
+PROBE own and page listeners from before the hook, click() | [
+ "page capture above host: host click",
+ "page capture on host, before construction: host click",
+ "component capture on host, before the hook: host click",
+ "-- control.click()",
+ "page capture above host: replacement",
+ "page capture on host, before construction: replacement",
+ "component capture on host, before the hook: replacement",
+ "component capture on host, after the hook: replacement",
+ "page capture on host, after construction: replacement",
+ "page bubble on host: replacement",
+ "page bubble above host: replacement"
+]
+PROBE own listener cancels, click() | [
+ "page capture above host: host click",
+ "component capture on host, before the hook: host click",
+ "component capture on host, after the hook: host click (cancelled)",
+ "page capture on host, after construction: host click (cancelled)",
+ "page bubble on host: host click (cancelled)",
+ "page bubble above host: host click (cancelled)"
+]
+PROBE disabled control, dispatched | [
+ "page capture above host: host click",
+ "component capture on host, before the hook: host click",
+ "-- control.click()"
+]
+PROBE disabled control, dispatched, own listener cancels | [
+ "page capture above host: host click",
+ "component capture on host, before the hook: host click",
+ "component capture on host, after the hook: host click (cancelled)",
+ "page capture on host, after construction: host click (cancelled)",
+ "page bubble on host: host click (cancelled)",
+ "page bubble above host: host click (cancelled)"
+]
+
+ Test Files  2 passed (2)
+      Tests  6 passed (6)
+Type Errors  no errors
+   Start at  18:49:48
+   Duration  1.11s (worker 82%, setup 16%, import 1%, tests 1%)

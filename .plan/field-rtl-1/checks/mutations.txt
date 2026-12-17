@@ -1,0 +1,14 @@
+# The 114 rows of packages/material-x/tests/text-field/field-rtl.spec.browser.test.ts, 2026-12-17. Each mutation is of the repaired sheets, which were restored after it.
+
+Unmutated: 114 passed in Chromium, in Firefox and in WebKit.
+The three sheets as at 3b6e73927, chromium: Tests 69 failed | 45 passed (114): the label's place 48, the label inside the gap 12, corners 6, the gap half way 3
+The three sheets as at 3b6e73927, firefox: Tests 69 failed | 45 passed (114): the label's place 48, the label inside the gap 12, corners 6, the gap half way 3
+The three sheets as at 3b6e73927, webkit: Tests 69 failed | 45 passed (114): the label's place 48, the label inside the gap 12, corners 6, the gap half way 3
+
+In Chromium:
+the label scales from the left in both directions: Tests 72 failed | 42 passed (114): the label's place 48, the label inside the gap 24
+the label moves as in left-to-right text: Tests 48 failed | 66 passed (114): the label's place 24, the label inside the gap 24
+the start section drops its right corners' radii: Tests 6 failed | 108 passed (114): corners 6
+the end section drops its left corners' radii: Tests 6 failed | 108 passed (114): corners 6
+the gap's halves at logical sides: Tests 3 failed | 111 passed (114): the gap half way 3
+[dir=rtl] on the host in place of :dir(rtl): Tests 30 failed | 84 passed (114): the label's place 24, the label inside the gap 6

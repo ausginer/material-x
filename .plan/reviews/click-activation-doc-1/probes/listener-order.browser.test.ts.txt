@@ -1,0 +1,54 @@
+import { describe, it } from 'vitest';
+import { useClickActivation } from '../src/controllers/useClickActivation.ts';
+import { ControlledElement } from '../src/element.ts';
+
+type Opts = { pre?: boolean; own?: boolean; disabled?: boolean; cancelPre?: boolean };
+let n = 0;
+function run(label: string, o: Opts, fire: (h: HTMLElement) => void): void {
+  n += 1;
+  const tag = 'zz-785-' + n;
+  const log: string[] = [];
+  let target!: HTMLButtonElement;
+  const on = (node: EventTarget, name: string, capture: boolean, cancel = false) => {
+    node.addEventListener('click', (e) => {
+      const from = e.composedPath()[0] === target || (e.target === el && e.composedPath()[0] !== el) ? 'replacement' : 'host click';
+      log.push(name + ': ' + from + (e.defaultPrevented ? ' (cancelled)' : ''));
+      if (cancel) e.preventDefault();
+    }, { capture });
+  };
+  const wrap = document.createElement('div');
+  const el = document.createElement(tag);
+  wrap.append(el);
+  document.body.append(wrap);
+  if (o.pre) { on(el, 'page capture on host, before construction', true, o.cancelPre); }
+  class H extends ControlledElement {
+    constructor() {
+      super();
+      target = this.attachShadow({ mode: 'open' }).appendChild(document.createElement('button'));
+      target.disabled = !!o.disabled;
+      if (o.own) on(this, 'component capture on host, added before the hook', true);
+      useClickActivation(this, target);
+      if (o.own) on(this, 'component capture on host, added after the hook', true);
+    }
+  }
+  customElements.define(tag, H);
+  on(wrap, 'page capture above host, after construction', true);
+  on(el, 'page capture on host, after construction', true);
+  on(el, 'page bubble on host, after construction', false);
+  on(wrap, 'page bubble above host, after construction', false);
+  fire(el);
+  wrap.remove();
+  console.log('PROBE ' + label + ' | ' + JSON.stringify(log, null, 1));
+}
+const click = (h: HTMLElement) => h.click();
+const dispatch = (h: HTMLElement) => { h.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, composed: true })); };
+describe('probe', () => {
+  it('reads', () => {
+    run('constructed, click()', {}, click);
+    run('listener from before construction, click()', { pre: true }, click);
+    run('listener from before construction cancels', { pre: true, cancelPre: true }, click);
+    run('component own listeners, click()', { own: true }, click);
+    run('disabled control, dispatched', { pre: true, disabled: true }, dispatch);
+    run('disabled control, dispatched, pre cancels', { pre: true, disabled: true, cancelPre: true }, dispatch);
+  });
+});

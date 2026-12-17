@@ -1,0 +1,41 @@
+// The variant rows whose instances draw alike, and the width of each text field and select against its label.
+// Usage: node variants-and-widths.ts <engine> <site worktree>
+import { createRequire } from 'node:module';
+import { readdirSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
+
+const [engine, worktree] = process.argv.slice(2);
+const SITE = worktree + '/packages/site';
+const pw = createRequire(SITE + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(SITE + '/tests/support/serve.ts').href);
+const server = await serveSite(SITE + '/dist');
+const browser = engine === 'chromium' ? await pw.chromium.launch({ channel: 'chromium' }) : await pw[engine].launch();
+const names = readdirSync(SITE + '/dist/components', { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => e.name);
+for (const width of [360, 1280]) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
+  for (const name of names) {
+    const page = await context.newPage();
+    await page.goto(server.url + 'components/' + name + '/');
+    await page.evaluate(async () => { await document.fonts.ready; });
+    await page.waitForTimeout(500);
+    if (width === 1280) {
+      for (const variant of await page.locator('.variant').all()) {
+        const pictures = [];
+        for (const each of await variant.locator('.variant-instance').all()) pictures.push((await each.screenshot()).toString('base64'));
+        const distinct = new Set(pictures).size;
+        if (distinct < pictures.length) console.log(name + ': ' + (await variant.locator('h3').textContent()) + ': ' + distinct + ' distinct drawings of ' + pictures.length);
+      }
+    }
+    const boxes = await page.evaluate(() => [...document.querySelectorAll(':is(.tile-preview, .playground-instance, .variant-instance) :is(mx-text-field, mx-multiline-text-field, mx-select, mx-search-bar)')].map((field) => {
+      const host = field.getBoundingClientRect();
+      const label = field.querySelector('[slot="label"]')?.getBoundingClientRect();
+      const area = field.closest('.playground-instance, .variant-instance');
+      return field.localName + (field.hasAttribute('outlined') ? ' outlined' : '') + ' in ' + area.className + ': host ' + host.width.toFixed(1) + (label ? ', label from ' + (label.left - host.left).toFixed(1) + ' to ' + (label.right - host.left).toFixed(1) : '');
+    }));
+    for (const line of new Set(boxes)) console.log(width + 'px ' + name + ': ' + line);
+    await page.close();
+  }
+  await context.close();
+}
+await browser.close();
+await server.close();

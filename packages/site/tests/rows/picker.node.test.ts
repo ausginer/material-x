@@ -456,10 +456,12 @@ describe('PK3: the popover', () => {
     });
   });
 
+  // The introduction is plain text, so the press does nothing but close the
+  // popover. A press on a link also opens another page.
   it('should close on a press outside it', async () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
-      await page.mouse.click(400, 600);
+      await page.locator('.components-intro').click();
 
       await expect(isOpen(page)).resolves.toBe(false);
     });
@@ -900,7 +902,7 @@ describe('PK10: swatches', () => {
     await withPage(await open(), async (page) => {
       await openPicker(page);
       await page.keyboard.press('ArrowRight');
-      await page.mouse.click(400, 600);
+      await page.locator('.components-intro').click();
       await expect(isOpen(page)).resolves.toBe(false);
       await openPicker(page);
 

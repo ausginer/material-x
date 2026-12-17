@@ -1,0 +1,124 @@
+The witnesses of #499 r3, properties 1 to 3, read on 2026-12-17 on core/pack-files-2:
+origin/main at 3b6e7392788d6beab05b4223f4380ed6650256db with core's `files` in Q1's form (a).
+Node.js 26.13.1, npm 11.20.0, aube 2.10.0.
+All of core's built files were removed first, emitter.js, its map and its declaration
+included, and the release check built core again.
+
+1. aube exec just release-check core
+
+It exits 1. It lists no `pack-files` and no `pack-excluded` problem. Its problems, which
+aren't this finding's:
+
+**The release check failed:**
+- `pack-required`: the pack holds no CHANGELOG.md
+- `repository-url`: repository.url is undefined, not git+https://github.com/ausginer/material-x.git
+- `repository-directory`: repository.directory is undefined, not packages/core
+
+2. npm pack --ignore-scripts --dry-run, in packages/core
+
+It lists 99 files. They are exactly the .js, .js.map and .d.ts of the 32 modules that
+`exports` names, package.json, README.md and LICENSE, compared by a script:
+
+LICENSE
+README.md
+attribute.d.ts
+attribute.js
+attribute.js.map
+controllers/useARIA.d.ts
+controllers/useARIA.js
+controllers/useARIA.js.map
+controllers/useAttributes.d.ts
+controllers/useAttributes.js
+controllers/useAttributes.js.map
+controllers/useCSSProps.d.ts
+controllers/useCSSProps.js
+controllers/useCSSProps.js.map
+controllers/useClickActivation.d.ts
+controllers/useClickActivation.js
+controllers/useClickActivation.js.map
+controllers/useConnected.d.ts
+controllers/useConnected.js
+controllers/useConnected.js.map
+controllers/useFormActivation.d.ts
+controllers/useFormActivation.js
+controllers/useFormActivation.js.map
+controllers/useFormDisabled.d.ts
+controllers/useFormDisabled.js
+controllers/useFormDisabled.js.map
+controllers/useFormReset.d.ts
+controllers/useFormReset.js
+controllers/useFormReset.js.map
+controllers/useIntersectionObserver.d.ts
+controllers/useIntersectionObserver.js
+controllers/useIntersectionObserver.js.map
+controllers/useMutationObserver.d.ts
+controllers/useMutationObserver.js
+controllers/useMutationObserver.js.map
+controllers/useResizeObserver.d.ts
+controllers/useResizeObserver.js
+controllers/useResizeObserver.js.map
+controllers/useRovingTabindex.d.ts
+controllers/useRovingTabindex.js
+controllers/useRovingTabindex.js.map
+controllers/useShadowDOM.d.ts
+controllers/useShadowDOM.js
+controllers/useShadowDOM.js.map
+element.d.ts
+element.js
+element.js.map
+package.json
+parts.d.ts
+parts.js
+parts.js.map
+traits/attribute-traits.d.ts
+traits/attribute-traits.js
+traits/attribute-traits.js.map
+traits/checkable.d.ts
+traits/checkable.js
+traits/checkable.js.map
+traits/composition.d.ts
+traits/composition.js
+traits/composition.js.map
+traits/disableable.d.ts
+traits/disableable.js
+traits/disableable.js.map
+traits/linkable.d.ts
+traits/linkable.js
+traits/linkable.js.map
+traits/nameable.d.ts
+traits/nameable.js
+traits/nameable.js.map
+traits/selectable.d.ts
+traits/selectable.js
+traits/selectable.js.map
+traits/typeable.d.ts
+traits/typeable.js
+traits/typeable.js.map
+traits/validatable.d.ts
+traits/validatable.js
+traits/validatable.js.map
+traits/valuable.d.ts
+traits/valuable.js
+traits/valuable.js.map
+utils/ActiveDescendant.d.ts
+utils/ActiveDescendant.js
+utils/ActiveDescendant.js.map
+utils/AttributeClaimer.d.ts
+utils/AttributeClaimer.js
+utils/AttributeClaimer.js.map
+utils/DOM.d.ts
+utils/DOM.js
+utils/DOM.js.map
+utils/Typeahead.d.ts
+utils/Typeahead.js
+utils/Typeahead.js.map
+utils/runtime.d.ts
+utils/runtime.js
+utils/runtime.js.map
+utils/spring.d.ts
+utils/spring.js
+utils/spring.js.map
+
+3. The same command with a scratch CHANGELOG.md in packages/core
+
+It lists the same files and CHANGELOG.md. The scratch file is removed.
