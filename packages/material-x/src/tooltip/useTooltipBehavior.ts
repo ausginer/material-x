@@ -272,8 +272,7 @@ export function useTooltipBehavior(
     }
   });
 
-  // The popover's `toggle` doesn't reach the host. A tooltip removed from
-  // the document while open closes with no `close`.
+  // The popover's `beforetoggle` and `toggle` don't reach the host.
   popover.addEventListener('beforetoggle', ({ newState }) => {
     if (
       newState === 'closed' &&
@@ -286,8 +285,11 @@ export function useTooltipBehavior(
       anchor?.focus();
     }
   });
+  // The platform queues no `toggle` for a popover that is removed from the
+  // document while open, and merges those of a popover that closes and shows
+  // again in one task into one to `open`. Neither fires `close`.
   popover.addEventListener('toggle', ({ newState }) => {
-    if (newState === 'closed' && host.isConnected) {
+    if (newState === 'closed') {
       host.dispatchEvent(new Event('close'));
     }
   });

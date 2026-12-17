@@ -1,0 +1,30 @@
+# Run 2026-12-17 on material-x/tooltip-closed-removed-1, from aea8da647, one engine at a time, from packages/material-x:
+#   MX_TEST_ENGINES=<engine> aube exec just test tests/tooltip/tooltip.browser.test.ts -t T13
+# The row is "should fire one close once closed and removed from the document in the same task (#840)".
+
+== with the check of the host's isConnected in the `toggle` listener of src/tooltip/useTooltipBehavior.ts, as at aea8da647
+chromium  FAIL the row: expected [ false, +0 ] to deeply equal [ false, 1 ]. Tests  1 failed | 6 passed | 51 skipped (58)
+firefox   FAIL the row: expected [ false, +0 ] to deeply equal [ false, 1 ]. Tests  1 failed | 6 passed | 51 skipped (58)
+webkit    FAIL the row: expected [ false, +0 ] to deeply equal [ false, 1 ]. Tests  1 failed | 6 passed | 51 skipped (58)
+
+== without the check, as committed
+chromium  Tests  7 passed | 51 skipped (58)
+firefox   Tests  7 passed | 51 skipped (58)
+webkit    Tests  7 passed | 51 skipped (58)
+
+The 6 other rows include "should be closed with no close once removed from the document while open".
+
+== the suites of the tooltips and the snackbar, without the check, in Chromium
+#   MX_TEST_ENGINES=chromium aube exec just test tests/tooltip tests/snackbar --project browser
+Test Files  5 passed (5)
+Tests  153 passed | 3 skipped (156)
+
+== show() in the beforetoggle listener of another, manual popover, as it opens and as it closes, by a scratch probe that isn't kept
+                                  chromium           firefox            webkit
+closed mx-tooltip                 InvalidStateError  InvalidStateError  InvalidStateError
+open mx-tooltip                   no throw           no throw           no throw
+closed persistent mx-rich-tooltip InvalidStateError  InvalidStateError  InvalidStateError
+open persistent mx-rich-tooltip   no throw           no throw           no throw
+closed mx-snackbar                InvalidStateError  InvalidStateError  InvalidStateError
+open mx-snackbar                  no throw           InvalidStateError  InvalidStateError
+Opening and closing read the same in every cell, and an open host stays open.

@@ -424,6 +424,18 @@ describe('mx-tooltip open state (T13)', () => {
     expect(closes.count).toBe(0);
   });
 
+  it('should fire one close once closed and removed from the document in the same task (#840)', async () => {
+    const host = await createTooltip();
+    const closes = countCloses(host);
+    host.show();
+    await queuedTogglesFired();
+    host.close();
+    host.remove();
+    await queuedTogglesFired();
+
+    expect([host.open, closes.count]).toEqual([false, 1]);
+  });
+
   it('should be closed with no close once removed from the document while open', async () => {
     const host = await createTooltip();
     const closes = countCloses(host);

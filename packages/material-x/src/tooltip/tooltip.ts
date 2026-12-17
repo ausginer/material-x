@@ -56,8 +56,9 @@ export type TooltipCSSProperties = EmptyObject;
  * @csspart impl - The container. A page places it by its `position-area`,
  * `position-try-fallbacks` and `margin`.
  *
- * @event close - Fired each time the tooltip closes, except on its removal
- * from the document.
+ * @event close - Fired each time the tooltip closes, with two exceptions: a
+ * tooltip that is removed from the document while open, and one that closes and
+ * shows again in the same task.
  */
 export default class Tooltip extends ControlledElement {
   readonly #control: TooltipControl;
@@ -82,7 +83,9 @@ export default class Tooltip extends ControlledElement {
 
   /**
    * Shows the tooltip, without moving focus. Does nothing on an open tooltip
-   * or one without an anchor.
+   * or one without an anchor. Throws an `InvalidStateError` while another
+   * popover is opening or closing, for example in that popover's
+   * `beforetoggle` listener.
    */
   show(): void {
     this.#control.show();

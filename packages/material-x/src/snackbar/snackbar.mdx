@@ -173,6 +173,7 @@ The action and the close button are the page's elements. The snackbar listens to
 <Source code={closeScript} language="js" />
 
 - `show()` opens the snackbar, and doesn't move focus. `show()` on an open snackbar starts its `timeout` again, and changes nothing else.
+- `show()` throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call `show()` from that popover's `toggle` listener instead.
 - `close()`, Escape on an element in the snackbar, and the end of `timeout` close it, and it fires `close`. `close()` on a closed snackbar does nothing. Removed from the document, it closes and fires no `close`.
 - `open` reads whether it is open. `hidden` hides an open snackbar, and doesn't close it.
 
