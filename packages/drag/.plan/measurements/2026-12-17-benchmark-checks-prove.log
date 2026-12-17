@@ -1,0 +1,26 @@
+applies: one forced layout per move
+applies: one O(n) walk per move
+applies: one entry on the step list per frame, expected to stay quiet
+applies: an array of four numbers per sample, in Gesture.enter
+applies: 30 µs of script per move, in the page
+flagged: one forced layout per move ["FLAG more: 364 against 83","no difference shown: higher in 6 of 7, median 22 µs, A/A bound 234 µs","no difference shown: higher in 5 of 7, median 170 µs, A/A bound 3329 µs"]
+flagged: one O(n) walk per move ["at or below: 83 against 83","FLAG slower: higher in 7 of 7, median 892 µs, A/A bound 287 µs","FLAG slower: higher in 7 of 7, median 1361 µs, A/A bound 1095 µs"]
+FLAGGED, expected quiet: one entry on the step list per frame ["FLAG 50 B per move","FLAG 56 B per move","FLAG 49 B per move"]
+flagged: an array of four numbers per sample, in Gesture.enter ["FLAG 90 B per move","FLAG 90 B per move","FLAG 91 B per move"]
+flagged: 30 µs of script per move, in the page ["at or below: 83 against 83","FLAG slower: higher in 7 of 7, median 43 µs, A/A bound 37 µs","no difference shown: higher in 5 of 7, median 48 µs, A/A bound 223 µs"]
+quiet: 300 moves, one frame each, 20 items ["at or below: 83 against 83","no difference shown: higher in 3 of 7, median -2 µs, A/A bound 74 µs","no difference shown: higher in 4 of 7, median 130 µs, A/A bound 1636 µs"]
+quiet: 300 moves, one frame each, 2000 items ["at or below: 83 against 83","no difference shown: higher in 2 of 7, median -11 µs, A/A bound 47 µs","no difference shown: higher in 3 of 7, median -143 µs, A/A bound 795 µs"]
+quiet: press and release below the threshold, 20 items, [...root.children] ["no difference shown: higher in 3 of 7, median -7 µs, A/A bound 65 µs","no difference shown: higher in 2 of 7, median -30 µs, A/A bound 723 µs"]
+quiet: press and release below the threshold, 20 items, cached array ["no difference shown: higher in 0 of 7, median -30 µs, A/A bound 58 µs","no difference shown: higher in 1 of 7, median -89 µs, A/A bound 198 µs"]
+quiet: press and release below the threshold, 2000 items, [...root.children] ["no difference shown: higher in 4 of 7, median 19 µs, A/A bound 161 µs","no difference shown: higher in 4 of 7, median 58 µs, A/A bound 326 µs"]
+quiet: press and release below the threshold, 2000 items, cached array ["no difference shown: higher in 3 of 7, median -9 µs, A/A bound 53 µs","no difference shown: higher in 3 of 7, median -11 µs, A/A bound 311 µs"]
+quiet: 50 activate-and-drop cycles, 20 items, no landing ["at or below: 250 against 250","no difference shown: higher in 5 of 7, median 167 µs, A/A bound 1400 µs","no difference shown: higher in 6 of 7, median 1215 µs, A/A bound 12335 µs"]
+quiet: 50 activate-and-drop cycles, 20 items, with landing ["at or below: 350 against 350","no difference shown: higher in 5 of 7, median 29 µs, A/A bound 389 µs","no difference shown: higher in 4 of 7, median 34 µs, A/A bound 2281 µs"]
+quiet: 50 activate-and-drop cycles, 2000 items, no landing ["at or below: 250 against 250","no difference shown: higher in 3 of 7, median -23 µs, A/A bound 180 µs","no difference shown: higher in 3 of 7, median -1133 µs, A/A bound 3541 µs"]
+quiet: 50 activate-and-drop cycles, 2000 items, with landing ["at or below: 350 against 350","no difference shown: higher in 4 of 7, median 92 µs, A/A bound 1799 µs","no difference shown: higher in 4 of 7, median 2747 µs, A/A bound 21150 µs"]
+quiet: 50 keyboard reorders, 20 items, with focus restoration ["at or below: 150 against 150","no difference shown: higher in 3 of 7, median -19 µs, A/A bound 230 µs","no difference shown: higher in 3 of 7, median -37 µs, A/A bound 557 µs"]
+quiet: 200 operations, then destroy: retained JavaScript objects ["no difference shown: higher in 0 of 3, median 0 B, A/A bound 0 B"]
+quiet: in the page: 300 moves, one frame each, 20 items ["at or below: 83 against 83","no difference shown: higher in 6 of 7, median 17 µs, A/A bound 56 µs","no difference shown: higher in 6 of 7, median 83 µs, A/A bound 231 µs"]
+quiet: in the page: 300 moves, one frame each, 2000 items ["at or below: 83 against 83","no difference shown: higher in 3 of 7, median 0 µs, A/A bound 127 µs","no difference shown: higher in 2 of 7, median -83 µs, A/A bound 1163 µs"]
+quiet: in the page: 50 activate-and-drop cycles, 20 items, no landing ["at or below: 250 against 250","no difference shown: higher in 3 of 7, median -33 µs, A/A bound 593 µs","no difference shown: higher in 3 of 7, median -138 µs, A/A bound 1629 µs"]
+quiet: in the page: driver alone, 300 moves, 20 items, no behavior ["no difference shown: higher in 2 of 7, median 0 µs, A/A bound 3 µs","no difference shown: higher in 1 of 7, median -18 µs, A/A bound 224 µs"]
