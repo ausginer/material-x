@@ -106,3 +106,28 @@ The rows that fail without the repair in Firefox and WebKit are the ones listed 
   mx-multiline-text-field outlined label and notch (#748) should be as wide with a value shorter than its label as without one when its content gives its width
   mx-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
   mx-multiline-text-field outlined supporting row (#784) should have room for the label at rest beside a leading icon and a supporting text when its content gives its width
+
+# With the twelve rows of property 5 (r2), the same two files, later on 2026-12-17. The source is the one of the runs above.
+# Without the repair, the rows that fail are the 39 above and the nine listed, the same in each engine.
+== the six source files as at 69d081abc, chromium: 230 pass, 48 fail
+  mx-select filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-select outlined supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-select outlined supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-text-field filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-text-field outlined supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-text-field outlined supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-multiline-text-field filled supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should be as wide with a value shorter than its supporting text as without one when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+== the six source files as at 69d081abc, firefox: 230 pass, 48 fail
+== the six source files as at 69d081abc, webkit: 228 pass, 48 fail
+== with the repair, chromium: 278 pass, 0 fail
+== with the repair, firefox: 278 pass, 0 fail
+== with the repair, webkit: 276 pass, 0 fail
+== mutation, chromium: the value gives the field no width beside a text: 272 pass, 6 fail
+  mx-select filled supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-select outlined supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-text-field filled supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-text-field outlined supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-multiline-text-field filled supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width
+  mx-multiline-text-field outlined supporting row (#784) should be as wide with a supporting text shorter than its value as without one when its content gives its width

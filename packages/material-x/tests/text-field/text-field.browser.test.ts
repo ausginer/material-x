@@ -1209,6 +1209,43 @@ describe.each(
     );
   });
 
+  it('should be as wide with a value shorter than its supporting text as without one when its content gives its width', async () => {
+    const texts = { support: 'At least 8 characters' };
+    const [empty, populated] = await Promise.all(
+      [undefined, 'Ann'].map((value) =>
+        renderField({
+          value,
+          inlineSize: 'auto',
+          texts,
+          parent: createRoomyParent(),
+        }),
+      ),
+    );
+
+    expect(populated!.getBoundingClientRect().width).toBeCloseTo(
+      empty!.getBoundingClientRect().width,
+      1,
+    );
+  });
+
+  it('should be as wide with a supporting text shorter than its value as without one when its content gives its width', async () => {
+    const [plain, supported] = await Promise.all(
+      [undefined, { support: 'At least 8 characters' }].map((texts) =>
+        renderField({
+          value: 'Ann Smith-Jones of the Northern Department',
+          inlineSize: 'auto',
+          texts,
+          parent: createRoomyParent(),
+        }),
+      ),
+    );
+
+    expect(supported!.getBoundingClientRect().width).toBeCloseTo(
+      plain!.getBoundingClientRect().width,
+      1,
+    );
+  });
+
   it('should place the supporting text and the counter at the inline padding of the row, and the gap between them', async () => {
     const { values } = await commands.resolveTokenContract({
       contract: 'text-field.default',

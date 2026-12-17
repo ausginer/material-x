@@ -1736,6 +1736,46 @@ describe.each(['filled', 'outlined'])(
       );
     });
 
+    it('should be as wide with a value shorter than its supporting text as without one when its content gives its width', async () => {
+      const [empty, populated] = [undefined, 'Ann'].map((value) =>
+        createSupported({
+          options: ['Ann'],
+          value,
+          label: 'Name',
+          support: 'At least 8 characters',
+          inlineSize: 'auto',
+          parent: createRoomyParent(),
+        }),
+      );
+      await nextPaint();
+
+      expect(populated!.getBoundingClientRect().width).toBeCloseTo(
+        empty!.getBoundingClientRect().width,
+        1,
+      );
+    });
+
+    it('should be as wide with a supporting text shorter than its value as without one when its content gives its width', async () => {
+      const value = 'Ann Smith-Jones of the Northern Department';
+      const [plain, supported] = [undefined, 'At least 8 characters'].map(
+        (support) =>
+          createSupported({
+            options: [value],
+            value,
+            label: 'Name',
+            support,
+            inlineSize: 'auto',
+            parent: createRoomyParent(),
+          }),
+      );
+      await nextPaint();
+
+      expect(supported!.getBoundingClientRect().width).toBeCloseTo(
+        plain!.getBoundingClientRect().width,
+        1,
+      );
+    });
+
     it.runIf(variant === 'outlined')(
       'should have room for the label at rest beside a leading icon and a supporting text when its content gives its width',
       async () => {
