@@ -1,0 +1,30 @@
+Readings of ../probes/move-before.browser.test.ts.txt at 6c276289a, 2026-12-17, one engine at a time.
+Run from packages/material-x, with the probe copied into tests/tooltip/:
+  MX_TEST_ENGINES=<engine> aube exec just test tests/tooltip/move-before.browser.test.ts --reporter=default --silent=false
+WebKit has no moveBefore() and was not run.
+
+== chromium
+native manual, moves the popover itself | open true, then true
+native manual, moves a parent of it | open true, then true
+native manual, moves a host with it in its shadow tree | open true, then true
+native auto, moves the popover itself | open true, then true
+native auto, moves a parent of it | open true, then true
+native auto, moves a host with it in its shadow tree | open true, then true
+native hint, moves the popover itself | open true, then true
+native hint, moves a parent of it | open true, then true
+native hint, moves a host with it in its shadow tree | open true, then true
+mx-snackbar | open true
+mx-tooltip | open true
+
+== firefox
+native manual, moves the popover itself | open true, then true
+native manual, moves a parent of it | open true, then true
+native manual, moves a host with it in its shadow tree | open false, then false
+native auto, moves the popover itself | open true, then true
+native auto, moves a parent of it | open true, then true
+native auto, moves a host with it in its shadow tree | open false, then false
+native hint, moves the popover itself | open true, then true
+native hint, moves a parent of it | open true, then true
+native hint, moves a host with it in its shadow tree | open false, then false
+mx-snackbar | open false
+mx-tooltip | open false
