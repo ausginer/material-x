@@ -1,6 +1,6 @@
 #### DRD-81 — The bytes rule's quiet witness is one empty pass per frame
 
-**Status:** active, decided on 2026-12-17 by the architect on the [benchmark checks' report](../benchmark-checks-report.md) at `c2150d370`. **Unimplemented:** #246's unit owes it. Supersedes `DRD-41`. `.scripts/next-id.sh` handed out the number.
+**Status:** active, decided on 2026-12-17 by the architect on the [benchmark checks' report](../benchmark-checks-report.md) at `c2150d370`. **Unimplemented:** #246's unit owes it. **Implemented** by #830. Supersedes `DRD-41`. `.scripts/next-id.sh` handed out the number.
 
 **`compare.ts`'s injection "one entry on the step list per frame" is replaced by "one empty pass per frame", which calls `enter()` once more after an idle request's own pass. It is expected not to flag. It takes over `DRD-41`'s purpose: it shows that kernel code that runs on every frame and allocates nothing stays under the bytes rule.**
 
