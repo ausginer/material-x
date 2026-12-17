@@ -125,6 +125,10 @@
   --_prefix-column-size: minmax(auto, 0px);
 }
 
+:host(:dir(rtl)) {
+  --_label-translate-direction: -1;
+}
+
 :host([outlined]:focus-within),
 :host([outlined]:state(populated)) {
   --_notched-outline-notch-open: 1;
@@ -144,14 +148,20 @@
      *
      * x = e - I - c               | note that `I` could be 0 if there is no
      *                             | leading icon.
+     *
+     * `translate` is physical, so in right-to-left text x has the opposite
+     * sign.
      */
     translate: calc(
-        var(--_label-populated-padding) -
-          var(
-            --md-text-field-leading-icon-size,
-            var(--_leading-icon-size-actual, 0px)
-          ) -
-          var(--_leading-icon-gap, 0px)
+        var(--_label-translate-direction, 1) *
+          (
+            var(--_label-populated-padding) -
+              var(
+                --md-text-field-leading-icon-size,
+                var(--_leading-icon-size-actual, 0px)
+              ) -
+              var(--_leading-icon-gap, 0px)
+          )
       )
       calc(
         -1 *
@@ -193,6 +203,7 @@
   :host {
     --_container-shape: initial;
     --_label-populated-padding: initial;
+    --_label-translate-direction: initial;
     --_leading-icon-gap: initial;
     --_leading-icon-size-actual: initial;
     --_outline-color: initial;
