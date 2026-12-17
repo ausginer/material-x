@@ -1,0 +1,55 @@
+Read by the implementer on 2026-12-17 on the merge 716aea44c with the unit's changes, in Playwright's Chromium, Firefox and WebKit in the Linux devcontainer. Not Safari.
+"row" is tests/dialog/dialog.browser.test.ts, the whole file. "story" is ../probes/unsaved-story.browser.test.ts.txt, whose first lines say how to run it.
+"host's cancel always cancelable" is dialog.ts with `cancelable: true` in the host's `cancel`.
+
+== chromium
+row, unmutated, whole file: exit 0
+      Tests  52 passed (52)
+story, as changed: exit 0
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question shut | the field reads "a" | opened again | cancel | 1: form open, question open | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+      Tests  1 passed (1)
+story of 4398cac69: exit 1
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question open | the field reads "a"
+ FAIL  |browser (chromium)| tests/dialog/zz-unsaved-story.browser.test.ts:12 > should leave no question open once Escape has closed the form
+AssertionError: expected [ [ false, true ], true ] to deeply equal [ [ false, false ], false ]
+     46|   console.log(`PROBE ${log.join(' | ')}`);
+      Tests  1 failed (1)
+host's cancel always cancelable: exit 1
+ FAIL  |browser (chromium)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835)
+AssertionError: expected [ false, true, false, 1 ] to deeply equal [ false, false, false, 1 ]
+      Tests  1 failed | 51 passed (52)
+== firefox
+row, unmutated, whole file: exit 0
+      Tests  48 passed | 4 skipped (52)
+story, as changed: exit 0
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question shut | the field reads "a" | opened again | cancel | 1: form open, question open | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+      Tests  1 passed (1)
+story of 4398cac69: exit 1
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question open | the field reads "a"
+ FAIL  |browser/firefox (firefox)| tests/dialog/zz-unsaved-story.browser.test.ts:12 > should leave no question open once Escape has closed the form
+AssertionError: expected [ [ false, true ], true ] to deeply equal [ [ false, false ], false ]
+     46|   console.log(`PROBE ${log.join(' | ')}`);
+      Tests  1 failed (1)
+host's cancel always cancelable: exit 1
+ FAIL  |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835)
+AssertionError: expected [ false, true, false, 1 ] to deeply equal [ false, false, false, 1 ]
+      Tests  1 failed | 47 passed | 4 skipped (52)
+== webkit
+row, unmutated, whole file: exit 0
+      Tests  49 passed | 3 skipped (52)
+story, as changed: exit 0
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question shut | the field reads "a" | opened again | cancel | 1: form open, question open | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+      Tests  1 passed (1)
+story of 4398cac69: exit 1
+PROBE cancel | 1: form open, question open | 2: form open, question shut | cancel | 3: form open, question open | 4: form open, question shut | cancel NOT cancelable | 5: form shut, question open | the field reads "a"
+ FAIL  |browser/webkit (webkit)| tests/dialog/zz-unsaved-story.browser.test.ts:12 > should leave no question open once Escape has closed the form
+AssertionError: expected [ [ false, true ], true ] to deeply equal [ [ false, false ], false ]
+     46|   console.log(`PROBE ${log.join(' | ')}`);
+      Tests  1 failed (1)
+host's cancel always cancelable: exit 1
+ FAIL  |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:213 > mx-dialog closing (D13) > should fire a cancel that isn’t cancelable on the Escape that closes it against a page that prevents each one (#835)
+AssertionError: expected [ false, true, false, 1 ] to deeply equal [ false, false, false, 1 ]
+      Tests  1 failed | 48 passed | 3 skipped (52)
+
+How many presses of Escape the row's page could refuse before the dialog closed, the same in the three engines:
+the row alone: 2 | with the rows of "mx-dialog closing" before it: 6 | in the whole file: 16
