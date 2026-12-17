@@ -59,7 +59,8 @@ const ListLinkItemConstructor: Composed<
  * @slot actions - The item's secondary actions and controls, such as an
  *   `mx-icon-button`, a checkbox, a switch or a sortable handle. They sit
  *   beside the link, at the item's trailing end, and take at most half of
- *   the item. Each is a tab stop of its own after the link, and isn't part
+ *   the item, or more for a button that is wider, because a button is never
+ *   narrower than its label. Each is a tab stop of its own after the link, and isn't part
  *   of the item's name. A press between them activates nothing. A disabled
  *   item draws them dimmed and doesn't disable them.
  *
