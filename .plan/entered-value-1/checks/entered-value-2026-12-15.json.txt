@@ -1,0 +1,4082 @@
+{
+ "chromium": [
+  {
+   "engine": "chromium",
+   "name": "mx-text-field typed carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "",
+     "inner": "",
+     "def": "",
+     "dirty": false,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-text-field typed, value, root has default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-multiline-text-field typed carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "",
+     "inner": "",
+     "def": "",
+     "dirty": false,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-multiline-text-field typed, value, root has default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-slider keys carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "after": {
+     "defined": true,
+     "value": 50,
+     "inner": "50",
+     "def": "",
+     "dirty": true,
+     "form": "50",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-slider keys, value=30 carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-slider keys, value=30, root has default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "32",
+     "def": "30",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-text-field typed carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "abcd",
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-text-field typed, value, root has default carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Adabc",
+     "inner": "Adabc",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-multiline-text-field typed carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "abcd",
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-multiline-text-field typed, value, root has default carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Adabc",
+     "inner": "Adabc",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-slider keys carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "after": {
+     "defined": true,
+     "value": 50,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": "50",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-slider keys, value=30 carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-slider keys, value=30, root has default carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "32",
+     "def": "30",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "32",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-text-field untouched value, today carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "",
+     "def": "",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": false,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-text-field untouched value, default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Ada",
+     "def": "Ada",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": false,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-slider untouched value=30, today carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "50",
+     "def": "",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-slider untouched value=30, default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "30",
+     "def": "30",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "mx-text-field typed back to the default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Ada",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-text-field",
+      "mx-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-text-field",
+      "mx-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-multiline-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-multiline-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-multiline-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-multiline-text-field",
+      "mx-multiline-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-multiline-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-multiline-text-field",
+      "mx-multiline-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-slider edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-slider edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-slider edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 52,
+     "o": 50
+    },
+    "restores": [
+     [
+      "mx-slider",
+      "mx-slider:52",
+      "restore",
+      50
+     ],
+     [
+      "after",
+      52
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "back mx-slider edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 52,
+     "o": 50
+    },
+    "restores": [
+     [
+      "mx-slider",
+      "mx-slider:52",
+      "restore",
+      50
+     ],
+     [
+      "after",
+      52
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-multiline-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-multiline-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-multiline-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-multiline-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-slider edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-slider edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-slider edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "reload mx-slider edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "search view opened=false",
+   "value": {
+    "before": {
+     "tabbed": "c",
+     "focusable": false,
+     "visible": false,
+     "inner": "",
+     "dialogOpen": false
+    },
+    "after": {
+     "value": "",
+     "dialogOpen": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "name": "search view opened=true",
+   "value": {
+    "before": {
+     "tabbed": "mx-search-view",
+     "focusable": true,
+     "visible": true,
+     "inner": "q",
+     "dialogOpen": true
+    },
+    "after": {
+     "value": "",
+     "dialogOpen": false
+    }
+   }
+  }
+ ],
+ "firefox": [
+  {
+   "engine": "firefox",
+   "name": "mx-text-field typed carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "",
+     "inner": "",
+     "def": "",
+     "dirty": false,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-text-field typed, value, root has default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-multiline-text-field typed carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "",
+     "inner": "",
+     "def": "",
+     "dirty": false,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-multiline-text-field typed, value, root has default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-slider keys carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "after": {
+     "defined": true,
+     "value": 50,
+     "inner": "50",
+     "def": "",
+     "dirty": true,
+     "form": "50",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-slider keys, value=30 carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-slider keys, value=30, root has default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "32",
+     "def": "30",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-text-field typed carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "abcd",
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-text-field typed, value, root has default carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Adabc",
+     "inner": "Adabc",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-multiline-text-field typed carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "abcd",
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-multiline-text-field typed, value, root has default carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Adabc",
+     "inner": "Adabc",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-slider keys carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "after": {
+     "defined": true,
+     "value": 50,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": "50",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-slider keys, value=30 carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-slider keys, value=30, root has default carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "32",
+     "def": "30",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "32",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-text-field untouched value, today carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "",
+     "def": "",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": false,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-text-field untouched value, default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Ada",
+     "def": "Ada",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": false,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-slider untouched value=30, today carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "50",
+     "def": "",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-slider untouched value=30, default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "30",
+     "def": "30",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "mx-text-field typed back to the default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Ada",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-text-field",
+      "mx-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-text-field",
+      "mx-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-multiline-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-multiline-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-multiline-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-multiline-text-field",
+      "mx-multiline-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-multiline-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-multiline-text-field",
+      "mx-multiline-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-slider edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-slider edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-slider edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 52,
+     "o": 50
+    },
+    "restores": [
+     [
+      "mx-slider",
+      "mx-slider:52",
+      "restore",
+      50
+     ],
+     [
+      "after",
+      52
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "back mx-slider edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 52,
+     "o": 50
+    },
+    "restores": [
+     [
+      "mx-slider",
+      "mx-slider:52",
+      "restore",
+      50
+     ],
+     [
+      "after",
+      52
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-text-field",
+      "mx-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-text-field",
+      "mx-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-multiline-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-multiline-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-multiline-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-multiline-text-field",
+      "mx-multiline-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-multiline-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-multiline-text-field",
+      "mx-multiline-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-slider edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-slider edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-slider edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 52,
+     "o": 50
+    },
+    "restores": [
+     [
+      "mx-slider",
+      "mx-slider:52",
+      "restore",
+      50
+     ],
+     [
+      "after",
+      52
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "reload mx-slider edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 52,
+     "o": 50
+    },
+    "restores": [
+     [
+      "mx-slider",
+      "mx-slider:52",
+      "restore",
+      50
+     ],
+     [
+      "after",
+      52
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "search view opened=false",
+   "value": {
+    "before": {
+     "tabbed": "c",
+     "focusable": false,
+     "visible": false,
+     "inner": "",
+     "dialogOpen": false
+    },
+    "after": {
+     "value": "",
+     "dialogOpen": false
+    }
+   }
+  },
+  {
+   "engine": "firefox",
+   "name": "search view opened=true",
+   "value": {
+    "before": {
+     "tabbed": "mx-search-view",
+     "focusable": true,
+     "visible": true,
+     "inner": "q",
+     "dialogOpen": true
+    },
+    "after": {
+     "value": "",
+     "dialogOpen": false
+    }
+   }
+  }
+ ],
+ "webkit": [
+  {
+   "engine": "webkit",
+   "name": "mx-text-field typed carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "",
+     "inner": "",
+     "def": "",
+     "dirty": false,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-text-field typed, value, root has default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-multiline-text-field typed carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "",
+     "inner": "",
+     "def": "",
+     "dirty": false,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-multiline-text-field typed, value, root has default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-slider keys carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "after": {
+     "defined": true,
+     "value": 50,
+     "inner": "50",
+     "def": "",
+     "dirty": true,
+     "form": "50",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-slider keys, value=30 carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-slider keys, value=30, root has default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "32",
+     "def": "30",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-text-field typed carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "abcd",
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-text-field typed, value, root has default carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Adabc",
+     "inner": "Adabc",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-multiline-text-field typed carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "abcd",
+     "inner": "abcd",
+     "def": "",
+     "dirty": true,
+     "form": "",
+     "populated": false,
+     "focus": true,
+     "sel": [
+      2,
+      3,
+      "backward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-multiline-text-field typed, value, root has default carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Adabc",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Adabc",
+     "inner": "Adabc",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      4,
+      4,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-multiline-text-field",
+     "input:mx-multiline-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-slider keys carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "after": {
+     "defined": true,
+     "value": 50,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": "50",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.5"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-slider keys, value=30 carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "52",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-slider keys, value=30, root has default carry=true",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "32",
+     "def": "30",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "32",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": true,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": [
+     "input:mx-slider",
+     "input:mx-slider"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-text-field untouched value, today carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "",
+     "def": "",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": false,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-text-field untouched value, default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Ada",
+     "def": "Ada",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": [
+      0,
+      0,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": false,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-slider untouched value=30, today carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "50",
+     "def": "",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-slider untouched value=30, default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "30",
+     "def": "30",
+     "dirty": false,
+     "form": null,
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "after": {
+     "defined": true,
+     "value": 30,
+     "inner": "30",
+     "def": "",
+     "dirty": true,
+     "form": "30",
+     "populated": false,
+     "focus": false,
+     "sel": null,
+     "fraction": "0.3"
+    },
+    "followed": 70,
+    "events": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "mx-text-field typed back to the default carry=false",
+   "value": {
+    "before": {
+     "defined": false,
+     "inner": "Ada",
+     "def": "Ada",
+     "dirty": true,
+     "form": null,
+     "populated": false,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "after": {
+     "defined": true,
+     "value": "Ada",
+     "inner": "Ada",
+     "def": "",
+     "dirty": true,
+     "form": "Ada",
+     "populated": true,
+     "focus": true,
+     "sel": [
+      3,
+      3,
+      "forward"
+     ]
+    },
+    "followed": "later",
+    "events": [
+     "input:mx-text-field",
+     "input:mx-text-field"
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-text-field",
+      "mx-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-text-field",
+      "mx-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-multiline-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-multiline-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-multiline-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-multiline-text-field",
+      "mx-multiline-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-multiline-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "old",
+     "o": ""
+    },
+    "restores": [
+     [
+      "mx-multiline-text-field",
+      "mx-multiline-text-field:old",
+      "restore",
+      ""
+     ],
+     [
+      "after",
+      "old"
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-slider edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-slider edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-slider edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 52,
+     "o": 50
+    },
+    "restores": [
+     [
+      "mx-slider",
+      "mx-slider:52",
+      "restore",
+      50
+     ],
+     [
+      "after",
+      52
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "back mx-slider edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "nat",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 52,
+     "o": 50
+    },
+    "restores": [
+     [
+      "mx-slider",
+      "mx-slider:52",
+      "restore",
+      50
+     ],
+     [
+      "after",
+      52
+     ]
+    ]
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-multiline-text-field edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-multiline-text-field edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-multiline-text-field edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-multiline-text-field edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "old"
+    },
+    "restored": {
+     "native": "",
+     "e": "",
+     "eDirty": false,
+     "o": "",
+     "oDirty": false
+    },
+    "typed": "NEW",
+    "after": {
+     "e": "",
+     "o": ""
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-slider edited before, never upgraded",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-slider edited before, never upgraded, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-slider edited after the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "50",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "reload mx-slider edited after the upgrade, typed again before the upgrade",
+   "value": {
+    "left": {
+     "e": "52"
+    },
+    "restored": {
+     "native": "",
+     "e": "50",
+     "eDirty": false,
+     "o": "50",
+     "oDirty": false
+    },
+    "typed": "45",
+    "after": {
+     "e": 50,
+     "o": 50
+    },
+    "restores": []
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "search view opened=false",
+   "value": {
+    "before": {
+     "tabbed": "c",
+     "focusable": false,
+     "visible": false,
+     "inner": "",
+     "dialogOpen": false
+    },
+    "after": {
+     "value": "",
+     "dialogOpen": false
+    }
+   }
+  },
+  {
+   "engine": "webkit",
+   "name": "search view opened=true",
+   "value": {
+    "before": {
+     "tabbed": "mx-search-view",
+     "focusable": true,
+     "visible": true,
+     "inner": "q",
+     "dialogOpen": true
+    },
+    "after": {
+     "value": "",
+     "dialogOpen": false
+    }
+   }
+  }
+ ]
+}
