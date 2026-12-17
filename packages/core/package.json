@@ -1,6 +1,13 @@
 {
   "name": "@ydinjs/core",
   "version": "0.1.0",
+  "files": [
+    "*.{d.ts.map,d.ts,js.map,js}",
+    "controllers/*.{d.ts.map,d.ts,js.map,js}",
+    "traits/*.{d.ts.map,d.ts,js.map,js}",
+    "utils/*.{d.ts.map,d.ts,js.map,js}",
+    "CHANGELOG.md"
+  ],
   "type": "module",
   "sideEffects": false,
   "exports": {
