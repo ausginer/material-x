@@ -31,6 +31,10 @@ const EARLIER: Readonly<Record<string, (page: Page) => Promise<void>>> = {
     await page.keyboard.press('Escape');
     await page.waitForTimeout(60);
   },
+  'a dialog opened by a click, whose page refuses Escape until it closes':
+    async (page) => {
+      await countRefused(page);
+    },
 };
 
 const LIMIT = 40;

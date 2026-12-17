@@ -8,6 +8,8 @@ a dialog opened by a click, closed by its button
   refused after it  0 times: 2, 1 times: 3, 2 times: 4, 5 times: 7, 10 times: 12
 a dialog opened by a click, closed by Escape
   refused after it  0 times: 2, 1 times: 2, 2 times: 2, 5 times: 2, 10 times: 2
+a dialog opened by a click, whose page refuses Escape until it closes
+  refused after it  0 times: 2, 1 times: 1, 2 times: 1, 5 times: 1, 10 times: 1
 == firefox 159.0
 a click on a plain button
   refused after it  0 times: 2, 1 times: 2, 2 times: 2, 5 times: 2, 10 times: 2
@@ -15,6 +17,8 @@ a dialog opened by a click, closed by its button
   refused after it  0 times: 2, 1 times: 3, 2 times: 4, 5 times: 7, 10 times: 12
 a dialog opened by a click, closed by Escape
   refused after it  0 times: 2, 1 times: 2, 2 times: 2, 5 times: 2, 10 times: 2
+a dialog opened by a click, whose page refuses Escape until it closes
+  refused after it  0 times: 2, 1 times: 1, 2 times: 1, 5 times: 1, 10 times: 1
 == webkit 27.2
 a click on a plain button
   refused after it  0 times: 2, 1 times: 2, 2 times: 2, 5 times: 2, 10 times: 2
@@ -22,6 +26,8 @@ a dialog opened by a click, closed by its button
   refused after it  0 times: 2, 1 times: 3, 2 times: 4, 5 times: 7, 10 times: 12
 a dialog opened by a click, closed by Escape
   refused after it  0 times: 2, 1 times: 2, 2 times: 2, 5 times: 2, 10 times: 2
+a dialog opened by a click, whose page refuses Escape until it closes
+  refused after it  0 times: 2, 1 times: 1, 2 times: 1, 5 times: 1, 10 times: 1
 HTML, Close requests and close watchers, read the same day at https://html.spec.whatwg.org/multipage/interaction.html: a window's
 "allowed number of groups" starts at 1. A user activation raises it by one if a close watcher, such as a modal dialog's, was created
 since the last one that raised it, and a processed close request lowers it by one, not below 1. A close watcher's cancel can be
