@@ -1,0 +1,9 @@
+// The implementer's probe: the labels of the choices that break, with five forms of the group's styles, of a
+// build from before this unit and of this one. From packages/site, with a build: node <file> <the other build>
+import { resolve } from 'node:path';
+const { serveSite } = await import(resolve('tests/support/serve.ts')); const { launchBrowser, openPage } = await import(resolve('tests/support/site.ts'));
+const b=await launchBrowser();
+for (const [name,d] of [['before',process.argv[2]],['after','dist']]) { const s=await serveSite(d); for (const [f,css] of [['none',''],['group auto','.choices > mx-connected-button-group{inline-size:auto!important}'],['group 100%','.choices > mx-connected-button-group{inline-size:100%!important}'],['button 72px','.choices mx-switch-button{inline-size:72px!important;white-space:normal!important}'],['group min-content','.choices > mx-connected-button-group{inline-size:min-content!important}']]) for (const width of [360,599]) { const p=await openPage(b,{viewport:{width,height:900}}); const o=[];
+ for (const path of ['components/','components/buttons/','components/menus/','components/tooltips/']) { await p.goto(s.url+path); await p.waitForFunction(()=>customElements.get('mx-connected-button-group')); if(css) await p.addStyleTag({content:css}); await p.waitForTimeout(300);
+ o.push(await p.evaluate(()=>{ const all=[...document.querySelectorAll('.choices mx-switch-button')]; return all.filter(c=>{const r=document.createRange(); r.selectNodeContents(c); const x=[...r.getClientRects()].filter(q=>q.width>1); return Math.max(...x.map(q=>q.top))>=Math.min(...x.map(q=>q.bottom));}).length+'/'+all.length; })); }
+ console.log(name,f,width,o.join(' ')); await p.context().close(); } await s.close(); } await b.close();

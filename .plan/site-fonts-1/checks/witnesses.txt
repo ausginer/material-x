@@ -1,0 +1,319 @@
+# The implementer's runs of 2026-12-17 for #804 r5 and #767 r4. Each fault is one edit of the source, in
+# probes/faults.txt. The site was built again with it, and the rows named beside it ran.
+# Chromium, except where a heading names WebKit.
+
+## a link to Google's fonts put back | FN1 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:285 > FN1: every font is the site's > should name no other origin for a font or for a style sheet, and open no connection to one ahead of time, on any page 6ms
+   → 404.html: expected '<!DOCTYPE html><html lang="en"><head>…' not to match /fonts\.(?:googleapis|gstatic)\.com/u
+ × |rows| tests/rows/fonts.node.test.ts:323 > FN1: every font is the site's > should load the four files that every page draws with, and nothing from another origin, on / 30004ms
+   → Test timed out in 30000ms.
+      Tests  2 failed | 3 passed | 32 skipped (37)
+
+## the wait removed | FN2 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of / at 440px from its first drawn frame when the text fonts come within the limit 1716ms
+   → expected [ 'span.home-accent by 42px', …(15) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5677ms
+   → expected [ 'span.home-accent by 42px', …(15) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come within the limit 1654ms
+   → expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5676ms
+   → expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come within the limit 1655ms
+   → expected [ …(19) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5672ms
+   → expected [ …(19) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come within the limit 1685ms
+   → expected [ …(11) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5676ms
+   → expected [ …(11) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come within the limit 1656ms
+   → expected [ 'li. by 20px', 'a. by 20px', …(7) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5673ms
+   → expected [ 'li. by 20px', 'a. by 20px', …(7) ] to deeply equal []
+      Tests  10 failed | 27 skipped (37)
+
+## the rules left on after the limit | FN2 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of / at 440px from its first drawn frame when the text fonts come after the limit 5702ms
+   → expected [ 'span.home-accent by 42px', …(15) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /get-started/ at 375px from its first drawn frame when the text fonts come after the limit 5689ms
+   → expected [ 'mx-icon. by 12px', …(6) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /roadmap/ at 1280px from its first drawn frame when the text fonts come after the limit 5678ms
+   → expected [ …(19) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /spec/ at 1280px from its first drawn frame when the text fonts come after the limit 5682ms
+   → expected [ …(11) ] to deeply equal []
+ × |rows| tests/rows/fonts.node.test.ts:386 > FN2: no font moves the page > should keep each place of /spec/components/navigation-rail/ at 700px from its first drawn frame when the text fonts come after the limit 5681ms
+   → expected [ 'li. by 20px', 'a. by 20px', …(7) ] to deeply equal []
+      Tests  5 failed | 5 passed | 27 skipped (37)
+
+## the limit removed | FN3 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:446 > FN3: the text without an answer > should draw /'s text within 5 s with scripts enabled 30005ms
+   → Test timed out in 30000ms.
+ × |rows| tests/rows/fonts.node.test.ts:446 > FN3: the text without an answer > should draw /get-started/'s text within 5 s with scripts enabled 30003ms
+   → Test timed out in 30000ms.
+ × |rows| tests/rows/fonts.node.test.ts:446 > FN3: the text without an answer > should draw /components/'s text within 5 s with scripts enabled 30001ms
+   → Test timed out in 30000ms.
+ × |rows| tests/rows/fonts.node.test.ts:446 > FN3: the text without an answer > should draw /roadmap/'s text within 5 s with scripts enabled 30002ms
+   → Test timed out in 30000ms.
+ × |rows| tests/rows/fonts.node.test.ts:446 > FN3: the text without an answer > should draw /spec/'s text within 5 s with scripts enabled 30001ms
+   → Test timed out in 30000ms.
+ × |rows| tests/rows/fonts.node.test.ts:446 > FN3: the text without an answer > should draw /spec/components/navigation-rail/'s text within 5 s with scripts enabled 30002ms
+   → Test timed out in 30000ms.
+      Tests  6 failed | 6 passed | 25 skipped (37)
+
+## the <svg> removed, in WebKit | FN4 | webkit | exit 1
+ × |rows/webkit| tests/rows/fonts.node.test.ts:490 > FN4: the wait > should draw the surface alone on / for 200 ms, and then the moving indicator 1467ms
+   → expected 0 to be greater than 0
+ × |rows/webkit| tests/rows/fonts.node.test.ts:547 > FN4: the wait > should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 30003ms
+   → Test timed out in 30000ms.
+ × |rows/webkit| tests/rows/fonts.node.test.ts:490 > FN4: the wait > should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 1120ms
+   → expected 0 to be greater than 0
+ × |rows/webkit| tests/rows/fonts.node.test.ts:547 > FN4: the wait > should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 30001ms
+   → Test timed out in 30000ms.
+      Tests  4 failed | 33 skipped (37)
+
+## opacity removed | FN4 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:490 > FN4: the wait > should draw the surface alone on / for 200 ms, and then the moving indicator 413ms
+   → expected { inside: +0, outside: 105 } to deeply equal { inside: +0, outside: +0 }
+ × |rows| tests/rows/fonts.node.test.ts:490 > FN4: the wait > should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 338ms
+   → expected { inside: +0, outside: 357 } to deeply equal { inside: +0, outside: +0 }
+      Tests  2 failed | 2 passed | 33 skipped (37)
+
+## the 200 ms removed | FN4 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:490 > FN4: the wait > should draw the surface alone on / for 200 ms, and then the moving indicator 432ms
+   → expected { inside: 756, outside: +0 } to deeply equal { inside: +0, outside: +0 }
+ × |rows| tests/rows/fonts.node.test.ts:490 > FN4: the wait > should draw the surface alone on /get-started/ for 200 ms, and then the moving indicator 349ms
+   → expected { inside: 680, outside: +0 } to deeply equal { inside: +0, outside: +0 }
+      Tests  2 failed | 2 passed | 33 skipped (37)
+
+## a forced style read in core's useShadowDOM | FN4 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:547 > FN4: the wait > should keep the indicator and its motion on / while its scripts arrive, and show none on a second page 1111ms
+   → rotation in frame 22 of 41: expected 0 to be greater than or equal to 349.9630000350066
+ × |rows| tests/rows/fonts.node.test.ts:547 > FN4: the wait > should keep the indicator and its motion on /get-started/ while its scripts arrive, and show none on a second page 1078ms
+   → rotation in frame 21 of 42: expected 0 to be greater than or equal to 333.38799997707827
+      Tests  2 failed | 2 passed | 33 skipped (37)
+
+## a wait for all to succeed | FN5 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:622 > FN5: a font that fails > should keep each place of / at 412px when Roboto Flex is missing and Roboto comes after 1.2 s 1757ms
+   → expected [ 'span.home-accent by -41px', …(15) ] to deeply equal []
+      Tests  1 failed | 36 skipped (37)
+
+## the check of the icons removed | FN6 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:651 > FN6: an icon that the font lacks > should fail the build, naming the icon and the recipe 4ms
+   → expected '' to contain 'The icon font doesn\'t hold sailing: …'
+      Tests  1 failed | 36 skipped (37)
+
+## a wrong file for a family | FN7 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:658 > FN7: the typefaces > should load the six faces of /, and draw a line in each text font as wide as that font does 255ms
+   → 400 100px "Roboto Mono": expected 430.62812499999995 to be less than 1
+      Tests  1 failed | 36 skipped (37)
+
+## the indicator displayed by its own rule | FN8 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:698 > FN8: scripts disabled > should draw no indicator while the fonts are held 247ms
+   → expected [ 'block', 'block' ] to deeply equal [ 'none', 'none' ]
+      Tests  1 failed | 36 skipped (37)
+
+## the document's sheets left out of the snapshot | FN9 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:726 > FN9: reduced motion > should give the indicator the rotation alone from its first frame until after its upgrade 616ms
+   → expected [ 'rotation,turn,morph,pulse', …(1) ] to deeply equal [ 'rotation' ]
+ × |rows| tests/rows/fonts.node.test.ts:764 > FN9: reduced motion > should give each indicator of /components/loading-indicator/ the rotation alone with scripts disabled 136ms
+   → expected [ [ 'rotation', 'turn', …(2) ] ] to deeply equal [ [ 'rotation' ] ]
+      Tests  2 failed | 35 skipped (37)
+## the document's sheets left out of the snapshot | FN10 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:789 > FN10: the document's sheets > should write each one's text into the page's head, in their order 7ms
+   → expected '<!DOCTYPE html><html lang="en"><head>…' to contain '<style>x-odd{background-color:rgb(1, …'
+      Tests  1 failed | 1 passed | 35 skipped (37)
+
+## the second sheet left out | FN10 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:788 > FN10: the document's sheets > should write each one's text into the page's head, in their order 9ms
+   → expected '<!DOCTYPE html><html lang="en"><head>…' to contain '<style>x-odd{background-color:rgb(1, …'
+      Tests  1 failed | 1 passed | 35 skipped (37)
+
+## the comparison with the given text removed | FN10 | chromium | exit 1
+ × |rows| tests/rows/fonts.node.test.ts:799 > FN10: the document's sheets > should fail the build of a page that changes a rule of one, naming the page 6ms
+   → expected 'aube exec -- astro build --root tests…' to contain 'adopted/index.html: document: sheet 1…'
+      Tests  1 failed | 1 passed | 35 skipped (37)
+
+## no row kept for the shape row's room | HM1 | chromium | exit 1
+ × |rows| tests/rows/home.node.test.ts:142 > HM1: Home's sections > should have the sections in order at 599px 263ms
+   → expected 0 to be greater than 100
+ × |rows| tests/rows/home.node.test.ts:304 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 320px, while the page arrives in parts 364ms
+   → .home-hero: expected [ 355, 379 ] to have a length of 1 but got 2
+ × |rows| tests/rows/home.node.test.ts:304 > HM1: Home's sections > should keep each section of the first screen in its place from its first frame at 599px, while the page arrives in parts 350ms
+   → .home-hero: expected [ 265, 289 ] to have a length of 1 but got 2
+      Tests  3 failed | 19 passed | 38 skipped (60)
+
+## a list of tiles with one column less | HM8 | chromium | exit 1
+ × |rows| tests/rows/home.node.test.ts:707 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 599px 273ms
+   → expected [ 1, 1, 1, 1, 1, 1, 1, 1 ] to deeply equal [ 2, 2, 2, 2 ]
+ × |rows| tests/rows/home.node.test.ts:707 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 840px 210ms
+   → expected [ 1, 1, 1, 1, 1, 1, 1, 1 ] to deeply equal [ 2, 2, 2, 2 ]
+      Tests  2 failed | 5 passed | 53 skipped (60)
+
+## the bar's controls displayed before the script after them has run | PK12 | chromium | exit 1
+ × |rows| tests/rows/picker.node.test.ts:1238 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts 978ms
+   → expected 0 to be greater than 0
+      Tests  1 failed | 13 passed | 44 skipped (58)
+
+## a rail at its own size in a preview | CP6 | chromium | exit 1
+ × |rows| tests/rows/components.node.test.ts:548 > CP6: whole previews > should draw each tile in its column and each preview whole at 360px 306ms
+   → expected [ …(18) ] to deeply equal []
+ × |rows| tests/rows/components.node.test.ts:548 > CP6: whole previews > should draw each tile in its column and each preview whole at 599px 257ms
+   → expected [ …(18) ] to deeply equal []
+ × |rows| tests/rows/components.node.test.ts:548 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px 267ms
+   → expected [ …(18) ] to deeply equal []
+ × |rows| tests/rows/components.node.test.ts:548 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px 267ms
+   → expected [ …(18) ] to deeply equal []
+      Tests  4 failed | 106 skipped (110)
+
+## a row of choices without its own scroll | CC12 | chromium | exit 1
+ × |rows| tests/rows/components.node.test.ts:1618 > CC12: columns > should keep each page as wide as a 360px window, with every choice in reach 413ms
+   → components/: expected 221 to be +0 // Object.is equality
+ × |rows| tests/rows/components.node.test.ts:1618 > CC12: columns > should keep each page as wide as a 412px window, with every choice in reach 424ms
+   → components/: expected 169 to be +0 // Object.is equality
+ × |rows| tests/rows/components.node.test.ts:1680 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 677ms
+   → expected -237.375 to be greater than or equal to 5
+ × |rows| tests/rows/components.node.test.ts:1680 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 616ms
+   → expected -100.1875 to be greater than or equal to 5
+      Tests  4 failed | 16 passed | 90 skipped (110)
+
+## a row of choices no wider than its area | CC12 | chromium | exit 1
+ × |rows| tests/rows/components.node.test.ts:1680 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/ at 360px 687ms
+   → expected -0.375 to be greater than or equal to 5
+ × |rows| tests/rows/components.node.test.ts:1680 > CC12: columns > should show the last choice's focus indicator whole at the end of each row of choices on /components/buttons/ at 360px 607ms
+   → expected -0.1875 to be greater than or equal to 5
+      Tests  2 failed | 18 passed | 90 skipped (110)
+
+## a slider's width from its own content in a preview | CC16 | chromium | exit 1
+ × |rows| tests/rows/components.node.test.ts:2084 > CC16: width > should draw each slider and linear progress indicator at least 120px wide at 360px 474ms
+   → components/: expected 0 to be greater than or equal to 120
+ × |rows| tests/rows/components.node.test.ts:2084 > CC16: width > should draw each slider and linear progress indicator at least 120px wide at 1280px 437ms
+   → components/: expected 0 to be greater than or equal to 120
+      Tests  2 failed | 108 skipped (110)
+
+## a wide table without its own scroll | SP17 | chromium | exit 1
+ × |rows| tests/rows/spec-page.node.test.ts:739 > SP17: a token table’s own scroll container > should scroll each table wider than the article in its own container, on components/navigation-rail at 599px 247ms
+   → expected { wide: true, …(2) } to deeply equal { wide: true, …(2) }
+      Tests  1 failed | 38 skipped (39)
+
+## the roots' styles left out of the snapshot | as upgraded | chromium | exit 1
+ × |rows| tests/rows/picker.node.test.ts:1213 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined 1650ms
+   → expected false to be true // Object.is equality
+ × |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /links/, off, as upgraded 1642ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /links/, held, as upgraded 1550ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/home.node.test.ts:1107 > SR2: no jump, no flash > should draw the elements on / at 599px, off, as upgraded 4480ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /contexts/, off, as upgraded 3388ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, off, as upgraded 6042ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /contexts/, held, as upgraded 3812ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/spec-page.node.test.ts:722 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 11160ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/home.node.test.ts:1107 > SR2: no jump, no flash > should draw the elements on / at 599px, held, as upgraded 7203ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /edge/, off, as upgraded 2714ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 412px, held, as upgraded 6657ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /edge/, held, as upgraded 1883ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /fields/, off, as upgraded 2056ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/home.node.test.ts:1107 > SR2: no jump, no flash > should draw the elements on / at 1280px, off, as upgraded 6791ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot-fixture.node.test.ts:291 > PL-3: no jump and no flash, on the fixture > should draw /fields/, held, as upgraded 1739ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, off, as upgraded 6015ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/spec-page.node.test.ts:722 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 9656ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/home.node.test.ts:1107 > SR2: no jump, no flash > should draw the elements on / at 1280px, held, as upgraded 5225ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot-fixture.node.test.ts:360 > PL-4: the upgrade, on the fixture > should find the element that writes its state in a later task, and only it 342ms
+   → expected [ 'x-odd #0', 'x-odd #0 a #0', …(2) ] to deeply equal [ 'x-late #0' ]
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 800px, held, as upgraded 6141ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/home.node.test.ts:1107 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded 3470ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/home.node.test.ts:1107 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded 3442ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/chrome.node.test.ts:215 > G3: navigation by window class > should show only the collapsed rail on / at 600px, scripts off 573ms
+   → expected { rail: true, bar: false, …(2) } to deeply equal { rail: true, bar: false, …(2) }
+ × |rows| tests/rows/chrome.node.test.ts:215 > G3: navigation by window class > should show only the collapsed rail on /components/ at 600px, scripts off 591ms
+   → expected { rail: true, bar: false, …(2) } to deeply equal { rail: true, bar: false, …(2) }
+ × |rows| tests/rows/spec-page.node.test.ts:722 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 11814ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/chrome.node.test.ts:215 > G3: navigation by window class > should show only the collapsed rail on / at 839px, scripts off 464ms
+   → expected { rail: true, bar: false, …(2) } to deeply equal { rail: true, bar: false, …(2) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, off, as upgraded 5877ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/chrome.node.test.ts:215 > G3: navigation by window class > should show only the collapsed rail on /components/ at 839px, scripts off 850ms
+   → expected { rail: true, bar: false, …(2) } to deeply equal { rail: true, bar: false, …(2) }
+ × |rows| tests/rows/chrome.node.test.ts:215 > G3: navigation by window class > should show only the collapsed rail on / at 840px, scripts off 514ms
+   → expected { rail: true, bar: false, …(2) } to deeply equal { rail: true, bar: false, …(2) }
+ × |rows| tests/rows/chrome.node.test.ts:215 > G3: navigation by window class > should show only the collapsed rail on /components/ at 840px, scripts off 487ms
+   → expected { rail: true, bar: false, …(2) } to deeply equal { rail: true, bar: false, …(2) }
+ × |rows| tests/rows/chrome.node.test.ts:215 > G3: navigation by window class > should show only the collapsed rail on / at 1280px, scripts off 550ms
+   → expected { rail: true, bar: false, …(2) } to deeply equal { rail: true, bar: false, …(2) }
+ × |rows| tests/rows/home.node.test.ts:1107 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded 4216ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/chrome.node.test.ts:215 > G3: navigation by window class > should show only the collapsed rail on /components/ at 1280px, scripts off 483ms
+   → expected { rail: true, bar: false, …(2) } to deeply equal { rail: true, bar: false, …(2) }
+ × |rows| tests/rows/roadmap.node.test.ts:536 > RM10: no jump, no flash, no runtime > should draw the cards and Open the map at 599px, off, as upgraded 3275ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw / at 1280px, held, as upgraded 5707ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/roadmap.node.test.ts:536 > RM10: no jump, no flash, no runtime > should draw the cards and Open the map at 599px, held, as upgraded 2903ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/home.node.test.ts:1107 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded 3852ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/roadmap.node.test.ts:536 > RM10: no jump, no flash, no runtime > should draw the cards and Open the map at 1280px, off, as upgraded 3410ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 412px, off, as upgraded 4210ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/spec-page.node.test.ts:722 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 11822ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/roadmap.node.test.ts:536 > RM10: no jump, no flash, no runtime > should draw the cards and Open the map at 1280px, held, as upgraded 2765ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 412px, held, as upgraded 3260ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/spec-page.node.test.ts:722 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, off, as upgraded 2080ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/spec-page.node.test.ts:722 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 599px, held, as upgraded 1882ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 800px, off, as upgraded 3365ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/spec-page.node.test.ts:722 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, off, as upgraded 2346ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 800px, held, as upgraded 3172ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/spec-page.node.test.ts:722 > SP16: no jump, no flash, no runtime > should draw the section's elements on /spec/ at 1280px, held, as upgraded 2284ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 1280px, off, as upgraded 2404ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/snapshot.node.test.ts:311 > PL-3: no jump and no flash > should draw /components/ at 1280px, held, as upgraded 2349ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/components.node.test.ts:2204 > CG1: no jump, no flash, no runtime > should draw /components/ at 599px, off, as upgraded 1945ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/components.node.test.ts:2204 > CG1: no jump, no flash, no runtime > should draw /components/ at 599px, held, as upgraded 1919ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/components.node.test.ts:2204 > CG1: no jump, no flash, no runtime > should draw /components/ at 1280px, off, as upgraded 2013ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/components.node.test.ts:2204 > CG1: no jump, no flash, no runtime > should draw /components/ at 1280px, held, as upgraded 2047ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/components.node.test.ts:2204 > CG1: no jump, no flash, no runtime > should draw /components/buttons/ at 599px, off, as upgraded 2089ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/components.node.test.ts:2204 > CG1: no jump, no flash, no runtime > should draw /components/buttons/ at 599px, held, as upgraded 2176ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/components.node.test.ts:2204 > CG1: no jump, no flash, no runtime > should draw /components/buttons/ at 1280px, off, as upgraded 2535ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+ × |rows| tests/rows/components.node.test.ts:2204 > CG1: no jump, no flash, no runtime > should draw /components/buttons/ at 1280px, held, as upgraded 2477ms
+   → expected { animations: [], …(2) } to deeply equal { animations: [], boxes: [], …(1) }
+      Tests  58 failed | 97 passed | 442 skipped (597)
+
+## a choice's label that breaks | one line | chromium | exit 0
+      Tests  62 passed | 48 skipped (110)
+      Tests  62 passed | 48 skipped (110)
