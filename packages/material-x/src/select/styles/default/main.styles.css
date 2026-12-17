@@ -138,6 +138,7 @@
   :host {
     --_active-indicator-opacity: initial;
     --_container-opacity: initial;
+    --_input-column-size: initial;
     --_input-text-opacity: initial;
     --_input-text-prefix-color: initial;
     --_input-text-prefix-gap: initial;
