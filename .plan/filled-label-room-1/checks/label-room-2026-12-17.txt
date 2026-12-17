@@ -1,0 +1,101 @@
+Read on 2026-12-17 by the architect in slot h at 6b1084fb8, the head of #825, which repairs #784, with probes/label-room.browser.test.ts.txt,
+one engine at a time. probes/label-room-read.node.ts.txt prints it. Sizes are in px. "before" is 6b1084fb8 and "after" adds
+probes/prototype.patch.txt. A box is its start, its end, its top and its height, from the element's own box.
+
+In these readings, "sized by its content" is a flex item in a container of 1000px, in both directions of text, and "a width of its own" is 300px or 80px.
+
+== chromium
+  before, filled, sized by its content, at rest: the label ends outside the element in 200 of 312, past the value's cell in 246; by element: 112 of 144, 112 of 144, 22 of 24
+  before, outlined, sized by its content, at rest: the label ends outside the element in 0 of 312, past the value's cell in 0; by element: 0 of 144, 0 of 144, 0 of 24
+  before, typed, filled mx-text-field, Email address: 33 33 41.2 50.55 59.88 74.75 83.73 92.17 101.38 115.91 125.39 129.78 138.77 143.48 152.36 161.98 176.52
+  before, typed, outlined mx-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  before, typed, filled mx-multiline-text-field, Email address: 33 33 41.2 50.55 59.88 74.75 83.73 92.17 101.38 115.91 125.39 129.78 138.77 143.48 152.36 161.98 176.52
+  before, typed, outlined mx-multiline-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  after, filled, sized by its content, at rest: the label ends outside the element in 0 of 312, past the value's cell in 0; by element: 0 of 144, 0 of 144, 0 of 24
+  after, outlined, sized by its content, at rest: the label ends outside the element in 0 of 312, past the value's cell in 0; by element: 0 of 144, 0 of 144, 0 of 24
+  after, typed, filled mx-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  after, typed, outlined mx-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  after, typed, filled mx-multiline-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  after, typed, outlined mx-multiline-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  outlined: 0 of 3120 differ from before
+  filled, a width of its own: 0 of 1248 differ from before
+  filled, sized by its content, no label: 0 of 468 differ from before
+  filled, sized by its content, with a label, 936: wider 476, narrower 0, another height 0
+  filled after against outlined: another width in 0 of 936
+  filled after is not the wider of its width before and its label's room: 0 of 936
+  filled in a container of 100px, with a label, 468: wider 116, wider than 100px before 90 and after 90, higher 0
+  width, Name, no value: text field 33 -> 76.64, label at 16,60.64,18,19; select 68 -> 112.64, label at 16,60.64,18,19
+  width, Email address, no value: text field 33 -> 139.11, label at 16,123.11,18,19; select 68 -> 175.11, label at 16,123.11,18,19
+  width, A rather long label that needs much room, no value: text field 33 -> 345.44, label at 16,329.44,18,19; select 68 -> 381.44, label at 16,329.44,18,19
+  width, Name, Ann: text field 61.61 -> 76.64, label at 16,49.48,8.5,14.25; select 97.61 -> 112.64, label at 16,49.48,8.5,14.25
+  width, Email address, Ann: text field 61.61 -> 139.11, label at 16,96.33,8.5,14.25; select 97.61 -> 175.11, label at 16,96.33,8.5,14.25
+  width, A rather long label that needs much room, Ann: text field 61.61 -> 345.44, label at 16,251.08,8.5,14.25; select 97.61 -> 381.44, label at 16,251.08,8.5,14.25
+== firefox
+  before, filled, sized by its content, at rest: the label ends outside the element in 200 of 312, past the value's cell in 246; by element: 112 of 144, 112 of 144, 22 of 24
+  before, outlined, sized by its content, at rest: the label ends outside the element in 0 of 312, past the value's cell in 0; by element: 0 of 144, 0 of 144, 0 of 24
+  before, typed, filled mx-text-field, Email address: 32 32 41.2 50.53 59.87 74.73 83.72 92.15 101.35 115.88 125.37 129.75 138.73 143.45 152.33 161.97 176.5
+  before, typed, outlined mx-text-field, Email address: 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 143.45 152.33 161.97 176.5
+  before, typed, filled mx-multiline-text-field, Email address: 32 32 41.2 50.53 59.87 74.73 83.72 92.15 101.35 115.88 125.37 129.75 138.73 143.45 152.33 161.97 176.5
+  before, typed, outlined mx-multiline-text-field, Email address: 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 143.45 152.33 161.97 176.5
+  after, filled, sized by its content, at rest: the label ends outside the element in 0 of 312, past the value's cell in 0; by element: 0 of 144, 0 of 144, 0 of 24
+  after, outlined, sized by its content, at rest: the label ends outside the element in 0 of 312, past the value's cell in 0; by element: 0 of 144, 0 of 144, 0 of 24
+  after, typed, filled mx-text-field, Email address: 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 143.45 152.33 161.97 176.5
+  after, typed, outlined mx-text-field, Email address: 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 143.45 152.33 161.97 176.5
+  after, typed, filled mx-multiline-text-field, Email address: 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 143.45 152.33 161.97 176.5
+  after, typed, outlined mx-multiline-text-field, Email address: 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 139.05 143.45 152.33 161.97 176.5
+  outlined: 0 of 3120 differ from before
+  filled, a width of its own: 0 of 1248 differ from before
+  filled, sized by its content, no label: 0 of 468 differ from before
+  filled, sized by its content, with a label, 936: wider 476, narrower 0, another height 0
+  filled after against outlined: another width in 0 of 936
+  filled after is not the wider of its width before and its label's room: 0 of 936
+  filled in a container of 100px, with a label, 468: wider 404, wider than 100px before 93 and after 396, higher 0
+  width, Name, no value: text field 32 -> 76.63, label at 16,60.63,18.5,19; select 68 -> 112.63, label at 16,60.63,18.5,19
+  width, Email address, no value: text field 32 -> 139.05, label at 16,123.05,18.5,19; select 68 -> 175.05, label at 16,123.05,18.5,19
+  width, A rather long label that needs much room, no value: text field 32 -> 345.4, label at 16,329.4,18.5,19; select 68 -> 381.4, label at 16,329.4,18.5,19
+  width, Name, Ann: text field 61.6 -> 76.63, label at 16,49.48,8.88,14.25; select 97.6 -> 112.63, label at 16,49.48,8.88,14.25
+  width, Email address, Ann: text field 61.6 -> 139.05, label at 16,96.28,8.88,14.25; select 97.6 -> 175.05, label at 16,96.28,8.88,14.25
+  width, A rather long label that needs much room, Ann: text field 61.6 -> 345.4, label at 16,251.05,8.88,14.25; select 97.6 -> 381.4, label at 16,251.05,8.88,14.25
+== webkit
+  before, filled, sized by its content, at rest: the label ends outside the element in 200 of 312, past the value's cell in 246; by element: 112 of 144, 112 of 144, 22 of 24
+  before, outlined, sized by its content, at rest: the label ends outside the element in 0 of 312, past the value's cell in 0; by element: 0 of 144, 0 of 144, 0 of 24
+  before, typed, filled mx-text-field, Email address: 33 33 41.2 50.55 59.88 74.75 83.73 92.17 101.38 115.91 125.39 129.78 138.77 143.48 152.36 161.98 176.52
+  before, typed, outlined mx-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  before, typed, filled mx-multiline-text-field, Email address: 33 33 41.2 50.55 59.88 74.75 83.73 92.17 101.38 115.91 125.39 129.78 138.77 143.48 152.36 161.98 176.52
+  before, typed, outlined mx-multiline-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  after, filled, sized by its content, at rest: the label ends outside the element in 0 of 312, past the value's cell in 0; by element: 0 of 144, 0 of 144, 0 of 24
+  after, outlined, sized by its content, at rest: the label ends outside the element in 0 of 312, past the value's cell in 0; by element: 0 of 144, 0 of 144, 0 of 24
+  after, typed, filled mx-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  after, typed, outlined mx-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  after, typed, filled mx-multiline-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  after, typed, outlined mx-multiline-text-field, Email address: 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 139.11 143.48 152.36 161.98 176.52
+  outlined: 0 of 3120 differ from before
+  filled, a width of its own: 0 of 1248 differ from before
+  filled, sized by its content, no label: 0 of 468 differ from before
+  filled, sized by its content, with a label, 936: wider 476, narrower 0, another height 0
+  filled after against outlined: another width in 0 of 936
+  filled after is not the wider of its width before and its label's room: 0 of 936
+  filled in a container of 100px, with a label, 468: wider 116, wider than 100px before 90 and after 90, higher 0
+  width, Name, no value: text field 33 -> 76.64, label at 16,60.63,18.5,19; select 68 -> 112.64, label at 16,60.63,18.5,19
+  width, Email address, no value: text field 33 -> 139.11, label at 16,123.1,18.5,19; select 68 -> 175.11, label at 16,123.1,18.5,19
+  width, A rather long label that needs much room, no value: text field 33 -> 345.44, label at 16,329.43,18.5,19; select 68 -> 381.44, label at 16,329.43,18.5,19
+  width, Name, Ann: text field 61.61 -> 76.64, label at 16,49.47,8.88,14.25; select 97.61 -> 112.64, label at 16,49.47,8.88,14.25
+  width, Email address, Ann: text field 61.61 -> 139.11, label at 16,96.33,8.88,14.25; select 97.61 -> 175.11, label at 16,96.33,8.88,14.25
+  width, A rather long label that needs much room, Ann: text field 61.61 -> 345.44, label at 16,251.07,8.88,14.25; select 97.61 -> 381.44, label at 16,251.07,8.88,14.25
+== the filled element against the outlined one, with the prototype
+The greatest difference of their widths, over every case of the probe and the three engines, is 0.00.
+
+== a mutation of the prototype, in Chromium: the label's column is min-content in place of 0%
+  filled, a width of its own: 634 of 1248 differ from before
+    filled mx-text-field|w300||Name|||Ann Smith-Jones of the Northern Department 300x56 label 16,49.48,8.5,14.25 input 16,284,24,24 -> filled mx-text-field|w300||Name|||Ann Smith-Jones of the Northern Department 300x56 label 16,49.48,8.5,14.25 input 16,359.05,24,24
+    filled mx-text-field|w300||A rather long label that needs much room||| 300x56 label 16,329.44,18,19 input 16,284,24,24 -> filled mx-text-field|w300||A rather long label that needs much room||| 300x56 label 16,329.44,18,19 input 16,329.44,24,24
+
+== another column, minmax(0px, 0%) in place of 0%, in the two sheets
+Chromium and WebKit give the same widths as with 0%. In Firefox, the label's room and the value's add up: a filled mx-text-field with the label
+Name and the value Ann is 106.23 wide, where it is 76.63 with 0%.
+
+== the package's own rows with the prototype, in Chromium
+tests/text-field, tests/select, tests/forced-colors, tests/search, and the files private-properties, slotted-content, traits-baseline and axe:
+Test Files  19 passed (19)
+      Tests  1790 passed | 4 skipped (1794)
+The images aren't compared outside CI.

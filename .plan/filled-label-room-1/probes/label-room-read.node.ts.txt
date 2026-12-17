@@ -1,0 +1,61 @@
+// Reads the probe's six files, label-<before|after>-<engine>.json, from the directory given.
+import { readFile } from 'node:fs/promises';
+
+const dir = process.argv[2];
+type Box = [left: number, right: number, top: number, height: number] | null;
+type Row = { tag: string; variant: string; mode: string; extra: string; k: [label: string, support: string, counter: string, value: string]; w: number; h: number } & Record<'input' | 'label' | 'support' | 'counter' | 'lead' | 'prefix' | 'suffix' | 'trail', Box>;
+type Typed = { tag: string; variant: string; widths: number[] };
+const PARTS = ['input', 'label', 'support', 'counter', 'lead', 'prefix', 'suffix', 'trail'] as const;
+const near = (a: number, b: number, by = 0.11) => Math.abs(a - b) <= by;
+const same = (a: Box, b: Box) => a === b || (!!a && !!b && a.every((x, i) => near(x, b[i]!)));
+const place = (r: Row) => [r.tag, r.mode, r.extra, ...r.k].join('|');
+const show = (r: Row) => `${r.variant} ${place(r)} ${r.w}x${r.h} label ${r.label} input ${r.input}`;
+// Where the value's cell, and the suffix's after it, ends. In right-to-left text, the distance from the other edge.
+const start = (r: Row, b: Box) => (r.mode === 'rtl' ? r.w - b![1] : b![0]);
+const end = (r: Row, b: Box) => (r.mode === 'rtl' ? r.w - b![0] : b![1]);
+
+for (const engine of ['chromium', 'firefox', 'webkit']) {
+  console.log(`== ${engine}`);
+  const read = async (when: string): Promise<{ rows: Row[]; typed: Typed[] }> => JSON.parse(await readFile(`${dir}/label-${when}-${engine}.json`, 'utf8'));
+  const files = { before: await read('before'), after: await read('after') };
+  for (const [when, { rows, typed }] of Object.entries(files)) {
+    for (const variant of ['filled', 'outlined']) {
+      const rest = rows.filter((r) => r.variant === variant && ['fit', 'rtl'].includes(r.mode) && r.k[0] && !r.k[3]);
+      const out = rest.filter((r) => end(r, r.label) > r.w + 0.11);
+      const cut = rest.filter((r) => end(r, r.label) > end(r, r.input) + 0.11);
+      console.log(`  ${when}, ${variant}, sized by its content, at rest: the label ends outside the element in ${out.length} of ${rest.length}, past the value's cell in ${cut.length}; by element: ${['mx-text-field', 'mx-multiline-text-field', 'mx-select'].map((t) => cut.filter((r) => r.tag === t).length + ' of ' + rest.filter((r) => r.tag === t).length).join(', ')}`);
+    }
+    for (const t of typed) console.log(`  ${when}, typed, ${t.variant} ${t.tag}, Email address: ${t.widths.join(' ')}`);
+  }
+  const pairs = files.before.rows.map((b, i) => [b, files.after.rows[i]!] as const);
+  const changed = ([b, a]: readonly [Row, Row]) => !near(b.w, a.w) || !near(b.h, a.h) || !PARTS.every((p) => same(b[p], a[p]));
+  const count = (title: string, f: (r: Row) => boolean) => {
+    const of = pairs.filter(([b]) => f(b));
+    const d = of.filter(changed);
+    console.log(`  ${title}: ${d.length} of ${of.length} differ from before`);
+    for (const [b, a] of d.slice(0, 4)) console.log(`    ${show(b)} -> ${show(a)}`);
+  };
+  count('outlined', (r) => r.variant === 'outlined');
+  count('filled, a width of its own', (r) => r.variant === 'filled' && r.mode.startsWith('w'));
+  count('filled, sized by its content, no label', (r) => r.variant === 'filled' && !r.mode.startsWith('w') && !r.k[0]);
+  const fit = pairs.filter(([b]) => b.variant === 'filled' && ['fit', 'rtl'].includes(b.mode) && b.k[0]);
+  const n = (f: (p: readonly [Row, Row]) => boolean) => fit.filter(f).length;
+  console.log(`  filled, sized by its content, with a label, ${fit.length}: wider ${n(([b, a]) => a.w > b.w + 0.11)}, narrower ${n(([b, a]) => a.w < b.w - 0.11)}, another height ${n(([b, a]) => !near(a.h, b.h))}`);
+  const by = new Map(files.after.rows.filter((r) => r.variant === 'outlined').map((r) => [place(r), r]));
+  const unlike = fit.filter(([, a]) => !near(a.w, by.get(place(a))!.w, 1));
+  console.log(`  filled after against outlined: another width in ${unlike.length} of ${fit.length}`);
+  for (const [, a] of unlike.slice(0, 4)) console.log(`    ${show(a)} against ${by.get(place(a))!.w}`);
+  const room = fit.filter(([b, a]) => {
+    const label = end(a, a.k[3] ? files.after.rows.find((r) => r.variant === 'filled' && place(r) === place({ ...a, k: [a.k[0], a.k[1], a.k[2], ''] }))!.label : a.label);
+    return !near(a.w, Math.max(b.w, label + a.w - end(a, a.input)), 1);
+  });
+  console.log(`  filled after is not the wider of its width before and its label's room: ${room.length} of ${fit.length}`);
+  for (const [b, a] of room.slice(0, 6)) console.log(`    ${show(b)} -> ${show(a)}`);
+  const narrow = pairs.filter(([b]) => b.variant === 'filled' && b.mode === 'fit100' && b.k[0]);
+  console.log(`  filled in a container of 100px, with a label, ${narrow.length}: wider ${narrow.filter(([b, a]) => a.w > b.w + 0.11).length}, wider than 100px before ${narrow.filter(([b]) => b.w > 100.1).length} and after ${narrow.filter(([, a]) => a.w > 100.1).length}, higher ${narrow.filter(([b, a]) => a.h > b.h + 0.11).length}`);
+  for (const value of ['', 'Ann']) for (const label of ['Name', 'Email address', 'A rather long label that needs much room']) {
+    const [b, a] = pairs.find(([r]) => r.variant === 'filled' && r.tag === 'mx-text-field' && r.mode === 'fit' && !r.extra && r.k.join('|') === [label, '', '', value].join('|'))!;
+    const s = pairs.find(([r]) => r.variant === 'filled' && r.tag === 'mx-select' && r.mode === 'fit' && !r.extra && r.k.join('|') === [label, '', '', value].join('|'))!;
+    console.log(`  width, ${label}, ${value || 'no value'}: text field ${b.w} -> ${a.w}, label at ${b.label}; select ${s[0].w} -> ${s[1].w}, label at ${s[0].label}`);
+  }
+}
