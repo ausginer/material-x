@@ -105,7 +105,7 @@ And these:
 
 ## Verification
 
-- **With property 6, in Chromium:** 2005 rows pass, and none fails, in the 25 behavior, contract and Node test files that name a text field, the select or the field's styles. Material X typechecks, and 77 rows pass in the site's two snapshot files below. The earlier run recorded 108 there, and the reason for the difference wasn't read.
+- **With property 6, in Chromium:** 2005 rows pass, and none fails, in the 25 behavior, contract and Node test files that name a text field, the select or the field's styles. Material X typechecks, and 77 rows pass in the site's two snapshot files below. The earlier run recorded 108 there, and the reason for the difference wasn't read. After a second merge of `main`, at `634b369b1`, which has #805's change of the select's menu, the two changed test files pass in each engine, 327 rows, and the select's, the menu's, the text fields', the forced colors' and the private properties' files pass in Chromium, 1506 rows.
 - **Before property 6, in Chromium:** the suites of the text fields, with #820's rows for right-to-left text, the select, forced colors, the private properties, axe, slotted content, the traits' baseline and parents and children: 1521 rows pass. Four rows of `text-field.browser.test.ts` and the twelve of property 5 were added after that run, and the two changed files ran again each time. The visual rows run only in CI.
 - **The site's** `snapshot-fixture.node.test.ts` and `snapshot.node.test.ts`: 108 rows pass.
 - **The two changed test files** ran in Firefox and WebKit too, because the coordinator's task asks for the witnesses in each engine.
