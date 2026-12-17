@@ -1,0 +1,26 @@
+Read by the architect on 2026-12-17 at 87f21dabd, whose dialog and dialog fixtures are those of 4398cac69, Playwright 1.65.0 in the Linux devcontainer. Not Safari.
+The probe is ../probes/mx-dialog.browser.test.ts.txt, whose first lines say how to run it.Each round types in the form if "typing" is true, then presses Escape or calls requestClose(), then answers the question that the page opened.
+
+== chromium
+answer none, typing false, request Escape | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+answer none, typing true, request Escape | cancel | 1: form open, question shut | cancel NOT cancelable | 2: form shut, question shut
+answer Escape, typing false, request Escape | cancel | 1: form open, question open | cancel NOT cancelable | 2: form shut, question open
+answer Escape, typing true, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel NOT cancelable | 3: form shut, question open
+answer click, typing true, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel | 3: form open, question open | cancel | 4: form open, question open | cancel | 5: form open, question open
+answer none, typing false, request requestClose() | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel | 3: form open, question shut | cancel | 4: form open, question shut | cancel | 5: form open, question shut
+
+== firefox
+answer none, typing false, request Escape | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+answer none, typing true, request Escape | cancel | 1: form open, question shut | cancel NOT cancelable | 2: form shut, question shut
+answer Escape, typing false, request Escape | cancel | 1: form open, question open | cancel NOT cancelable | 2: form shut, question open
+answer Escape, typing true, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel NOT cancelable | 3: form shut, question open
+answer click, typing true, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel | 3: form open, question open | cancel | 4: form open, question open | cancel | 5: form open, question open
+answer none, typing false, request requestClose() | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel | 3: form open, question shut | cancel | 4: form open, question shut | cancel | 5: form open, question shut
+
+== webkit
+answer none, typing false, request Escape | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel NOT cancelable | 3: form shut, question shut
+answer none, typing true, request Escape | cancel | 1: form open, question shut | cancel NOT cancelable | 2: form shut, question shut
+answer Escape, typing false, request Escape | cancel | 1: form open, question open | cancel NOT cancelable | 2: form shut, question open
+answer Escape, typing true, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel NOT cancelable | 3: form shut, question open
+answer click, typing true, request Escape | cancel | 1: form open, question open | cancel | 2: form open, question open | cancel | 3: form open, question open | cancel | 4: form open, question open | cancel | 5: form open, question open
+answer none, typing false, request requestClose() | cancel | 1: form open, question shut | cancel | 2: form open, question shut | cancel | 3: form open, question shut | cancel | 4: form open, question shut | cancel | 5: form open, question shut
