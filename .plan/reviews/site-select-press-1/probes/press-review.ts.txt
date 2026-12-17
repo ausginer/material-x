@@ -1,0 +1,88 @@
+/**
+ * The review's own reading of #826's property, independent of the unit's
+ * probes. Run it from the worktree's root, with the site built:
+ *
+ *   node <this file, as press-review.ts> <engine> <runs> <cpu throttle>
+ *
+ * It makes the two presses as CC14's row makes them (the instance is first
+ * scrolled into view) and as CG4's row makes them (it isn't), with the
+ * option's press as at the base ("auto") and as at the head ("none").
+ * The page records, from the pointerdown on the select: each scroll position,
+ * and which element the next click reaches.
+ */
+import { createRequire } from 'node:module';
+import { resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const SITE = resolve('packages/site');
+const playwright = createRequire(resolve(SITE, 'package.json'))('playwright');
+const { serveSite } = await import(pathToFileURL(resolve(SITE, 'tests/support/serve.ts')).href);
+const [engine, runs, throttle] = process.argv.slice(2);
+const server = await serveSite(resolve(SITE, 'dist'));
+const browser = await playwright[engine!].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+
+async function run(row: string, scroll: string): Promise<string> {
+  const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  try {
+    if (Number(throttle) > 1) {
+      await (await context.newCDPSession(page)).send('Emulation.setCPUThrottlingRate', { rate: Number(throttle) });
+    }
+    await page.addInitScript(() => {
+      const record = { places: [] as number[], clicks: [] as string[] };
+      Object.defineProperty(window, '__record', { value: record });
+      addEventListener('pointerdown', ({ target }) => {
+        if (record.places.length === 0 && (target as Element).closest('.playground-instance mx-select')) {
+          record.places.push(scrollY);
+        }
+      }, true);
+      addEventListener('scroll', () => {
+        if (record.places.length > 0 && record.places.at(-1) !== scrollY) {
+          record.places.push(scrollY);
+        }
+      }, true);
+      addEventListener('click', ({ target }) => {
+        if (record.places.length > 0) {
+          const element = target as Element;
+          record.clicks.push(element.localName + (element.getAttribute('value') ? '=' + element.getAttribute('value') : ''));
+        }
+      }, true);
+    });
+    await context.route(({ origin }: URL) => origin !== new URL(server.url).origin, (route: any) => route.abort());
+    await page.goto(server.url + 'components/menus/');
+    await page.waitForFunction(() => customElements.get('mx-link-card') && customElements.get('mx-connected-button-group') && customElements.get('mx-link-tabs'));
+    if (row === 'CC14') {
+      await page.locator('.playground-instance').scrollIntoViewIfNeeded();
+    }
+    await page.locator('.playground-instance mx-select').nth(0).click();
+    const ended = await page.locator('.playground-instance mx-option').nth(1)
+      .click({ timeout: 8000, ...(scroll === 'none' && { scroll }) }).then(() => true, () => false);
+    const read = await page.evaluate(() => {
+      const { places, clicks } = (window as any).__record;
+      const select = document.querySelector('.playground-instance mx-select')!;
+      return { moved: places.length !== 1 || places[0] !== scrollY, clicks: clicks.slice(1), value: select.getAttribute('value'),
+        open: select.shadowRoot!.querySelector('.menu')!.matches(':popover-open') };
+    });
+    return (ended ? 'ended' : 'hung') + ', menu ' + (read.open ? 'open' : 'closed') + ', value ' + read.value
+      + ', page ' + (read.moved ? 'scrolled' : 'in place') + (ended ? ', click on ' + read.clicks.join('+') : '');
+  } finally {
+    await context.close();
+  }
+}
+
+// Each run makes all four cases in turn, so that they share the machine's load.
+const tallies: Record<string, Record<string, number>> = {};
+for (let at = 0; at < Number(runs); at += 1) {
+  for (const scroll of ['none', 'auto']) {
+    for (const row of ['CC14', 'CG4']) {
+      const tally = (tallies[row + ' scroll ' + scroll] ??= {});
+      const outcome = await run(row, scroll);
+      tally[outcome] = (tally[outcome] ?? 0) + 1;
+    }
+  }
+}
+for (const [name, tally] of Object.entries(tallies)) {
+  console.log(engine, 'throttle', throttle, name, JSON.stringify(tally));
+}
+await browser.close();
+await server.close();
