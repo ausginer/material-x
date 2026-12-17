@@ -1,0 +1,31 @@
+The mutations repeated on the merged tree, 387faad3a, and what fails in tests/menu/menu.browser.test.ts and tests/select/select.browser.test.ts. Read 2026-12-17, one engine at a time, the stylesheets restored after each. Each run is whole: 203 rows, 4 of them skipped. Unmutated, Chromium has 199 passed.
+
+=== Both stylesheets of 6cda2cc2c, from before the unit
+chromium: 30 failed, 169 passed
+firefox: 22 failed, 177 passed
+webkit: 33 failed, 166 passed
+In each engine, the titles are those that recheck-mutations.txt lists for this mutation, none missing and none more.
+
+=== The select's stylesheet of ddce63a75
+== chromium: 3 failed, 196 passed
+  select: mx-select popup should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+  select: mx-select popup should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+  select: mx-select popup should open above a low field, as high as the room, with a bound of none (#775)
+== firefox: 2 failed, 197 passed
+  select: mx-select popup should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+  select: mx-select popup should open above a low field, as high as the room, with a bound of none (#775)
+== webkit: 3 failed, 196 passed
+  select: mx-select popup should be no higher than the page’s bound after the window grows, with no room for three options before and the field at left: 20px; (#775)
+  select: mx-select popup should be no higher than the page’s bound after the window grows, with no room for three options before and the field at right: 4px; (#775)
+  select: mx-select popup should open above a low field, as high as the room, with a bound of none (#775)
+
+=== The same stylesheet in Firefox, tests/select/select.browser.test.ts alone, repeated
+"left" and "right" are the two rows "should be no higher than the page’s bound after the window grows", with the field at "left: 20px;" and at "right: 4px;". "none" is "should open above a low field, as high as the room, with a bound of none". The file has 136 rows, 2 of them skipped.
+The merged tree, 5 runs:
+  4 runs: left, right and none fail
+  1 run: left and none fail, right passes
+The tests and .scripts of 13dc56cab, before the merge, 10 runs:
+  8 runs: left, right and none fail
+  2 runs: right and none fail, left passes
+The merged tree, unmutated, 5 runs:
+  5 runs: 134 passed, none failed
