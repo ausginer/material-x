@@ -1,0 +1,138 @@
+The local runs of #837's feature proof, by the reviewer on 2026-12-17, in slot f at
+3b2ef0e34, in the devcontainer, one run at a time, beside other sessions' work.
+The script is probes/batch.sh.txt. "limits-*" lowers the default limit to 1 ms.
+"unlimited-*" does the same after it removes the limits that the unit adds.
+Each run's rows of the site, of the fixture and of the section:
+
+== whole
+ ✓ |rows| tests/snapshot.node.test.ts:206 should declare shadowrootdelegatesfocus on each link element's root of the site 2771ms
+ ✓ |rows| tests/snapshot.node.test.ts:225 should start each root of the site with its style elements 2655ms
+ ✓ |rows| tests/snapshot.node.test.ts:206 should declare shadowrootdelegatesfocus on each link element's root of the fixture 121ms
+ ✓ |rows| tests/snapshot.node.test.ts:225 should start each root of the fixture with its style elements 80ms
+ ✓ |rows| tests/snapshot.node.test.ts:474 should hold, in the head of each page of the site, a rule that sets transition: none on every undefined element 3154ms
+ ✓ |rows| tests/snapshot.node.test.ts:474 should hold, in the head of each page of the fixture, a rule that sets transition: none on every undefined element 87ms
+ ✓ |rows| tests/snapshot.node.test.ts:501 should leave each page of the site, without what it adds, as Astro wrote it 4691ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 3477ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 3827ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 10646ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 9611ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, off, as upgraded 914ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, held, as upgraded 1162ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, off, as upgraded 2496ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, held, as upgraded 2186ms
+ ✓ |rows| tests/snapshot.node.test.ts:541 should leave each page of the fixture, without what it adds, as Astro wrote it 144ms
+ Test Files  2 passed (2)
+      Tests  71 passed (71)
+   Duration  290.70s (tests 99%, import 1%)
+distinct errors: 
+
+== limits-chromium
+ ✓ |rows| tests/snapshot.node.test.ts:206 should declare shadowrootdelegatesfocus on each link element's root of the site 2560ms
+ ✓ |rows| tests/snapshot.node.test.ts:225 should start each root of the site with its style elements 2114ms
+ × |rows| tests/snapshot.node.test.ts:206 should declare shadowrootdelegatesfocus on each link element's root of the fixture 2ms
+ × |rows| tests/snapshot.node.test.ts:225 should start each root of the fixture with its style elements 1ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 3554ms
+ ✓ |rows| tests/snapshot.node.test.ts:474 should hold, in the head of each page of the site, a rule that sets transition: none on every undefined element 2326ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 2745ms
+ × |rows| tests/snapshot.node.test.ts:474 should hold, in the head of each page of the fixture, a rule that sets transition: none on every undefined element 31ms
+ ✓ |rows| tests/snapshot.node.test.ts:501 should leave each page of the site, without what it adds, as Astro wrote it 3943ms
+ × |rows| tests/snapshot.node.test.ts:541 should leave each page of the fixture, without what it adds, as Astro wrote it 1ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 7085ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 6210ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, off, as upgraded 581ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, held, as upgraded 597ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, off, as upgraded 1479ms
+ ✓ |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, held, as upgraded 1635ms
+ Test Files  1 failed | 1 passed (2)
+      Tests  4 failed | 12 passed | 55 skipped (71)
+   Duration  150.86s (tests 93%, import 7%)
+distinct errors: Error: Test timed out in 1ms.
+
+== limits-firefox
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 4305ms
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 2221ms
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 3208ms
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 2987ms
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, off, as upgraded 1679ms
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, held, as upgraded 980ms
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, off, as upgraded 1001ms
+ ✓ |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, held, as upgraded 1071ms
+ Test Files  1 passed (1)
+      Tests  8 passed | 31 skipped (39)
+   Duration  127.95s (tests 92%, import 8%)
+distinct errors: 
+
+== limits-webkit
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 2350ms
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 2486ms
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 4275ms
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 4301ms
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, off, as upgraded 757ms
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, held, as upgraded 811ms
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, off, as upgraded 1055ms
+ ✓ |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, held, as upgraded 997ms
+ Test Files  1 passed (1)
+      Tests  8 passed | 31 skipped (39)
+   Duration  125.14s (tests 92%, import 8%)
+distinct errors: 
+
+== unlimited-chromium
+ × |rows| tests/snapshot.node.test.ts:206 should declare shadowrootdelegatesfocus on each link element's root of the site 7ms
+ × |rows| tests/snapshot.node.test.ts:225 should start each root of the site with its style elements 14ms
+ × |rows| tests/snapshot.node.test.ts:206 should declare shadowrootdelegatesfocus on each link element's root of the fixture 112ms
+ × |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 12ms
+ × |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 4ms
+ × |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 2ms
+ × |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 2ms
+ × |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, off, as upgraded 2ms
+ × |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, held, as upgraded 5ms
+ × |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, off, as upgraded 3ms
+ × |rows| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, held, as upgraded 2ms
+ × |rows| tests/snapshot.node.test.ts:225 should start each root of the fixture with its style elements 191ms
+ × |rows| tests/snapshot.node.test.ts:474 should hold, in the head of each page of the site, a rule that sets transition: none on every undefined element 35ms
+ × |rows| tests/snapshot.node.test.ts:474 should hold, in the head of each page of the fixture, a rule that sets transition: none on every undefined element 20ms
+ × |rows| tests/snapshot.node.test.ts:501 should leave each page of the site, without what it adds, as Astro wrote it 4778ms
+ × |rows| tests/snapshot.node.test.ts:541 should leave each page of the fixture, without what it adds, as Astro wrote it 2695ms
+ Test Files  2 failed (2)
+      Tests  16 failed | 55 skipped (71)
+   Duration  149.62s (tests 78%, import 20%, transform 2%)
+distinct errors: Error: Test timed out in 1ms.
+
+== unlimited-firefox
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 7ms
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 9ms
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 2ms
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 2ms
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, off, as upgraded 1ms
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, held, as upgraded 1ms
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, off, as upgraded 1ms
+ × |rows/firefox| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, held, as upgraded 1ms
+ Test Files  1 failed (1)
+      Tests  8 failed | 31 skipped (39)
+   Duration  134.73s (tests 56%, import 43%, transform 1%)
+distinct errors: Error: Test timed out in 1ms.
+
+== unlimited-webkit
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, off, as upgraded 7ms
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 599px, held, as upgraded 3ms
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, off, as upgraded 5ms
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/components/navigation-rail/ at 1280px, held, as upgraded 4ms
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, off, as upgraded 6ms
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 599px, held, as upgraded 8ms
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, off, as upgraded 9ms
+ × |rows/webkit| tests/rows/spec-page.node.test.ts:725 should draw the section's elements on /spec/ at 1280px, held, as upgraded 5ms
+ Test Files  1 failed (1)
+      Tests  8 failed | 31 skipped (39)
+   Duration  108.40s (import 81%, tests 17%, transform 1%, setup 1%)
+distinct errors: Error: Test timed out in 1ms.
+
+The comparison of each it() call's title, options and body between c71a1d9f7 and
+3b2ef0e34, probes/same.mjs.txt:
+
+packages/site/tests/snapshot.node.test.ts 19 19 titles and bodies equal: true
+  options - -> options `should declare shadowrootdelegatesfocus on each link element's root of ${ name }`
+  options - -> options `should start each root of ${ name } with its style elements`
+  options - -> options `should hold, in the head of each page of ${ name }, a rule that sets transition: none on 
+  options - -> SITE_PARSE_OPTIONS 'should leave each page of the site, without what it adds, as Astro wrote it'
+packages/site/tests/rows/spec-page.node.test.ts 22 22 titles and bodies equal: true
+  options - -> { timeout : 120_000 } `should draw the section's elements on /${ path } at ${ width }px, ${ state }, as upgraded

@@ -722,13 +722,17 @@ describe('SP16: no jump, no flash, no runtime', () => {
   for (const path of [`spec/${RAIL}/`, 'spec/']) {
     for (const width of [599, 1280]) {
       for (const state of ['off', 'held'] as const) {
-        it(`should draw the section's elements on /${path} at ${width}px, ${state}, as upgraded`, async () => {
-          await expect(compareSection(path, width, state)).resolves.toEqual({
-            animations: [],
-            boxes: [],
-            images: [],
-          });
-        });
+        it(
+          `should draw the section's elements on /${path} at ${width}px, ${state}, as upgraded`,
+          { timeout: 120_000 },
+          async () => {
+            await expect(compareSection(path, width, state)).resolves.toEqual({
+              animations: [],
+              boxes: [],
+              images: [],
+            });
+          },
+        );
       }
     }
   }

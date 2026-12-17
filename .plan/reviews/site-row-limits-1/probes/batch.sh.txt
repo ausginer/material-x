@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# The local runs of #837's feature proof. Run from packages/site at 3b2ef0e34.
+# $1 is the directory of the transcripts. "unlimited" removes the limits that the unit adds.
+set -u
+OUT="${1:?}"
+SNAP=tests/snapshot.node.test.ts
+SPEC=tests/rows/spec-page.node.test.ts
+ROWS="of the site|of the fixture|the section's elements"
+run() {
+  local name="${1:?}" engine="${2:?}"; shift 2
+  MX_TEST_ENGINES="$engine" aube exec vitest run -c vitest.config.ts --reporter=verbose "$@" >"$OUT/$name.log" 2>&1
+  echo "$name: exit $?"
+}
+restore() { git checkout -q HEAD -- "$SNAP" "$SPEC"; }
+trap restore EXIT
+run whole chromium "$SNAP" "$SPEC"
+run limits-chromium chromium "$SNAP" "$SPEC" -t "$ROWS" --testTimeout=1
+run limits-firefox firefox "$SPEC" -t "$ROWS" --testTimeout=1
+run limits-webkit webkit "$SPEC" -t "$ROWS" --testTimeout=1
+sed -i 's/^const SITE_PARSE_OPTIONS = { timeout: 120_000 };/const SITE_PARSE_OPTIONS = {};/' "$SNAP"
+sed -i '/^          { timeout: 120_000 },$/d' "$SPEC"
+git diff --stat
+run unlimited-chromium chromium "$SNAP" "$SPEC" -t "$ROWS" --testTimeout=1
+run unlimited-firefox firefox "$SPEC" -t "$ROWS" --testTimeout=1
+run unlimited-webkit webkit "$SPEC" -t "$ROWS" --testTimeout=1
+restore
+git status --short
