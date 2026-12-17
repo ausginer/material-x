@@ -1,0 +1,108 @@
+# The cases of a Tab that the page cancels, or that moves no focus, with the menu.ts of 066f3c98e and with two mutations of it.
+# ../probes/cancelled-tab.browser.test.ts.txt, copied into packages/material-x/tests/menu/ and run there. Its one row fails on purpose, to print.
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux. Read 2026-12-17 on material-x/menu-second-press-1
+# at 066f3c98e, one engine at a time.
+# Each reading is whether the menu is open, and where focus is: "before" the key, "afterTab", and "afterPress", a press on the menu's
+# button ("b"). "afterPress" is empty when the menu was closed already. "after" and "last" are two buttons outside the menu, in that order.
+
+# the unit
+## chromium
+  page cancels Tab, then moves focus out
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  page moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  document listener moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  page moves focus out and does not cancel Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"last"],"afterPress":[]}
+  page cancels Tab, no focus moved
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[false,"b"]}
+  Ctrl+Alt+Tab, not cancelled
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[false,"b"]}
+## firefox
+  page cancels Tab, then moves focus out
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  page moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  document listener moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  page moves focus out and does not cancel Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"last"],"afterPress":[]}
+  page cancels Tab, no focus moved
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[false,"b"]}
+  Ctrl+Alt+Tab, not cancelled
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[false,"b"]}
+## webkit
+  page cancels Tab, then moves focus out
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  page moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  document listener moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  page moves focus out and does not cancel Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"last"],"afterPress":[]}
+  page cancels Tab, no focus moved
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[false,"b"]}
+  Ctrl+Alt+Tab, not cancelled
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[false,"b"]}
+
+# The mutations, each with the rows of packages/material-x/tests/menu/menu.browser.test.ts that fail with it.
+#   no keyup listener        the listener that forgets the Tab removed
+#   a cancelled Tab counts   the close doesn't read defaultPrevented
+# An earlier form of the probe, with a row for each case, read all the cases in Chromium and the first alone in Firefox and WebKit.
+## the unit, chromium
+Tests  76 passed | 2 skipped (78)
+## the unit, firefox
+Tests  76 passed | 2 skipped (78)
+## the unit, webkit
+Tests  76 passed | 2 skipped (78)
+## no keyup listener, chromium
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+Tests  1 failed | 75 passed | 2 skipped (78)
+  page cancels Tab, then moves focus out
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  page moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  document listener moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+  page moves focus out and does not cancel Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"last"],"afterPress":[]}
+  page cancels Tab, no focus moved
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[false,"b"]}
+  Ctrl+Alt+Tab, not cancelled
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[true,"mx-menu-item"]}
+## no keyup listener, firefox
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+Tests  1 failed | 75 passed | 2 skipped (78)
+  page cancels Tab, then moves focus out
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+## no keyup listener, webkit
+× should close on a press on its button after a Tab with Ctrl and Alt, which moves no focus
+Tests  1 failed | 75 passed | 2 skipped (78)
+  page cancels Tab, then moves focus out
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"after"],"afterPress":[false,"b"]}
+## a cancelled Tab counts, chromium
+× should stay open when the page cancels Tab and moves focus out of it
+Tests  1 failed | 75 passed | 2 skipped (78)
+  page cancels Tab, then moves focus out
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"after"],"afterPress":[]}
+  page moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"after"],"afterPress":[]}
+  document listener moves focus out, then cancels Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"after"],"afterPress":[]}
+  page moves focus out and does not cancel Tab
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"last"],"afterPress":[]}
+  page cancels Tab, no focus moved
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[false,"b"]}
+  Ctrl+Alt+Tab, not cancelled
+    {"before":[true,"mx-menu-item"],"afterTab":[true,"mx-menu-item"],"afterPress":[false,"b"]}
+## a cancelled Tab counts, firefox
+× should stay open when the page cancels Tab and moves focus out of it
+Tests  1 failed | 75 passed | 2 skipped (78)
+  page cancels Tab, then moves focus out
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"after"],"afterPress":[]}
+## a cancelled Tab counts, webkit
+× should stay open when the page cancels Tab and moves focus out of it
+Tests  1 failed | 75 passed | 2 skipped (78)
+  page cancels Tab, then moves focus out
+    {"before":[true,"mx-menu-item"],"afterTab":[false,"after"],"afterPress":[]}

@@ -13,6 +13,8 @@ The [candidate](probes/candidate.patch.txt) is a change of `packages/material-x/
 - **`keyup` clears the note,** for a <kbd>Tab</kbd> that moved no focus. When <kbd>Tab</kbd> moves focus out of the menu, its `keyup` goes to the element that took focus, and `focusout` has already used the note.
 - **The `focusin` listener stays as it is.**
 
+**Dated 2026-12-17: the unit differs from the candidate in one thing.** It keeps the event of the <kbd>Tab</kbd> as the note, and before the close it reads whether the page cancelled that event. [`repo:RD-188`](../decisions/RD-188.md) has the ruling, and the [readings](checks/cancelled-tab.txt) ([probe](probes/cancelled-tab.browser.test.ts.txt)) have the cases.
+
 In the three engines, `focusout` comes in the same task as the `keydown` of <kbd>Tab</kbd>. The design doesn't depend on that.
 
 ## Readings

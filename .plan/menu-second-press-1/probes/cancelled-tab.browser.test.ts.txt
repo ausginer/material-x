@@ -1,0 +1,45 @@
+import { it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+import { AWAY, frameAndTask, isOpen, press } from './menu-opener.ts';
+
+type Page = { button: HTMLButtonElement; after: HTMLButtonElement; menu: HTMLElement };
+async function setup(): Promise<Page> {
+  document.body.innerHTML = `<div style="${AWAY}"><button id="b" popovertarget="m">Edit</button><button id="after">After</button><button id="last">Last</button></div><mx-menu id="m"><mx-menu-item>One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>`;
+  const q = (s: string) => document.querySelector(s) as any;
+  const page = { button: q('#b'), after: q('#after'), menu: q('#m') };
+  await press(page.button);
+  for (let i = 0; i < 3; i++) { page.menu.getAnimations().forEach((a: Animation) => a.finish()); await nextFrame(); }
+  return page;
+}
+const where = () => { const a = document.activeElement!; return a.id || a.localName; };
+
+type Case = [string, (p: Page) => EventTarget, (p: Page, e: Event) => void, string];
+const cases: Case[] = [
+  ['page cancels Tab, then moves focus out', (p) => p.menu, (p, e) => { e.preventDefault(); p.after.focus(); }, '{Tab}'],
+  ['page moves focus out, then cancels Tab', (p) => p.menu, (p, e) => { p.after.focus(); e.preventDefault(); }, '{Tab}'],
+  ['document listener moves focus out, then cancels Tab', () => document, (p, e) => { p.after.focus(); e.preventDefault(); }, '{Tab}'],
+  ['page moves focus out and does not cancel Tab', (p) => p.menu, (p) => { p.after.focus(); }, '{Tab}'],
+  ['page cancels Tab, no focus moved', (p) => p.menu, (_p, e) => { e.preventDefault(); }, '{Tab}'],
+  ['Ctrl+Alt+Tab, not cancelled', (p) => p.menu, () => {}, '{Control>}{Alt>}{Tab}{/Alt}{/Control}'],
+];
+const all: string[] = [];
+it('reads every case', { timeout: 60000 }, async () => {
+  for (const [name, target, act, keys] of cases) {
+    const page = await setup();
+    const before = [isOpen(page.menu), where()];
+    const ac = new AbortController();
+    let done = false;
+    target(page).addEventListener('keydown', (e) => { if ((e as KeyboardEvent).key === 'Tab' && !done) { done = true; act(page, e); } }, { signal: ac.signal });
+    await userEvent.keyboard(keys);
+    await frameAndTask();
+    const tab = [isOpen(page.menu), where()];
+    ac.abort();
+    const second: unknown[] = [];
+    if (tab[0]) { await press(page.button); second.push(isOpen(page.menu), where()); }
+    all.push('READ|' + server.browser + '|' + name + '|' + JSON.stringify({ before, afterTab: tab, afterPress: second }));
+  }
+  // Thrown, because the runner prints no console output of a passing row.
+  throw new Error('ALL ' + all.join(' ## '));
+});
