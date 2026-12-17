@@ -1,0 +1,16 @@
+Scratch copies of compare.ts at 67f141d1c, since removed.
+
+Base script (3b6e73927's compare.ts on the same src), each entry tried alone: 0 of 9 and 0 of 14 apply.
+  11 fail on their find text: the 10 at MOVE_SITE's old text, and the step-list entry.
+  12 fail on UNRESOLVED_IMPORT of '@ydinjs/macros/bind.js' in the copy.
+
+Head script: --prove --dry 9 applied, --floors --dry 14 applied. 23 of 23 patched bundles pass node --check, with 0 lines holding @bind.
+
+macros() kept, alias removed: --prove --dry exits 1 at the first entry, macro-unresolved.
+alias kept, macros() removed: --prove --dry 9 applied, --floors --dry 14 applied, exit 0.
+  The bundle of src holds 12 lines with @bind, and node --check gives a SyntaxError.
+  --prove --only '1 KB allocated' throws in the first page: ReferenceError: lab is not defined.
+neither, the package's own src: builds, 12 lines with @bind, the same SyntaxError.
+
+src at db64448d8 (the parent of #653's commit), bundled with both and with neither:
+  code and line placement are identical, apart from the temporary directory's name in comments.
