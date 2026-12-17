@@ -7,7 +7,14 @@ import files from '../files.json' with { type: 'json' };
 const ROOT = resolve(import.meta.dirname, '..');
 
 type ManifestExport = Readonly<{ kind: string; name: string }>;
+type ManifestAttribute = Readonly<{
+  name?: string;
+  type?: Readonly<{ text: string }>;
+  description?: string;
+}>;
 type ManifestDeclaration = Readonly<{
+  name: string;
+  attributes?: readonly ManifestAttribute[];
   tagName?: string;
   summary?: string;
   description?: string;
@@ -71,6 +78,34 @@ describe('custom-elements.json', () => {
     expect(elements.get('mx-link-card')?.description).toMatch(
       /^The card's native `<a>` is its box/u,
     );
+  });
+
+  it.each(['mx-text-field', 'mx-multiline-text-field'])(
+    'should list the inputmode attribute of %s by name, with its type and description (#747)',
+    (tag) => {
+      expect(
+        (elements.get(tag)?.attributes ?? [])
+          .filter(({ name }) => name === 'inputmode')
+          .map(({ type, description }) => ({ type: type?.text, description })),
+      ).toEqual([
+        {
+          type: '"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"',
+          description: 'Virtual keyboard hint.',
+        },
+      ]);
+    },
+  );
+
+  it('should name every attribute of every declaration (#747)', () => {
+    expect(
+      manifest.modules
+        .flatMap(({ declarations = [] }) => declarations)
+        .flatMap(({ name: declaration, attributes = [] }) =>
+          attributes
+            .filter(({ name }) => !name)
+            .map(({ description }) => ({ declaration, description })),
+        ),
+    ).toEqual([]);
   });
 
   it.each(files.runtime)(
