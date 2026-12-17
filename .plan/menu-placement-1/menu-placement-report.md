@@ -51,6 +51,17 @@ The two #768 rows of the select that pass in Firefox and WebKit are those at 300
 - **Witnesses:** each rule, removed or replaced alone, fails rows of its own in Chromium ([readings](checks/mutations.txt), and [those on the source as it is](checks/bound-rows.txt) of the height, the page's bound and `flip-inline`). The 1px of the largest height is the exception, and fails its rows in WebKit alone. The select has no largest height of its own any more, so its rows read the menu's. Without that height, a whole run of both files in WebKit fails 21 rows. They have #365's three rows of the menu, and four of its five of the select: the `End` row, the selected option, the `ArrowDown` with the pointer on an option, and the set position. The fifth, the `ArrowDown` with the pointer away, passes in WebKit on some runs, as above.
 - **No row reads the 20px of the largest width,** because the test runner hides scrollbars. The plan's [probe](probes/scrollbar.node.ts.txt) reads it.
 
+## The merge of `main` at `a71edd88c`
+
+`51838ae55` merges #806, with the commits before it on `main`. It conflicted in the two test files, where both sides added helpers or imports at one place. Both sides are kept, no row of either side changed, and no file under `src` conflicted.
+
+- **`menu.browser.test.ts`:** this unit's `wait` stands beside #806's `open` and `openByKey`.
+- **`select.browser.test.ts`:** the imports of `menu-place.ts` and `OPTION_LABEL` stand beside #806's `skipAltArrowInSafari` and its import of `TAB` and `SHIFT_TAB`. The local `TAB` is gone, as in #806. `itFailsInWebKit` and `itSkippedInWebKit` stay out, as #365 property 4 says.
+
+**None of this unit's rows has a cause that #806 repairs,** by a reading of their code and not in Safari. None sets an emulation, captures a picture, or presses Tab or an arrow with Alt. The menu's rows press a native button, and none expects focus on that button. The select's rows focus the select by script and open it with a key. The rows that resize the window do so through `page.viewport`, after which #806 fits Safari's window again.
+
+Both files pass after the merge, with 199 rows passed and 4 skipped in each of Chromium, Firefox and WebKit. The skipped rows are those of #769 with a condition on Firefox. **The rows have no reading in Safari.** The first scheduled run after the merge of #805 gives it.
+
 ## Size
 
 In Brotli bytes, from `just size`. Repeated builds of each state give the same numbers.
