@@ -4,16 +4,16 @@
 
 ## The eight points
 
-| Point | Cause or ruling | Contract | Size |
-| --- | --- | --- | --- |
-| 1. A component page's tabs jump to a heading | As `RD-172` decided it. The tabs now show one section in place | `RD-190` | Medium |
-| 2. _Not extended_ draws a label without room | The site's fault: the page offers a state in which `mx-fab` has no label | `RD-191` property 1 | Small |
-| 3. The page shows none of the FAB's directions | The playground animates, and nothing shows left or down | `RD-191` properties 2 and 3 | Small |
-| 4. `/spec/` has an empty area under its title | The card _For agents_ stretches the title's and the introduction's rows | The issue | Small |
-| 5. The logo is missing | The bar has plain text, and the site's icon is empty | `RD-192` | Small |
-| 6. The screen flashes between pages | Not View Transitions, which the site doesn't use. The first frame of the next page is incomplete | The issue | Small |
-| 7. Some tables scroll sideways | No cell of a token table may wrap | The issue | Small |
-| 8. The copy button shows nothing | The message is written about 1,600px above the window | The issue | Small |
+| Point | Issue | Cause or ruling | Contract | Size |
+| --- | --- | --- | --- | --- |
+| 1. A component page's tabs jump to a heading | #852 | As `RD-172` decided it. The tabs now show one section in place | `RD-190` | Medium |
+| 2. _Not extended_ draws a label without room | #848 | The site's fault: the page offers a state in which `mx-fab` has no label | `RD-191` property 1 | Small |
+| 3. The page shows none of the FAB's directions | #853 | The playground animates, and nothing shows left or down | `RD-191` properties 2 and 3 | Small |
+| 4. `/spec/` has an empty area under its title | #849 | The card _For agents_ stretches the title's and the introduction's rows | The issue | Small |
+| 5. The logo is missing | #854 | The bar has plain text, and the site's icon is empty | `RD-192` | Small |
+| 6. The screen flashes between pages | #855 | Not View Transitions, which the site doesn't use. The first frame of the next page is incomplete | The issue | Small |
+| 7. Some tables scroll sideways | #851 | No cell of a token table may wrap | The issue | Small |
+| 8. The copy button shows nothing | #850 | The message is written about 1,600px above the window | The issue | Small |
 
 ## Readings
 
@@ -45,11 +45,11 @@ These aren't properties, and the implementer may do it another way.
 
 Each unit has its branch and its pull request. The first continues on this branch, and the later ones start from `main` once it has merged, so that they have the decisions.
 
-1. **Small repairs:** points 2, 4 and 8. Nothing holds it. It touches `spec.styles.css` beside #839's lines, and whichever merges second takes the other in.
-2. **Tables:** point 7.
-3. **Tabs:** point 1. It comes after _Tables_, because both change `[name].astro` and `components.styles.css`.
-4. **Directions:** point 3. It follows _Small repairs_, whose entry field it extends.
-5. **Logo and first frame:** points 5 and 6, after #804, whose lines in `Page.astro` and `chrome.styles.css` they change. The cross-fade joins it if the owner wants it.
+1. **Small repairs:** points 2, 4 and 8 (#848, #849, #850). Nothing holds it. It touches `spec.styles.css` beside #839's lines, and whichever merges second takes the other in.
+2. **Tables:** point 7 (#851).
+3. **Tabs:** point 1 (#852). It comes after _Tables_, because both change `[name].astro` and `components.styles.css`.
+4. **Directions:** point 3 (#853). It follows _Small repairs_, whose entry field it extends.
+5. **Logo and first frame:** points 5 and 6 (#854, #855), after #804, whose lines in `Page.astro` and `chrome.styles.css` they change. The cross-fade joins it if the owner wants it.
 
 ## The open work on the site
 
@@ -67,4 +67,4 @@ Each unit has its branch and its pull request. The first continues on this branc
 
 ## The owner's question
 
-It is in the issue on point 6: whether the pages should also cross-fade. The recommendation is yes.
+It is Q1 of #855: whether the pages should also cross-fade. The recommendation is yes.
