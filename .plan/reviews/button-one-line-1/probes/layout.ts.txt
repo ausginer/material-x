@@ -1,0 +1,328 @@
+import { expect, it } from 'vitest';
+import '../../src/button-group/button-group.ts';
+import '../../src/button-group/connected-button-group.ts';
+import '../../src/button/button.ts';
+import '../../src/button/icon-button.ts';
+import '../../src/button/link-button.ts';
+import '../../src/button/link-icon-button.ts';
+import '../../src/button/split-button.ts';
+import '../../src/button/switch-button.ts';
+import '../../src/button/switch-icon-button.ts';
+import '../../src/icon/icon.ts';
+import '../../src/list/list-button-item.ts';
+import '../../src/list/list-item.ts';
+import '../../src/list/list-link-item.ts';
+import '../../src/list/list.ts';
+import { nextFrame, whenFontsReady } from '../browser.ts';
+
+/**
+ * Reads #294's properties over more cases than its rows have, and prints the
+ * number of cases and those that break a property. To run it, copy it into
+ * `packages/material-x/tests/button/` as a `.browser.test.ts` file.
+ */
+const SUBPIXEL = 0.5;
+const ICON = '<mx-icon slot="icon">check</mx-icon>';
+const BUTTONS = [
+  ['mx-button', 'impl'],
+  ['mx-link-button', 'impl'],
+  ['mx-switch-button', 'impl'],
+  ['mx-split-button', 'leading-impl'],
+] as const;
+const SIZES = ['xsmall', '', 'medium', 'large', 'xlarge'];
+const CONTAINERS: ReadonlyArray<readonly [string, string]> = [
+  ['block', ''],
+  ['row flex', 'display: flex'],
+  ['column flex', 'display: flex; flex-direction: column'],
+  ['grid', 'display: grid; grid-template-columns: minmax(0, 1fr)'],
+  [
+    'two grid tracks',
+    'display: grid; grid-template-columns: repeat(2, minmax(0, 1fr))',
+  ],
+  ['wrapping flex row', 'display: flex; flex-wrap: wrap'],
+];
+/** The container's, the element's and the part's declarations. */
+const STYLES: ReadonlyArray<readonly [string, string, string, string]> = [
+  ['nothing', '', '', ''],
+  ['container anywhere', 'overflow-wrap: anywhere', '', ''],
+  ['container break-all', 'word-break: break-all', '', ''],
+  ['container break-word', 'word-break: break-word', '', ''],
+  ['container line-break', 'line-break: anywhere', '', ''],
+  ['container pre-line', 'white-space: pre-line', '', ''],
+  ['element normal', '', 'white-space: normal', ''],
+  ['element pre-wrap', '', 'white-space: pre-wrap', ''],
+  ['element text-wrap', '', 'text-wrap: balance', ''],
+  ['element anywhere', '', 'overflow-wrap: anywhere', ''],
+  ['part anywhere', '', '', 'overflow-wrap: anywhere'],
+];
+
+const broken: string[] = [];
+const notes: string[] = [];
+let count = 0;
+
+function check(name: string, isRight: boolean, detail: unknown): void {
+  count++;
+
+  if (!isRight) {
+    broken.push(name + ' | ' + JSON.stringify(detail));
+  }
+}
+
+function boxOf(element: Element): DOMRect {
+  const lead = element.shadowRoot!.querySelector('.lead');
+
+  return (lead ?? element)
+    .shadowRoot!.querySelector('.host')!
+    .getBoundingClientRect();
+}
+
+/** The whole split button, or the button. */
+function wholeOf(element: Element): DOMRect {
+  return (
+    element.shadowRoot?.querySelector('.host') ?? element
+  ).getBoundingClientRect();
+}
+
+function read(element: Element): Readonly<{
+  lines: number;
+  isInside: boolean;
+  width: number;
+  height: number;
+}> {
+  const range = document.createRange();
+  range.selectNodeContents(element.lastChild!);
+  const label = range.getBoundingClientRect();
+  const box = boxOf(element);
+
+  return {
+    lines: new Set(
+      [...range.getClientRects()]
+        .filter(({ width }) => width > 0)
+        .map(({ top }) => Math.round(top)),
+    ).size,
+    isInside:
+      label.left >= box.left - SUBPIXEL &&
+      label.right <= box.right + SUBPIXEL &&
+      label.top >= box.top - SUBPIXEL &&
+      label.bottom <= box.bottom + SUBPIXEL,
+    width: box.width,
+    height: box.height,
+  };
+}
+
+async function mount(
+  html: string,
+  style: string,
+  direction = 'ltr',
+): Promise<HTMLElement> {
+  const frame = document.createElement('div');
+  frame.dir = direction;
+  frame.style.cssText = style;
+  frame.innerHTML = html;
+  document.body.append(frame);
+  await nextFrame();
+
+  return frame;
+}
+
+it('should print', async () => {
+  // The icon font has to be loaded before the first reading.
+  const first = await mount(ICON + 'A', '');
+  await whenFontsReady();
+  first.remove();
+
+  // Properties 1 and 2.
+  for (const [tag, part] of BUTTONS) {
+    for (const size of SIZES) {
+      for (const icon of ['', ICON]) {
+        const label = `${icon}A button of several words`;
+        const free = await mount(
+          `<${tag} size="${size}">${label}</${tag}>`,
+          'inline-size: 2000px',
+        );
+        const own = read(free.querySelector(tag)!);
+        free.remove();
+
+        for (const [container, display] of CONTAINERS) {
+          for (const [style, outer, element, inner] of STYLES) {
+            const frame = await mount(
+              `<style>${tag}::part(${part}) { ${inner} }</style><${tag} size="${size}" style="${element}">${label}</${tag}>`,
+              `inline-size: 80px; ${display}; ${outer}`,
+              container === 'block' ? 'rtl' : 'ltr',
+            );
+            const now = read(frame.querySelector(tag)!);
+            check(
+              [tag, size, icon && 'icon', container, style].join(' | '),
+              now.lines === 1 &&
+                now.isInside &&
+                Math.abs(now.width - own.width) < 0.1 &&
+                now.height === own.height,
+              { own, now },
+            );
+            frame.remove();
+          }
+        }
+      }
+    }
+  }
+
+  notes.push(`properties 1 and 2: ${count} cases`);
+
+  // Property 2, the groups.
+  for (const group of ['mx-button-group', 'mx-connected-button-group']) {
+    for (const size of SIZES) {
+      for (const [container, display] of CONTAINERS) {
+        const html = `<${group} size="${size}"><mx-button>In progress</mx-button><mx-switch-button>Not started</mx-switch-button><mx-link-button>All of them</mx-link-button></${group}>`;
+        const free = await mount(html, 'inline-size: 3000px');
+        const frame = await mount(html, `inline-size: 80px; ${display}`);
+        const own = [...free.firstElementChild!.children].map(read);
+        const now = [...frame.firstElementChild!.children].map(read);
+        const tops = [...frame.firstElementChild!.children].map(
+          (child) => boxOf(child).top,
+        );
+        check(
+          [group, size, container].join(' | '),
+          now.every(
+            ({ lines, isInside, width, height }, index) =>
+              lines === 1 &&
+              isInside &&
+              Math.abs(width - own[index]!.width) < 0.1 &&
+              height === own[index]!.height,
+          ) && new Set(tops).size === 1,
+          { own, now, tops },
+        );
+        free.remove();
+        frame.remove();
+      }
+    }
+  }
+
+  notes.push(`and the groups: ${count} cases`);
+
+  // Property 7.
+  for (const tag of [
+    'mx-icon-button',
+    'mx-link-icon-button',
+    'mx-switch-icon-button',
+  ]) {
+    for (const size of SIZES) {
+      for (const width of ['', 'wide', 'narrow']) {
+        const html = `<${tag} size="${size}" width="${width}"><mx-icon>check</mx-icon></${tag}>`;
+        const free = await mount(html, 'inline-size: 400px');
+        const own = boxOf(free.firstElementChild!);
+        free.remove();
+
+        for (const [container, display] of CONTAINERS) {
+          const frame = await mount(html, `inline-size: 10px; ${display}`);
+          const now = boxOf(frame.firstElementChild!);
+          check(
+            [tag, size, width, container].join(' | '),
+            now.width === own.width && now.height === own.height,
+            { own, now },
+          );
+          frame.remove();
+        }
+      }
+    }
+  }
+
+  notes.push(`and property 7: ${count} cases`);
+
+  // Property 5: the button is inside an item that is wide enough for the
+  // button, the leading child and the spaces, and no wider.
+  for (const item of [
+    'mx-list-item',
+    'mx-list-button-item',
+    'mx-list-link-item',
+  ]) {
+    for (const [tag] of BUTTONS) {
+      for (const slot of ['trail', 'actions']) {
+        for (const direction of ['ltr', 'rtl']) {
+          for (const lead of ['', '<mx-icon slot="lead">check</mx-icon>']) {
+            const html = `<mx-list><${item}>${lead}Label of words<${tag} slot="${slot}">A button of several words</${tag}></${item}></mx-list>`;
+            const free = await mount(html, 'inline-size: 1000px', direction);
+            const own = wholeOf(free.querySelector(tag)!).width;
+            const element = free.querySelector(item)!;
+            const outer = element.getBoundingClientRect();
+            const content = element
+              .shadowRoot!.querySelector('.content')!
+              .getBoundingClientRect();
+            // All that the item holds beside its label.
+            const needed = outer.width - content.width;
+            free.remove();
+
+            for (const width of [400, 300, needed + 1, needed - 10]) {
+              const frame = await mount(
+                html,
+                `inline-size: ${width}px`,
+                direction,
+              );
+              const button = wholeOf(frame.querySelector(tag)!);
+              const box = frame.querySelector(item)!.getBoundingClientRect();
+              const isInside =
+                button.left >= box.left - SUBPIXEL &&
+                button.right <= box.right + SUBPIXEL;
+              const { lines } = read(frame.querySelector(tag)!);
+              check(
+                [
+                  item,
+                  tag,
+                  slot,
+                  direction,
+                  lead && 'lead',
+                  width >= needed ? 'fits' : 'too narrow',
+                ].join(' | '),
+                lines === 1 &&
+                  Math.abs(button.width - own) < 0.1 &&
+                  (width < needed || isInside),
+                {
+                  own,
+                  width: button.width,
+                  lines,
+                  isInside,
+                  needed,
+                  item: width,
+                },
+              );
+              frame.remove();
+            }
+          }
+        }
+      }
+    }
+  }
+
+  notes.push(`and property 5: ${count} cases`);
+
+  // Property 4: the widths and heights of labels that fit, to compare with
+  // the sheets of main.
+  for (const [tag] of BUTTONS) {
+    for (const size of SIZES) {
+      const row: string[] = [];
+
+      for (const label of [
+        'Save',
+        '   Save the   file   ',
+        'Save <b>the</b> file',
+        `${ICON} Save all`,
+        'One<br>two',
+        'Save&nbsp;all',
+        '日本語のラベル',
+      ]) {
+        const frame = await mount(
+          `<${tag} size="${size}">${label}</${tag}>`,
+          'inline-size: 1000px',
+        );
+        const box = boxOf(frame.firstElementChild!);
+        row.push(`${box.width.toFixed(3)}x${box.height}`);
+        frame.remove();
+      }
+
+      notes.push(`fits | ${tag} | ${size || 'small'} | ${row.join(' ')}`);
+    }
+  }
+
+  // The console is silent in a passing row, so the row fails with the readings.
+  expect.fail(
+    `\nREAD>>\n${[...notes, `broken: ${broken.length}`, ...broken.slice(0, 60)].join('\n')}\n<<READ`,
+  );
+}, 600_000);
