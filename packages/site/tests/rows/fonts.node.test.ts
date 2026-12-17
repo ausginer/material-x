@@ -635,12 +635,13 @@ describe('FN5: a font that fails', () => {
         await page.waitForFunction(() => window.__fontFrames!.at(-1)?.isDrawn);
         await page.waitForTimeout(1500);
 
-        const { at } = (await readFrames(page)).find(({ isDrawn }) => isDrawn)!;
-
-        expect(at).toBeGreaterThan(1200);
         await expect(
           page.evaluate(() => window.__findMoves!()),
         ).resolves.toEqual([]);
+
+        const { at } = (await readFrames(page)).find(({ isDrawn }) => isDrawn)!;
+
+        expect(at).toBeGreaterThan(1200);
       },
     );
   });
@@ -648,7 +649,7 @@ describe('FN5: a font that fails', () => {
 
 describe('FN6: an icon that the font lacks', () => {
   it('should fail the build, naming the icon and the recipe', () => {
-    expect(inject('iconFailOutput')).toContain(
+    expect(inject('iconFailOutput') ?? '').toContain(
       "The icon font doesn't hold sailing: run `just fonts` in packages/site",
     );
   });
