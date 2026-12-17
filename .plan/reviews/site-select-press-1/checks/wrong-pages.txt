@@ -1,0 +1,96 @@
+# probes/wrong-pages.ts.txt, 2026-12-17, on b726f038c, one engine at a time.
+# The four wrong pages are meant to fail, and zz-wrong-right, the control, to
+# pass. CG4's row does
+# not read the choice, so it passes in zz-wrong-ignored, and CC14's row does not
+# read the icons, so it passes in zz-wrong-icon.
+
+## chromium
+
+ ❯ |rows| tests/rows/zz-wrong-covered.node.test.ts (109 tests | 2 failed | 107 skipped) 60929ms
+     × should keep the state of each press in /components/menus/'s playground, in its code and in its controls 30004ms
+     × should name every icon in each page's font request, on load, after each choice and after each press on an instance 30631ms
+ ❯ |rows| tests/rows/zz-wrong-icon.node.test.ts (109 tests | 1 failed | 107 skipped) 1760ms
+     × should name every icon in each page's font request, on load, after each choice and after each press on an instance 837ms
+ ❯ |rows| tests/rows/zz-wrong-ignored.node.test.ts (109 tests | 1 failed | 107 skipped) 1938ms
+     × should keep the state of each press in /components/menus/'s playground, in its code and in its controls 780ms
+ ❯ |rows| tests/rows/zz-wrong-outside.node.test.ts (109 tests | 2 failed | 107 skipped) 60719ms
+     × should keep the state of each press in /components/menus/'s playground, in its code and in its controls 30003ms
+     × should name every icon in each page's font request, on load, after each choice and after each press on an instance 30563ms
+ FAIL  |rows| tests/rows/zz-wrong-covered.node.test.ts:2038 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+Error: Test timed out in 30000ms.
+ FAIL  |rows| tests/rows/zz-wrong-covered.node.test.ts:2541 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+ FAIL  |rows| tests/rows/zz-wrong-icon.node.test.ts:2541 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+AssertionError: components/menus/: expected [ 'zz_unrequested' ] to deeply equal []
+ FAIL  |rows| tests/rows/zz-wrong-ignored.node.test.ts:2038 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows| tests/rows/zz-wrong-outside.node.test.ts:2038 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+Error: Test timed out in 30000ms.
+ FAIL  |rows| tests/rows/zz-wrong-outside.node.test.ts:2541 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+      Tests  6 failed | 4 passed | 535 skipped (545)
+   Duration  242.76s (tests 95%, import 5%)
+
+## firefox
+
+ ❯ |rows/firefox| tests/rows/zz-wrong-covered.node.test.ts (109 tests | 2 failed | 107 skipped) 61228ms
+     × should keep the state of each press in /components/menus/'s playground, in its code and in its controls 30006ms
+     × should name every icon in each page's font request, on load, after each choice and after each press on an instance 30742ms
+ ❯ |rows/firefox| tests/rows/zz-wrong-icon.node.test.ts (109 tests | 1 failed | 107 skipped) 3761ms
+     × should name every icon in each page's font request, on load, after each choice and after each press on an instance 1168ms
+ ❯ |rows/firefox| tests/rows/zz-wrong-ignored.node.test.ts (109 tests | 1 failed | 107 skipped) 3880ms
+     × should keep the state of each press in /components/menus/'s playground, in its code and in its controls 1966ms
+ ❯ |rows/firefox| tests/rows/zz-wrong-outside.node.test.ts (109 tests | 2 failed | 107 skipped) 61349ms
+     × should keep the state of each press in /components/menus/'s playground, in its code and in its controls 30007ms
+     × should name every icon in each page's font request, on load, after each choice and after each press on an instance 30842ms
+ FAIL  |rows/firefox| tests/rows/zz-wrong-covered.node.test.ts:2038 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+Error: Test timed out in 30000ms.
+ FAIL  |rows/firefox| tests/rows/zz-wrong-covered.node.test.ts:2541 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+ FAIL  |rows/firefox| tests/rows/zz-wrong-icon.node.test.ts:2541 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+AssertionError: components/menus/: expected [ 'zz_unrequested' ] to deeply equal []
+ FAIL  |rows/firefox| tests/rows/zz-wrong-ignored.node.test.ts:2038 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows/firefox| tests/rows/zz-wrong-outside.node.test.ts:2038 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+Error: Test timed out in 30000ms.
+ FAIL  |rows/firefox| tests/rows/zz-wrong-outside.node.test.ts:2541 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+      Tests  6 failed | 4 passed | 535 skipped (545)
+   Duration  231.33s (tests 96%, import 4%)
+
+## webkit
+
+ ❯ |rows/webkit| tests/rows/zz-wrong-covered.node.test.ts (109 tests | 2 failed | 107 skipped) 61142ms
+     × should keep the state of each press in /components/menus/'s playground, in its code and in its controls 30003ms
+     × should name every icon in each page's font request, on load, after each choice and after each press on an instance 30975ms
+ ❯ |rows/webkit| tests/rows/zz-wrong-icon.node.test.ts (109 tests | 1 failed | 107 skipped) 6033ms
+     × should name every icon in each page's font request, on load, after each choice and after each press on an instance 3268ms
+ ❯ |rows/webkit| tests/rows/zz-wrong-ignored.node.test.ts (109 tests | 1 failed | 107 skipped) 5584ms
+     × should keep the state of each press in /components/menus/'s playground, in its code and in its controls 2194ms
+ ❯ |rows/webkit| tests/rows/zz-wrong-outside.node.test.ts (109 tests | 2 failed | 107 skipped) 61084ms
+     × should keep the state of each press in /components/menus/'s playground, in its code and in its controls 30003ms
+     × should name every icon in each page's font request, on load, after each choice and after each press on an instance 30938ms
+ FAIL  |rows/webkit| tests/rows/zz-wrong-covered.node.test.ts:2038 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+Error: Test timed out in 30000ms.
+ FAIL  |rows/webkit| tests/rows/zz-wrong-covered.node.test.ts:2541 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+ FAIL  |rows/webkit| tests/rows/zz-wrong-icon.node.test.ts:2541 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+AssertionError: components/menus/: expected [ 'zz_unrequested' ] to deeply equal []
+ FAIL  |rows/webkit| tests/rows/zz-wrong-ignored.node.test.ts:2038 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+AssertionError: press 1: expected { …(3) } to deeply equal { …(3) }
+ FAIL  |rows/webkit| tests/rows/zz-wrong-outside.node.test.ts:2038 > CC14: the instance's state > should keep the state of each press in /components/menus/'s playground, in its code and in its controls
+Error: Test timed out in 30000ms.
+ FAIL  |rows/webkit| tests/rows/zz-wrong-outside.node.test.ts:2541 > CG4: every icon > should name every icon in each page's font request, on load, after each choice and after each press on an instance
+TimeoutError: locator.click: Timeout 30000ms exceeded.
+      Tests  6 failed | 4 passed | 535 skipped (545)
+   Duration  233.44s (tests 95%, import 5%)
+
+## The whole file, unmutated, Chromium
+
+RUN  v5.1.0 /workspaces/worktrees/h/packages/site
+
+
+ Test Files  1 passed (1)
+      Tests  109 passed (109)
+   Start at  11:52:32
+   Duration  213.96s (tests 99%, import 1%)
