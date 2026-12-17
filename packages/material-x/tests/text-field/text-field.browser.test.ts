@@ -1273,6 +1273,89 @@ describe.each(
     );
   }, 120_000);
 
+  describe('parts', () => {
+    const TEXTS = { support: 'Supporting text', counter: '0/100' };
+
+    /** Adds a page's rule for a part of the field. */
+    function stylePart(part: string, declaration: string): void {
+      const style = document.createElement('style');
+      style.textContent = `${tag}::part(${part}) { ${declaration} }`;
+      document.body.append(style);
+    }
+
+    it('should have the box of the supporting text start, and the box of the counter end, at the edges of the field', async () => {
+      const field = await renderField({ texts: TEXTS });
+      const box = field.getBoundingClientRect();
+      const support = getShadowElement(field, '[part=support]');
+      const counter = getShadowElement(field, '[part=counter]');
+
+      expectClose(
+        [
+          support.getBoundingClientRect().left - box.left,
+          box.right - counter.getBoundingClientRect().right,
+        ],
+        [0, 0],
+      );
+    });
+
+    it.each([0, 40])(
+      "should start the supporting text at a page's inline-start padding of %ipx on its part",
+      async (padding) => {
+        stylePart('support', `padding-inline-start: ${padding}px`);
+        const field = await renderField({ texts: TEXTS });
+
+        expect(
+          getSlotted(field, 'support').left -
+            field.getBoundingClientRect().left,
+        ).toBeCloseTo(padding, 1);
+      },
+    );
+
+    it.each([0, 40])(
+      "should end the counter at a page's inline-end padding of %ipx on its part",
+      async (padding) => {
+        stylePart('counter', `padding-inline-end: ${padding}px`);
+        const field = await renderField({ texts: TEXTS });
+
+        expect(
+          field.getBoundingClientRect().right -
+            getSlotted(field, 'counter').right,
+        ).toBeCloseTo(padding, 1);
+      },
+    );
+
+    it('should keep the counter in place when a page hides the supporting text', async () => {
+      const field = await renderField({ texts: TEXTS });
+      const place = readText(field, 'counter');
+
+      stylePart('support', 'display: none');
+      await nextPaint();
+
+      expectClose(readText(field, 'counter'), place);
+    });
+
+    it('should keep the padding after a long supporting text when a page hides the counter', async () => {
+      const { values } = await commands.resolveTokenContract({
+        contract: 'text-field.default',
+        state: 'default',
+        tokens: ['supporting-text.padding-inline'],
+      });
+      stylePart('counter', 'display: none');
+      const field = await renderField({
+        texts: {
+          support: 'Use the address that you gave us in your first letter',
+          counter: '0/100',
+        },
+      });
+      const support = getShadowElement(field, '[part=support]');
+
+      expect(
+        field.getBoundingClientRect().right -
+          support.getBoundingClientRect().right,
+      ).toBeCloseTo(pixels(values['supporting-text.padding-inline']!), 1);
+    }, 120_000);
+  });
+
   it.runIf(variant === 'outlined')(
     'should have room for the label at rest beside a leading icon and a supporting text when its content gives its width',
     async () => {

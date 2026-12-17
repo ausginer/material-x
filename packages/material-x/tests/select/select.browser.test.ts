@@ -1799,6 +1799,35 @@ describe.each(['filled', 'outlined'])(
       );
     });
 
+    it('should have the box of the supporting text reach both edges of the select', async () => {
+      const select = createSupported({ support: 'Supporting text' });
+      await nextPaint();
+
+      const box = select.getBoundingClientRect();
+      const part = select
+        .shadowRoot!.querySelector('[part=support]')!
+        .getBoundingClientRect();
+
+      expect(part.left - box.left).toBeCloseTo(0, 1);
+      expect(box.right - part.right).toBeCloseTo(0, 1);
+    });
+
+    it.each([0, 40])(
+      "should start the supporting text at a page's inline-start padding of %ipx on its part",
+      async (padding) => {
+        const style = document.createElement('style');
+        style.textContent = `mx-select::part(support) { padding-inline-start: ${padding}px }`;
+        document.body.append(style);
+        const select = createSupported({ support: 'Supporting text' });
+        await nextPaint();
+
+        expect(
+          getSlotted(select, 'support').left -
+            select.getBoundingClientRect().left,
+        ).toBeCloseTo(padding, 1);
+      },
+    );
+
     it.runIf(variant === 'outlined')(
       'should have room for the label at rest beside a leading icon and a supporting text when its content gives its width',
       async () => {

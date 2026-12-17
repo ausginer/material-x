@@ -438,11 +438,30 @@ slot:has-slotted {
   letter-spacing: var(--_supporting-text-tracking);
 }
 
+/*
+ * The outer columns are the row's inline padding. The part at each edge spans
+ * its column and has that padding itself, so a page's padding on the part is
+ * the whole distance from the edge. A part that a page hides leaves the column,
+ * and the other part's text stays in place.
+ */
 .texts {
   grid-area: s;
   display: none;
-  grid-template-columns: auto auto;
-  padding-inline: var(--_supporting-text-padding-inline);
+  grid-template-columns:
+    var(--_supporting-text-padding-inline)
+    auto
+    auto
+    var(--_supporting-text-padding-inline);
+
+  .support {
+    grid-column: 1 / span 2;
+    padding-inline-start: var(--_supporting-text-padding-inline);
+  }
+
+  .counter {
+    grid-column: 3 / span 2;
+    padding-inline-end: var(--_supporting-text-padding-inline);
+  }
 }
 
 .counter :has-slotted {
