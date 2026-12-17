@@ -1,0 +1,20 @@
+const W='/workspaces/worktrees/b/packages/site';
+const { serveSite } = await import(W+'/tests/support/serve.ts');
+const { DIST, launchBrowser, openPage, waitForFonts } = await import(W+'/tests/support/site.ts');
+const browser = await launchBrowser(); const server = await serveSite(DIST);
+const OLD='.home{grid-template-rows:none!important}.home>*{grid-row:auto!important}.home>.home-eyebrow,.home>h1{order:-2}.home>.home-shapes{order:-1;block-size:112px!important}';
+const read=(page)=>page.evaluate(()=>[...document.querySelectorAll('main, main *, footer')].map(e=>{const r=e.getBoundingClientRect();return [e.localName,e.className,r.x,r.y,r.width,r.height].join()}));
+for (const width of [320,360,599]) {
+  const page=await openPage(browser,{viewport:{width,height:900}});
+  await page.goto(server.url); await waitForFonts(page); await page.waitForTimeout(800);
+  const a=await read(page); await page.addStyleTag({content:OLD}); await page.waitForTimeout(100); const b=await read(page);
+  console.log('layout',width,a.length,'differ from the order form:',a.filter((l,i)=>l!==b[i]).length); await page.context().close();
+}
+for (const form of ['rows','order']) for (const width of [320,360,412,599,1280]) {
+  const page=await openPage(browser,{viewport:{width,height:900}});
+  await page.route('**/*', async (r)=>{ if(!r.request().url().startsWith(server.url)) await new Promise(f=>setTimeout(f,400)); await r.continue().catch(()=>{}); });
+  await page.addInitScript(()=>{const seen=[];window.__b=seen;const read=()=>{const t=JSON.stringify(['.home > h1','.home-hero','.home > .code-card','.recolour'].map(s=>{const e=document.querySelector(s);return e&&Math.round(e.getBoundingClientRect().top)}).concat([...document.fonts].filter(f=>f.status==='loaded').length));if(seen.at(-1)!==t)seen.push(t);requestAnimationFrame(read)};requestAnimationFrame(read)});
+  if(form==='order') await page.addInitScript((css)=>{const s=document.createElement('style');s.textContent='@media (width<600px){'+css+'}';document.documentElement.append(s)},OLD); await page.goto(server.url).catch(e=>console.log(String(e))); await page.waitForTimeout(1500);
+  console.log('fonts',form,width, (await page.evaluate(()=>window.__b)).join(' -> ')); await page.context().close();
+}
+await browser.close(); await server.close();

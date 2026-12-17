@@ -1,0 +1,319 @@
+# 95aaec64e, in Chromium ("rows"), Firefox and WebKit, three engines in one run of vitest.
+# Section 1: MX_TEST_ENGINES=chromium,firefox,webkit node .plan/site-home-1/checks/witnesses.ts '^(PK12|HM8|HM9|SR1|SR2)'
+# In WebKit, HM9's results here aren't evidence: its rows also run out of time without a mutation
+# (recheck-2-webkit.txt). Section 2 repeats them.
+== HM8: the check of the eight tiles' availability removed
+exit 1; Tests  3 failed | 18 passed | 1693 skipped (1714)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:732 > HM8: the tiles > should fail the build of a component that isn't available, naming it
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:732 > HM8: the tiles > should fail the build of a component that isn't available, naming it
+FAIL  |rows| tests/rows/home.node.test.ts:732 > HM8: the tiles > should fail the build of a component that isn't available, naming it
+== HM8: two of the eight in the other order
+exit 1; Tests  6 failed | 15 passed | 1693 skipped (1714)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:653 > HM8: the tiles > should have the eight components in order, between the map and Open the map
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:669 > HM8: the tiles > should draw each component's tile of /components/
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:653 > HM8: the tiles > should have the eight components in order, between the map and Open the map
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:669 > HM8: the tiles > should draw each component's tile of /components/
+FAIL  |rows| tests/rows/home.node.test.ts:653 > HM8: the tiles > should have the eight components in order, between the map and Open the map
+FAIL  |rows| tests/rows/home.node.test.ts:669 > HM8: the tiles > should draw each component's tile of /components/
+== HM8: the tiles in as many columns as the width holds, as /components/ has them
+exit 1; Tests  6 failed | 15 passed | 1693 skipped (1714)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 840px
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 4 in a row, and draw each preview whole at 1280px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 840px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 4 in a row, and draw each preview whole at 1280px
+FAIL  |rows| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 840px
+FAIL  |rows| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 4 in a row, and draw each preview whole at 1280px
+== HM8 and CP6: a preview's area lower than what it holds
+exit 1; Tests  24 failed | 9 passed | 1681 skipped (1714)
+FAIL  |rows/firefox| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+FAIL  |rows/firefox| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+FAIL  |rows/firefox| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows/firefox| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 1 in a row, and draw each preview whole at 320px
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 599px
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 840px
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 4 in a row, and draw each preview whole at 1280px
+FAIL  |rows/webkit| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+FAIL  |rows/webkit| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+FAIL  |rows/webkit| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows/webkit| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 1 in a row, and draw each preview whole at 320px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 4 in a row, and draw each preview whole at 1280px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 599px
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 360px
+FAIL  |rows| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 599px
+FAIL  |rows| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 840px
+FAIL  |rows| tests/rows/components.node.test.ts:544 > CP6: whole previews > should draw each tile in its column and each preview whole at 1280px
+FAIL  |rows| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 1 in a row, and draw each preview whole at 320px
+FAIL  |rows| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 599px
+FAIL  |rows| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 2 in a row, and draw each preview whole at 840px
+FAIL  |rows| tests/rows/home.node.test.ts:705 > HM8: the tiles > should fill each row of tiles, 4 in a row, and draw each preview whole at 1280px
+== HM9: the picker's module imported at the top of Home's entry
+exit 1; Tests  9 failed | 1705 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1635 > HM9: the recolour bar loads nothing before its first pick > should request neither with a stored theme
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1635 > HM9: the recolour bar loads nothing before its first pick > should request neither with a stored theme
+FAIL  |rows| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+FAIL  |rows| tests/rows/picker.node.test.ts:1635 > HM9: the recolour bar loads nothing before its first pick > should request neither with a stored theme
+== PK12: the stored selection shown by the entry, not at the first frame
+exit 1; Tests  36 failed | 6 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1057 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1206 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1231 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1273 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1569 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1057 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1206 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1231 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1273 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1569 > PK12: Home's bar > should draw the check on the selected swatch alone
+FAIL  |rows| tests/rows/picker.node.test.ts:1057 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1206 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1231 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1273 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1569 > PK12: Home's bar > should draw the check on the selected swatch alone
+== PK12: the bar's controls displayed before the script after them has run
+exit 1; Tests  5 failed | 37 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1231 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1273 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1231 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1231 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while the page arrives in parts
+FAIL  |rows| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== PK12: the bar's script without its write of the marker attribute
+exit 1; Tests  3 failed | 39 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1206 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1206 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1206 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+== PK12: the bar's switch not bound to the scheme choice
+exit 1; Tests  12 failed | 30 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1057 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1080 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1057 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1080 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1057 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1080 > PK12: Home's bar > should show a change in the popover in the bar
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+== PK12: the module that binds the bar's controls showing the starting selection for two frames
+exit 1; Tests  17 failed | 25 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1206 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1273 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1273 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1206 > PK12: Home's bar > should show a stored theme's selection and the dark scheme before its elements are defined, as it draws them once defined
+FAIL  |rows| tests/rows/picker.node.test.ts:1273 > PK12: Home's bar > should show them in each frame that draws a control, with no transition, while its elements upgrade
+FAIL  |rows| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+== PK12: the module that binds the bar's controls not reading the pressed seed
+exit 1; Tests  3 failed | 39 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== PK12: the pressed seed shown, but the picker not loaded for it
+exit 1; Tests  3 failed | 39 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== PK12: the state that the browser restores to the bar's radios let through
+exit 1; Tests  5 failed | 37 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+== PK12: the bar's inline script reading the stored theme
+exit 1; Tests  6 failed | 36 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+== PK12: the modules reading the stored theme
+exit 1; Tests  6 failed | 36 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+== PK12: a checked seed taken for a pick when it differs from the stored one
+exit 1; Tests  6 failed | 36 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+== PK12: the bar's inline script reading the stored light or dark choice
+exit 1; Tests  6 failed | 36 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+== PK12: each change in the bar loading the picker, the Dark switch's included
+exit 1; Tests  6 failed | 36 passed | 1672 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with no stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+== HM9: each change in the bar loading the picker, the Dark switch's included
+exit 1; Tests  6 failed | 3 passed | 1705 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+FAIL  |rows| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+== HM9: the picker loaded by the pick of a seed alone
+exit 1; Tests  4 failed | 5 passed | 1705 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+FAIL  |rows| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+== HM9: a stored seed that the inline script marks taken for a pick
+exit 1; Tests  4 failed | 5 passed | 1705 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1635 > HM9: the recolour bar loads nothing before its first pick > should request neither with a stored theme
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1635 > HM9: the recolour bar loads nothing before its first pick > should request neither with a stored theme
+FAIL  |rows| tests/rows/picker.node.test.ts:1635 > HM9: the recolour bar loads nothing before its first pick > should request neither with a stored theme
+== SR1: the teaser's issue links drawn by a script
+exit 1; Tests  3 failed | 3 passed | 1708 skipped (1714)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:1037 > SR1: links before the script > should have Home's links with scripts disabled
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:1037 > SR1: links before the script > should have Home's links with scripts disabled
+FAIL  |rows| tests/rows/home.node.test.ts:1037 > SR1: links before the script > should have Home's links with scripts disabled
+== SR2: Get started's code card left out of the snapshot
+exit 1; Tests  12 failed | 12 passed | 1690 skipped (1714)
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+FAIL  |rows/firefox| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+FAIL  |rows/webkit| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, off, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 599px, held, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, off, as upgraded
+FAIL  |rows| tests/rows/home.node.test.ts:1105 > SR2: no jump, no flash > should draw the elements on /get-started/ at 1280px, held, as upgraded
+
+# Section 2: HM9's four in WebKit alone, with the errors printed, and nothing else of this review's running.
+# In the last one, the row that times out isn't the mutation's: "with a stored theme" is, and it fails on its assertion.
+== HM9: the picker's module imported at the top of Home's entry
+exit 1; Tests  3 failed | 556 skipped (559)
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+AssertionError: expected 1 to be +0 // Object.is equality
+❯ tests/rows/picker.node.test.ts:1607:30
+❯ tests/rows/picker.node.test.ts:1631:7
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1635 > HM9: the recolour bar loads nothing before its first pick > should request neither with a stored theme
+AssertionError: expected [ '_astro/picker.D3dS7AZH.js' ] to deeply equal []
+❯ tests/rows/picker.node.test.ts:1647:67
+❯ tests/rows/picker.node.test.ts:1638:5
+== HM9: each change in the bar loading the picker, the Dark switch's included
+exit 1; Tests  2 failed | 1 passed | 556 skipped (559)
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+AssertionError: expected 2 to be +0 // Object.is equality
+❯ tests/rows/picker.node.test.ts:1616:30
+❯ tests/rows/picker.node.test.ts:1631:7
+== HM9: the picker loaded by the pick of a seed alone
+exit 1; Tests  1 failed | 2 passed | 556 skipped (559)
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+AssertionError: expected { Object (primary, surface-tint, ...) } to deeply equal { primary: 'rgb(138, 220, 0)', …(48) }
+❯ tests/rows/picker.node.test.ts:1621:10
+❯ tests/rows/picker.node.test.ts:1631:7
+❯ tests/rows/picker.node.test.ts:1619:7
+== HM9: a stored seed that the inline script marks taken for a pick
+exit 1; Tests  2 failed | 1 passed | 556 skipped (559)
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+Error: Test timed out in 30000ms.
+❯ tests/rows/picker.node.test.ts:1630:5
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1635 > HM9: the recolour bar loads nothing before its first pick > should request neither with a stored theme
+AssertionError: expected [ '_astro/picker.CZHWALU_.js', …(1) ] to deeply equal []
+❯ tests/rows/picker.node.test.ts:1647:67
+❯ tests/rows/picker.node.test.ts:1638:5
+
+# Section 3: the review's own, recheck-2-mutations.ts, in the three engines.
+== R10 (recheck 2): the pressed seed taken with the starting variant
+exit 1; Tests  3 failed | 48 passed | 1663 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+== R11 (recheck 2): the picker takes the stored theme over the bar's first pick
+exit 1; Tests  27 failed | 24 passed | 1663 skipped (1714)
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1057 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/firefox| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1057 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows/webkit| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+FAIL  |rows| tests/rows/picker.node.test.ts:1057 > PK12: Home's bar > should show a change in the bar in the popover and in the page's colours
+FAIL  |rows| tests/rows/picker.node.test.ts:1299 > PK12: Home's bar > should take a seed pressed before its elements upgrade as a pick, and mark no other from the press on
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a step back when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when another seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1421 > PK12: Home's bar > should mark the page's seed alone after a reload when the starting seed was picked elsewhere, and pick the earlier one with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1564 > PK12: Home's bar > should show the page's selection and scheme when another tab stores its own while Home loads with a stored theme, keep the theme on a press on Dark, and pick that tab's seed with one press
+FAIL  |rows| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a seed
+FAIL  |rows| tests/rows/picker.node.test.ts:1630 > HM9: the recolour bar loads nothing before its first pick > should request neither the picker's script nor the schemes on load and on a press on Dark, and then both on the first pick, of a variant
+== R12 (recheck 2): four columns from 700px, with tiles under 200px
+exit 0; Tests  21 passed | 1693 skipped (1714)
+== R13 (recheck 2): Home's entry without the element of the slider's preview
+exit 1; Tests  no tests
+# The site's build fails, so each file of each engine is listed as failed. The list is left out here.

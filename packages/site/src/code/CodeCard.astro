@@ -1,0 +1,61 @@
+---
+/**
+ * The site's code card (`repo:RD-173` property 4): one snippet, or a tab
+ * for each, with one copy button. The first tab is selected in the HTML, so
+ * its panel shows before any script. A snippet with markup is also rendered,
+ * from the same text, in the card's _Renders_ well.
+ */
+import '../styles/code-card.styles.css';
+import { snippetText, type Snippet } from './snippets.ts';
+
+type Props = {
+  /** What the tabs choose, which names them. A card with one snippet has none. */
+  label?: string;
+  snippets: readonly Snippet[];
+};
+
+const { label, snippets } = Astro.props;
+const rendered = snippets.find(({ markup }) => markup !== undefined);
+---
+
+<div class="code-card">
+  {snippets.length > 1 ? (
+    <mx-tabs layout="scrollable" aria-label={label}>
+      {/* The spaces keep the words of one tab or panel from the next one's, */}
+      {/* which the search index would otherwise join. */}
+      {snippets.map((snippet, index) => (
+        <>
+          <mx-tab selected={index === 0 ? '' : undefined}>
+            {snippet.label}
+          </mx-tab>{' '}
+        </>
+      ))}
+      {snippets.map((snippet) => (
+        <>
+          <mx-tab-panel slot="panel">
+            <pre tabindex="0"><code>{snippetText(snippet)}</code></pre>
+          </mx-tab-panel>{' '}
+        </>
+      ))}
+    </mx-tabs>
+  ) : (
+    <>
+      <p class="code-label">{snippets[0]!.label}</p>
+      <pre tabindex="0"><code>{snippetText(snippets[0]!)}</code></pre>
+    </>
+  )}
+  <p class="code-status" role="status"></p>
+  <div class="code-actions">
+    <mx-icon-button class="code-copy" color="standard" aria-label="Copy code">
+      <mx-icon>content_copy</mx-icon>
+    </mx-icon-button>
+  </div>
+  {rendered && (
+    <div class="code-renders">
+      <span>Renders</span>
+      <div class="code-well">
+        <Fragment set:html={rendered.markup} />
+      </div>
+    </div>
+  )}
+</div>

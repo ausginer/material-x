@@ -510,12 +510,12 @@ describe('PL-7: the serialization', () => {
     },
   );
 
-  // The site's 85 pages, 79 of them the spec copy's, take longer to serialize
-  // than a row's default 30 s.
+  // The site's pages take longer to serialize than a row's default 30 s, and
+  // more than twice as long beside the other rows as alone.
   it(
     'should serialize the site to the same bytes a second time',
     {
-      timeout: 120_000,
+      timeout: 240_000,
     },
     async () => {
       const again = await serializePages(SITE_ASTRO, SITE_BASE);
@@ -527,7 +527,7 @@ describe('PL-7: the serialization', () => {
   it(
     'should serialize the site to the same bytes with the network available',
     {
-      timeout: 120_000,
+      timeout: 240_000,
     },
     async () => {
       const networked = await serializePages(SITE_ASTRO, SITE_BASE, {

@@ -1,0 +1,9 @@
+# The site's whole suite in Chromium at a12a53dbc, 2026-12-16, from packages/site:
+# MX_TEST_ENGINES=chromium aube exec -- vitest run -c vitest.config.ts
+ RUN  v5.1.0 /workspaces/worktrees/b/packages/site
+
+
+ Test Files  15 passed (15)
+      Tests  457 passed (457)
+   Start at  11:15:28
+   Duration  204.76s (tests 96%, import 3%)

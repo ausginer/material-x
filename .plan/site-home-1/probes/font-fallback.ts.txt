@@ -1,0 +1,33 @@
+// The architect's probe of the three points that S4's report left open, 2026-12-16.
+// Run with node from packages/site, with SITE_ENGINE set, against the build of packages/site/dist.
+const W = '/workspaces/worktrees/b/packages/site';
+const { serveSite } = await import(W + '/tests/support/serve.ts');
+const { DIST, ENGINE, launchBrowser, openPage, readBuiltFile, waitForChrome, waitForFonts } = await import(W + '/tests/support/site.ts');
+const { readAnimations } = await import(W + '/tests/support/snapshot.ts');
+const { THEME_KEY, schemeKey } = await import(W + '/src/theme/seeds.ts');
+
+const browser = await launchBrowser();
+const server = await serveSite(DIST);
+// Whether a fallback face of the site's own, Arial scaled by size-adjust, keeps the line counts.
+const open = async (path, scale) => {
+  const page = await openPage(browser, { viewport: { width: 320, height: 900 } });
+  if (scale !== 'web') await page.route(/css2\?family=Roboto/u, (route) => route.abort());
+  await page.goto(server.url + path); await waitForFonts(page);
+  if (typeof scale === 'number') await page.addStyleTag({ content: "@font-face{font-family:'probe';font-weight:1000;src:local('Arial Bold'),local('Liberation Sans Bold');size-adjust:" + scale + "%} :root{--site-display-font:'Roboto Flex','probe',Arial!important}" });
+  await page.waitForTimeout(500); await waitForFonts(page); return page;
+};
+const WIDTHS = []; for (let w = 320; w <= 1440; w += 4) WIDTHS.push(w);
+const measure = async (page) => { const out = []; for (const width of WIDTHS) { await page.setViewportSize({ width, height: 900 }); out.push(await page.evaluate(() => { document.body.offsetHeight; return Math.round(document.querySelector('main h1').getBoundingClientRect().height); })); } return out; };
+for (const path of ['', 'spec/components/navigation-rail/']) {
+  const web = await open(path, 'web'); const base = await measure(web);
+  const natural = (p) => p.evaluate(() => { const h = document.querySelector('main h1'); const c = h.cloneNode(true); c.style.cssText = 'position:absolute;white-space:nowrap;font-size:100px;inline-size:max-content'; h.parentElement.append(c); const w = c.getBoundingClientRect().width; c.remove(); return Math.round(w); });
+  const text = await web.evaluate(() => document.querySelector('main h1').outerHTML.slice(0, 260));
+  console.log(ENGINE, '/' + path, text, '| width at 100px', await natural(web));
+  for (const scale of ['plain', 104, 106, 108, 110, 112]) {
+    const page = await open(path, scale); const list = await measure(page);
+    const bad = WIDTHS.filter((w, i) => Math.abs(list[i] - base[i]) > 1);
+    console.log('  fallback', scale, 'width at 100px', await natural(page), 'widths that differ', bad.length, 'of', WIDTHS.length, bad.slice(0, 40).join(' ')); await page.context().close();
+  }
+  await web.context().close();
+}
+await browser.close(); await server.close();

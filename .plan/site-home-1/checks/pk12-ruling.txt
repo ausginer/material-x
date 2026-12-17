@@ -1,0 +1,46 @@
+# The architect's reading for RD-182, 2026-12-16, at ad5322057 with the build of
+# packages/site/dist from 06:52 that day (probes/pk12-ruling.ts.txt, run from packages/site
+# with SITE_ENGINE set). Violet Vibrant is stored and the system is dark.
+# "held" refuses the page's modules. "marker not written" is the same build with
+# showStoredSelection's setAttribute(marker, ...) removed from index.html.
+# "parts" sends Home in parts: each line is a change between frames, as top+height.
+
+== chromium
+base held equals defined true,true,true
+marker not written held equals defined false,false,false
+scripts off: controls visible true {"x":297.75,"y":629.84375,"width":930.25,"height":48}
+parts 1280
+   {"hero":"316+270","card":"316+270","bar":"618+48","shown":false,"next":null,"foot":null}
+   {"hero":"316+270","card":"316+270","bar":"618+72","shown":true,"next":"722+200","foot":"4382+81"}
+parts 599
+   {"hero":"265+282","card":"571+270","bar":"873+48","shown":false,"next":null,"foot":null}
+   {"hero":"401+282","card":"707+270","bar":"1009+168","shown":true,"next":"265+112","foot":"6185+129"}
+== firefox
+base held equals defined true,true,true
+marker not written held equals defined false,false,false
+scripts off: controls visible true {"x":297.8500061035156,"y":634.8666381835938,"width":930.1499938964844,"height":48}
+parts 1280
+   {"hero":"316+270","card":"316+270","bar":"618+48","shown":false,"next":null,"foot":null}
+   {"hero":"316+270","card":"316+270","bar":"618+72","shown":true,"next":"722+200","foot":"4382+81"}
+parts 599
+   {"hero":"265+282","card":"571+270","bar":"873+48","shown":false,"next":null,"foot":null}
+   {"hero":"401+282","card":"707+270","bar":"1009+168","shown":true,"next":"265+112","foot":"6185+129"}
+== webkit
+base held equals defined true,true,true
+marker not written held equals defined false,false,false
+scripts off: controls visible true {"x":297.75,"y":629.84375,"width":930.25,"height":48}
+parts 1280
+   {"hero":"316+270","card":"316+270","bar":"618+48","shown":false,"next":null,"foot":null}
+   {"hero":"316+270","card":"316+270","bar":"618+72","shown":true,"next":"722+200","foot":"4382+81"}
+parts 599
+   {"hero":"265+282","card":"571+270","bar":"873+48","shown":false,"next":null,"foot":null}
+   {"hero":"401+282","card":"707+270","bar":"1009+168","shown":true,"next":"265+112","foot":"6185+129"}
+# The same parts in Chromium, with the display rule removed from the built CSS.
+parts 1280
+   {"hero":"316+270","card":"316+270","bar":"618+72","shown":true,"next":null,"foot":null}
+   {"hero":"316+270","card":"316+270","bar":"618+72","shown":true,"next":"722+200","foot":"4382+81"}
+parts 599
+   {"hero":"265+282","card":"571+270","bar":"873+72","shown":true,"next":null,"foot":null}
+   {"hero":"265+282","card":"571+270","bar":"873+124","shown":true,"next":null,"foot":null}
+   {"hero":"265+282","card":"571+270","bar":"873+168","shown":true,"next":null,"foot":null}
+   {"hero":"401+282","card":"707+270","bar":"1009+168","shown":true,"next":"265+112","foot":"6185+129"}

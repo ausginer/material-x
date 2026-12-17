@@ -1,0 +1,337 @@
+/*
+ * Saved as text. To run it, copy it beside this file without ".txt".
+ * The recheck's probes of Home's recolour bar and of the code cards, against a
+ * copy of a clean build. From packages/site:
+ * SITE_ENGINE=<engine> node ../../.plan/reviews/site-home-1/probes/recheck-probes.ts <dist> [probe]
+ */
+import type { BrowserContext, Page } from 'playwright';
+import { serveSite } from '../../../../packages/site/tests/support/serve.ts';
+import {
+  ENGINE,
+  launchBrowser,
+} from '../../../../packages/site/tests/support/site.ts';
+
+const [dist, only] = process.argv.slice(2);
+const server = await serveSite(dist!);
+const browser = await launchBrowser();
+const say = (...args: unknown[]) => {
+  console.log(ENGINE, ...args);
+};
+const BAR = '.recolour';
+
+/** As the rows' helper, but a page that is left can drop its requests. */
+const refuseOtherOrigins = async (context: BrowserContext, url: string) => {
+  const { origin } = new URL(url);
+  await context.route('**/*', async (route) => {
+    await (new URL(route.request().url()).origin === origin
+      ? route.continue()
+      : route.abort('blockedbyclient')
+    ).catch(() => {});
+  });
+};
+
+const newContext = async (options = {}): Promise<BrowserContext> => {
+  const context = await browser.newContext({
+    viewport: { width: 1280, height: 900 },
+    ...options,
+  });
+  await refuseOtherOrigins(context, server.url);
+  return context;
+};
+
+/** Each state of the bar that a frame draws, in order. */
+const record = () => {
+  const states: string[] = [];
+  (window as any).__states = states;
+  const read = () => {
+    const controls = document.querySelector('.recolour .controls');
+    if (controls?.checkVisibility()) {
+      const state = [
+        controls.querySelector(':not(:defined)') ? 'before' : 'after',
+        [...controls.querySelectorAll<HTMLInputElement>('input:checked')].map((r) => r.value).join(),
+        [...controls.querySelectorAll('mx-switch-button[checked]')].map((r) => r.getAttribute('value')).join(),
+        controls.querySelector('.selection')!.textContent!.trim(),
+        getComputedStyle(document.documentElement).getPropertyValue('--md-sys-color-primary').trim(),
+      ].join(' | ');
+      if (states.at(-1) !== state) states.push(state);
+    }
+    requestAnimationFrame(read);
+  };
+  requestAnimationFrame(read);
+};
+const defined = (page: Page) =>
+  page.waitForFunction(() => !document.querySelector('main :not(:defined)'));
+const report = async (page: Page, name: string) => {
+  const found = await page.evaluate(() => {
+    const key = Object.keys(localStorage).find((k) => localStorage.getItem(k)!.includes('seed'));
+    const entry = key ? JSON.parse(localStorage.getItem(key)!) : null;
+    return { states: (window as any).__states as string[], stored: entry ? entry.seed + '/' + entry.variant : 'none' };
+  });
+  say(name, '-> stored', found.stored);
+  for (const state of found.states) say('     ', state);
+};
+
+/** Home with its modules held until "release". */
+const openHeld = async (context: BrowserContext) => {
+  const page = await context.newPage();
+  await page.addInitScript(record);
+  let release!: () => void;
+  const gate = { held: Promise.resolve() as Promise<void>, release: () => {} };
+  const hold = () => {
+    gate.held = new Promise<void>((done) => { release = done; });
+    gate.release = () => release();
+  };
+  hold();
+  await page.route('**/*.js', async (route) => { await gate.held; await route.fallback().catch(() => {}); });
+  await page.goto(server.url, { waitUntil: 'commit' });
+  await drawn(page);
+  return { page, gate, hold };
+};
+const drawn = (page: Page) => page.waitForFunction(() => (window as any).__states?.length > 0);
+const settled = async (page: Page) => { await defined(page); await page.waitForTimeout(900); };
+/** Picks "seed" and "variant" on /components/ in another tab. */
+const pickElsewhere = async (context: BrowserContext, seed: string, variant?: string) => {
+  const other = await context.newPage();
+  await other.goto(server.url + 'components/');
+  await other.locator('mx-icon-button.palette').click();
+  await other.locator('#picker input[value="' + seed + '"]').click();
+  if (variant) await other.locator('#picker mx-switch-button[value="' + variant + '"]').click();
+  await other.waitForTimeout(300);
+  await other.close();
+};
+
+const PROBES: Record<string, () => Promise<void>> = {
+  // A theme that another tab stores between Home's first frame and its modules.
+  async othertab() {
+    {
+      const context = await newContext();
+      const { page, gate } = await openHeld(context);
+      await pickElsewhere(context, 'coral');
+      gate.release();
+      await settled(page);
+      await report(page, 'nothing stored, Coral stored by another tab while Home loads');
+      await page.locator(BAR + ' input[value="coral"]').click();
+      await page.waitForTimeout(700);
+      await report(page, '   then a press on Coral');
+      await page.locator(BAR + ' input[value="blue"]').click();
+      await page.waitForTimeout(700);
+      await report(page, '   then a press on Blue');
+      await context.close();
+    }
+    {
+      const context = await newContext();
+      await pickElsewhere(context, 'coral');
+      const { page, gate } = await openHeld(context);
+      await pickElsewhere(context, 'green');
+      gate.release();
+      await settled(page);
+      await report(page, 'Coral stored, reset to Green by another tab while Home loads');
+      await context.close();
+    }
+    {
+      const context = await newContext();
+      const { page, gate } = await openHeld(context);
+      await page.locator(BAR + ' input[value="blue"]').click();
+      await pickElsewhere(context, 'violet', 'vibrant');
+      gate.release();
+      await settled(page);
+      await report(page, 'Blue pressed early, then Violet Vibrant stored by another tab');
+      await context.close();
+    }
+  },
+  // Whether the palette brings the page and the bar together again, and what
+  // Home asks for when a theme is stored and nothing is pressed.
+  async heal() {
+    const context = await newContext();
+    const { page, gate } = await openHeld(context);
+    await pickElsewhere(context, 'coral');
+    gate.release();
+    await settled(page);
+    await page.locator('mx-icon-button.palette').click();
+    await page.waitForTimeout(900);
+    await report(page, 'nothing stored, Coral stored by another tab while Home loads, then the palette opened');
+    await page.reload();
+    await settled(page);
+    await report(page, '   then a reload');
+    await context.close();
+  },
+  async requests() {
+    const context = await newContext();
+    await pickElsewhere(context, 'violet', 'vibrant');
+    const start = server.requests.length;
+    const page = await context.newPage();
+    await page.goto(server.url);
+    await settled(page);
+    const asked = server.requests.slice(start).filter((path) => path === 'schemes.json' || /\/picker\.[^/]*\.js$/u.test(path));
+    say('Violet Vibrant stored, Home loaded and nothing pressed: the picker and the schemes requested:', asked.length, asked.join());
+    await context.close();
+  },
+  async early() {
+    {
+      const context = await newContext();
+      await pickElsewhere(context, 'violet', 'vibrant');
+      const start = server.requests.length;
+      const { page, gate } = await openHeld(context);
+      gate.release();
+      await settled(page);
+      const isPicker = (path: string) => /schemes\.json|picker/u.test(path);
+      await report(page, 'Violet Vibrant stored, no press; files requested with such a name: ' + server.requests.slice(start).filter(isPicker).join());
+      await context.close();
+    }
+    {
+      const context = await newContext();
+      await pickElsewhere(context, 'violet', 'vibrant');
+      const start = server.requests.length;
+      const { page, gate } = await openHeld(context);
+      await page.locator(BAR + ' input[value="blue"]').click();
+      await page.locator(BAR + ' input[value="violet"]').click();
+      gate.release();
+      await settled(page);
+      await report(page, 'Blue and then the stored Violet pressed early; requests: ' + server.requests.slice(start).filter((path) => /schemes\.json|picker/u.test(path)).length);
+      await context.close();
+    }
+    {
+      const context = await newContext();
+      await pickElsewhere(context, 'violet', 'vibrant');
+      const { page, gate } = await openHeld(context);
+      await page.locator(BAR + ' input:checked').focus();
+      await page.keyboard.press('ArrowRight');
+      gate.release();
+      await settled(page);
+      await report(page, 'ArrowRight from the stored Violet, the last seed, early');
+      await context.close();
+    }
+    {
+      const context = await newContext();
+      await pickElsewhere(context, 'violet', 'vibrant');
+      const { page, gate } = await openHeld(context);
+      await page.locator(BAR + ' input:checked').focus();
+      await page.keyboard.press('ArrowLeft');
+      gate.release();
+      await settled(page);
+      await report(page, 'ArrowLeft from the stored Violet, early');
+      await context.close();
+    }
+    {
+      const context = await newContext();
+      await pickElsewhere(context, 'violet', 'vibrant');
+      const { page, gate } = await openHeld(context);
+      gate.release();
+      await settled(page);
+      await page.locator(BAR + ' input:checked').focus();
+      await page.keyboard.press('ArrowRight');
+      await page.waitForTimeout(700);
+      await report(page, 'ArrowRight from the stored Violet, after the upgrade');
+      await context.close();
+    }
+    {
+      // The schemes come late, and the visitor goes on picking.
+      const context = await newContext();
+      const { page, gate } = await openHeld(context);
+      let schemes!: () => void;
+      const late = new Promise<void>((done) => { schemes = done; });
+      await page.route('**/schemes.json', async (route) => { await late; await route.fallback(); });
+      await page.locator(BAR + ' input[value="blue"]').click();
+      gate.release();
+      await defined(page);
+      await page.locator(BAR + ' mx-switch-button[value="vibrant"]').click();
+      await page.locator(BAR + ' input[value="coral"]').click();
+      schemes();
+      await settled(page);
+      await report(page, 'Blue early, then Vibrant and Coral before the schemes arrive');
+      await context.close();
+    }
+  },
+  // An early press on a page that is then left or loaded again before its modules.
+  async earlyRestored() {
+    for (const way of ['reload', 'back'] as const) {
+      const context = await newContext();
+      const { page, gate, hold } = await openHeld(context);
+      await page.locator(BAR + ' input[value="blue"]').click();
+      if (way === 'reload') {
+        gate.release();
+        hold();
+        await page.unroute('**/*.js');
+        await page.route('**/*.js', async (route) => { await gate.held; await route.fallback().catch(() => {}); });
+        await page.reload({ waitUntil: 'commit' });
+      } else {
+        await page.goto(server.url + 'roadmap/', { waitUntil: 'commit' });
+        await page.goBack({ waitUntil: 'commit' });
+      }
+      await drawn(page);
+      await page.waitForTimeout(300);
+      gate.release();
+      await settled(page);
+      await report(page, 'Blue pressed early, then ' + way + ' before the modules');
+      await context.close();
+    }
+    const context = await newContext();
+    const { page, gate, hold } = await openHeld(context);
+    gate.release();
+    await settled(page);
+    await page.locator(BAR + ' input[value="blue"]').click();
+    await page.waitForTimeout(400);
+    await page.goto(server.url + 'components/');
+    await page.locator('mx-icon-button.palette').click();
+    await page.locator('#picker input[value="coral"]').click();
+    await page.waitForTimeout(300);
+    hold();
+    await page.goBack({ waitUntil: 'commit' });
+    await drawn(page);
+    await page.locator(BAR + ' input[value="violet"]').click();
+    gate.release();
+    await settled(page);
+    await page.waitForTimeout(1500);
+    await report(page, 'Blue on Home, Coral elsewhere, back, then Violet pressed early');
+    await context.close();
+  },
+  // Whether a visitor can press each tab at 320px.
+  async tabs() {
+    for (const path of ['', 'get-started/']) {
+      const context = await newContext({ viewport: { width: 320, height: 700 } });
+      const page = await context.newPage();
+      await page.goto(server.url + path);
+      await defined(page);
+      // Pressed by a real pointer, each shows its snippet.
+      let right = 0;
+      let count = 0;
+      for (const card of await page.locator('.code-card').all()) {
+        const tabs = await card.locator('mx-tab').all();
+        for (const [index, tab] of tabs.entries()) {
+          await tab.evaluate((t) => { t.scrollIntoView({ block: 'center' }); });
+          await tab.click();
+          count += 1;
+          const shown = await card.locator('pre').evaluateAll((all) => all.flatMap((pre, i) => (pre.checkVisibility() ? [i] : [])));
+          if (shown.join() === String(index)) right += 1;
+        }
+      }
+      say('tabs at 320px on /' + path + ', pressed by the pointer:', count, ', each shows its own snippet alone:', right);
+      await context.close();
+    }
+  },
+  // A page whose fonts' host doesn't answer.
+  async fonts() {
+    for (const path of ['404.html', 'roadmap/', '']) {
+      const context = await browser.newContext({ viewport: { width: 1280, height: 900 }, javaScriptEnabled: path !== '404.html' });
+      const asked: string[] = [];
+      await context.route((url) => url.origin !== new URL(server.url).origin, (route) => { asked.push(route.request().url().slice(0, 48)); });
+      const page = await context.newPage();
+      const outcome = await page.goto(server.url + path, { timeout: 8000 }).then(() => 'loaded', (error: Error) => error.message.split('\n')[0]);
+      say('fonts unanswered, /' + path, outcome, JSON.stringify([...new Set(asked)]));
+      await context.close();
+    }
+  },
+};
+
+for (const [name, probe] of Object.entries(PROBES)) {
+  if (!only || only.split(',').includes(name)) {
+    await Promise.race([
+      probe().catch((error: Error) => { say(name, 'failed:', error.message.slice(0, 400)); }),
+      new Promise<void>((done) => { setTimeout(() => { say(name, 'no end in 100 s'); done(); }, 100_000).unref(); }),
+    ]);
+  }
+}
+
+await browser.close();
+await server.close();
+process.exit(0);

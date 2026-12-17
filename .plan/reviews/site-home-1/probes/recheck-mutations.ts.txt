@@ -1,0 +1,139 @@
+/*
+ * Saved as text. To run it, copy it beside this file without ".txt".
+ * The recheck's own mutations, R6 to R9. The runner is the implementer's
+ * (site-home-1/checks/witnesses.ts). Run from the repository's root, on a
+ * clean tree:
+ * MX_TEST_ENGINES=chromium,firefox,webkit node .plan/reviews/site-home-1/probes/recheck-mutations.ts
+ */
+import { execFile } from 'node:child_process';
+import { readFile, writeFile } from 'node:fs/promises';
+import { promisify } from 'node:util';
+
+const run = promisify(execFile);
+const SITE = 'packages/site';
+
+type Edit = readonly [file: string, old: string, next: string];
+type Mutation = Readonly<{
+  name: string;
+  rows: string;
+  edits: readonly Edit[];
+}>;
+
+const MUTATIONS: readonly Mutation[] = [
+  {
+    name: "R6 (recheck): the bar's inline script marks the stored seed by the radio's property, as at a12a53dbc",
+    rows: 'PK12:|HM9:',
+    edits: [
+      [
+        'src/picker/show-stored-selection.ts',
+        "        radio.toggleAttribute('checked', radio.value === seed);\n",
+        '        if (radio.value === seed) {\n          radio.checked = true;\n        }\n',
+      ],
+    ],
+  },
+  {
+    name: 'R7 (recheck): a pick is a checked seed that differs from the stored one, as in the prototype',
+    rows: 'PK12:|HM9:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        "'.seeds input:checked:not([checked])',",
+        "'.seeds input:checked',",
+      ],
+      [
+        'src/home/home-entry.ts',
+        'if (picked) {',
+        'if (picked && picked.value !== selection.value.seed) {',
+      ],
+    ],
+  },
+  {
+    name: 'R8 (recheck): the pressed seed taken with the starting variant',
+    rows: 'PK12:|HM9:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        'variant: selection.value.variant };',
+        "variant: 'tonal-spot' };",
+      ],
+    ],
+  },
+  {
+    name: 'R9 (recheck): each checked seed taken for a pick',
+    rows: 'PK12:|HM9:',
+    edits: [
+      [
+        'src/home/home-entry.ts',
+        "'.seeds input:checked:not([checked])',",
+        "'.seeds input:checked',",
+      ],
+    ],
+  },
+];
+
+async function test(rows: string): Promise<string> {
+  try {
+    const { stdout } = await run(
+      'aube',
+      ['exec', '--', 'vitest', 'run', '-c', 'vitest.config.ts', '-t', rows],
+      {
+        cwd: SITE,
+        env: { ...process.env, NO_COLOR: '1', MX_STAR_COUNT: '' },
+        maxBuffer: 64 * 1024 * 1024,
+      },
+    );
+    return `exit 0\n${stdout}`;
+  } catch (error) {
+    // Vitest names the failed tests on stderr.
+    const { code, stdout, stderr } = error as {
+      code: number;
+      stdout: string;
+      stderr: string;
+    };
+    return `exit ${code}\n${stdout}\n${stderr}`;
+  }
+}
+
+const [only] = process.argv.slice(2);
+
+for (const { name, rows, edits } of MUTATIONS) {
+  if (only && !name.startsWith(only)) {
+    continue;
+  }
+
+  const originals = new Map<string, string>();
+
+  try {
+    for (const [path, old, next] of edits) {
+      const file = `${SITE}/${path}`;
+      const text = await readFile(file, 'utf8');
+
+      if (!originals.has(file)) {
+        originals.set(file, text);
+      }
+
+      if (text.split(old).length !== 2) {
+        throw new Error(`${name}: ${path} doesn't have the text once`);
+      }
+
+      await writeFile(
+        file,
+        text.replace(old, () => next),
+      );
+    }
+
+    const output = await test(rows);
+    const lines = output.split('\n');
+    const failed = [
+      ...new Set(lines.filter((line) => line.trimStart().startsWith('FAIL'))),
+    ];
+
+    process.stdout.write(
+      `== ${name}\n${lines[0]}; ${lines.find((line) => /^\s+Tests\s/u.test(line))?.trim() ?? 'no test ran'}\n${failed.map((line) => `${line.trim()}\n`).join('')}`,
+    );
+  } finally {
+    for (const [file, text] of originals) {
+      await writeFile(file, text);
+    }
+  }
+}
