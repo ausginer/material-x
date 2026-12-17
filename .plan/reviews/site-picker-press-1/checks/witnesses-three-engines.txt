@@ -1,0 +1,96 @@
+# The affected file and the witnesses of #814 r0, run by the reviewer at d3af71d2c, 2026-12-17.
+# In packages/site; each run builds material-x and the site first:
+#   MX_TEST_ENGINES=<engine> aube exec -- vitest run -c vitest.config.ts tests/rows/picker.node.test.ts --reporter=verbose
+# A mutation's run adds: -t 'should close on a press outside it|should draw a ring on a swatch that a reopening after a press'
+# Kept lines: each failed row and its assertion, the two rows of #814, and the totals.
+
+== unmutated, chromium
+ ✓ |rows| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 3211ms
+ ✓ |rows| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 3272ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+
+== unmutated, firefox
+ ✓ |rows/firefox| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 1790ms
+ ✓ |rows/firefox| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 2192ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+
+== unmutated, webkit
+ ✓ |rows/webkit| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 2138ms
+ ✓ |rows/webkit| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 1784ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+
+== mutation 3-manual
+diff --git a/packages/site/src/layouts/Page.astro b/packages/site/src/layouts/Page.astro
+--- a/packages/site/src/layouts/Page.astro
++++ b/packages/site/src/layouts/Page.astro
+-      popover
++      popover="manual"
+
+-- chromium
+ × |rows| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 1465ms
+   → expected true to be false // Object.is equality
+ × |rows| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 1364ms
+   → expected true to be false // Object.is equality
+ ❯ tests/rows/picker.node.test.ts:462:33
+ ❯ tests/rows/picker.node.test.ts:902:33
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 skipped (41)
+
+-- firefox
+ × |rows/firefox| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 2321ms
+   → expected true to be false // Object.is equality
+ × |rows/firefox| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 1027ms
+   → expected true to be false // Object.is equality
+ ❯ tests/rows/picker.node.test.ts:462:33
+ ❯ tests/rows/picker.node.test.ts:902:33
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 skipped (41)
+
+-- webkit
+ × |rows/webkit| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 1467ms
+   → expected true to be false // Object.is equality
+ × |rows/webkit| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 1597ms
+   → expected true to be false // Object.is equality
+ ❯ tests/rows/picker.node.test.ts:462:33
+ ❯ tests/rows/picker.node.test.ts:902:33
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 skipped (41)
+
+== mutation 4-keyed
+diff --git a/packages/site/src/picker/picker.ts b/packages/site/src/picker/picker.ts
+--- a/packages/site/src/picker/picker.ts
++++ b/packages/site/src/picker/picker.ts
+-  popover.addEventListener('beforetoggle', unkey);
+
+-- chromium
+ ✓ |rows| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 1014ms
+ × |rows| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 1223ms
+   → expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+-   "outlineStyle": "none",
++   "outlineStyle": "solid",
+ ❯ tests/rows/picker.node.test.ts:913:22
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 39 skipped (41)
+
+-- firefox
+ ✓ |rows/firefox| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 3211ms
+ × |rows/firefox| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 1866ms
+   → expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+-   "outlineStyle": "none",
++   "outlineStyle": "solid",
+ ❯ tests/rows/picker.node.test.ts:913:22
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 39 skipped (41)
+
+-- webkit
+ ✓ |rows/webkit| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 2343ms
+ × |rows/webkit| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 3317ms
+   → expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+-   "outlineStyle": "none",
++   "outlineStyle": "solid",
+ ❯ tests/rows/picker.node.test.ts:913:22
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 39 skipped (41)
