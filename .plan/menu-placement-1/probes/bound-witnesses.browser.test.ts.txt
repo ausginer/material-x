@@ -1,0 +1,56 @@
+import { expect } from 'vitest';
+import { it } from 'vitest';
+import { page, userEvent, commands } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const lines: string[] = [];
+const say = (s: string) => { lines.push(s); };
+const flush = () => { console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE'); lines.length = 0; };
+type Opt = { kind: 'menu' | 'select'; count: number; place: string; label?: string; css?: string; value?: string; pos?: string; dir?: string };
+function make({ kind, count, place, label, css = '', value, pos = 'fixed' }: Opt) {
+  const L = (i: number) => (i === 0 && label) || 'Item ' + i;
+  const A = Array.from({ length: count }, (_, i) => i);
+  document.body.innerHTML = kind === 'menu'
+    ? '<button popovertarget="m" style="position: ' + pos + '; block-size: 24px; inline-size: 48px; padding: 0; border: 0; margin: 0; ' + place + '">More</button><mx-menu id="m" style="' + css + '">' + A.map((i) => '<mx-menu-item>' + L(i) + '</mx-menu-item>').join('') + '</mx-menu>'
+    : '<mx-select style="position: ' + pos + '; inline-size: 200px; ' + place + ';' + css + '"' + (value ? ' value="' + value + '"' : '') + '><span slot="label">F</span>' + A.map((i) => '<mx-option value="' + i + '">' + L(i) + '</mx-option>').join('') + '</mx-select>';
+  const host = document.querySelector<HTMLElement>(kind === 'menu' ? 'mx-menu' : 'mx-select')!;
+  return { host, count, kind,
+    get menu() { return kind === 'menu' ? host : host.shadowRoot!.querySelector<HTMLElement>('.menu')!; },
+    get list() { return kind === 'menu' ? host.shadowRoot!.querySelector('slot')! : host.shadowRoot!.querySelector('.menu slot')! as HTMLElement; },
+    get anchor() { return kind === 'menu' ? document.querySelector('button')! : host.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!; },
+    get items() { return [...host.querySelectorAll<HTMLElement>(kind === 'menu' ? 'mx-menu-item' : 'mx-option')]; } };
+}
+type F = ReturnType<typeof make>;
+async function openIt(f: F, settle = true) {
+  if (f.kind === 'menu') await userEvent.click(f.anchor); else { f.host.focus(); await userEvent.keyboard('{ArrowDown}'); }
+  if (settle) await settleAnimations(f.host);
+  await nextFrame();
+}
+function box(f: F) {
+  const m = f.menu.getBoundingClientRect(); const a = f.anchor.getBoundingClientRect();
+  const side = m.top >= a.bottom - 1 ? 'below' : m.bottom <= a.top + 1 ? 'above' : 'OVER';
+  const edge = (Math.abs(m.left - a.left) < 1 ? 'L' : '') + (Math.abs(m.right - a.right) < 1 ? 'R' : '') || 'x';
+  const inWin = m.left >= -0.5 && m.top >= -0.5 && m.right <= innerWidth + 0.5 && m.bottom <= innerHeight + 0.5;
+  const whole = f.items.filter((i) => { const b = i.getBoundingClientRect(); return b.top >= m.top - 0.5 && b.bottom <= m.bottom + 0.5; }).length;
+  return side + ' ' + edge + ' x ' + m.left.toFixed(1) + '-' + m.right.toFixed(1) + ' y ' + m.top.toFixed(1) + '-' + m.bottom.toFixed(1) + ' h ' + m.height.toFixed(1) + ' room ' + (innerHeight - a.bottom).toFixed(1) + '/' + a.top.toFixed(1) + ' whole ' + whole + (inWin ? '' : ' OUTSIDE');
+}
+
+const bound = (b: string) => '--md-select-menu-max-block-size: ' + b;
+it.each(['left: 20px', 'right: 4px'])('keeps the bound after the window grows, %s', async (inline) => {
+  await page.viewport(1280, 200);
+  const f = make({ kind: 'select', count: 60, place: 'top: 60px; ' + inline, css: bound('120px') });
+  await nextFrame(); await openIt(f);
+  const before = f.menu.getBoundingClientRect().height;
+  await page.viewport(1280, 720); await wait(300);
+  const m = f.menu.getBoundingClientRect(), a = f.anchor.getBoundingClientRect();
+  expect([before < 120, m.height, m.top]).toEqual([true, 120, a.bottom]);
+});
+it('opens above a low field with the bound none', async () => {
+  await page.viewport(1280, 720);
+  const f = make({ kind: 'select', count: 60, place: 'bottom: 40px; left: 20px', css: bound('none') });
+  await nextFrame(); await openIt(f);
+  const m = f.menu.getBoundingClientRect(), a = f.anchor.getBoundingClientRect();
+  expect([m.top, m.bottom]).toEqual([0, a.top]);
+});

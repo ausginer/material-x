@@ -1,0 +1,93 @@
+
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+const SITE = '/workspaces/worktrees/e/packages/site';
+const pw = createRequire(SITE + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(SITE + '/tests/support/serve.ts').href);
+const [engine, root, shots] = process.argv.slice(2);
+const server = await serveSite(root);
+const browser = engine === 'chromium' ? await pw.chromium.launch({ channel: 'chromium' }) : await pw[engine].launch();
+const say = (label, value) => console.log(label + ': ' + JSON.stringify(value));
+async function open(width, height = 900) {
+  const context = await browser.newContext({ deviceScaleFactor: 1, viewport: { width, height } });
+  const page = await context.newPage();
+  page.on('pageerror', (e) => say('PAGEERROR', String(e)));
+  page.on('console', (m) => m.type() === 'error' && say('CONSOLE', m.text()));
+  await page.goto(server.url + 'components/text-fields/');
+  await page.waitForFunction(async () => { await document.fonts.ready; return ['mx-text-field','mx-switch-button','mx-connected-button-group','mx-switch'].every((n) => customElements.get(n)); });
+  await page.waitForTimeout(500);
+  return page;
+}
+const read = (page) => page.evaluate(() => {
+  const subject = document.querySelector('.playground-instance mx-text-field');
+  const inner = subject.shadowRoot.querySelector('input');
+  const group = document.querySelector('[data-attribute="inputmode"]');
+  return {
+    host: subject.getAttribute('inputmode'), inner: inner.getAttribute('inputmode'), innerProp: inner.inputMode,
+    code: document.querySelector('.playground-tag').textContent,
+    group: group?.value, checked: group ? [...group.querySelectorAll('mx-switch-button')].filter((b) => b.checked).map((b) => b.textContent.trim()) : null,
+  };
+});
+const choice = (page, label) => page.locator('[data-attribute="inputmode"] mx-switch-button').filter({ hasText: new RegExp('^\\s*' + label + '\\s*$') });
+{
+  const page = await open(1280);
+  say('sections', await page.evaluate(() => [...document.querySelectorAll('.section-bar mx-link-tab')].map((t) => t.textContent.trim())));
+  say('controls', await page.evaluate(() => [...document.querySelectorAll('.playground-controls .control')].map((c) => [c.querySelector('.control-label').textContent.trim(), [...c.querySelectorAll('mx-switch-button')].map((b) => b.textContent.trim())])));
+  say('variants', await page.evaluate(() => [...document.querySelectorAll('.variant')].map((v) => [v.querySelector('h3').textContent, [...v.querySelectorAll('li')].map((li) => [li.querySelector('.variant-label').textContent, li.querySelector('mx-text-field').getAttribute('inputmode'), Math.round(li.getBoundingClientRect().width)])])));
+  if (await choice(page, 'Default').count()) {
+    say('initial', await read(page));
+    for (const label of ['None', 'Email', 'Decimal', 'Url', 'Search', 'Tel', 'Numeric', 'Text', 'Default']) {
+      await choice(page, label).click();
+      say('press ' + label, await read(page));
+    }
+    // with another control, and the copy button
+    await choice(page, 'Numeric').click();
+    await page.locator('.control mx-switch[data-attribute="outlined"]').click();
+    say('numeric + outlined', await read(page));
+    await page.evaluate(() => { window.__copied = []; navigator.clipboard.writeText = (v) => { window.__copied.push(v); return Promise.resolve(); }; });
+    await page.locator('.copy-code').click();
+    say('copied', await page.evaluate(() => window.__copied));
+    await choice(page, 'Default').click();
+    say('default + outlined', await read(page));
+    await page.locator('.control mx-switch[data-attribute="outlined"]').click();
+    // typed text is kept through a change
+    await page.locator('.playground-instance mx-text-field').locator('input').focus(); await page.keyboard.type('abc');
+    await choice(page, 'Email').click();
+    say('subject box and label', await page.evaluate(() => { const f = document.querySelector('.playground-instance mx-text-field'); const i = f.shadowRoot.querySelector('input'); return { host: f.getBoundingClientRect().width, input: i.getBoundingClientRect().width, label: f.querySelector('span').getBoundingClientRect().width }; }));
+    say('variant boxes', await page.evaluate(() => [...document.querySelectorAll('.variant-instance')].slice(0, 2).map((a) => { const f = a.querySelector('mx-text-field'), l = f.querySelector('span').getBoundingClientRect(), b = a.getBoundingClientRect(); return { area: [b.left, b.right], field: f.getBoundingClientRect().width, label: [l.left, l.right], overflow: getComputedStyle(a).overflowX }; })));
+    say('typed kept', await page.evaluate(() => document.querySelector('.playground-instance mx-text-field').value));
+    await choice(page, 'Default').click();
+    // keyboard, from the checked choice
+    await choice(page, 'Default').evaluate((b) => b.focus());
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('Space');
+    say('arrow right + space', await read(page));
+    if (shots) {
+      await page.locator('.playground').screenshot({ path: shots + '-playground.png' });
+      await page.locator('#variants').screenshot({ path: shots + '-variants.png' });
+    }
+    // are the variants drawn alike
+    const pics = [];
+    for (const li of await page.locator('.variant-instance').all()) pics.push((await li.screenshot()).toString('base64'));
+    say('distinct variant drawings', [new Set(pics).size, pics.length]);
+  } else if (shots) await page.locator('.playground').screenshot({ path: shots + '-playground.png' });
+  await page.context().close();
+}
+for (const width of [360, 600, 840, 1280]) {
+  const page = await open(width);
+  say('width ' + width, await page.evaluate(() => {
+    const root = document.documentElement;
+    const group = document.querySelector('[data-attribute="inputmode"]');
+    const area = group?.closest('.choices');
+    if (!area) return { pageScrolls: root.scrollWidth > root.clientWidth };
+    const heights = [...group.querySelectorAll('mx-switch-button')].map((b) => Math.round((b.shadowRoot.querySelector('.host') ?? b).getBoundingClientRect().height));
+    area.scrollLeft = 1e6;
+    const last = group.querySelector('mx-switch-button:last-of-type').shadowRoot.querySelector('.host').getBoundingClientRect();
+    const box = area.getBoundingClientRect();
+    return { pageScrolls: root.scrollWidth > root.clientWidth, area: [Math.round(box.width), area.scrollWidth], heights: [...new Set(heights)], lastInsideBy: Math.round((box.right - last.right) * 10) / 10, page: Math.round(root.getBoundingClientRect().height) };
+  }));
+  if (shots && width === 360) { await page.locator('.playground').screenshot({ path: shots + '-360.png' }); }
+  if (width === 360 && await choice(page, 'None').count()) { await choice(page, 'None').click(); say('360 press None', await read(page)); }
+  await page.context().close();
+}
+await browser.close(); await server.close();

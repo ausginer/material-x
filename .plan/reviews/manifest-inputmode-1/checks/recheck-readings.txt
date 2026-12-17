@@ -1,0 +1,54 @@
+# The recheck's readings at 55ba8c1cc, made on 2026-12-17 in slot e. Every Vitest run builds material-x and the site.
+
+## packages/site, tests/rows/components.node.test.ts, unmutated, Chromium, the whole file
+ Test Files  1 passed (1)
+      Tests  110 passed (110)
+
+## the entry without 'inputmode': omitted is ['type', 'required']. The new row alone, in Chromium. Firefox and WebKit give the same failure
+     × should give no Variants to the text field, whose inputmode changes nothing that it draws, nor a tab for them (#747) 10ms
+ FAIL  |rows| tests/rows/components.node.test.ts:1264 > CC7: variants > should give no Variants to the text field, whose inputmode changes nothing that it draws, nor a tab for them (#747)
+AssertionError: expected [ 'playground', 'variants', …(2) ] to deeply equal [ 'playground', 'tokens', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "playground",
++   "variants",
+    "tokens",
+    "accessibility",
+  ]
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 109 skipped (110)
+
+## the entry restored, the new row alone, Chromium
+ Test Files  1 passed (1)
+      Tests  1 passed | 109 skipped (110)
+
+## probes/inputmode-control.ts.txt on the head's site. Chromium, Firefox and WebKit print the same
+sections: ["Playground","Tokens","Accessibility"]
+controls: [["Outlined",[]],["Disabled",[]],["Error",[]],["Readonly",[]]]
+variants: []
+width 360: {"pageScrolls":false}
+width 600: {"pageScrolls":false}
+width 840: {"pageScrolls":false}
+width 1280: {"pageScrolls":false}
+
+## the head's site against the site built with main's text-field.ts, multiline-text-field.ts and content/text-fields.ts (f5e56f7be)
+diff -rq of the two dist directories: no difference
+
+## custom-elements.json built at the head
+mx-text-field and mx-multiline-text-field each list one inputmode, with its type and "Virtual keyboard hint."
+178 attributes, nameless: 0
+
+## the merge 92b2ed886
+git merge-tree --write-tree 03b7be6ab f5e56f7be   d675d141526cf01c498ba5650d9a5a610a228cda
+git rev-parse 92b2ed886^{tree}                    d675d141526cf01c498ba5650d9a5a610a228cda
+files that both sides change since 3b6e73927: none
+git diff 571289a00 55ba8c1cc -- packages/material-x: empty
+
+## verify run 50029471392, head 55ba8c1cc: success. Read from the jobs' logs
+chromium 154223700210: components.node.test.ts 110 tests, picker.node.test.ts 41, manifest-exports.node.test.ts 60, text-field.browser.test.ts 96, text-field.spec.browser.test.ts 390, all pass. Tests 13346 passed | 30 skipped (13376)
+firefox 154223699967: components 110, picker 41, text-field 96 and 390, all pass. Tests 10499 passed | 12 expected fail | 446 skipped (10957)
+webkit 154223699982: components 110, picker 41, text-field 96 and 390, all pass. Tests 10251 passed | 3 expected fail | 703 skipped (10957)

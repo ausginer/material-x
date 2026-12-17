@@ -197,7 +197,11 @@ describe('mx-dialog closing (D13)', () => {
       const dialog = await createDialog();
       const events = recordEvents(dialog);
       dialog.host.addEventListener('cancel', (event) => event.preventDefault());
-      await open(dialog);
+      // In Safari, Escape closes a dialog that opened without a user's press,
+      // whatever the page's listener does. A native dialog does the same.
+      dialog.opener.addEventListener('click', () => dialog.host.showModal());
+      await userEvent.click(dialog.opener);
+      await nextFrame();
       await request(dialog);
       await nextFrame();
 

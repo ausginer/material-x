@@ -1,0 +1,111 @@
+import { it } from 'vitest';
+import { page, userEvent, commands } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const lines: string[] = [];
+const say = (s: string) => { lines.push(s); };
+const flush = () => { console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE'); lines.length = 0; };
+type Opt = { kind: 'menu' | 'select'; count: number; place: string; label?: string; css?: string; value?: string; pos?: string; dir?: string };
+function make({ kind, count, place, label, css = '', value, pos = 'fixed' }: Opt) {
+  const L = (i: number) => (i === 0 && label) || 'Item ' + i;
+  const A = Array.from({ length: count }, (_, i) => i);
+  document.body.innerHTML = kind === 'menu'
+    ? '<button popovertarget="m" style="position: ' + pos + '; block-size: 24px; inline-size: 48px; padding: 0; border: 0; margin: 0; ' + place + '">More</button><mx-menu id="m" style="' + css + '">' + A.map((i) => '<mx-menu-item>' + L(i) + '</mx-menu-item>').join('') + '</mx-menu>'
+    : '<mx-select style="position: ' + pos + '; inline-size: 200px; ' + place + ';' + css + '"' + (value ? ' value="' + value + '"' : '') + '><span slot="label">F</span>' + A.map((i) => '<mx-option value="' + i + '">' + L(i) + '</mx-option>').join('') + '</mx-select>';
+  const host = document.querySelector<HTMLElement>(kind === 'menu' ? 'mx-menu' : 'mx-select')!;
+  return { host, count, kind,
+    get menu() { return kind === 'menu' ? host : host.shadowRoot!.querySelector<HTMLElement>('.menu')!; },
+    get list() { return kind === 'menu' ? host.shadowRoot!.querySelector('slot')! : host.shadowRoot!.querySelector('.menu slot')! as HTMLElement; },
+    get anchor() { return kind === 'menu' ? document.querySelector('button')! : host.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!; },
+    get items() { return [...host.querySelectorAll<HTMLElement>(kind === 'menu' ? 'mx-menu-item' : 'mx-option')]; } };
+}
+type F = ReturnType<typeof make>;
+async function openIt(f: F, settle = true) {
+  if (f.kind === 'menu') await userEvent.click(f.anchor); else { f.host.focus(); await userEvent.keyboard('{ArrowDown}'); }
+  if (settle) await settleAnimations(f.host);
+  await nextFrame();
+}
+function box(f: F) {
+  const m = f.menu.getBoundingClientRect(); const a = f.anchor.getBoundingClientRect();
+  const side = m.top >= a.bottom - 1 ? 'below' : m.bottom <= a.top + 1 ? 'above' : 'OVER';
+  const edge = (Math.abs(m.left - a.left) < 1 ? 'L' : '') + (Math.abs(m.right - a.right) < 1 ? 'R' : '') || 'x';
+  const inWin = m.left >= -0.5 && m.top >= -0.5 && m.right <= innerWidth + 0.5 && m.bottom <= innerHeight + 0.5;
+  const whole = f.items.filter((i) => { const b = i.getBoundingClientRect(); return b.top >= m.top - 0.5 && b.bottom <= m.bottom + 0.5; }).length;
+  return side + ' ' + edge + ' x ' + m.left.toFixed(1) + '-' + m.right.toFixed(1) + ' y ' + m.top.toFixed(1) + '-' + m.bottom.toFixed(1) + ' h ' + m.height.toFixed(1) + ' room ' + (innerHeight - a.bottom).toFixed(1) + '/' + a.top.toFixed(1) + ' whole ' + whole + (inWin ? '' : ' OUTSIDE');
+}
+it('probe', async () => {
+
+let s = 7; const rnd = () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
+const int = (a: number, b: number) => a + Math.floor(rnd() * (b - a + 1));
+let bad = 0; const seen: Record<string, number> = {};
+for (let i = 0; i < 150; i++) {
+  const kind = rnd() < 0.5 ? 'menu' : 'select'; const dir = rnd() < 0.5 ? 'ltr' : 'rtl';
+  const vw = int(360, 1280), vh = int(180, 800), count = [1, 2, 3, 4, 8, 30][int(0, 5)]!;
+  const aw = kind === 'menu' ? 48 : 200, ah = kind === 'menu' ? 24 : 56;
+  const frac = rnd() < 0.3 ? 0.5 : 0;
+  const top = int(0, vh - ah - 1) + frac, start = int(0, vw - aw);
+  const label = ['', 'A label of a middle length here', 'A label wider than the window '.repeat(12)][int(0, 2)]!;
+  const bound = kind === 'select' && rnd() < 0.4 ? [90, 130, 150, 300][int(0, 3)]! : Infinity;
+  document.documentElement.dir = dir;
+  await page.viewport(vw, vh);
+  const f = make({ kind, count, label, place: 'top: ' + top + 'px; inset-inline-start: ' + start + 'px', css: bound < Infinity ? '--md-select-menu-max-block-size: ' + bound + 'px' : '' });
+  await nextFrame(); await openIt(f);
+  const m = f.menu.getBoundingClientRect(), a = f.anchor.getBoundingClientRect();
+  const cs = getComputedStyle(f.menu);
+  const H = f.items.reduce((h, it) => h + it.getBoundingClientRect().height, 0) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  // natural width
+  const c = f.menu.style.cssText; f.menu.style.maxInlineSize = 'none'; f.menu.style.position='fixed'; const Wn = f.menu.getBoundingClientRect().width; f.menu.style.cssText = c; await nextFrame();
+  const rb = vh - a.bottom, ra = a.top; const eff = Math.min(H, bound), need = Math.min(eff, 136);
+  const below = rb >= need || ra < need; const room = below ? rb : ra; const h = Math.min(eff, room);
+  const rs = dir === 'ltr' ? vw - a.left : a.right, re = dir === 'ltr' ? a.right : vw - a.left;
+  const band = Math.abs(rs - re) <= 20 && Wn > Math.min(rs, re);
+  const atStart = rs >= Wn || (re < Wn && rs >= re); const w = Math.min(Wn, atStart ? rs : re);
+  const gotBelow = m.top >= a.bottom - 1; const gotStart = dir === 'ltr' ? Math.abs(m.left - a.left) < 1 : Math.abs(m.right - a.right) < 1; const gotEnd = dir === 'ltr' ? Math.abs(m.right - a.right) < 1 : Math.abs(m.left - a.left) < 1;
+  const cut = f.items.filter((it) => { const l = it.shadowRoot!.querySelector('.label')!; return l.scrollWidth > l.clientWidth; }).length;
+  const ok = gotBelow === below && Math.abs(m.height - h) <= 1.01 && m.top >= -1 && m.bottom <= vh + 1 && m.left >= -1 && m.right <= vw + 1
+    && (band ? gotStart || gotEnd : (atStart ? gotStart : gotEnd) && Math.abs(m.width - w) <= 1) && (band || cut === (Wn > w + 1 ? 1 : 0));
+  const key = kind + ' ' + (below ? 'below' : 'above') + ' ' + (band ? 'band' : atStart ? 'start' : 'end') + (Math.max(rb, ra) < need ? ' noroom' : ''); seen[key] = (seen[key] ?? 0) + 1;
+  if (!ok) { bad++; if (bad <= 12) say([i, kind, dir, vw + 'x' + vh, 'count ' + count, 'bound ' + bound, 'natural ' + Wn.toFixed(1) + 'x' + H, 'need ' + need, 'rs ' + rs + ' re ' + re, 'want ' + (below ? 'below ' : 'above ') + (atStart ? 'start ' : 'end ') + w.toFixed(1) + 'x' + h + ' cut ' + cut, box(f)].join(' | ')); }
+}
+document.documentElement.removeAttribute('dir'); await page.viewport(1280, 720);
+say('cases 150, seed 7, unexpected ' + bad + ', ' + JSON.stringify(seen));
+
+s = 2026;
+
+bad = 0; for (const k of Object.keys(seen)) delete seen[k];
+for (let i = 0; i < 150; i++) {
+  const kind = rnd() < 0.5 ? 'menu' : 'select'; const dir = rnd() < 0.5 ? 'ltr' : 'rtl';
+  const vw = int(360, 1280), vh = int(180, 800), count = [1, 2, 3, 4, 8, 30][int(0, 5)]!;
+  const aw = kind === 'menu' ? 48 : 200, ah = kind === 'menu' ? 24 : 56;
+  const frac = rnd() < 0.3 ? 0.5 : 0;
+  const top = int(0, vh - ah - 1) + frac, start = int(0, vw - aw);
+  const label = ['', 'A label of a middle length here', 'A label wider than the window '.repeat(12)][int(0, 2)]!;
+  const bound = kind === 'select' && rnd() < 0.4 ? [90, 130, 150, 300][int(0, 3)]! : Infinity;
+  document.documentElement.dir = dir;
+  await page.viewport(vw, vh);
+  const f = make({ kind, count, label, place: 'top: ' + top + 'px; inset-inline-start: ' + start + 'px', css: bound < Infinity ? '--md-select-menu-max-block-size: ' + bound + 'px' : '' });
+  await nextFrame(); await openIt(f);
+  const m = f.menu.getBoundingClientRect(), a = f.anchor.getBoundingClientRect();
+  const cs = getComputedStyle(f.menu);
+  const H = f.items.reduce((h, it) => h + it.getBoundingClientRect().height, 0) + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom);
+  // natural width
+  const c = f.menu.style.cssText; f.menu.style.maxInlineSize = 'none'; f.menu.style.position='fixed'; const Wn = f.menu.getBoundingClientRect().width; f.menu.style.cssText = c; await nextFrame();
+  const rb = vh - a.bottom, ra = a.top; const eff = Math.min(H, bound), need = Math.min(eff, 136);
+  const below = rb >= need || ra < need; const room = below ? rb : ra; const h = Math.min(eff, room);
+  const rs = dir === 'ltr' ? vw - a.left : a.right, re = dir === 'ltr' ? a.right : vw - a.left;
+  const band = Math.abs(rs - re) <= 20 && Wn > Math.min(rs, re);
+  const atStart = rs >= Wn || (re < Wn && rs >= re); const w = Math.min(Wn, atStart ? rs : re);
+  const gotBelow = m.top >= a.bottom - 1; const gotStart = dir === 'ltr' ? Math.abs(m.left - a.left) < 1 : Math.abs(m.right - a.right) < 1; const gotEnd = dir === 'ltr' ? Math.abs(m.right - a.right) < 1 : Math.abs(m.left - a.left) < 1;
+  const cut = f.items.filter((it) => { const l = it.shadowRoot!.querySelector('.label')!; return l.scrollWidth > l.clientWidth; }).length;
+  const ok = gotBelow === below && Math.abs(m.height - h) <= 1.01 && m.top >= -1 && m.bottom <= vh + 1 && m.left >= -1 && m.right <= vw + 1
+    && (band ? gotStart || gotEnd : (atStart ? gotStart : gotEnd) && Math.abs(m.width - w) <= 1) && (band || cut === (Wn > w + 1 ? 1 : 0));
+  const key = kind + ' ' + (below ? 'below' : 'above') + ' ' + (band ? 'band' : atStart ? 'start' : 'end') + (Math.max(rb, ra) < need ? ' noroom' : ''); seen[key] = (seen[key] ?? 0) + 1;
+  if (!ok) { bad++; if (bad <= 12) say([i, kind, dir, vw + 'x' + vh, 'count ' + count, 'bound ' + bound, 'natural ' + Wn.toFixed(1) + 'x' + H, 'need ' + need, 'rs ' + rs + ' re ' + re, 'want ' + (below ? 'below ' : 'above ') + (atStart ? 'start ' : 'end ') + w.toFixed(1) + 'x' + h + ' cut ' + cut, box(f)].join(' | ')); }
+}
+document.documentElement.removeAttribute('dir'); await page.viewport(1280, 720);
+say('cases 150, seed 2026, unexpected ' + bad + ', ' + JSON.stringify(seen));
+
+flush();
+}, 500000);

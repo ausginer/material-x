@@ -1,0 +1,66 @@
+$ node bench/zz-mut.ts --prove --only '1 KB allocated|one empty pass|MUTANT|COUNTED'; then --only 'one empty pass'
+A scratch copy of compare.ts at 67f141d1c, since removed. It has no validation rows, so no A/A pass runs.
+Two entries are added on the bytes row, both expected quiet, with the quiet entry's find text:
+- MUTANT: the statement; mutantCount += 1; globalThis.__extra = mutantCount; mutantWitness = [mutantCount x 4]; this.enter();
+- COUNTED: the statement; globalThis.__extra = (globalThis.__extra ?? 0) + 1; this.enter();
+"extra passes" is __extra at the end of a page's 300 moves; undefined is an arm without the patch.
+
+12:33:05 up 8 days, 18:23,  0 users,  load average: 3.03, 3.82, 4.54
+applies: 1 KB allocated per move
+applies: one empty pass per frame, expected to stay quiet
+applies: MUTANT an empty pass that allocates four numbers, expected to stay quiet
+applies: COUNTED empty pass, no allocation, expected to stay quiet
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+flagged: 1 KB allocated per move ["FLAG 1050 B per move","FLAG 1049 B per move","FLAG 1050 B per move"]
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+quiet as expected: one empty pass per frame []
+extra passes in this page: 301
+extra passes in this page: undefined
+extra passes in this page: 301
+extra passes in this page: undefined
+extra passes in this page: 301
+extra passes in this page: 301
+extra passes in this page: 301
+extra passes in this page: 301
+extra passes in this page: undefined
+FLAGGED, expected quiet: MUTANT an empty pass that allocates four numbers ["FLAG 52 B per move","FLAG 47 B per move","FLAG 48 B per move"]
+extra passes in this page: 301
+extra passes in this page: undefined
+extra passes in this page: 301
+extra passes in this page: undefined
+extra passes in this page: 301
+extra passes in this page: 301
+extra passes in this page: 301
+extra passes in this page: 301
+extra passes in this page: undefined
+quiet as expected: COUNTED empty pass, no allocation []
+exit 1
+applies: one empty pass per frame, expected to stay quiet
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+extra passes in this page: undefined
+quiet as expected, not counted: no injection expected to flag ran on its row: one empty pass per frame []
+exit 0
+ 12:40:48 up 8 days, 18:30,  0 users,  load average: 7.02, 4.79, 4.68

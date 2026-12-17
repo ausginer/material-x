@@ -1,0 +1,127 @@
+# Probe: ../probes/gap-transition.browser.test.ts.txt. Playwright's Chromium, Firefox and WebKit, the architect, 2026-12-17.
+# #748's repair is afc31904d (#777). It placed the gap's section with anchor() and anchor-size(). 98a52abcc is the commit before it.
+# The label's column is the control: its transition runs in each reading.
+
+#### At 98a52abcc
+
+== chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+mx-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-select, a value is set: halves in transition 2 of 2, label in transition true
+mx-select, the value is removed: halves in transition 2 of 2, label in transition true
+mx-select, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-select, the field loses the focus: halves in transition 2 of 2, label in transition true
+== firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+mx-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-select, a value is set: halves in transition 2 of 2, label in transition true
+mx-select, the value is removed: halves in transition 2 of 2, label in transition true
+mx-select, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-select, the field loses the focus: halves in transition 2 of 2, label in transition true
+== webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+mx-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-select, a value is set: halves in transition 2 of 2, label in transition true
+mx-select, the value is removed: halves in transition 2 of 2, label in transition true
+mx-select, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-select, the field loses the focus: halves in transition 2 of 2, label in transition true
+#### At afc31904d
+
+== chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+mx-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-select, a value is set: halves in transition 2 of 2, label in transition true
+mx-select, the value is removed: halves in transition 2 of 2, label in transition true
+mx-select, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-select, the field loses the focus: halves in transition 2 of 2, label in transition true
+== firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+mx-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-select, a value is set: halves in transition 2 of 2, label in transition true
+mx-select, the value is removed: halves in transition 2 of 2, label in transition true
+mx-select, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-select, the field loses the focus: halves in transition 2 of 2, label in transition true
+== webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+mx-text-field, a value is set: halves in transition 0 of 2, label in transition true
+mx-text-field, the value is removed: halves in transition 0 of 2, label in transition true
+mx-text-field, the field gets the focus: halves in transition 0 of 2, label in transition true
+mx-text-field, the field loses the focus: halves in transition 0 of 2, label in transition true
+mx-multiline-text-field, a value is set: halves in transition 0 of 2, label in transition true
+mx-multiline-text-field, the value is removed: halves in transition 0 of 2, label in transition true
+mx-multiline-text-field, the field gets the focus: halves in transition 0 of 2, label in transition true
+mx-multiline-text-field, the field loses the focus: halves in transition 0 of 2, label in transition true
+mx-select, a value is set: halves in transition 0 of 2, label in transition true
+mx-select, the value is removed: halves in transition 0 of 2, label in transition true
+mx-select, the field gets the focus: halves in transition 0 of 2, label in transition true
+mx-select, the field loses the focus: halves in transition 0 of 2, label in transition true
+#### At 4204d0c42, this branch
+
+== chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+mx-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-select, a value is set: halves in transition 2 of 2, label in transition true
+mx-select, the value is removed: halves in transition 2 of 2, label in transition true
+mx-select, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-select, the field loses the focus: halves in transition 2 of 2, label in transition true
+== firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+mx-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, a value is set: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the value is removed: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-multiline-text-field, the field loses the focus: halves in transition 2 of 2, label in transition true
+mx-select, a value is set: halves in transition 2 of 2, label in transition true
+mx-select, the value is removed: halves in transition 2 of 2, label in transition true
+mx-select, the field gets the focus: halves in transition 2 of 2, label in transition true
+mx-select, the field loses the focus: halves in transition 2 of 2, label in transition true
+== webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+mx-text-field, a value is set: halves in transition 0 of 2, label in transition true
+mx-text-field, the value is removed: halves in transition 0 of 2, label in transition true
+mx-text-field, the field gets the focus: halves in transition 0 of 2, label in transition true
+mx-text-field, the field loses the focus: halves in transition 0 of 2, label in transition true
+mx-multiline-text-field, a value is set: halves in transition 0 of 2, label in transition true
+mx-multiline-text-field, the value is removed: halves in transition 0 of 2, label in transition true
+mx-multiline-text-field, the field gets the focus: halves in transition 0 of 2, label in transition true
+mx-multiline-text-field, the field loses the focus: halves in transition 0 of 2, label in transition true
+mx-select, a value is set: halves in transition 0 of 2, label in transition true
+mx-select, the value is removed: halves in transition 0 of 2, label in transition true
+mx-select, the field gets the focus: halves in transition 0 of 2, label in transition true
+mx-select, the field loses the focus: halves in transition 0 of 2, label in transition true

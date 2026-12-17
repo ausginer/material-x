@@ -1,0 +1,18 @@
+
+import { Session } from 'node:inspector/promises';
+const f=()=>{};
+const s=new Session(); s.connect();
+async function read(name,setup,body,n){
+  const a=setup();
+  await s.post('HeapProfiler.startSampling',{samplingInterval:64,includeObjectsCollectedByMajorGC:true,includeObjectsCollectedByMinorGC:true});
+  for(let i=0;i<n;i++) body(a);
+  const {profile}=await s.post('HeapProfiler.stopSampling');
+  let t=0; const w=(x,inB)=>{const me=inB||x.callFrame.functionName===body.name; if(me)t+=x.selfSize; x.children.forEach(c=>w(c,me));}; w(profile.head,false);
+  console.log(name.padEnd(24), 'n='+n, (t/n).toFixed(1)+' B per cycle');
+}
+for (const n of [300, 300000]) {
+  await read('empty, unshift+pop',()=>[],function b1(a){a.unshift(f);a.pop();},n);
+  await read('empty, push+pop',()=>[],function b2(a){a.push(f);a.pop();},n);
+  await read('one kept, unshift+pop',()=>[f],function b3(a){a.unshift(f);a.pop();},n);
+  await read('nothing',()=>[],function b4(a){return a.length;},n);
+}
