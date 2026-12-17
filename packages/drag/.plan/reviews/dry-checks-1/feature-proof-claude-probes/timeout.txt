@@ -1,0 +1,25 @@
+$ node .plan/reviews/dry-checks-1/feature-proof-claude-probes/timeout.mjs    (packages/drag, at 567ec8a50, 2026-12-17)
+
+=== as it is, with a limit of 700 ms
+
+     × should all apply to the current source with --prove --dry 704ms
+     × should all apply to the current source with --floors --dry 700ms
+Error: Test timed out in 700ms.
+      Tests  2 failed (2)
+
+vitest exits 1 at 2800 ms
+compare.ts --prove --dry: live from 1383 to 2036 ms
+compare.ts --floors --dry: live from 2086 to 2744 ms
+scratch copies left: 2
+
+=== the same without `signal`
+
+     × should all apply to the current source with --prove --dry 702ms
+     × should all apply to the current source with --floors --dry 702ms
+Error: Test timed out in 700ms.
+      Tests  2 failed (2)
+
+vitest exits 1 at 2774 ms
+compare.ts --prove --dry: live from 1326 to 2871 ms
+compare.ts --floors --dry: live from 2022 to 3003 ms
+scratch copies left: 1

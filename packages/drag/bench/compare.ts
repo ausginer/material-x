@@ -23,6 +23,9 @@
  * unchanged, ends the run.
  * `--prove --dry` stops after that check: it launches no browser, and exits 0 when
  * every selected injection applies.
+ * `tests/compare.node.test.ts` runs `--prove --dry` and `--floors --dry` with
+ * drag's node tests, so a change of `src` that makes an injection stale fails them,
+ * and the same change repairs the injection.
  * `node bench/compare.ts --floors [--only a|b] [--out file]` runs the detection
  * floors: graded injections, each run as a `--prove` injection is, that record
  * their verdicts and readings and never change the exit code. `--prove` doesn't
