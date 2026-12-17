@@ -1,0 +1,123 @@
+Readings of the feature proof of #834, at dee585a6aaea1c6456d9ab897624bef9a381aca6, 2026-12-17.
+Local runs: aube exec just test, in packages/material-x, one engine at a time. Another session ran Chromium tests in its own worktree during a part of them.
+Mutation 1 ran in zz-old.browser.test.ts, a temporary copy of the changed file. Both mutations are removed.
+
+== verify run 50044977870, its jobs' logs: the dialog's and the search's files
+✓  browser/material-x (chromium)  tests/dialog/dialog.browser.test.ts (51 tests) 6412ms
+✓  browser/material-x (chromium)  tests/search/search-view-window.browser.test.ts (58 tests) 10102ms
+✓  browser/material-x (chromium)  tests/search/search-view.browser.test.ts (64 tests) 7451ms
+✓  browser/material-x (chromium)  tests/dialog/dialog-motion.browser.test.ts (5 tests | 1 skipped) 949ms
+✓  browser/material-x (chromium)  tests/search/search-bar.browser.test.ts (16 tests) 1510ms
+✓  spec/material-x (chromium)  tests/dialog/dialog.spec.browser.test.ts (49 tests) 14143ms
+✓  spec/material-x (chromium)  tests/search/search-view.spec.browser.test.ts (118 tests) 10076ms
+✓  spec/material-x (chromium)  tests/search/search-bar.spec.browser.test.ts (39 tests) 3243ms
+✓  visual/material-x (chromium)  tests/search/search.visual.browser.test.ts (6 tests) 1521ms
+✓  visual/material-x (chromium)  tests/dialog/dialog.visual.browser.test.ts (8 tests) 1924ms
+Test Files  379 passed (379)
+Tests  13394 passed | 30 skipped (13424)
+✓  browser/material-x/firefox (firefox)  tests/search/search-view-window.browser.test.ts (58 tests) 9265ms
+✓  browser/material-x/firefox (firefox)  tests/dialog/dialog.browser.test.ts (51 tests | 4 skipped) 5027ms
+✓  browser/material-x/firefox (firefox)  tests/search/search-view.browser.test.ts (64 tests | 3 skipped) 6005ms
+✓  browser/material-x/firefox (firefox)  tests/dialog/dialog-motion.browser.test.ts (5 tests | 2 skipped) 665ms
+✓  browser/material-x/firefox (firefox)  tests/search/search-bar.browser.test.ts (16 tests | 3 skipped) 1376ms
+✓  spec/material-x/firefox (firefox)  tests/dialog/dialog.spec.browser.test.ts (49 tests) 15638ms
+✓  spec/material-x/firefox (firefox)  tests/search/search-view.spec.browser.test.ts (118 tests) 11364ms
+✓  spec/material-x/firefox (firefox)  tests/search/search-bar.spec.browser.test.ts (39 tests) 3054ms
+Test Files  270 passed | 1 skipped (271)
+Tests  10550 passed | 12 expected fail | 446 skipped (11008)
+✓  browser/material-x/webkit (webkit)  tests/dialog/dialog.browser.test.ts (51 tests | 3 skipped) 6236ms
+✓  browser/material-x/webkit (webkit)  tests/search/search-view-window.browser.test.ts (58 tests) 10783ms
+✓  browser/material-x/webkit (webkit)  tests/search/search-view.browser.test.ts (64 tests | 3 skipped) 6101ms
+✓  browser/material-x/webkit (webkit)  tests/dialog/dialog-motion.browser.test.ts (5 tests | 2 skipped) 796ms
+✓  browser/material-x/webkit (webkit)  tests/search/search-bar.browser.test.ts (16 tests | 3 skipped) 1146ms
+✓  spec/material-x/webkit (webkit)  tests/dialog/dialog.spec.browser.test.ts (49 tests | 2 skipped) 14957ms
+✓  spec/material-x/webkit (webkit)  tests/search/search-view.spec.browser.test.ts (118 tests | 1 skipped) 10696ms
+✓  spec/material-x/webkit (webkit)  tests/search/search-bar.spec.browser.test.ts (39 tests) 2991ms
+Test Files  269 passed | 2 skipped (271)
+Tests  10302 passed | 3 expected fail | 703 skipped (11008)
+
+== Chromium, unmutated: tests/dialog/dialog tests/search/search-view
+Test Files  6 passed (6)
+Tests  344 passed | 1 skipped (345)
+
+== the changed file, unmutated
+-- chromium
+Test Files  1 passed (1)
+Tests  51 passed (51)
+✓ |browser (chromium)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 168ms
+✓ |browser (chromium)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 218ms
+-- firefox
+Test Files  1 passed (1)
+Tests  47 passed | 4 skipped (51)
+✓ |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 158ms
+✓ |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 168ms
+-- webkit
+Test Files  1 passed (1)
+Tests  48 passed | 3 skipped (51)
+✓ |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 187ms
+✓ |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 154ms
+
+== the row alone, unmutated (-t stay.open.on.Escape)
+-- chromium
+Test Files  1 passed (1)
+Tests  1 passed | 50 skipped (51)
+✓ |browser (chromium)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 239ms
+-- firefox
+Test Files  1 passed (1)
+Tests  1 passed | 50 skipped (51)
+✓ |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 393ms
+-- webkit
+Test Files  1 passed (1)
+Tests  1 passed | 50 skipped (51)
+✓ |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 379ms
+
+== mutation 1: the row opens its dialog by the script, as before the unit; the whole file
+-- chromium
+Test Files  1 passed (1)
+Tests  51 passed (51)
+✓ |browser (chromium)| tests/dialog/zz-old.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 119ms
+✓ |browser (chromium)| tests/dialog/zz-old.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 100ms
+-- firefox
+Test Files  1 passed (1)
+Tests  47 passed | 4 skipped (51)
+✓ |browser/firefox (firefox)| tests/dialog/zz-old.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 120ms
+✓ |browser/firefox (firefox)| tests/dialog/zz-old.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 114ms
+-- webkit
+Test Files  1 passed (1)
+Tests  48 passed | 3 skipped (51)
+✓ |browser/webkit (webkit)| tests/dialog/zz-old.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 140ms
+✓ |browser/webkit (webkit)| tests/dialog/zz-old.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 113ms
+
+== mutation 1, the row alone
+-- chromium
+Test Files  1 passed (1)
+Tests  1 passed | 50 skipped (51)
+✓ |browser (chromium)| tests/dialog/zz-old.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 190ms
+-- firefox
+Test Files  1 passed (1)
+Tests  1 passed | 50 skipped (51)
+✓ |browser/firefox (firefox)| tests/dialog/zz-old.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 232ms
+-- webkit
+Test Files  1 passed (1)
+Tests  1 passed | 50 skipped (51)
+✓ |browser/webkit (webkit)| tests/dialog/zz-old.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 287ms
+
+== mutation 2: dialog.ts drops the event.preventDefault() of its cancel listener (-t stay.open)
+-- chromium
+AssertionError: expected [ [ 'cancel', 'close' ], false ] to deeply equal [ [ 'cancel' ], true ]
+Test Files  1 failed (1)
+Tests  3 failed | 6 passed | 42 skipped (51)
+× |browser (chromium)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 361ms
+× |browser (chromium)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 173ms
+-- firefox
+AssertionError: expected [ [ 'cancel', 'close' ], false ] to deeply equal [ [ 'cancel' ], true ]
+Test Files  1 failed (1)
+Tests  3 failed | 6 passed | 42 skipped (51)
+× |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 418ms
+× |browser/firefox (firefox)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 410ms
+-- webkit
+AssertionError: expected [ [ 'cancel', 'close' ], false ] to deeply equal [ [ 'cancel' ], true ]
+Test Files  1 failed (1)
+Tests  3 failed | 6 passed | 42 skipped (51)
+× |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on Escape when the host’s cancel is prevented 467ms
+× |browser/webkit (webkit)| tests/dialog/dialog.browser.test.ts:195 > mx-dialog closing (D13) > should stay open on requestClose() when the host’s cancel is prevented 186ms
