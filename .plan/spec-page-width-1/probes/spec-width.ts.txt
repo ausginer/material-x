@@ -1,0 +1,126 @@
+/*
+ * Reads which pages under /spec/ are wider than the window, what makes them so, and what trial
+ * styles change. Run: node spec-width.ts <chromium|firefox|webkit> <a build of the site> <packages/site>
+ */
+import { readdir, readFile, stat } from 'node:fs/promises';
+import { createServer } from 'node:http';
+import { createRequire } from 'node:module';
+import { extname, join } from 'node:path';
+
+const [engine, dist, site] = process.argv.slice(2) as [string, string, string];
+const playwright = createRequire(join(site, 'package.json'))('playwright');
+const BASE = '/material-x/';
+const TYPES: Record<string, string> = { '.css': 'text/css', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json' };
+const server = createServer(async (request, response) => {
+  try {
+    let file = join(dist, decodeURIComponent(new URL(request.url!, 'http://x').pathname.slice(BASE.length)));
+    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
+    const body = await readFile(file);
+    response.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' }).end(body);
+  } catch { response.writeHead(404).end(); }
+});
+await new Promise<void>((done) => server.listen(0, '127.0.0.1', done));
+const url = 'http://127.0.0.1:' + (server.address() as { port: number }).port + BASE;
+
+const paths: string[] = [];
+const walk = async (directory: string) => {
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (entry.isDirectory()) await walk(join(directory, entry.name));
+    else if (entry.name === 'index.html') paths.push(directory.slice(dist.length + 1) + '/');
+  }
+};
+await walk(join(dist, 'spec'));
+paths.sort();
+
+const WIDTHS = [320, 360, 412, 599, 600, 839, 840, 1024, 1199, 1280];
+const BREAK = '.spec-article { overflow-wrap: break-word; }';
+const title = (width: number, size: string) =>
+  ' @media (width < ' + width + 'px) { .spec-page > h1, .spec-page h1 { font-size: var(--md-sys-typescale-' + size + '-size); line-height: var(--md-sys-typescale-' + size + '-line-height); } }';
+const TRIALS = {
+  'as built': '',
+  'words break': BREAK,
+  'words break, in tables too (anywhere)': '.spec-article { overflow-wrap: anywhere; }',
+  'words break, titles display-medium under 600px': BREAK + title(600, 'display-medium'),
+  'words break, titles display-small under 600px': BREAK + title(600, 'display-small'),
+  'words break, titles headline-large under 600px': BREAK + title(600, 'headline-large'),
+  'words break, titles headline-large under 600px and display-medium under 1200px': BREAK + title(1200, 'display-medium') + title(600, 'headline-large'),
+};
+const browser = await playwright[engine].launch(engine === 'chromium' ? { channel: 'chromium' } : {});
+const context = await browser.newContext({ viewport: { width: 360, height: 900 }, deviceScaleFactor: 1 });
+// The images of the copy: none is needed for a width, because each is at most as wide as the article.
+await context.route(/firebasestorage|googleusercontent/u, (route: { abort(): void }) => route.abort());
+const page = await context.newPage();
+const wide = new Map<string, { page: string; over: number }[]>();
+const kinds = new Map<string, Set<string>>();
+const rest: string[] = [];
+const tables = new Map<string, number>();
+
+for (const path of paths) {
+  await page.goto(url + path);
+  await page.waitForFunction(async () => { await document.fonts.ready; return customElements.get('mx-top-app-bar'); });
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 900 });
+    let built: number[] = [];
+    for (const [trial, css] of Object.entries(TRIALS)) {
+      const read = await page.evaluate((text: string) => {
+        document.querySelector('#trial')?.remove();
+        const style = document.createElement('style'); style.id = 'trial'; style.textContent = text; document.head.append(style);
+        const root = document.documentElement;
+        const over = root.scrollWidth - root.clientWidth;
+        const out: string[] = [];
+        // Each word that ends past the window outside a scroll area.
+        const walker = document.createTreeWalker(document.querySelector('main')!, NodeFilter.SHOW_TEXT);
+        for (let node = walker.nextNode(); over > 0 && node; node = walker.nextNode()) {
+          const parent = node.parentElement!;
+          for (const { 0: word, index } of node.textContent!.matchAll(/\S+/gu)) {
+            const range = document.createRange();
+            range.setStart(node, index); range.setEnd(node, index + word.length);
+            const box = range.getBoundingClientRect();
+            if (!box.width || box.right + scrollX <= root.clientWidth + 0.5) continue;
+            let clipped = false;
+            for (let a: Element | null = parent; a && a !== document.body; a = a.parentElement) clipped ||= getComputedStyle(a).overflowX !== 'visible';
+            if (clipped) continue;
+            out.push(parent.closest('h1') ? 'a word of the title' : /^https?:/u.test(word) ? 'an address' : /^md\./u.test(word) ? 'a token name' : 'another word: ' + word.slice(0, 40));
+          }
+        }
+        return { over, out, tables: [...document.querySelectorAll('.spec-article table')].map((t) => Math.round(t.getBoundingClientRect().width)) };
+      }, css);
+      const key = trial + ' at ' + width + 'px';
+      if (read.over > 0) {
+        wide.set(key, [...(wide.get(key) ?? []), { page: path, over: read.over }]);
+        if (trial === 'as built') for (const kind of read.out) kinds.set(kind, (kinds.get(kind) ?? new Set()).add(path));
+        else if (trial !== 'words break, in tables too (anywhere)' && !trial.includes('display')) rest.push(key + ' ' + path + ' ' + read.over + ' ' + [...new Set(read.out)].join('; '));
+      }
+      if (trial === 'as built') built = read.tables;
+      else tables.set(trial, (tables.get(trial) ?? 0) + read.tables.filter((w: number, i: number) => Math.abs(w - built[i]!) > 1).length);
+    }
+  }
+}
+console.log('# ' + engine + ', ' + paths.length + ' pages');
+for (const trial of Object.keys(TRIALS)) for (const width of WIDTHS) {
+  const list = (wide.get(trial + ' at ' + width + 'px') ?? []).sort((a, b) => b.over - a.over);
+  if (list.length || trial === 'as built') console.log(trial + ' at ' + width + 'px: ' + list.length + ' pages wider than the window' + (list.length ? ', by 1px to ' + list[0]!.over + 'px; the widest: ' + list.slice(0, 3).map((l) => l.page + ' ' + l.over).join(', ') : ''));
+}
+console.log('what is past the window as built, with the number of pages:');
+for (const [kind, set] of [...kinds].sort((a, b) => b[1].size - a[1].size)) console.log('  ' + set.size + '  ' + kind + (set.size < 4 ? '  ' + [...set].join(' ') : ''));
+console.log('tables whose width a trial changes, over all pages and widths: ' + JSON.stringify(Object.fromEntries(tables)));
+console.log('pages still wider with a trial:'); for (const line of rest) console.log('  ' + line);
+await page.setViewportSize({ width: 320, height: 900 });
+const words: [number, string, string][] = [];
+for (const path of paths) {
+  await page.goto(url + path);
+  await page.waitForFunction(async () => { await document.fonts.ready; return customElements.get('mx-top-app-bar'); });
+  const [width, word] = await page.evaluate(() => {
+    const node = document.querySelector('main h1')!.firstChild!;
+    let widest: [number, string] = [0, ''];
+    for (const { 0: text, index } of node.textContent!.matchAll(/\S+/gu)) {
+      const range = document.createRange(); range.setStart(node, index); range.setEnd(node, index + text.length);
+      const { width } = range.getBoundingClientRect(); if (width > widest[0]) widest = [width, text];
+    }
+    return widest;
+  });
+  words.push([width, word, path]);
+}
+console.log('the widest words of titles at 320px, in px: ' + words.sort((a, b) => b[0] - a[0]).slice(0, 14).map(([w, t]) => t + ' ' + w.toFixed(0)).join(', '));
+console.log('the title: ' + await page.evaluate(() => { const s = getComputedStyle(document.querySelector('main h1')!); return s.fontSize + '/' + s.lineHeight + ', room ' + document.querySelector('main h1')!.clientWidth + 'px'; }));
+await browser.close(); server.close();
