@@ -8,6 +8,12 @@ import { capture, nextFrame, settleAnimations } from './browser.ts';
 export const TAB: string =
   server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
 
+/** The key that moves focus back, as {@link TAB} moves it on. */
+export const SHIFT_TAB: string =
+  server.browser === 'safari'
+    ? '{Alt>}{Shift>}{Tab}{/Shift}{/Alt}'
+    : '{Shift>}{Tab}{/Shift}';
+
 /** Moves keyboard focus to the first tab stop of `fixture`. */
 export async function focusFirst(fixture: HTMLElement): Promise<void> {
   const before = document.createElement('button');
@@ -34,7 +40,7 @@ function channels(color: string): Uint8ClampedArray {
   const canvas = document.createElement('canvas');
   canvas.width = 1;
   canvas.height = 1;
-  const context = canvas.getContext('2d')!;
+  const context = canvas.getContext('2d', { willReadFrequently: true })!;
   context.fillStyle = color;
   context.fillRect(0, 0, 1, 1);
   return context.getImageData(0, 0, 1, 1).data;

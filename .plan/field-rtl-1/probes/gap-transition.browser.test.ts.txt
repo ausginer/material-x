@@ -1,0 +1,41 @@
+// Probe for the missing transition of the gap's halves: how many of the two halves run a transition when an outlined field opens its gap, by a
+// value and by the focus, and when it closes it. Readings: ../checks/gap-transition-2026-12-17.txt.
+// Run: copy to packages/material-x/tests/text-field/gap-transition.browser.test.ts, then, in packages/material-x:
+// MX_TEST_ENGINES=webkit aube exec just test tests/text-field/gap-transition.browser.test.ts
+// It writes gap-transition.<engine>.txt in packages/material-x.
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextFrame } from '../browser.ts';
+
+it('should read', async () => {
+  const lines = ['== ' + server.browser + ' ' + navigator.userAgent];
+  for (const tag of ['mx-text-field', 'mx-multiline-text-field', 'mx-select']) {
+    const field = document.createElement(tag) as any;
+    field.setAttribute('outlined', '');
+    field.innerHTML = '<span slot="label">Label</span>' + (tag === 'mx-select' ? '<mx-option>Apple</mx-option>' : '');
+    document.body.append(field);
+    for (let i = 0; i < 5; i++) await nextFrame();
+    const gap = field.shadowRoot.querySelector('.notched-outline').children[1];
+    const read = (): string => getComputedStyle(gap, '::before').transform + getComputedStyle(gap, '::after').transform;
+    const change = async (name: string, act: () => void): Promise<void> => {
+      read();
+      act();
+      await nextFrame();
+      read();
+      const halves = field.shadowRoot.getAnimations().filter((a: any) => a instanceof CSSTransition && a.effect.target === gap && a.effect.pseudoElement);
+      const label = field.shadowRoot.getAnimations().some((a: any) => a instanceof CSSTransition && a.transitionProperty === 'scale');
+      lines.push(tag + ', ' + name + ': halves in transition ' + halves.length + ' of 2, label in transition ' + label);
+      field.shadowRoot.getAnimations().forEach((a: any) => a.finish());
+      await nextFrame();
+    };
+    await change('a value is set', () => { field.value = 'Apple'; });
+    await change('the value is removed', () => { field.value = ''; });
+    await change('the field gets the focus', () => { field.focus(); });
+    await change('the field loses the focus', () => { field.blur(); (document.activeElement as any)?.blur?.(); });
+    field.remove();
+  }
+  await commands.writeFile('gap-transition.' + server.browser + '.txt', lines.join('\n') + '\n');
+});

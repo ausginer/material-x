@@ -1,0 +1,41 @@
+# Probe: ../probes/webkit-gap-transition.browser.test.ts.txt. Playwright's Chromium, Firefox and WebKit, 2026-12-17.
+
+#### The three sheets as at 3b6e73927
+
+== chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+as shipped, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+as shipped, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+no anchor functions, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+no anchor functions, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+
+== firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+as shipped, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+as shipped, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+no anchor functions, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+no anchor functions, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+
+== webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+as shipped, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(0, 0, 0, 1, 0, 0), transitions scale translate
+as shipped, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(0, 0, 0, 1, 0, 0), transitions scale translate
+no anchor functions, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(0, 0, 0, 1, 0, 0), transitions scale translate
+no anchor functions, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(0, 0, 0, 1, 0, 0), transitions scale translate
+
+#### With the repair
+
+== chromium Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36
+as shipped, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+as shipped, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+no anchor functions, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+no anchor functions, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+
+== firefox Mozilla/5.0 (X11; Linux x86_64; rv:159.0) Gecko/20100101 Firefox/159.0
+as shipped, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+as shipped, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+no anchor functions, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+no anchor functions, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(1, 0, 0, 1, 0, 0), transitions transform::before transform::after scale translate
+
+== webkit Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/27.2 Safari/605.1.15
+as shipped, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(0, 0, 0, 1, 0, 0), transitions scale translate
+as shipped, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(0, 0, 0, 1, 0, 0), transitions scale translate
+no anchor functions, ltr: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(0, 0, 0, 1, 0, 0), transitions scale translate
+no anchor functions, rtl: duration 0.138s, transform at rest matrix(1, 0, 0, 1, 0, 0), at once after the value matrix(0, 0, 0, 1, 0, 0), transitions scale translate

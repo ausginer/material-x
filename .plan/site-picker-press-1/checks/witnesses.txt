@@ -1,0 +1,145 @@
+# The witnesses of #814 r0 in Chromium, 2026-12-17, with the two rows' change on 7659b1a9c.
+# Run in packages/site, with material-x built first. Each run builds the site:
+#   aube exec -- vitest run -c vitest.config.ts tests/rows/picker.node.test.ts \
+#     -t 'should close on a press outside it|should draw a ring on a swatch that a reopening after a press' --reporter=verbose
+# The lines of the skipped rows are left out. Each mutation was reverted after its run.
+# The whole file, unmutated: 41 of 41 rows pass.
+
+== no mutation, before the mutations
+RUN  v5.1.0 /workspaces/worktrees/d/packages/site
+
+ ✓ |rows| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 808ms
+ ✓ |rows| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 866ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 39 skipped (41)
+   Start at  08:39:45
+   Duration  116.95s (tests 86%, import 13%, transform 1%)
+
+== PK3: the popover is manual
+diff --git a/packages/site/src/layouts/Page.astro b/packages/site/src/layouts/Page.astro
+index 73eecba4e..49b87b35e 100644
+--- a/packages/site/src/layouts/Page.astro
++++ b/packages/site/src/layouts/Page.astro
+@@ -240,3 +240,3 @@ const githubLabel =
+       class="picker"
+-      popover
++      popover="manual"
+       role="dialog"
+
+RUN  v5.1.0 /workspaces/worktrees/d/packages/site
+
+ × |rows| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 828ms
+   → expected true to be false // Object.is equality
+ × |rows| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 830ms
+   → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/rows/picker.node.test.ts:462:33
+    460|       await page.locator('.components-intro').click();
+    461|
+    462|       await expect(isOpen(page)).resolves.toBe(false);
+       |                                 ^
+    463|     });
+    464|   });
+ ❯ withPage tests/rows/picker.node.test.ts:232:5
+ ❯ tests/rows/picker.node.test.ts:458:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |rows| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/rows/picker.node.test.ts:902:33
+    900|       await page.keyboard.press('ArrowRight');
+    901|       await page.locator('.components-intro').click();
+    902|       await expect(isOpen(page)).resolves.toBe(false);
+       |                                 ^
+    903|       await openPicker(page);
+    904|
+ ❯ withPage tests/rows/picker.node.test.ts:232:5
+ ❯ tests/rows/picker.node.test.ts:898:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 skipped (41)
+   Start at  08:41:50
+   Duration  103.83s (tests 86%, import 13%, transform 1%)
+
+== PK10: keyed is not removed on beforetoggle
+diff --git a/packages/site/src/picker/picker.ts b/packages/site/src/picker/picker.ts
+index ad4057ef8..6f7092d7f 100644
+--- a/packages/site/src/picker/picker.ts
++++ b/packages/site/src/picker/picker.ts
+@@ -107,3 +107,2 @@ export function mountPicker(popover: HTMLElement, data: Schemes): void {
+   // arrow key.
+-  popover.addEventListener('beforetoggle', unkey);
+   const group = popover.querySelector('mx-connected-button-group')!;
+
+RUN  v5.1.0 /workspaces/worktrees/d/packages/site
+
+ ✓ |rows| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 1119ms
+ × |rows| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 964ms
+   → expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |rows| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible
+AssertionError: expected { focused: true, …(2) } to deeply equal { focused: true, …(2) }
+
+- Expected
++ Received
+
+  {
+    "focusVisible": false,
+    "focused": true,
+-   "outlineStyle": "none",
++   "outlineStyle": "solid",
+  }
+
+ ❯ tests/rows/picker.node.test.ts:913:22
+    911|         }));
+    912|
+    913|       expect(swatch).toEqual({
+       |                      ^
+    914|         focused: true,
+    915|         focusVisible: swatch.focusVisible,
+ ❯ withPage tests/rows/picker.node.test.ts:232:5
+ ❯ tests/rows/picker.node.test.ts:898:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed | 39 skipped (41)
+   Start at  08:43:34
+   Duration  101.76s (tests 84%, import 15%, transform 1%)
+
+== no mutation, after the mutations
+RUN  v5.1.0 /workspaces/worktrees/d/packages/site
+
+ ✓ |rows| tests/rows/picker.node.test.ts:457 > PK3: the popover > should close on a press outside it 808ms
+ ✓ |rows| tests/rows/picker.node.test.ts:897 > PK10: swatches > should draw a ring on a swatch that a reopening after a press focuses only where it matches :focus-visible 911ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed | 39 skipped (41)
+   Start at  08:45:48
+   Duration  107.38s (tests 87%, import 11%, transform 1%)

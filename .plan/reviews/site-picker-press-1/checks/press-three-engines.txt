@@ -1,0 +1,32 @@
+# probes/zz-review-press.ts.txt on the site's unmutated build at d3af71d2c, 2026-12-17, one engine at a time.
+# The second press of each engine is the one that the rows had on main: the control, which must navigate.
+
+chromium 158.0.8127.18 20 runs of each case
+  locator('.components-intro').click() | PK3
+    20 x hit p.components-intro, link or control in its path: none; closed; same document, 0 navigations, on /material-x/components/
+  locator('.components-intro').click() | PK10
+    20 x hit p.components-intro, link or control in its path: none; closed, reopened {"focused":true,"focusVisible":false,"outline":"none"}; same document, 0 navigations, on /material-x/components/
+  mouse.click(400, 600), the control | PK3
+    20 x hit span.tile-name, link or control in its path: a.host; closed; ANOTHER document, 1 navigations, on /material-x/components/buttons/
+  mouse.click(400, 600), the control | PK10
+    20 x hit span.tile-name, link or control in its path: a.host; closed, reopened {"focused":true,"focusVisible":false,"outline":"none"}; ANOTHER document, 1 navigations, on /material-x/components/buttons/
+
+firefox 159.0 20 runs of each case
+  locator('.components-intro').click() | PK3
+    20 x hit p.components-intro, link or control in its path: none; closed; same document, 0 navigations, on /material-x/components/
+  locator('.components-intro').click() | PK10
+    20 x hit p.components-intro, link or control in its path: none; closed, reopened {"focused":true,"focusVisible":false,"outline":"none"}; same document, 0 navigations, on /material-x/components/
+  mouse.click(400, 600), the control | PK3
+    20 x hit span.tile-name, link or control in its path: a.host; closed; ANOTHER document, 1 navigations, on /material-x/components/buttons/
+  mouse.click(400, 600), the control | PK10
+    20 x hit span.tile-name, link or control in its path: a.host; closed, reopened {"focused":true,"focusVisible":false,"outline":"none"}; ANOTHER document, 1 navigations, on /material-x/components/buttons/
+
+webkit 27.2 20 runs of each case
+  locator('.components-intro').click() | PK3
+    20 x hit p.components-intro, link or control in its path: none; closed; same document, 0 navigations, on /material-x/components/
+  locator('.components-intro').click() | PK10
+    20 x hit p.components-intro, link or control in its path: none; closed, reopened {"focused":true,"focusVisible":false,"outline":"none"}; same document, 0 navigations, on /material-x/components/
+  mouse.click(400, 600), the control | PK3
+    20 x hit span.tile-name, link or control in its path: a.host; closed; ANOTHER document, 1 navigations, on /material-x/components/buttons/
+  mouse.click(400, 600), the control | PK10
+    20 x hit span.tile-name, link or control in its path: a.host; closed, reopened {"focused":true,"focusVisible":false,"outline":"none"}; ANOTHER document, 1 navigations, on /material-x/components/buttons/

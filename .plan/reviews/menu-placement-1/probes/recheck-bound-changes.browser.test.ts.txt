@@ -1,0 +1,87 @@
+import { it } from 'vitest';
+import { page, userEvent, commands } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import '../../src/select/select.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+const lines: string[] = [];
+const say = (s: string) => { lines.push(s); };
+const flush = () => { console.log('PROBE\n' + lines.join('\n') + '\nENDPROBE'); lines.length = 0; };
+type Opt = { kind: 'menu' | 'select'; count: number; place: string; label?: string; css?: string; value?: string; pos?: string; dir?: string };
+function make({ kind, count, place, label, css = '', value, pos = 'fixed' }: Opt) {
+  const L = (i: number) => (i === 0 && label) || 'Item ' + i;
+  const A = Array.from({ length: count }, (_, i) => i);
+  document.body.innerHTML = kind === 'menu'
+    ? '<button popovertarget="m" style="position: ' + pos + '; block-size: 24px; inline-size: 48px; padding: 0; border: 0; margin: 0; ' + place + '">More</button><mx-menu id="m" style="' + css + '">' + A.map((i) => '<mx-menu-item>' + L(i) + '</mx-menu-item>').join('') + '</mx-menu>'
+    : '<mx-select style="position: ' + pos + '; inline-size: 200px; ' + place + ';' + css + '"' + (value ? ' value="' + value + '"' : '') + '><span slot="label">F</span>' + A.map((i) => '<mx-option value="' + i + '">' + L(i) + '</mx-option>').join('') + '</mx-select>';
+  const host = document.querySelector<HTMLElement>(kind === 'menu' ? 'mx-menu' : 'mx-select')!;
+  return { host, count, kind,
+    get menu() { return kind === 'menu' ? host : host.shadowRoot!.querySelector<HTMLElement>('.menu')!; },
+    get list() { return kind === 'menu' ? host.shadowRoot!.querySelector('slot')! : host.shadowRoot!.querySelector('.menu slot')! as HTMLElement; },
+    get anchor() { return kind === 'menu' ? document.querySelector('button')! : host.shadowRoot!.querySelector<HTMLElement>('.notched-outline')!; },
+    get items() { return [...host.querySelectorAll<HTMLElement>(kind === 'menu' ? 'mx-menu-item' : 'mx-option')]; } };
+}
+type F = ReturnType<typeof make>;
+async function openIt(f: F, settle = true) {
+  if (f.kind === 'menu') await userEvent.click(f.anchor); else { f.host.focus(); await userEvent.keyboard('{ArrowDown}'); }
+  if (settle) await settleAnimations(f.host);
+  await nextFrame();
+}
+function box(f: F) {
+  const m = f.menu.getBoundingClientRect(); const a = f.anchor.getBoundingClientRect();
+  const side = m.top >= a.bottom - 1 ? 'below' : m.bottom <= a.top + 1 ? 'above' : 'OVER';
+  const edge = (Math.abs(m.left - a.left) < 1 ? 'L' : '') + (Math.abs(m.right - a.right) < 1 ? 'R' : '') || 'x';
+  const inWin = m.left >= -0.5 && m.top >= -0.5 && m.right <= innerWidth + 0.5 && m.bottom <= innerHeight + 0.5;
+  const whole = f.items.filter((i) => { const b = i.getBoundingClientRect(); return b.top >= m.top - 0.5 && b.bottom <= m.bottom + 0.5; }).length;
+  return side + ' ' + edge + ' x ' + m.left.toFixed(1) + '-' + m.right.toFixed(1) + ' y ' + m.top.toFixed(1) + '-' + m.bottom.toFixed(1) + ' h ' + m.height.toFixed(1) + ' room ' + (innerHeight - a.bottom).toFixed(1) + '/' + a.top.toFixed(1) + ' whole ' + whole + (inWin ? '' : ' OUTSIDE');
+}
+it('probe', async () => {
+let s = 805; const rnd = () => ((s = (s * 1103515245 + 12345) % 2147483648) / 2147483648);
+const int = (a: number, b: number) => a + Math.floor(rnd() * (b - a + 1));
+const P = '--md-select-menu-max-block-size';
+const bounds = ['60px', '90px', '120px', '150px', '300px', '30vh', 'calc(100px + 1em)', 'min(200px, 40vh)', '8em', '10rem'];
+const resolved = (f: F, b: string) => { const d = document.createElement('div'); d.style.cssText = 'position:fixed;visibility:hidden;font-size:' + getComputedStyle(f.menu).fontSize + ';height:' + b; document.body.append(d); const h = d.getBoundingClientRect().height; d.remove(); return h; };
+const over = (f: F) => { const m = f.menu.getBoundingClientRect(), a = f.anchor.getBoundingClientRect(); return m.top < a.bottom - 1 && m.bottom > a.top + 1; };
+const outer = (f: F) => { const o = f.menu.shadowRoot!.querySelector('slot')!; return o.scrollHeight - o.clientHeight; };
+let reads = 0, high = 0, atBound = 0, covers = 0, twoScrollers = 0, lower = 0;
+for (let i = 0; i < 100; i++) {
+  const dir = rnd() < 0.5 ? 'ltr' : 'rtl'; document.documentElement.dir = dir;
+  let b = bounds[int(0, bounds.length - 1)]!; const count = [2, 4, 8, 60][int(0, 3)]!; const scrolls = rnd() < 0.35;
+  let vw = int(400, 1280), vh = int(170, 800);
+  await page.viewport(vw, vh);
+  const start = rnd() < 0.5 ? 'inset-inline-start: 10px' : 'inset-inline-end: 4px';
+  const f = make({ kind: 'select', count, label: rnd() < 0.3 ? 'A label that is wider than its field' : '', pos: scrolls ? 'absolute' : 'fixed', place: (scrolls ? 'top: ' + (600 + int(0, vh - 60)) + 'px; ' : 'top: calc(' + int(0, 100) / 100 + ' * (100vh - 56px)); ') + start, css: P + ': ' + b });
+  if (scrolls) { document.body.insertAdjacentHTML('beforeend', '<div style="height:3000px"></div>'); scrollTo(0, 600); await wait(50); } else scrollTo(0, 0);
+  await nextFrame(); await openIt(f);
+  const steps: string[] = [];
+  const read = (what: string) => {
+    const want = resolved(f, b), h = f.menu.getBoundingClientRect().height; reads++; steps.push(what + ' bound ' + b + '=' + want.toFixed(1) + ' ' + box(f));
+    if (h > want + 0.05) { high++; if (high <= 10) say('HIGHER, case ' + i + ': ' + steps.join(' || ')); }
+    if (Math.abs(h - want) <= 0.05) atBound++; else lower++;
+    if (over(f)) { covers++; if (covers <= 6) say('COVERS, case ' + i + ': ' + steps.join(' || ')); }
+    if (outer(f) > 1) { twoScrollers++; if (twoScrollers <= 6) say('OUTER SCROLLS by ' + outer(f) + ', case ' + i + ': ' + steps.join(' || ')); }
+  };
+  read('open');
+  for (let k = 0; k < 3; k++) {
+    if (rnd() < 0.2) { b = bounds[int(0, bounds.length - 1)]!; f.host.style.setProperty(P, b); await wait(120); read('bound set'); continue; }
+    if (scrolls && rnd() < 0.6) { scrollBy(0, int(-60, 60)); await wait(150); read('scrolled'); }
+    else { vw = int(400, 1280); vh = int(170, 800); await page.viewport(vw, vh); await wait(150); read(vw + 'x' + vh); }
+    if (!f.menu.matches(':popover-open')) { say('closed, case ' + i); break; }
+  }
+}
+say('100 selects, ' + reads + ' reads: higher than the bound ' + high + ', at the bound ' + atBound + ', lower ' + lower + ', covering the field ' + covers + ', the outer slot scrolls ' + twoScrollers);
+document.documentElement.removeAttribute('dir'); scrollTo(0, 0);
+for (const v of ['', 'none', '50%', '100%', 'calc(50% + 20px)', 'min(50%, 300px)', 'auto', 'fit-content', 'wrong', '0', '0px', '10px', '16px', '17px', '-5px']) for (const [w, place] of [[720, 'bottom: 40px; left: 20px'], [720, 'top: 100px; left: 20px'], [200, 'top: 60px; left: 20px']] as const) {
+  await page.viewport(1280, w); const f = make({ kind: 'select', count: 60, place, css: v ? P + ': ' + v : '' }); await nextFrame(); await openIt(f); const at = box(f); if (w === 200) { await page.viewport(1280, 720); await wait(200); }
+  say('value ' + (v || 'unset') + ', ' + w + ', ' + place + ': ' + at + (w === 200 ? ' | grows to 720: ' + box(f) : ''));
+}
+for (const v of ['', '120px']) { await page.viewport(1280, 200); const f = make({ kind: 'select', count: 60, place: 'top: 60px; left: 20px', css: v ? P + ': ' + v : '' }); await nextFrame(); await openIt(f); await page.viewport(1280, 720); await wait(200);
+  await userEvent.keyboard('{Escape}'); const hs = new Set<number>(); let n = 0; const t = performance.now(); while (performance.now() - t < 500) { if (getComputedStyle(f.menu).display !== 'none') { hs.add((f.menu as HTMLElement).offsetHeight); n++; } await new Promise((r) => requestAnimationFrame(r)); } say('closing, bound ' + (v || 'unset') + ': heights ' + [...hs].join(' ') + ' in ' + n + ' frames'); }
+for (const [w, top] of [[260, 100], [200, 60], [720, 580], [720, 332]] as const) for (const b of ['60px', '80px', '104px', '104.5px', '105px', '106px', '120px', '135px', '136px', '200px', '30vh']) {
+  let loss = 0, cut = 0; for (let run = 0; run < 3; run++) { await page.viewport(1280, w); const f = make({ kind: 'select', count: 60, place: 'top: ' + top + 'px; left: 20px', css: P + ': ' + b }); await nextFrame(); await openIt(f, run !== 1);
+    const m0 = f.menu.getBoundingClientRect(); await commands.pointerMove(m0.left + 60, m0.top + m0.height / 2, 2); await userEvent.keyboard('{End}'); const at = f.list.scrollTop; let low = at; for (let t = 0; t < 10; t++) { await wait(50); low = Math.min(low, f.list.scrollTop); } loss = Math.max(loss, at - low);
+    const m = f.menu.getBoundingClientRect(), l = f.items.at(-1)!.getBoundingClientRect(); if (l.bottom > m.bottom + 0.01 || (l.top < m.top && m.height > 60)) cut++; }
+  say('End, window ' + w + ', top ' + top + ', bound ' + b + ': max loss ' + loss.toFixed(2) + ', last cut ' + cut + '/3');
+}
+await page.viewport(1280, 720); flush();
+}, 900000);

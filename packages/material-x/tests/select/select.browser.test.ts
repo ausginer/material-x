@@ -1,14 +1,41 @@
-import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
+import {
+  afterEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  type TestContext,
+} from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type Option from '../../src/select/option.ts';
 import '../../src/select/select.ts';
 import type Select from '../../src/select/select.ts';
 import { nextFrame, nextPaint, settleAnimations } from '../browser.ts';
+import { SHIFT_TAB, TAB } from '../focus-indicator.ts';
+import {
+  countWhole,
+  cutLabels,
+  inlineEdges,
+  isInWindow,
+  isWhole,
+  setPageDirection,
+  setWindow,
+  WIDE_LABEL,
+} from '../menu/menu-place.ts';
 
-const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
-const itFailsInWebKit = server.browser === 'webkit' ? it.fails : it;
-// WebKit keeps a reveal by the keyboard on some runs and loses it on others.
-const itSkippedInWebKit = it.skipIf(server.browser === 'webkit');
+/** A label about 340px wide, wider than the 200px field of a placed select. */
+const OPTION_LABEL = 'An option whose label is much wider than its field';
+
+/**
+ * Skips a row whose key is an arrow pressed with Alt in Safari: safaridriver
+ * gives such an arrow a control character as its `key`.
+ */
+function skipAltArrowInSafari({ skip }: TestContext, key: string): void {
+  skip(
+    server.browser === 'safari' && key.startsWith('{Alt>}'),
+    'safaridriver sends no arrow with Alt',
+  );
+}
 
 const FRUITS = ['Apple', 'Banana', 'Cherry', 'Date', 'Elderberry'] as const;
 
@@ -479,22 +506,26 @@ describe('mx-select controlled choice', () => {
 });
 
 describe('mx-select keyboard while closed', () => {
-  it.each([
+  it.for([
     '{ArrowDown}',
     '{ArrowUp}',
     '{Enter}',
     ' ',
     '{Alt>}{ArrowDown}{/Alt}',
-  ])('should open with the selected option active on %s', async (key) => {
-    const select = createSelect({ value: 'Cherry' });
+  ])(
+    'should open with the selected option active on %s',
+    async (key, context) => {
+      skipAltArrowInSafari(context, key);
+      const select = createSelect({ value: 'Cherry' });
 
-    await focusAndOpen(select, key);
+      await focusAndOpen(select, key);
 
-    expect([isOpen(select), activeOf(select)]).toEqual([
-      true,
-      optionNamed(select, 'Cherry'),
-    ]);
-  });
+      expect([isOpen(select), activeOf(select)]).toEqual([
+        true,
+        optionNamed(select, 'Cherry'),
+      ]);
+    },
+  );
 
   it('should open with the first enabled option active when none is selected', async () => {
     const select = createSelect({
@@ -647,9 +678,10 @@ describe('mx-select keyboard while open', () => {
     expect(activeOf(select)).toBe(optionNamed(select, 'Item 0'));
   });
 
-  it.each(['{Enter}', ' ', '{Alt>}{ArrowUp}{/Alt}'])(
+  it.for(['{Enter}', ' ', '{Alt>}{ArrowUp}{/Alt}'])(
     'should choose the active option and close on %s',
-    async (key) => {
+    async (key, context) => {
+      skipAltArrowInSafari(context, key);
       const select = createSelect({ value: 'Apple' });
       const events = recordChoices();
 
@@ -683,7 +715,7 @@ describe('mx-select keyboard while open', () => {
     const events = recordChoices();
 
     await focusAndOpen(select);
-    await userEvent.keyboard('{ArrowDown}{Shift>}{Tab}{/Shift}');
+    await userEvent.keyboard(`{ArrowDown}${SHIFT_TAB}`);
 
     expect([isOpen(select), events.length, document.activeElement]).toEqual([
       false,
@@ -793,21 +825,20 @@ describe('mx-select typeahead', () => {
 });
 
 describe('mx-select active option in view', () => {
-  itSkippedInWebKit(
-    'should scroll the active option into the menu’s view after End (#365)',
-    async () => {
-      const labels = Array.from({ length: 30 }, (_, index) => `Item ${index}`);
-      const select = createSelect({ options: labels });
+  it('should scroll the active option into the menu’s view after End (#365)', async () => {
+    const labels = Array.from({ length: 30 }, (_, index) => `Item ${index}`);
+    const select = createSelect({ options: labels });
 
-      await focusAndOpen(select);
-      await userEvent.keyboard('{End}');
+    await focusAndOpen(select);
+    await userEvent.keyboard('{End}');
+    // The opening's animations scale the menu's box.
+    await settleAnimations(select);
 
-      const menu = menuOf(select).getBoundingClientRect();
-      const option = optionNamed(select, 'Item 29').getBoundingClientRect();
+    const menu = menuOf(select).getBoundingClientRect();
+    const option = optionNamed(select, 'Item 29').getBoundingClientRect();
 
-      expect(option.bottom).toBeLessThanOrEqual(menu.bottom);
-    },
-  );
+    expect(option.bottom).toBeLessThanOrEqual(menu.bottom);
+  });
 
   it('should not scroll the page', async () => {
     addPageRule('body { block-size: 3000px; }');
@@ -1186,10 +1217,162 @@ describe('mx-select popup', () => {
     );
 
     await open(select);
-    const slot = menuOf(select).querySelector('slot')!;
-    const option = optionNamed(select, 'Item 0');
+    const [field, menu] = rects(select);
 
-    expect(slot.clientHeight / option.offsetHeight).toBeGreaterThanOrEqual(3);
+    expect({
+      inWindow: isInWindow(menu),
+      offField: menu.bottom <= field.top || menu.top >= field.bottom,
+      threeWhole: countWhole(optionsOf(select), menuOf(select)) >= 3,
+    }).toEqual({ inWindow: true, offField: true, threeWhole: true });
+  });
+
+  it.each([
+    ['low in the window', 720, 580],
+    ['in a window without room for three options', 260, 100],
+  ])(
+    'should stay off a field %s, and stay scrolled to the last of 60 options while the pointer rests on one (#775)',
+    async (_, height, top) => {
+      await setWindow(1280, height);
+      const select = createPlacedSelect(`top: ${top}px; left: 20px;`, 60);
+
+      await open(select);
+      const [field, menu] = rects(select);
+      const slot = menuOf(select).querySelector('slot')!;
+      const scrolls = slot.scrollHeight > slot.clientHeight;
+      // WebKit cuts a position after the key, and the hover makes it do so in
+      // each run.
+      await userEvent.hover(optionNamed(select, 'Item 0'));
+      await userEvent.keyboard('{End}');
+      await wait(500);
+
+      expect({
+        inWindow: isInWindow(menu),
+        offField: menu.bottom <= field.top || menu.top >= field.bottom,
+        scrolls,
+        lastWhole: isWhole(optionNamed(select, 'Item 59'), menuOf(select)),
+      }).toEqual({
+        inWindow: true,
+        offField: true,
+        scrolls: true,
+        lastWhole: true,
+      });
+    },
+  );
+
+  it('should be no higher than a bound of the page that is lower than three options', async () => {
+    const select = createPlacedSelect('top: 40px; left: 20px;', 60);
+    select.style.setProperty('--md-select-menu-max-block-size', '100px');
+
+    await open(select);
+    const [, menu] = rects(select);
+
+    expect(menu.height).toBe(100);
+  });
+
+  it.each(['left: 20px;', 'right: 4px;'])(
+    'should be no higher than the page’s bound after the window grows, with no room for three options before and the field at %s (#775)',
+    async (inline) => {
+      await setWindow(1280, 200);
+      const select = createPlacedSelect(`top: 60px; ${inline}`, 60);
+      select.style.setProperty('--md-select-menu-max-block-size', '120px');
+
+      await open(select);
+      const [, before] = rects(select);
+      await setWindow(1280, 720);
+      await nextPaint();
+      const [field, after] = rects(select);
+
+      expect({
+        lowerBefore: before.height < 120,
+        height: after.height,
+        top: after.top,
+      }).toEqual({ lowerBefore: true, height: 120, top: field.bottom });
+    },
+  );
+
+  it('should open above a low field, as high as the room, with a bound of none (#775)', async () => {
+    const select = createPlacedSelect('bottom: 40px; left: 20px;', 60);
+    select.style.setProperty('--md-select-menu-max-block-size', 'none');
+
+    await open(select);
+    const [field, menu] = rects(select);
+
+    expect([menu.top, menu.bottom]).toEqual([0, field.top]);
+  });
+
+  describe.each(['ltr', 'rtl'] as const)('in a page that is %s', (dir) => {
+    it('should open at the inline end of a field near the window’s, with its labels whole (#768)', async () => {
+      setPageDirection(dir);
+      const select = createPlacedSelect('top: 40px; inset-inline-end: 10px;');
+      optionNamed(select, 'Item 0').textContent = OPTION_LABEL;
+
+      await open(select);
+      const [field, menu] = rects(select);
+
+      expect({
+        end: inlineEdges(menu, dir).end,
+        cut: cutLabels(optionsOf(select)),
+        asWideAsField: menu.width >= field.width,
+      }).toEqual({ end: 1270, cut: [], asWideAsField: true });
+    });
+
+    it.each([
+      [300, 'start', { start: 300, end: 1280 }],
+      [800, 'end', { start: 0, end: 1000 }],
+    ] as const)(
+      'should open above a low field %ipx from the window’s inline start, at its inline %s and as wide as the room, with a label wider than both sides (#768)',
+      async (offset, _, inline) => {
+        setPageDirection(dir);
+        const select = createPlacedSelect(
+          `bottom: 40px; inset-inline-start: ${offset}px;`,
+          15,
+        );
+        optionNamed(select, 'Item 0').textContent = WIDE_LABEL;
+
+        await open(select);
+        const [field, menu] = rects(select);
+        const options = optionsOf(select);
+
+        expect({
+          bottom: menu.bottom,
+          inline: inlineEdges(menu, dir),
+          inWindow: isInWindow(menu),
+          threeWhole: countWhole(options, menuOf(select)) >= 3,
+          cut: cutLabels(options),
+        }).toEqual({
+          bottom: field.top,
+          inline,
+          inWindow: true,
+          threeWhole: true,
+          cut: [0],
+        });
+      },
+    );
+
+    it('should open below its field, at its inline end and as wide as the room, in a window where no side has the width or the height (#768)', async () => {
+      setPageDirection(dir);
+      await setWindow(1280, 200);
+      const select = createPlacedSelect(
+        'top: 80px; inset-inline-start: 800px;',
+        15,
+      );
+      optionNamed(select, 'Item 0').textContent = WIDE_LABEL;
+
+      await open(select);
+      const [field, menu] = rects(select);
+
+      expect({
+        top: menu.top,
+        inline: inlineEdges(menu, dir),
+        inWindow: isInWindow(menu),
+        cut: cutLabels(optionsOf(select)),
+      }).toEqual({
+        top: field.bottom,
+        inline: { start: 0, end: 1000 },
+        inWindow: true,
+        cut: [0],
+      });
+    });
   });
 
   /** A select whose menu is taller than the room on both sides of its field. */
@@ -1206,90 +1389,74 @@ describe('mx-select popup', () => {
     return select;
   }
 
-  // WebKit loses a shrunk menu's scroll position. The rows fail when WebKit
-  // keeps it, and the documented limit goes then.
-  itFailsInWebKit(
-    'should keep the selected option in view after a shrunk menu’s opening animations (#365)',
-    async () => {
-      const select = createShrunkSelect('Item 50');
+  it('should keep the selected option in view after a shrunk menu’s opening animations (#365)', async () => {
+    const select = createShrunkSelect('Item 50');
 
-      await open(select);
-      await nextFrame();
-      const slot = menuOf(select)
-        .querySelector('slot')!
-        .getBoundingClientRect();
-      const option = optionNamed(select, 'Item 50').getBoundingClientRect();
+    await open(select);
+    await nextFrame();
+    const slot = menuOf(select).querySelector('slot')!.getBoundingClientRect();
+    const option = optionNamed(select, 'Item 50').getBoundingClientRect();
 
-      expect([option.top >= slot.top, option.bottom <= slot.bottom]).toEqual([
-        true,
-        true,
-      ]);
-    },
-  );
+    expect([option.top >= slot.top, option.bottom <= slot.bottom]).toEqual([
+      true,
+      true,
+    ]);
+  });
 
-  itFailsInWebKit(
-    'should keep the position that ArrowDown reveals while the pointer rests on an option (#365)',
-    async () => {
-      const select = createShrunkSelect('Item 30');
+  it('should keep the position that ArrowDown reveals while the pointer rests on an option (#365)', async () => {
+    const select = createShrunkSelect('Item 30');
 
-      await open(select);
-      const slot = menuOf(select).querySelector('slot')!;
-      slot.scrollTop = 0;
-      await userEvent.hover(optionNamed(select, 'Item 1'));
-      await userEvent.keyboard('{ArrowDown}');
-      await nextFrame();
-      const revealed = slot.scrollTop;
-      await wait(500);
+    await open(select);
+    const slot = menuOf(select).querySelector('slot')!;
+    slot.scrollTop = 0;
+    await userEvent.hover(optionNamed(select, 'Item 1'));
+    await userEvent.keyboard('{ArrowDown}');
+    await nextFrame();
+    const revealed = slot.scrollTop;
+    await wait(500);
 
-      expect([revealed > 0, slot.scrollTop]).toEqual([true, revealed]);
-    },
-  );
+    expect([revealed > 0, slot.scrollTop]).toEqual([true, revealed]);
+  });
 
-  itFailsInWebKit(
-    'should keep a set position while the pointer rests on an option (#365)',
-    async () => {
-      const select = createShrunkSelect();
+  it('should keep a set position while the pointer rests on an option (#365)', async () => {
+    const select = createShrunkSelect();
 
-      await open(select);
-      const slot = menuOf(select).querySelector('slot')!;
-      await userEvent.hover(optionNamed(select, 'Item 1'));
-      slot.scrollTop = 500;
-      await nextFrame();
-      await wait(500);
+    await open(select);
+    const slot = menuOf(select).querySelector('slot')!;
+    await userEvent.hover(optionNamed(select, 'Item 1'));
+    slot.scrollTop = 500;
+    await nextFrame();
+    await wait(500);
 
-      expect(slot.scrollTop).toBe(500);
-    },
-  );
+    expect(slot.scrollTop).toBe(500);
+  });
 
-  itSkippedInWebKit(
-    'should keep the position that ArrowDown reveals with the pointer away from the menu (#365)',
-    async () => {
-      const select = createShrunkSelect();
-      // The page's corner, which no menu here covers.
-      await commands.pointerMove(1, 1, 1);
+  it('should keep the position that ArrowDown reveals with the pointer away from the menu (#365)', async () => {
+    const select = createShrunkSelect();
+    // The page's corner, which no menu here covers.
+    await commands.pointerMove(1, 1, 1);
 
-      await open(select);
-      const slot = menuOf(select).querySelector('slot')!;
+    await open(select);
+    const slot = menuOf(select).querySelector('slot')!;
 
-      // From the first option, one press per option in view makes the first
-      // option below the view active, so the last press is the reveal.
-      const inView = Math.floor(
-        slot.clientHeight / optionNamed(select, 'Item 0').offsetHeight,
-      );
-      await userEvent.keyboard('{ArrowDown}'.repeat(inView));
+    // From the first option, one press per option in view makes the first
+    // option below the view active, so the last press is the reveal.
+    const inView = Math.floor(
+      slot.clientHeight / optionNamed(select, 'Item 0').offsetHeight,
+    );
+    await userEvent.keyboard('{ArrowDown}'.repeat(inView));
 
-      const view = slot.getBoundingClientRect();
-      const active = activeOf(select)!.getBoundingClientRect();
-      const revealed = slot.scrollTop;
-      await wait(500);
+    const view = slot.getBoundingClientRect();
+    const active = activeOf(select)!.getBoundingClientRect();
+    const revealed = slot.scrollTop;
+    await wait(500);
 
-      expect([
-        active.top >= view.top && active.bottom <= view.bottom,
-        revealed > 0,
-        slot.scrollTop,
-      ]).toEqual([true, true, revealed]);
-    },
-  );
+    expect([
+      active.top >= view.top && active.bottom <= view.bottom,
+      revealed > 0,
+      slot.scrollTop,
+    ]).toEqual([true, true, revealed]);
+  });
 
   it('should be at least as wide as the field', async () => {
     const select = createPlacedSelect('top: 40px; left: 20px;');
@@ -1359,6 +1526,37 @@ describe('mx-select popup', () => {
       const [field, menu] = rects(select);
 
       expect(menu.right).not.toBe(field.right);
+    },
+  );
+
+  it.skipIf(server.browser === 'firefox')(
+    'should align an LTR select’s start edges in an RTL document (#769)',
+    async () => {
+      setPageDirection('rtl');
+      const select = createPlacedSelect('top: 40px; left: 600px;');
+      select.dir = 'ltr';
+      optionNamed(select, 'Item 0').textContent = OPTION_LABEL;
+
+      await open(select);
+      const [field, menu] = rects(select);
+
+      expect(menu.left).toBe(field.left);
+    },
+  );
+
+  // The same fault of Firefox in the other mixed direction.
+  it.runIf(server.browser === 'firefox')(
+    'should read Firefox’s misplaced menu of an LTR select in an RTL document (#769)',
+    async () => {
+      setPageDirection('rtl');
+      const select = createPlacedSelect('top: 40px; left: 600px;');
+      select.dir = 'ltr';
+      optionNamed(select, 'Item 0').textContent = OPTION_LABEL;
+
+      await open(select);
+      const [field, menu] = rects(select);
+
+      expect(menu.left).not.toBe(field.left);
     },
   );
 

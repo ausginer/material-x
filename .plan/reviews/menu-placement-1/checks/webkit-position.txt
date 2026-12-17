@@ -1,0 +1,100 @@
+The list's scroll position in WebKit, read 2026-12-16 at ddce63a75 by ../probes/webkit-position.browser.test.ts.txt, 4 runs of each line, two of them with the opening's animations finished first. The loss is the largest over 600 ms after the key or the set position. "last cut" counts the runs in which the last item wasn't whole.
+
+webkit
+no room (vh 260/200), select, ltr, End, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), select, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+no room (vh 260/200), select, ltr, Arrow, pointer on: max loss 0.00
+no room (vh 260/200), select, ltr, Arrow, pointer away: max loss 0.00
+no room (vh 260/200), select, ltr, set max, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), select, ltr, set 300, pointer on: max loss 0.00
+no room (vh 260/200), select, ltr, set 300, pointer away: max loss 0.00
+no room (vh 260/200), select, rtl, End, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), select, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+no room (vh 260/200), menu, ltr, End, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), menu, ltr, End, pointer away: max loss 1.00, last cut 0/4 
+no room (vh 260/200), menu, ltr, Arrow, pointer on: max loss 0.00
+no room (vh 260/200), menu, ltr, Arrow, pointer away: max loss 0.00
+no room (vh 260/200), menu, ltr, set max, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), menu, ltr, set 300, pointer on: max loss 0.00
+no room (vh 260/200), menu, ltr, set 300, pointer away: max loss 0.00
+no room (vh 260/200), menu, rtl, End, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), menu, rtl, End, pointer away: max loss 1.00, last cut 0/4 
+room 60, select, ltr, End, pointer on: max loss 1.00, last cut 0/4 
+room 60, select, ltr, End, pointer away: max loss 1.00, last cut 0/4 
+room 60, select, ltr, Arrow, pointer on: max loss 0.00
+room 60, select, ltr, Arrow, pointer away: max loss 0.00
+room 60, select, ltr, set max, pointer on: max loss 1.00, last cut 0/4 
+room 60, select, ltr, set 300, pointer on: max loss 0.00
+room 60, select, ltr, set 300, pointer away: max loss 0.00
+room 60, select, rtl, End, pointer on: max loss 1.00, last cut 0/4 
+room 60, select, rtl, End, pointer away: max loss 1.00, last cut 0/4 
+room 60, menu, ltr, End, pointer on: max loss 1.00, last cut 0/4 
+room 60, menu, ltr, End, pointer away: max loss 1.00, last cut 0/4 
+room 60, menu, ltr, Arrow, pointer on: max loss 0.00
+room 60, menu, ltr, Arrow, pointer away: max loss 0.00
+room 60, menu, ltr, set max, pointer on: max loss 1.00, last cut 0/4 
+room 60, menu, ltr, set 300, pointer on: max loss 0.00
+room 60, menu, ltr, set 300, pointer away: max loss 0.00
+room 60, menu, rtl, End, pointer on: max loss 1.00, last cut 0/4 
+room 60, menu, rtl, End, pointer away: max loss 1.00, last cut 0/4 
+room 135.5, select, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, select, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+room 135.5, select, ltr, Arrow, pointer on: max loss 0.00
+room 135.5, select, ltr, Arrow, pointer away: max loss 0.00
+room 135.5, select, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, select, ltr, set 300, pointer on: max loss 0.00
+room 135.5, select, ltr, set 300, pointer away: max loss 0.00
+room 135.5, select, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, select, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+room 135.5, menu, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, menu, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+room 135.5, menu, ltr, Arrow, pointer on: max loss 0.00
+room 135.5, menu, ltr, Arrow, pointer away: max loss 0.00
+room 135.5, menu, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, menu, ltr, set 300, pointer on: max loss 0.00
+room 135.5, menu, ltr, set 300, pointer away: max loss 0.00
+room 135.5, menu, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, menu, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+low, above, select, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+low, above, select, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+low, above, select, ltr, Arrow, pointer on: max loss 0.00
+low, above, select, ltr, Arrow, pointer away: max loss 0.00
+low, above, select, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+low, above, select, ltr, set 300, pointer on: max loss 0.00
+low, above, select, ltr, set 300, pointer away: max loss 0.00
+low, above, select, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+low, above, select, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+low, above, menu, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+low, above, menu, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+low, above, menu, ltr, Arrow, pointer on: max loss 0.00
+low, above, menu, ltr, Arrow, pointer away: max loss 0.00
+low, above, menu, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+low, above, menu, ltr, set 300, pointer on: max loss 0.00
+low, above, menu, ltr, set 300, pointer away: max loss 0.00
+low, above, menu, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+low, above, menu, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+middle, below, select, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+middle, below, select, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+middle, below, select, ltr, Arrow, pointer on: max loss 0.00
+middle, below, select, ltr, Arrow, pointer away: max loss 0.00
+middle, below, select, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+middle, below, select, ltr, set 300, pointer on: max loss 0.00
+middle, below, select, ltr, set 300, pointer away: max loss 0.00
+middle, below, select, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+middle, below, select, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+middle, below, menu, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+middle, below, menu, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+middle, below, menu, ltr, Arrow, pointer on: max loss 0.00
+middle, below, menu, ltr, Arrow, pointer away: max loss 0.00
+middle, below, menu, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+middle, below, menu, ltr, set 300, pointer on: max loss 0.00
+middle, below, menu, ltr, set 300, pointer away: max loss 0.00
+middle, below, menu, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+middle, below, menu, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+selected option 50 after the opening, no room (vh 260/200): out of view 0/4
+selected option 50 after the opening, room 60: out of view 0/4
+selected option 50 after the opening, room 135.5: out of view 0/4
+selected option 50 after the opening, low, above: out of view 0/4
+selected option 50 after the opening, middle, below: out of view 0/4
+
+The rows of #365 and #775 of both files, each repeated 20 times in a row in WebKit: 10 of 10 rows pass.

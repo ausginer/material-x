@@ -55,11 +55,8 @@ const INSETS = [
   ['middle', { inset: 'middle' }, INSET, INSET],
 ] as const;
 
-afterEach(async () => {
+afterEach(() => {
   document.getElementById('page-style')?.remove();
-  if (server.provider === 'playwright') {
-    await commands.emulateForcedColors(false);
-  }
 });
 
 function addPageStyle(css: string): void {
@@ -497,19 +494,21 @@ describe('mx-divider visual contract', () => {
   });
 
   // Playwright emulates forced colors in Chromium and Firefox, not WebKit.
-  describe.skipIf(
-    server.browser === 'webkit' || server.provider !== 'playwright',
-  )('forced colors', () => {
-    it('should draw the line in CanvasText', async () => {
-      await commands.emulateForcedColors(true);
-      const divider = createDivider();
-      createContainer(divider);
+  describe.skipIf(server.browser === 'webkit')(
+    'forced colors',
+    { tags: ['playwright'] },
+    () => {
+      it('should draw the line in CanvasText', async () => {
+        await commands.emulateForcedColors(true);
+        const divider = createDivider();
+        createContainer(divider);
 
-      expect(getComputedStyle(divider).backgroundColor).toBe(
-        resolveComputed('color', 'CanvasText'),
-      );
-    });
-  });
+        expect(getComputedStyle(divider).backgroundColor).toBe(
+          resolveComputed('color', 'CanvasText'),
+        );
+      });
+    },
+  );
 
   describe('in mx-list', () => {
     it('should take the list width', () => {

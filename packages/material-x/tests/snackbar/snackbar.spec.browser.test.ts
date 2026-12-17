@@ -171,7 +171,6 @@ function typeOf(element: Element): unknown {
 
 afterEach(async () => {
   await page.viewport(1280, 720);
-  await commands.emulateForcedColors(false);
   await commands.pointerRelease().catch(() => {});
 });
 
@@ -631,6 +630,7 @@ describe.each(['ltr', 'rtl'] as const)(
 // Playwright doesn't emulate forced colors in WebKit.
 describe.skipIf(server.browser === 'webkit')(
   'mx-snackbar forced colors (S7)',
+  { tags: ['playwright'] },
   () => {
     it('should draw a 1px CanvasText edge along the container', async () => {
       await commands.emulateForcedColors(true);

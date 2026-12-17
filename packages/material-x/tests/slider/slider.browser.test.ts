@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { commands, server, userEvent } from 'vitest/browser';
 import type Slider from '../../src/slider/slider.ts';
 import '../../src/slider/slider.ts';
-import { nextFrame } from '../browser.ts';
+import { nextFrame, pressFocuses } from '../browser.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
 const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
@@ -1530,13 +1530,25 @@ describe('mx-slider name', () => {
     expect(getInput(slider).getAttribute('aria-valuetext')).toBe('W');
   });
 
-  it('should focus its input on a click on the slot content', async () => {
+  /** Whether a press on a native `<label>` focuses its input of type `range`. */
+  async function labelFocuses(): Promise<boolean> {
+    return await pressFocuses(
+      '<label><span>Label</span><input type="range"></label>',
+      'span',
+      'input',
+    );
+  }
+
+  it('should focus its input on a click on the slot content where a native label does', async () => {
+    const isFocused = await labelFocuses();
     const slider = createSlider();
 
     await userEvent.click(addLabelContent(slider, 'Label'));
 
-    expect(document.activeElement).toBe(slider);
-    expect(slider.shadowRoot!.activeElement).toBe(getInput(slider));
+    expect([
+      document.activeElement === slider,
+      slider.shadowRoot!.activeElement === getInput(slider),
+    ]).toEqual([isFocused, isFocused]);
   });
 
   it.each([
@@ -1554,19 +1566,25 @@ describe('mx-slider name', () => {
         label.append(text);
       },
     ],
-  ])('should focus its input on a click on a %s', async (_, place) => {
-    const label = document.createElement('label');
-    const text = document.createElement('span');
-    text.textContent = 'Label';
-    document.body.append(label);
-    const slider = createSlider();
-    place(slider, text, label);
+  ])(
+    'should focus its input on a click on a %s where a native label does',
+    async (_, place) => {
+      const isFocused = await labelFocuses();
+      const label = document.createElement('label');
+      const text = document.createElement('span');
+      text.textContent = 'Label';
+      document.body.append(label);
+      const slider = createSlider();
+      place(slider, text, label);
 
-    await userEvent.click(text);
+      await userEvent.click(text);
 
-    expect(document.activeElement).toBe(slider);
-    expect(slider.shadowRoot!.activeElement).toBe(getInput(slider));
-  });
+      expect([
+        document.activeElement === slider,
+        slider.shadowRoot!.activeElement === getInput(slider),
+      ]).toEqual([isFocused, isFocused]);
+    },
+  );
 });
 
 describe.runIf(server.browser === 'chromium')(
@@ -2147,30 +2165,23 @@ describe('mx-slider label content', () => {
   });
 });
 
-describe.skipIf(server.provider !== 'playwright')(
-  'mx-slider under reduced motion',
-  () => {
-    it('should animate no motion property', async () => {
-      await commands.emulateReducedMotion(true);
+describe('mx-slider under reduced motion', { tags: ['playwright'] }, () => {
+  it('should animate no motion property', async () => {
+    await commands.emulateReducedMotion(true);
 
-      try {
-        const slider = createSlider({ indicator: '' });
-        const started: string[] = [];
-        slider.shadowRoot!.addEventListener('transitionrun', (event) => {
-          started.push((event as TransitionEvent).propertyName);
-        });
-
-        await press(slider, 0.2);
-        await moveTo(slider, 0.8);
-        await release();
-        await nextFrame();
-
-        expect(
-          started.filter((name) => name !== 'opacity' && name !== 'display'),
-        ).toEqual([]);
-      } finally {
-        await commands.emulateReducedMotion(false);
-      }
+    const slider = createSlider({ indicator: '' });
+    const started: string[] = [];
+    slider.shadowRoot!.addEventListener('transitionrun', (event) => {
+      started.push((event as TransitionEvent).propertyName);
     });
-  },
-);
+
+    await press(slider, 0.2);
+    await moveTo(slider, 0.8);
+    await release();
+    await nextFrame();
+
+    expect(
+      started.filter((name) => name !== 'opacity' && name !== 'display'),
+    ).toEqual([]);
+  });
+});

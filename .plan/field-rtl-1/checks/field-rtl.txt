@@ -1,0 +1,347 @@
+# Probe: ../probes/field-rtl.browser.test.ts.txt. Playwright's Chromium, Firefox and WebKit, 2026-12-17.
+
+#### The three sheets as at 3b6e73927
+
+== chromium v26.13.1
+Distances in px from the inline start edge of a field 300px wide, ltr | rtl
+mx-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-text-field filled, value: label 16 to 46.9 | label 26.3 to 57.2
+mx-text-field filled, focus: label 16 to 46.9 | label 26.3 to 57.2
+mx-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-text-field filled, leading icon, value: label 52 to 82.9 | label 62.3 to 93.2
+mx-text-field filled, leading icon, focus: label 52 to 82.9 | label 62.3 to 93.2
+mx-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 26.3 to 57.2, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 22.3 to 53.2, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-text-field outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-text-field outlined rtl, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-text-field outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 19.5 to 20.9, ::after 18 to 19.4, of 38.9
+mx-multiline-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-multiline-text-field filled, value: label 16 to 46.9 | label 26.3 to 57.2
+mx-multiline-text-field filled, focus: label 16 to 46.9 | label 26.3 to 57.2
+mx-multiline-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-multiline-text-field filled, leading icon, value: label 52 to 82.9 | label 62.3 to 93.2
+mx-multiline-text-field filled, leading icon, focus: label 52 to 82.9 | label 62.3 to 93.2
+mx-multiline-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 26.3 to 57.2, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-multiline-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-multiline-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-multiline-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-multiline-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-multiline-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 22.3 to 53.2, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-multiline-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-multiline-text-field outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-multiline-text-field outlined rtl, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-multiline-text-field outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 19.5 to 20.9, ::after 18 to 19.4, of 38.9
+mx-select filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-select filled, value: label 16 to 46.9 | label 26.3 to 57.2
+mx-select filled, focus: label 16 to 46.9 | label 26.3 to 57.2
+mx-select filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-select filled, leading icon, value: label 52 to 82.9 | label 62.3 to 93.2
+mx-select filled, leading icon, focus: label 52 to 82.9 | label 62.3 to 93.2
+mx-select filled, every slot, value: label 16 to 46.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.2, counter -24 to -24, trail -24 to -24 | label 26.3 to 57.2, prefix 324 to 324, suffix 324 to 324, support 16 to 61.2, counter 324 to 324, trail 324 to 324
+mx-select outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-select outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-select outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-select outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-select outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-select outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-select outlined, every slot, value: label 20 to 50.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.2, counter -24 to -24, trail -24 to -24 | label 22.3 to 53.2, prefix 324 to 324, suffix 324 to 324, support 16 to 61.2, counter 324 to 324, trail 324 to 324
+mx-select outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-select outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-select outlined rtl, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-select outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 19.5 to 20.9, ::after 18 to 19.4, of 38.9
+
+== firefox v26.13.1
+Distances in px from the inline start edge of a field 300px wide, ltr | rtl
+mx-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-text-field filled, value: label 16 to 46.9 | label 26.3 to 57.2
+mx-text-field filled, focus: label 16 to 46.9 | label 26.3 to 57.2
+mx-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-text-field filled, leading icon, value: label 52 to 82.9 | label 62.3 to 93.2
+mx-text-field filled, leading icon, focus: label 52 to 82.9 | label 62.3 to 93.2
+mx-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 26.3 to 57.2, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 22.3 to 53.2, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-text-field outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-text-field outlined rtl, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-text-field outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 19.5 to 20.9, ::after 18 to 19.4, of 38.9
+mx-multiline-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-multiline-text-field filled, value: label 16 to 46.9 | label 26.3 to 57.2
+mx-multiline-text-field filled, focus: label 16 to 46.9 | label 26.3 to 57.2
+mx-multiline-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-multiline-text-field filled, leading icon, value: label 52 to 82.9 | label 62.3 to 93.2
+mx-multiline-text-field filled, leading icon, focus: label 52 to 82.9 | label 62.3 to 93.2
+mx-multiline-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 26.3 to 57.2, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-multiline-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-multiline-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-multiline-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-multiline-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-multiline-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 22.3 to 53.2, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-multiline-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-multiline-text-field outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-multiline-text-field outlined rtl, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-multiline-text-field outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 19.5 to 20.9, ::after 18 to 19.4, of 38.9
+mx-select filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-select filled, value: label 16 to 46.9 | label 26.3 to 57.2
+mx-select filled, focus: label 16 to 46.9 | label 26.3 to 57.2
+mx-select filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-select filled, leading icon, value: label 52 to 82.9 | label 62.3 to 93.2
+mx-select filled, leading icon, focus: label 52 to 82.9 | label 62.3 to 93.2
+mx-select filled, every slot, value: label 16 to 46.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.2, counter -24 to -24, trail -24 to -24 | label 26.3 to 57.2, prefix 324 to 324, suffix 324 to 324, support 16 to 61.2, counter 324 to 324, trail 324 to 324
+mx-select outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-select outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-select outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-select outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-select outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-select outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-select outlined, every slot, value: label 20 to 50.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.2, counter -24 to -24, trail -24 to -24 | label 22.3 to 53.2, prefix 324 to 324, suffix 324 to 324, support 16 to 61.2, counter 324 to 324, trail 324 to 324
+mx-select outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-select outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-select outlined rtl, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-select outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 19.5 to 20.9, ::after 18 to 19.4, of 38.9
+
+== webkit v26.13.1
+Distances in px from the inline start edge of a field 300px wide, ltr | rtl
+mx-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-text-field filled, value: label 16 to 46.9 | label 26.3 to 57.2
+mx-text-field filled, focus: label 16 to 46.9 | label 26.3 to 57.2
+mx-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-text-field filled, leading icon, value: label 52 to 82.9 | label 62.3 to 93.2
+mx-text-field filled, leading icon, focus: label 52 to 82.9 | label 62.3 to 93.2
+mx-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288 | label 26.3 to 57.2, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288
+mx-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288 | label 22.3 to 53.2, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288
+mx-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-text-field outlined ltr, the gap half way through its opening, 0 transitions, from its left side: ::before 0 to 0, ::after 38.9 to 38.9, of 38.9
+mx-text-field outlined rtl, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-text-field outlined rtl, the gap half way through its opening, 0 transitions, from its left side: ::before 19.5 to 19.5, ::after 19.4 to 19.4, of 38.9
+mx-multiline-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-multiline-text-field filled, value: label 16 to 46.9 | label 26.3 to 57.2
+mx-multiline-text-field filled, focus: label 16 to 46.9 | label 26.3 to 57.2
+mx-multiline-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-multiline-text-field filled, leading icon, value: label 52 to 82.9 | label 62.3 to 93.2
+mx-multiline-text-field filled, leading icon, focus: label 52 to 82.9 | label 62.3 to 93.2
+mx-multiline-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288 | label 26.3 to 57.2, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288
+mx-multiline-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-multiline-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-multiline-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-multiline-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-multiline-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288 | label 22.3 to 53.2, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288
+mx-multiline-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-multiline-text-field outlined ltr, the gap half way through its opening, 0 transitions, from its left side: ::before 0 to 0, ::after 38.9 to 38.9, of 38.9
+mx-multiline-text-field outlined rtl, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-multiline-text-field outlined rtl, the gap half way through its opening, 0 transitions, from its left side: ::before 19.5 to 19.5, ::after 19.4 to 19.4, of 38.9
+mx-select filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-select filled, value: label 16 to 46.9 | label 26.3 to 57.2
+mx-select filled, focus: label 16 to 46.9 | label 26.3 to 57.2
+mx-select filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-select filled, leading icon, value: label 52 to 82.9 | label 62.3 to 93.2
+mx-select filled, leading icon, focus: label 52 to 82.9 | label 62.3 to 93.2
+mx-select filled, every slot, value: label 16 to 46.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.1, counter -24 to -24, trail -24 to -24 | label 26.3 to 57.2, prefix 324 to 324, suffix 324 to 324, support 16 to 61.1, counter 324 to 324, trail 324 to 324
+mx-select outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-select outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-select outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 22.3 to 53.2, gap 16 to 54.9
+mx-select outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-select outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-select outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 98.3 to 129.2, gap 12 to 50.9
+mx-select outlined, every slot, value: label 20 to 50.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.1, counter -24 to -24, trail -24 to -24 | label 22.3 to 53.2, prefix 324 to 324, suffix 324 to 324, support 16 to 61.1, counter 324 to 324, trail 324 to 324
+mx-select outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-select outlined ltr, the gap half way through its opening, 0 transitions, from its left side: ::before 0 to 0, ::after 38.9 to 38.9, of 38.9
+mx-select outlined rtl, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-select outlined rtl, the gap half way through its opening, 0 transitions, from its left side: ::before 19.5 to 19.5, ::after 19.4 to 19.4, of 38.9
+
+#### With the repair
+
+== chromium v26.13.1
+Distances in px from the inline start edge of a field 300px wide, ltr | rtl
+mx-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-text-field filled, value: label 16 to 46.9 | label 16 to 46.9
+mx-text-field filled, focus: label 16 to 46.9 | label 16 to 46.9
+mx-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-text-field filled, leading icon, value: label 52 to 82.9 | label 52 to 82.9
+mx-text-field filled, leading icon, focus: label 52 to 82.9 | label 52 to 82.9
+mx-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-text-field outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-text-field outlined rtl, radii from the top left corner, clockwise: start section 0px 4px 4px 0px, end section 4px 0px 0px 4px
+mx-text-field outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-multiline-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-multiline-text-field filled, value: label 16 to 46.9 | label 16 to 46.9
+mx-multiline-text-field filled, focus: label 16 to 46.9 | label 16 to 46.9
+mx-multiline-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-multiline-text-field filled, leading icon, value: label 52 to 82.9 | label 52 to 82.9
+mx-multiline-text-field filled, leading icon, focus: label 52 to 82.9 | label 52 to 82.9
+mx-multiline-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-multiline-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-multiline-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-multiline-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-multiline-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-multiline-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-multiline-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-multiline-text-field outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-multiline-text-field outlined rtl, radii from the top left corner, clockwise: start section 0px 4px 4px 0px, end section 4px 0px 0px 4px
+mx-multiline-text-field outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-select filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-select filled, value: label 16 to 46.9 | label 16 to 46.9
+mx-select filled, focus: label 16 to 46.9 | label 16 to 46.9
+mx-select filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-select filled, leading icon, value: label 52 to 82.9 | label 52 to 82.9
+mx-select filled, leading icon, focus: label 52 to 82.9 | label 52 to 82.9
+mx-select filled, every slot, value: label 16 to 46.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.2, counter -24 to -24, trail -24 to -24 | label 16 to 46.9, prefix 324 to 324, suffix 324 to 324, support 16 to 61.2, counter 324 to 324, trail 324 to 324
+mx-select outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-select outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-select outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-select outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-select outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-select outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-select outlined, every slot, value: label 20 to 50.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.2, counter -24 to -24, trail -24 to -24 | label 20 to 50.9, prefix 324 to 324, suffix 324 to 324, support 16 to 61.2, counter 324 to 324, trail 324 to 324
+mx-select outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-select outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-select outlined rtl, radii from the top left corner, clockwise: start section 0px 4px 4px 0px, end section 4px 0px 0px 4px
+mx-select outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+
+== firefox v26.13.1
+Distances in px from the inline start edge of a field 300px wide, ltr | rtl
+mx-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-text-field filled, value: label 16 to 46.9 | label 16 to 46.9
+mx-text-field filled, focus: label 16 to 46.9 | label 16 to 46.9
+mx-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-text-field filled, leading icon, value: label 52 to 82.9 | label 52 to 82.9
+mx-text-field filled, leading icon, focus: label 52 to 82.9 | label 52 to 82.9
+mx-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-text-field outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-text-field outlined rtl, radii from the top left corner, clockwise: start section 0px 4px 4px 0px, end section 4px 0px 0px 4px
+mx-text-field outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-multiline-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-multiline-text-field filled, value: label 16 to 46.9 | label 16 to 46.9
+mx-multiline-text-field filled, focus: label 16 to 46.9 | label 16 to 46.9
+mx-multiline-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-multiline-text-field filled, leading icon, value: label 52 to 82.9 | label 52 to 82.9
+mx-multiline-text-field filled, leading icon, focus: label 52 to 82.9 | label 52 to 82.9
+mx-multiline-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 16 to 46.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-multiline-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-multiline-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-multiline-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-multiline-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-multiline-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288 | label 20 to 50.9, prefix 16 to 25.5, suffix 230.1 to 248, support 16 to 61.2, counter 264.4 to 284, trail 264 to 288
+mx-multiline-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-multiline-text-field outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-multiline-text-field outlined rtl, radii from the top left corner, clockwise: start section 0px 4px 4px 0px, end section 4px 0px 0px 4px
+mx-multiline-text-field outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-select filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-select filled, value: label 16 to 46.9 | label 16 to 46.9
+mx-select filled, focus: label 16 to 46.9 | label 16 to 46.9
+mx-select filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-select filled, leading icon, value: label 52 to 82.9 | label 52 to 82.9
+mx-select filled, leading icon, focus: label 52 to 82.9 | label 52 to 82.9
+mx-select filled, every slot, value: label 16 to 46.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.2, counter -24 to -24, trail -24 to -24 | label 16 to 46.9, prefix 324 to 324, suffix 324 to 324, support 16 to 61.2, counter 324 to 324, trail 324 to 324
+mx-select outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-select outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-select outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-select outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-select outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-select outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-select outlined, every slot, value: label 20 to 50.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.2, counter -24 to -24, trail -24 to -24 | label 20 to 50.9, prefix 324 to 324, suffix 324 to 324, support 16 to 61.2, counter 324 to 324, trail 324 to 324
+mx-select outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-select outlined ltr, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+mx-select outlined rtl, radii from the top left corner, clockwise: start section 0px 4px 4px 0px, end section 4px 0px 0px 4px
+mx-select outlined rtl, the gap half way through its opening, 2 transitions, from its left side: ::before 0 to 1.5, ::after 37.4 to 38.9, of 38.9
+
+== webkit v26.13.1
+Distances in px from the inline start edge of a field 300px wide, ltr | rtl
+mx-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-text-field filled, value: label 16 to 46.9 | label 16 to 46.9
+mx-text-field filled, focus: label 16 to 46.9 | label 16 to 46.9
+mx-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-text-field filled, leading icon, value: label 52 to 82.9 | label 52 to 82.9
+mx-text-field filled, leading icon, focus: label 52 to 82.9 | label 52 to 82.9
+mx-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288 | label 16 to 46.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288
+mx-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288 | label 20 to 50.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288
+mx-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-text-field outlined ltr, the gap half way through its opening, 0 transitions, from its left side: ::before 0 to 0, ::after 38.9 to 38.9, of 38.9
+mx-text-field outlined rtl, radii from the top left corner, clockwise: start section 0px 4px 4px 0px, end section 4px 0px 0px 4px
+mx-text-field outlined rtl, the gap half way through its opening, 0 transitions, from its left side: ::before 0 to 0, ::after 38.9 to 38.9, of 38.9
+mx-multiline-text-field filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-multiline-text-field filled, value: label 16 to 46.9 | label 16 to 46.9
+mx-multiline-text-field filled, focus: label 16 to 46.9 | label 16 to 46.9
+mx-multiline-text-field filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-multiline-text-field filled, leading icon, value: label 52 to 82.9 | label 52 to 82.9
+mx-multiline-text-field filled, leading icon, focus: label 52 to 82.9 | label 52 to 82.9
+mx-multiline-text-field filled, every slot, value: label 16 to 46.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288 | label 16 to 46.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288
+mx-multiline-text-field outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-multiline-text-field outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-multiline-text-field outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-multiline-text-field outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-multiline-text-field outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-multiline-text-field outlined, every slot, value: label 20 to 50.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288 | label 20 to 50.9, prefix 16 to 25.5, suffix 230 to 248, support 16 to 61.1, counter 264.3 to 284, trail 264 to 288
+mx-multiline-text-field outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-multiline-text-field outlined ltr, the gap half way through its opening, 0 transitions, from its left side: ::before 0 to 0, ::after 38.9 to 38.9, of 38.9
+mx-multiline-text-field outlined rtl, radii from the top left corner, clockwise: start section 0px 4px 4px 0px, end section 4px 0px 0px 4px
+mx-multiline-text-field outlined rtl, the gap half way through its opening, 0 transitions, from its left side: ::before 0 to 0, ::after 38.9 to 38.9, of 38.9
+mx-select filled, rest: label 16 to 57.2 | label 16 to 57.2
+mx-select filled, value: label 16 to 46.9 | label 16 to 46.9
+mx-select filled, focus: label 16 to 46.9 | label 16 to 46.9
+mx-select filled, leading icon, rest: label 52 to 93.2 | label 52 to 93.2
+mx-select filled, leading icon, value: label 52 to 82.9 | label 52 to 82.9
+mx-select filled, leading icon, focus: label 52 to 82.9 | label 52 to 82.9
+mx-select filled, every slot, value: label 16 to 46.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.1, counter -24 to -24, trail -24 to -24 | label 16 to 46.9, prefix 324 to 324, suffix 324 to 324, support 16 to 61.1, counter 324 to 324, trail 324 to 324
+mx-select outlined, rest: label 16 to 57.2, gap 16 to 54.9 | label 16 to 57.2, gap 16 to 54.9
+mx-select outlined, value: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-select outlined, focus: label 20 to 50.9, gap 16 to 54.9 | label 20 to 50.9, gap 16 to 54.9
+mx-select outlined, leading icon, rest: label 52 to 93.2, gap 12 to 50.9 | label 52 to 93.2, gap 12 to 50.9
+mx-select outlined, leading icon, value: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-select outlined, leading icon, focus: label 16 to 46.9, gap 12 to 50.9 | label 16 to 46.9, gap 12 to 50.9
+mx-select outlined, every slot, value: label 20 to 50.9, prefix -24 to -24, suffix -24 to -24, support 16 to 61.1, counter -24 to -24, trail -24 to -24 | label 20 to 50.9, prefix 324 to 324, suffix 324 to 324, support 16 to 61.1, counter 324 to 324, trail 324 to 324
+mx-select outlined ltr, radii from the top left corner, clockwise: start section 4px 0px 0px 4px, end section 0px 4px 4px 0px
+mx-select outlined ltr, the gap half way through its opening, 0 transitions, from its left side: ::before 0 to 0, ::after 38.9 to 38.9, of 38.9
+mx-select outlined rtl, radii from the top left corner, clockwise: start section 0px 4px 4px 0px, end section 4px 0px 0px 4px
+mx-select outlined rtl, the gap half way through its opening, 0 transitions, from its left side: ::before 0 to 0, ::after 38.9 to 38.9, of 38.9

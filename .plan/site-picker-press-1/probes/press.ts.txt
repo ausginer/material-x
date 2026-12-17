@@ -1,0 +1,141 @@
+/*
+ * What a press outside the picker's popover does on /components/, and whether
+ * PK3's and PK10's rows that press there fail when the behaviour they check is
+ * removed. Each case repeats a row's steps and its assertions.
+ *
+ * Copy it to packages/site/press.ts after `just build` in material-x and in
+ * the site, then: node press.ts <runs> [engine ...]
+ */
+import { chromium, firefox, webkit, type Browser, type Page } from 'playwright';
+import { serveSite } from './tests/support/serve.ts';
+import { waitForChrome } from './tests/support/site.ts';
+
+const [runs = '10', ...engines] = process.argv.slice(2);
+const server = await serveSite(`${import.meta.dirname}/dist`);
+
+/** The press of the rows on main, and one on a paragraph without a link. */
+const PRESSES: Record<string, (page: Page) => Promise<void>> = {
+  'point 400, 600': (page) => page.mouse.click(400, 600),
+  '.components-intro': (page) => page.locator('.components-intro').click(),
+};
+
+type Change = ((page: Page) => Promise<void>) | undefined;
+
+/** The popover no longer closes on a press outside it. */
+const manual: Change = (page) =>
+  page.addInitScript(() => {
+    document.addEventListener('DOMContentLoaded', () => {
+      document.querySelector<HTMLElement>('#picker')!.popover = 'manual';
+    });
+  });
+
+/** The picker keeps `.keyed` when the popover closes and opens. */
+const keepKeyed: Change = (page) =>
+  page.route('**/*.js', async (route) => {
+    const response = await route.fetch();
+    const body = (await response.text()).replaceAll('beforetoggle', 'unheard');
+    await route.fulfill({ response, body });
+  });
+
+async function open(browser: Browser, change: Change): Promise<Page> {
+  const context = await browser.newContext({
+    deviceScaleFactor: 1,
+    viewport: { width: 1280, height: 800 },
+    colorScheme: 'light',
+  });
+  const page = await context.newPage();
+  await change?.(page);
+  await page.goto(`${server.url}components/`);
+  await waitForChrome(page);
+  return page;
+}
+
+async function openPicker(page: Page): Promise<void> {
+  await page.locator('mx-icon-button.palette').click();
+  await page.waitForFunction(() =>
+    document.querySelector('#picker')!.matches(':popover-open'),
+  );
+}
+
+const isOpen = (page: Page): Promise<boolean> =>
+  page.locator('#picker').evaluate((popover) => popover.matches(':popover-open'));
+
+type Row = (page: Page, press: (page: Page) => Promise<void>) => Promise<boolean>;
+
+const pk3: Row = async (page, press) => {
+  await openPicker(page);
+  await press(page);
+  return !(await isOpen(page));
+};
+
+const pk10: Row = async (page, press) => {
+  await openPicker(page);
+  await page.keyboard.press('ArrowRight');
+  await press(page);
+  if (await isOpen(page)) {
+    return false;
+  }
+  await openPicker(page);
+  return await page
+    .locator('#picker input[value="blue"]')
+    .evaluate(
+      (radio) =>
+        document.activeElement === radio &&
+        getComputedStyle(radio.closest('label')!).outlineStyle ===
+          (radio.matches(':focus-visible') ? 'solid' : 'none'),
+    );
+};
+
+const CASES: ReadonlyArray<readonly [string, Row, Change]> = [
+  ['PK3, as built', pk3, undefined],
+  ['PK3, the press outside closes nothing', pk3, manual],
+  ['PK10, as built', pk10, undefined],
+  ['PK10, the ring is kept', pk10, keepKeyed],
+];
+
+for (const [name, type] of Object.entries({ chromium, firefox, webkit })) {
+  if (engines.length && !engines.includes(name)) {
+    continue;
+  }
+
+  const browser = await type.launch(name === 'chromium' ? { channel: name } : {});
+  const page = await open(browser, undefined);
+  await openPicker(page);
+  console.log(
+    name,
+    browser.version(),
+    'at 400, 600:',
+    await page.evaluate(() => {
+      const element = document.elementFromPoint(400, 600)!;
+      return `${element.localName}.${element.className} in a link to ${element.closest('[href]')?.getAttribute('href')}`;
+    }),
+  );
+  await page.context().close();
+
+  for (const [place, press] of Object.entries(PRESSES)) {
+    for (const [label, row, change] of CASES) {
+      const tally: Record<string, number> = {};
+
+      for (let run = 0; run < Number(runs); run += 1) {
+        const page = await open(browser, change);
+        let result;
+
+        try {
+          result = (await row(page, press)) ? 'passes' : 'fails';
+        } catch (error) {
+          result = `throws "${String(error).split('\n')[0]!.slice(0, 120)}"`;
+        }
+
+        const key = `${result}, on ${new URL(page.url()).pathname}`;
+        tally[key] = (tally[key] ?? 0) + 1;
+        await page.context().close();
+      }
+
+      console.log(' ', place, '|', label, '|', JSON.stringify(tally));
+    }
+  }
+
+  await browser.close();
+}
+
+await server.close();

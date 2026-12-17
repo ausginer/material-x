@@ -13,7 +13,7 @@ import '../../src/chip/filter-chip.ts';
 import type FilterChip from '../../src/chip/filter-chip.ts';
 import '../../src/chip/input-chip.ts';
 import '../../src/chip/suggestion-chip.ts';
-import { nextFrame, slotChanged } from '../browser.ts';
+import { clickCentre, nextFrame, slotChanged } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 
@@ -468,7 +468,7 @@ describe('mx-chip-set focus after a removal', () => {
     );
 
     pageButton('before').focus();
-    await userEvent.click(removeButtonOf(b!));
+    await clickCentre(removeButtonOf(b!));
     await slotChanged();
     await nextFrame();
 

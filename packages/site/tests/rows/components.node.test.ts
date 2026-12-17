@@ -1260,6 +1260,20 @@ describe('CC7: variants', () => {
       ).toEqual(['Playground', 'Tokens', 'Accessibility']);
     }
   });
+
+  it('should give no Variants to the text field, whose inputmode changes nothing that it draws, nor a tab for them (#747)', () => {
+    expect(ids('components/text-fields')).toEqual([
+      'playground',
+      'tokens',
+      'accessibility',
+    ]);
+    expect(
+      findAll(
+        pages.get('components/text-fields')!,
+        ({ tagName }) => tagName === 'mx-link-tab',
+      ).map(text),
+    ).toEqual(['Playground', 'Tokens', 'Accessibility']);
+  });
 });
 
 describe('CC8: tokens', () => {
@@ -1900,9 +1914,9 @@ type InstancePress = Readonly<{
 }>;
 
 const pressOn =
-  (selector: string, at = 0) =>
+  (selector: string, at = 0, options?: Parameters<Locator['click']>[0]) =>
   (page: Page): Promise<void> =>
-    page.locator(`.playground-instance ${selector}`).nth(at).click();
+    page.locator(`.playground-instance ${selector}`).nth(at).click(options);
 
 const item = (selected: boolean) =>
   `<mx-navigation-item href="#playground"${selected ? ' selected' : ''}>`;
@@ -1962,7 +1976,10 @@ const INSTANCE_PRESSES: Readonly<Record<string, readonly InstancePress[]>> = {
     {
       press: async (page) => {
         await pressOn('mx-select')(page);
-        await pressOn('mx-option', 1)(page);
+        // The option is in the window, and its menu is still growing. Playwright
+        // scrolls the page when it tries such a press again, and Chromium moves
+        // the menu a frame later, so the press would miss the option (#826).
+        await pressOn('mx-option', 1, { scroll: 'none' })(page);
       },
       changes: [
         [

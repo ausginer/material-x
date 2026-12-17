@@ -1,0 +1,58 @@
+// Probe for the missing transition of the gap's halves in WebKit: a page without the package. A box and its ::before, its child and the child's
+// ::before each have a transition of `transform`, which a custom property on an ancestor changes. The cases differ in how the box is placed.
+// Readings: ../checks/anchored-pseudo-2026-12-17.txt.
+// Run: copy to the repository's root as anchored-pseudo.ts, then: node anchored-pseudo.ts
+import { chromium, firefox, webkit } from 'playwright';
+
+const page = (box: string, extra = ''): string => `<!doctype html><style>
+.host { position: relative; width: 300px; height: 56px; }
+.anchor { anchor-name: --a; height: 56px; }
+.box { position: absolute; width: 60px; height: 20px; ${box} }
+.box::before, .box > i::before { content: ''; position: absolute; width: 50%; height: 1px; background: red; }
+.box > i { display: block; }
+.box, .box::before, .box > i, .box > i::before { transition: transform 1s linear; transform: scaleX(calc(1 - var(--open, 0))); }
+.on { --open: 1; }
+${extra}</style><div class="host"><div class="anchor"></div><div class="box"><i></i></div></div>`;
+
+const CASES: Record<string, readonly [box: string, extra?: string]> = {
+  'top: 0': ['top: 0; left: 16px;'],
+  'top: anchor()': ['top: anchor(--a top); left: 16px;'],
+  'top: anchor() of no anchor, with a fallback': ['top: anchor(--none top, 0px); left: 16px;'],
+  'width: anchor-size()': ['top: 0; left: 16px; width: anchor-size(--a width);'],
+  'position-area': ['position-anchor: --a; position-area: bottom;'],
+  'top: anchor(), overridden by top: 0': ['top: 0 !important; left: 16px;', '.box { top: anchor(--a top); }'],
+  'inset-block-start: anchor(), overridden by top: 0': ['top: 0 !important; left: 16px;', '.box { inset-block-start: anchor(--a top); }'],
+  'top: anchor(), and a rule of the ::before alone changes it': [
+    'top: anchor(--a top); left: 16px;',
+    '.on { --open: 0; } .on .box::before { transform: scaleX(0); }',
+  ],
+};
+
+for (const engine of [chromium, firefox, webkit]) {
+  const browser = await engine.launch();
+  const tab = await browser.newPage();
+  console.log('== ' + engine.name() + ' ' + browser.version());
+  for (const [name, [box, extra]] of Object.entries(CASES)) {
+    await tab.setContent(page(box, extra));
+    const runs = await tab.evaluate(async () => {
+      const frame = () => new Promise((resolve) => requestAnimationFrame(resolve));
+      const box = document.querySelector('.box')!;
+      const child = box.firstElementChild!;
+      await frame();
+      await frame();
+      document.querySelector('.host')!.classList.add('on');
+      await frame();
+      await frame();
+      const runs = (target: Element, pseudo: string | null) =>
+        document.getAnimations().some(({ effect }) => {
+          const keyframes = effect as KeyframeEffect;
+          return keyframes.target === target && (keyframes.pseudoElement ?? null) === pseudo;
+        })
+          ? 'yes'
+          : 'no';
+      return `box ${runs(box, null)}, its ::before ${runs(box, '::before')}, its child ${runs(child, null)}, the child's ::before ${runs(child, '::before')}`;
+    });
+    console.log(name + ' | transition runs: ' + runs);
+  }
+  await browser.close();
+}

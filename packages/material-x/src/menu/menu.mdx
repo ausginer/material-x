@@ -91,9 +91,17 @@ export const clickSnippet = `menu.addEventListener('click', (event) => {
 
 ## Opening and placement
 
-The menu is a popover. A `<button>` with `popovertarget`, or with `commandfor` and `command="toggle-popover"`, opens it, and so does `showPopover()`. It opens below the button, spanning toward the inline end, and on another side where there is no room. It is in the top layer, so no ancestor clips it. The popover's `beforetoggle` and `toggle` events report when it opens and closes.
+The menu is a popover. A `<button>` with `popovertarget`, or with `commandfor` and `command="toggle-popover"`, opens it, and so does `showPopover()`. It is in the top layer, so no ancestor clips it. The popover's `beforetoggle` and `toggle` events report when it opens and closes.
 
-A `position-area`, `position-anchor` or `position-try-fallbacks` rule of the page stands over the menu's own.
+The menu opens below the button, at the button's inline start edge, and is as wide as its content. Where there isn't room, it opens at another place:
+
+- **Near the window's inline end,** it opens at the button's inline end edge. A menu wider than the room on both sides opens on the side with more room, where a label that doesn't fit ends with an ellipsis.
+- **Low in the window,** it opens above the button when there is room there for three items and not below. A menu of fewer items needs room for all of them.
+- **With more items than fit on its side,** it shrinks to the room there and scrolls. Where neither side has room for three items, it is below the button.
+
+A `position-area`, `position-anchor` or `position-try-fallbacks` rule of the page stands over the menu's own. A page whose `position-area` puts the menu beside its button sets `max-inline-size: 100%` on the menu too, so that a wide menu doesn't cover its button.
+
+**In Firefox, a menu whose direction isn't the page's is placed wrong,** such as one in a right-to-left part of a left-to-right page, or the reverse. A menu in a page of its own direction is placed right in every browser.
 
 A menu that `showPopover()` opens with no button has no anchor until the page names one with `position-anchor`, and the menu is then placed at that anchor. Without an anchor, a `position-area` doesn't place the menu, and where it opens isn't the same in every browser.
 

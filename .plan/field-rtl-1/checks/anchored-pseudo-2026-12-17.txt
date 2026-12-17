@@ -1,0 +1,33 @@
+# Probe: ../probes/anchored-pseudo.ts.txt. A page without the package, Playwright's three engines, the architect, 2026-12-17.
+# In WebKit, the ::before of a box runs no transition while a declaration that applies to the box has anchor() or anchor-size(). The box, its
+# child and the child's ::before run theirs.
+# An anchor() in a logical property counts also when a physical property overrides it. So webkit-gap-transition.txt's "no anchor functions",
+# whose physical insets override the sheet's logical ones, still has the anchor functions, and its reading doesn't clear them.
+
+== chromium 158.0.8127.18
+top: 0 | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor() | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor() of no anchor, with a fallback | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+width: anchor-size() | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+position-area | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor(), overridden by top: 0 | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+inset-block-start: anchor(), overridden by top: 0 | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor(), and a rule of the ::before alone changes it | transition runs: box no, its ::before yes, its child no, the child's ::before no
+== firefox 159.0
+top: 0 | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor() | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor() of no anchor, with a fallback | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+width: anchor-size() | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+position-area | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor(), overridden by top: 0 | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+inset-block-start: anchor(), overridden by top: 0 | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor(), and a rule of the ::before alone changes it | transition runs: box no, its ::before yes, its child no, the child's ::before no
+== webkit 27.2
+top: 0 | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor() | transition runs: box yes, its ::before no, its child yes, the child's ::before yes
+top: anchor() of no anchor, with a fallback | transition runs: box yes, its ::before no, its child yes, the child's ::before yes
+width: anchor-size() | transition runs: box yes, its ::before no, its child yes, the child's ::before yes
+position-area | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+top: anchor(), overridden by top: 0 | transition runs: box yes, its ::before yes, its child yes, the child's ::before yes
+inset-block-start: anchor(), overridden by top: 0 | transition runs: box yes, its ::before no, its child yes, the child's ::before yes
+top: anchor(), and a rule of the ::before alone changes it | transition runs: box no, its ::before no, its child no, the child's ::before no

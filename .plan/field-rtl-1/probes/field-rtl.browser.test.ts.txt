@@ -1,0 +1,95 @@
+// Probe for #766: where a field draws its parts in left-to-right and in right-to-left text. Readings: ../checks/field-rtl.txt.
+// Run: copy to packages/material-x/tests/text-field/field-rtl-probe.browser.test.ts, then, in packages/material-x:
+// It writes field-rtl-probe.<engine>.txt in packages/material-x.
+// MX_TEST_ENGINES=firefox aube exec just test tests/text-field/field-rtl-probe.browser.test.ts
+import { it } from 'vitest';
+import { commands, server } from 'vitest/browser';
+import '../../src/select/select.ts';
+import '../../src/text-field/multiline-text-field.ts';
+import '../../src/text-field/text-field.ts';
+import { nextFrame, settleAnimations } from '../browser.ts';
+
+const TAGS = ['mx-text-field', 'mx-multiline-text-field', 'mx-select'] as const;
+const SLOTS = ['label', 'prefix', 'suffix', 'support', 'counter', 'trail'];
+const round = (value: number): string => String(Math.round(value * 10) / 10);
+
+async function create(tag: (typeof TAGS)[number], outlined: boolean, dir: string, slots: string): Promise<any> {
+  const field = document.createElement(tag) as any;
+  field.toggleAttribute('outlined', outlined);
+  field.dir = dir;
+  field.style.inlineSize = '300px';
+  field.innerHTML = '<span slot="label">Label</span>' + slots + (tag === 'mx-select' ? '<mx-option>Apple</mx-option>' : '');
+  document.body.append(field);
+  await nextFrame();
+  return field;
+}
+
+function ends(field: HTMLElement, element: Element | null): string {
+  if (!element) {
+    return 'none';
+  }
+  const host = field.getBoundingClientRect();
+  const { left, right } = element.getBoundingClientRect();
+  const [start, end] = field.dir === 'rtl' ? [host.right - right, host.right - left] : [left - host.left, right - host.left];
+  return round(start!) + ' to ' + round(end!);
+}
+
+const sections = (field: HTMLElement): Element[] => [...field.shadowRoot!.querySelector('.notched-outline')!.children];
+
+const ICON = '<span slot="lead" style="display: inline-block; inline-size: 24px; block-size: 24px"></span>';
+const ALL = '<span slot="prefix">$</span><span slot="suffix">kg</span><span slot="support">Support</span><span slot="counter">0/9</span><span slot="trail" style="display: inline-block; inline-size: 24px; block-size: 24px"></span>';
+
+it('should read', async () => {
+  const lines = ['== ' + server.browser + ' ' + server.version, 'Distances in px from the inline start edge of a field 300px wide, ltr | rtl'];
+  for (const tag of TAGS) {
+    for (const outlined of [false, true]) {
+      for (const [slotsName, slots] of [['', ''], [', leading icon', ICON]]) {
+        for (const state of ['rest', 'value', 'focus']) {
+          const read = [];
+          for (const dir of ['ltr', 'rtl']) {
+            const field = await create(tag, outlined, dir, slots!);
+            if (state === 'value') field.value = 'Apple';
+            if (state === 'focus') field.focus();
+            await nextFrame();
+            await settleAnimations(field);
+            read.push('label ' + ends(field, field.querySelector('[slot=label]')) + (outlined ? ', gap ' + ends(field, sections(field)[1]!) : ''));
+          }
+          lines.push([tag, outlined ? 'outlined' : 'filled'].join(' ') + slotsName + ', ' + state + ': ' + read.join(' | '));
+        }
+      }
+      const parts = [];
+      for (const dir of ['ltr', 'rtl']) {
+        const field = await create(tag, outlined, dir, ALL);
+        field.value = 'Apple';
+        await nextFrame();
+        await settleAnimations(field);
+        parts.push(SLOTS.map((slot) => slot + ' ' + ends(field, field.querySelector('[slot=' + slot + ']'))).join(', '));
+      }
+      lines.push([tag, outlined ? 'outlined' : 'filled'].join(' ') + ', every slot, value: ' + parts.join(' | '));
+    }
+    for (const dir of ['ltr', 'rtl']) {
+      const field = await create(tag, true, dir, '');
+      const [start, gap, end] = sections(field) as [Element, Element, Element];
+      const radii = (section: Element): string => {
+        const style = getComputedStyle(section);
+        return [style.borderTopLeftRadius, style.borderTopRightRadius, style.borderBottomRightRadius, style.borderBottomLeftRadius].join(' ');
+      };
+      lines.push(tag + ' outlined ' + dir + ', radii from the top left corner, clockwise: start section ' + radii(start) + ', end section ' + radii(end));
+      field.value = 'Apple';
+      await nextFrame();
+      const halves = field.shadowRoot.getAnimations().filter((animation: any) => animation.effect.target === gap);
+      for (const half of halves) {
+        half.pause();
+        half.currentTime = half.effect.getComputedTiming().duration / 2;
+      }
+      const edge = ['::before', '::after'].map((pseudo) => {
+        const style = getComputedStyle(gap, pseudo);
+        const [left, width, origin] = [style.left, style.width, style.transformOrigin].map(Number.parseFloat) as [number, number, number];
+        const { a: scale } = new DOMMatrixReadOnly(style.transform);
+        return pseudo + ' ' + round(left + origin * (1 - scale)) + ' to ' + round(left + origin + (width - origin) * scale);
+      });
+      lines.push(tag + ' outlined ' + dir + ', the gap half way through its opening, ' + halves.length + ' transitions, from its left side: ' + edge.join(', ') + ', of ' + round(gap.getBoundingClientRect().width));
+    }
+  }
+  await commands.writeFile('field-rtl-probe.' + server.browser + '.txt', lines.join('\n') + '\n');
+}, 120_000);
