@@ -1,0 +1,57 @@
+// The architect's rows for #786 revision 4, as a probe. Copied into packages/material-x/tests/menu/ to run, and removed after.
+import { beforeEach, describe, expect, it } from 'vitest';
+import { server, userEvent } from 'vitest/browser';
+import '../../src/menu/menu.ts';
+import { nextFrame } from '../browser.ts';
+import { AWAY, frameAndTask, isOpen, press } from './menu-opener.ts';
+
+const TAB = server.browser === 'safari' ? '{Alt>}{Tab}{/Alt}' : '{Tab}';
+const SHIFT_TAB = `{Shift>}${TAB}{/Shift}`;
+const q = (s: string): any => document.querySelector(s);
+
+async function setup(before: string, after: string, button = '', invoker = 'popovertarget="m"') {
+  document.body.innerHTML = `<div style="${AWAY}">${before}<button id="b" ${invoker} ${button}>Edit</button>${after}</div><mx-menu id="m"><mx-menu-item>One</mx-menu-item><mx-menu-item>Two</mx-menu-item></mx-menu>`;
+  const frame = q('iframe');
+  if (frame) await new Promise((r) => { frame.addEventListener('load', r, { once: true }); });
+  await press(q('#b'));
+  for (let i = 0; i < 3; i++) { q('#m').getAnimations().forEach((a: Animation) => a.finish()); await nextFrame(); }
+  expect(isOpen(q('#m'))).toBe(true);
+}
+const FRAME = '<iframe id="frame" srcdoc="<button>In</button>"></iframe>';
+const AFTER = '<button id="after">After</button>';
+
+describe('rows', () => {
+  it('frame, Tab', async () => {
+    await setup('', FRAME);
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    expect([isOpen(q('#m')), document.activeElement!.id]).toEqual([false, 'frame']);
+  });
+  it('frame, Shift+Tab', async () => {
+    await setup(FRAME, AFTER, 'tabindex="-1"');
+    await userEvent.keyboard(SHIFT_TAB);
+    await frameAndTask();
+    expect([isOpen(q('#m')), document.activeElement!.id]).toEqual([false, 'frame']);
+  });
+  it('past the last element', async () => {
+    await setup('', '');
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    expect(isOpen(q('#m'))).toBe(false);
+  });
+  it.each(['popovertarget="m"', 'commandfor="m" command="toggle-popover"'])('Tab out, then two presses, %s', async (invoker) => {
+    await setup('', AFTER, '', invoker);
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    const states = [isOpen(q('#m'))];
+    for (let i = 0; i < 2; i++) { await press(q('#b')); states.push(isOpen(q('#m'))); }
+    expect(states).toEqual([false, true, false]);
+  });
+  it('the page moves focus out, then cancels Tab', async () => {
+    await setup('', AFTER);
+    q('#m').addEventListener('keydown', (e: Event) => { q('#after').focus(); e.preventDefault(); });
+    await userEvent.keyboard(TAB);
+    await frameAndTask();
+    expect([isOpen(q('#m')), document.activeElement!.id]).toEqual([true, 'after']);
+  });
+});

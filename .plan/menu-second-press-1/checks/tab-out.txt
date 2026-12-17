@@ -1,0 +1,195 @@
+# What closes the menu when Tab moves focus out of it, with the menu.ts of f9e3b4594 ("the unit") and with ../probes/tab-out.patch.txt ("the candidate").
+# Playwright's Chromium, Firefox and WebKit of the lockfile, headless, on Linux. Read 2026-12-17 in slot c, one engine at a time.
+# Each probe was copied into packages/material-x/tests/menu/ to run, and removed after. The runner shows the test's page in a frame of its own
+# page, so "past the last element" leaves that frame. A page of its own wasn't read.
+
+# 1. ../probes/tab-out.browser.test.ts.txt. Its one row fails on purpose, to print.
+# Each line has the menu's focusout, with its relatedTarget, its focusin, what a task later ":focus-within" of the menu and the document's
+# activeElement are, and then whether the menu is open and where focus is. "one" is the first item, "b" the menu's button, "after" a button
+# after it, "nested" a button in slotted content.
+
+## the unit, chromium
+  Tab to a button: focusout to after | a task later :focus-within false, active after | => closed at after
+  Tab to a frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Shift+Tab to a frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Shift+Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Tab from a slotted button to a frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Tab past the last element: focusout to null | a task later :focus-within false, active body | => open at body
+  Shift+Tab before the first element: focusout to null | a task later :focus-within false, active body | => open at body
+  Tab to a button in slotted content: focusout to nested | focusin at nested | a task later :focus-within true, active nested | => open at nested
+  Tab to a frame in slotted content: focusout to null | a task later :focus-within false, active frame | => open at frame | then {Tab} => open at after
+  Tab to a slotted frame: focusout to null | a task later :focus-within false, active frame | => open at frame | then {Tab} => open at after
+  Tab to a sandboxed frame in slotted content: focusout to null | a task later :focus-within false, active frame | => open at frame | then {Tab} => open at after
+  Ctrl+Tab: => open at one
+  no key, a script blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  no Tab, a script focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+
+## the candidate, chromium
+  Tab to a button: focusout to after | a task later :focus-within false, active after | => closed at after
+  Tab to a frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Shift+Tab to a frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Shift+Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Tab from a slotted button to a frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Tab past the last element: focusout to null | a task later :focus-within false, active body | => closed at body
+  Shift+Tab before the first element: focusout to null | a task later :focus-within false, active body | => closed at body
+  Tab to a button in slotted content: focusout to nested | focusin at nested | a task later :focus-within true, active nested | => open at nested
+  Tab to a frame in slotted content: focusout to null | a task later :focus-within false, active b | => closed at b | then {Tab} => closed at after
+  Tab to a slotted frame: focusout to null | a task later :focus-within false, active b | => closed at b | then {Tab} => closed at after
+  Tab to a sandboxed frame in slotted content: focusout to null | a task later :focus-within false, active b | => closed at b | then {Tab} => closed at after
+  Ctrl+Tab: => open at one
+  no key, a script blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  no Tab, a script focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+
+## the unit, firefox
+  Tab to a button: focusout to after | a task later :focus-within false, active after | => closed at after
+  Tab to a frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Shift+Tab to a frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Shift+Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Tab from a slotted button to a frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Tab past the last element: focusout to null | a task later :focus-within false, active body | => open at body
+  Shift+Tab before the first element: focusout to after | a task later :focus-within false, active after | => closed at after
+  Tab to a button in slotted content: focusout to nested | focusin at nested | a task later :focus-within true, active nested | => open at nested
+  Tab to a frame in slotted content: focusout to null | a task later :focus-within false, active frame | => open at frame | then {Tab} => open at after
+  Tab to a slotted frame: focusout to null | a task later :focus-within false, active frame | => open at frame | then {Tab} => open at after
+  Tab to a sandboxed frame in slotted content: focusout to null | a task later :focus-within false, active frame | => open at frame | then {Tab} => open at after
+  Ctrl+Tab: focusout to null | a task later :focus-within false, active body | => open at body
+  no key, a script blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  no Tab, a script focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+
+## the candidate, firefox
+  Tab to a button: focusout to after | a task later :focus-within false, active after | => closed at after
+  Tab to a frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Shift+Tab to a frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Shift+Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Tab from a slotted button to a frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Tab past the last element: focusout to null | a task later :focus-within false, active body | => closed at body
+  Shift+Tab before the first element: focusout to after | a task later :focus-within false, active after | => closed at after
+  Tab to a button in slotted content: focusout to nested | focusin at nested | a task later :focus-within true, active nested | => open at nested
+  Tab to a frame in slotted content: focusout to null | a task later :focus-within false, active b | => closed at b | then {Tab} => closed at after
+  Tab to a slotted frame: focusout to null | a task later :focus-within false, active b | => closed at b | then {Tab} => closed at after
+  Tab to a sandboxed frame in slotted content: focusout to null | a task later :focus-within false, active b | => closed at b | then {Tab} => closed at after
+  Ctrl+Tab: focusout to null | a task later :focus-within false, active body | => closed at body
+  no key, a script blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  no Tab, a script focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+
+## the unit, webkit
+  Tab to a button: focusout to after | a task later :focus-within false, active after | => closed at after
+  Tab to a frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Shift+Tab to a frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Shift+Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Tab from a slotted button to a frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  Tab past the last element: focusout to null | a task later :focus-within false, active body | => open at body
+  Shift+Tab before the first element: focusout to null | a task later :focus-within false, active body | => open at body
+  Tab to a button in slotted content: focusout to nested | focusin at nested | a task later :focus-within true, active nested | => open at nested
+  Tab to a frame in slotted content: focusout to null | a task later :focus-within false, active frame | => open at frame | then {Tab} => open at after
+  Tab to a slotted frame: focusout to null | a task later :focus-within false, active frame | => open at frame | then {Tab} => open at after
+  Tab to a sandboxed frame in slotted content: focusout to null | a task later :focus-within false, active frame | => open at frame | then {Tab} => open at after
+  Ctrl+Tab: => open at one
+  no key, a script blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  no Tab, a script focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+
+## the candidate, webkit
+  Tab to a button: focusout to after | a task later :focus-within false, active after | => closed at after
+  Tab to a frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Shift+Tab to a frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Shift+Tab to a sandboxed frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Tab from a slotted button to a frame: focusout to null | a task later :focus-within false, active frame | => closed at frame
+  Tab past the last element: focusout to null | a task later :focus-within false, active body | => closed at body
+  Shift+Tab before the first element: focusout to null | a task later :focus-within false, active body | => closed at body
+  Tab to a button in slotted content: focusout to nested | focusin at nested | a task later :focus-within true, active nested | => open at nested
+  Tab to a frame in slotted content: focusout to null | a task later :focus-within false, active frame | => closed at frame | then {Tab} => closed at body
+  Tab to a slotted frame: focusout to null | a task later :focus-within false, active frame | => closed at frame | then {Tab} => closed at body
+  Tab to a sandboxed frame in slotted content: focusout to null | a task later :focus-within false, active frame | => closed at frame | then {Tab} => closed at body
+  Ctrl+Tab: => open at one
+  no key, a script blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and blurs the item: focusout to null | a task later :focus-within false, active body | => open at body
+  the page cancels Tab and focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+  no Tab, a script focuses the frame: focusout to null | a task later :focus-within false, active frame | => open at frame
+
+## a second candidate, which closes only when ":focus-within" of the menu doesn't match either, chromium
+# It reads the same as the candidate in every line. It wasn't run in Firefox and WebKit, where ":focus-within" is false in part 1 too.
+
+# 2. ../probes/tab-out-rows.browser.test.ts.txt: the rows that fail, with the unit, the candidate and two mutations of the candidate
+#   focusout keeps the note                 the focusout listener doesn't set "tab" to null
+#   the cancellation read at focusout       defaultPrevented is read in the focusout listener, and not in the close's task
+
+## the unit, chromium
+× frame, Tab
+× frame, Shift+Tab
+× past the last element
+Tests  3 failed | 3 passed (6)
+
+## the candidate, chromium
+every row passes
+Tests  6 passed (6)
+
+## the candidate, focusout keeps the note, chromium
+× Tab out, then two presses, popovertarget="m"
+× Tab out, then two presses, commandfor="m" command="toggle-popover"
+Tests  2 failed | 4 passed (6)
+
+## the candidate, the cancellation read at focusout, chromium
+× the page moves focus out, then cancels Tab
+Tests  1 failed | 5 passed (6)
+
+## the unit, firefox
+× frame, Tab
+× frame, Shift+Tab
+× past the last element
+Tests  3 failed | 3 passed (6)
+
+## the candidate, firefox
+every row passes
+Tests  6 passed (6)
+
+## the candidate, focusout keeps the note, firefox
+× Tab out, then two presses, popovertarget="m"
+× Tab out, then two presses, commandfor="m" command="toggle-popover"
+Tests  2 failed | 4 passed (6)
+
+## the candidate, the cancellation read at focusout, firefox
+× the page moves focus out, then cancels Tab
+Tests  1 failed | 5 passed (6)
+
+## the unit, webkit
+× frame, Tab
+× frame, Shift+Tab
+× past the last element
+Tests  3 failed | 3 passed (6)
+
+## the candidate, webkit
+every row passes
+Tests  6 passed (6)
+
+## the candidate, focusout keeps the note, webkit
+× Tab out, then two presses, popovertarget="m"
+× Tab out, then two presses, commandfor="m" command="toggle-popover"
+Tests  2 failed | 4 passed (6)
+
+## the candidate, the cancellation read at focusout, webkit
+× the page moves focus out, then cancels Tab
+Tests  1 failed | 5 passed (6)
+
+# 3. packages/material-x/tests/menu/menu.browser.test.ts of f9e3b4594, with the candidate
+## chromium
+Tests  76 passed | 2 skipped (78)
+## firefox
+Tests  76 passed | 2 skipped (78)
+## webkit
+Tests  76 passed | 2 skipped (78)
