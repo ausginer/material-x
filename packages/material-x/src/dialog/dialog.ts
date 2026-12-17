@@ -85,6 +85,9 @@ const DialogConstructor: Composed<
  * `<form method="dialog">` in the dialog doesn't close it: its buttons call
  * `close(value)`.
  *
+ * In Safari before 27.3, Escape in an open menu or an open select in the
+ * dialog closes the dialog too.
+ *
  * The headline names the dialog. Give it a heading element of the page's
  * level. Without a headline, name the dialog with `aria-label`.
  *
@@ -100,7 +103,8 @@ const DialogConstructor: Composed<
  * @attr {boolean} alert - Gives the dialog the role `alertdialog`, described
  * by its content, for an urgent message.
  * @attr {"any"} closedby - Closes the dialog on a click outside it, as a close
- * request. Omitted, a click outside doesn't close it.
+ * request. Omitted, a click outside doesn't close it. In Safari, `any` closes
+ * the dialog on a click outside from 27.3.
  *
  * @slot - The content, which scrolls.
  * @slot close - The full-screen dialog's close button, such as an
