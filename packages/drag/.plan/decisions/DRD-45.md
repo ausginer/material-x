@@ -90,7 +90,13 @@ Decided on 2026-11-11 by the architect, on [`performance-sensitivity-report.md`]
 
 **Amended on 2026-12-17 by the architect, property 9,** on the [repair's report](../benchmark-checks-report.md) at `c2150d370`. The repair is #246's. **Implemented** by #830.
 
-- **The macro plugin in `bundle` stands, with the alias of `@ydinjs/macros/bind.js`.** Since #653 four modules of `src` import `@bind`, so without the plugin an injection's copy doesn't build, and property 9's own dry checks can't pass. The package's own source bundles, with `@bind` left in it unexpanded. _No other entry, rule, scenario, count or wait changes_ keeps what a campaign compares, and the bundler's plugins are none of these.
+- **The macro plugin in `bundle` stands, with the alias of `@ydinjs/macros/bind.js`.** Since #653 four modules of `src` import `@bind`, and each part does its own work:
+  - **The alias makes an injection's copy build.** The copy is outside the workspace, where the import doesn't resolve. Without the alias, property 9's dry checks fail.
+  - **The plugin makes the bundle run.** Without it, `@bind` stays in the bundle unexpanded, for a copy and for the package's own source, and the bundle doesn't parse.
+  - **The dry checks only build,** so they pass without the plugin and don't show that `@bind` is expanded. A run in a browser shows it: without the plugin, `--prove` stops in its first page.
+
+  _No other entry, rule, scenario, count or wait changes_ keeps what a campaign compares, and the bundler's plugins and aliases are none of these. This item named the plugin as what makes the copy build, and is corrected on the [feature proof](../reviews/benchmark-checks-1/feature-proof-claude.md)'s `reviewer-1`.
+
 - **It measures what the package ships.** The package's build runs the same `macros()`, through `constructLibraryTsdownPlugins`. By reading, the plugin returns a module with no macro unchanged, so a `--before` arm from before #653 is bundled as it was.
 - **`DRD-23`'s last bullet is met.** With the plugin in place, an array allocated in `Gesture.enter` flags as `kernel/gesture.ts:enter` in the report's run, and 1 KB allocated in the session's `#move` flags under `kernel/session.ts` in `DRD-81`'s. So lines are still placed in the module that holds their source.
 - **Corrected: at `3b6e73927` none of the 23 entries applied,** because an injection's copy didn't build, and 11 find texts were stale, not 10. The 11th is the step-list entry. `DRD-81` replaces it, and is the one exception to _no other entry changes_.
