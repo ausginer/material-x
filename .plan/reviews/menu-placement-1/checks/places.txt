@@ -1,0 +1,17 @@
+300 random places, in windows of 360 to 1280 by 180 to 800, left to right and right to left, with 1 to 30 items, three label widths and, for the select, no bound or one of 90px to 300px. The probe computes the place, the size and the cut labels that RD-178 and RD-180 ask for, and counts the menus that differ. Read 2026-12-16 by ../probes/places.browser.test.ts.txt. "noroom" is a window where no side has the height, and "band" one where the two inline rooms differ by 20px or less.
+
+== ddce63a75, chromium
+cases 150, seed 7, unexpected 0, {"select above start":10,"menu below end":11,"select below start":50,"menu below start":41,"select below end":12,"menu below band":2,"menu above start":10,"select below start noroom":5,"menu above end":5,"menu below band noroom":1,"select above end":2,"menu below start noroom":1}
+cases 150, seed 2026, unexpected 0, {"menu below start":33,"select above start":21,"menu above start":17,"menu below end":12,"select below start":36,"select above band":2,"select below start noroom":7,"menu below start noroom":4,"select below end":8,"select above end":4,"menu above end":6}
+
+== ddce63a75, firefox
+cases 150, seed 7, unexpected 0, {"select above start":10,"menu below end":11,"select below start":50,"menu below start":41,"select below end":12,"menu below band":2,"menu above start":10,"select below start noroom":5,"menu above end":5,"menu below band noroom":1,"select above end":2,"menu below start noroom":1}
+cases 150, seed 2026, unexpected 0, {"menu below start":33,"select above start":21,"menu above start":17,"menu below end":12,"select below start":36,"select above band":2,"select below start noroom":7,"menu below start noroom":4,"select below end":8,"select above end":4,"menu above end":6}
+
+== ddce63a75, webkit
+cases 150, seed 7, unexpected 0, {"select above start":10,"menu below end":11,"select below start":50,"menu below start":41,"select below end":12,"menu below band":2,"menu above start":10,"select below start noroom":5,"menu above end":5,"menu below band noroom":1,"select above end":2,"menu below start noroom":1}
+cases 150, seed 2026, unexpected 0, {"menu below start":33,"select above start":21,"menu above start":17,"menu below end":12,"select below start":36,"select above band":2,"select below start noroom":7,"menu below start noroom":4,"select below end":8,"select above end":4,"menu above end":6}
+
+== 6cda2cc2c's two stylesheets, chromium, the sums alone
+cases 150, seed 7, unexpected 73, {"select above start":12,"menu below start":53,"select below start":62,"menu above start":15,"select below start noroom":5,"menu below start noroom":2,"menu below band":1}
+cases 150, seed 2026, unexpected 71, {"menu below start":45,"select above start":27,"menu above start":23,"select below start":44,"select below start noroom":7,"menu below start noroom":4}

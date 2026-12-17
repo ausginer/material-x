@@ -1,0 +1,24 @@
+// Copied to the repository's root and run with: node <the copy>
+// The test runner hides scrollbars, so this page has the placement's rules on a plain popover, with the window's scrollbar drawn.
+import { chromium, firefox } from 'playwright';
+
+const html = (slack: number) => '<!doctype html><style>body { margin: 0; block-size: 3000px; } button { position: fixed; box-sizing: border-box; padding: 0; inline-size: 60px; block-size: 24px; bottom: 40px; } #m { box-sizing: border-box; margin: 0; border: 0; padding: 0; inset: auto; overflow: hidden; position-area: bottom span-right; position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline, --fit, --fit flip-inline; inline-size: max-content; max-inline-size: max(100%, 100vw - 100% + anchor-size(width, 0px) - ' + slack + 'px); max-block-size: max(100%, 136px); } @position-try --fit { max-block-size: 100%; } #m div { inline-size: 3000px; max-inline-size: 100%; block-size: 400px; }</style><button popovertarget="m">More</button><div popover id="m"><div></div></div>';
+for (const [name, type, options] of [
+  ['chromium', chromium, { channel: 'chromium', ignoreDefaultArgs: ['--hide-scrollbars'] as string[] }],
+  ['firefox', firefox, { firefoxUserPrefs: { 'ui.useOverlayScrollbars': 0, 'widget.gtk.overlay-scrollbars.enabled': false, 'widget.non-native-theme.scrollbar.size.override': 16 } }],
+] as const) {
+  const browser = await type.launch(options);
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  for (const slack of [0, 20]) {
+    await page.setContent(html(slack));
+    for (const left of [300, 590, 595, 598, 600, 602, 605, 608, 610, 615, 620, 800]) {
+      console.log(name + ', subtracts ' + slack + 'px, button at ' + left + ': ' + await page.evaluate(async (x) => {
+        const b = document.querySelector('button')!; const m = document.querySelector('#m') as HTMLElement; const w = document.documentElement.clientWidth;
+        m.hidePopover(); b.style.left = x + 'px'; b.click(); await new Promise((r) => setTimeout(r, 100));
+        const r = m.getBoundingClientRect(); const a = b.getBoundingClientRect();
+        return 'scrollbar ' + (innerWidth - w) + '; room ' + (w - a.left) + ' at the start and ' + a.right + ' at the end; menu ' + r.left + ' to ' + r.right + ', ' + (r.bottom <= a.top ? 'above' : r.top >= a.bottom ? 'below' : 'over') + ', ' + (r.left >= 0 && r.right <= w && r.top >= 0 && r.bottom <= innerHeight ? 'in the window' : 'PAST THE WINDOW');
+      }, left));
+    }
+  }
+  await browser.close();
+}

@@ -1,0 +1,8 @@
+import { it } from 'vitest';
+import { nextFrame } from '../browser.ts';
+it('probe', async () => {
+  document.body.innerHTML = '<div style="position: fixed; left: 20px; bottom: 40px; inline-size: 60px; block-size: 24px; anchor-name: --a"></div><div id="i" style="position: fixed; position-anchor: --a; position-area: bottom span-right; box-sizing: border-box; margin: 0; inline-size: 50px; block-size: 5px; inset: 50% auto 0 auto; align-self: start"></div><div id="s" style="position: fixed; position-anchor: --a; position-area: bottom span-right; margin: 0; inline-size: 50px; block-size: 50%"></div>';
+  await nextFrame();
+  const i = document.querySelector('#i')!.getBoundingClientRect(); const s = document.querySelector('#s')!.getBoundingClientRect();
+  console.log('PROBE\nthe place is 680 to 720, 40px high, in a window of ' + innerHeight + 'px. inset-block-start: 50% puts the box at ' + i.top + ', ' + (i.top - 680) + 'px into the place; block-size: 50% is ' + s.height + 'px\nENDPROBE');
+});

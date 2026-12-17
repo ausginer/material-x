@@ -1,0 +1,78 @@
+probes/press.ts.txt, run on 2026-12-17 in the devcontainer against the site
+built at 35a55fd27, whose sources under packages/site/src, packages/material-x/src
+and packages/tproc are those of main at f5e56f7be. packages/core/src differs in
+a doc comment alone.
+
+1. Where the option is, and the presses with the growth set to a duration,
+without CPU throttling, 6 runs each, by the probe's first form, which had the
+cases row and geometry alone:
+
+chromium throttle 1 geometry growth own {"{\"before\":682,\"scrollY\":128,\"scrolledTo\":746,\"atOnce\":682,\"threeFramesLater\":64}":2}
+chromium throttle 1 row growth 1 {"pressed pear, page in place":5,"pressed pear, page scrolled":1}
+chromium throttle 1 row growth 50 {"pressed pear, page scrolled":5,"pressed pear, page in place":1}
+chromium throttle 1 row growth 100 {"pressed pear, page scrolled":6}
+chromium throttle 1 row growth 150 {"pressed pear, page scrolled":6}
+chromium throttle 1 row growth 200 {"pressed pear, page scrolled":6}
+chromium throttle 1 row growth 250 {"pressed pear, page scrolled":5,"pressed pear, page in place":1}
+chromium throttle 1 row growth 300 {"pressed pear, page scrolled":5,"pressed pear, page in place":1}
+chromium throttle 1 row growth 350 {"pressed pear, page in place":6}
+chromium throttle 1 row growth 400 {"pressed pear, page in place":2,"pressed pear, page scrolled":4}
+chromium throttle 1 row growth 500 {"pressed pear, page scrolled":6}
+firefox throttle 1 geometry growth own {"{\"before\":556,\"scrollY\":444,\"scrolledTo\":444,\"atOnce\":556,\"threeFramesLater\":556}":2}
+firefox throttle 1 row growth 1 {"pressed pear, page in place":6}
+firefox throttle 1 row growth 50 {"pressed pear, page in place":6}
+firefox throttle 1 row growth 100 {"pressed pear, page in place":6}
+firefox throttle 1 row growth 150 {"pressed pear, page in place":6}
+firefox throttle 1 row growth 200 {"pressed pear, page in place":6}
+firefox throttle 1 row growth 250 {"pressed pear, page in place":6}
+firefox throttle 1 row growth 300 {"pressed pear, page in place":6}
+firefox throttle 1 row growth 350 {"pressed pear, page in place":6}
+firefox throttle 1 row growth 400 {"pressed pear, page in place":6}
+firefox throttle 1 row growth 500 {"pressed pear, page in place":6}
+webkit throttle 1 geometry growth own {"{\"before\":682,\"scrollY\":126,\"scrolledTo\":744,\"atOnce\":64,\"threeFramesLater\":64}":2}
+webkit throttle 1 row growth 1 {"pressed pear, page in place":6}
+webkit throttle 1 row growth 50 {"pressed pear, page in place":4,"pressed pear, page scrolled":2}
+webkit throttle 1 row growth 100 {"pressed pear, page in place":2,"pressed pear, page scrolled":4}
+webkit throttle 1 row growth 150 {"pressed pear, page in place":3,"pressed pear, page scrolled":3}
+webkit throttle 1 row growth 200 {"pressed pear, page scrolled":6}
+webkit throttle 1 row growth 250 {"pressed pear, page scrolled":3,"pressed pear, page in place":3}
+webkit throttle 1 row growth 300 {"pressed pear, page scrolled":6}
+webkit throttle 1 row growth 350 {"pressed pear, page scrolled":6}
+webkit throttle 1 row growth 400 {"pressed pear, page scrolled":6}
+webkit throttle 1 row growth 500 {"pressed pear, page scrolled":6}
+
+2. The menu's own growth, in Chromium at CPU throttling 4, the four commands
+side by side:
+
+The first hang: locator.click: Timeout 4000ms exceeded.
+Call log:
+  - waiting for locator('.playground-instance mx-option').nth(1)
+    - locator resolved to <mx-option value="pear" data-snapshot-state="has-default">Pear</mx-option>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is not stable
+    - retrying click action
+    - waiting 20ms
+    - waiting for element to be visible, enabled and stable
+    - element is visible, enabled and stable
+    - scrolling into view if needed
+    - done scrolling
+    - performing click action
+    - <pre class="code-block">…</pre> from <div class="playground-code">…</div> subtree intercepts pointer events
+  2 × retrying click action
+      - waiting 100ms
+      - waiting for element to be visible, enabled and stable
+      - element is not stable
+  5 × retrying click action
+      - waiting 500ms
+      - waiting for element to be visible, enabled and stable
+      - element is not visible
+  - retrying click action
+    - waiting 500ms
+chromium throttle 4 row growth own {"pressed pear, page scrolled":42,"hung, menu closed, page scrolled":7,"pressed pear, page in place":11}
+
+chromium throttle 4 grown growth own {"pressed pear, page in place":60}
+
+chromium throttle 4 unscrolled growth own {"pressed pear, page in place":60}
+
+chromium throttle 4 geometry growth own {"{\"before\":682,\"scrollY\":128,\"scrolledTo\":746,\"atOnce\":682,\"threeFramesLater\":64}":5}

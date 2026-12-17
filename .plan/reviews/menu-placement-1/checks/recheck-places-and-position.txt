@@ -1,0 +1,114 @@
+Two probes of the feature proof again, unchanged, at 1df9eb4f0. Read 2026-12-16, one engine at a time.
+
+The places, by ../probes/places.browser.test.ts.txt. places.txt says what it computes.
+
+== chromium
+cases 150, seed 7, unexpected 0, {"select above start":10,"menu below end":11,"select below start":50,"menu below start":41,"select below end":12,"menu below band":2,"menu above start":10,"select below start noroom":5,"menu above end":5,"menu below band noroom":1,"select above end":2,"menu below start noroom":1}
+cases 150, seed 2026, unexpected 0, {"menu below start":33,"select above start":21,"menu above start":17,"menu below end":12,"select below start":36,"select above band":2,"select below start noroom":7,"menu below start noroom":4,"select below end":8,"select above end":4,"menu above end":6}
+
+== firefox
+cases 150, seed 7, unexpected 0, {"select above start":10,"menu below end":11,"select below start":50,"menu below start":41,"select below end":12,"menu below band":2,"menu above start":10,"select below start noroom":5,"menu above end":5,"menu below band noroom":1,"select above end":2,"menu below start noroom":1}
+cases 150, seed 2026, unexpected 0, {"menu below start":33,"select above start":21,"menu above start":17,"menu below end":12,"select below start":36,"select above band":2,"select below start noroom":7,"menu below start noroom":4,"select below end":8,"select above end":4,"menu above end":6}
+
+== webkit
+cases 150, seed 7, unexpected 0, {"select above start":10,"menu below end":11,"select below start":50,"menu below start":41,"select below end":12,"menu below band":2,"menu above start":10,"select below start noroom":5,"menu above end":5,"menu below band noroom":1,"select above end":2,"menu below start noroom":1}
+cases 150, seed 2026, unexpected 0, {"menu below start":33,"select above start":21,"menu above start":17,"menu below end":12,"select below start":36,"select above band":2,"select below start noroom":7,"menu below start noroom":4,"select below end":8,"select above end":4,"menu above end":6}
+
+The list's scroll position in WebKit, by ../probes/webkit-position.browser.test.ts.txt. webkit-position.txt says how it is read.
+
+== webkit
+no room (vh 260/200), select, ltr, End, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), select, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+no room (vh 260/200), select, ltr, Arrow, pointer on: max loss 0.00
+no room (vh 260/200), select, ltr, Arrow, pointer away: max loss 0.00
+no room (vh 260/200), select, ltr, set max, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), select, ltr, set 300, pointer on: max loss 0.00
+no room (vh 260/200), select, ltr, set 300, pointer away: max loss 0.00
+no room (vh 260/200), select, rtl, End, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), select, rtl, End, pointer away: max loss 1.00, last cut 0/4 
+no room (vh 260/200), menu, ltr, End, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), menu, ltr, End, pointer away: max loss 1.00, last cut 0/4 
+no room (vh 260/200), menu, ltr, Arrow, pointer on: max loss 0.00
+no room (vh 260/200), menu, ltr, Arrow, pointer away: max loss 0.00
+no room (vh 260/200), menu, ltr, set max, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), menu, ltr, set 300, pointer on: max loss 0.00
+no room (vh 260/200), menu, ltr, set 300, pointer away: max loss 0.00
+no room (vh 260/200), menu, rtl, End, pointer on: max loss 1.00, last cut 0/4 
+no room (vh 260/200), menu, rtl, End, pointer away: max loss 1.00, last cut 0/4 
+room 60, select, ltr, End, pointer on: max loss 1.00, last cut 0/4 
+room 60, select, ltr, End, pointer away: max loss 1.00, last cut 0/4 
+room 60, select, ltr, Arrow, pointer on: max loss 0.00
+room 60, select, ltr, Arrow, pointer away: max loss 0.00
+room 60, select, ltr, set max, pointer on: max loss 1.00, last cut 0/4 
+room 60, select, ltr, set 300, pointer on: max loss 0.00
+room 60, select, ltr, set 300, pointer away: max loss 0.00
+room 60, select, rtl, End, pointer on: max loss 1.00, last cut 0/4 
+room 60, select, rtl, End, pointer away: max loss 1.00, last cut 0/4 
+room 60, menu, ltr, End, pointer on: max loss 1.00, last cut 0/4 
+room 60, menu, ltr, End, pointer away: max loss 1.00, last cut 0/4 
+room 60, menu, ltr, Arrow, pointer on: max loss 0.00
+room 60, menu, ltr, Arrow, pointer away: max loss 0.00
+room 60, menu, ltr, set max, pointer on: max loss 1.00, last cut 0/4 
+room 60, menu, ltr, set 300, pointer on: max loss 0.00
+room 60, menu, ltr, set 300, pointer away: max loss 0.00
+room 60, menu, rtl, End, pointer on: max loss 1.00, last cut 0/4 
+room 60, menu, rtl, End, pointer away: max loss 1.00, last cut 0/4 
+room 135.5, select, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, select, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+room 135.5, select, ltr, Arrow, pointer on: max loss 0.00
+room 135.5, select, ltr, Arrow, pointer away: max loss 0.00
+room 135.5, select, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, select, ltr, set 300, pointer on: max loss 0.00
+room 135.5, select, ltr, set 300, pointer away: max loss 0.00
+room 135.5, select, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, select, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+room 135.5, menu, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, menu, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+room 135.5, menu, ltr, Arrow, pointer on: max loss 0.00
+room 135.5, menu, ltr, Arrow, pointer away: max loss 0.00
+room 135.5, menu, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, menu, ltr, set 300, pointer on: max loss 0.00
+room 135.5, menu, ltr, set 300, pointer away: max loss 0.00
+room 135.5, menu, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+room 135.5, menu, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+low, above, select, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+low, above, select, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+low, above, select, ltr, Arrow, pointer on: max loss 0.00
+low, above, select, ltr, Arrow, pointer away: max loss 0.00
+low, above, select, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+low, above, select, ltr, set 300, pointer on: max loss 0.00
+low, above, select, ltr, set 300, pointer away: max loss 0.00
+low, above, select, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+low, above, select, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+low, above, menu, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+low, above, menu, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+low, above, menu, ltr, Arrow, pointer on: max loss 0.00
+low, above, menu, ltr, Arrow, pointer away: max loss 0.00
+low, above, menu, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+low, above, menu, ltr, set 300, pointer on: max loss 0.00
+low, above, menu, ltr, set 300, pointer away: max loss 0.00
+low, above, menu, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+low, above, menu, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+middle, below, select, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+middle, below, select, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+middle, below, select, ltr, Arrow, pointer on: max loss 0.00
+middle, below, select, ltr, Arrow, pointer away: max loss 0.00
+middle, below, select, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+middle, below, select, ltr, set 300, pointer on: max loss 0.00
+middle, below, select, ltr, set 300, pointer away: max loss 0.00
+middle, below, select, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+middle, below, select, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+middle, below, menu, ltr, End, pointer on: max loss 0.00, last cut 0/4 
+middle, below, menu, ltr, End, pointer away: max loss 0.00, last cut 0/4 
+middle, below, menu, ltr, Arrow, pointer on: max loss 0.00
+middle, below, menu, ltr, Arrow, pointer away: max loss 0.00
+middle, below, menu, ltr, set max, pointer on: max loss 0.00, last cut 0/4 
+middle, below, menu, ltr, set 300, pointer on: max loss 0.00
+middle, below, menu, ltr, set 300, pointer away: max loss 0.00
+middle, below, menu, rtl, End, pointer on: max loss 0.00, last cut 0/4 
+middle, below, menu, rtl, End, pointer away: max loss 0.00, last cut 0/4 
+selected option 50 after the opening, no room (vh 260/200): out of view 0/4
+selected option 50 after the opening, room 60: out of view 0/4
+selected option 50 after the opening, room 135.5: out of view 0/4
+selected option 50 after the opening, low, above: out of view 0/4
+selected option 50 after the opening, middle, below: out of view 0/4

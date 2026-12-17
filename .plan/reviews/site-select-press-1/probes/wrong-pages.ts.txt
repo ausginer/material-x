@@ -1,0 +1,58 @@
+/**
+ * Whether the two rows still fail when the menus page is wrong, at the head.
+ * Run it from the worktree's root:
+ *
+ *   node <this file, as wrong-pages.ts> <engine>
+ *
+ * It copies tests/rows/components.node.test.ts, makes the page wrong in each
+ * copy with an init script, reduces CG4's row to the menus page, runs CC14's
+ * row of /components/menus/ and CG4's row, and deletes the copies. The rows'
+ * own steps and assertions are unchanged.
+ */
+import { spawn } from 'node:child_process';
+import { readFile, rm, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+
+const SITE = resolve('packages/site');
+const ROWS = resolve(SITE, 'tests/rows');
+const IN = "'.playground-instance mx-option[value=\"pear\"]'";
+
+const WRONG: Record<string, string> = {
+  // The page is right: the control.
+  right: '',
+  // Something in the top layer covers the open menu.
+  covered: "addEventListener('click', ({ target }) => { if (target.closest('.playground-instance mx-select') && !document.querySelector('#zz')) { const cover = document.createElement('div'); cover.id = 'zz'; cover.popover = 'manual'; cover.style.cssText = 'position:fixed;inset:0;width:100vw;height:100vh;margin:0;border:0;padding:0;opacity:0'; document.body.append(cover); requestAnimationFrame(() => cover.showPopover()); } });",
+  // A press on the option chooses nothing.
+  ignored: 'for (const type of ["pointerdown", "pointerup", "mousedown", "mouseup", "click"]) addEventListener(type, (event) => { if (event.target.closest(' + IN + ')) event.stopImmediatePropagation(); }, true);',
+  // The choice draws an icon that the page's font request doesn't name.
+  icon: 'addEventListener("click", (event) => { if (event.target.closest(' + IN + ')) { const icon = document.createElement("mx-icon"); icon.textContent = "zz_unrequested"; document.body.append(icon); } }, true);',
+  // The open menu is outside the window.
+  outside: 'addEventListener("click", ({ target }) => { const select = target.closest(".playground-instance mx-select"); if (select) select.shadowRoot.querySelector(".menu").style.translate = "0 -3000px"; }, true);',
+};
+
+function replaceOnce(text: string, old: string, next: string): string {
+  if (text.split(old).length !== 2) {
+    throw new Error('not found once: ' + old);
+  }
+  return text.replace(old, () => next);
+}
+
+const source = await readFile(resolve(ROWS, 'components.node.test.ts'), 'utf8');
+const files = Object.entries(WRONG).map(([name, script]) => [
+  resolve(ROWS, 'zz-wrong-' + name + '.node.test.ts'),
+  replaceOnce(
+    replaceOnce(source, '  await page.context().route(\n', '  await page.addInitScript(' + JSON.stringify(script) + ');\n  await page.context().route(\n'),
+    "        'components/',\n        ...withPage.map(({ address }) => `${address}/`),",
+    "        'components/menus/',",
+  ),
+] as const);
+
+try {
+  await Promise.all(files.map(([file, text]) => writeFile(file, text)));
+  await new Promise((done) => {
+    spawn('aube', ['exec', '--', 'vitest', 'run', '-c', 'vitest.config.ts', '--project', 'rows*', '--no-file-parallelism', ...files.map(([file]) => file), '-t', 'CC14.*/components/menus/|CG4'],
+      { cwd: SITE, env: { ...process.env, MX_TEST_ENGINES: process.argv[2] }, stdio: 'inherit' }).on('close', done);
+  });
+} finally {
+  await Promise.all(files.map(([file]) => rm(file)));
+}

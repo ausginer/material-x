@@ -70,30 +70,16 @@
  *
  * The menu is an `mx-menu`, which draws its surface, its elevation and its
  * motion. These rules are the select's placement, which stand over the
- * menu's own: at the field, at least as wide as it, and with room for at
- * least three options. The anchor, `--field`, is the notched outline's box,
- * which leaves the supporting text out. The custom properties that the
- * calculations read are the menu's own. A change to `mx-menu` or to its
- * items' styles runs the select's rows, because the select draws through them.
+ * menu's own: at the field, and at least as wide as it. The places, their
+ * order and the largest sizes are the menu's. The page's bound is on the
+ * options' scroll container below, and the padding that it reads is the menu's
+ * own custom property. The anchor, `--field`, is the notched outline's box,
+ * which leaves the supporting text out. A change to `mx-menu` or to its items'
+ * styles runs the select's rows, because the select draws through them.
  */
 .menu {
-  --_menu-min-block-size: calc(
-    3 * var(--_menu-item-height) + 2 * var(--_menu-container-padding-block)
-  );
-
   position-anchor: --field;
-  position-try-fallbacks:
-    flip-block,
-    flip-inline,
-    flip-block flip-inline,
-    --shrunk,
-    --shrunk flip-inline,
-    --shrunk flip-block,
-    --shrunk flip-block flip-inline,
-    --fit,
-    --fit flip-inline;
   min-inline-size: anchor-size(width);
-  max-block-size: var(--md-select-menu-max-block-size, none);
 }
 
 /* The select's slot is the options' scroll container, inside the menu's own,
@@ -104,26 +90,16 @@
 .menu slot {
   display: block;
   min-block-size: 0;
+  /* The page's bound on the menu, less the menu's padding. A fallback place
+   * changes the menu's sizes and nothing inside it, so the bound holds in every
+   * place here, and a largest height on the menu would be lost in `--fit`. With
+   * no value or `none`, the declaration is invalid and sets no bound. */
+  max-block-size: calc(
+    var(--md-select-menu-max-block-size) - 2 *
+      var(--_menu-container-padding-block)
+  );
   overflow-y: auto;
   overscroll-behavior: contain;
-}
-
-/* In an RTL select, the logical area follows the document's direction, and
- * the physical one the select's. */
-:host(:dir(rtl)) .menu {
-  position-area: bottom span-left;
-}
-
-/* Shrunk to the space on its side, with room for at least three items. A menu
- * that would show fewer goes to the other side. */
-@position-try --shrunk {
-  min-block-size: var(--_menu-min-block-size);
-  max-block-size: min(100%, var(--md-select-menu-max-block-size, 100%));
-}
-
-/* Shrunk to the space below, when neither side has room for three items. */
-@position-try --fit {
-  max-block-size: min(100%, var(--md-select-menu-max-block-size, 100%));
 }
 
 /* Forced colors replace a background, so the arrow takes a system color. */
@@ -157,8 +133,6 @@
     --_leading-icon-gap: initial;
     --_leading-icon-opacity: initial;
     --_menu-container-padding-block: initial;
-    --_menu-item-height: initial;
-    --_menu-min-block-size: initial;
     --_prefix-column-size: initial;
     --_state-layer: initial;
     --_state-layer-color: initial;
