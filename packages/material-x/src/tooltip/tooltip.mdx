@@ -100,7 +100,7 @@ The anchor is the first element in the default slot, one element, and the text i
 - **Hiding:** the tooltip hides 1500 ms after the pointer has left the anchor and the tooltip, focus has left the anchor, and the touch has ended. A pointer moved from the anchor onto the tooltip keeps it open.
 - Escape and a press outside close it, and one tooltip is open at a time: opening one closes the other. An open menu stays open.
 - `show()` opens it, without moving focus, and `close()` closes it. `open` reads whether it is open, and the host fires `close` each time it closes, with two exceptions: a tooltip that is removed from the document while open, and one that closes and shows again in the same task.
-- `show()` throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call `show()` from that popover's `toggle` listener instead.
+- `show()` of a closed tooltip throws an `InvalidStateError` while another popover, such as a menu, is opening or closing, for example in that popover's `beforetoggle` listener. Call `show()` from that popover's `toggle` listener instead.
 - **Released Safari before 27.3** reads the tooltip's popover as `manual`: there, two tooltips can be open together, and Escape and a press outside don't close one. Each still hides 1500 ms after the pointer and focus leave.
 
 ## Anchors

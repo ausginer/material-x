@@ -125,9 +125,9 @@ export default class RichTooltip extends RichTooltipConstructor {
 
   /**
    * Shows the tooltip, without moving focus. Does nothing on an open tooltip
-   * or one without an anchor. Throws an `InvalidStateError` while another
-   * popover is opening or closing, for example in that popover's
-   * `beforetoggle` listener.
+   * or one without an anchor. On a closed tooltip, throws an
+   * `InvalidStateError` while another popover is opening or closing, for
+   * example in that popover's `beforetoggle` listener.
    */
   show(): void {
     this.#control.show();

@@ -19,7 +19,7 @@ The 6 other rows include "should be closed with no close once removed from the d
 Test Files  5 passed (5)
 Tests  153 passed | 3 skipped (156)
 
-== show() in the beforetoggle listener of another, manual popover, as it opens and as it closes, by a scratch probe that isn't kept
+== show() in the beforetoggle listener of another, manual popover, as it opens and as it closes, by a scratch probe that isn't kept, at 7d6a07aef, before the repair of #845
                                   chromium           firefox            webkit
 closed mx-tooltip                 InvalidStateError  InvalidStateError  InvalidStateError
 open mx-tooltip                   no throw           no throw           no throw
@@ -28,3 +28,21 @@ open persistent mx-rich-tooltip   no throw           no throw           no throw
 closed mx-snackbar                InvalidStateError  InvalidStateError  InvalidStateError
 open mx-snackbar                  no throw           InvalidStateError  InvalidStateError
 Opening and closing read the same in every cell, and an open host stays open.
+
+# The second row, #845's. Run 2026-12-17 from 4f2ab9624, one engine at a time, from packages/material-x:
+#   MX_TEST_ENGINES=<engine> aube exec just test tests/snackbar/snackbar.browser.test.ts -t S18
+# The row is "should start the timer again, and throw nothing, on show() of an open snackbar while another popover opens (#845)".
+# It reads [the error, open when the first show()'s time has ended, open when the second's has, the count of close].
+
+== with showPopover() called on an open snackbar too, as at 4f2ab9624
+chromium  Tests  8 passed | 35 skipped (43)
+firefox   FAIL the row: expected [ InvalidStateError, false, false, 1 ] to deeply equal [ undefined, true, false, 1 ]. Tests  1 failed | 7 passed | 35 skipped (43)
+webkit    FAIL the row: expected [ InvalidStateError, false, false, 1 ] to deeply equal [ undefined, true, false, 1 ]. Tests  1 failed | 7 passed | 35 skipped (43)
+
+== with showPopover() called on a closed snackbar only, as committed
+chromium  Tests  8 passed | 35 skipped (43)
+firefox   Tests  8 passed | 35 skipped (43)
+webkit    Tests  8 passed | 35 skipped (43)
+
+== the suites of the tooltips and the snackbar, with both repairs, in Chromium
+Tests  154 passed | 3 skipped (157)
