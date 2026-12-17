@@ -112,9 +112,8 @@ export async function settle(page: Page): Promise<void> {
 
 /**
  * Refuses each request of `context` whose origin isn't `url`'s, as the
- * serialization does, and answers the served build's own. A page then draws
- * with the same fallback fonts in each state, where the site's remote fonts
- * draw its text in one of two rasterizations by when they arrive.
+ * serialization does, and answers the served build's own. A page then loads
+ * none of its remote images, such as the spec copy's.
  */
 export async function refuseOtherOrigins(
   context: BrowserContext,
@@ -151,8 +150,6 @@ export async function openState(
     viewport,
     javaScriptEnabled: state !== 'off',
   });
-  await refuseOtherOrigins(page.context(), url);
-
   if (state === 'held') {
     await page.addInitScript(holdDefinitions);
   }
@@ -452,6 +449,27 @@ export type Difference = Readonly<{
 }>;
 
 /**
+ * Makes `page` draw itself anew. Chromium now and then draws the edge of a
+ * button that has just upgraded with colours that differ by up to 2 of 255
+ * from those of every later drawing, and the images are compared exactly.
+ */
+function redraw(page: Page): Promise<void> {
+  return page.evaluate(async () => {
+    const frame = () =>
+      new Promise((resolve) => {
+        requestAnimationFrame(resolve);
+      });
+
+    document.body.style.display = 'none';
+    await frame();
+    await frame();
+    document.body.style.display = '';
+    await frame();
+    await frame();
+  });
+}
+
+/**
  * Compares `state` with the upgraded page: the animations that run before the
  * upgrade, which are none on a page that is at rest, the boxes, and the image
  * inside each box but those of `readEndless`. An image that differs counts only when it differs again in
@@ -473,14 +491,18 @@ export async function compareWithUpgraded(
 
     try {
       const animations = await before.evaluate(readAnimations, undefined);
-      const [boxesBefore, boxesAfter, endless, imageBefore, imageAfter] =
-        await Promise.all([
-          before.evaluate(readBoxes),
-          after.evaluate(readBoxes),
-          after.evaluate(readEndless),
-          before.screenshot({ fullPage: true }),
-          after.screenshot({ fullPage: true }),
-        ]);
+      // Before the images, because an image of the full page changes the
+      // window's height while it is taken.
+      const [boxesBefore, boxesAfter, endless] = await Promise.all([
+        before.evaluate(readBoxes),
+        after.evaluate(readBoxes),
+        after.evaluate(readEndless),
+      ]);
+      await redraw(after);
+      const [imageBefore, imageAfter] = await Promise.all([
+        before.screenshot({ fullPage: true }),
+        after.screenshot({ fullPage: true }),
+      ]);
       // A key is the host's, or one of the anchors in its root.
       const drawn = Object.fromEntries(
         Object.entries(boxesAfter).filter(
@@ -587,7 +609,6 @@ export async function readArrivalAnimations(
   const found = new Set<string>();
 
   try {
-    await refuseOtherOrigins(page.context(), server.url);
     await page.goto(`${server.url}${path}`, { waitUntil: 'commit' });
 
     let loadedAt: number | null = null;

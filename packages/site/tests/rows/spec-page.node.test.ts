@@ -15,6 +15,7 @@ import {
   DIST,
   launchBrowser,
   openPage,
+  waitForFonts,
 } from '../support/site.ts';
 import { compareWithUpgraded } from '../support/snapshot.ts';
 import {
@@ -43,7 +44,7 @@ afterAll(async () => {
   await Promise.all([browser.close(), server.close()]);
 });
 
-/** A spec page, defined, at `width`. */
+/** A spec page, defined and in its fonts, at `width`. */
 async function openSpec(
   address: string,
   width = 1280,
@@ -69,6 +70,7 @@ async function openSpec(
     );
   }
 
+  await waitForFonts(page);
   return page;
 }
 

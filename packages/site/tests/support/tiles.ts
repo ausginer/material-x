@@ -76,8 +76,8 @@ export function findCutPreviews(page: Page, list: string): Promise<string[]> {
           found.push(`${name}: ${element.localName} is outside`);
         }
 
-        // An icon counts by its element's box: the rows load no icon
-        // font, and its name in letters is wider. An SVG's shapes are
+        // An icon counts by its element's box: its name in letters, which
+        // the icon font draws as one glyph, is wider. An SVG's shapes are
         // in its own viewport. A text clipped to nothing is read and not
         // painted, as a badge's label.
         if (element.matches('mx-icon, svg') || clipPath !== 'none') {

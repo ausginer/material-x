@@ -1,0 +1,12 @@
+{
+  "date": "2025-03-04",
+  "issues": [
+    {
+      "issue": 1,
+      "status": "In progress",
+      "state": "open",
+      "stateReason": null,
+      "closedAt": null
+    }
+  ]
+}
