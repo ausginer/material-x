@@ -25,6 +25,7 @@ Each of these failed in a throwaway build, or would have failed unseen.
 5. **The script needs the fonts' rules when it runs.** They come before it in the head, and no style sheet from a file comes before it, because a script waits for those.
 6. **Before its script has run, the element has no role and ignores reduced motion.** The role `progressbar` is in the HTML, beside `aria-label`. The reduced motion is `RD-185`'s: the sheet that material-x adopts into the document isn't in the page until a script runs.
 7. **The attribute that marks the wait is removed, and not emptied.** The snapshot compares each attribute of the page with the HTML that the build wrote, and `class=""` is a change that fails the build.
+8. **In WebKit, a closed element can hold back the page's first frame until every font and image has loaded.** It does when its styles have `anchor()`, `anchor-size()` or `position-try-fallbacks`, as material-x's closed menus, selects, tooltips and docked search views do ([readings](checks/webkit-first-paint.txt)). With scripts disabled and the fonts held, `/components/`, `/roadmap/` and `/spec/` then draw nothing. The repair is material-x's, and the site works around nothing. This is another cause than item 1's: text and an `<svg>` on the page don't help.
 
 ## What the unit builds
 
@@ -51,7 +52,7 @@ FN1 to FN10 are the witnesses of #804, which states what each reads. They run in
 | Row | Reads | Pages | Fails with |
 | --- | --- | --- | --- |
 | FN1 | Every page of the build, and the requests of a load | all in the HTML, `/` in a browser | a link to Google's fonts put back |
-| FN2 | Places from the first drawn frame, with the text fonts after 1 s and after 5 s | `/` at 440px, `/get-started/` at 375px, `/roadmap/` and `/spec/` at 1280px, the navigation rail's page at 440px | the wait removed; the rules left on after the limit |
+| FN2 | Places from the first drawn frame, with the text fonts after 1 s and after 5 s | `/` at 440px, `/get-started/` at 375px, `/roadmap/` and `/spec/` at 1280px, the navigation rail's page at 700px | the wait removed; the rules left on after the limit |
 | FN3 | The text with the fonts never answered, scripts on and off | the six pages | the limit removed |
 | FN4 | Images during the wait, with the scripts held too. Then the scripts arrive during the wait: the animations' times in each frame around the upgrade. Then the frames of a second page | `/` and `/get-started/`, which has a selected tab | the `<svg>` removed; `opacity` removed; the 200 ms removed; a forced style read in core's `useShadowDOM`, which restarts the animations |
 | FN5 | Places, with one text font missing and another late | `/` at 412px | a wait for all to succeed |
@@ -61,8 +62,9 @@ FN1 to FN10 are the witnesses of #804, which states what each reads. They run in
 | FN9 | The indicator's animations under `prefers-reduced-motion: reduce`, from its first frame until after its upgrade | `/` | the document's sheets left out of the snapshot |
 | FN10 | The head of a page that adopts two sheets into its document, and the output of a build whose page changes a rule of such a sheet | the snapshot's fixture, its passing and its failing pages | the second sheet left out; the comparison with the given text removed |
 
-- **FN2's widths** are those at which each page moved most in [the readings](../site-home-1/checks/font-replacement.txt). `/components/` didn't move while it was a stub. The review repeats the probe once at all 23 widths.
+- **FN2's widths** are those at which each page moved most in [the readings](../site-home-1/checks/font-replacement.txt), except the navigation rail's page. It moved most at 440px, because its title wrapped in one of the two fonts only. #838 makes that title smaller, and nothing then moves there by more than 8px. At 700px the page moves by 20px to 43px in each engine, with and without #838. `/components/` didn't move while it was a stub. The review repeats the probe once at all 23 widths.
 - **FN4 in WebKit alone** fails without the `<svg>`, because only that engine holds its frames back. A screenshot waits for the fonts by default, so the row turns that off.
+- **FN3 with scripts disabled leaves WebKit out** until material-x's repair of item 8 has merged, as #804 says. It reads the first contentful paint, because a screenshot has the text of a page that has drawn no frame.
 - **FN4 and FN9 hold the four Latin files and not every font.** The tests' server speaks HTTP/1.1, over which a browser opens six connections to a host. `/spec/components/navigation-rail/` asks for six font files in WebKit, and with all six held no script came until the fonts did. A row that expects the upgrade during the wait first checks that it was there.
 - **FN9 is the row for a page that draws such an element at rest too.** If #743 has merged, it also reads `/components/loading-indicator/` with scripts disabled.
 - **FN6** can use the fixture roadmaps, whose cards name icons. The existing ones have to name icons that the font holds.
@@ -74,6 +76,7 @@ FN1 to FN10 are the witnesses of #804, which states what each reads. They run in
 - **PK7** reads the first frame's surface, which is now often the wait's. It still holds, and the report says what it reads.
 - **`settle`, `waitForFonts` and `openState`** of the tests' support wait for the fonts. They also wait for the end of the wait.
 - **G2** lists the page's scripts. The count doesn't change, because the wait's script joins the first.
+- **#838's row** in `spec-page.node.test.ts` loads Google's fonts in a way of its own. If #839 merges before this unit, this unit changes the row, as property 3 of #767 says.
 - **No row fails because of the element itself.** In the throwaway builds, the site's 456 rows in Chromium passed with the ring and with `mx-loading-indicator`. Firefox and WebKit weren't run. The changes above are still needed, because a row that passes can still count a frame of the wait.
 
 ## What it shares with #794 and #743
