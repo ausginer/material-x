@@ -4,7 +4,9 @@ Base script (3b6e73927's compare.ts on the same src), each entry tried alone: 0 
   11 fail on their find text: the 10 at MOVE_SITE's old text, and the step-list entry.
   12 fail on UNRESOLVED_IMPORT of '@ydinjs/macros/bind.js' in the copy.
 
-Head script: --prove --dry 9 applied, --floors --dry 14 applied. 23 of 23 patched bundles pass node --check, with 0 lines holding @bind.
+Head script: --prove --dry 9 applied, --floors --dry 14 applied. The 23 entries make 21 distinct patches: "30 µs of script per move, in the page" and "300 µs of script per cycle, in the page" are in both lists.
+  21 of 21 patched bundles pass node --check, with 0 lines holding @bind.
+  The method that holds each patch: move() for the 9 at MOVE_SITE, drop() for 6, start() for 2, Session's #move for 2, Gesture's enter() for 1 and its requestStep() for 1.
 
 macros() kept, alias removed: --prove --dry exits 1 at the first entry, macro-unresolved.
 alias kept, macros() removed: --prove --dry 9 applied, --floors --dry 14 applied, exit 0.

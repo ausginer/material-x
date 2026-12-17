@@ -18,7 +18,7 @@
 
 ### Each entry applies, and its copy builds
 
-- **At the head:** `--prove --dry` applies 9 and `--floors --dry` applies 14. Each of the 23 patched bundles parses and has no `@bind` left. In each, the patch is in the method that its entry means: the 10 at `MOVE_SITE` are in `move()`, before its `#lift.translate` call, and none is in `drop()`.
+- **At the head:** `--prove --dry` applies 9 and `--floors --dry` applies 14. The 23 entries make 21 distinct patches, because two are in both lists. Each of the 21 patched bundles parses and has no `@bind` left. In each, the patch is in the method that its entry means: the 10 at `MOVE_SITE` are in `move()`, before its `#lift.translate` call, and none is in `drop()`.
 - **At the base:** none of the 23 applies. 11 find texts are stale, and the other 12 fail on the import of `@ydinjs/macros/bind.js`. This is what the report and the description say.
 - **The replacements name only what `move()` binds.** The three owed entries ran in the page and flagged, below.
 
