@@ -1,0 +1,55 @@
+# What #838's row reads in each set of fonts, and what the smaller titles change for #804's rows.
+# Read by the architect on 2026-12-17, for the ruling on #839 at 824f75f28. Probe: ../probes/ruling-fonts.ts.txt
+#
+# Of the build in packages/site/dist from 14:46 that day, whose spec style sheet has the repair and whose theme has
+# headline-large. "before" restores the two styles of c71a1d9f7 with a style that the probe adds.
+#
+# Part 1. over: the document past the window, in px. text: words past the article's column, outside a table. title:
+# words of the title past the column. "fallback fonts" refuses every other origin, as openSpec does.
+# - In the fallback fonts, the styles of c71a1d9f7 show no fault on the Buttons page at 600px, and the title of
+#   bidirectionality-rtl ends inside its column at 840px. In the site's fonts both are faults.
+#
+# Part 2. The largest move, in px, of an element of <main> in the first 900px when the text fonts arrive, at 23 widths.
+# - On /spec/components/navigation-rail/ at 440px, 64px to 66px before and nothing over 8px with the repair, because
+#   the title no longer wraps otherwise in the two fonts.
+# - At 700px the same page moves by 20px, 43px and 40px in Chromium, Firefox and WebKit, before and with the repair.
+# - /spec/ at 1280px moves as before.
+
+chromium | /spec/components/buttons/ | site fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+chromium | /spec/components/buttons/ | site fonts | before | 320px: over 224, text 22, title 0 | 600px: over 40, text 6, title 0 | 840px: over 72, text 6, title 0
+chromium | /spec/components/buttons/ | fallback fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+chromium | /spec/components/buttons/ | fallback fonts | before | 320px: over 142, text 22, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 2, title 0
+chromium | /spec/foundations/layout/bidirectionality-rtl/ | site fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+chromium | /spec/foundations/layout/bidirectionality-rtl/ | site fonts | before | 320px: over 171, text 5, title 1 | 600px: over 0, text 1, title 0 | 840px: over 19, text 1, title 1
+chromium | /spec/foundations/layout/bidirectionality-rtl/ | fallback fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+chromium | /spec/foundations/layout/bidirectionality-rtl/ | fallback fonts | before | 320px: over 181, text 5, title 1 | 600px: over 0, text 1, title 0 | 840px: over 29, text 1, title 0
+chromium | /spec/ | moves | as built | 344: -20 (p); 402: -25 (a); 428: 20 (p); 430: 20 (p); 540: 41 (p.agents-format); 599: 89 (p.agents-format); 700: 89 (p.agents-format); 768: 40 (ul); 840: 98 (ul); 1024: 98 (ul); 1280: 98 (ul); 1440: 98 (ul)
+chromium | /spec/ | moves | before | 344: -20 (p); 402: -25 (a); 428: 20 (p); 430: 20 (p); 540: 41 (p.agents-format); 599: 89 (p.agents-format); 700: 89 (p.agents-format); 768: 39 (p.agents-format); 840: 98 (ul); 1024: 98 (ul); 1280: 98 (ul); 1440: 98 (ul)
+chromium | /spec/components/navigation-rail/ | moves | as built | 320: 20 (li); 480: 20 (a); 540: 20 (li); 599: 20 (li); 600: 20 (a); 700: 20 (li)
+chromium | /spec/components/navigation-rail/ | moves | before | 440: 64 (div.spec-body); 480: 20 (a); 540: 20 (li); 599: 20 (li); 600: 20 (a); 700: 20 (li); 840: 64 (div.spec-body)
+
+firefox | /spec/components/buttons/ | site fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+firefox | /spec/components/buttons/ | site fonts | before | 320px: over 224, text 7, title 0 | 600px: over 40, text 6, title 0 | 840px: over 72, text 6, title 0
+firefox | /spec/components/buttons/ | fallback fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+firefox | /spec/components/buttons/ | fallback fonts | before | 320px: over 142, text 7, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 2, title 0
+firefox | /spec/foundations/layout/bidirectionality-rtl/ | site fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+firefox | /spec/foundations/layout/bidirectionality-rtl/ | site fonts | before | 320px: over 171, text 1, title 1 | 600px: over 0, text 1, title 0 | 840px: over 19, text 1, title 1
+firefox | /spec/foundations/layout/bidirectionality-rtl/ | fallback fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+firefox | /spec/foundations/layout/bidirectionality-rtl/ | fallback fonts | before | 320px: over 181, text 1, title 1 | 600px: over 0, text 1, title 0 | 840px: over 29, text 1, title 0
+firefox | /spec/ | moves | as built | 402: -24 (details.spec-notice); 412: 20 (p); 414: 20 (p); 428: 20 (p); 430: 20 (p); 440: 20 (p); 480: 20 (p); 540: 33 (p.agents-format); 599: 57 (a); 600: 33 (p.agents-format); 700: 57 (a); 768: 34 (a); 840: 62 (ul); 1024: 62 (ul); 1280: 62 (ul); 1440: 62 (ul)
+firefox | /spec/ | moves | before | 402: -24 (details.spec-notice); 540: 33 (p.agents-format); 599: 57 (a); 700: 57 (a); 768: 32 (p.agents-format); 840: 62 (ul); 1024: 62 (ul); 1280: 62 (ul); 1440: 62 (ul)
+firefox | /spec/components/navigation-rail/ | moves | as built | 320: 62 (li); 375: 22 (li); 384: 22 (li); 393: 22 (p); 540: 22 (li); 599: 23 (ul); 700: 43 (ul); 840: -18 (details.left-out); 1440: -18 (details.left-out)
+firefox | /spec/components/navigation-rail/ | moves | before | 320: 21 (li); 375: 22 (li); 384: 22 (li); 440: 66 (li); 540: 22 (li); 599: 23 (ul); 700: 43 (ul); 840: 66 (a); 1440: -18 (details.left-out)
+
+webkit | /spec/components/buttons/ | site fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+webkit | /spec/components/buttons/ | site fonts | before | 320px: over 224, text 22, title 0 | 600px: over 40, text 6, title 0 | 840px: over 72, text 6, title 0
+webkit | /spec/components/buttons/ | fallback fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+webkit | /spec/components/buttons/ | fallback fonts | before | 320px: over 142, text 22, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 2, title 0
+webkit | /spec/foundations/layout/bidirectionality-rtl/ | site fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+webkit | /spec/foundations/layout/bidirectionality-rtl/ | site fonts | before | 320px: over 171, text 5, title 1 | 600px: over 0, text 1, title 0 | 840px: over 19, text 1, title 1
+webkit | /spec/foundations/layout/bidirectionality-rtl/ | fallback fonts | as built | 320px: over 0, text 0, title 0 | 600px: over 0, text 0, title 0 | 840px: over 0, text 0, title 0
+webkit | /spec/foundations/layout/bidirectionality-rtl/ | fallback fonts | before | 320px: over 181, text 5, title 1 | 600px: over 0, text 1, title 0 | 840px: over 29, text 1, title 0
+webkit | /spec/ | moves | as built | 344: -20 (p); 402: -25 (a); 428: 20 (p); 430: 20 (p); 540: 41 (p.agents-format); 599: 89 (p.agents-format); 700: 89 (p.agents-format); 768: 40 (ul); 840: 97 (p.agents-format); 1024: 97 (p.agents-format); 1280: 97 (p.agents-format); 1440: 97 (p.agents-format)
+webkit | /spec/ | moves | before | 344: -20 (p); 402: -25 (a); 428: 20 (p); 430: 20 (p); 540: 41 (p.agents-format); 599: 89 (p.agents-format); 700: 89 (p.agents-format); 768: 39 (p.agents-format); 840: 97 (p.agents-format); 1024: 97 (p.agents-format); 1280: 97 (p.agents-format); 1440: 97 (p.agents-format)
+webkit | /spec/components/navigation-rail/ | moves | as built | 320: 20 (li); 480: 20 (a); 540: 20 (li); 599: 20 (li); 600: 20 (a); 700: 40 (li)
+webkit | /spec/components/navigation-rail/ | moves | before | 440: 64 (div.spec-body); 480: 20 (a); 540: 20 (li); 599: 20 (li); 600: 20 (a); 700: 40 (li)
