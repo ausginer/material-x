@@ -1,0 +1,32 @@
+The edits behind ../checks/mutations.txt, at 5d3da9cca. Paths are in packages/material-x. Each was applied alone and taken out again.
+
+== Untagged reset: tests/badge/badge.spec.browser.test.ts, at the top level
+afterEach(async () => { await commands.emulateForcedColors(false); });
+
+== Safari simulated in Chromium: every command throws, and the tag skips
+.scripts/vitest-config.ts, createPlaywrightTag: skip: true in every engine
+tests/support/playwright-commands.ts, requireTag: if (TestRunner) in place of the tag's check
+
+== A press gives the package's elements no focus: appended to tests/support/browser-setup.ts
+{
+  let pressing = false;
+  const ours = (n: EventTarget) => n instanceof Element && n.localName.startsWith('mx-');
+  document.addEventListener('mousedown', (e) => { pressing = true; if (e.composedPath().some(ours)) e.preventDefault(); }, true);
+  document.addEventListener('keydown', () => { pressing = false; }, true);
+  document.addEventListener('focusin', (e) => { if (pressing && (e.target as Element).localName === 'mx-slider') (e.target as HTMLElement).blur(); }, true);
+}
+
+== clickCentre presses nothing: tests/browser.ts
+Without the pointerPress and the pointerRelease of clickCentre.
+
+== A cover over the page: appended to tests/support/browser-setup.ts
+beforeEach(() => { const c = document.createElement('div'); c.style.cssText = 'position: fixed; inset: 0; z-index: 2147483647;'; document.documentElement.append(c); onTestFinished(() => { c.remove(); }); });
+
+== The tooltip focuses its anchor at every close: src/tooltip/useTooltipBehavior.ts
+The beforetoggle listener's condition is newState === 'closed' alone.
+
+== The menu has no vibrant set: src/menu/styles/default/tokens.ts
+createMenuDeclarationRenderer('vibrantx') in place of 'vibrant', so the set's rule matches no menu.
+
+== The contained picture beside the plain one: tests/browser.ts
+capture() takes the same picture first without contain, and logs the pixels that differ.

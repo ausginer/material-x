@@ -4,10 +4,6 @@
 
 What follows is specific to this harness and adds no convention of its own.
 
-## LSP
-
-For code-symbol questions (definitions, references, types, call hierarchy), prefer LSP when it is available. If loading or using it fails, continue with another suitable tool and state what evidence supports the conclusion. Use text search for text and diff questions.
-
 ## Skills
 
 The task-scoped procedures `AGENTS.md` names are packaged as skills here: invoke them as `test-component`, `test-visual-contract`, `use-tokens-db` and `use-m3-spec` rather than reading the `SKILL.md` by hand.

@@ -1,0 +1,23 @@
+# verify run 50019604562, head 571289a00. Read from the jobs' logs.
+## chromium (job 154189816774)
+ ✓  browser/material-x (chromium)  tests/text-field/text-field.browser.test.ts (96 tests) 8300ms
+ ✓  spec/material-x (chromium)  tests/text-field/text-field.spec.browser.test.ts (390 tests) 41010ms
+ ✓  node/material-x  tests/manifest-exports.node.test.ts (60 tests) 52ms
+ ✓  rows/site  tests/rows/components.node.test.ts (109 tests) 159629ms
+ Test Files  378 passed (378)
+      Tests  13345 passed | 30 skipped (13375)
+## webkit (job 154189816792)
+ ✓  browser/material-x/webkit (webkit)  tests/text-field/text-field.browser.test.ts (96 tests) 8294ms
+ ✓  spec/material-x/webkit (webkit)  tests/text-field/text-field.spec.browser.test.ts (390 tests) 40430ms
+ ✓  rows/site/webkit  tests/rows/components.node.test.ts (109 tests) 286247ms
+ Test Files  268 passed | 2 skipped (270)
+      Tests  10250 passed | 3 expected fail | 703 skipped (10956)
+## firefox (job 154189816832), failed
+ ✓  browser/material-x/firefox (firefox)  tests/text-field/text-field.browser.test.ts (96 tests) 8339ms
+ ✓  spec/material-x/firefox (firefox)  tests/text-field/text-field.spec.browser.test.ts (390 tests) 41148ms
+ ✓  rows/site/firefox  tests/rows/components.node.test.ts (109 tests) 299759ms
+ Test Files  1 failed | 268 passed | 1 skipped (270)
+      Tests  1 failed | 10497 passed | 12 expected fail | 446 skipped (10956)
+ FAIL  rows/site/firefox  tests/rows/picker.node.test.ts > PK3: the popover > should close on a press outside it
+AssertionError: promise rejected "Error: locator.evaluate: Execution context was destroyed, most likely because of a navigation" instead of resolving
+ ❯ tests/rows/picker.node.test.ts:460:33

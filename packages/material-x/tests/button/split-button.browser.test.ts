@@ -5,7 +5,7 @@ import '../../src/button/icon-button.ts';
 import '../../src/button/split-button.ts';
 import '../../src/menu/menu-item.ts';
 import '../../src/menu/menu.ts';
-import { nextFrame, settleAnimations, srgb } from '../browser.ts';
+import { nextFrame, pressFocuses, settleAnimations, srgb } from '../browser.ts';
 import { TAB } from '../focus-indicator.ts';
 import {
   addMenuListeners,
@@ -20,6 +20,7 @@ import {
   openAfterPresses,
   press,
   pressAndLeave,
+  pressEnter,
 } from '../menu/menu-opener.ts';
 import type { AccessibilityNode } from '../support/accessibility-commands.node.ts';
 import { appendSizesFixture } from './split-button-sizes.ts';
@@ -725,7 +726,7 @@ describe('mx-split-button menu', () => {
   it('should collapse the trailing button and focus it at Escape', async () => {
     const { trailing } = await createWithMenu();
 
-    await press(trailing);
+    await pressEnter(trailing);
     const expanded = [trailing.getAttribute('aria-expanded')];
     await userEvent.keyboard('{Escape}');
     await frameAndTask();
@@ -734,6 +735,29 @@ describe('mx-split-button menu', () => {
     expect({ expanded, focused: trailing.matches(':focus') }).toEqual({
       expanded: ['true', 'false'],
       focused: true,
+    });
+  });
+
+  it('should focus the trailing button at Escape after a press, where a press focuses a native button', async () => {
+    const isFocused = await pressFocuses('<button>Native</button>');
+    const { menu, trailing } = await createWithMenu();
+
+    await press(trailing);
+    const whileOpen = {
+      open: isOpen(menu),
+      focused: trailing.matches(':focus'),
+    };
+    await userEvent.keyboard('{Escape}');
+    await frameAndTask();
+
+    expect({
+      whileOpen,
+      open: isOpen(menu),
+      focused: trailing.matches(':focus'),
+    }).toEqual({
+      whileOpen: { open: true, focused: false },
+      open: false,
+      focused: isFocused,
     });
   });
 });

@@ -1,0 +1,400 @@
+The architect's readings of the cases that #294 r3 didn't name, in Chromium,
+at e13d23885, from probes/ruling-cases.ts.txt.
+
+After the repair, with the sheets of e13d23885
+
+mx-list-item | a button of 200px | trail | 300 | control 200 | slot 200 | label 56 | past the item's end 0
+mx-list-item | a button of 200px | trail | 240 | control 200 | slot 200 | label 0 | past the item's end 0
+mx-list-item | a button of 200px | actions | 300 | control 200 | slot 200 | label 56 | past the item's end 0
+mx-list-item | a button of 200px | actions | 240 | control 200 | slot 200 | label 0 | past the item's end 0
+mx-list-item | a button with nowrap | trail | 300 | control 165.6 | slot 165.6 | label 90.4 | past the item's end 0
+mx-list-item | a button with nowrap | trail | 240 | control 165.6 | slot 165.6 | label 30.4 | past the item's end 0
+mx-list-item | a button with nowrap | actions | 300 | control 178.3 | slot 178.3 | label 77.8 | past the item's end 0
+mx-list-item | a button with nowrap | actions | 240 | control 178.3 | slot 178.3 | label 17.8 | past the item's end 0
+mx-list-item | a button | trail | 300 | control 150 | slot 150 | label 106 | past the item's end 0
+mx-list-item | a button | trail | 240 | control 120 | slot 120 | label 76 | past the item's end 0
+mx-list-item | a button | actions | 300 | control 150 | slot 150 | label 106 | past the item's end 0
+mx-list-item | a button | actions | 240 | control 120 | slot 120 | label 76 | past the item's end 0
+mx-list-item | a select | trail | 300 | control 166 | slot 166 | label 90 | past the item's end 0
+mx-list-item | a select | trail | 240 | control 166 | slot 166 | label 30 | past the item's end 0
+mx-list-item | a select | actions | 300 | control 180 | slot 180 | label 76 | past the item's end 0
+mx-list-item | a select | actions | 240 | control 180 | slot 180 | label 16 | past the item's end 0
+mx-list-item | an input | trail | 300 | control 138 | slot 138 | label 118 | past the item's end 0
+mx-list-item | an input | trail | 240 | control 138 | slot 138 | label 58 | past the item's end 0
+mx-list-item | an input | actions | 300 | control 185 | slot 185 | label 71 | past the item's end 0
+mx-list-item | an input | actions | 240 | control 185 | slot 185 | label 11 | past the item's end 0
+mx-list-item | two icon buttons | trail | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-item | two icon buttons | trail | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-item | two icon buttons | actions | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-item | two icon buttons | actions | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-item | two mx-buttons | trail | 300 | control 95 + 72.5 | slot 150 | label 106 | past the item's end 0
+mx-list-item | two mx-buttons | trail | 240 | control 95 + 72.5 | slot 120 | label 76 | past the item's end 0
+mx-list-item | two mx-buttons | actions | 300 | control 95 + 72.5 | slot 150 | label 106 | past the item's end 0
+mx-list-item | two mx-buttons | actions | 240 | control 95 + 72.5 | slot 120 | label 76 | past the item's end 0
+mx-list-button-item | a button of 200px | trail | 300 | control 200 | slot 200 | label 56 | past the item's end 0
+mx-list-button-item | a button of 200px | trail | 240 | control 200 | slot 200 | label 0 | past the item's end 0
+mx-list-button-item | a button of 200px | actions | 300 | control 200 | slot 200 | label 56 | past the item's end 0
+mx-list-button-item | a button of 200px | actions | 240 | control 200 | slot 200 | label 0 | past the item's end 0
+mx-list-button-item | a button with nowrap | trail | 300 | control 165.6 | slot 165.6 | label 90.4 | past the item's end 0
+mx-list-button-item | a button with nowrap | trail | 240 | control 165.6 | slot 165.6 | label 30.4 | past the item's end 0
+mx-list-button-item | a button with nowrap | actions | 300 | control 178.3 | slot 178.3 | label 77.8 | past the item's end 0
+mx-list-button-item | a button with nowrap | actions | 240 | control 178.3 | slot 178.3 | label 17.8 | past the item's end 0
+mx-list-button-item | a button | trail | 300 | control 134 | slot 134 | label 122 | past the item's end 0
+mx-list-button-item | a button | trail | 240 | control 104 | slot 104 | label 92 | past the item's end 0
+mx-list-button-item | a button | actions | 300 | control 150 | slot 150 | label 106 | past the item's end 0
+mx-list-button-item | a button | actions | 240 | control 120 | slot 120 | label 76 | past the item's end 0
+mx-list-button-item | a select | trail | 300 | control 166 | slot 166 | label 90 | past the item's end 0
+mx-list-button-item | a select | trail | 240 | control 166 | slot 166 | label 30 | past the item's end 0
+mx-list-button-item | a select | actions | 300 | control 180 | slot 180 | label 76 | past the item's end 0
+mx-list-button-item | a select | actions | 240 | control 180 | slot 180 | label 16 | past the item's end 0
+mx-list-button-item | an input | trail | 300 | control 138 | slot 138 | label 118 | past the item's end 0
+mx-list-button-item | an input | trail | 240 | control 138 | slot 138 | label 58 | past the item's end 0
+mx-list-button-item | an input | actions | 300 | control 185 | slot 185 | label 71 | past the item's end 0
+mx-list-button-item | an input | actions | 240 | control 185 | slot 185 | label 11 | past the item's end 0
+mx-list-button-item | two icon buttons | trail | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-button-item | two icon buttons | trail | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-button-item | two icon buttons | actions | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-button-item | two icon buttons | actions | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-button-item | two mx-buttons | trail | 300 | control 95 + 72.5 | slot 134 | label 122 | past the item's end 0
+mx-list-button-item | two mx-buttons | trail | 240 | control 95 + 72.5 | slot 104 | label 92 | past the item's end 0
+mx-list-button-item | two mx-buttons | actions | 300 | control 95 + 72.5 | slot 150 | label 106 | past the item's end 0
+mx-list-button-item | two mx-buttons | actions | 240 | control 95 + 72.5 | slot 120 | label 76 | past the item's end 0
+mx-list-link-item | a button of 200px | trail | 300 | control 200 | slot 200 | label 56 | past the item's end 0
+mx-list-link-item | a button of 200px | trail | 240 | control 200 | slot 200 | label 0 | past the item's end 0
+mx-list-link-item | a button of 200px | actions | 300 | control 200 | slot 200 | label 56 | past the item's end 0
+mx-list-link-item | a button of 200px | actions | 240 | control 200 | slot 200 | label 0 | past the item's end 0
+mx-list-link-item | a button with nowrap | trail | 300 | control 165.6 | slot 165.6 | label 90.4 | past the item's end 0
+mx-list-link-item | a button with nowrap | trail | 240 | control 165.6 | slot 165.6 | label 30.4 | past the item's end 0
+mx-list-link-item | a button with nowrap | actions | 300 | control 178.3 | slot 178.3 | label 77.8 | past the item's end 0
+mx-list-link-item | a button with nowrap | actions | 240 | control 178.3 | slot 178.3 | label 17.8 | past the item's end 0
+mx-list-link-item | a button | trail | 300 | control 134 | slot 134 | label 122 | past the item's end 0
+mx-list-link-item | a button | trail | 240 | control 104 | slot 104 | label 92 | past the item's end 0
+mx-list-link-item | a button | actions | 300 | control 150 | slot 150 | label 106 | past the item's end 0
+mx-list-link-item | a button | actions | 240 | control 120 | slot 120 | label 76 | past the item's end 0
+mx-list-link-item | a select | trail | 300 | control 166 | slot 166 | label 90 | past the item's end 0
+mx-list-link-item | a select | trail | 240 | control 166 | slot 166 | label 30 | past the item's end 0
+mx-list-link-item | a select | actions | 300 | control 180 | slot 180 | label 76 | past the item's end 0
+mx-list-link-item | a select | actions | 240 | control 180 | slot 180 | label 16 | past the item's end 0
+mx-list-link-item | an input | trail | 300 | control 138 | slot 138 | label 118 | past the item's end 0
+mx-list-link-item | an input | trail | 240 | control 138 | slot 138 | label 58 | past the item's end 0
+mx-list-link-item | an input | actions | 300 | control 185 | slot 185 | label 71 | past the item's end 0
+mx-list-link-item | an input | actions | 240 | control 185 | slot 185 | label 11 | past the item's end 0
+mx-list-link-item | two icon buttons | trail | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-link-item | two icon buttons | trail | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-link-item | two icon buttons | actions | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-link-item | two icon buttons | actions | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-link-item | two mx-buttons | trail | 300 | control 95 + 72.5 | slot 134 | label 122 | past the item's end 0
+mx-list-link-item | two mx-buttons | trail | 240 | control 95 + 72.5 | slot 104 | label 92 | past the item's end 0
+mx-list-link-item | two mx-buttons | actions | 300 | control 95 + 72.5 | slot 150 | label 106 | past the item's end 0
+mx-list-link-item | two mx-buttons | actions | 240 | control 95 + 72.5 | slot 120 | label 76 | past the item's end 0
+mx-icon-button  | wide block of 400px | width 40 | icon inside true
+mx-icon-button  | block of 10px | width 40 | icon inside true
+mx-icon-button  | grid track of 10px | width 40 | icon inside true
+mx-icon-button  | column flex of 10px | width 40 | icon inside true
+mx-icon-button  | row flex of 10px | width 40 | icon inside true
+mx-icon-button width="wide" | wide block of 400px | width 52 | icon inside true
+mx-icon-button width="wide" | block of 10px | width 52 | icon inside true
+mx-icon-button width="wide" | grid track of 10px | width 52 | icon inside true
+mx-icon-button width="wide" | column flex of 10px | width 52 | icon inside true
+mx-icon-button width="wide" | row flex of 10px | width 52 | icon inside true
+mx-icon-button width="narrow" | wide block of 400px | width 32 | icon inside true
+mx-icon-button width="narrow" | block of 10px | width 32 | icon inside true
+mx-icon-button width="narrow" | grid track of 10px | width 32 | icon inside true
+mx-icon-button width="narrow" | column flex of 10px | width 32 | icon inside true
+mx-icon-button width="narrow" | row flex of 10px | width 32 | icon inside true
+mx-icon-button size="xsmall" | wide block of 400px | width 36 | icon inside true
+mx-icon-button size="xsmall" | block of 10px | width 36 | icon inside true
+mx-icon-button size="xsmall" | grid track of 10px | width 36 | icon inside true
+mx-icon-button size="xsmall" | column flex of 10px | width 36 | icon inside true
+mx-icon-button size="xsmall" | row flex of 10px | width 36 | icon inside true
+mx-icon-button size="medium" | wide block of 400px | width 56 | icon inside true
+mx-icon-button size="medium" | block of 10px | width 56 | icon inside true
+mx-icon-button size="medium" | grid track of 10px | width 56 | icon inside true
+mx-icon-button size="medium" | column flex of 10px | width 56 | icon inside true
+mx-icon-button size="medium" | row flex of 10px | width 56 | icon inside true
+mx-icon-button size="large" | wide block of 400px | width 96 | icon inside true
+mx-icon-button size="large" | block of 10px | width 96 | icon inside true
+mx-icon-button size="large" | grid track of 10px | width 96 | icon inside true
+mx-icon-button size="large" | column flex of 10px | width 96 | icon inside true
+mx-icon-button size="large" | row flex of 10px | width 96 | icon inside true
+mx-icon-button size="xlarge" | wide block of 400px | width 136 | icon inside true
+mx-icon-button size="xlarge" | block of 10px | width 136 | icon inside true
+mx-icon-button size="xlarge" | grid track of 10px | width 136 | icon inside true
+mx-icon-button size="xlarge" | column flex of 10px | width 136 | icon inside true
+mx-icon-button size="xlarge" | row flex of 10px | width 136 | icon inside true
+mx-link-icon-button  | wide block of 400px | width 40 | icon inside true
+mx-link-icon-button  | block of 10px | width 40 | icon inside true
+mx-link-icon-button  | grid track of 10px | width 40 | icon inside true
+mx-link-icon-button  | column flex of 10px | width 40 | icon inside true
+mx-link-icon-button  | row flex of 10px | width 40 | icon inside true
+mx-link-icon-button width="wide" | wide block of 400px | width 52 | icon inside true
+mx-link-icon-button width="wide" | block of 10px | width 52 | icon inside true
+mx-link-icon-button width="wide" | grid track of 10px | width 52 | icon inside true
+mx-link-icon-button width="wide" | column flex of 10px | width 52 | icon inside true
+mx-link-icon-button width="wide" | row flex of 10px | width 52 | icon inside true
+mx-link-icon-button width="narrow" | wide block of 400px | width 32 | icon inside true
+mx-link-icon-button width="narrow" | block of 10px | width 32 | icon inside true
+mx-link-icon-button width="narrow" | grid track of 10px | width 32 | icon inside true
+mx-link-icon-button width="narrow" | column flex of 10px | width 32 | icon inside true
+mx-link-icon-button width="narrow" | row flex of 10px | width 32 | icon inside true
+mx-link-icon-button size="xsmall" | wide block of 400px | width 36 | icon inside true
+mx-link-icon-button size="xsmall" | block of 10px | width 36 | icon inside true
+mx-link-icon-button size="xsmall" | grid track of 10px | width 36 | icon inside true
+mx-link-icon-button size="xsmall" | column flex of 10px | width 36 | icon inside true
+mx-link-icon-button size="xsmall" | row flex of 10px | width 36 | icon inside true
+mx-link-icon-button size="medium" | wide block of 400px | width 56 | icon inside true
+mx-link-icon-button size="medium" | block of 10px | width 56 | icon inside true
+mx-link-icon-button size="medium" | grid track of 10px | width 56 | icon inside true
+mx-link-icon-button size="medium" | column flex of 10px | width 56 | icon inside true
+mx-link-icon-button size="medium" | row flex of 10px | width 56 | icon inside true
+mx-link-icon-button size="large" | wide block of 400px | width 96 | icon inside true
+mx-link-icon-button size="large" | block of 10px | width 96 | icon inside true
+mx-link-icon-button size="large" | grid track of 10px | width 96 | icon inside true
+mx-link-icon-button size="large" | column flex of 10px | width 96 | icon inside true
+mx-link-icon-button size="large" | row flex of 10px | width 96 | icon inside true
+mx-link-icon-button size="xlarge" | wide block of 400px | width 136 | icon inside true
+mx-link-icon-button size="xlarge" | block of 10px | width 136 | icon inside true
+mx-link-icon-button size="xlarge" | grid track of 10px | width 136 | icon inside true
+mx-link-icon-button size="xlarge" | column flex of 10px | width 136 | icon inside true
+mx-link-icon-button size="xlarge" | row flex of 10px | width 136 | icon inside true
+mx-switch-icon-button  | wide block of 400px | width 40 | icon inside true
+mx-switch-icon-button  | block of 10px | width 40 | icon inside true
+mx-switch-icon-button  | grid track of 10px | width 40 | icon inside true
+mx-switch-icon-button  | column flex of 10px | width 40 | icon inside true
+mx-switch-icon-button  | row flex of 10px | width 40 | icon inside true
+mx-switch-icon-button width="wide" | wide block of 400px | width 52 | icon inside true
+mx-switch-icon-button width="wide" | block of 10px | width 52 | icon inside true
+mx-switch-icon-button width="wide" | grid track of 10px | width 52 | icon inside true
+mx-switch-icon-button width="wide" | column flex of 10px | width 52 | icon inside true
+mx-switch-icon-button width="wide" | row flex of 10px | width 52 | icon inside true
+mx-switch-icon-button width="narrow" | wide block of 400px | width 32 | icon inside true
+mx-switch-icon-button width="narrow" | block of 10px | width 32 | icon inside true
+mx-switch-icon-button width="narrow" | grid track of 10px | width 32 | icon inside true
+mx-switch-icon-button width="narrow" | column flex of 10px | width 32 | icon inside true
+mx-switch-icon-button width="narrow" | row flex of 10px | width 32 | icon inside true
+mx-switch-icon-button size="xsmall" | wide block of 400px | width 36 | icon inside true
+mx-switch-icon-button size="xsmall" | block of 10px | width 36 | icon inside true
+mx-switch-icon-button size="xsmall" | grid track of 10px | width 36 | icon inside true
+mx-switch-icon-button size="xsmall" | column flex of 10px | width 36 | icon inside true
+mx-switch-icon-button size="xsmall" | row flex of 10px | width 36 | icon inside true
+mx-switch-icon-button size="medium" | wide block of 400px | width 56 | icon inside true
+mx-switch-icon-button size="medium" | block of 10px | width 56 | icon inside true
+mx-switch-icon-button size="medium" | grid track of 10px | width 56 | icon inside true
+mx-switch-icon-button size="medium" | column flex of 10px | width 56 | icon inside true
+mx-switch-icon-button size="medium" | row flex of 10px | width 56 | icon inside true
+mx-switch-icon-button size="large" | wide block of 400px | width 96 | icon inside true
+mx-switch-icon-button size="large" | block of 10px | width 96 | icon inside true
+mx-switch-icon-button size="large" | grid track of 10px | width 96 | icon inside true
+mx-switch-icon-button size="large" | column flex of 10px | width 96 | icon inside true
+mx-switch-icon-button size="large" | row flex of 10px | width 96 | icon inside true
+mx-switch-icon-button size="xlarge" | wide block of 400px | width 136 | icon inside true
+mx-switch-icon-button size="xlarge" | block of 10px | width 136 | icon inside true
+mx-switch-icon-button size="xlarge" | grid track of 10px | width 136 | icon inside true
+mx-switch-icon-button size="xlarge" | column flex of 10px | width 136 | icon inside true
+mx-switch-icon-button size="xlarge" | row flex of 10px | width 136 | icon inside true
+mx-icon-button with inline-size: 24px on its part | width 40
+mx-button with inline-size: 60px on its part | width 95
+mx-button with inline-size: 200px on its part | width 200
+mx-button-group of three icon buttons | 400px | widths 40, 40, 40
+mx-button-group of three icon buttons | 60px | widths 40, 40, 40
+mx-connected-button-group of three icon buttons | 400px | widths 40, 40, 40
+mx-connected-button-group of three icon buttons | 60px | widths 40, 40, 40
+
+Before the repair, with the button's and the list item's sheets of 3b6e73927
+
+mx-list-item | a button of 200px | trail | 300 | control 200 | slot 200 | label 56 | past the item's end 0
+mx-list-item | a button of 200px | trail | 240 | control 200 | slot 200 | label 0 | past the item's end 0
+mx-list-item | a button of 200px | actions | 300 | control 200 | slot 150 | label 106 | past the item's end 34
+mx-list-item | a button of 200px | actions | 240 | control 200 | slot 120 | label 76 | past the item's end 64
+mx-list-item | a button with nowrap | trail | 300 | control 165.6 | slot 165.6 | label 90.4 | past the item's end 0
+mx-list-item | a button with nowrap | trail | 240 | control 165.6 | slot 165.6 | label 30.4 | past the item's end 0
+mx-list-item | a button with nowrap | actions | 300 | control 178.3 | slot 150 | label 106 | past the item's end 12.3
+mx-list-item | a button with nowrap | actions | 240 | control 178.3 | slot 120 | label 76 | past the item's end 42.3
+mx-list-item | a button | trail | 300 | control 150 | slot 150 | label 106 | past the item's end 0
+mx-list-item | a button | trail | 240 | control 120 | slot 120 | label 76 | past the item's end 0
+mx-list-item | a button | actions | 300 | control 150 | slot 150 | label 106 | past the item's end 0
+mx-list-item | a button | actions | 240 | control 120 | slot 120 | label 76 | past the item's end 0
+mx-list-item | a select | trail | 300 | control 166 | slot 166 | label 90 | past the item's end 0
+mx-list-item | a select | trail | 240 | control 166 | slot 166 | label 30 | past the item's end 0
+mx-list-item | a select | actions | 300 | control 180 | slot 150 | label 106 | past the item's end 14
+mx-list-item | a select | actions | 240 | control 180 | slot 120 | label 76 | past the item's end 44
+mx-list-item | an input | trail | 300 | control 138 | slot 138 | label 118 | past the item's end 0
+mx-list-item | an input | trail | 240 | control 138 | slot 138 | label 58 | past the item's end 0
+mx-list-item | an input | actions | 300 | control 185 | slot 150 | label 106 | past the item's end 19
+mx-list-item | an input | actions | 240 | control 185 | slot 120 | label 76 | past the item's end 49
+mx-list-item | two icon buttons | trail | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-item | two icon buttons | trail | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-item | two icon buttons | actions | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-item | two icon buttons | actions | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-item | two mx-buttons | trail | 300 | control 95 + 72.5 | slot 150 | label 106 | past the item's end 0
+mx-list-item | two mx-buttons | trail | 240 | control 95 + 72.5 | slot 120 | label 76 | past the item's end 0
+mx-list-item | two mx-buttons | actions | 300 | control 95 + 72.5 | slot 150 | label 106 | past the item's end 0
+mx-list-item | two mx-buttons | actions | 240 | control 95 + 72.5 | slot 120 | label 76 | past the item's end 0
+mx-list-button-item | a button of 200px | trail | 300 | control 200 | slot 200 | label 56 | past the item's end 0
+mx-list-button-item | a button of 200px | trail | 240 | control 200 | slot 200 | label 0 | past the item's end 0
+mx-list-button-item | a button of 200px | actions | 300 | control 200 | slot 150 | label 106 | past the item's end 34
+mx-list-button-item | a button of 200px | actions | 240 | control 200 | slot 120 | label 76 | past the item's end 64
+mx-list-button-item | a button with nowrap | trail | 300 | control 165.6 | slot 165.6 | label 90.4 | past the item's end 0
+mx-list-button-item | a button with nowrap | trail | 240 | control 165.6 | slot 165.6 | label 30.4 | past the item's end 0
+mx-list-button-item | a button with nowrap | actions | 300 | control 178.3 | slot 150 | label 106 | past the item's end 12.3
+mx-list-button-item | a button with nowrap | actions | 240 | control 178.3 | slot 120 | label 76 | past the item's end 42.3
+mx-list-button-item | a button | trail | 300 | control 134 | slot 134 | label 122 | past the item's end 0
+mx-list-button-item | a button | trail | 240 | control 104 | slot 104 | label 92 | past the item's end 0
+mx-list-button-item | a button | actions | 300 | control 150 | slot 150 | label 106 | past the item's end 0
+mx-list-button-item | a button | actions | 240 | control 120 | slot 120 | label 76 | past the item's end 0
+mx-list-button-item | a select | trail | 300 | control 166 | slot 166 | label 90 | past the item's end 0
+mx-list-button-item | a select | trail | 240 | control 166 | slot 166 | label 30 | past the item's end 0
+mx-list-button-item | a select | actions | 300 | control 180 | slot 150 | label 106 | past the item's end 14
+mx-list-button-item | a select | actions | 240 | control 180 | slot 120 | label 76 | past the item's end 44
+mx-list-button-item | an input | trail | 300 | control 138 | slot 138 | label 118 | past the item's end 0
+mx-list-button-item | an input | trail | 240 | control 138 | slot 138 | label 58 | past the item's end 0
+mx-list-button-item | an input | actions | 300 | control 185 | slot 150 | label 106 | past the item's end 19
+mx-list-button-item | an input | actions | 240 | control 185 | slot 120 | label 76 | past the item's end 49
+mx-list-button-item | two icon buttons | trail | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-button-item | two icon buttons | trail | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-button-item | two icon buttons | actions | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-button-item | two icon buttons | actions | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-button-item | two mx-buttons | trail | 300 | control 95 + 72.5 | slot 134 | label 122 | past the item's end 0
+mx-list-button-item | two mx-buttons | trail | 240 | control 95 + 72.5 | slot 104 | label 92 | past the item's end 0
+mx-list-button-item | two mx-buttons | actions | 300 | control 95 + 72.5 | slot 150 | label 106 | past the item's end 0
+mx-list-button-item | two mx-buttons | actions | 240 | control 95 + 72.5 | slot 120 | label 76 | past the item's end 0
+mx-list-link-item | a button of 200px | trail | 300 | control 200 | slot 200 | label 56 | past the item's end 0
+mx-list-link-item | a button of 200px | trail | 240 | control 200 | slot 200 | label 0 | past the item's end 0
+mx-list-link-item | a button of 200px | actions | 300 | control 200 | slot 150 | label 106 | past the item's end 34
+mx-list-link-item | a button of 200px | actions | 240 | control 200 | slot 120 | label 76 | past the item's end 64
+mx-list-link-item | a button with nowrap | trail | 300 | control 165.6 | slot 165.6 | label 90.4 | past the item's end 0
+mx-list-link-item | a button with nowrap | trail | 240 | control 165.6 | slot 165.6 | label 30.4 | past the item's end 0
+mx-list-link-item | a button with nowrap | actions | 300 | control 178.3 | slot 150 | label 106 | past the item's end 12.3
+mx-list-link-item | a button with nowrap | actions | 240 | control 178.3 | slot 120 | label 76 | past the item's end 42.3
+mx-list-link-item | a button | trail | 300 | control 134 | slot 134 | label 122 | past the item's end 0
+mx-list-link-item | a button | trail | 240 | control 104 | slot 104 | label 92 | past the item's end 0
+mx-list-link-item | a button | actions | 300 | control 150 | slot 150 | label 106 | past the item's end 0
+mx-list-link-item | a button | actions | 240 | control 120 | slot 120 | label 76 | past the item's end 0
+mx-list-link-item | a select | trail | 300 | control 166 | slot 166 | label 90 | past the item's end 0
+mx-list-link-item | a select | trail | 240 | control 166 | slot 166 | label 30 | past the item's end 0
+mx-list-link-item | a select | actions | 300 | control 180 | slot 150 | label 106 | past the item's end 14
+mx-list-link-item | a select | actions | 240 | control 180 | slot 120 | label 76 | past the item's end 44
+mx-list-link-item | an input | trail | 300 | control 138 | slot 138 | label 118 | past the item's end 0
+mx-list-link-item | an input | trail | 240 | control 138 | slot 138 | label 58 | past the item's end 0
+mx-list-link-item | an input | actions | 300 | control 185 | slot 150 | label 106 | past the item's end 19
+mx-list-link-item | an input | actions | 240 | control 185 | slot 120 | label 76 | past the item's end 49
+mx-list-link-item | two icon buttons | trail | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-link-item | two icon buttons | trail | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-link-item | two icon buttons | actions | 300 | control 40 + 40 | slot 80 | label 176 | past the item's end 0
+mx-list-link-item | two icon buttons | actions | 240 | control 40 + 40 | slot 80 | label 116 | past the item's end 0
+mx-list-link-item | two mx-buttons | trail | 300 | control 95 + 72.5 | slot 134 | label 122 | past the item's end 0
+mx-list-link-item | two mx-buttons | trail | 240 | control 95 + 72.5 | slot 104 | label 92 | past the item's end 0
+mx-list-link-item | two mx-buttons | actions | 300 | control 95 + 72.5 | slot 150 | label 106 | past the item's end 0
+mx-list-link-item | two mx-buttons | actions | 240 | control 95 + 72.5 | slot 120 | label 76 | past the item's end 0
+mx-icon-button  | wide block of 400px | width 40 | icon inside true
+mx-icon-button  | block of 10px | width 40 | icon inside true
+mx-icon-button  | grid track of 10px | width 16 | icon inside false
+mx-icon-button  | column flex of 10px | width 16 | icon inside false
+mx-icon-button  | row flex of 10px | width 40 | icon inside true
+mx-icon-button width="wide" | wide block of 400px | width 52 | icon inside true
+mx-icon-button width="wide" | block of 10px | width 52 | icon inside true
+mx-icon-button width="wide" | grid track of 10px | width 28 | icon inside true
+mx-icon-button width="wide" | column flex of 10px | width 28 | icon inside true
+mx-icon-button width="wide" | row flex of 10px | width 52 | icon inside true
+mx-icon-button width="narrow" | wide block of 400px | width 32 | icon inside true
+mx-icon-button width="narrow" | block of 10px | width 32 | icon inside true
+mx-icon-button width="narrow" | grid track of 10px | width 10 | icon inside false
+mx-icon-button width="narrow" | column flex of 10px | width 10 | icon inside false
+mx-icon-button width="narrow" | row flex of 10px | width 32 | icon inside true
+mx-icon-button size="xsmall" | wide block of 400px | width 36 | icon inside true
+mx-icon-button size="xsmall" | block of 10px | width 36 | icon inside true
+mx-icon-button size="xsmall" | grid track of 10px | width 12 | icon inside false
+mx-icon-button size="xsmall" | column flex of 10px | width 12 | icon inside false
+mx-icon-button size="xsmall" | row flex of 10px | width 36 | icon inside true
+mx-icon-button size="medium" | wide block of 400px | width 56 | icon inside true
+mx-icon-button size="medium" | block of 10px | width 56 | icon inside true
+mx-icon-button size="medium" | grid track of 10px | width 32 | icon inside true
+mx-icon-button size="medium" | column flex of 10px | width 32 | icon inside true
+mx-icon-button size="medium" | row flex of 10px | width 56 | icon inside true
+mx-icon-button size="large" | wide block of 400px | width 96 | icon inside true
+mx-icon-button size="large" | block of 10px | width 96 | icon inside true
+mx-icon-button size="large" | grid track of 10px | width 64 | icon inside true
+mx-icon-button size="large" | column flex of 10px | width 64 | icon inside true
+mx-icon-button size="large" | row flex of 10px | width 96 | icon inside true
+mx-icon-button size="xlarge" | wide block of 400px | width 136 | icon inside true
+mx-icon-button size="xlarge" | block of 10px | width 136 | icon inside true
+mx-icon-button size="xlarge" | grid track of 10px | width 96 | icon inside true
+mx-icon-button size="xlarge" | column flex of 10px | width 96 | icon inside true
+mx-icon-button size="xlarge" | row flex of 10px | width 136 | icon inside true
+mx-link-icon-button  | wide block of 400px | width 40 | icon inside true
+mx-link-icon-button  | block of 10px | width 40 | icon inside true
+mx-link-icon-button  | grid track of 10px | width 16 | icon inside false
+mx-link-icon-button  | column flex of 10px | width 16 | icon inside false
+mx-link-icon-button  | row flex of 10px | width 40 | icon inside true
+mx-link-icon-button width="wide" | wide block of 400px | width 52 | icon inside true
+mx-link-icon-button width="wide" | block of 10px | width 52 | icon inside true
+mx-link-icon-button width="wide" | grid track of 10px | width 28 | icon inside true
+mx-link-icon-button width="wide" | column flex of 10px | width 28 | icon inside true
+mx-link-icon-button width="wide" | row flex of 10px | width 52 | icon inside true
+mx-link-icon-button width="narrow" | wide block of 400px | width 32 | icon inside true
+mx-link-icon-button width="narrow" | block of 10px | width 32 | icon inside true
+mx-link-icon-button width="narrow" | grid track of 10px | width 10 | icon inside false
+mx-link-icon-button width="narrow" | column flex of 10px | width 10 | icon inside false
+mx-link-icon-button width="narrow" | row flex of 10px | width 32 | icon inside true
+mx-link-icon-button size="xsmall" | wide block of 400px | width 36 | icon inside true
+mx-link-icon-button size="xsmall" | block of 10px | width 36 | icon inside true
+mx-link-icon-button size="xsmall" | grid track of 10px | width 12 | icon inside false
+mx-link-icon-button size="xsmall" | column flex of 10px | width 12 | icon inside false
+mx-link-icon-button size="xsmall" | row flex of 10px | width 36 | icon inside true
+mx-link-icon-button size="medium" | wide block of 400px | width 56 | icon inside true
+mx-link-icon-button size="medium" | block of 10px | width 56 | icon inside true
+mx-link-icon-button size="medium" | grid track of 10px | width 32 | icon inside true
+mx-link-icon-button size="medium" | column flex of 10px | width 32 | icon inside true
+mx-link-icon-button size="medium" | row flex of 10px | width 56 | icon inside true
+mx-link-icon-button size="large" | wide block of 400px | width 96 | icon inside true
+mx-link-icon-button size="large" | block of 10px | width 96 | icon inside true
+mx-link-icon-button size="large" | grid track of 10px | width 64 | icon inside true
+mx-link-icon-button size="large" | column flex of 10px | width 64 | icon inside true
+mx-link-icon-button size="large" | row flex of 10px | width 96 | icon inside true
+mx-link-icon-button size="xlarge" | wide block of 400px | width 136 | icon inside true
+mx-link-icon-button size="xlarge" | block of 10px | width 136 | icon inside true
+mx-link-icon-button size="xlarge" | grid track of 10px | width 96 | icon inside true
+mx-link-icon-button size="xlarge" | column flex of 10px | width 96 | icon inside true
+mx-link-icon-button size="xlarge" | row flex of 10px | width 136 | icon inside true
+mx-switch-icon-button  | wide block of 400px | width 40 | icon inside true
+mx-switch-icon-button  | block of 10px | width 40 | icon inside true
+mx-switch-icon-button  | grid track of 10px | width 16 | icon inside false
+mx-switch-icon-button  | column flex of 10px | width 16 | icon inside false
+mx-switch-icon-button  | row flex of 10px | width 40 | icon inside true
+mx-switch-icon-button width="wide" | wide block of 400px | width 52 | icon inside true
+mx-switch-icon-button width="wide" | block of 10px | width 52 | icon inside true
+mx-switch-icon-button width="wide" | grid track of 10px | width 28 | icon inside true
+mx-switch-icon-button width="wide" | column flex of 10px | width 28 | icon inside true
+mx-switch-icon-button width="wide" | row flex of 10px | width 52 | icon inside true
+mx-switch-icon-button width="narrow" | wide block of 400px | width 32 | icon inside true
+mx-switch-icon-button width="narrow" | block of 10px | width 32 | icon inside true
+mx-switch-icon-button width="narrow" | grid track of 10px | width 10 | icon inside false
+mx-switch-icon-button width="narrow" | column flex of 10px | width 10 | icon inside false
+mx-switch-icon-button width="narrow" | row flex of 10px | width 32 | icon inside true
+mx-switch-icon-button size="xsmall" | wide block of 400px | width 36 | icon inside true
+mx-switch-icon-button size="xsmall" | block of 10px | width 36 | icon inside true
+mx-switch-icon-button size="xsmall" | grid track of 10px | width 12 | icon inside false
+mx-switch-icon-button size="xsmall" | column flex of 10px | width 12 | icon inside false
+mx-switch-icon-button size="xsmall" | row flex of 10px | width 36 | icon inside true
+mx-switch-icon-button size="medium" | wide block of 400px | width 56 | icon inside true
+mx-switch-icon-button size="medium" | block of 10px | width 56 | icon inside true
+mx-switch-icon-button size="medium" | grid track of 10px | width 32 | icon inside true
+mx-switch-icon-button size="medium" | column flex of 10px | width 32 | icon inside true
+mx-switch-icon-button size="medium" | row flex of 10px | width 56 | icon inside true
+mx-switch-icon-button size="large" | wide block of 400px | width 96 | icon inside true
+mx-switch-icon-button size="large" | block of 10px | width 96 | icon inside true
+mx-switch-icon-button size="large" | grid track of 10px | width 64 | icon inside true
+mx-switch-icon-button size="large" | column flex of 10px | width 64 | icon inside true
+mx-switch-icon-button size="large" | row flex of 10px | width 96 | icon inside true
+mx-switch-icon-button size="xlarge" | wide block of 400px | width 136 | icon inside true
+mx-switch-icon-button size="xlarge" | block of 10px | width 136 | icon inside true
+mx-switch-icon-button size="xlarge" | grid track of 10px | width 96 | icon inside true
+mx-switch-icon-button size="xlarge" | column flex of 10px | width 96 | icon inside true
+mx-switch-icon-button size="xlarge" | row flex of 10px | width 136 | icon inside true
+mx-icon-button with inline-size: 24px on its part | width 24
+mx-button with inline-size: 60px on its part | width 60
+mx-button with inline-size: 200px on its part | width 200
+mx-button-group of three icon buttons | 400px | widths 40, 40, 40
+mx-button-group of three icon buttons | 60px | widths 40, 40, 40
+mx-connected-button-group of three icon buttons | 400px | widths 40, 40, 40
+mx-connected-button-group of three icon buttons | 60px | widths 40, 40, 40

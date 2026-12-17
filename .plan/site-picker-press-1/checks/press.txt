@@ -1,0 +1,34 @@
+The probe .plan/site-picker-press-1/probes/press.ts.txt, 10 runs of each case
+(`node press.ts 10`), on 2026-12-16 at 3b6e73927, whose material-x and site were
+built there with `just build`. Local container, one browser at a time.
+
+A case is: where the press is | the row and the change made to the page | results.
+"passes" means that the row's assertions hold.
+
+chromium 158.0.8127.18 at 400, 600: span.tile-name in a link to /material-x/components/buttons/
+  point 400, 600 | PK3, as built | {"passes, on /material-x/components/buttons/":10}
+  point 400, 600 | PK3, the press outside closes nothing | {"passes, on /material-x/components/buttons/":10}
+  point 400, 600 | PK10, as built | {"passes, on /material-x/components/buttons/":10}
+  point 400, 600 | PK10, the ring is kept | {"passes, on /material-x/components/buttons/":10}
+  .components-intro | PK3, as built | {"passes, on /material-x/components/":10}
+  .components-intro | PK3, the press outside closes nothing | {"fails, on /material-x/components/":10}
+  .components-intro | PK10, as built | {"passes, on /material-x/components/":10}
+  .components-intro | PK10, the ring is kept | {"fails, on /material-x/components/":10}
+firefox 159.0 at 400, 600: span.tile-name in a link to /material-x/components/buttons/
+  point 400, 600 | PK3, as built | {"passes, on /material-x/components/buttons/":10}
+  point 400, 600 | PK3, the press outside closes nothing | {"passes, on /material-x/components/buttons/":10}
+  point 400, 600 | PK10, as built | {"passes, on /material-x/components/buttons/":10}
+  point 400, 600 | PK10, the ring is kept | {"passes, on /material-x/components/buttons/":6,"throws \"Error: locator.evaluate: Execution context was destroyed, most likely because of a navigation\", on /material-x/components/buttons/":4}
+  .components-intro | PK3, as built | {"passes, on /material-x/components/":10}
+  .components-intro | PK3, the press outside closes nothing | {"fails, on /material-x/components/":10}
+  .components-intro | PK10, as built | {"passes, on /material-x/components/":10}
+  .components-intro | PK10, the ring is kept | {"fails, on /material-x/components/":10}
+webkit 27.2 at 400, 600: span.tile-name in a link to /material-x/components/buttons/
+  point 400, 600 | PK3, as built | {"passes, on /material-x/components/buttons/":10}
+  point 400, 600 | PK3, the press outside closes nothing | {"passes, on /material-x/components/buttons/":10}
+  point 400, 600 | PK10, as built | {"passes, on /material-x/components/buttons/":10}
+  point 400, 600 | PK10, the ring is kept | {"passes, on /material-x/components/buttons/":10}
+  .components-intro | PK3, as built | {"passes, on /material-x/components/":10}
+  .components-intro | PK3, the press outside closes nothing | {"fails, on /material-x/components/":10}
+  .components-intro | PK10, as built | {"passes, on /material-x/components/":10}
+  .components-intro | PK10, the ring is kept | {"fails, on /material-x/components/":10}

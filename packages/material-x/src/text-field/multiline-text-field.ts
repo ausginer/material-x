@@ -20,8 +20,8 @@ export type {
  *
  * @summary Multiline text fields let users enter and edit multi-line text.
  *
- * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"}
- * inputmode - Virtual keyboard hint.
+ * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
+ * Virtual keyboard hint.
  * @attr {boolean} outlined - Enables outlined style.
  * @attr {boolean} disabled - Disables interaction and form participation.
  * @attr {string} name - Name submitted with form data.

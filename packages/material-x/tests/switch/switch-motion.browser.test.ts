@@ -6,7 +6,7 @@
  * transition of the handle (`repo:RD-165` properties 4 to 6).
  */
 import { afterEach, describe, expect, it, onTestFinished } from 'vitest';
-import { commands, server } from 'vitest/browser';
+import { commands } from 'vitest/browser';
 import '../../src/switch/switch.ts';
 import type Switch from '../../src/switch/switch.ts';
 import { nextFrame } from '../browser.ts';
@@ -28,7 +28,6 @@ async function createRendered(): Promise<Switch> {
 
 async function reduceMotion(): Promise<void> {
   await commands.emulateReducedMotion(true);
-  onTestFinished(() => commands.emulateReducedMotion(false));
   await nextFrame();
   await nextFrame();
 }
@@ -102,39 +101,34 @@ describe('mx-switch motion', () => {
     expect(await durationsOnPress(await createRendered())).toStrictEqual([]);
   });
 
-  describe.skipIf(server.provider !== 'playwright')(
-    'under reduced motion',
-    () => {
-      it('should run no transition of the handle when checked changes', async () => {
-        const element = await createRendered();
-        await reduceMotion();
+  describe('under reduced motion', { tags: ['playwright'] }, () => {
+    it('should run no transition of the handle when checked changes', async () => {
+      const element = await createRendered();
+      await reduceMotion();
 
-        expect(await durationsOnChange(element)).toStrictEqual([]);
-      });
+      expect(await durationsOnChange(element)).toStrictEqual([]);
+    });
 
-      it('should set the press value at once, with no running animation, when pressed', async () => {
-        const element = await createRendered();
-        await reduceMotion();
-        await durationsOnPress(element);
+    it('should set the press value at once, with no running animation, when pressed', async () => {
+      const element = await createRendered();
+      await reduceMotion();
+      await durationsOnPress(element);
 
-        expect([
-          getComputedStyle(element).getPropertyValue('--_press'),
-          element
-            .getAnimations()
-            .filter(({ playState }) => playState === 'running'),
-        ]).toStrictEqual(['1', []]);
-      });
+      expect([
+        getComputedStyle(element).getPropertyValue('--_press'),
+        element
+          .getAnimations()
+          .filter(({ playState }) => playState === 'running'),
+      ]).toStrictEqual(['1', []]);
+    });
 
-      // #401's sequence: a switch is drawn without reduced motion and removed,
-      // so no switch is connected when the setting changes.
-      it('should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)', async () => {
-        (await createRendered()).remove();
-        await reduceMotion();
+    // #401's sequence: a switch is drawn without reduced motion and removed,
+    // so no switch is connected when the setting changes.
+    it('should run no transition of the handle in a switch connected after reduced motion was turned on after a switch was drawn and removed (#401)', async () => {
+      (await createRendered()).remove();
+      await reduceMotion();
 
-        expect(await durationsOnChange(await createRendered())).toStrictEqual(
-          [],
-        );
-      });
-    },
-  );
+      expect(await durationsOnChange(await createRendered())).toStrictEqual([]);
+    });
+  });
 });

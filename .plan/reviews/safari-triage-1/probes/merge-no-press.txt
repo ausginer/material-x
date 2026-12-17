@@ -1,0 +1,9 @@
+Appended to packages/material-x/tests/support/playwright-commands.ts, which imports `page as probePage` and `userEvent as probeUserEvent` from 'vitest/browser' as well. That file already refuses emulateForcedColors, emulateReducedMotion and requestGC in an untagged row.
+
+{
+  const refuse = (name: string) => () => { throw new Error('PROBE ' + name); };
+  (commands as any).pointerPress = refuse('pointerPress');
+  (commands as any).touchPress = refuse('touchPress');
+  for (const name of ['click', 'dblClick', 'tripleClick', 'dragAndDrop']) (probeUserEvent as any)[name] = refuse(name);
+  (probePage as any).screenshot = refuse('screenshot');
+}

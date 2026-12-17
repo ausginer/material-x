@@ -196,7 +196,6 @@ function shadowOffsets(shadow: string): number[] {
 
 afterEach(async () => {
   await page.viewport(1280, 720);
-  await commands.emulateForcedColors(false);
 });
 
 describe('mx-dialog basic container (D1)', () => {
@@ -724,6 +723,7 @@ describe('mx-dialog full-screen content (D9)', () => {
 // Playwright doesn't emulate forced colors in WebKit.
 describe.skipIf(server.browser === 'webkit')(
   'mx-dialog forced colors (D19)',
+  { tags: ['playwright'] },
   () => {
     it('should draw a 1px CanvasText edge along the basic container', async () => {
       await commands.emulateForcedColors(true);

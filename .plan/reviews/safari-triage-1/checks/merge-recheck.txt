@@ -1,0 +1,19 @@
+The reviewer's recheck of #806's merge of main on 2026-12-17, slot h, at 35a55fd27. Chromium only; other worktrees' builds ran on the machine meanwhile.
+
+== The merge, 4a50d0931 = 3b23eb936 + 86a880f47, merge base 6cda2cc2c
+git show --remerge-diff 4a50d0931: one file, rich-tooltip.browser.test.ts, one hunk, the imports.
+Files that both sides changed: rich-tooltip.browser.test.ts and tooltip.fixtures.ts.
+git diff 6cda2cc2c 86a880f47 against git diff 3b23eb936 4a50d0931, outside packages/material-x/tests, without index lines: the same.
+git diff 6cda2cc2c 3b23eb936 against git diff 86a880f47 35a55fd27, outside .plan, without index lines and hunk headers: they differ in the context lines of that import hunk alone.
+
+== Unmutated: tests/tooltip, tests/search and tests/menu/menu-anchor.browser.test.ts
+chromium: 11 files, 476 passed, 2 skipped.
+
+== A press, a click, a drag or a picture throws (../probes/merge-no-press.txt)
+search-view-window.browser.test.ts: 58 passed.
+tooltip.browser.test.ts and rich-tooltip.browser.test.ts: 77 passed, 19 failed. Each failed row is an older one with a click. The 5 rows of #799 pass.
+
+== verify run 49877022142 on 35a55fd27, read from the jobs' logs
+Attempt 1: chromium and webkit passed. firefox: 1 failed, tests/rows/picker.node.test.ts > PK3: the popover > should close on a press outside it, "Execution context was destroyed, most likely because of a navigation" (#814).
+Attempt 2: passed. Skipped rows: chromium 30, firefox 446, webkit 703, as on 1a1a2ab70.
+search-view-window.browser: 58 tests in each engine, none skipped. tooltip.browser: 57, none skipped. rich-tooltip.browser: 39, with 8 skipped in firefox and in webkit.
