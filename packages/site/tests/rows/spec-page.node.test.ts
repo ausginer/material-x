@@ -10,7 +10,13 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { readCopy } from '../../src/spec/copy.ts';
 import '../support/require-build.ts';
 import { serveSite, type SiteServer } from '../support/serve.ts';
-import { DIST, ENGINE, launchBrowser, openPage } from '../support/site.ts';
+import {
+  DIST,
+  ENGINE,
+  launchBrowser,
+  openPage,
+  waitForChrome,
+} from '../support/site.ts';
 import { compareWithUpgraded } from '../support/snapshot.ts';
 import {
   attribute,
@@ -784,4 +790,100 @@ describe('SP17: a token table’s own scroll container', () => {
       await page.context().close();
     }
   });
+});
+
+describe('#838: a page no wider than its window', () => {
+  /**
+   * A spec page at `width` with the site's own fonts, which set how wide a
+   * word is. `openSpec` refuses them, and the fallbacks are narrower.
+   */
+  async function openWithFonts(address: string, width: number) {
+    const page = await openPage(browser, { viewport: { width, height: 900 } });
+    await page.route('https://firebasestorage.googleapis.com/**', (route) =>
+      route.abort('blockedbyclient'),
+    );
+    await page.goto(`${server.url}spec/${address}/`);
+    await waitForChrome(page);
+
+    return page;
+  }
+
+  /**
+   * The document's width past the window, the article's words outside a table
+   * that end past the article's column, the title's size, its words that end
+   * past the column or break, and the words of the tables' cells that break.
+   */
+  function readWords(page: Page) {
+    return page.evaluate(() => {
+      const article = document.querySelector('.spec-article')!;
+      const end = article.getBoundingClientRect().right + 0.5;
+      const words = (root: Node) => {
+        const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+        const found = [];
+
+        while (walker.nextNode()) {
+          const node = walker.currentNode;
+
+          for (const { 0: word, index } of node.textContent!.matchAll(
+            /[\p{L}\p{N}_.]+/gu,
+          )) {
+            const range = document.createRange();
+            range.setStart(node, index);
+            range.setEnd(node, index + word.length);
+            const boxes = [...range.getClientRects()].filter(
+              ({ width }) => width > 0,
+            );
+
+            found.push({
+              word,
+              inTable: node.parentElement!.closest('table') !== null,
+              past: boxes.some(({ right }) => right > end),
+              broken: new Set(boxes.map(({ top }) => Math.round(top))).size > 1,
+            });
+          }
+        }
+
+        return found;
+      };
+      const text = words(article);
+      const title = document.querySelector('main h1')!;
+
+      return {
+        documentOverflow:
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+        text: text.filter(({ inTable, past }) => !inTable && past),
+        titleSize: getComputedStyle(title).fontSize,
+        title: words(title).filter(({ broken, past }) => broken || past),
+        cells: text.filter(({ inTable, broken }) => inTable && broken),
+      };
+    });
+  }
+
+  for (const address of [
+    'components/buttons',
+    'foundations/layout/bidirectionality-rtl',
+  ]) {
+    for (const [width, titleSize] of [
+      [320, '32px'],
+      [600, '45px'],
+      [840, '45px'],
+    ] as const) {
+      it(`should end each word in its column, and break none of the title or a table, on ${address} at ${width}px`, async () => {
+        const page = await openWithFonts(address, width);
+
+        try {
+          await expect(readWords(page)).resolves.toEqual({
+            documentOverflow: 0,
+            text: [],
+            titleSize,
+            title: [],
+            cells: [],
+          });
+        } finally {
+          await page.context().close();
+        }
+      });
+    }
+  }
 });
