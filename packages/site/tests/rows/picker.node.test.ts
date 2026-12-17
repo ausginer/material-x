@@ -150,6 +150,17 @@ async function open({
   return page;
 }
 
+/**
+ * Waits until every element of the page is defined, and then 500 ms, in which
+ * a module that loads too early reaches the server. It waits for no
+ * `networkidle`, because on a busy machine Playwright may never report that
+ * state in WebKit (#831).
+ */
+async function waitForEarlyLoads(page: Page): Promise<void> {
+  await page.waitForFunction(() => !document.querySelector(':not(:defined)'));
+  await page.waitForTimeout(500);
+}
+
 /** Each colour role on the root as the page draws it, as `rgb()`. */
 function readColors(page: Page): Promise<Record<string, string>> {
   return page.evaluate((roles) => {
@@ -331,7 +342,7 @@ describe('PK2: nothing before use', () => {
       const start = server.requests.length;
 
       await withPage(await open({ path }), async (page) => {
-        await page.waitForLoadState('networkidle');
+        await waitForEarlyLoads(page);
 
         const requests = server.requests.slice(start);
 
@@ -352,7 +363,7 @@ describe('PK2: nothing before use', () => {
   // `/components/` defines these elements for its own controls.
   it("should leave the picker's elements undefined before a press on a page that draws none", async () => {
     await withPage(await open({ path: 'roadmap/' }), async (page) => {
-      await page.waitForLoadState('networkidle');
+      await waitForEarlyLoads(page);
       await expect(
         page.evaluate(
           (names) => names.filter((name) => customElements.get(name)),
@@ -1605,7 +1616,7 @@ describe('HM9: the recolour bar loads nothing before its first pick', () => {
       server.requests.slice(start).filter(isPickerFile).length;
 
     await withPage(await open({ path: '' }), async (page) => {
-      await page.waitForLoadState('networkidle');
+      await waitForEarlyLoads(page);
       expect(readRequests()).toBe(0);
 
       await page.locator(`${BAR} mx-switch`).click();
@@ -1640,7 +1651,7 @@ describe('HM9: the recolour bar loads nothing before its first pick', () => {
     await withPage(
       await open({ path: '', entry: entryOf('violet', 'vibrant') }),
       async (page) => {
-        await page.waitForLoadState('networkidle');
+        await waitForEarlyLoads(page);
 
         await expect(readControlsOf(page, BAR)).resolves.toMatchObject({
           seed: 'violet',
