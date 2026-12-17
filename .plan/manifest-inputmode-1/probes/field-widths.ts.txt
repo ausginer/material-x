@@ -1,0 +1,62 @@
+// The text field's width and its label's place in its playground and on its tile, as built and with a width from the site's styles.
+// Usage: node field-widths.ts <engine> <site worktree>
+import { createRequire } from 'node:module';
+import { pathToFileURL } from 'node:url';
+
+const [engine, worktree] = process.argv.slice(2);
+const SITE = worktree + '/packages/site';
+const pw = createRequire(SITE + '/package.json')('playwright');
+const { serveSite } = await import(pathToFileURL(SITE + '/tests/support/serve.ts').href);
+const server = await serveSite(SITE + '/dist');
+const browser = engine === 'chromium' ? await pw.chromium.launch({ channel: 'chromium' }) : await pw[engine].launch();
+
+const WIDTH = '.playground-instance > mx-text-field { inline-size: 240px; max-inline-size: 100%; }';
+const SUBJECT = '.playground-instance mx-text-field';
+
+/** A page of its own for each reading, because an engine can restore typed text after a reload. */
+async function open(path: string, width: number, css?: string) {
+  const context = await browser.newContext({ viewport: { width, height: 900 }, reducedMotion: 'reduce' });
+  const page = await context.newPage();
+  await page.goto(server.url + path);
+  if (css) await page.addStyleTag({ content: css });
+  await page.evaluate(async () => { await Promise.all(['mx-text-field', 'mx-switch'].map((name) => document.querySelector(name) && customElements.whenDefined(name))); await document.fonts.ready; });
+  await page.waitForTimeout(500);
+  return page;
+}
+
+async function read(page: any, selector: string): Promise<string> {
+  return page.evaluate((s: string) => {
+    const field = document.querySelector(s)!;
+    const area = field.closest('.playground-instance, .tile-preview')!;
+    const host = field.getBoundingClientRect();
+    const label = field.querySelector('[slot="label"]')!.getBoundingClientRect();
+    return 'field ' + host.width.toFixed(1) + ' in an area of ' + area.clientWidth + ', label ' + (label.left - host.left).toFixed(1) + ' to ' + (label.right - host.left).toFixed(1);
+  }, selector);
+}
+
+{
+  const page = await open('components/', 1280);
+  console.log('tile, outlined, 1280px: ' + (await read(page, '.tile-preview mx-text-field')));
+  await page.context().close();
+}
+
+for (const [name, css] of [['as built', undefined], ["with 240px from the site's styles", WIDTH]] as const) {
+  for (const width of [360, 1280]) {
+    const page = await open('components/text-fields/', width, css);
+    console.log(name + ', ' + width + 'px, filled, empty: ' + (await read(page, SUBJECT)));
+    await page.locator(SUBJECT).locator('input').focus();
+    for (const text of ['a', 'nn@example.com']) {
+      await page.keyboard.type(text);
+      await page.waitForTimeout(300);
+      console.log(name + ', ' + width + 'px, filled, typed ' + (await page.locator(SUBJECT).evaluate((field: any) => field.value)) + ': ' + (await read(page, SUBJECT)));
+    }
+    await page.context().close();
+    const other = await open('components/text-fields/', width, css);
+    await other.locator('.control mx-switch[data-attribute="outlined"]').click();
+    await other.waitForTimeout(300);
+    console.log(name + ', ' + width + 'px, outlined, empty: ' + (await read(other, SUBJECT)));
+    await other.context().close();
+  }
+}
+await browser.close();
+await server.close();
