@@ -1,0 +1,54 @@
+# npm pack of material-x, built with the two files of main 3b6e73927 (base) and at 571289a00 (head).
+Files base-pkg/package/custom-elements.json and head-pkg/package/custom-elements.json differ
+Files base-pkg/package/text-field/multiline-text-field.d.ts and head-pkg/package/text-field/multiline-text-field.d.ts differ
+Files base-pkg/package/text-field/multiline-text-field.js and head-pkg/package/text-field/multiline-text-field.js differ
+Files base-pkg/package/text-field/multiline-text-field.js.map and head-pkg/package/text-field/multiline-text-field.js.map differ
+Files base-pkg/package/text-field/text-field.d.ts and head-pkg/package/text-field/text-field.d.ts differ
+Files base-pkg/package/text-field/text-field.js and head-pkg/package/text-field/text-field.js differ
+Files base-pkg/package/text-field/text-field.js.map and head-pkg/package/text-field/text-field.js.map differ
+diff -r -x '*.map' base-pkg/package/custom-elements.json head-pkg/package/custom-elements.json
+5323c5323,5324
+<               "description": "inputmode - Virtual keyboard hint."
+---
+>               "description": "Virtual keyboard hint.",
+>               "name": "inputmode"
+5558c5559,5560
+<               "description": "inputmode - Virtual keyboard hint."
+---
+>               "description": "Virtual keyboard hint.",
+>               "name": "inputmode"
+diff -r -x '*.map' base-pkg/package/text-field/multiline-text-field.d.ts head-pkg/package/text-field/multiline-text-field.d.ts
+13,14c13,14
+<  * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"}
+<  * inputmode - Virtual keyboard hint.
+---
+>  * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
+>  * Virtual keyboard hint.
+diff -r -x '*.map' base-pkg/package/text-field/multiline-text-field.js head-pkg/package/text-field/multiline-text-field.js
+15,16c15,16
+< * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"}
+< * inputmode - Virtual keyboard hint.
+---
+> * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
+> * Virtual keyboard hint.
+diff -r -x '*.map' base-pkg/package/text-field/text-field.d.ts head-pkg/package/text-field/text-field.d.ts
+18,19c18,19
+<  * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"}
+<  * inputmode - Virtual keyboard hint.
+---
+>  * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
+>  * Virtual keyboard hint.
+diff -r -x '*.map' base-pkg/package/text-field/text-field.js head-pkg/package/text-field/text-field.js
+21,22c21,22
+< * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"}
+< * inputmode - Virtual keyboard hint.
+---
+> * @attr {"text"|"numeric"|"tel"|"search"|"url"|"decimal"|"email"|"none"} inputmode -
+> * Virtual keyboard hint.
+# The two source maps without sourcesContent: one hash for base and head of each.
+01f70887ea00a49990fde64d3dbf6810265e235b base-pkg/package/text-field/multiline-text-field.js.map
+01f70887ea00a49990fde64d3dbf6810265e235b head-pkg/package/text-field/multiline-text-field.js.map
+31e5cfbea1396941b590b6fe73d01a3edff620a5 base-pkg/package/text-field/text-field.js.map
+31e5cfbea1396941b590b6fe73d01a3edff620a5 head-pkg/package/text-field/text-field.js.map
+# The site's dist, base and head, without Pagefind's index, which also changes.
+Files base-site/components/text-fields/index.html and head-site/components/text-fields/index.html differ
